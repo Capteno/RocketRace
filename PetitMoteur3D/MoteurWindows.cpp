@@ -238,7 +238,7 @@ void CMoteurWindows::BeginRenderSceneSpecific()
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11RenderTargetView* pRenderTargetView = pDispositif->GetRenderTargetView();
 	// On efface la surface de rendu 
-	float Couleur[4] = { 0.0f, 0.0f, 0.0f, 0.0f }; // RGBA - Vert pour le moment { 0.0f, 0.5f, 0.0f, 1.0f }
+	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f }; // RGBA - Vert pour le moment { 0.0f, 0.5f, 0.0f, 1.0f }
 	pImmediateContext->ClearRenderTargetView(pRenderTargetView, Couleur);
 
 	// On réinitialise le tampon de profondeur

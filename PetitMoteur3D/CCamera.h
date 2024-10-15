@@ -9,6 +9,7 @@ class CCamera
 	XMVECTOR position;
 	XMVECTOR direction;
 	XMVECTOR up;
+	//XMVECTOR forward;
 
 	XMMATRIX pMatView;
 	XMMATRIX pMatProj;
@@ -27,6 +28,7 @@ public :
 
 	void SetPosition(const XMVECTOR& position_in) { position = position_in; };
 	void SetDirection(const XMVECTOR& direction_in) { direction = direction_in; }
+	void Rotate(float deltaTime, float yaw, float pitch);
 	void SetUp(const XMVECTOR& up_in) { up = up_in; }
 	XMVECTOR& GetPosition() { return position; }
 	XMVECTOR& GetDirection() { return direction; }

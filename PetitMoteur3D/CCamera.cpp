@@ -19,7 +19,7 @@ void CCamera::Init(const XMVECTOR& position_in,
 			XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f));
 	float champDeVision = XM_PI / 4; // 45 degrés 
 	float ratioDAspect = 1.0; // horrible, il faudra corriger ça
-	float planRapproche = 2.0;
+	float planRapproche = 0.1;
 	float planEloigne = 60.0;
 	pMatProj = XMMatrixPerspectiveFovLH(
 		champDeVision,
@@ -30,14 +30,29 @@ void CCamera::Init(const XMVECTOR& position_in,
 	pMatViewProj = pMatView * pMatProj;
 
 	position = position_in;
-	direction = direction_in;
-	up = up_in;
+	direction = XMVector3Normalize(direction_in);
+	up = XMVector3Normalize(up_in);
 }
 
 
 void CCamera::Update() {
 	// Matrice de la vision
-	pMatView = XMMatrixLookAtLH(position, (position + direction), up);
+	pMatView = XMMatrixLookAtLH(position, position + direction, up);
 	// Recalculer matViewProj
 	pMatViewProj = (pMatView) * (pMatProj);
+}
+
+void CCamera::Rotate(float deltaTime, float yaw, float pitch) {
+	// Create rotation quaternions for yaw and pitch
+	XMVECTOR qYaw = XMQuaternionRotationAxis(up, yaw * deltaTime); // Yaw around up
+	XMVECTOR right = XMVector3Cross(up, direction); // Get the right vector
+	XMVECTOR qPitch = XMQuaternionRotationAxis(right, pitch * deltaTime); // Pitch around right
+
+	// Combine the rotations
+	XMVECTOR qCombined = XMQuaternionMultiply(qYaw, qPitch);
+
+	// Apply rotation to the direction vector
+	direction = XMVector3Rotate(direction, qCombined);
+	direction = XMVector3Normalize(direction); // Normalize to maintain direction integrity
+
 }
