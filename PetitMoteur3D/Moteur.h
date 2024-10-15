@@ -49,7 +49,10 @@ public:
 			{
 				const int64_t TempsCompteurCourant = GetTimeSpecific();
 				const float cameraSpeed = 0.001f;//0.00001f;
+				const float directionYMax = 1.0f;
+				const float directionYMin = -directionYMax;
 				double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
+
 				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP))
 				{
 					camera.SetPosition(camera.GetPosition() + XMVector3Normalize(camera.GetDirection())*cameraSpeed* TempsEcoule); // XMVectorSet(0.0f, 0.0f, cameraSpeed, 0.0f));
@@ -66,7 +69,6 @@ public:
 				{
 					camera.SetPosition(camera.GetPosition() + XMVector3Normalize(camera.GetDirection()) * -cameraSpeed * TempsEcoule);//XMVectorSet(0.0f, 0.0f, -cameraSpeed, 0.0f));
 				}
-
 				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_A) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Q))
 				{
 					camera.Rotate(TempsEcoule, -cameraSpeed, 0.0f);
@@ -77,18 +79,16 @@ public:
 					camera.Rotate(TempsEcoule, cameraSpeed, 0.0f);
 					//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVector3Normalize(XMVectorSet(cameraSpeed * TempsEcoule, 0.0f, 0.0f, 0.0f))));
 				}
-				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_W) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Z))
+				if ( (GestionnaireDeSaisie.ToucheAppuyee(DIK_W) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Z)) && XMVectorGetY(camera.GetDirection()) < directionYMax)
 				{
 					camera.Rotate(TempsEcoule, 0.0f, -cameraSpeed);
 					//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVectorSet(0.0f, cameraSpeed * TempsEcoule, 0.0f, 0.0f)));
 				}
-				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_S))
+				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_S) && XMVectorGetY(camera.GetDirection()) > directionYMin)
 				{
 					camera.Rotate(TempsEcoule, 0.0f, cameraSpeed);
 					//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVectorSet(0.0f, -cameraSpeed * TempsEcoule, 0.0f, 0.0f)));
 				}
-
-
 				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LSHIFT)) 
 				{
 					camera.SetPosition(camera.GetPosition() + XMVectorSet(0.0f, cameraSpeed * TempsEcoule, 0.0f, 0.0f));
