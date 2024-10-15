@@ -7,6 +7,7 @@
 #include "GestionnaireDeTextures.h" 
 #include "CCamera.h" 
 #include "CDIManipulateur.h" 
+#include "Terrain.h"
 
 #include <iostream>
 #include <fstream>
@@ -191,6 +192,14 @@ protected:
 
 		// Puis, il est ajouté à la scène
 		ListeScene.push_back(std::move(pBloc));
+
+
+		// Le terrain est créé dans notre programme et sur le dispositif
+		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
+		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
+
+		// Puis, il est ajouté à la scène
+		ListeScene.push_back(std::move(pTerrain));
 
 		return true;
 	}
