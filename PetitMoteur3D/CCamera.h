@@ -18,11 +18,11 @@ public :
 	CCamera() = default;
 	CCamera(const XMVECTOR& position_in,
 			const XMVECTOR& direction_in,
-			const XMVECTOR& up_in);
+			const XMVECTOR& up_in, const float ratioDAspect);
 
 	void CCamera::Init(const XMVECTOR& position_in,
 						const XMVECTOR& direction_in,
-						const XMVECTOR& up_in);
+						const XMVECTOR& up_in, const float ratioDAspect);
 	void Update();
 
 	void SetPosition(const XMVECTOR& position_in) { position = position_in; };

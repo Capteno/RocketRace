@@ -3,14 +3,14 @@
 
 CCamera::CCamera(const XMVECTOR& position_in,
 				 const XMVECTOR& direction_in,
-				 const XMVECTOR& up_in)
+				 const XMVECTOR& up_in, const float ratioDAspect)
 {
-	Init(position_in, direction_in, up_in);
+	Init(position_in, direction_in, up_in, ratioDAspect);
 }
 
 void CCamera::Init(const XMVECTOR& position_in,
 				const XMVECTOR& direction_in,
-				const XMVECTOR& up_in)
+				const XMVECTOR& up_in, const float ratioDAspect)
 {
 
 	// Définir les matrices de vue et de projection
@@ -18,7 +18,7 @@ void CCamera::Init(const XMVECTOR& position_in,
 			XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f),
 			XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f));
 	float champDeVision = XM_PI / 4; // 45 degrés 
-	float ratioDAspect = 1.0; // horrible, il faudra corriger ça
+
 	float planRapproche = 0.1;
 	float planEloigne = 100.0;
 	pMatProj = XMMatrixPerspectiveFovLH(
