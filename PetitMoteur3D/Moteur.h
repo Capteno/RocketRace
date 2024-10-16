@@ -51,15 +51,21 @@ public:
 			// appeler la fonction d'animation
 			if (bBoucle)
 			{
+				static bool isCKeyPreviouslyPressed = false;
+
 				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_C)) {
-
-					if (currentTypeCamera == FREE) {
-						currentTypeCamera = LEVEL;
+					if (!isCKeyPreviouslyPressed) {
+						if (currentTypeCamera == FREE) {
+							currentTypeCamera = LEVEL;
+						}
+						else {
+							currentTypeCamera = FREE;
+						}
+						isCKeyPreviouslyPressed = true;
 					}
-
-					else {
-						currentTypeCamera = FREE;
-					}
+				}
+				else {
+					isCKeyPreviouslyPressed = false;
 				}
 				if (currentTypeCamera == FREE) {
 					const int64_t TempsCompteurCourant = GetTimeSpecific();
