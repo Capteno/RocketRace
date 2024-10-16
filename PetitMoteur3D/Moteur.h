@@ -18,6 +18,9 @@ namespace PM3D
 {
 	constexpr int IMAGESPARSECONDE = 60;
 	constexpr double EcartTemps = 1.0 / static_cast<double>(IMAGESPARSECONDE);
+	constexpr float CAMERA_SPEED = 0.001f;
+	constexpr float DIRECTION_Y_MAX = 1.0f;
+	constexpr float DIRECTION_Y_MIN = -DIRECTION_Y_MAX;
 	enum ECameraType {
 		FREE,
 		LEVEL
@@ -38,6 +41,21 @@ namespace PM3D
 //
 template <class T, class TClasseDispositif> class CMoteur : public CSingleton<T>
 {
+protected:
+	// Variables pour le temps de l’animation 
+	int64_t TempsSuivant = 0;
+	int64_t TempsCompteurPrecedent = 0;
+	virtual int64_t GetTimeSpecific() const = 0;
+
+	std::vector<std::unique_ptr<CObjet3D>> ListeScene; // La seule scène
+	TClasseDispositif* pDispositif = nullptr; // Le dispositif de rendu 
+	CGestionnaireDeTextures TexturesManager; // Le gestionnaire de texture 
+
+	CCamera freeCamera;
+	CCamera levelCamera;
+	ECameraType currentTypeCamera = FREE;
+	CDIManipulateur GestionnaireDeSaisie; // Gestionnaire pour la saisie clavier
+
 public:
 	virtual void Run()
 	{
@@ -51,8 +69,8 @@ public:
 			// appeler la fonction d'animation
 			if (bBoucle)
 			{
+				// Gestion du changement de type de caméra
 				static bool isCKeyPreviouslyPressed = false;
-
 				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_C)) {
 					if (!isCKeyPreviouslyPressed) {
 						if (currentTypeCamera == FREE) {
@@ -67,56 +85,51 @@ public:
 				else {
 					isCKeyPreviouslyPressed = false;
 				}
+
+				// Gestion du déplacement et de la direction de la free cam
 				if (currentTypeCamera == FREE) {
 					const int64_t TempsCompteurCourant = GetTimeSpecific();
-					const float cameraSpeed = 0.001f;//0.00001f;
-					const float directionYMax = 1.0f;
-					const float directionYMin = -directionYMax;
-					double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
+					const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP)) // Déplacement de la caméra vers l'avant
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(freeCamera.GetDirection()) * cameraSpeed * TempsEcoule); // XMVectorSet(0.0f, 0.0f, cameraSpeed, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(freeCamera.GetDirection()) * CAMERA_SPEED * TempsEcoule);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) // Déplacement de la caméra vers la gauche
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(-cameraSpeed * TempsEcoule, 0.0f, 0.0f, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)) * CAMERA_SPEED * TempsEcoule);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) // Déplacement de la caméra vers la droite
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(cameraSpeed * TempsEcoule, 0.0f, 0.0f, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)) * -CAMERA_SPEED * TempsEcoule);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) // Déplacement de la caméra vers l'arrière
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(freeCamera.GetDirection()) * -cameraSpeed * TempsEcoule);//XMVectorSet(0.0f, 0.0f, -cameraSpeed, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(freeCamera.GetDirection()) * -CAMERA_SPEED * TempsEcoule);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_A) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Q))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_A) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Q)) // Rotation de la caméra vers la gauche
 					{
-						freeCamera.Rotate(TempsEcoule, -cameraSpeed, 0.0f);
-						//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVector3Normalize(XMVectorSet(-cameraSpeed * TempsEcoule, 0.0f, 0.0f, 0.0f))));
+						freeCamera.Rotate(TempsEcoule, -CAMERA_SPEED, 0.0f);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_D))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_D)) // Rotation de la caméra vers la droite
 					{
-						freeCamera.Rotate(TempsEcoule, cameraSpeed, 0.0f);
-						//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVector3Normalize(XMVectorSet(cameraSpeed * TempsEcoule, 0.0f, 0.0f, 0.0f))));
+						freeCamera.Rotate(TempsEcoule, CAMERA_SPEED, 0.0f);
 					}
-					if ((GestionnaireDeSaisie.ToucheAppuyee(DIK_W) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Z)) && XMVectorGetY(freeCamera.GetDirection()) < directionYMax)
+					if ((GestionnaireDeSaisie.ToucheAppuyee(DIK_W) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Z)) && XMVectorGetY(freeCamera.GetDirection()) < DIRECTION_Y_MAX) // Rotation de la caméra vers le haut
 					{
-						freeCamera.Rotate(TempsEcoule, 0.0f, -cameraSpeed);
-						//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVectorSet(0.0f, cameraSpeed * TempsEcoule, 0.0f, 0.0f)));
+						freeCamera.Rotate(TempsEcoule, 0.0f, -CAMERA_SPEED);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_S) && XMVectorGetY(freeCamera.GetDirection()) > directionYMin)
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_S) && XMVectorGetY(freeCamera.GetDirection()) > DIRECTION_Y_MIN) // Rotation de la caméra vers le bas
 					{
-						freeCamera.Rotate(TempsEcoule, 0.0f, cameraSpeed);
-						//camera.SetDirection(XMVector3Normalize(camera.GetDirection() + XMVectorSet(0.0f, -cameraSpeed * TempsEcoule, 0.0f, 0.0f)));
+						freeCamera.Rotate(TempsEcoule, 0.0f, CAMERA_SPEED);
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LSHIFT))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LSHIFT)) // Déplacement de la caméra vers le haut
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(0.0f, cameraSpeed * TempsEcoule, 0.0f, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(0.0f, CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f));
 					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LCONTROL))
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LCONTROL)) // Déplacement de la caméra vers le bas
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(0.0f, -cameraSpeed * TempsEcoule, 0.0f, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(0.0f, -CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f));
 					}
 					freeCamera.Update();
 				}
@@ -181,12 +194,8 @@ public:
 		return true;
 	}
 
-	//const XMMATRIX& GetMatView() const { return m_MatView; }
-	//const XMMATRIX& GetMatProj() const { return m_MatProj; }
-	//const XMMATRIX& GetMatViewProj() const { return m_MatViewProj; }
-
+	// Getters
 	CGestionnaireDeTextures& GetTextureManager() { return TexturesManager; }
-
 	CDIManipulateur& GetGestionnaireDeSaisie() { return GestionnaireDeSaisie; }
 	CCamera& GetFreeCamera() { return freeCamera; }
 	CCamera& GetLevelCamera() { return levelCamera; }
@@ -194,10 +203,6 @@ public:
 
 protected:
 
-	// Variables pour le temps de l’animation 
-	int64_t TempsSuivant = 0;
-	int64_t TempsCompteurPrecedent = 0;
-	virtual int64_t GetTimeSpecific() const = 0;
 	virtual ~CMoteur() {
 		Cleanup();
 	};
@@ -215,6 +220,7 @@ protected:
 	{
 		if (!InitObjets()) return 1;
 
+		// Initialisation des caméras ( free & level )
 		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
 						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f));
@@ -272,6 +278,20 @@ protected:
 		return true;
 	}
 
+	bool AnimeScene(float tempsEcoule) {
+		// Prendre en note le statut du clavier 
+		GestionnaireDeSaisie.StatutClavier();
+
+		// Prendre en note l’état de la souris 
+		GestionnaireDeSaisie.SaisirEtatSouris();
+
+		for (auto& object3D : ListeScene)
+		{
+			object3D->Anime(tempsEcoule);
+		}
+		return true;
+	}
+
 	virtual void Cleanup()
 	{
 		// détruire les objets 
@@ -290,42 +310,8 @@ protected:
 	virtual int InitialisationsSpecific() = 0;
 	virtual double GetTimeIntervalsInSec(int64_t start, int64_t stop) const = 0;
 	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
-
-	// Le dispositif de rendu 
-	TClasseDispositif* pDispositif = nullptr;
-
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
-	
-	// La seule scène 
-	std::vector<std::unique_ptr<CObjet3D>> ListeScene;
-
-	// Les matrices 
-	//XMMATRIX m_MatView;
-	//XMMATRIX m_MatProj;
-	//XMMATRIX m_MatViewProj;
-
-	bool AnimeScene(float tempsEcoule) {
-		// Prendre en note le statut du clavier 
-		GestionnaireDeSaisie.StatutClavier();
-
-		// Prendre en note l’état de la souris 
-		GestionnaireDeSaisie.SaisirEtatSouris();
-		
-		for (auto& object3D : ListeScene)
-		{
-			object3D->Anime(tempsEcoule);
-		}
-		return true;
-	}
-
-	// Le gestionnaire de texture 
-	CGestionnaireDeTextures TexturesManager;
-
-	CCamera freeCamera;
-	CCamera levelCamera;
-	ECameraType currentTypeCamera = FREE;
-	CDIManipulateur GestionnaireDeSaisie;
 };
 
 } // namespace PM3D

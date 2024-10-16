@@ -240,10 +240,13 @@ namespace PM3D
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
 		XMMATRIX viewProj;
+
+		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
 		if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
 			viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
 		else
 			viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);

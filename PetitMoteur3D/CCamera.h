@@ -9,7 +9,6 @@ class CCamera
 	XMVECTOR position;
 	XMVECTOR direction;
 	XMVECTOR up;
-	//XMVECTOR forward;
 
 	XMMATRIX pMatView;
 	XMMATRIX pMatProj;
