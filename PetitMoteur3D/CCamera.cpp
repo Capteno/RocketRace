@@ -20,7 +20,7 @@ void CCamera::Init(const XMVECTOR& position_in,
 	float champDeVision = XM_PI / 4; // 45 degrés 
 	float ratioDAspect = 1.0; // horrible, il faudra corriger ça
 	float planRapproche = 0.1;
-	float planEloigne = 60.0;
+	float planEloigne = 100.0;
 	pMatProj = XMMatrixPerspectiveFovLH(
 		champDeVision,
 		ratioDAspect,

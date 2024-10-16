@@ -77,12 +77,21 @@ bool CDIManipulateur::Init(HINSTANCE hInstance, HWND hWnd)
 
 void CDIManipulateur::StatutClavier() noexcept
 {
+	// Save current state to previous state
+	memcpy(ancienTamponClavier, tamponClavier, sizeof(tamponClavier));
+
+	// Get the new state
 	pClavier->GetDeviceState(sizeof(tamponClavier), (void*)&tamponClavier);
 }
 
 bool CDIManipulateur::ToucheAppuyee(UINT touche) noexcept
 {
 	return (tamponClavier[touche] & 0x80);
+}
+
+bool CDIManipulateur::ToucheRelachee(UINT touche) noexcept
+{
+	return (ancienTamponClavier[touche] & 0x80) && !(tamponClavier[touche] & 0x80);
 }
 
 void CDIManipulateur::SaisirEtatSouris() noexcept

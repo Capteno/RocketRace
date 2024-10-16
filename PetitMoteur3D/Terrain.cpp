@@ -239,7 +239,11 @@ namespace PM3D
 		//pImmediateContext->VSSetShader(pVertexShader, nullptr, 0);
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
-		XMMATRIX viewProj = CMoteurWindows::GetInstance().GetCamera().GetMatViewProj();
+		XMMATRIX viewProj;
+		if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
+			viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
+		else
+			viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);

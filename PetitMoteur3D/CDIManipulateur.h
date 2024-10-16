@@ -11,6 +11,7 @@ class CDIManipulateur
 	IDirectInputDevice8* pJoystick;
 	static bool bDejaInit;
 	char tamponClavier[256];
+	char ancienTamponClavier[256];
 
 public:
 	CDIManipulateur();
@@ -20,6 +21,7 @@ public:
 	void StatutClavier() noexcept;
 	void SaisirEtatSouris() noexcept;
 	bool ToucheAppuyee(UINT touche) noexcept;
+	bool ToucheRelachee(UINT touche) noexcept;
 	const DIMOUSESTATE& EtatSouris() { return mouseState; }
 
 protected:
