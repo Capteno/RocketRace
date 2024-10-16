@@ -135,6 +135,28 @@ public:
 					}
 					freeCamera.Update();
 				}
+				else {
+					const int64_t TempsCompteurCourant = GetTimeSpecific();
+					const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
+
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) // Déplacement de la caméra vers la droite
+					{
+						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f, 0.0f));
+					}
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) // Déplacement de la caméra vers la gauche
+					{
+						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(-CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f, 0.0f));
+					}
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP)) // Déplacement de la caméra vers la droite
+					{
+						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(0.0f, 0.0f, CAMERA_SPEED * TempsEcoule, 0.0f));
+					}
+					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) // Déplacement de la caméra vers le bas
+					{
+						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(0.0f, 0.0f, -CAMERA_SPEED * TempsEcoule, 0.0f));
+					}
+					levelCamera.Update();
+				}
 				bBoucle = Animation();
 			}
 		}
@@ -231,7 +253,7 @@ protected:
 		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
 						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), ratioDAspect);
-		levelCamera.Init(XMVectorSet(0.0f, 35.0f, 0.0f, 1.0f),
+		levelCamera.Init(XMVectorSet(0.0f, 15.0f, 0.0f, 1.0f),
 						XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f),
 						XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), ratioDAspect);
 		freeCamera.Update();
