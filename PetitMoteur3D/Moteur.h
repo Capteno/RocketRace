@@ -97,11 +97,13 @@ public:
 					}
 					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) // Déplacement de la caméra vers la gauche
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)) * CAMERA_SPEED * TempsEcoule);
+						XMVECTOR perpendicularVector = XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(perpendicularVector) * CAMERA_SPEED * TempsEcoule);
 					}
 					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) // Déplacement de la caméra vers la droite
 					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)) * -CAMERA_SPEED * TempsEcoule);
+						XMVECTOR perpendicularVector = XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(perpendicularVector) * -CAMERA_SPEED * TempsEcoule);
 					}
 					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) // Déplacement de la caméra vers l'arrière
 					{
