@@ -3,6 +3,10 @@
 #include <DirectXMath.h>
 
 using namespace DirectX;
+enum ECameraType {
+	FREE,
+	LEVEL
+};
 
 class CCamera
 {
@@ -18,11 +22,11 @@ public :
 	CCamera() = default;
 	CCamera(const XMVECTOR& position_in,
 			const XMVECTOR& direction_in,
-			const XMVECTOR& up_in, const float ratioDAspect);
+			const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType);
 
 	void CCamera::Init(const XMVECTOR& position_in,
 						const XMVECTOR& direction_in,
-						const XMVECTOR& up_in, const float ratioDAspect);
+						const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType);
 	void Update();
 
 	void SetPosition(const XMVECTOR& position_in) { position = position_in; };

@@ -21,10 +21,10 @@ namespace PM3D
 	constexpr float CAMERA_SPEED = 0.001f;
 	constexpr float DIRECTION_Y_MAX = 1.0f;
 	constexpr float DIRECTION_Y_MIN = -DIRECTION_Y_MAX;
-	enum ECameraType {
-		FREE,
-		LEVEL
-	};
+	//enum ECameraType {
+	//	FREE,
+	//	LEVEL
+	//};
 
 //
 //   TEMPLATE : CMoteur
@@ -245,17 +245,16 @@ protected:
 		if (!InitObjets()) return 1;
 
 		//ajustement du ratio par rapport à la taille de la fenêtre
-		const float ratioDAspect = static_cast<float>(pDispositif->GetLargeur())
-			/ static_cast<float>(pDispositif->GetHauteur());
 
-
+		float largeur = static_cast<float>(pDispositif->GetLargeur());
+		float hauteur = static_cast<float>(pDispositif->GetHauteur());
 		// Initialisation des caméras ( free & level )
 		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
-						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), ratioDAspect);
+						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FREE);
 		levelCamera.Init(XMVectorSet(0.0f, 15.0f, 0.0f, 1.0f),
 						XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f),
-						XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), ratioDAspect);
+						XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), largeur, hauteur, LEVEL);
 		freeCamera.Update();
 		levelCamera.Update();
 
