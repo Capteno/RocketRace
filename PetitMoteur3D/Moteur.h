@@ -249,8 +249,8 @@ protected:
 
 		//ajustement du ratio par rapport à la taille de la fenêtre
 
-		float largeur = static_cast<float>(pDispositif->GetLargeur());
-		float hauteur = static_cast<float>(pDispositif->GetHauteur());
+		const float largeur = static_cast<float>(pDispositif->GetLargeurClient());
+		const float hauteur = static_cast<float>(pDispositif->GetHauteurClient());
 		// Initialisation des caméras ( free & level )
 		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
@@ -273,7 +273,7 @@ protected:
 		//// Puis, il est ajouté à la scène 
 		//ListeScene.push_back(pBloc);
 
-		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2, 2, 2, pDispositif);
+		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
 
 		// Lui assigner une texture 
 		pBloc->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
@@ -284,7 +284,7 @@ protected:
 
 		// Le terrain est créé dans notre programme et sur le dispositif
 		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
-		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
+		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
 
 		// Puis, il est ajouté à la scène
 		ListeScene.push_back(std::move(pTerrain));

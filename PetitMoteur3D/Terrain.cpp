@@ -56,8 +56,18 @@ namespace PM3D
 				;
 				s = "";
 				if (state == 5) {
-					sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
-											, XMFLOAT3(buffer[3], buffer[5], buffer[4]));
+					if (i % 4 == 0)
+						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
+											, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(0.0f, 0.0f));
+					else if (i % 4 == 1)
+						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
+							, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(0.0f, 1.0f));
+					else if (i % 4 == 2)
+						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
+							, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(1.0f, 0.0f));
+					else if (i % 4 == 3)
+						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
+							, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(1.0f, 1.0f));
 
 					CSommetBloc sommet = sommets[i];
 					i++;
@@ -146,6 +156,7 @@ namespace PM3D
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
+
 		// Création d’un tampon pour les constantes du VS
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
@@ -154,6 +165,7 @@ namespace PM3D
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
 		pD3DDevice->CreateBuffer(&bd, NULL, &pConstantBuffer);
+
 		// Pour l’effet
 		ID3DBlob* pFXBlob = NULL;
 
@@ -171,6 +183,7 @@ namespace PM3D
 
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
+
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
 		pPasse->GetVertexShaderDesc(&effectVSDesc);
@@ -225,18 +238,24 @@ namespace PM3D
 	{
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
+
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
 		// Source des sommets
 		const UINT stride = sizeof(CSommetBloc);
 		const UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+
 		// Source des index
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+
 		// input layout des sommets
 		pImmediateContext->IASetInputLayout(pVertexLayout);
+
 		// Activer le VS
 		//pImmediateContext->VSSetShader(pVertexShader, nullptr, 0);
+ 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
 		XMMATRIX viewProj;
@@ -252,9 +271,9 @@ namespace PM3D
 		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);
 		sp.vCamera = XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f);
 		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
-		sp.vAMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
+		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
+		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0,
 			0);
 		// Nous n’avons qu’un seul CBuffer
@@ -275,10 +294,10 @@ namespace PM3D
 	}
 	CTerrain::~CTerrain()
 	{
-		DXRelacher(pPixelShader);
+		//DXRelacher(pPixelShader);
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pVertexLayout);
-		DXRelacher(pVertexShader);
+		//DXRelacher(pVertexShader);
 		DXRelacher(pIndexBuffer);
 		DXRelacher(pVertexBuffer);
 	}
@@ -287,6 +306,7 @@ namespace PM3D
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
+
 		ID3DBlob* pVSBlob = nullptr;
 		DXEssayer(D3DCompileFromFile(L"MiniPhong.vhl",
 			nullptr, nullptr,
