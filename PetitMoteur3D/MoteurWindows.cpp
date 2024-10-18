@@ -177,10 +177,75 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 	case WM_DESTROY:
 		PostQuitMessage(0);
 		break;
+	case WM_SIZE:
+	{
+		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+		if (pMonMoteur && pMonMoteur->GetDispositif()) {
+
+
+			RECT rcClient, rcWindow;
+
+			GetClientRect(hWnd, &rcClient);
+			GetWindowRect(hWnd, &rcWindow);
+
+			
+			int width = LOWORD(lParam);
+			int height = HIWORD(lParam);
+			
+
+			pMonMoteur->resize(LOWORD(lParam), HIWORD(lParam));
+			return 0;
+
+
+		}
+		return DefWindowProc(hWnd, message, wParam, lParam);
+	}
 	default:
 		return DefWindowProc(hWnd, message, wParam, lParam);
 	}
 	return 0;
+}
+
+void CMoteurWindows::resize(UINT width, UINT height)
+{
+
+	DXGI_MODE_DESC desc;
+	desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+	desc.Height = height;
+	desc.Width = width;
+	desc.RefreshRate.Numerator = 60;
+	desc.RefreshRate.Denominator = 1;
+	desc.ScanlineOrdering = DXGI_MODE_SCANLINE_ORDER_UNSPECIFIED;
+	desc.Scaling = DXGI_MODE_SCALING_UNSPECIFIED;
+
+	CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+
+	pMonMoteur->GetDispositif()->SetHauteur(height);
+	pMonMoteur->GetDispositif()->SetLargeur(width);
+
+
+	UINT BufferCount = 0;
+	UINT Width = width;
+	UINT Height = height;
+	DXGI_FORMAT NewFormat = DXGI_FORMAT_R8G8B8A8_UNORM;
+	UINT SwapChainFlags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
+
+	
+	pMonMoteur->GetDispositif()->Clean();
+
+	
+
+	// Now you can resize the buffers
+	HRESULT res = pMonMoteur->GetDispositif()->GetSwapChain()->ResizeBuffers(BufferCount, Width, Height, NewFormat, SwapChainFlags);
+
+	// Optionally resize the target as well
+	//HRESULT res2 = pMonMoteur->GetDispositif()->GetSwapChain()->ResizeTarget(&desc);
+
+	pMonMoteur->GetDispositif()->ReClean();
+
+	pMonMoteur->GetFreeCamera().ChangeSize(width, height, FREE);
+	pMonMoteur->GetLevelCamera().ChangeSize(width, height, LEVEL);
+
 }
 
 // Gestionnaire de messages pour la boîte de dialogue À propos de.

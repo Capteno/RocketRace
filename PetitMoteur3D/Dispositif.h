@@ -28,6 +28,9 @@ namespace PM3D
 		uint32_t GetLargeur() const { return largeurEcran; }
 		uint32_t GetHauteur() const { return hauteurEcran; }
 
+		void SetLargeur(uint32_t largeur) { largeurEcran = largeur; }
+		void SetHauteur(uint32_t hauteur) { hauteurEcran = hauteur; }
+
 	protected:
 		uint32_t largeurEcran;
 		uint32_t hauteurEcran;

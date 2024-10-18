@@ -42,6 +42,9 @@ namespace PM3D
 			DXRelacher(mSolidCullBackRS);
 		}
 
+		void Clean();
+		void ReClean();
+
 
 		//virtual void Present() override;
 		virtual void PresentSpecific() override;

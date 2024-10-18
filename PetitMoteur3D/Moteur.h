@@ -49,6 +49,9 @@ protected:
 
 	std::vector<std::unique_ptr<CObjet3D>> ListeScene; // La seule scène
 	TClasseDispositif* pDispositif = nullptr; // Le dispositif de rendu 
+
+	TClasseDispositif* GetDispositif() { return pDispositif; }
+
 	CGestionnaireDeTextures TexturesManager; // Le gestionnaire de texture 
 
 	CCamera freeCamera;
@@ -255,8 +258,6 @@ protected:
 		levelCamera.Init(XMVectorSet(0.0f, 15.0f, 0.0f, 1.0f),
 						XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f),
 						XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), largeur, hauteur, LEVEL);
-		freeCamera.Update();
-		levelCamera.Update();
 
 		return 0;
 	}

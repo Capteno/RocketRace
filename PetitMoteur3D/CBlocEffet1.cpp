@@ -196,7 +196,7 @@ namespace PM3D
 		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
 
 		// modifier la matrice de l’objet bloc 
-		matWorld = XMMatrixRotationX(rotation);
+		//matWorld = XMMatrixRotationX(rotation);
 	}
 
 	void CBlocEffet1::Draw()

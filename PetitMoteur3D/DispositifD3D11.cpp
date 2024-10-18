@@ -101,6 +101,54 @@ namespace PM3D
 
 	}
 
+	void CDispositifD3D11::Clean()
+	{
+		if (pImmediateContext)
+		{
+			pImmediateContext->ClearState();
+		}
+		DXRelacher(pRenderTargetView);
+
+		DXRelacher(pDepthStencilView);
+		DXRelacher(pDepthTexture);
+		DXRelacher(mSolidCullBackRS);
+	}
+	void CDispositifD3D11::ReClean() {
+		// Création d'un « render target view » 
+		ID3D11Texture2D* pBackBuffer;
+		DXEssayer(pSwapChain->GetBuffer(0,
+			__uuidof(ID3D11Texture2D),
+			(LPVOID*)&pBackBuffer),
+			DXE_ERREUROBTENTIONBUFFER);
+
+		DXEssayer(pD3DDevice->CreateRenderTargetView(pBackBuffer,
+			NULL,
+			&pRenderTargetView),
+			DXE_ERREURCREATIONRENDERTARGET);
+		pBackBuffer->Release();
+
+		InitDepthBuffer();
+
+		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
+		D3D11_VIEWPORT vp;
+		vp.Width = (FLOAT)largeurEcran;
+		vp.Height = (FLOAT)hauteurEcran;
+		vp.MinDepth = 0.0f;
+		vp.MaxDepth = 1.0f;
+		vp.TopLeftX = 0;
+		vp.TopLeftY = 0;
+		pImmediateContext->RSSetViewports(1, &vp);
+
+		//ID3D11RasterizerState* mSolidCullBackRS = nullptr;;
+		D3D11_RASTERIZER_DESC rsDesc;
+		ZeroMemory(&rsDesc, sizeof(D3D11_RASTERIZER_DESC));
+		rsDesc.FillMode = D3D11_FILL_SOLID;
+		rsDesc.CullMode = D3D11_CULL_BACK;
+		rsDesc.FrontCounterClockwise = false;
+		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
+		pImmediateContext->RSSetState(mSolidCullBackRS);
+	}
+
 	void CDispositifD3D11::PresentSpecific() {
 		pSwapChain->Present(0, 0);
 	}
