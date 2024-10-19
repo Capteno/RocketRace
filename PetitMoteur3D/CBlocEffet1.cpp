@@ -100,6 +100,22 @@ namespace PM3D
 			CSommetBloc(point[2], n5, XMFLOAT2(0.0f, 1.0f))
 		};
 
+		uint16_t index_bloc[36] =
+		{
+			0,1,2, // devant 
+			0,2,3, // devant 
+			5,6,7, // arrière 
+			5,7,4, // arrière 
+			8,9,10, // dessous 
+			8,10,11, // dessous 
+			13,14,15, // dessus 
+			13,15,12, // dessus 
+			19,16,17, // gauche 
+			19,17,18, // gauche 
+			20,21,22, // droite 
+			20,22,23 // droite 
+		};
+
 		// Création du vertex buffer et copie des sommets 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
 
@@ -197,6 +213,8 @@ namespace PM3D
 
 		// modifier la matrice de l’objet bloc 
 		//matWorld = XMMatrixRotationX(rotation);
+		matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
+
 	}
 
 	void CBlocEffet1::Draw()
@@ -260,7 +278,7 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(ARRAYSIZE(index_bloc), 0, 0);
+		pImmediateContext->DrawIndexed(sizeof(uint16_t)*36, 0, 0);
 	}
 
 	void CBlocEffet1::InitEffet()

@@ -265,7 +265,7 @@ namespace PM3D
 			viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
 		else
 			viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
-
+			
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);

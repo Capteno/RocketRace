@@ -3,6 +3,8 @@
 #include "DispositifD3D11.h" 
 #include "d3dx11effect.h" 
 #include "Texture.h" 
+#include "sommetbloc.h" 
+
 
 namespace PM3D
 {
@@ -32,6 +34,8 @@ namespace PM3D
 		ID3D11ShaderResourceView* pTextureD3D;
 		ID3D11SamplerState* pSampleState;
 
+		CSommetBloc* sommets;
+		uint16_t* index_bloc;
 
 	public:
 		CBlocEffet1(const float dx, const float dy, const float dz,

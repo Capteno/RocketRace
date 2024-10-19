@@ -33,4 +33,5 @@ namespace PM3D
 			nullptr,
 			&m_Texture), 0);//DXE_FICHIERTEXTUREINTROUVABLE
 	}
+
 }

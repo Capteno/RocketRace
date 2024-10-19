@@ -1,13 +1,16 @@
 ﻿#pragma once
 #include "Singleton.h"
 #include "Dispositif.h"
-#include "Objet3D.h" 
+
 #include "Bloc.h" 
 #include "CBlocEffet1.h"
+#include "Skybox.h"
+
 #include "GestionnaireDeTextures.h" 
 #include "CCamera.h" 
 #include "CDIManipulateur.h" 
 #include "Terrain.h"
+
 
 #include <iostream>
 #include <fstream>
@@ -275,19 +278,24 @@ protected:
 
 		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
 
-		// Lui assigner une texture 
+		//// Lui assigner une texture 
 		pBloc->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
 
-		// Puis, il est ajouté à la scène
+		//// Puis, il est ajouté à la scène
 		ListeScene.push_back(std::move(pBloc));
 
 
 		// Le terrain est créé dans notre programme et sur le dispositif
-		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
-		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
+		//auto pTerrain = std::make_unique<CTerrain>(pDispositif);
+		//pTerrain->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
 
 		// Puis, il est ajouté à la scène
-		ListeScene.push_back(std::move(pTerrain));
+		//ListeScene.push_back(std::move(pTerrain));
+
+		auto pSkybox = std::make_unique<CSkybox>(pDispositif);
+		pSkybox->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
+
+		ListeScene.push_back(std::move(pSkybox));	
 
 		return true;
 	}
