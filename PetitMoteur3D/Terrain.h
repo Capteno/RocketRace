@@ -21,6 +21,7 @@ namespace PM3D
 		void SetTexture(CTexture* pTexture);
 	private:
 		void CTerrain::ReadMesh();
+		void CTerrain::ReadMesh2();
 		void CTerrain::InitEffet();
 
 		CDispositifD3D11* pDispositif;

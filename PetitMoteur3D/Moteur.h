@@ -286,11 +286,11 @@ protected:
 
 
 		// Le terrain est créé dans notre programme et sur le dispositif
-		//auto pTerrain = std::make_unique<CTerrain>(pDispositif);
-		//pTerrain->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
+		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
+		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
 
 		// Puis, il est ajouté à la scène
-		//ListeScene.push_back(std::move(pTerrain));
+		ListeScene.push_back(std::move(pTerrain));
 
 		auto pSkybox = std::make_unique<CSkybox>(pDispositif);
 		pSkybox->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));

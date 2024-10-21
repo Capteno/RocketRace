@@ -22,4 +22,34 @@ namespace PM3D
 		m_Normal = _normal;
 		m_CoordTex = coordTex;
 	}
+
+	void CSommetBloc::SetPosition(const XMFLOAT3& position)
+	{
+		m_Position = position;
+	}
+
+	void CSommetBloc::SetNormal(const XMFLOAT3& normal)
+	{
+		m_Normal = normal;
+	}
+
+	void CSommetBloc::SetCoordTex(const XMFLOAT2& coordTex)
+	{
+		m_CoordTex = coordTex;
+	}
+
+	void CSommetBloc::SetPositionFromBin(const XMFLOAT3& position)
+	{
+		m_Position = XMFLOAT3(position.x, position.z, position.y);
+	}
+
+	void CSommetBloc::SetNormalFromBin(const XMFLOAT3& normal)
+	{
+		m_Normal = XMFLOAT3(normal.x, normal.z, normal.y);
+	}
+
+	void CSommetBloc::SetCoordTexFromBin(const XMFLOAT2& coordTex)
+	{
+		m_CoordTex = coordTex;
+	}
 }

@@ -21,12 +21,10 @@ namespace PM3D
 	};
 
 	void CTerrain::ReadMesh() {
-		// Create a text string, which is used to output the text file
 		string input;
 
-		// Read from the text file
 		ifstream MyReadFile("heightmap1.txt");
-		// Use a while loop together with the getline() function to read the file line by line
+
 		getline(MyReadFile, input);
 
 		nPolygones = stoi(input);
@@ -100,13 +98,50 @@ namespace PM3D
 				s += c;
 			}
 		}
+	}
 
+	void CTerrain::ReadMesh2() {
+		ifstream file("output.bin", ios::binary);
 
-		
-		for (size_t i = 0; i < nSommets; i++)
-		{
-			
+		if (!file) {
+			cerr << "Erreur lors de l'ouverture du fichier." << endl;
+			return;
 		}
+
+		// ========== Lire les données ==========
+		unsigned int nbSommets;
+		file.read(reinterpret_cast<char*>(&nbSommets), sizeof(nbSommets));
+		nSommets = nbSommets;
+		M = sqrt(nbSommets) + 1;
+
+		sommets = new CSommetBloc[nSommets];
+
+		for (unsigned int i = 0; i < nbSommets; ++i) {
+			XMFLOAT3 pos, normale;
+			file.read(reinterpret_cast<char*>(&pos), sizeof(pos));
+			file.read(reinterpret_cast<char*>(&normale), sizeof(normale));
+			sommets[i].SetPositionFromBin(pos);
+			sommets[i].SetNormalFromBin(normale);
+			if (i % 4 == 0)
+				sommets[i].SetCoordTex(XMFLOAT2(0.0f, 0.0f));
+			else if (i % 4 == 1)
+				sommets[i].SetCoordTex(XMFLOAT2(0.0f, 1.0f));
+			else if (i % 4 == 2)
+				sommets[i].SetCoordTex(XMFLOAT2(1.0f, 0.0f));
+			else if (i % 4 == 3)
+				sommets[i].SetCoordTex(XMFLOAT2(1.0f, 1.0f));
+
+		}
+
+		unsigned int nbPolygones;
+		file.read(reinterpret_cast<char*>(&nbPolygones), sizeof(nbPolygones));
+		nPolygones = nbPolygones;
+
+		index_bloc = new uint32_t[3 * nPolygones];
+
+		file.read(reinterpret_cast<char*>(index_bloc), nbPolygones * 3 * sizeof(unsigned int));
+
+		file.close();
 
 	}
 
@@ -119,7 +154,7 @@ namespace PM3D
 		: pDispositif(pDispositif_) // Prendre en note le dispositif
 	{
 
-		ReadMesh();
+		ReadMesh2();
 
 		pTextureD3D = 0;
 		pSampleState = 0;
@@ -230,7 +265,7 @@ namespace PM3D
 
 		matWorld = XMMatrixRotationY(rotation);
 		matWorld = XMMatrixMultiply(XMMatrixTranslation(-maxIJ*scaleIJ*scaleXYZ/2, -3.0, -maxIJ * scaleIJ * scaleXYZ / 2), matWorld);
-		matWorld = XMMatrixMultiply(XMMatrixScaling(scaleXYZ, scaleXYZ, scaleXYZ), matWorld);
+		matWorld = XMMatrixMultiply(XMMatrixScaling(scaleXYZ, 2*scaleXYZ, scaleXYZ), matWorld);
 		
 
 	}
