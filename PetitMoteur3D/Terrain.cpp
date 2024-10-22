@@ -101,7 +101,7 @@ namespace PM3D
 	}
 
 	void CTerrain::ReadMesh2() {
-		ifstream file("output.bin", ios::binary);
+		ifstream file("output5.bin", ios::binary);
 
 		if (!file) {
 			cerr << "Erreur lors de l'ouverture du fichier." << endl;
