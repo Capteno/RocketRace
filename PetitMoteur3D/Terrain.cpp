@@ -118,18 +118,15 @@ namespace PM3D
 
 		for (unsigned int i = 0; i < nbSommets; ++i) {
 			XMFLOAT3 pos, normale;
+			XMFLOAT2 coordTex;
 			file.read(reinterpret_cast<char*>(&pos), sizeof(pos));
 			file.read(reinterpret_cast<char*>(&normale), sizeof(normale));
 			sommets[i].SetPositionFromBin(pos);
 			sommets[i].SetNormalFromBin(normale);
-			if (i % 4 == 0)
-				sommets[i].SetCoordTex(XMFLOAT2(0.0f, 0.0f));
-			else if (i % 4 == 1)
-				sommets[i].SetCoordTex(XMFLOAT2(0.0f, 1.0f));
-			else if (i % 4 == 2)
-				sommets[i].SetCoordTex(XMFLOAT2(1.0f, 0.0f));
-			else if (i % 4 == 3)
-				sommets[i].SetCoordTex(XMFLOAT2(1.0f, 1.0f));
+			if (i / M == 1)
+				int oooo = 22;
+			coordTex = XMFLOAT2(i / (M-1), i % (M-1));
+			sommets[i].SetCoordTex(coordTex);
 
 		}
 

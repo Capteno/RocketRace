@@ -62,7 +62,9 @@ bool CMoteurWindows::InitAppInstance()
 //
 //	  FJ:  Copie-coller de la fonction MyRegisterClass générée automatiquement
 //
-ATOM CMoteurWindows::MyRegisterClass(HINSTANCE hInstance)
+ATO
+
+CMoteurWindows::MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
