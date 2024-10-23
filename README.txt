@@ -7,6 +7,7 @@ Flèche haut : Se déplacer vers l'avant.
 Flèche bas : Se déplacer vers l'arrière.
 Touche Shift gauche : Monter.
 Touche Ctrl gauche : Descendre.
+Touche C : Changer de caméra
 
 Rotation:
 Touche W (ou Z sur clavier AZERTY) : Regarder vers le haut.
