@@ -58,6 +58,5 @@ namespace PM3D
 			loadFlags,
 			nullptr,
 			&m_Texture), 0);//DXE_FICHIERTEXTUREINTROUVABLE
-
 	}
 }

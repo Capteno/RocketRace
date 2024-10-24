@@ -275,7 +275,7 @@ protected:
 		//ListeScene.push_back(std::move(pBloc));
 
 		// =============== Skybox ===============
-		auto pSkybox = std::make_unique<CSkybox>(2.0f, 2.0f, 2.0f, pDispositif);
+		auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
 		pSkybox->SetTexture(TexturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
 		ListeScene.push_back(std::move(pSkybox));
 		
