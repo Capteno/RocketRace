@@ -5,6 +5,7 @@
 #include "Texture.h" 
 #include "sommetbloc.h" 
 
+
 namespace PM3D
 {
 	// Classe : CBloc 
@@ -14,7 +15,6 @@ namespace PM3D
 	private:
 		void InitShaders();
 		void InitEffet();
-
 		CDispositifD3D11* pDispositif = nullptr;
 		ID3D11Buffer* pVertexBuffer = nullptr;
 		ID3D11Buffer* pIndexBuffer = nullptr;
@@ -34,22 +34,14 @@ namespace PM3D
 		ID3D11ShaderResourceView* pTextureD3D;
 		ID3D11SamplerState* pSampleState;
 
-		int LatLines;
-		int LongLines;
-
-		int NumSphereVertices;
-		int NumSphereFaces;
-
-
 		CSommetBloc* sommets;
-		uint32_t* index_bloc;
-
+		uint16_t* index_bloc;
 
 	public:
-		CSkybox(CDispositifD3D11* pDispositif_);
-
+		CSkybox(const float dx, const float dy, const float dz,
+			CDispositifD3D11* pDispositif_);
+		// Destructeur 
 		virtual ~CSkybox();
-
 		virtual void Anime(float tempsEcoule);
 
 		void Draw();

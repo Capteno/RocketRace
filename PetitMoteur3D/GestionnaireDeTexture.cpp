@@ -20,6 +20,24 @@ namespace PM3D
 		assert(pTexture);
 		return pTexture;
 	}
+
+	CTexture* const CGestionnaireDeTextures::GetNewTexture2(const std::wstring&
+		filename, CDispositifD3D11* pDispositif)
+	{
+		// On vérifie si la texture est déjà dans notre liste
+		CTexture* pTexture = GetTexture(filename);
+		// Si non, on la crée
+		if (!pTexture)
+		{
+			auto texture = std::make_unique<CTexture>(filename, pDispositif, true);
+			pTexture = texture.get();
+			// Puis, il est ajouté à la scène
+			ListeTextures.push_back(std::move(texture));
+		}
+		assert(pTexture);
+		return pTexture;
+	}
+
 	CTexture* const CGestionnaireDeTextures::GetTexture(const std::wstring&
 		filename)
 	{

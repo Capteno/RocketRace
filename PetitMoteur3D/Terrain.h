@@ -18,7 +18,7 @@ namespace PM3D
 		virtual ~CTerrain();
 		virtual void Anime(float tempsEcoule);
 		void Draw();
-		void SetTexture(CTexture* pTexture);
+		void CTerrain::SetTexture(CTexture* pTexture, CTexture* pTexture_2, CTexture* pTexture_3);
 	private:
 		void CTerrain::ReadMesh();
 		void CTerrain::ReadMesh2();
@@ -38,6 +38,8 @@ namespace PM3D
 		XMMATRIX matWorld;
 
 		ID3D11ShaderResourceView* pTextureD3D;
+		ID3D11ShaderResourceView* pTextureD3D_2;
+		ID3D11ShaderResourceView* pTextureD3D_3;
 		ID3D11SamplerState* pSampleState;
 		float rotation;
 		void InitShaders();

@@ -7,6 +7,7 @@ namespace PM3D
 	{
 	public:
 		CTexture();
+		CTexture(const std::wstring& filename, CDispositifD3D11* pDispositif, bool autre);
 		CTexture(const std::wstring& filename, CDispositifD3D11* pDispositif);
 		~CTexture();
 

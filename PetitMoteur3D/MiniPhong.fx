@@ -9,6 +9,7 @@ cbuffer param
     float4 vDEcl; // la valeur diffuse de l’éclairage
     float4 vDMat; // la valeur diffuse du matériau
 }
+
 struct VS_Sortie
 {
     float4 Pos : SV_Position;

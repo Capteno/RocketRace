@@ -66,6 +66,9 @@
     <ClCompile Include="Skybox.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="Sphere.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Moteur.h">
@@ -131,6 +134,9 @@
     <ClInclude Include="Skybox.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
+    <ClInclude Include="Sphere.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">
@@ -156,6 +162,8 @@
     <FxCompile Include="VSMiniPhong.hlsl">
       <Filter>Fichiers sources</Filter>
     </FxCompile>
+    <FxCompile Include="MiniPhong2.fx" />
     <FxCompile Include="MiniPhong.fx" />
+    <FxCompile Include="MiniPhong3.fx" />
   </ItemGroup>
 </Project>

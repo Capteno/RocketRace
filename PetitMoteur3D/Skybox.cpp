@@ -1,6 +1,9 @@
 ﻿#include "stdafx.h"
 #include "Skybox.h"
 
+#include "stdafx.h" 
+#include "bloc.h" 
+#include "sommetbloc.h" 
 #include "MoteurWindows.h" 
 #include "resource.h" 
 #include "util.h" 
@@ -9,14 +12,7 @@ namespace PM3D
 {
 	struct ShadersParams
 	{
-		XMMATRIX matWorldViewProj; // la matrice totale 
-		XMMATRIX matWorld; // matrice de transformation dans le monde 
-		XMVECTOR vLumiere; // la position de la source d’éclairage (Point) 
-		XMVECTOR vCamera; // la position de la caméra 
-		XMVECTOR vAEcl; // la valeur ambiante de l’éclairage 
-		XMVECTOR vAMat; // la valeur ambiante du matériau 
-		XMVECTOR vDEcl; // la valeur diffuse de l’éclairage 
-		XMVECTOR vDMat; // la valeur diffuse du matériau 
+		XMMATRIX viewProj; // la matrice de vue-projection
 	};
 
 	CSkybox::~CSkybox()
@@ -34,97 +30,84 @@ namespace PM3D
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
 	// pDispositif: pointeur sur notre objet dispositif 
-	CSkybox::CSkybox(CDispositifD3D11* pDispositif_)
+	CSkybox::CSkybox(const float dx, const float dy, const float dz,
+		CDispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
-		LatLines = 10;
-		LongLines = 10;
+		rotation = 0.0f;
+		pTextureD3D = 0;
+		pSampleState = 0;
 
-		NumSphereVertices = ((LatLines - 2) * LongLines) + 2;
-		NumSphereFaces = ((LatLines - 3) * (LongLines) * 2) + (LongLines * 2);
-
-		float sphereYaw = 0.0f;
-		float spherePitch = 0.0f;
-
-		sommets = new CSommetBloc[NumSphereVertices];
-		index_bloc = new uint32_t[NumSphereFaces * 3];
-
-
-		XMMATRIX Rotationx;
-		XMMATRIX Rotationy;
-
-		XMVECTOR currVertPos = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
-
-		sommets[0] = CSommetBloc(XMFLOAT3(0.0f, 0.0f, 1.0f), XMFLOAT3(0.0f, 1.0f, 0.0f));
-
-		for (DWORD i = 0; i < LatLines - 2; ++i)
+		// Les points 
+		XMFLOAT3 point[8] =
 		{
-			spherePitch = (i + 1) * (3.14 / (LatLines - 1));
-			Rotationx = XMMatrixRotationX(spherePitch);
-			for (DWORD j = 0; j < LongLines; ++j)
-			{
-				sphereYaw = j * (6.28 / (LongLines));
-				Rotationy = XMMatrixRotationZ(sphereYaw);
-				currVertPos = XMVector3TransformNormal(XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), (Rotationx * Rotationy));
-				currVertPos = XMVector3Normalize(currVertPos);
-				sommets[i * LongLines + j + 1] = CSommetBloc(XMFLOAT3(XMVectorGetX(currVertPos), XMVectorGetY(currVertPos), XMVectorGetZ(currVertPos)), XMFLOAT3(1.0f, 1.0f, 1.0f));
-			}
-		}
+		XMFLOAT3(-dx / 2, dy / 2, -dz / 2),
+		XMFLOAT3(dx / 2, dy / 2, -dz / 2),
+		XMFLOAT3(dx / 2, -dy / 2, -dz / 2),
+		XMFLOAT3(-dx / 2, -dy / 2, -dz / 2),
+		XMFLOAT3(-dx / 2, dy / 2, dz / 2),
+		XMFLOAT3(-dx / 2, -dy / 2, dz / 2),
+		XMFLOAT3(dx / 2, -dy / 2, dz / 2),
+		XMFLOAT3(dx / 2, dy / 2, dz / 2)
+		};
 
-		sommets[NumSphereVertices - 1] = CSommetBloc(XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT3(0.0f, -1.0f, 0.0f));
+		// Calculer les normales 
+		XMFLOAT3 n0(0.0f, 0.0f, -1.0f); // devant 
+		XMFLOAT3 n1(0.0f, 0.0f, 1.0f); // arrière 
+		XMFLOAT3 n2(0.0f, -1.0f, 0.0f); // dessous 
+		XMFLOAT3 n3(0.0f, 1.0f, 0.0f); // dessus 
+		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
+		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
 
-
-		int k = 0;
-		for (DWORD l = 0; l < LongLines - 1; ++l)
+		CSommetBloc sommets[24] =
 		{
-			index_bloc[k] = 0;
-			index_bloc[k + 1] = l + 1;
-			index_bloc[k + 2] = l + 2;
-			k += 3;
-		}
+			// Le devant du bloc 
+			CSommetBloc(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
+			CSommetBloc(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
+			CSommetBloc(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
+			CSommetBloc(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
+			// L’arrière du bloc 
+			CSommetBloc(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
+			CSommetBloc(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
+			CSommetBloc(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
+			CSommetBloc(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
+			// Le dessous du bloc 
+			CSommetBloc(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
+			CSommetBloc(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
+			CSommetBloc(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
+			CSommetBloc(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
+			// Le dessus du bloc 
+			CSommetBloc(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
+			CSommetBloc(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
+			CSommetBloc(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
+			CSommetBloc(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
+			// La face gauche 
+			CSommetBloc(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
+			CSommetBloc(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
+			CSommetBloc(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
+			CSommetBloc(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
+			// La face droite 
+			CSommetBloc(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
+			CSommetBloc(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
+			CSommetBloc(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
+			CSommetBloc(point[2], n5, XMFLOAT2(0.0f, 1.0f))
+		};
 
-		index_bloc[k] = 0;
-		index_bloc[k + 1] = LongLines;
-		index_bloc[k + 2] = 1;
-		k += 3;
-
-		for (DWORD i = 0; i < LatLines - 3; ++i)
+		uint16_t index_bloc[36] =
 		{
-			for (DWORD j = 0; j < LongLines - 1; ++j)
-			{
-				index_bloc[k] = i * LongLines + j + 1;
-				index_bloc[k + 1] = i * LongLines + j + 2;
-				index_bloc[k + 2] = (i + 1) * LongLines + j + 1;
-
-				index_bloc[k + 3] = (i + 1) * LongLines + j + 1;
-				index_bloc[k + 4] = i * LongLines + j + 2;
-				index_bloc[k + 5] = (i + 1) * LongLines + j + 2;
-
-				k += 6; // next quad
-			}
-
-			index_bloc[k] = (i * LongLines) + LongLines;
-			index_bloc[k + 1] = (i * LongLines) + 1;
-			index_bloc[k + 2] = ((i + 1) * LongLines) + LongLines;
-
-			index_bloc[k + 3] = ((i + 1) * LongLines) + LongLines;
-			index_bloc[k + 4] = (i * LongLines) + 1;
-			index_bloc[k + 5] = ((i + 1) * LongLines) + 1;
-
-			k += 6;
-		}
-
-		for (DWORD l = 0; l < LongLines - 1; ++l)
-		{
-			index_bloc[k] = NumSphereVertices - 1;
-			index_bloc[k + 1] = (NumSphereVertices - 1) - (l + 1);
-			index_bloc[k + 2] = (NumSphereVertices - 1) - (l + 2);
-			k += 3;
-		}
-
-		index_bloc[k] = NumSphereVertices - 1;
-		index_bloc[k + 1] = (NumSphereVertices - 1) - LongLines;
-		index_bloc[k + 2] = NumSphereVertices - 2;
+			0,1,2, // devant 
+			0,2,3, // devant 
+			5,6,7, // arrière 
+			5,7,4, // arrière 
+			8,9,10, // dessous 
+			8,10,11, // dessous 
+			13,14,15, // dessus 
+			13,15,12, // dessus 
+			19,16,17, // gauche 
+			19,17,18, // gauche 
+			20,21,22, // droite 
+			20,22,23 // droite 
+		};
 
 		// Création du vertex buffer et copie des sommets 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -132,7 +115,7 @@ namespace PM3D
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = sizeof(CSommetBloc) * NumSphereVertices;
+		bd.ByteWidth = sizeof(sommets);
 		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bd.CPUAccessFlags = 0;
 
@@ -145,10 +128,9 @@ namespace PM3D
 		// Création de l’index buffer et copie des indices 
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = 3 * sizeof(uint32_t) * NumSphereFaces;
+		bd.ByteWidth = sizeof(index_bloc);
 		bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
 		bd.CPUAccessFlags = 0;
-
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = index_bloc;
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer),
@@ -222,10 +204,10 @@ namespace PM3D
 	{
 		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
 
-
 		// modifier la matrice de l’objet bloc 
 		//matWorld = XMMatrixRotationX(rotation);
-		//matWorld = XMMatrixMultiply(XMMatrixScaling(10.0, 10.0, 10.0), matWorld);
+		//matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
+
 	}
 
 	void CSkybox::Draw()
@@ -242,7 +224,7 @@ namespace PM3D
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
 		pImmediateContext->IASetInputLayout(pVertexLayout);
@@ -252,26 +234,14 @@ namespace PM3D
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
-		XMMATRIX viewProj;
 
-		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
+		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
 
 		if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
-			viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
+			sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
 		else
-			viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+			sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
 
-		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
-		sp.matWorld = XMMatrixTranspose(matWorld);
-
-		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);
-		sp.vCamera = XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f);
-		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
-		//sp.vAMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
-		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		//sp.vDMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
-		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
@@ -289,7 +259,7 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(sizeof(uint32_t)* NumSphereFaces * 3, 0, 0);
+		pImmediateContext->DrawIndexed(sizeof(uint16_t) * 36, 0, 0);
 	}
 
 	void CSkybox::InitEffet()
@@ -308,7 +278,7 @@ namespace PM3D
 		// Pour l’effet 
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"MiniPhong3.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			0);

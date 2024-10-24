@@ -18,6 +18,8 @@ namespace PM3D
 		XMVECTOR vAMat; // la valeur ambiante du matériau
 		XMVECTOR vDEcl; // la valeur diffuse de l’éclairage
 		XMVECTOR vDMat; // la valeur diffuse du matériau
+		XMVECTOR vSEcl; // la valeur spéculaire de l’éclairage
+		XMVECTOR vSMat; // la valeur spéculaire du matériau
 	};
 
 	void CTerrain::ReadMesh() {
@@ -201,7 +203,7 @@ namespace PM3D
 		// Pour l’effet
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"MiniPhong2.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			DXE_ERREURCREATION_FX);
@@ -302,10 +304,12 @@ namespace PM3D
 		sp.matWorld = XMMatrixTranspose(matWorld);
 		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);
 		sp.vCamera = XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f);
-		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
+		sp.vAEcl = XMVectorSet(0.1f, 0.1f, 0.1f, 1.0f);
 		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+		sp.vSEcl = XMVectorSet(0.5f, 0.5f, 0.5f, 1.0f);
+		sp.vSMat = XMVectorSet(0.5f, 0.5f, 0.5f, 1.0f);
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0,
 			0);
 		// Nous n’avons qu’un seul CBuffer
@@ -316,6 +320,14 @@ namespace PM3D
 		ID3DX11EffectShaderResourceVariable* variableTexture;
 		variableTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variableTexture->SetResource(pTextureD3D);
+		// Activation de la texture
+		ID3DX11EffectShaderResourceVariable* variableTexture_2;
+		variableTexture = pEffet->GetVariableByName("textureEntree_2")->AsShaderResource();
+		variableTexture->SetResource(pTextureD3D_2);
+		// Activation de la texture
+		ID3DX11EffectShaderResourceVariable* variableTexture_3;
+		variableTexture = pEffet->GetVariableByName("textureEntree_3")->AsShaderResource();
+		variableTexture->SetResource(pTextureD3D_3);
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
@@ -386,8 +398,10 @@ namespace PM3D
 			DXE_CREATION_PS);
 		pPSBlob->Release(); // On n’a plus besoin du blob
 	}
-	void CTerrain::SetTexture(CTexture* pTexture)
+	void CTerrain::SetTexture(CTexture* pTexture, CTexture* pTexture_2, CTexture* pTexture_3)
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
+		pTextureD3D_2 = pTexture_2->GetD3DTexture();
+		pTextureD3D_3 = pTexture_3->GetD3DTexture();
 	}
 }

@@ -137,7 +137,7 @@ namespace PM3D
 	}
 
 	void CDispositifD3D11::PresentSpecific() {
-		pSwapChain->Present(0, 0);
+		pSwapChain->Present(1, 0);
 	}
 
 	void CDispositifD3D11::InitDepthBuffer()

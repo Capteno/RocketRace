@@ -5,6 +5,7 @@
 #include "Bloc.h" 
 #include "CBlocEffet1.h"
 #include "Skybox.h"
+#include "Sphere.h"
 
 #include "GestionnaireDeTextures.h" 
 #include "CCamera.h" 
@@ -267,35 +268,28 @@ protected:
 
 	bool InitObjets()
 	{
-		//CBlocEffet1* pBloc;
-		//// Création d’un cube de 2 X 2 X 2 unités 
-		//// Le bloc est créé dans notre programme et sur le dispositif 
-		//pBloc = new CBlocEffet1(2, 2, 2, pDispositif);
-		//// Lui assigner une texture 
-		//pBloc -> SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
-		//// Puis, il est ajouté à la scène 
-		//ListeScene.push_back(pBloc);
 
+		// =============== CBlocEffet1 ===============
 		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
-
-		////// Lui assigner une texture 
 		//pBloc->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
-
-		////// Puis, il est ajouté à la scène
 		//ListeScene.push_back(std::move(pBloc));
 
+		// =============== Skybox ===============
+		auto pSkybox = std::make_unique<CSkybox>(2.0f, 2.0f, 2.0f, pDispositif);
+		pSkybox->SetTexture(TexturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
+		ListeScene.push_back(std::move(pSkybox));
+		
+		// =============== Terrain ===============
+		/*auto pTerrain = std::make_unique<CTerrain>(pDispositif);
+		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif),
+			TexturesManager.GetNewTexture(L"snow.dds", pDispositif),
+			TexturesManager.GetNewTexture(L"water.dds", pDispositif));
+		ListeScene.push_back(std::move(pTerrain));*/
 
-		// Le terrain est créé dans notre programme et sur le dispositif
-		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
-		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-
-		// Puis, il est ajouté à la scène
-		ListeScene.push_back(std::move(pTerrain));
-
-		/*auto pSkybox = std::make_unique<CSkybox>(pDispositif);
-		pSkybox->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-
-		ListeScene.push_back(std::move(pSkybox));	*/
+		// =============== Sphere ===============
+		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
+		pSphere->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
+		ListeScene.push_back(std::move(pSphere));*/
 
 		return true;
 	}
