@@ -275,16 +275,16 @@ protected:
 		//ListeScene.push_back(std::move(pBloc));
 
 		// =============== Skybox ===============
-		auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		pSkybox->SetTexture(TexturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
-		ListeScene.push_back(std::move(pSkybox));
+		//auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
+		//pSkybox->SetTexture(TexturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
+		//ListeScene.push_back(std::move(pSkybox));
 		
 		// =============== Terrain ===============
-		/*auto pTerrain = std::make_unique<CTerrain>(pDispositif);
+		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
 		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif),
 			TexturesManager.GetNewTexture(L"snow.dds", pDispositif),
 			TexturesManager.GetNewTexture(L"water.dds", pDispositif));
-		ListeScene.push_back(std::move(pTerrain));*/
+		ListeScene.push_back(std::move(pTerrain));
 
 		// =============== Sphere ===============
 		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
