@@ -115,8 +115,10 @@
     <ClCompile Include="GestionnaireDeTexture.cpp" />
     <ClCompile Include="Horloge.cpp" />
     <ClCompile Include="InfoDispositif.cpp" />
+    <ClCompile Include="HandleCameraWithMouse.cpp" />
     <ClCompile Include="Moteur.cpp" />
     <ClCompile Include="MoteurWindows.cpp" />
+    <ClCompile Include="MouseHandle.cpp" />
     <ClCompile Include="PetitMoteur3D.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="sommetbloc.cpp" />
@@ -139,8 +141,10 @@
     <ClInclude Include="GestionnaireDeTextures.h" />
     <ClInclude Include="Horloge.h" />
     <ClInclude Include="InfoDispositif.h" />
+    <ClInclude Include="HandleCameraWithKeyboard.h" />
     <ClInclude Include="Moteur.h" />
     <ClInclude Include="MoteurWindows.h" />
+    <ClInclude Include="HandleCameraWithMouse.h" />
     <ClInclude Include="Objet3D.h" />
     <ClInclude Include="PetitMoteur3D.h" />
     <ClInclude Include="Resource.h" />

@@ -10,6 +10,8 @@
 #include "GestionnaireDeTextures.h" 
 #include "CCamera.h" 
 #include "CDIManipulateur.h" 
+#include "HandleCameraWithKeyboard.h" 
+#include "HandleCameraWithMouse.h" 
 #include "Terrain.h"
 
 
@@ -20,15 +22,8 @@
 
 namespace PM3D
 {
-	constexpr int IMAGESPARSECONDE = 60;
+	constexpr int	 IMAGESPARSECONDE = 60;
 	constexpr double EcartTemps = 1.0 / static_cast<double>(IMAGESPARSECONDE);
-	constexpr float CAMERA_SPEED = 0.001f;
-	constexpr float DIRECTION_Y_MAX = 1.0f;
-	constexpr float DIRECTION_Y_MIN = -DIRECTION_Y_MAX;
-	//enum ECameraType {
-	//	FREE,
-	//	LEVEL
-	//};
 
 //
 //   TEMPLATE : CMoteur
@@ -62,6 +57,8 @@ protected:
 	CCamera levelCamera;
 	ECameraType currentTypeCamera = FREE;
 	CDIManipulateur GestionnaireDeSaisie; // Gestionnaire pour la saisie clavier
+	HandleCameraWithKeyboard handleCameraKeyboard;
+	HandleCameraWithMouse handleCameraMouse;
 
 public:
 	virtual void Run()
@@ -76,94 +73,17 @@ public:
 			// appeler la fonction d'animation
 			if (bBoucle)
 			{
-				// Gestion du changement de type de caméra
-				static bool isCKeyPreviouslyPressed = false;
-				if (GestionnaireDeSaisie.ToucheAppuyee(DIK_C)) {
-					if (!isCKeyPreviouslyPressed) {
-						if (currentTypeCamera == FREE) {
-							currentTypeCamera = LEVEL;
-						}
-						else {
-							currentTypeCamera = FREE;
-						}
-						isCKeyPreviouslyPressed = true;
-					}
-				}
-				else {
-					isCKeyPreviouslyPressed = false;
-				}
+				const int64_t TempsCompteurCourant = GetTimeSpecific();
+				const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
-				// Gestion du déplacement et de la direction de la free cam
-				if (currentTypeCamera == FREE) {
-					const int64_t TempsCompteurCourant = GetTimeSpecific();
-					const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
-
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP)) // Déplacement de la caméra vers l'avant
-					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(freeCamera.GetDirection()) * CAMERA_SPEED * TempsEcoule);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) // Déplacement de la caméra vers la gauche
-					{
-						XMVECTOR perpendicularVector = XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(perpendicularVector) * CAMERA_SPEED * TempsEcoule);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) // Déplacement de la caméra vers la droite
-					{
-						XMVECTOR perpendicularVector = XMVector3Cross(freeCamera.GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(perpendicularVector) * -CAMERA_SPEED * TempsEcoule);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) // Déplacement de la caméra vers l'arrière
-					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVector3Normalize(freeCamera.GetDirection()) * -CAMERA_SPEED * TempsEcoule);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_A) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Q)) // Rotation de la caméra vers la gauche
-					{
-						freeCamera.Rotate(TempsEcoule, -CAMERA_SPEED, 0.0f);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_D)) // Rotation de la caméra vers la droite
-					{
-						freeCamera.Rotate(TempsEcoule, CAMERA_SPEED, 0.0f);
-					}
-					if ((GestionnaireDeSaisie.ToucheAppuyee(DIK_W) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Z)) && XMVectorGetY(freeCamera.GetDirection()) < DIRECTION_Y_MAX) // Rotation de la caméra vers le haut
-					{
-						freeCamera.Rotate(TempsEcoule, 0.0f, -CAMERA_SPEED);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_S) && XMVectorGetY(freeCamera.GetDirection()) > DIRECTION_Y_MIN) // Rotation de la caméra vers le bas
-					{
-						freeCamera.Rotate(TempsEcoule, 0.0f, CAMERA_SPEED);
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LSHIFT)) // Déplacement de la caméra vers le haut
-					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(0.0f, CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f));
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LCONTROL)) // Déplacement de la caméra vers le bas
-					{
-						freeCamera.SetPosition(freeCamera.GetPosition() + XMVectorSet(0.0f, -CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f));
-					}
-					freeCamera.Update();
+				handleCameraKeyboard.handleChangementCamera(GestionnaireDeSaisie, &currentTypeCamera);
+				if (currentTypeCamera == FREE) { 
+					handleCameraKeyboard.handleDeplacementFreeCamera(GestionnaireDeSaisie, &freeCamera, TempsEcoule);
+					handleCameraKeyboard.handleRotationFreeCamera(GestionnaireDeSaisie, &freeCamera, TempsEcoule);
+					handleCameraMouse.handleRotationFreeCamera(GestionnaireDeSaisie, &freeCamera);
 				}
-				else {
-					const int64_t TempsCompteurCourant = GetTimeSpecific();
-					const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
+				else { handleCameraKeyboard.handleDeplacementLevelCamera(GestionnaireDeSaisie, &levelCamera, TempsEcoule); }
 
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) // Déplacement de la caméra vers la droite
-					{
-						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f, 0.0f));
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) // Déplacement de la caméra vers la gauche
-					{
-						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(-CAMERA_SPEED * TempsEcoule, 0.0f, 0.0f, 0.0f));
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP)) // Déplacement de la caméra vers la droite
-					{
-						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(0.0f, 0.0f, CAMERA_SPEED * TempsEcoule, 0.0f));
-					}
-					if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) // Déplacement de la caméra vers le bas
-					{
-						levelCamera.SetPosition(levelCamera.GetPosition() + XMVectorSet(0.0f, 0.0f, -CAMERA_SPEED * TempsEcoule, 0.0f));
-					}
-					levelCamera.Update();
-				}
 				bBoucle = Animation();
 			}
 		}
@@ -220,7 +140,6 @@ public:
 			RenderScene();
 			// Calcul du temps du prochain affichage 
 			TempsCompteurPrecedent = TempsCompteurCourant;
-
 		}
 		return true;
 	}
@@ -284,6 +203,7 @@ protected:
 		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif),
 			TexturesManager.GetNewTexture(L"snow.dds", pDispositif),
 			TexturesManager.GetNewTexture(L"water.dds", pDispositif));
+
 		ListeScene.push_back(std::move(pTerrain));
 
 		// =============== Sphere ===============
@@ -311,10 +231,7 @@ protected:
 	}
 
 	bool AnimeScene(float tempsEcoule) {
-		// Prendre en note le statut du clavier 
 		GestionnaireDeSaisie.StatutClavier();
-
-		// Prendre en note l’état de la souris 
 		GestionnaireDeSaisie.SaisirEtatSouris();
 
 		for (auto& object3D : ListeScene)

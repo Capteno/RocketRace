@@ -10,6 +10,7 @@ enum ECameraType {
 
 class CCamera
 {
+private:
 	XMVECTOR position;
 	XMVECTOR direction;
 	XMVECTOR up;
@@ -23,6 +24,12 @@ class CCamera
 		/ 1080;
 	const float planRapproche = 0.1;
 	const float planEloigne = 100.0;
+
+	const float SPEED = 0.001f; 
+	const float DIRECTION_Y_MAX = 1.0f;
+	const float DIRECTION_Y_MIN = -1.0f;
+	const float SENSIBILITY_X = 0.0001f;
+	const float SENSIBILITY_Y = 0.0001f;
 
 public :
 	CCamera() = default;
@@ -47,4 +54,9 @@ public :
 	XMMATRIX& GetMatView() { return pMatView; }
 	XMMATRIX& GetMatProj() { return pMatProj; }
 	XMMATRIX& GetMatViewProj() { return pMatViewProj; }
+	float GetSpeed() { return SPEED; }
+	float GetDirectionMax_Y() { return DIRECTION_Y_MAX ; }
+	float GetDirectionMin_Y() { return DIRECTION_Y_MIN ; }
+	float GetSensibility_X() { return SENSIBILITY_X; }
+	float GetSensibility_Y() { return SENSIBILITY_Y; }
 };
