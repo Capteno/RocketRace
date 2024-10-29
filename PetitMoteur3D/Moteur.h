@@ -215,22 +215,26 @@ protected:
 		ListeScene.push_back(std::move(pSphere));*/
 
 		using namespace physx;
-		PxRigidDynamic* vehicule = nullptr;
 
-		PxVec3 position = PxVec3(PxReal(0), PxReal(10), 0);
-		//PxTransform transform(position);
-		//vehicule = physics->createRigidDynamic(transform);
-		//PxShape* vehiculeShape = physics->createShape(PxBoxGeometry(PxVec3(VEHICULE_SIZE, VEHICULE_SIZE, VEHICULE_SIZE)), *gMaterial);
+		//static PxDefaultAllocator		gAllocator;
+		//static PxDefaultErrorCallback	gErrorCallback;
+		//static PxFoundation* gFoundation = NULL;
+		//static PxPhysics* gPhysics = NULL;
+		//static PxDefaultCpuDispatcher* gDispatcher = NULL;
+		//static PxScene* gScene = NULL;
+		//static PxMaterial* gMaterial = NULL;
+		//static PxPvd* gPvd = NULL;
 
-		//vehicule->attachShape(*vehiculeShape);
+		//PxRigidDynamic* cube = nullptr;
+		//gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
+		//gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
 
-		//// Véhicule non simulé
-		//vehicule->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC, true);
-		//vehicule->setActorFlag(PxActorFlag::eDISABLE_SIMULATION, true);
+		//PxTransform transform(PxVec3(PxReal(0), PxReal(10), PxReal(100)));
+		//cube = gPhysics->createRigidDynamic(transform);
+		//PxShape* cubeShape = gPhysics->createShape(PxBoxGeometry(PxVec3(10.0f, 10.0f, 10.0f)), *gMaterial);
+		//cube->attachShape(*cubeShape);
 
-		//vehiculeShape->release();
-		//vehicule->setName("Vehicule");
-		//gScene->addActor(*vehicule);
+		//cubeShape->release();
 
 		return true;
 	}
