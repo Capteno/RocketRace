@@ -14,3 +14,4 @@ Touche W (ou Z sur clavier AZERTY) : Regarder vers le haut.
 Touche A (ou Q sur clavier AZERTY) : Regarder vers la gauche.
 Touche D : Regarder vers la droite.
 Touche S : Regarder vers le bas.
+Maintenir clic gauche : Changer la direction.

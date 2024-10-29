@@ -202,7 +202,7 @@ protected:
 		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
 		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif),
 			TexturesManager.GetNewTexture(L"snow.dds", pDispositif),
-			TexturesManager.GetNewTexture(L"water.dds", pDispositif));
+			TexturesManager.GetNewTexture(L"water2.dds", pDispositif));
 
 		ListeScene.push_back(std::move(pTerrain));
 

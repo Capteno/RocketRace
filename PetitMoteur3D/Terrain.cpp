@@ -23,87 +23,7 @@ namespace PM3D
 	};
 
 	void CTerrain::ReadMesh() {
-		string input;
-
-		ifstream MyReadFile("heightmap1.txt");
-
-		getline(MyReadFile, input);
-
-		nPolygones = stoi(input);
-		M = sqrt(nPolygones / 2) + 1;
-		nSommets = M * M;
-
-		index_bloc = new uint32_t[3 * nPolygones];
-		sommets = new CSommetBloc[nSommets];
-
-		getline(MyReadFile, input);
-		int state = 0;
-		string s = "";
-		float buffer[6];
-		int i = 0;
-		for (auto c : input) {
-			if (c == '(') {
-				//state++;
-			}
-			else if (c == ')' || c == ';') {
-				try {
-					buffer[state] = stof(s);
-				}
-				catch (std::invalid_argument  const& ex) {
-					std::cout << "#3: " << ex.what() << '\n';
-					return;
-				}
-				;
-				s = "";
-				if (state == 5) {
-					if (i % 4 == 0)
-						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
-											, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(0.0f, 0.0f));
-					else if (i % 4 == 1)
-						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
-							, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(0.0f, 1.0f));
-					else if (i % 4 == 2)
-						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
-							, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(1.0f, 0.0f));
-					else if (i % 4 == 3)
-						sommets[i] = CSommetBloc(XMFLOAT3(buffer[0], buffer[2], buffer[1])
-							, XMFLOAT3(buffer[3], buffer[5], buffer[4]), XMFLOAT2(1.0f, 1.0f));
-
-					CSommetBloc sommet = sommets[i];
-					i++;
-				}
-				state = (state + 1) % 6;
-			}
-			else {
-				s += c;
-			}
-		}
-
-		i = 0;
-		s = "";
-		state = 0;
-		int bufferIndex[3];
-		getline(MyReadFile, input);
-		for (auto c : input) {
-			if (c == ';') {
-				int n = stoi(s);
-				bufferIndex[state] = n;
-				if (state == 2) {
-					index_bloc[i++] = static_cast<uint32_t>(bufferIndex[0]);
-					index_bloc[i++] = static_cast<uint32_t>(bufferIndex[1]);
-					index_bloc[i++] = static_cast<uint32_t>(bufferIndex[2]);
-				}
-				s = "";
-				state = (state + 1) % 3;
-			}
-			else {
-				s += c;
-			}
-		}
-	}
-
-	void CTerrain::ReadMesh2() {
-		ifstream file("output5.bin", ios::binary);
+		ifstream file("reunion.bin", ios::binary);
 
 		if (!file) {
 			cerr << "Erreur lors de l'ouverture du fichier." << endl;
@@ -153,7 +73,7 @@ namespace PM3D
 		: pDispositif(pDispositif_) // Prendre en note le dispositif
 	{
 
-		ReadMesh2();
+		ReadMesh();
 
 		pTextureD3D = 0;
 		pSampleState = 0;
