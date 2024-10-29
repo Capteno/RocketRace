@@ -14,6 +14,9 @@
 #include "HandleCameraWithMouse.h" 
 #include "Terrain.h"
 
+#include "PxPhysicsAPI.h"
+#include "../physx/snippets/snippetcommon/SnippetPrint.h"
+#include "../physx/snippets/snippetcommon/SnippetPVD.h"
 
 #include <iostream>
 #include <fstream>
@@ -210,6 +213,24 @@ protected:
 		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
 		pSphere->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
 		ListeScene.push_back(std::move(pSphere));*/
+
+		using namespace physx;
+		PxRigidDynamic* vehicule = nullptr;
+
+		PxVec3 position = PxVec3(PxReal(0), PxReal(10), 0);
+		//PxTransform transform(position);
+		//vehicule = physics->createRigidDynamic(transform);
+		//PxShape* vehiculeShape = physics->createShape(PxBoxGeometry(PxVec3(VEHICULE_SIZE, VEHICULE_SIZE, VEHICULE_SIZE)), *gMaterial);
+
+		//vehicule->attachShape(*vehiculeShape);
+
+		//// Véhicule non simulé
+		//vehicule->setRigidBodyFlag(PxRigidBodyFlag::eKINEMATIC, true);
+		//vehicule->setActorFlag(PxActorFlag::eDISABLE_SIMULATION, true);
+
+		//vehiculeShape->release();
+		//vehicule->setName("Vehicule");
+		//gScene->addActor(*vehicule);
 
 		return true;
 	}
