@@ -224,7 +224,7 @@ protected:
 		static PxMaterial* gMaterial = NULL;
 		static PxPvd* gPvd = NULL;
 		PxRigidDynamic* cube = nullptr;
-		gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
+		//gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
 		//gPvd = PxCreatePvd(*gFoundation);
 		//gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
 		//PxTransform transform(PxVec3(PxReal(0), PxReal(10), PxReal(100)));
