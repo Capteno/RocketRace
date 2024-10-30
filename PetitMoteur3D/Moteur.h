@@ -107,6 +107,8 @@ public:
 
 	virtual int Initialisations()
 	{
+		InitPhysics(true);
+
 		// Propre à la plateforme
 		InitialisationsSpecific();
 
@@ -119,8 +121,6 @@ public:
 		// * Initialisation des paramètres de l'animation et 
 		//   préparation de la première image
 		InitAnimation();
-
-		InitPhysics(true);
 
 		return 0;
 	}
@@ -179,7 +179,8 @@ protected:
 	{	
 		TempsSuivant = GetTimeSpecific();
 		TempsCompteurPrecedent = TempsSuivant;
-		// première Image 
+		//StepPhysics(true);
+		// première Image
 		RenderScene();
 		return true;
 	}
@@ -205,7 +206,6 @@ protected:
 
 	bool InitObjets()
 	{
-
 		// =============== CBlocEffet1 ===============
 		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
 		//pBloc->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
@@ -228,6 +228,17 @@ protected:
 		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
 		pSphere->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
 		ListeScene.push_back(std::move(pSphere));*/
+
+		// ============== PhysX =================
+		PxRigidDynamic* pCube = nullptr;
+		PxTransform transform(PxVec3(PxReal(0), PxReal(10), PxReal(100)));
+		pCube = pxPhysics->createRigidDynamic(transform);
+		PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(10.0f, 10.0f, 10.0f)), *pxMaterial);
+		pCube->attachShape(*pCubeShape);
+		pCubeShape->release();
+		pxScene->addActor(*pCube);
+
+		// ListeScene.push_back(std::move(pCube));
 
 		return true;
 	}
@@ -258,19 +269,28 @@ protected:
 			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 		}
 		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
+	}
 
-		//PxRigidStatic* groundPlane = PxCreatePlane(*gPhysics, PxPlane(0, 1, 0, 0), *gMaterial);
+	void StepPhysics(bool /*interactive*/)
+	{
+		pxScene->simulate(1.0f / 60.0f); // 60 FPS
+		pxScene->fetchResults(true);
+	}
 
-		//// Crée un filtre de collision pour le plan
-		//PxShape* planeShape;
-		//groundPlane->getShapes(&planeShape, 1); // Récupère la forme du plan
+	void CleanupPhysics(bool /*interactive*/)
+	{
+		PX_RELEASE(pxScene);
+		PX_RELEASE(pxDispatcher);
+		PX_RELEASE(pxPhysics);
+		if (pxPvd)
+		{
+			PxPvdTransport* transport = pxPvd->getTransport();
+			PX_RELEASE(pxPvd);
+			PX_RELEASE(transport);
+		}
+		PX_RELEASE(pxFoundation);
 
-		//PxFilterData planeFilterData;
-		//planeFilterData.word0 = STypeObject::ePlan; // Assigner le filtre avec word0 = ePlan
-		//planeShape->setSimulationFilterData(planeFilterData);
-
-		//// Ajoute le plan à la scène
-		//gScene->addActor(*groundPlane);
+		printf("RocketRace done.\n");
 	}
 
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
@@ -310,6 +330,8 @@ protected:
 			delete pDispositif;
 			pDispositif = nullptr;
 		}
+
+		CleanupPhysics(true);
 	}
 
 	// Spécifiques - Doivent être implantés
