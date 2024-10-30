@@ -78,7 +78,7 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
-      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.mt\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.mt\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.mt\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.mt\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.mt\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;C:\Users\desf2987\OneDrive - USherbrooke\Documents\Infographie\PetitMoteur3D\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
@@ -114,9 +114,6 @@
     <ClCompile Include="DDSTextureLoader11.cpp" />
     <ClCompile Include="DispositifD3D11.cpp" />
     <ClCompile Include="GestionnaireDeTexture.cpp" />
-    <ClCompile Include="glew.c">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
-    </ClCompile>
     <ClCompile Include="Horloge.cpp" />
     <ClCompile Include="InfoDispositif.cpp" />
     <ClCompile Include="HandleCameraWithMouse.cpp" />

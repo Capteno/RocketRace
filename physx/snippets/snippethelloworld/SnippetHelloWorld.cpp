@@ -34,11 +34,10 @@
 // ****************************************************************************
 
 #include <ctype.h>
-#include <iostream>
 #include "PxPhysicsAPI.h"
 #include "../snippetcommon/SnippetPrint.h"
 #include "../snippetcommon/SnippetPVD.h"
-#include "../../../Devoir1/Devoir1/D2ContactModif.h"
+#include "../snippetutils/SnippetUtils.h"
 
 using namespace physx;
 
@@ -52,63 +51,32 @@ static PxMaterial*				gMaterial	= NULL;
 static PxPvd*					gPvd        = NULL;
 
 static PxReal stackZ = 10.0f;
-static int indiceSphere = 1;
-static int nbRotationSphere = -1;
-
-PxFilterFlags MyFilterShader(
-	PxFilterObjectAttributes attributes0, PxFilterData filterData0,
-	PxFilterObjectAttributes attributes1, PxFilterData filterData1,
-	PxPairFlags& pairFlags, const void* constantBlock, PxU32 constantBlockSize)
-{
-	pairFlags = PxPairFlag::eCONTACT_DEFAULT;
-
-	switch (filterData1.word0) {
-
-		case 2:
-			return PxFilterFlag::eSUPPRESS;
-			break;
-
-		case 3:
-			pairFlags |= PxPairFlag::eMODIFY_CONTACTS;
-			break;
-
-		case 4:
-			pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT;
-			pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND;
-			break;
-
-		default:
-			break;
-	}
-
-	return PxFilterFlag::eDEFAULT;
-}
 
 static PxRigidDynamic* createDynamic(const PxTransform& t, const PxGeometry& geometry, const PxVec3& velocity=PxVec3(0))
 {
 	PxRigidDynamic* dynamic = PxCreateDynamic(*gPhysics, t, geometry, *gMaterial, 10.0f);
 	dynamic->setAngularDamping(0.5f);
 	dynamic->setLinearVelocity(velocity);
-
 	gScene->addActor(*dynamic);
-
 	return dynamic;
 }
 
-static void createStack(const PxTransform& t, PxReal halfExtentX, PxReal halfExtentY, PxReal halfExtentZ)
+static void createStack(const PxTransform& t, PxU32 size, PxReal halfExtent)
 {
-	PxShape* shape = gPhysics->createShape(PxBoxGeometry(halfExtentX, halfExtentY, halfExtentZ), *gMaterial);
-
-	PxTransform localTm(PxVec3(PxReal(0) - PxReal(0), PxReal(0), 0));
-	PxRigidStatic* body = gPhysics->createRigidStatic(t.transform(localTm));
-	body->attachShape(*shape);
-
-	//PxRigidBodyExt::updateMassAndInertia(*body, 10.0f);
-	gScene->addActor(*body);
-
+	PxShape* shape = gPhysics->createShape(PxBoxGeometry(halfExtent, halfExtent, halfExtent), *gMaterial);
+	for(PxU32 i=0; i<size;i++)
+	{
+		for(PxU32 j=0;j<size-i;j++)
+		{
+			PxTransform localTm(PxVec3(PxReal(j*2) - PxReal(size-i), PxReal(i*2+1), 0) * halfExtent);
+			PxRigidDynamic* body = gPhysics->createRigidDynamic(t.transform(localTm));
+			body->attachShape(*shape);
+			PxRigidBodyExt::updateMassAndInertia(*body, 10.0f);
+			gScene->addActor(*body);
+		}
+	}
 	shape->release();
 }
-
 
 void initPhysics(bool interactive)
 {
@@ -121,11 +89,10 @@ void initPhysics(bool interactive)
 	gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
 
 	PxSceneDesc sceneDesc(gPhysics->getTolerancesScale());
-	sceneDesc.gravity = PxVec3(0.0f, 0.0f, 0.0f);
+	sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);
 	gDispatcher = PxDefaultCpuDispatcherCreate(2);
 	sceneDesc.cpuDispatcher	= gDispatcher;
-	sceneDesc.filterShader	= MyFilterShader;
-
+	sceneDesc.filterShader	= PxDefaultSimulationFilterShader;
 	gScene = gPhysics->createScene(sceneDesc);
 
 	PxPvdSceneClient* pvdClient = gScene->getScenePvdClient();
@@ -140,35 +107,17 @@ void initPhysics(bool interactive)
 	PxRigidStatic* groundPlane = PxCreatePlane(*gPhysics, PxPlane(0,1,0,0), *gMaterial);
 	gScene->addActor(*groundPlane);
 
-	createStack(PxTransform(PxVec3(-20, 50, -20)), 25.0f, 50.0f, 2.0f);
+	for(PxU32 i=0;i<5;i++)
+		createStack(PxTransform(PxVec3(0,0,stackZ-=10.0f)), 10, 2.0f);
 
 	if(!interactive)
 		createDynamic(PxTransform(PxVec3(0,40,100)), PxSphereGeometry(10), PxVec3(0,-50,-100));
-
-	PxContactModifyCallback* contactModifyCallback = new D2ContactModif();
-	gScene->setContactModifyCallback(contactModifyCallback);
-
-	PxSimulationEventCallback* eventCallBack = new D2ContactModif();
-	gScene->setSimulationEventCallback(eventCallBack);
 }
 
 void stepPhysics(bool /*interactive*/)
 {
 	gScene->simulate(1.0f/60.0f);
 	gScene->fetchResults(true);
-
-	if (D2ContactModif::hasSlowedDown) {
-		int nbActor = 4 + (4 * nbRotationSphere);
-		int indiceSphereRalentie = 3 + (4 * nbRotationSphere);
-
-		std::vector<PxActor*> actors(nbActor);
-		PxU32 numActors = gScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, actors.data(), nbActor, 0);
-
-		PxRigidDynamic* sphere = static_cast<PxRigidDynamic*>(actors[indiceSphereRalentie]);
-		sphere->setLinearVelocity(sphere->getLinearVelocity()*0.5f);
-
-		D2ContactModif::hasSlowedDown = false;
-	}
 }
 	
 void cleanupPhysics(bool /*interactive*/)
@@ -191,24 +140,8 @@ void keyPress(unsigned char key, const PxTransform& camera)
 {
 	switch(toupper(key))
 	{
-	case 'B':
-		createStack(PxTransform(PxVec3(0,0,stackZ-=10.0f)), 2.0f, 10.0f, 5.0f);
-		break;
-
-	case ' ':	
-
-		PxRigidDynamic* ball = createDynamic(PxTransform(PxVec3(-20, 40, 20)), PxSphereGeometry(3.0f), PxVec3(0, 0, -100));
-
-		PxShape* ballShape;
-		ball->getShapes(&ballShape, 1);
-		ballShape->setSimulationFilterData(PxFilterData(indiceSphere, 0, 0, 0));
-
-		if (indiceSphere == 4)
-			nbRotationSphere++;
-
-		indiceSphere = (indiceSphere % 4) + 1;
-
-		break;
+	case 'B':	createStack(PxTransform(PxVec3(0,0,stackZ-=10.0f)), 10, 2.0f);						break;
+	case ' ':	createDynamic(camera, PxSphereGeometry(3.0f), camera.rotate(PxVec3(0,0,-1))*200);	break;
 	}
 }
 

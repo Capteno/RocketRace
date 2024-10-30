@@ -215,25 +215,22 @@ protected:
 		ListeScene.push_back(std::move(pSphere));*/
 
 		using namespace physx;
-
-		//static PxDefaultAllocator		gAllocator;
-		//static PxDefaultErrorCallback	gErrorCallback;
-		//static PxFoundation* gFoundation = NULL;
-		//static PxPhysics* gPhysics = NULL;
-		//static PxDefaultCpuDispatcher* gDispatcher = NULL;
-		//static PxScene* gScene = NULL;
-		//static PxMaterial* gMaterial = NULL;
-		//static PxPvd* gPvd = NULL;
-
-		//PxRigidDynamic* cube = nullptr;
+		static PxDefaultAllocator		gAllocator;
+		static PxDefaultErrorCallback	gErrorCallback;
+		static PxFoundation* gFoundation = NULL;
+		static PxPhysics* gPhysics = NULL;
+		static PxDefaultCpuDispatcher* gDispatcher = NULL;
+		static PxScene* gScene = NULL;
+		static PxMaterial* gMaterial = NULL;
+		static PxPvd* gPvd = NULL;
+		PxRigidDynamic* cube = nullptr;
+		gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
+		//gPvd = PxCreatePvd(*gFoundation);
 		//gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
-		//gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
-
 		//PxTransform transform(PxVec3(PxReal(0), PxReal(10), PxReal(100)));
 		//cube = gPhysics->createRigidDynamic(transform);
 		//PxShape* cubeShape = gPhysics->createShape(PxBoxGeometry(PxVec3(10.0f, 10.0f, 10.0f)), *gMaterial);
 		//cube->attachShape(*cubeShape);
-
 		//cubeShape->release();
 
 		return true;

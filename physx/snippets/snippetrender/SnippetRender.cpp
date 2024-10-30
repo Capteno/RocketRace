@@ -28,6 +28,8 @@
 
 #include "foundation/PxPreprocessor.h"
 
+#define USE_CUDA_INTEROP (!PX_PUBLIC_RELEASE)
+
 #if (PX_SUPPORT_GPU_PHYSX && USE_CUDA_INTEROP)
 #if PX_LINUX && PX_CLANG
 #pragma clang diagnostic push
