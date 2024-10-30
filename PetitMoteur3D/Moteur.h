@@ -23,6 +23,8 @@
 #include <vector>
 #include <memory>
 
+using namespace physx;
+
 namespace PM3D
 {
 	constexpr int	 IMAGESPARSECONDE = 60;
@@ -43,6 +45,17 @@ namespace PM3D
 //
 template <class T, class TClasseDispositif> class CMoteur : public CSingleton<T>
 {
+
+public: // A modifier surement 
+	inline static PxDefaultAllocator		pxAllocator;
+	inline static PxDefaultErrorCallback	pxErrorCallback;
+	inline static PxFoundation*				pxFoundation = NULL;
+	inline static PxPhysics*				pxPhysics = NULL;
+	inline static PxDefaultCpuDispatcher*	pxDispatcher = NULL;
+	inline static PxScene*					pxScene = NULL;
+	inline static PxMaterial*				pxMaterial = NULL;
+	inline static PxPvd*					pxPvd = NULL;
+
 protected:
 	// Variables pour le temps de l’animation 
 	int64_t TempsSuivant = 0;
@@ -106,6 +119,8 @@ public:
 		// * Initialisation des paramètres de l'animation et 
 		//   préparation de la première image
 		InitAnimation();
+
+		InitPhysics(true);
 
 		return 0;
 	}
@@ -214,28 +229,49 @@ protected:
 		pSphere->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
 		ListeScene.push_back(std::move(pSphere));*/
 
-		using namespace physx;
-		static PxDefaultAllocator		gAllocator;
-		static PxDefaultErrorCallback	gErrorCallback;
-		static PxFoundation* gFoundation = NULL;
-		static PxPhysics* gPhysics = NULL;
-		static PxDefaultCpuDispatcher* gDispatcher = NULL;
-		static PxScene* gScene = NULL;
-		static PxMaterial* gMaterial = NULL;
-		static PxPvd* gPvd = NULL;
-		PxRigidDynamic* cube = nullptr;
-		//gFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, gAllocator, gErrorCallback);
-		//gPvd = PxCreatePvd(*gFoundation);
-		//gPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *gFoundation, PxTolerancesScale(), true, gPvd);
-		//PxTransform transform(PxVec3(PxReal(0), PxReal(10), PxReal(100)));
-		//cube = gPhysics->createRigidDynamic(transform);
-		//PxShape* cubeShape = gPhysics->createShape(PxBoxGeometry(PxVec3(10.0f, 10.0f, 10.0f)), *gMaterial);
-		//cube->attachShape(*cubeShape);
-		//cubeShape->release();
-
 		return true;
 	}
 
+	void InitPhysics(bool interactive)
+	{
+		pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
+
+		pxPvd = PxCreatePvd(*pxFoundation);
+		PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate(PVD_HOST, 5425, 10);
+		pxPvd->connect(*transport, PxPvdInstrumentationFlag::eALL);
+		pxPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *pxFoundation, PxTolerancesScale(), true, pxPvd);
+
+		PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
+		sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);
+		pxDispatcher = PxDefaultCpuDispatcherCreate(2);
+		sceneDesc.cpuDispatcher = pxDispatcher;
+		sceneDesc.filterShader = PxDefaultSimulationFilterShader;
+		//sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
+		//sceneDesc.simulationEventCallback = myCallback;
+		pxScene = pxPhysics->createScene(sceneDesc);
+
+		PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();
+		if (pvdClient)
+		{
+			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONSTRAINTS, true);
+			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
+			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
+		}
+		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
+
+		//PxRigidStatic* groundPlane = PxCreatePlane(*gPhysics, PxPlane(0, 1, 0, 0), *gMaterial);
+
+		//// Crée un filtre de collision pour le plan
+		//PxShape* planeShape;
+		//groundPlane->getShapes(&planeShape, 1); // Récupère la forme du plan
+
+		//PxFilterData planeFilterData;
+		//planeFilterData.word0 = STypeObject::ePlan; // Assigner le filtre avec word0 = ePlan
+		//planeShape->setSimulationFilterData(planeFilterData);
+
+		//// Ajoute le plan à la scène
+		//gScene->addActor(*groundPlane);
+	}
 
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
 	virtual bool RenderScene()
