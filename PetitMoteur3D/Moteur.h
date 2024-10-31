@@ -231,7 +231,7 @@ protected:
 
 		// ============== PhysX =================
 		PxRigidDynamic* pCube = nullptr;
-		PxTransform transform(PxVec3(PxReal(0), PxReal(10), PxReal(100)));
+		PxTransform const transform(PxVec3(0.0f, 10.0f, 100.0f));
 		pCube = pxPhysics->createRigidDynamic(transform);
 		PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(10.0f, 10.0f, 10.0f)), *pxMaterial);
 		pCube->attachShape(*pCubeShape);

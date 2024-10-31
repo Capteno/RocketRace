@@ -111,8 +111,12 @@
     <ClCompile Include="CBlocEffet1.cpp" />
     <ClCompile Include="CCamera.cpp" />
     <ClCompile Include="CDIManipulateur.cpp" />
+    <ClCompile Include="ObjectWithMesh.cpp" />
+    <ClCompile Include="ObjectWithPhysx.cpp" />
+    <ClCompile Include="ObjectWithPhysxMesh.cpp" />
     <ClCompile Include="DDSTextureLoader11.cpp" />
     <ClCompile Include="DispositifD3D11.cpp" />
+    <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GestionnaireDeTexture.cpp" />
     <ClCompile Include="Horloge.cpp" />
     <ClCompile Include="InfoDispositif.cpp" />
@@ -136,9 +140,13 @@
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="CCamera.h" />
     <ClInclude Include="CDIManipulateur.h" />
+    <ClInclude Include="ObjectWithMesh.h" />
+    <ClInclude Include="ObjectWithPhysx.h" />
+    <ClInclude Include="ObjectWithPhysxMesh.h" />
     <ClInclude Include="DDSTextureLoader11.h" />
     <ClInclude Include="Dispositif.h" />
     <ClInclude Include="DispositifD3D11.h" />
+    <ClInclude Include="GameObject.h" />
     <ClInclude Include="GestionnaireDeTextures.h" />
     <ClInclude Include="Horloge.h" />
     <ClInclude Include="InfoDispositif.h" />
