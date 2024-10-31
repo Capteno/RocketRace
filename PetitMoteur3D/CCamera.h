@@ -23,7 +23,7 @@ private:
 	float ratioDAspect = 1920
 		/ 1080;
 	const float planRapproche = 0.1;
-	const float planEloigne = 100.0;
+	const float planEloigne = 10000.0;
 
 	const float SPEED = 0.001f; 
 	const float DIRECTION_Y_MAX = 1.0f;

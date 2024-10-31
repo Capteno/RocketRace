@@ -1,2 +1,2 @@
 #include "stdafx.h"
-#include "CollideMesh.h"
+#include "ObjectWithPhysxMesh.h"

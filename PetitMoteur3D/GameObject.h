@@ -1,9 +1,13 @@
 #pragma once
 
 #include "PxPhysicsAPI.h"
+
 #include "Objet3D.h"
+#include "DispositifD3D11.h"
+#include "CBlocEffet1.h"
 
 #include <vector>
+#include <memory>
 
 using namespace PM3D;
 using namespace physx;
@@ -11,14 +15,10 @@ using namespace physx;
 class GameObject
 {
 protected:
-	std::vector<float> position;
-	std::vector<float> rotation;
-	std::vector<float> scale;
+	PxTransform transform;
+	//std::vector<float> scale;
 
 public:
-	GameObject();
-	~GameObject();
-
 	virtual void Update() = 0;
 };
 

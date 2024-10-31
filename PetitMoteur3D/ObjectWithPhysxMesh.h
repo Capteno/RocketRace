@@ -4,10 +4,30 @@
 
 class ObjectWithPhysxMesh : public GameObject
 {
-	CObjet3D* mesh;
+public: // A changer
+
+	std::unique_ptr<CObjet3D> mesh;
 	PxRigidBody* rigidBody;
 
-public:
-	virtual void Update();
-};
+	ObjectWithPhysxMesh() { rigidBody = nullptr; mesh = nullptr; };
+	ObjectWithPhysxMesh(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene, CDispositifD3D11* pDispositif) {
 
+		// Init GameObject
+		transform.p = _transform.p;
+		transform.q = _transform.q;
+
+		// Init Objet physx
+		PxRigidDynamic* pCube = nullptr;
+		pCube = pxPhysics->createRigidDynamic(transform);
+		PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(size, size, size)), *pxMaterial);
+		pCube->attachShape(*pCubeShape);
+		pCubeShape->release();
+		pxScene->addActor(*pCube);
+		rigidBody = pCube;
+
+		// Init mesh
+		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(size, size, size, pDispositif);
+		mesh = std::move(pBloc);
+	}
+	virtual void Update() {};
+};

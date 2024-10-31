@@ -14,6 +14,10 @@
 #include "HandleCameraWithMouse.h" 
 #include "Terrain.h"
 
+#include "ObjectWithMesh.h"
+#include "ObjectWithPhysxMesh.h"
+#include "ObjectWithPhysx.h"
+
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
 #include "../physx/snippets/snippetcommon/SnippetPVD.h"
@@ -194,7 +198,7 @@ protected:
 		const float largeur = static_cast<float>(pDispositif->GetLargeurClient());
 		const float hauteur = static_cast<float>(pDispositif->GetHauteurClient());
 		// Initialisation des caméras ( free & level )
-		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
+		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -100.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
 						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FREE);
 		levelCamera.Init(XMVectorSet(0.0f, 15.0f, 0.0f, 1.0f),
@@ -230,15 +234,12 @@ protected:
 		ListeScene.push_back(std::move(pSphere));*/
 
 		// ============== PhysX =================
-		PxRigidDynamic* pCube = nullptr;
 		PxTransform const transform(PxVec3(0.0f, 10.0f, 100.0f));
-		pCube = pxPhysics->createRigidDynamic(transform);
-		PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(10.0f, 10.0f, 10.0f)), *pxMaterial);
-		pCube->attachShape(*pCubeShape);
-		pCubeShape->release();
-		pxScene->addActor(*pCube);
-
-		// ListeScene.push_back(std::move(pCube));
+		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(10.0f, transform, pxPhysics, pxMaterial, pxScene, pDispositif);
+		ListeScene.push_back(std::move(pCubeTest->mesh));
+		//ObjectWithPhysx* pCubeTest2 = new ObjectWithPhysx(10.0f, transform, pxPhysics, pxMaterial, pxScene);
+		//ObjectWithMesh* pCubeTest3 = new ObjectWithMesh(10.0f, transform, pDispositif);
+		//ListeScene.push_back(std::move(pCubeTest3->mesh));
 
 		return true;
 	}
