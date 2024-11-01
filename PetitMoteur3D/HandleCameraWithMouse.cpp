@@ -1,93 +1,26 @@
 #include "stdafx.h"
-#include "HandleCameraWithKeyboard.h"
+#include "HandleCameraWithMouse.h"
 
-bool HandleCameraWithKeyboard::isCKeyPreviouslyPressed = false;
+void HandleCameraWithMouse::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera) {
 
-void HandleCameraWithKeyboard::handleChangementCamera(CDIManipulateur& GestionnaireDeSaisie,  ECameraType* currentTypeCamera) {
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_C)) {
-		if (!isCKeyPreviouslyPressed) {
-			*currentTypeCamera = (*currentTypeCamera == FREE) ? LEVEL : FREE;
-			isCKeyPreviouslyPressed = true;
-		}
-	}
-	else {
-		isCKeyPreviouslyPressed = false;
-	}
-}
+	if ((GestionnaireDeSaisie.EtatSouris().rgbButtons[0] & 0x80)) {
+		float dx = static_cast<float>(GestionnaireDeSaisie.EtatSouris().lX) * camera->GetSensibility_X();
+		float dy = static_cast<float>(GestionnaireDeSaisie.EtatSouris().lY) * camera->GetSensibility_Y();
 
-void HandleCameraWithKeyboard::handleDeplacementFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
+		const float sensitivity = XM_PI * 0.5f / 180.0f;
 
-	XMVECTOR position = camera->GetPosition();
-	XMVECTOR direction = camera->GetDirection();
-	float speed = camera->GetSpeed() * TempsEcoule;
+		// Rotation autour de l'axe Y (gauche-droite)
+		XMVECTOR rotationAxisY = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+		XMVECTOR quaternionY = XMQuaternionRotationAxis(rotationAxisY, sensitivity * dx);
+		camera->SetDirection(XMVector3Rotate(camera->GetDirection(), quaternionY));
 
-	// Déplacements de la caméra en fonction des touches directionnelles
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP)) {
-		position += XMVector3Normalize(direction) * speed; // Avancer
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) {
-		position -= XMVector3Normalize(direction) * speed; // Reculer
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) {
-		XMVECTOR left = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-		position += XMVector3Normalize(left) * speed; // Gauche
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) {
-		XMVECTOR right = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-		position -= XMVector3Normalize(right) * speed; // Droite
-	}
-	// Déplacement vertical
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LSHIFT)) {
-		position += XMVectorSet(0.0f, speed, 0.0f, 0.0f); // Vers le haut
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LCONTROL)) {
-		position -= XMVectorSet(0.0f, speed, 0.0f, 0.0f); // Vers le bas
-	}
+		// Rotation autour de l'axe X (haut-bas) avec la normale
+		XMVECTOR viewY = XMVector3Cross(camera->GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+		XMVECTOR quaternionX = XMQuaternionRotationAxis(-viewY, sensitivity * dy);
+		camera->SetDirection(XMVector3Rotate(camera->GetDirection(), quaternionX));
 
-	camera->SetPosition(position);
-	camera->Update();
-}
-
-void HandleCameraWithKeyboard::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
-
-	const float yawSpeed = camera->GetSpeed() * 75 * TempsEcoule;
-	const float pitchSpeed = camera->GetSpeed() * 75 * TempsEcoule;
-
-	// Rotation de la caméra avec les touches de direction
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_A) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Q)) {
-		camera->Rotate(TempsEcoule, -yawSpeed, 0.0f); // Rotation gauche
+		// Normaliser la direction pour éviter les erreurs numériques
+		camera->SetDirection(XMVector3Normalize(camera->GetDirection()));
 	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_D)) {
-		camera->Rotate(TempsEcoule, yawSpeed, 0.0f); // Rotation droite
-	}
-	if ((GestionnaireDeSaisie.ToucheAppuyee(DIK_W) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Z)) && XMVectorGetY(camera->GetDirection()) < camera->GetDirectionMax_Y()) {
-		camera->Rotate(TempsEcoule, 0.0f, -pitchSpeed); // Rotation haut
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_S) && XMVectorGetY(camera->GetDirection()) > camera->GetDirectionMin_Y()) {
-		camera->Rotate(TempsEcoule, 0.0f, pitchSpeed); // Rotation bas
-	}
-
-	camera->Update();
-}
-
-void HandleCameraWithKeyboard::handleDeplacementLevelCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
-	XMVECTOR position = camera->GetPosition();
-	const float speed = camera->GetSpeed() * TempsEcoule;
-
-	// Déplacement uniquement sur les axes X et Z (plan horizontal)
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_RIGHT)) {
-		position += XMVectorSet(speed, 0.0f, 0.0f, 0.0f); // Droite
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_LEFT)) {
-		position -= XMVectorSet(speed, 0.0f, 0.0f, 0.0f); // Gauche
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_UP)) {
-		position += XMVectorSet(0.0f, 0.0f, speed, 0.0f); // Avant
-	}
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_DOWN)) {
-		position -= XMVectorSet(0.0f, 0.0f, speed, 0.0f); // Arrière
-	}
-
-	camera->SetPosition(position);
 	camera->Update();
 }

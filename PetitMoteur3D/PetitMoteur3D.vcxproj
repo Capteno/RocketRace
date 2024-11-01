@@ -120,10 +120,10 @@
     <ClCompile Include="GestionnaireDeTexture.cpp" />
     <ClCompile Include="Horloge.cpp" />
     <ClCompile Include="InfoDispositif.cpp" />
-    <ClCompile Include="HandleCameraWithMouse.cpp" />
+    <ClCompile Include="HandleCameraWithKeyboard.cpp" />
     <ClCompile Include="Moteur.cpp" />
     <ClCompile Include="MoteurWindows.cpp" />
-    <ClCompile Include="MouseHandle.cpp" />
+    <ClCompile Include="HandleCameraWithMouse.cpp" />
     <ClCompile Include="PetitMoteur3D.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="sommetbloc.cpp" />

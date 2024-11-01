@@ -4,20 +4,15 @@
 
 class ObjectWithMesh : public GameObject
 {
-public:
+private:
 	std::unique_ptr<CObjet3D> mesh;
 
-	ObjectWithMesh() { mesh = nullptr; }
-	ObjectWithMesh(float size, PxTransform _transform, CDispositifD3D11* pDispositif) {
+public:
+	ObjectWithMesh();
+	ObjectWithMesh(float size, PxTransform _transform, CDispositifD3D11* pDispositif);
 
-		// Init GameObject
-		transform.p = _transform.p;
-		transform.q = _transform.q;
-
-		// Init mesh
-		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(size, size, size, pDispositif);
-		mesh = std::move(pBloc);
-	}
+	CObjet3D* GetMesh() { return mesh.get(); }
+	void SetMesh(std::unique_ptr<CObjet3D> _mesh) { mesh = std::move(_mesh); }
 
 	virtual void Update() {};
 };

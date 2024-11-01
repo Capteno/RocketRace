@@ -4,26 +4,15 @@
 
 class ObjectWithPhysx : public GameObject
 {
-public:
+private:
 	PxRigidBody* rigidBody;
 
-	ObjectWithPhysx() { rigidBody = nullptr; }
-	ObjectWithPhysx(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene) {
+public:
+	ObjectWithPhysx();
+	ObjectWithPhysx(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene);
 
-		// Init GameObject
-		transform.p = _transform.p;
-		transform.q = _transform.q;
-
-		// Init Objet physx
-		PxRigidDynamic* pCube = nullptr;
-		pCube = pxPhysics->createRigidDynamic(transform);
-		PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(size, size, size)), *pxMaterial);
-		pCube->attachShape(*pCubeShape);
-		pCubeShape->release();
-		pxScene->addActor(*pCube);
-		rigidBody = pCube;
-	}
+	PxRigidBody* GetRigidBody() { return rigidBody; }
+	void SetRigidBody(PxRigidBody* _rigidBody) { rigidBody = _rigidBody; }
 
 	virtual void Update() {};
 };
-
