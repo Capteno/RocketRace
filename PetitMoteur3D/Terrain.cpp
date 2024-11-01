@@ -184,7 +184,7 @@ namespace PM3D
 
 		matWorld = XMMatrixRotationY(rotation);
 		matWorld = XMMatrixMultiply(XMMatrixTranslation(-maxIJ*scaleIJ*scaleXYZ/2, -3.0, -maxIJ * scaleIJ * scaleXYZ / 2), matWorld);
-		matWorld = XMMatrixMultiply(XMMatrixScaling(scaleXYZ, 2*scaleXYZ, scaleXYZ), matWorld);
+		matWorld = XMMatrixMultiply(XMMatrixScaling(100, 250, 100), matWorld);
 		
 
 	}
@@ -222,7 +222,7 @@ namespace PM3D
 			
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
-		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);
+		sp.vLumiere = XMVectorSet(-1000.0f, 1000.0f, -1000.0f, 1.0f);
 		sp.vCamera = XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f);
 		sp.vAEcl = XMVectorSet(0.1f, 0.1f, 0.1f, 1.0f);
 		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);

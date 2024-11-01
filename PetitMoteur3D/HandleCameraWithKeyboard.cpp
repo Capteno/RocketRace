@@ -50,8 +50,8 @@ void HandleCameraWithKeyboard::handleDeplacementFreeCamera(CDIManipulateur& Gest
 
 void HandleCameraWithKeyboard::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
 
-	const float yawSpeed = camera->GetSpeed() * 75 * TempsEcoule;
-	const float pitchSpeed = camera->GetSpeed() * 75 * TempsEcoule;
+	const float yawSpeed = camera->GetSpeed() *  TempsEcoule;
+	const float pitchSpeed = camera->GetSpeed() * TempsEcoule;
 
 	// Rotation de la caméra avec les touches de direction
 	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_A) || GestionnaireDeSaisie.ToucheAppuyee(DIK_Q)) {

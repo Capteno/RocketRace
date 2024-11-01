@@ -191,7 +191,7 @@ protected:
 		const float largeur = static_cast<float>(pDispositif->GetLargeurClient());
 		const float hauteur = static_cast<float>(pDispositif->GetHauteurClient());
 		// Initialisation des caméras ( free & level )
-		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -100.0f, 1.0f),
+		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
 						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FREE);
 		levelCamera.Init(XMVectorSet(0.0f, 15.0f, 0.0f, 1.0f),
@@ -261,6 +261,10 @@ protected:
 		for (auto& gameObject : gameObjects)
 		{
 			gameObject->Update();
+		}
+		for (auto& object3D : ListeScene)
+		{
+			object3D->Anime(tempsEcoule);
 		}
 		return true;
 	}

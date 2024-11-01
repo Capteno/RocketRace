@@ -25,7 +25,7 @@ private:
 	const float planRapproche = 0.1;
 	const float planEloigne = 10000.0;
 
-	const float SPEED = 0.001f; 
+	const float SPEED = 0.1f; 
 	const float DIRECTION_Y_MAX = 1.0f;
 	const float DIRECTION_Y_MIN = -1.0f;
 	const float SENSIBILITY_X = 0.0001f;
