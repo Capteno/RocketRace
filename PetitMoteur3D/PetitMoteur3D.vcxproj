@@ -79,7 +79,7 @@
       </DataExecutionPrevention>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
       <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;C:\Users\desf2987\OneDrive - USherbrooke\Documents\Infographie\PetitMoteur3D\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
       <ShaderType>Effect</ShaderType>
@@ -103,7 +103,7 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;effects11d.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>"C:\Users\desf2987\OneDrive - USherbrooke\Documents\Infographie\PetitMoteur3D\x64\Debug\";%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>

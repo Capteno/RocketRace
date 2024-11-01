@@ -156,6 +156,7 @@ public:
 		if (TempsEcoule > EcartTemps)
 		{
 			StepPhysics(true); //On simule la physique
+			
 			// Affichage optimisé 
 			pDispositif->Present();
 			// On prépare la prochaine image 
