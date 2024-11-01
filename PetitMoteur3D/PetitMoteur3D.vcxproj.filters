@@ -13,6 +13,45 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Texture">
+      <UniqueIdentifier>{ba027bfc-41e2-4c48-b49d-281607bf9728}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Camera">
+      <UniqueIdentifier>{95c5919e-b908-4de1-a314-b86ffee44ff6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Camera">
+      <UniqueIdentifier>{6fdfda0e-0f93-4881-87e5-3383af76a2a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Texture">
+      <UniqueIdentifier>{efcfcf44-62a8-4d09-a20a-9100ef3fc7a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Dispositif">
+      <UniqueIdentifier>{d56ebad6-0f17-422e-a69a-40aa2984ce12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Dispositif">
+      <UniqueIdentifier>{1ff50f07-38de-4c6d-b831-4b680cac6bbd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Shaders">
+      <UniqueIdentifier>{d229e2f3-d30e-4eda-9ae3-c650aa4eb845}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\GameObject">
+      <UniqueIdentifier>{e1b5c547-5d65-4394-9d68-075add98e5ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\GameObject">
+      <UniqueIdentifier>{c0168ece-e84d-4485-9e7c-542418f00b0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\MeshObject">
+      <UniqueIdentifier>{86179429-709c-4851-b499-ed0346890890}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\MeshObject">
+      <UniqueIdentifier>{53fb6af1-3130-4fbe-9271-8c28938fb69a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Ressource">
+      <UniqueIdentifier>{4582e26e-5a75-4acf-882c-c17fde2d1b0f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Ressource">
+      <UniqueIdentifier>{55cbda60-7eef-41d1-ba8d-bb8f8787357b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Moteur.cpp">
@@ -24,68 +63,68 @@
     <ClCompile Include="PetitMoteur3D.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="stdafx.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Horloge.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="DispositifD3D11.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Bloc.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="sommetbloc.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Texture.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="DDSTextureLoader11.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="GestionnaireDeTexture.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="CCamera.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="CDIManipulateur.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="CBlocEffet1.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="Terrain.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="InfoDispositif.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Skybox.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="Sphere.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Texture.cpp">
+      <Filter>Fichiers sources\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="GestionnaireDeTexture.cpp">
+      <Filter>Fichiers sources\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="DDSTextureLoader11.cpp">
+      <Filter>Fichiers sources\Texture</Filter>
+    </ClCompile>
+    <ClCompile Include="HandleCameraWithKeyboard.cpp">
+      <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
     <ClCompile Include="HandleCameraWithMouse.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="MouseHandle.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="CCamera.cpp">
+      <Filter>Fichiers sources\Camera</Filter>
+    </ClCompile>
+    <ClCompile Include="DispositifD3D11.cpp">
+      <Filter>Fichiers sources\Dispositif</Filter>
+    </ClCompile>
+    <ClCompile Include="InfoDispositif.cpp">
+      <Filter>Fichiers sources\Dispositif</Filter>
     </ClCompile>
     <ClCompile Include="GameObject.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="ObjectWithPhysxMesh.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="ObjectWithPhysx.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="ObjectWithMesh.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectWithPhysx.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjectWithPhysxMesh.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Bloc.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="CBlocEffet1.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="sommetbloc.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Sphere.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Terrain.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="CDIManipulateur.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
+    <ClCompile Include="Horloge.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -98,80 +137,80 @@
     <ClInclude Include="PetitMoteur3D.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="stdafx.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Horloge.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="util.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Dispositif.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="DispositifD3D11.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Objet3D.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Bloc.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="sommetbloc.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Texture.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="DDSTextureLoader11.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="GestionnaireDeTextures.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="CCamera.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="CDIManipulateur.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="CBlocEffet1.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Terrain.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="InfoDispositif.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Skybox.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="Sphere.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Texture.h">
+      <Filter>Fichiers d%27en-tête\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="GestionnaireDeTextures.h">
+      <Filter>Fichiers d%27en-tête\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="DDSTextureLoader11.h">
+      <Filter>Fichiers d%27en-tête\Texture</Filter>
+    </ClInclude>
+    <ClInclude Include="CCamera.h">
+      <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
     <ClInclude Include="HandleCameraWithKeyboard.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
     <ClInclude Include="HandleCameraWithMouse.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispositif.h">
+      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
+    </ClInclude>
+    <ClInclude Include="DispositifD3D11.h">
+      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
+    </ClInclude>
+    <ClInclude Include="InfoDispositif.h">
+      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
     </ClInclude>
     <ClInclude Include="GameObject.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjectWithPhysxMesh.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjectWithPhysx.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="ObjectWithMesh.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectWithPhysx.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjectWithPhysxMesh.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Bloc.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="CBlocEffet1.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Objet3D.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="sommetbloc.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Sphere.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Terrain.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="util.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="Horloge.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="CDIManipulateur.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -182,11 +221,11 @@
       <Filter>Fichiers de ressources</Filter>
     </None>
     <None Include="ReadMe.txt" />
-    <None Include="VS1.vhl">
-      <Filter>Fichiers sources</Filter>
-    </None>
     <None Include="PSMiniPhong.hlsl">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\Shaders</Filter>
+    </None>
+    <None Include="VS1.vhl">
+      <Filter>Fichiers sources\Shaders</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -195,11 +234,11 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="VSMiniPhong.hlsl">
-      <Filter>Fichiers sources</Filter>
-    </FxCompile>
     <FxCompile Include="MiniPhong2.fx" />
     <FxCompile Include="MiniPhong.fx" />
     <FxCompile Include="MiniPhong3.fx" />
+    <FxCompile Include="VSMiniPhong.hlsl">
+      <Filter>Fichiers sources\Shaders</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
