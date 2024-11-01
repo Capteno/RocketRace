@@ -316,7 +316,7 @@ protected:
 		}
 		for (auto& gameObject : gameObjects)
 		{
-			gameObject->mesh->Draw();
+			gameObject->GetMesh()->Draw();
 		}
 		EndRenderSceneSpecific();
 		return true;

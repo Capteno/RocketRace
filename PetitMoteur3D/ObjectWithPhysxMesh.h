@@ -4,36 +4,20 @@
 
 class ObjectWithPhysxMesh : public GameObject
 {
-public: // A changer
-
+private:
 	std::unique_ptr<CObjet3D> mesh;
 	PxRigidBody* rigidBody;
 
-	ObjectWithPhysxMesh() { rigidBody = nullptr; mesh = nullptr; };
+public:
+	ObjectWithPhysxMesh();
 	ObjectWithPhysxMesh(const ObjectWithPhysxMesh&) = default;
 	ObjectWithPhysxMesh& operator=(const ObjectWithPhysxMesh&) = default;
-	ObjectWithPhysxMesh(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene, CDispositifD3D11* pDispositif) {
+	ObjectWithPhysxMesh(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene, CDispositifD3D11* pDispositif);
 
-		// Init GameObject
-		transform.p = _transform.p;
-		transform.q = _transform.q;
+	CObjet3D* GetMesh() { return mesh.get(); }
+	void SetMesh(std::unique_ptr<CObjet3D> _mesh) { mesh = std::move(_mesh); }
+	PxRigidBody* GetRigidBody() { return rigidBody; }
+	void SetRigidBody(PxRigidBody* _rigidBody) { rigidBody = _rigidBody; }
 
-		// Init Objet physx
-		PxRigidDynamic* pCube = nullptr;
-		pCube = pxPhysics->createRigidDynamic(transform);
-		PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(size, size, size)), *pxMaterial);
-		pCube->attachShape(*pCubeShape);
-		pCubeShape->release();
-		pxScene->addActor(*pCube);
-		rigidBody = pCube;
-
-		// Init mesh
-		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(size, size, size, pDispositif);
-		mesh = std::move(pBloc);
-	}
-	virtual void Update() {
-		auto newTransform = rigidBody->getGlobalPose();
-		mesh->Move(newTransform.p.x - transform.p.x, newTransform.p.y - transform.p.y, newTransform.p.z - transform.p.z);
-		transform = newTransform;
-	};
+	virtual void Update();
 };
