@@ -58,7 +58,7 @@ protected:
 	virtual int64_t GetTimeSpecific() const = 0;
 
 	std::vector<std::unique_ptr<CObjet3D>> ListeScene; // La seule scène
-	std::vector<ObjectWithPhysxMesh*> gameObjects; // Les GameObjects présnets dans la scene
+	std::vector<ObjectWithPhysxMesh*> gameObjects; // Les GameObjects présents dans la scene
 	TClasseDispositif* pDispositif = nullptr; // Le dispositif de rendu 
 
 	TClasseDispositif* GetDispositif() { return pDispositif; }
@@ -146,7 +146,7 @@ public:
 		// Est-il temps de rendre l’image ? 
 		if (TempsEcoule > EcartTemps)
 		{
-			PhysicsManager::StepPhysics(true, &pxData); //On simule la physique
+			PhysicsManager::StepPhysics(true, &pxData, gameObjects); //On simule la physique
 			// Affichage optimisé 
 			pDispositif->Present();
 			// On prépare la prochaine image 
@@ -191,7 +191,7 @@ protected:
 		const float largeur = static_cast<float>(pDispositif->GetLargeurClient());
 		const float hauteur = static_cast<float>(pDispositif->GetHauteurClient());
 		// Initialisation des caméras ( free & level )
-		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f),
+		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -100.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
 						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FREE);
 		levelCamera.Init(XMVectorSet(0.0f, 15.0f, 0.0f, 1.0f),
@@ -214,12 +214,30 @@ protected:
 		//ListeScene.push_back(std::move(pSkybox));
 		
 		// =============== Terrain ===============
-		auto pTerrain = std::make_unique<CTerrain>(pDispositif);
+		PxTransform const transformTerrain(PxVec3(0.0f, 0.0f, 0.0f));
+		/*std::unique_ptr<CTerrain> pTerrain = std::make_unique<CTerrain>(pDispositif);
 		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif),
 			TexturesManager.GetNewTexture(L"snow.dds", pDispositif),
-			TexturesManager.GetNewTexture(L"water2.dds", pDispositif));
-
-		ListeScene.push_back(std::move(pTerrain));
+			TexturesManager.GetNewTexture(L"water2.dds", pDispositif));*/
+		float sizeCubeTerrain = 1.0f;
+		std::unique_ptr<CObjet3D> pTerrain = std::make_unique<CBlocEffet1>(sizeCubeTerrain, sizeCubeTerrain, sizeCubeTerrain, pDispositif);
+		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif));
+		pTerrain->Move(transformTerrain.p.x+ sizeCubeTerrain /2, transformTerrain.p.y+ sizeCubeTerrain / 2, transformTerrain.p.z+ sizeCubeTerrain / 2);
+		PxRigidBody* pGravityCenter = pxData.pxPhysics->createRigidDynamic(transformTerrain);
+		if (pGravityCenter) {
+			pGravityCenter->setMass(50000);
+			PxShape* pSphereShape = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCubeTerrain, sizeCubeTerrain, sizeCubeTerrain)), *pxData.pxMaterial);
+			if (pSphereShape) {
+				pGravityCenter->attachShape(*pSphereShape);
+				pSphereShape->release();
+			}
+			pxData.pxScene->addActor(*pGravityCenter);
+		}
+		ObjectWithPhysxMesh* terrainObject = new ObjectWithPhysxMesh(&pxData, std::move(pTerrain), pGravityCenter, pDispositif);
+		pxData.gravityValue = 1.0f;
+		pxData.gravityCenter = terrainObject;
+		gameObjects.push_back(terrainObject);
+		//ListeScene.push_back(std::move(pTerrain));
 
 		// =============== Sphere ===============
 		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
@@ -228,7 +246,21 @@ protected:
 
 		// ============== PhysX =================
 		PxTransform const transform(PxVec3(0.0f, 10.0f, 100.0f));
-		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(10.0f, transform, &pxData, pDispositif);
+		float sizeCube = 10.0f;
+		std::unique_ptr<CObjet3D> meshCube = std::make_unique<CBlocEffet1>(sizeCube, sizeCube, sizeCube, pDispositif);
+		meshCube->Move(transform.p.x + sizeCube / 2, transform.p.y + sizeCube / 2, transform.p.z + sizeCube / 2);
+		//meshCube->Move(transform.p.x, transform.p.y, transform.p.z);
+
+		PxRigidDynamic* pCube = pxData.pxPhysics->createRigidDynamic(transform);
+		if (pCube) {
+			PxShape* pCubeShape = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCube, sizeCube, sizeCube)), *pxData.pxMaterial);
+			if (pCubeShape) {
+				pCube->attachShape(*pCubeShape);
+				pCubeShape->release();
+			}
+			pxData.pxScene->addActor(*pCube);
+		}
+		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(&pxData, std::move(meshCube), pCube, pDispositif);
 		//ListeScene.push_back(std::move(pCubeTest->mesh));
 		gameObjects.push_back(pCubeTest);
 		//ObjectWithPhysx* pCubeTest2 = new ObjectWithPhysx(10.0f, transform, pxPhysics, pxMaterial, pxScene);

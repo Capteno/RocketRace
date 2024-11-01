@@ -23,7 +23,6 @@ namespace PM3D
 		ID3D11Buffer* pConstantBuffer = nullptr;
 		ID3D11PixelShader* pPixelShader = nullptr;
 
-		XMMATRIX matWorld;
 		float rotation;
 
 		// Pour les effets

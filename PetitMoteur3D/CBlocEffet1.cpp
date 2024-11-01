@@ -216,12 +216,12 @@ namespace PM3D
 		//matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
 
 	}
-	void CBlocEffet1::Move(float x, float y, float z)
+	/*void CBlocEffet1::Move(float x, float y, float z)
 	{
 		matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
 
 
-	}
+	}*/
 
 	void CBlocEffet1::Draw()
 	{
@@ -352,8 +352,13 @@ namespace PM3D
 		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void CBlocEffet1::SetTexture(CTexture* pTexture)
+	void CBlocEffet1::SetTexture(CTexture* pTexture) 
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
+	}
+
+	void CBlocEffet1::Move(float x, float y, float z)
+	{
+		matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
 	}
 }

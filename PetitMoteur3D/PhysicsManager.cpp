@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "PhysicsManager.h"
-
+#include "ObjectWithPhysxMesh.h"
 void PhysicsManager::InitPhysics(bool interactive, PhysXData* pxData) {
 	pxData->pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxData->pxAllocator, pxData->pxErrorCallback);
 
@@ -28,13 +28,25 @@ void PhysicsManager::InitPhysics(bool interactive, PhysXData* pxData) {
 	pxData->pxMaterial = pxData->pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
 }
 
-void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData) {
+void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData, std::vector<ObjectWithPhysxMesh*> gameObjects) {
 	const int n = pxData->pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 	PxActor** buffer = new PxActor * [n];
 	pxData->pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
-	for (int i = 0; i < n; i++) {
+	/*for (int i = 0; i < n; i++) {
 		PxRigidDynamic* rigidDynamic = (PxRigidDynamic*)buffer[i];
 		rigidDynamic->addForce(PxVec3(0, 0, 100));
+	}*/
+	float massCenter = pxData->gravityCenter->GetRigidBody()->getMass();
+	for (auto gameobject : gameObjects) {
+		PxVec3 vec = (pxData->gravityCenter->GetRigidBody()->getGlobalPose().p - gameobject->GetRigidBody()->getGlobalPose().p);
+		float sqrdist = vec.magnitudeSquared();
+		if (sqrdist > 0) {
+			float norm = massCenter * gameobject->GetRigidBody()->getMass() * pxData->gravityValue;
+			//sqrdist = 1;
+			auto gravityForce = vec.getNormalized() * norm / sqrdist;
+			gameobject->GetRigidBody()->addForce(gravityForce);
+		}
+		
 	}
 	pxData->pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxData->pxScene->fetchResults(true);
