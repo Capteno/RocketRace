@@ -338,8 +338,6 @@ protected:
 		PxRigidDynamic* rigidDynamic = (PxRigidDynamic*)buffer[0]; //A modifier pour relier l'index avec le gameobject  ===========================================
 		for (auto& gameObject : gameObjects)
 		{
-			auto test1 = gameObject->rigidBody->getGlobalPose();
-			auto test2 = rigidDynamic->getGlobalPose();
 			gameObject->rigidBody->setGlobalPose(rigidDynamic->getGlobalPose());
 			gameObject->Update();
 		}
