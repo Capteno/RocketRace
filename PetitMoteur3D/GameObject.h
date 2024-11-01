@@ -1,6 +1,6 @@
 #pragma once
 
-#include "PxPhysicsAPI.h"
+#include "PhysXData.h"
 
 #include "Objet3D.h"
 #include "DispositifD3D11.h"

@@ -126,6 +126,9 @@
     <ClCompile Include="stdafx.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
+    <ClCompile Include="PhysicsManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Moteur.h">
@@ -211,6 +214,12 @@
     </ClInclude>
     <ClInclude Include="CDIManipulateur.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsManager.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysXData.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

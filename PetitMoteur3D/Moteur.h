@@ -14,20 +14,17 @@
 #include "HandleCameraWithMouse.h" 
 #include "Terrain.h"
 
-#include "ObjectWithMesh.h"
 #include "ObjectWithPhysxMesh.h"
+#include "ObjectWithMesh.h"
 #include "ObjectWithPhysx.h"
 
-#include "PxPhysicsAPI.h"
-#include "../physx/snippets/snippetcommon/SnippetPrint.h"
-#include "../physx/snippets/snippetcommon/SnippetPVD.h"
+#include "PhysXData.h"
+#include "PhysicsManager.h"
 
 #include <iostream>
 #include <fstream>
 #include <vector>
 #include <memory>
-
-using namespace physx;
 
 namespace PM3D
 {
@@ -51,14 +48,8 @@ template <class T, class TClasseDispositif> class CMoteur : public CSingleton<T>
 {
 
 public: // A modifier surement 
-	inline static PxDefaultAllocator		pxAllocator;
-	inline static PxDefaultErrorCallback	pxErrorCallback;
-	inline static PxFoundation*				pxFoundation = NULL;
-	inline static PxPhysics*				pxPhysics = NULL;
-	inline static PxDefaultCpuDispatcher*	pxDispatcher = NULL;
-	inline static PxScene*					pxScene = NULL;
-	inline static PxMaterial*				pxMaterial = NULL;
-	inline static PxPvd*					pxPvd = NULL;
+
+	PhysXData pxData;
 
 protected:
 	// Variables pour le temps de l’animation 
@@ -112,7 +103,7 @@ public:
 
 	virtual int Initialisations()
 	{
-		InitPhysics(true);
+		PhysicsManager::InitPhysics(true, &pxData);
 
 		// Propre à la plateforme
 		InitialisationsSpecific();
@@ -155,7 +146,7 @@ public:
 		// Est-il temps de rendre l’image ? 
 		if (TempsEcoule > EcartTemps)
 		{
-			StepPhysics(true); //On simule la physique
+			PhysicsManager::StepPhysics(true, &pxData); //On simule la physique
 			// Affichage optimisé 
 			pDispositif->Present();
 			// On prépare la prochaine image 
@@ -237,7 +228,7 @@ protected:
 
 		// ============== PhysX =================
 		PxTransform const transform(PxVec3(0.0f, 10.0f, 100.0f));
-		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(10.0f, transform, pxPhysics, pxMaterial, pxScene, pDispositif);
+		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(10.0f, transform, &pxData, pDispositif);
 		//ListeScene.push_back(std::move(pCubeTest->mesh));
 		gameObjects.push_back(pCubeTest);
 		//ObjectWithPhysx* pCubeTest2 = new ObjectWithPhysx(10.0f, transform, pxPhysics, pxMaterial, pxScene);
@@ -245,64 +236,6 @@ protected:
 		//ListeScene.push_back(std::move(pCubeTest3->mesh));
 
 		return true;
-	}
-
-	void InitPhysics(bool interactive)
-	{
-		pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
-
-		pxPvd = PxCreatePvd(*pxFoundation);
-		PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate(PVD_HOST, 5425, 10);
-		pxPvd->connect(*transport, PxPvdInstrumentationFlag::eALL);
-		pxPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *pxFoundation, PxTolerancesScale(), true, pxPvd);
-
-		PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
-		//sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);
-		pxDispatcher = PxDefaultCpuDispatcherCreate(2);
-		sceneDesc.cpuDispatcher = pxDispatcher;
-		sceneDesc.filterShader = PxDefaultSimulationFilterShader;
-		//sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
-		//sceneDesc.simulationEventCallback = myCallback;
-		pxScene = pxPhysics->createScene(sceneDesc);
-
-		PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();
-		if (pvdClient)
-		{
-			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONSTRAINTS, true);
-			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
-			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
-		}
-		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
-	}
-
-	void StepPhysics(bool /*interactive*/)
-	{
-		const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
-		PxActor** buffer = new PxActor * [n];
-		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
-		for (int i = 0; i < n; i++) {
-			PxRigidDynamic* rigidDynamic = (PxRigidDynamic*)buffer[i];
-			rigidDynamic->addForce(PxVec3(0, 0, 100));
-		}
-		pxScene->simulate(1.0f / 60.0f); // 60 FPS
-		pxScene->fetchResults(true);
-
-	}
-
-	void CleanupPhysics(bool /*interactive*/)
-	{
-		PX_RELEASE(pxScene);
-		PX_RELEASE(pxDispatcher);
-		PX_RELEASE(pxPhysics);
-		if (pxPvd)
-		{
-			PxPvdTransport* transport = pxPvd->getTransport();
-			PX_RELEASE(pxPvd);
-			PX_RELEASE(transport);
-		}
-		PX_RELEASE(pxFoundation);
-
-		printf("RocketRace done.\n");
 	}
 
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
@@ -344,7 +277,7 @@ protected:
 			pDispositif = nullptr;
 		}
 
-		CleanupPhysics(true);
+		PhysicsManager::CleanupPhysics(true, &pxData);
 	}
 
 	// Spécifiques - Doivent être implantés

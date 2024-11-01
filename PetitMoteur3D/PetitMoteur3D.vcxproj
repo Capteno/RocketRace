@@ -125,6 +125,7 @@
     <ClCompile Include="MoteurWindows.cpp" />
     <ClCompile Include="HandleCameraWithMouse.cpp" />
     <ClCompile Include="PetitMoteur3D.cpp" />
+    <ClCompile Include="PhysicsManager.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="sommetbloc.cpp" />
     <ClCompile Include="Sphere.cpp" />
@@ -156,6 +157,8 @@
     <ClInclude Include="HandleCameraWithMouse.h" />
     <ClInclude Include="Objet3D.h" />
     <ClInclude Include="PetitMoteur3D.h" />
+    <ClInclude Include="PhysicsManager.h" />
+    <ClInclude Include="PhysXData.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Skybox.h" />
     <ClInclude Include="sommetbloc.h" />

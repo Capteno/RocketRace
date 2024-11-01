@@ -3,21 +3,21 @@
 
 ObjectWithPhysxMesh::ObjectWithPhysxMesh() { rigidBody = nullptr; mesh = nullptr; }
 
-ObjectWithPhysxMesh::ObjectWithPhysxMesh(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene, CDispositifD3D11* pDispositif) {
+ObjectWithPhysxMesh::ObjectWithPhysxMesh(float size, PxTransform _transform, PhysXData* pxData, CDispositifD3D11* pDispositif) {
 
 	// Init GameObject
 	transform.p = _transform.p;
 	transform.q = _transform.q;
 
     // Initialisation de l'objet PhysX
-    PxRigidDynamic* pCube = pxPhysics->createRigidDynamic(transform);
+    PxRigidDynamic* pCube = pxData->pxPhysics->createRigidDynamic(transform);
     if (pCube) {
-        PxShape* pCubeShape = pxPhysics->createShape(PxBoxGeometry(PxVec3(size, size, size)), *pxMaterial);
+        PxShape* pCubeShape = pxData->pxPhysics->createShape(PxBoxGeometry(PxVec3(size, size, size)), *pxData->pxMaterial);
         if (pCubeShape) {
             pCube->attachShape(*pCubeShape);
             pCubeShape->release();
         }
-        pxScene->addActor(*pCube);
+        pxData->pxScene->addActor(*pCube);
         rigidBody = pCube; 
     }
 
