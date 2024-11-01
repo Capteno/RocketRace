@@ -149,13 +149,13 @@ public:
 		// méthode pour lire l’heure et calculer le 
 		// temps écoulé 
 
-		StepPhysics(true); //On simule la physique
 		const int64_t TempsCompteurCourant = GetTimeSpecific();
 		const double TempsEcoule =
 			GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		// Est-il temps de rendre l’image ? 
 		if (TempsEcoule > EcartTemps)
 		{
+			StepPhysics(true); //On simule la physique
 			// Affichage optimisé 
 			pDispositif->Present();
 			// On prépare la prochaine image 
@@ -239,7 +239,6 @@ protected:
 		PxTransform const transform(PxVec3(0.0f, 10.0f, 100.0f));
 		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(10.0f, transform, pxPhysics, pxMaterial, pxScene, pDispositif);
 		//ListeScene.push_back(std::move(pCubeTest->mesh));
-		//pxScene->addActor(*pCubeTest->rigidBody);
 		gameObjects.push_back(pCubeTest);
 		//ObjectWithPhysx* pCubeTest2 = new ObjectWithPhysx(10.0f, transform, pxPhysics, pxMaterial, pxScene);
 		//ObjectWithMesh* pCubeTest3 = new ObjectWithMesh(10.0f, transform, pDispositif);
@@ -259,7 +258,6 @@ protected:
 
 		PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
 		//sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);
-		//sceneDesc.gravity = PxVec3(0.0f, -0.1f, 0.0f);
 		pxDispatcher = PxDefaultCpuDispatcherCreate(2);
 		sceneDesc.cpuDispatcher = pxDispatcher;
 		sceneDesc.filterShader = PxDefaultSimulationFilterShader;
@@ -279,16 +277,16 @@ protected:
 
 	void StepPhysics(bool /*interactive*/)
 	{
-		pxScene->simulate(1.0f / 60.0f); // 60 FPS
-		pxScene->fetchResults(true);
-
 		const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 		PxActor** buffer = new PxActor * [n];
 		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
 		for (int i = 0; i < n; i++) {
 			PxRigidDynamic* rigidDynamic = (PxRigidDynamic*)buffer[i];
-			rigidDynamic->addForce(PxVec3(0, 0, 1));
+			rigidDynamic->addForce(PxVec3(0, 0, 100));
 		}
+		pxScene->simulate(1.0f / 60.0f); // 60 FPS
+		pxScene->fetchResults(true);
+
 	}
 
 	void CleanupPhysics(bool /*interactive*/)
@@ -327,21 +325,10 @@ protected:
 	bool AnimeScene(float tempsEcoule) {
 		GestionnaireDeSaisie.StatutClavier();
 		GestionnaireDeSaisie.SaisirEtatSouris();
-
-		/*for (auto& object3D : ListeScene)
-		{
-			object3D->Anime(tempsEcoule);
-		}*/
-		const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
-		PxActor** buffer = new PxActor *[n];
-		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
-		PxRigidDynamic* rigidDynamic = (PxRigidDynamic*)buffer[0]; //A modifier pour relier l'index avec le gameobject  ===========================================
 		for (auto& gameObject : gameObjects)
 		{
-			gameObject->rigidBody->setGlobalPose(rigidDynamic->getGlobalPose());
 			gameObject->Update();
 		}
-		delete [] buffer;
 		return true;
 	}
 
