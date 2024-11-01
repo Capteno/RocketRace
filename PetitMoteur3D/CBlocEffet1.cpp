@@ -209,11 +209,17 @@ namespace PM3D
 
 	void CBlocEffet1::Anime(float tempsEcoule)
 	{
-		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
+		//rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
 
-		// modifier la matrice de l’objet bloc 
-		//matWorld = XMMatrixRotationX(rotation);
-		matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
+		//// modifier la matrice de l’objet bloc 
+		////matWorld = XMMatrixRotationX(rotation);
+		//matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
+
+	}
+	void CBlocEffet1::Move(float x, float y, float z)
+	{
+		matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
+
 
 	}
 

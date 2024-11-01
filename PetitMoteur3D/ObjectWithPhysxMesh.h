@@ -10,6 +10,8 @@ public: // A changer
 	PxRigidBody* rigidBody;
 
 	ObjectWithPhysxMesh() { rigidBody = nullptr; mesh = nullptr; };
+	ObjectWithPhysxMesh(const ObjectWithPhysxMesh&) = default;
+	ObjectWithPhysxMesh& operator=(const ObjectWithPhysxMesh&) = default;
 	ObjectWithPhysxMesh(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene, CDispositifD3D11* pDispositif) {
 
 		// Init GameObject
@@ -29,5 +31,9 @@ public: // A changer
 		std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(size, size, size, pDispositif);
 		mesh = std::move(pBloc);
 	}
-	virtual void Update() {};
+	virtual void Update() {
+		auto newTransform = rigidBody->getGlobalPose();
+		mesh->Move(newTransform.p.x - transform.p.x, newTransform.p.y - transform.p.y, newTransform.p.z - transform.p.z);
+		transform = newTransform;
+	};
 };

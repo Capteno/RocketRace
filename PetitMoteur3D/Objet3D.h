@@ -1,6 +1,7 @@
 #pragma once 
 #include "stdafx.h" 
 #include "dispositif.h" 
+
 using namespace DirectX;
 namespace PM3D
 {
@@ -13,6 +14,7 @@ namespace PM3D
 	public:
 		virtual ~CObjet3D() = default;
 		virtual void Anime(float tempsEcoule) {};
+		virtual void Move(float x, float y, float z) {};
 		virtual void Draw() {};
 	};
 } // namespace PM3D

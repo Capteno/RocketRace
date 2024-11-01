@@ -43,6 +43,7 @@ namespace PM3D
 		// Destructeur 
 		virtual ~CBlocEffet1();
 		virtual void Anime(float tempsEcoule);
+		void Move(float x, float y, float z);
 
 		void Draw();
 
