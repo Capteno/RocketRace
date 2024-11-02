@@ -292,12 +292,12 @@ protected:
 			object3D->Draw();
 		}
 
-		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh
+		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (dynamic)
 		for (auto& gameObject : gameObjectsDPM) {
 			gameObject->GetMesh()->Draw();
 		}
 
-		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh
+		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (static)
 		for (auto& gameObject : gameObjectsSPM) {
 			gameObject->GetMesh()->Draw();
 		}

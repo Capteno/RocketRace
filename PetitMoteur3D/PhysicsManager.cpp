@@ -37,7 +37,7 @@ void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData, std::v
 		rigidDynamic->addForce(PxVec3(0, 0, 100));
 	}*/
 	float massCenter = pxData->gravityCenter->GetRigidDynamic()->getMass();
-	for (auto gameobject : gameObjects) {
+	for (auto gameobject : gameObjects) { 
 		PxVec3 vec = (pxData->gravityCenter->GetRigidDynamic()->getGlobalPose().p - gameobject->GetRigidDynamic()->getGlobalPose().p);
 		float sqrdist = vec.magnitudeSquared();
 		if (sqrdist > 0) {

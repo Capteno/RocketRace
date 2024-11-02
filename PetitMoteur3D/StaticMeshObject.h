@@ -3,6 +3,8 @@
 #include "GameObject.h"
 #include "Terrain.h"
 
+
+//==========Static, has physics and render===============
 class StaticMeshObject : public GameObject
 {
 private:

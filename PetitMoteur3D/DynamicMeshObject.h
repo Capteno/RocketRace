@@ -3,6 +3,7 @@
 #include "GameObject.h"
 #include "Terrain.h"
 
+//==========Dynamic, has physics and has render===============
 class DynamicMeshObject : public GameObject
 {
 private:

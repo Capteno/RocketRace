@@ -2,6 +2,8 @@
 
 #include "GameObject.h"
 
+
+//==========Dynamic, has no physics, but has render===============
 class MeshObject : public GameObject
 {
 private:

@@ -2,6 +2,8 @@
 
 #include "GameObject.h"
 
+
+//==========Static, has physics, but no render===============
 class StaticObject : public GameObject
 {
 private:
