@@ -14,9 +14,11 @@
 #include "HandleCameraWithMouse.h" 
 #include "Terrain.h"
 
-#include "ObjectWithPhysxMesh.h"
-#include "ObjectWithMesh.h"
-#include "ObjectWithPhysx.h"
+#include "DynamicObject.h"
+#include "MeshObject.h"
+#include "DynamicMeshObject.h"
+#include "StaticMeshObject.h"
+#include "StaticObject.h"
 
 #include "PhysXData.h"
 #include "PhysicsManager.h"
@@ -46,78 +48,67 @@ namespace PM3D
 //
 template <class T, class TClasseDispositif> class CMoteur : public CSingleton<T>
 {
+public:
+	// ... //
 
-public: // A modifier surement 
+protected: 
+	int64_t TempsSuivant = 0;							//
+	int64_t TempsCompteurPrecedent = 0;					//	Variables pour le temps de l’animation 
+	virtual int64_t GetTimeSpecific() const = 0;		//
 
-	PhysXData pxData;
+	std::vector<std::unique_ptr<CObjet3D>> listeScene;	// La seule scène
+	std::vector<DynamicMeshObject*> gameObjectsDPM;		// Les gameObjects dynamic présents dans la scene avec une physique et un mesh
+	std::vector<DynamicObject*> gameObjectsDP;			// Les gameObjects dynamic présents dans la scene avec uniquement une physique
+	std::vector<StaticMeshObject*> gameObjectsSPM;		// Les gameObjects static présents dans la scene avec une physique et un mesh
+	std::vector<StaticObject*> gameObjectsSP;			// Les gameObjects static présents dans la scene avec uniquement une physique
+	std::vector<MeshObject*> gameObjectsM;				// Les gameObjects présents dans la scene avec uniquement un mesh
 
-protected:
-	// Variables pour le temps de l’animation 
-	int64_t TempsSuivant = 0;
-	int64_t TempsCompteurPrecedent = 0;
-	virtual int64_t GetTimeSpecific() const = 0;
+	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
 
-	std::vector<std::unique_ptr<CObjet3D>> ListeScene; // La seule scène
-	std::vector<ObjectWithPhysxMesh*> gameObjects; // Les GameObjects présents dans la scene
-	TClasseDispositif* pDispositif = nullptr; // Le dispositif de rendu 
+	CGestionnaireDeTextures texturesManager;			// Le gestionnaire de texture 
+	CDIManipulateur inputManager;						// Le gestionnaire de saisie
 
-	TClasseDispositif* GetDispositif() { return pDispositif; }
-
-	CGestionnaireDeTextures TexturesManager; // Le gestionnaire de texture 
-
-	CCamera freeCamera;
-	CCamera levelCamera;
+	CCamera freeCamera;									// Camera de debug
+	CCamera levelCamera;								// Caméra vu de dessus
+	CCamera fpCamera;									// First Person Camera
+	CCamera tpCamera;									// Third Person Camera
 	ECameraType currentTypeCamera = FREE;
-	CDIManipulateur GestionnaireDeSaisie; // Gestionnaire pour la saisie clavier
-	HandleCameraWithKeyboard handleCameraKeyboard;
-	HandleCameraWithMouse handleCameraMouse;
+	HandleCameraWithKeyboard handleCameraKeyboard;		// Gestionnaire de la caméra à partir de saisie clavier
+	HandleCameraWithMouse handleCameraMouse;			// Gestionnaire de la caméra à partir de saisie souris
+
+private:
+	PhysXData pxData;	// Données de PhysX
 
 public:
-	virtual void Run()
-	{
+	virtual void Run() {
 		bool bBoucle = true;
 
-		while (bBoucle)
-		{
-			// Propre à la plateforme - (Conditions d'arrêt, interface, messages)
-			bBoucle = RunSpecific();
+		while (bBoucle) {
+			bBoucle = RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
-			// appeler la fonction d'animation
-			if (bBoucle)
-			{
-				const int64_t TempsCompteurCourant = GetTimeSpecific();
-				const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
+			if (bBoucle) {
+				const int64_t tempsCompteurCourant = GetTimeSpecific();
+				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				handleCameraKeyboard.handleChangementCamera(GestionnaireDeSaisie, &currentTypeCamera);
-				if (currentTypeCamera == FREE) { 
-					handleCameraKeyboard.handleDeplacementFreeCamera(GestionnaireDeSaisie, &freeCamera, TempsEcoule);
-					handleCameraKeyboard.handleRotationFreeCamera(GestionnaireDeSaisie, &freeCamera, TempsEcoule);
-					handleCameraMouse.handleRotationFreeCamera(GestionnaireDeSaisie, &freeCamera);
+				handleCameraKeyboard.handleChangementCamera(inputManager, &currentTypeCamera);
+				if (currentTypeCamera == FREE) {
+					handleCameraKeyboard.handleDeplacementFreeCamera(inputManager, &freeCamera, tempsEcoule);
+					handleCameraKeyboard.handleRotationFreeCamera(inputManager, &freeCamera, tempsEcoule);
+					handleCameraMouse.handleRotationFreeCamera(inputManager, &freeCamera);
 				}
-				else { handleCameraKeyboard.handleDeplacementLevelCamera(GestionnaireDeSaisie, &levelCamera, TempsEcoule); }
+				else { handleCameraKeyboard.handleDeplacementLevelCamera(inputManager, &levelCamera, tempsEcoule); }
 
 				bBoucle = Animation();
 			}
 		}
 	}
 
-	virtual int Initialisations()
-	{
-		PhysicsManager::InitPhysics(true, &pxData);
-
-		// Propre à la plateforme
-		InitialisationsSpecific();
-
-		// * Initialisation du dispositif de rendu
-		pDispositif = CreationDispositifSpecific(CDS_FENETRE);
-
-		// * Initialisation de la scène 
-		InitScene();
-
-		// * Initialisation des paramètres de l'animation et 
-		//   préparation de la première image
-		InitAnimation();
-
+	virtual int Initialisations() {
+		PhysicsManager::InitPhysics(true, &pxData);	// Initialisation de tout les paramètres de PhysX
+		InitialisationsSpecific(); // Propre à la plateforme
+		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
+		InitScene(); // Initialisation de la scène 
+		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
 		return 0;
 	}
 
@@ -135,62 +126,48 @@ public:
 	// c.-à-d. qu’elle effectue la présentation dès le début puis 
 	// Construis la prochaine image. 
 	// 
-	virtual bool Animation()
-	{
-		// méthode pour lire l’heure et calculer le 
-		// temps écoulé 
-
-		const int64_t TempsCompteurCourant = GetTimeSpecific();
-		const double TempsEcoule =
-			GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
-		// Est-il temps de rendre l’image ? 
-		if (TempsEcoule > EcartTemps)
-		{
-			PhysicsManager::StepPhysics(true, &pxData, gameObjects); //On simule la physique
-			// Affichage optimisé 
-			pDispositif->Present();
-			// On prépare la prochaine image 
-			AnimeScene(TempsEcoule); 
-			// On rend l’image sur la surface de travail 
-			// (tampon d’arrière plan) 
-			RenderScene();
-			// Calcul du temps du prochain affichage 
-			TempsCompteurPrecedent = TempsCompteurCourant;
+	virtual bool Animation() {
+		const int64_t TempsCompteurCourant = GetTimeSpecific();	// Méthode pour lire l’heure et calculer le temps écoulé
+		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
+		 
+		if (TempsEcoule > EcartTemps) {	// Est-il temps de rendre l’image ?
+			PhysicsManager::StepPhysics(true, &pxData, gameObjectsDPM);	// On simule la physique
+			pDispositif->Present();	// Affichage optimisé 
+			AnimeScene(TempsEcoule); // On prépare la prochaine image 
+			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 		}
 		return true;
 	}
 
 	// Getters
-	CGestionnaireDeTextures& GetTextureManager() { return TexturesManager; }
-	CDIManipulateur& GetGestionnaireDeSaisie() { return GestionnaireDeSaisie; }
+	CGestionnaireDeTextures& GetTextureManager() { return texturesManager; }
+	CDIManipulateur& GetinputManager() { return inputManager; }
+	TClasseDispositif* GetDispositif() { return pDispositif; }
 	CCamera& GetFreeCamera() { return freeCamera; }
 	CCamera& GetLevelCamera() { return levelCamera; }
 	ECameraType GetTypeCurrentCamera() { return currentTypeCamera; }
 
 protected:
-
 	virtual ~CMoteur() {
 		Cleanup();
 	};
 
-	virtual int InitAnimation()
-	{	
+	virtual int InitAnimation() {	
 		TempsSuivant = GetTimeSpecific();
 		TempsCompteurPrecedent = TempsSuivant;
-		// première Image
-		RenderScene();
+		RenderScene(); // première Image
 		return true;
 	}
 
-	virtual int InitScene()
-	{
+	virtual int InitScene() {
 		if (!InitObjets()) return 1;
 
-		//ajustement du ratio par rapport à la taille de la fenêtre
-
+		// Ajustement du ratio par rapport à la taille de la fenêtre
 		const float largeur = static_cast<float>(pDispositif->GetLargeurClient());
 		const float hauteur = static_cast<float>(pDispositif->GetHauteurClient());
-		// Initialisation des caméras ( free & level )
+
+		// Initialisation des caméras
 		freeCamera.Init(XMVectorSet(0.0f, 0.0f, -100.0f, 1.0f),
 						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
 						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FREE);
@@ -201,128 +178,171 @@ protected:
 		return 0;
 	}
 
-	bool InitObjets()
-	{
+	bool InitObjets() {
 		// =============== CBlocEffet1 ===============
 		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
-		//pBloc->SetTexture(TexturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
-		//ListeScene.push_back(std::move(pBloc));
+		//pBloc->SetTexture(texturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
+		//listeScene.push_back(std::move(pBloc));
 
 		// =============== Skybox ===============
 		//auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		//pSkybox->SetTexture(TexturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
-		//ListeScene.push_back(std::move(pSkybox));
+		//pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
+		//listeScene.push_back(std::move(pSkybox));
 		
 		// =============== Terrain ===============
-		PxTransform const transformTerrain(PxVec3(0.0f, 0.0f, 0.0f));
-		/*std::unique_ptr<CTerrain> pTerrain = std::make_unique<CTerrain>(pDispositif);
-		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif),
-			TexturesManager.GetNewTexture(L"snow.dds", pDispositif),
-			TexturesManager.GetNewTexture(L"water2.dds", pDispositif));*/
-		float sizeCubeTerrain = 1.0f;
-		std::unique_ptr<CObjet3D> pTerrain = std::make_unique<CBlocEffet1>(sizeCubeTerrain, sizeCubeTerrain, sizeCubeTerrain, pDispositif);
-		pTerrain->SetTexture(TexturesManager.GetNewTexture(L"grass.dds", pDispositif));
-		pTerrain->Move(transformTerrain.p.x+ sizeCubeTerrain /2, transformTerrain.p.y+ sizeCubeTerrain / 2, transformTerrain.p.z+ sizeCubeTerrain / 2);
-		PxRigidBody* pGravityCenter = pxData.pxPhysics->createRigidDynamic(transformTerrain);
-		if (pGravityCenter) {
-			pGravityCenter->setMass(50000);
-			PxShape* pSphereShape = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCubeTerrain, sizeCubeTerrain, sizeCubeTerrain)), *pxData.pxMaterial);
-			if (pSphereShape) {
-				pGravityCenter->attachShape(*pSphereShape);
-				pSphereShape->release();
-			}
-			pxData.pxScene->addActor(*pGravityCenter);
-		}
-		ObjectWithPhysxMesh* terrainObject = new ObjectWithPhysxMesh(&pxData, std::move(pTerrain), pGravityCenter, pDispositif);
-		pxData.gravityValue = 1.0f;
-		pxData.gravityCenter = terrainObject;
-		gameObjects.push_back(terrainObject);
-		//ListeScene.push_back(std::move(pTerrain));
+
+		//std::unique_ptr<CTerrain> pTerrain = std::make_unique<CTerrain>(pDispositif);
+		//pTerrain->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif),
+		//	texturesManager.GetNewTexture(L"snow.dds", pDispositif),
+		//	texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		//listeScene.push_back(std::move(pTerrain))
 
 		// =============== Sphere ===============
 		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
-		pSphere->SetTexture(TexturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-		ListeScene.push_back(std::move(pSphere));*/
+		pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
+		listeScene.push_back(std::move(pSphere));*/
 
 		// ============== PhysX =================
-		PxTransform const transform(PxVec3(0.0f, 10.0f, 100.0f));
-		float sizeCube = 10.0f;
-		std::unique_ptr<CObjet3D> meshCube = std::make_unique<CBlocEffet1>(sizeCube, sizeCube, sizeCube, pDispositif);
-		meshCube->Move(transform.p.x + sizeCube / 2, transform.p.y + sizeCube / 2, transform.p.z + sizeCube / 2);
-		//meshCube->Move(transform.p.x, transform.p.y, transform.p.z);
 
-		PxRigidDynamic* pCube = pxData.pxPhysics->createRigidDynamic(transform);
-		if (pCube) {
-			PxShape* pCubeShape = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCube, sizeCube, sizeCube)), *pxData.pxMaterial);
-			if (pCubeShape) {
-				pCube->attachShape(*pCubeShape);
-				pCubeShape->release();
+		const PxTransform transformCentreGravite(PxVec3(0.0f, 0.0f, 0.0f));
+		const PxTransform transformMur(PxVec3(0.0f, 0.0f, 10.0f));
+		const PxTransform transformVehicule(PxVec3(0.0f, 10.0f, 100.0f));
+		const float sizeCentreGravite = 1.0f;
+		const int massCentreGravite = 50000;
+		const float xMur = 20;
+		const float yMur = 20;
+		const float zMur = 9;
+		const float sizeVehicule = 10.0f;
+
+		// =========================================================== Centre de gravité ========================================================================= //
+
+		// Création du mesh
+		std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite, pDispositif);
+		pMeshCentreGravite->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
+		pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
+
+		// Création de l'objet physx
+		PxRigidDynamic* pPhysXGravityCenter = pxData.pxPhysics->createRigidDynamic(transformCentreGravite);
+		if (pPhysXGravityCenter) {
+			pPhysXGravityCenter->setMass(massCentreGravite);
+			PxShape* pShapeCentreGravite = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *pxData.pxMaterial);
+			if (pShapeCentreGravite) {
+				pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
+				pShapeCentreGravite->release();
 			}
-			pxData.pxScene->addActor(*pCube);
+			pxData.pxScene->addActor(*pPhysXGravityCenter);
 		}
-		ObjectWithPhysxMesh* pCubeTest = new ObjectWithPhysxMesh(&pxData, std::move(meshCube), pCube, pDispositif);
-		//ListeScene.push_back(std::move(pCubeTest->mesh));
-		gameObjects.push_back(pCubeTest);
-		//ObjectWithPhysx* pCubeTest2 = new ObjectWithPhysx(10.0f, transform, pxPhysics, pxMaterial, pxScene);
-		//ObjectWithMesh* pCubeTest3 = new ObjectWithMesh(10.0f, transform, pDispositif);
-		//ListeScene.push_back(std::move(pCubeTest3->mesh));
+
+		// Création du DynamicMeshObject
+		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(&pxData, std::move(pMeshCentreGravite), pPhysXGravityCenter, pDispositif);
+		pxData.gravityValue = 1.0f;
+		pxData.gravityCenter = pObjectCentreGravite;
+		gameObjectsDPM.push_back(pObjectCentreGravite);
+
+		// ================================================================== Mur ================================================================================ //
+
+		// Création du mesh
+		std::unique_ptr<CObjet3D> pMeshMur = std::make_unique<CBlocEffet1>(xMur, yMur, zMur, pDispositif);
+		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
+		pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
+
+		// Création de l'objet physx
+		PxRigidStatic* pPhysXMur = pxData.pxPhysics->createRigidStatic(transformMur);
+		PxShape* pShapeMur = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *pxData.pxMaterial);
+		if (pShapeMur) {
+			pPhysXMur->attachShape(*pShapeMur);
+			pShapeMur->release();
+		}
+		pxData.pxScene->addActor(*pPhysXMur);
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pObjectMur = new StaticMeshObject(&pxData, std::move(pMeshMur), pPhysXMur, pDispositif);
+		gameObjectsSPM.push_back(pObjectMur);
+
+		// ================================================================ VEHICULE ============================================================================== //
+
+		// Création du mesh
+		std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(sizeVehicule, sizeVehicule, sizeVehicule, pDispositif);
+		pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
+
+		// Création de l'objet physx
+		PxRigidDynamic* pPhysXVehicule = pxData.pxPhysics->createRigidDynamic(transformVehicule);
+		if (pPhysXVehicule) {
+			PxShape* pShapeVehicule = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeVehicule, sizeVehicule, sizeVehicule)), *pxData.pxMaterial);
+			if (pShapeVehicule) {
+				pPhysXVehicule->attachShape(*pShapeVehicule);
+				pShapeVehicule->release();
+			}
+			pxData.pxScene->addActor(*pPhysXVehicule);
+		}
+
+		// Création du DynamicMeshObject
+		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(&pxData, std::move(pMeshVehicule), pPhysXVehicule, pDispositif);
+		gameObjectsDPM.push_back(pObjectVehicule);
 
 		return true;
 	}
 
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
-	virtual bool RenderScene()
-	{
+	virtual bool RenderScene() {
 		BeginRenderSceneSpecific();
+
 		// Appeler les fonctions de dessin de chaque objet de la scène 
-		for (auto& object3D : ListeScene)
-		{
+		for (auto& object3D : listeScene) {
 			object3D->Draw();
 		}
-		for (auto& gameObject : gameObjects)
-		{
+
+		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh
+		for (auto& gameObject : gameObjectsDPM) {
 			gameObject->GetMesh()->Draw();
 		}
+
+		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh
+		for (auto& gameObject : gameObjectsSPM) {
+			gameObject->GetMesh()->Draw();
+		}
+
+		// Appeler les fonctions de dessin de chaque game object ayant uniquement une mesh
+		for (auto& gameObject : gameObjectsM) {
+			gameObject->GetMesh()->Draw();
+		}
+
 		EndRenderSceneSpecific();
 		return true;
 	}
 
 	bool AnimeScene(float tempsEcoule) {
-		GestionnaireDeSaisie.StatutClavier();
-		GestionnaireDeSaisie.SaisirEtatSouris();
-		for (auto& gameObject : gameObjects)
-		{
+		inputManager.StatutClavier();
+		inputManager.SaisirEtatSouris();
+
+		for (auto& gameObject : gameObjectsDPM) {
 			gameObject->Update();
 		}
-		for (auto& object3D : ListeScene)
-		{
+		for (auto& object3D : listeScene) {
 			object3D->Anime(tempsEcoule);
 		}
 		return true;
 	}
 
-	virtual void Cleanup()
-	{
-		// détruire les objets 
-		ListeScene.clear();
+	virtual void Cleanup() {
+		
+		listeScene.clear(); // Détruire les objets 
 
-		// Détruire le dispositif 
-		if (pDispositif)
-		{
+		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;
 			pDispositif = nullptr;
 		}
-
 		PhysicsManager::CleanupPhysics(true, &pxData);
 	}
 
-	// Spécifiques - Doivent être implantés
-	virtual bool RunSpecific() = 0;
+	virtual bool RunSpecific() = 0; // Spécifiques - Doivent être implantés
 	virtual int InitialisationsSpecific() = 0;
 	virtual double GetTimeIntervalsInSec(int64_t start, int64_t stop) const = 0;
 	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
-};
 
+private:
+	// ... //
+};
 } // namespace PM3D

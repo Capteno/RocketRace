@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "ObjectWithMesh.h"
+#include "MeshObject.h"
 
-ObjectWithMesh::ObjectWithMesh() { mesh = nullptr; }
+MeshObject::MeshObject() { mesh = nullptr; }
 
-ObjectWithMesh::ObjectWithMesh(float size, PxTransform _transform, CDispositifD3D11* pDispositif) {
+MeshObject::MeshObject(float size, PxTransform _transform, CDispositifD3D11* pDispositif) {
 
 	// Init GameObject
 	transform.p = _transform.p;

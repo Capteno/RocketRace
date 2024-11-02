@@ -1,9 +1,9 @@
 #include "stdafx.h"
-#include "ObjectWithPhysx.h"
+#include "DynamicObject.h"
 
-ObjectWithPhysx::ObjectWithPhysx() { rigidBody = nullptr; }
+DynamicObject::DynamicObject() { rigidDynamic = nullptr; }
 
-ObjectWithPhysx::ObjectWithPhysx(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene) {
+DynamicObject::DynamicObject(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene) {
 
 	// Init GameObject
 	transform.p = _transform.p;
@@ -18,6 +18,6 @@ ObjectWithPhysx::ObjectWithPhysx(float size, PxTransform _transform, PxPhysics* 
             pCubeShape->release();
         }
         pxScene->addActor(*pCube);
-        rigidBody = pCube;
+        rigidDynamic = pCube;
     }
 }

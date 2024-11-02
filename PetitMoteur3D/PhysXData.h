@@ -4,7 +4,7 @@
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
 #include "../physx/snippets/snippetcommon/SnippetPVD.h"
 using namespace physx;
-class ObjectWithPhysxMesh;
+class DynamicMeshObject;
 struct PhysXData {
 	inline static PxDefaultAllocator		pxAllocator;
 	inline static PxDefaultErrorCallback	pxErrorCallback;
@@ -14,6 +14,6 @@ struct PhysXData {
 	inline static PxScene*					pxScene = NULL;
 	inline static PxMaterial*				pxMaterial = NULL;
 	inline static PxPvd*					pxPvd = NULL;
-	inline static ObjectWithPhysxMesh* gravityCenter; // Le GameObject qui applique la gravité
+	inline static DynamicMeshObject* gravityCenter; // Le GameObject qui applique la gravité
 	inline static float gravityValue; // Le GameObject qui applique la gravité
 };

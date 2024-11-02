@@ -111,9 +111,9 @@
     <ClCompile Include="CBlocEffet1.cpp" />
     <ClCompile Include="CCamera.cpp" />
     <ClCompile Include="CDIManipulateur.cpp" />
-    <ClCompile Include="ObjectWithMesh.cpp" />
-    <ClCompile Include="ObjectWithPhysx.cpp" />
-    <ClCompile Include="ObjectWithPhysxMesh.cpp" />
+    <ClCompile Include="MeshObject.cpp" />
+    <ClCompile Include="DynamicObject.cpp" />
+    <ClCompile Include="DynamicMeshObject.cpp" />
     <ClCompile Include="DDSTextureLoader11.cpp" />
     <ClCompile Include="DispositifD3D11.cpp" />
     <ClCompile Include="GameObject.cpp" />
@@ -129,6 +129,8 @@
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="sommetbloc.cpp" />
     <ClCompile Include="Sphere.cpp" />
+    <ClCompile Include="StaticMeshObject.cpp" />
+    <ClCompile Include="StaticObject.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -141,9 +143,9 @@
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="CCamera.h" />
     <ClInclude Include="CDIManipulateur.h" />
-    <ClInclude Include="ObjectWithMesh.h" />
-    <ClInclude Include="ObjectWithPhysx.h" />
-    <ClInclude Include="ObjectWithPhysxMesh.h" />
+    <ClInclude Include="MeshObject.h" />
+    <ClInclude Include="DynamicObject.h" />
+    <ClInclude Include="DynamicMeshObject.h" />
     <ClInclude Include="DDSTextureLoader11.h" />
     <ClInclude Include="Dispositif.h" />
     <ClInclude Include="DispositifD3D11.h" />
@@ -163,6 +165,8 @@
     <ClInclude Include="Skybox.h" />
     <ClInclude Include="sommetbloc.h" />
     <ClInclude Include="Sphere.h" />
+    <ClInclude Include="StaticMeshObject.h" />
+    <ClInclude Include="StaticObject.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />

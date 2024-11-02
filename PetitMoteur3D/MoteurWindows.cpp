@@ -133,7 +133,7 @@ int CMoteurWindows::InitialisationsSpecific()
 	Show();
 
 	// Initialisation de DirectInput 
-	GestionnaireDeSaisie.Init(hAppInstance, hMainWnd);
+	inputManager.Init(hAppInstance, hMainWnd);
 	return 0;
 }
 

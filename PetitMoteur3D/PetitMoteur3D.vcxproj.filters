@@ -93,13 +93,13 @@
     <ClCompile Include="GameObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectWithMesh.cpp">
+    <ClCompile Include="MeshObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectWithPhysx.cpp">
+    <ClCompile Include="DynamicObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="ObjectWithPhysxMesh.cpp">
+    <ClCompile Include="DynamicMeshObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="Bloc.cpp">
@@ -128,6 +128,12 @@
     </ClCompile>
     <ClCompile Include="PhysicsManager.cpp">
       <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="StaticMeshObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="StaticObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -173,13 +179,13 @@
     <ClInclude Include="GameObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="ObjectWithMesh.h">
+    <ClInclude Include="MeshObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="ObjectWithPhysx.h">
+    <ClInclude Include="DynamicObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="ObjectWithPhysxMesh.h">
+    <ClInclude Include="DynamicMeshObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Bloc.h">
@@ -220,6 +226,12 @@
     </ClInclude>
     <ClInclude Include="PhysXData.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="StaticMeshObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="StaticObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

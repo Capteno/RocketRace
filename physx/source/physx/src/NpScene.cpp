@@ -1447,7 +1447,7 @@ void NpScene::removeArticulationInternal(PxArticulationReducedCoordinate& pxa, b
 		curLink++;
 	}
 
-	PxRigidBodyFlags flag;
+	PxRigidDynamicFlags flag;
 	for(PxI32 j=PxI32(nbLinks); j-- > 0; )
 	{
 		flag |= linkStack[j]->getCore().getCore().mFlags;
@@ -1460,7 +1460,7 @@ void NpScene::removeArticulationInternal(PxArticulationReducedCoordinate& pxa, b
 	// Remove mimic joints.
 	removeArticulationMimicJoints(npArticulation);
 
-	if (flag & PxRigidBodyFlag::eENABLE_SPECULATIVE_CCD)
+	if (flag & PxRigidDynamicFlag::eENABLE_SPECULATIVE_CCD)
 	{
 		PxNodeIndex index = npArticulation.getCore().getIslandNodeIndex();
 		if (index.isValid())
