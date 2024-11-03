@@ -58,11 +58,11 @@ protected:
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
 	std::vector<std::unique_ptr<CObjet3D>> listeScene;	// La seule scène
-	std::vector<DynamicMeshObject*> gameObjectsDPM;		// Les gameObjects dynamic présents dans la scene avec une physique et un mesh
-	std::vector<DynamicObject*> gameObjectsDP;			// Les gameObjects dynamic présents dans la scene avec uniquement une physique
-	std::vector<StaticMeshObject*> gameObjectsSPM;		// Les gameObjects static présents dans la scene avec une physique et un mesh
-	std::vector<StaticObject*> gameObjectsSP;			// Les gameObjects static présents dans la scene avec uniquement une physique
-	std::vector<MeshObject*> gameObjectsM;				// Les gameObjects présents dans la scene avec uniquement un mesh
+	std::vector<DynamicMeshObject*> gameObjects_DMP;	// Les gameObjects dynamic présents dans la scene avec une physique et un mesh
+	std::vector<StaticMeshObject*> gameObjects_SMP;		// Les gameObjects static présents dans la scene avec une physique et un mesh
+	std::vector<DynamicObject*> gameObjects_DP;			// Les gameObjects dynamic présents dans la scene avec uniquement une physique
+	std::vector<StaticObject*> gameObjects_SP;			// Les gameObjects static présents dans la scene avec uniquement une physique
+	std::vector<MeshObject*> gameObjects_M;				// Les gameObjects présents dans la scene avec uniquement un mesh
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
 
@@ -73,6 +73,7 @@ protected:
 	Camera levelCamera;									// Caméra vu de dessus
 	VehiculeCamera firstPersonCamera;					// First Person Camera
 	VehiculeCamera thirdPersonCamera;					// Third Person Camera
+	VehiculeCamera backCamera;							// Camera regardant derrière le véhicule
 	ECameraType currentTypeCamera = THIRD_PERSON;
 	HandleCameraWithKeyboard handleCameraKeyboard;		// Gestionnaire de la caméra à partir de saisie clavier
 	HandleCameraWithMouse handleCameraMouse;			// Gestionnaire de la caméra à partir de saisie souris
@@ -99,33 +100,46 @@ public:
 					handleCameraMouse.handleRotationFreeCamera(inputManager, &freeCamera);
 				}
 				else if (currentTypeCamera == THIRD_PERSON) {
-					handleCameraKeyboard.handleDeplacementFreeCamera(inputManager, &thirdPersonCamera, tempsEcoule);
-					handleCameraKeyboard.handleRotationFreeCamera(inputManager, &thirdPersonCamera, tempsEcoule);
 					handleCameraMouse.handleRotationFreeCamera(inputManager, &thirdPersonCamera);
 					thirdPersonCamera.Update(THIRD_PERSON);
 				}
 				else if (currentTypeCamera == FIRST_PERSON) {
-					handleCameraKeyboard.handleDeplacementFreeCamera(inputManager, &firstPersonCamera, tempsEcoule);
-					handleCameraKeyboard.handleRotationFreeCamera(inputManager, &firstPersonCamera, tempsEcoule);
 					firstPersonCamera.Update(FIRST_PERSON);
 				}
-				else { handleCameraKeyboard.handleDeplacementLevelCamera(inputManager, &levelCamera, tempsEcoule); }
+				else if (currentTypeCamera == BACK) {
+					backCamera.Update(BACK);
+				}
+				else if (currentTypeCamera == LEVEL) { 
+					handleCameraKeyboard.handleDeplacementLevelCamera(inputManager, &levelCamera, tempsEcoule); 
+				}
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				if (inputManager.ToucheAppuyee(DIK_SPACE)) {
-					pPhysXVehicule->addForce(PxVec3(0.0f, 0.5f, 0.0f));
+					pPhysXVehicule->addForce(PxVec3(0.0f, 0.1f, 0.0f));
 				}
 				if (inputManager.ToucheAppuyee(DIK_U)) {
-					pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, 0.5f));
+					//pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, 0.5f));
+					PxTransform newPose = pPhysXVehicule->getGlobalPose();
+					newPose.p += PxVec3(0.0f, 0.0f, 0.005f);
+					pPhysXVehicule->setGlobalPose(newPose);
 				}
 				if (inputManager.ToucheAppuyee(DIK_J)) {
-					pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, -0.5f));
+					//pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, -0.5f));
+					PxTransform newPose = pPhysXVehicule->getGlobalPose();
+					newPose.p += PxVec3(0.0f, 0.0f, -0.005f);
+					pPhysXVehicule->setGlobalPose(newPose);
 				}
 				if (inputManager.ToucheAppuyee(DIK_H)) {
-					pPhysXVehicule->addForce(PxVec3(-0.5f, 0.0f, 0.0f));
+					//pPhysXVehicule->addForce(PxVec3(-0.5f, 0.0f, 0.0f));
+					PxTransform newPose = pPhysXVehicule->getGlobalPose();
+					newPose.p += PxVec3(-0.005f, 0.0f, 0.0f);
+					pPhysXVehicule->setGlobalPose(newPose);
 				}
 				if (inputManager.ToucheAppuyee(DIK_K)) {
-					pPhysXVehicule->addForce(PxVec3(0.5f, 0.0f, 0.0f));
+					//pPhysXVehicule->addForce(PxVec3(0.5f, 0.0f, 0.0f));
+					PxTransform newPose = pPhysXVehicule->getGlobalPose();
+					newPose.p += PxVec3(0.005f, 0.0f, 0.0f);
+					pPhysXVehicule->setGlobalPose(newPose);
 				}
 
 				bBoucle = Animation();
@@ -161,7 +175,7 @@ public:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		 
 		if (TempsEcoule > EcartTemps) {	// Est-il temps de rendre l’image ?
-			PhysicsManager::StepPhysics(true, &pxData, gameObjectsDPM);	// On simule la physique
+			PhysicsManager::StepPhysics(true, &pxData, gameObjects_DMP); // On simule la physique
 			pDispositif->Present();	// Affichage optimisé 
 			AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
@@ -178,6 +192,7 @@ public:
 	Camera& GetLevelCamera() { return levelCamera; }
 	Camera& GetFirstPersonCamera() { return firstPersonCamera; }
 	Camera& GetThirdPersonCamera() { return thirdPersonCamera; }
+	Camera& GetBackCamera() { return backCamera; }
 	ECameraType GetTypeCurrentCamera() { return currentTypeCamera; }
 
 protected:
@@ -208,6 +223,7 @@ protected:
 						XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), largeur, hauteur, LEVEL);
 		firstPersonCamera.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FIRST_PERSON, pPhysXVehicule);
 		thirdPersonCamera.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, THIRD_PERSON, pPhysXVehicule);
+		backCamera.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, BACK, pPhysXVehicule);
 
 		return 0;
 	}
@@ -237,16 +253,17 @@ protected:
 		listeScene.push_back(std::move(pSphere));*/
 
 		// ============== PhysX =================
-
 		const PxTransform transformCentreGravite(PxVec3(0.0f, 0.0f, 0.0f));
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
-		const PxTransform transformVehicule(PxVec3(0.0f, 111.0f, 0.0f));
-		const float sizeCentreGravite = 1.0f;
+		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
-		const float xMur = 100;
-		const float yMur = 1;
-		const float zMur = 100;
-		const float sizeVehicule = 10.0f;
+		const float sizeCentreGravite = 1.0f;
+		const float xMur = 10000.0f;
+		const float yMur = 5.0f;
+		const float zMur = 10000.0f;
+		const float xVehicule = 10.0f;
+		const float yVehicule = 10.0f;
+		const float zVehicule = 10.0f;
 
 		// =========================================================== Centre de gravité ========================================================================= //
 
@@ -270,7 +287,7 @@ protected:
 		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
 		pxData.gravityValue = 1.0f;
 		pxData.gravityCenter = pObjectCentreGravite;
-		gameObjectsDPM.push_back(pObjectCentreGravite);
+		gameObjects_DMP.push_back(pObjectCentreGravite);
 
 		// ================================================================== Mur ================================================================================ //
 
@@ -288,12 +305,12 @@ protected:
 		pxData.pxScene->addActor(*pPhysXMur);
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
-		gameObjectsSPM.push_back(pObjectMur);
+		gameObjects_SMP.push_back(pObjectMur);
 
 		// ================================================================ VEHICULE ============================================================================== //
 
 		// Création du mesh
-		std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(sizeVehicule, sizeVehicule, sizeVehicule, pDispositif);
+		std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
 		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
 		pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
 
@@ -301,7 +318,7 @@ protected:
 		pPhysXVehicule = pxData.pxPhysics->createRigidDynamic(transformVehicule);
 		if (pPhysXVehicule) {
 			//pPhysXVehicule->setMass(100);
-			PxShape* pShapeVehicule = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeVehicule, sizeVehicule, sizeVehicule)), *pxData.pxMaterial);
+			PxShape* pShapeVehicule = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *pxData.pxMaterial);
 			if (pShapeVehicule) {
 				pPhysXVehicule->attachShape(*pShapeVehicule);
 				pShapeVehicule->release();
@@ -311,7 +328,7 @@ protected:
 
 		// Création du DynamicMeshObject
 		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
-		gameObjectsDPM.push_back(pObjectVehicule);
+		gameObjects_DMP.push_back(pObjectVehicule);
 
 		return true;
 	}
@@ -326,17 +343,17 @@ protected:
 		}
 
 		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (dynamic)
-		for (auto& gameObject : gameObjectsDPM) {
+		for (auto& gameObject : gameObjects_DMP) {
 			gameObject->GetMesh()->Draw();
 		}
 
 		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (static)
-		for (auto& gameObject : gameObjectsSPM) {
+		for (auto& gameObject : gameObjects_SMP) {
 			gameObject->GetMesh()->Draw();
 		}
 
 		// Appeler les fonctions de dessin de chaque game object ayant uniquement une mesh
-		for (auto& gameObject : gameObjectsM) {
+		for (auto& gameObject : gameObjects_M) {
 			gameObject->GetMesh()->Draw();
 		}
 
@@ -348,7 +365,7 @@ protected:
 		inputManager.StatutClavier();
 		inputManager.SaisirEtatSouris();
 
-		for (auto& gameObject : gameObjectsDPM) {
+		for (auto& gameObject : gameObjects_DMP) {
 			gameObject->Update();
 		}
 		for (auto& object3D : listeScene) {

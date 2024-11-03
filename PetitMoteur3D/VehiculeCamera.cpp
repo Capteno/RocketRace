@@ -9,49 +9,58 @@ void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, E
 	if (_vehicule != nullptr) {
 		vehicule = _vehicule;
 
-		float yDiffWithVehicule = 15.0f;
-		float zDiffWithVehicule = -150.0f;
+		PxVec3 pxVecPos;
+		PxVec3 pxVecDir;
 
-		if (camType == FIRST_PERSON) {
-			yDiffWithVehicule = 0.0f;
-			zDiffWithVehicule = 15.0f;
-		}
+		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 
-		//PxVec3 newPos = vehicule->getGlobalPose().p + PxVec3(0.0f, yDiffWithVehicule, zDiffWithVehicule);
-		PxVec3 newPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, yDiffWithVehicule, zDiffWithVehicule));
-		XMVECTOR positionVehicule = XMVectorSet(newPos.x, newPos.y, newPos.z, 1.0f);
-		PxVec3 forward = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, -0.1f, 0.0f);
-		XMVECTOR directionVehicule = XMVectorSet(forward.x, forward.y, forward.z, 0.0f) ;
+		const XMVECTOR xmVecPosVehicule = XMVectorSet(pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
+		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, pxVecDir.z, 0.0f);
 
-		position = positionVehicule;
-		direction = XMVector3Normalize(directionVehicule);
+		position = xmVecPosVehicule;
+		direction = XMVector3Normalize(xmVecDirVehicule);
 		up = XMVector3Normalize(up_in);
 
-		pMatView = XMMatrixLookAtLH(positionVehicule, positionVehicule + directionVehicule, up_in);
-		//pMatViewProj = (pMatView) * (pMatProj);
+		pMatView = XMMatrixLookAtLH(xmVecPosVehicule, xmVecPosVehicule + xmVecDirVehicule, up_in);
 		ChangeSize(largeur, hauteur, camType);
 	}
 }
 
 void VehiculeCamera::Update(ECameraType camType) {
-	float yDiffWithVehicule = 15.0f;
-	float zDiffWithVehicule = -150.0f;
+	if (vehicule != nullptr) {
 
-	if (camType == FIRST_PERSON) {
-		yDiffWithVehicule = 0.0f;
-		zDiffWithVehicule = 15.0f;
+		PxVec3 pxVecPos;
+		PxVec3 pxVecDir;
+
+		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
+
+		const XMVECTOR xmVecPosVehicule = XMVectorSet(pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
+		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, pxVecDir.z, 0.0f);
+
+		position = xmVecPosVehicule;
+		direction = XMVector3Normalize(xmVecDirVehicule);
+
+		pMatView = XMMatrixLookAtLH(position, position + direction, up);
+		pMatViewProj = (pMatView) * (pMatProj);
 	}
+}
 
-	//PxVec3 newPos = vehicule->getGlobalPose().p + PxVec3(0.0f, yDiffWithVehicule, zDiffWithVehicule);
-	PxVec3 newPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, yDiffWithVehicule, zDiffWithVehicule));
-	XMVECTOR positionVehicule = XMVectorSet(newPos.x, newPos.y, newPos.z, 1.0f);
-	PxVec3 forward = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, -0.1f, 0.0f);
-	XMVECTOR directVehicule = XMVectorSet(forward.x, forward.y, forward.z, 0.0f);
-	position = positionVehicule;
-	direction = XMVector3Normalize(directVehicule);
-
-	// Matrice de la vision
-	pMatView = XMMatrixLookAtLH(position, position + direction, up);
-	// Recalculer matViewProj
-	pMatViewProj = (pMatView) * (pMatProj);
+void VehiculeCamera::GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECameraType camType) {
+	switch (camType) {
+		case FIRST_PERSON:
+			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, 0.0f, zDiff_First));
+			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, orientation_First, 0.0f);
+			break;
+		case THIRD_PERSON:
+			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, yDiff_ThirdBack, zDiff_Third));
+			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, orientation_Third, 0.0f);
+			break;
+		case BACK:
+			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, yDiff_Back, zDiff_Back));
+			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, orientation_Back, 0.0f);
+			*pxVecDir = -*pxVecDir;
+			break;
+		default:
+			break;
+	}
 }

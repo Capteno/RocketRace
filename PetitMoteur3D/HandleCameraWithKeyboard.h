@@ -7,6 +7,7 @@ class HandleCameraWithKeyboard
 {
 private:
 	static bool isVKeyPreviouslyPressed;
+	static ECameraType lastCamera;
 public:
 	HandleCameraWithKeyboard() = default;
 	void handleChangementCamera(CDIManipulateur& GestionnaireDeSaisie, ECameraType* currentTypeCamera);

@@ -263,6 +263,9 @@ namespace PM3D
 			case THIRD_PERSON:
 				viewProj = CMoteurWindows::GetInstance().GetThirdPersonCamera().GetMatViewProj();
 				break;
+			case BACK:
+				viewProj = CMoteurWindows::GetInstance().GetBackCamera().GetMatViewProj();
+				break;
 			default:
 				break;
 		}

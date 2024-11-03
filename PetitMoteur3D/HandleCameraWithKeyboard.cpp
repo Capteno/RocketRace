@@ -2,19 +2,21 @@
 #include "HandleCameraWithKeyboard.h"
 
 bool HandleCameraWithKeyboard::isVKeyPreviouslyPressed = false;
+ECameraType HandleCameraWithKeyboard::lastCamera = THIRD_PERSON;
 
 void HandleCameraWithKeyboard::handleChangementCamera(CDIManipulateur& GestionnaireDeSaisie,  ECameraType* currentTypeCamera) {
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_L) && *currentTypeCamera != LEVEL) { // Passer à la level caméra
+
+	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_L) && *currentTypeCamera != LEVEL) {	// Passer à la level caméra
 		*currentTypeCamera = LEVEL;
 	}
-	else if (GestionnaireDeSaisie.ToucheAppuyee(DIK_F) && *currentTypeCamera != FREE) { // Passer à la free caméra (debug)
+	else if (GestionnaireDeSaisie.ToucheAppuyee(DIK_F) && *currentTypeCamera != FREE) { // Passer à la free caméra
 		*currentTypeCamera = FREE;
 	}
-	else if (GestionnaireDeSaisie.ToucheAppuyee(DIK_V)) { // Passer à la caméra du véhicule
-		if (*currentTypeCamera == LEVEL || *currentTypeCamera == FREE) { // Third Person par défaut si l'on est en level ou free cam
+	else if (GestionnaireDeSaisie.ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
+		if (*currentTypeCamera == LEVEL || *currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 			*currentTypeCamera = FIRST_PERSON;
 		}
-		else {
+		else { // Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
 				*currentTypeCamera = (*currentTypeCamera == FIRST_PERSON ? THIRD_PERSON : FIRST_PERSON);
 				isVKeyPreviouslyPressed = true;
@@ -23,6 +25,14 @@ void HandleCameraWithKeyboard::handleChangementCamera(CDIManipulateur& Gestionna
 	}
 	else {
 		isVKeyPreviouslyPressed = false;
+	}
+
+	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_B) && (*currentTypeCamera == FIRST_PERSON || *currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
+		lastCamera = *currentTypeCamera;
+		*currentTypeCamera = BACK;
+	}
+	if (GestionnaireDeSaisie.ToucheRelachee(DIK_B)) {
+		*currentTypeCamera = lastCamera;
 	}
 }
 
