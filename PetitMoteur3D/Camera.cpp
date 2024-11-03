@@ -1,17 +1,15 @@
 #include "stdafx.h"
-#include "CCamera.h"
+#include "Camera.h"
 
-CCamera::CCamera(const XMVECTOR& position_in,
-				 const XMVECTOR& direction_in,
-				 const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType)
-{
+Camera::Camera(	const XMVECTOR& position_in,
+				const XMVECTOR& direction_in,
+				const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType) {
 	Init(position_in, direction_in, up_in, largeur, hauteur, camType);
 }
 
-void CCamera::Init(const XMVECTOR& position_in,
-				const XMVECTOR& direction_in,
-				const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType)
-{
+void Camera::Init(	const XMVECTOR& position_in,
+					const XMVECTOR& direction_in,
+					const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType) {
 
 	position = position_in;
 	direction = XMVector3Normalize(direction_in);
@@ -25,14 +23,14 @@ void CCamera::Init(const XMVECTOR& position_in,
 }
 
 
-void CCamera::Update() {
+void Camera::Update() {
 	// Matrice de la vision
 	pMatView = XMMatrixLookAtLH(position, position + direction, up);
 	// Recalculer matViewProj
 	pMatViewProj = (pMatView) * (pMatProj);
 }
 
-void CCamera::Rotate(float deltaTime, float yaw, float pitch) {
+void Camera::Rotate(float deltaTime, float yaw, float pitch) {
 	// Create rotation quaternions for yaw and pitch
 	XMVECTOR qYaw = XMQuaternionRotationAxis(up, yaw * deltaTime); // Yaw around up
 	XMVECTOR right = XMVector3Cross(up, direction); // Get the right vector
@@ -47,22 +45,22 @@ void CCamera::Rotate(float deltaTime, float yaw, float pitch) {
 
 }
 
-void CCamera::ChangeSize(float width, float height, ECameraType camType) {
+void Camera::ChangeSize(float width, float height, ECameraType camType) {
 	if (!XMScalarNearEqual(height, 0.0f, 0.00001f * 2.0f)) {
 		champDeVision = XM_PI / 4 * height / 1080;
 
 		ratioDAspect = width / height;
 
-		if (camType == FREE) {
+		if (camType != LEVEL) {
 			pMatProj = XMMatrixPerspectiveFovLH(
 				champDeVision,
 				ratioDAspect,
 				planRapproche,
 				planEloigne);
 		}
-		else if (camType == LEVEL) {
-			float halfWidth = width / 150.0f;
-			float halfHeight = height / 150.0f;
+		else {
+			float halfWidth = width / 15.0f;
+			float halfHeight = height / 15.0f;
 			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, planRapproche, planEloigne);
 		}
 

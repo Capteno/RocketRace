@@ -52,17 +52,20 @@
     <Filter Include="Fichiers sources\Ressource">
       <UniqueIdentifier>{55cbda60-7eef-41d1-ba8d-bb8f8787357b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\PhysX">
+      <UniqueIdentifier>{924dd68e-97df-4b15-af1d-483445fdd77d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\PhysX">
+      <UniqueIdentifier>{d3014fda-934d-4519-81d0-39a7e20801d6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Core">
+      <UniqueIdentifier>{e2c30f0d-9f53-4632-b296-7abfd142546c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Core">
+      <UniqueIdentifier>{19772b11-c461-41b0-9ce4-91f688e1057c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Moteur.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="MoteurWindows.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="PetitMoteur3D.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Skybox.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
@@ -81,7 +84,7 @@
     <ClCompile Include="HandleCameraWithMouse.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="CCamera.cpp">
+    <ClCompile Include="Camera.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
     <ClCompile Include="DispositifD3D11.cpp">
@@ -126,26 +129,29 @@
     <ClCompile Include="stdafx.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsManager.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="StaticMeshObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="StaticObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
+    <ClCompile Include="PhysicsManager.cpp">
+      <Filter>Fichiers sources\PhysX</Filter>
+    </ClCompile>
+    <ClCompile Include="Moteur.cpp">
+      <Filter>Fichiers sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="MoteurWindows.cpp">
+      <Filter>Fichiers sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="PetitMoteur3D.cpp">
+      <Filter>Fichiers sources\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="VehiculeCamera.cpp">
+      <Filter>Fichiers sources\Camera</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Moteur.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="MoteurWindows.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="PetitMoteur3D.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Skybox.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
@@ -158,7 +164,7 @@
     <ClInclude Include="DDSTextureLoader11.h">
       <Filter>Fichiers d%27en-tête\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="CCamera.h">
+    <ClInclude Include="Camera.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
     <ClInclude Include="HandleCameraWithKeyboard.h">
@@ -221,17 +227,29 @@
     <ClInclude Include="CDIManipulateur.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="PhysicsManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="PhysXData.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="StaticMeshObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="StaticObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysicsManager.h">
+      <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysXData.h">
+      <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    </ClInclude>
+    <ClInclude Include="Moteur.h">
+      <Filter>Fichiers d%27en-tête\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="MoteurWindows.h">
+      <Filter>Fichiers d%27en-tête\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="PetitMoteur3D.h">
+      <Filter>Fichiers d%27en-tête\Core</Filter>
+    </ClInclude>
+    <ClInclude Include="VehiculeCamera.h">
+      <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

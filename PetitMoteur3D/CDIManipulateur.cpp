@@ -58,7 +58,7 @@ bool CDIManipulateur::Init(HINSTANCE hInstance, HWND hWnd)
 			ERREUR_CREATION_FORMAT_CLAVIER);//ERREUR_CREATION_FORMAT_CLAVIER
 
 		pClavier->SetCooperativeLevel(hWnd,
-			DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
+			DISCL_BACKGROUND | DISCL_NONEXCLUSIVE);
 
 		pClavier->Acquire();
 		// Objet Souris 
@@ -66,7 +66,7 @@ bool CDIManipulateur::Init(HINSTANCE hInstance, HWND hWnd)
 			0);
 		DXEssayer(pSouris->SetDataFormat(&c_dfDIMouse), 0);
 
-		pSouris->SetCooperativeLevel(hWnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
+		pSouris->SetCooperativeLevel(hWnd, DISCL_BACKGROUND | DISCL_NONEXCLUSIVE);
 
 		pSouris->Acquire();
 		// Objet Joystick 

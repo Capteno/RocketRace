@@ -109,7 +109,7 @@
   <ItemGroup>
     <ClCompile Include="Bloc.cpp" />
     <ClCompile Include="CBlocEffet1.cpp" />
-    <ClCompile Include="CCamera.cpp" />
+    <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CDIManipulateur.cpp" />
     <ClCompile Include="MeshObject.cpp" />
     <ClCompile Include="DynamicObject.cpp" />
@@ -137,11 +137,12 @@
     </ClCompile>
     <ClCompile Include="Terrain.cpp" />
     <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="VehiculeCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bloc.h" />
     <ClInclude Include="CBlocEffet1.h" />
-    <ClInclude Include="CCamera.h" />
+    <ClInclude Include="Camera.h" />
     <ClInclude Include="CDIManipulateur.h" />
     <ClInclude Include="MeshObject.h" />
     <ClInclude Include="DynamicObject.h" />
@@ -171,6 +172,7 @@
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="util.h" />
+    <ClInclude Include="VehiculeCamera.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PSMiniPhong.hlsl" />

@@ -1,16 +1,16 @@
 #pragma once
 
 #include "CDIManipulateur.h"
-#include "CCamera.h"
+#include "Camera.h"
 
 class HandleCameraWithKeyboard
 {
 private:
-	static bool isCKeyPreviouslyPressed;
+	static bool isVKeyPreviouslyPressed;
 public:
 	HandleCameraWithKeyboard() = default;
 	void handleChangementCamera(CDIManipulateur& GestionnaireDeSaisie, ECameraType* currentTypeCamera);
-	void handleDeplacementFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule);
-	void handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule);
-	void handleDeplacementLevelCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule);
+	void handleDeplacementFreeCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera, const double TempsEcoule);
+	void handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera, const double TempsEcoule);
+	void handleDeplacementLevelCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera, const double TempsEcoule);
 };

@@ -48,14 +48,14 @@ namespace PM3D
 		// Les points 
 		XMFLOAT3 point[8] =
 		{
-		XMFLOAT3(-dx / 2, dy / 2, -dz / 2),
-		XMFLOAT3(dx / 2, dy / 2, -dz / 2),
-		XMFLOAT3(dx / 2, -dy / 2, -dz / 2),
-		XMFLOAT3(-dx / 2, -dy / 2, -dz / 2),
-		XMFLOAT3(-dx / 2, dy / 2, dz / 2),
-		XMFLOAT3(-dx / 2, -dy / 2, dz / 2),
-		XMFLOAT3(dx / 2, -dy / 2, dz / 2),
-		XMFLOAT3(dx / 2, dy / 2, dz / 2)
+		XMFLOAT3(-dx, dy, -dz),
+		XMFLOAT3(dx, dy, -dz),
+		XMFLOAT3(dx, -dy, -dz),
+		XMFLOAT3(-dx, -dy, -dz),
+		XMFLOAT3(-dx, dy, dz),
+		XMFLOAT3(-dx, -dy, dz),
+		XMFLOAT3(dx, -dy, dz),
+		XMFLOAT3(dx, dy, dz)
 		};
 
 		// Calculer les normales 
@@ -250,11 +250,22 @@ namespace PM3D
 		XMMATRIX viewProj;
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-
-		if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
-			viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
-		else
-			viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+		switch (CMoteurWindows::GetInstance().GetTypeCurrentCamera()) {
+			case FREE:
+				viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
+				break;
+			case LEVEL:
+				viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+				break;
+			case FIRST_PERSON:
+				viewProj = CMoteurWindows::GetInstance().GetFirstPersonCamera().GetMatViewProj();
+				break;
+			case THIRD_PERSON:
+				viewProj = CMoteurWindows::GetInstance().GetThirdPersonCamera().GetMatViewProj();
+				break;
+			default:
+				break;
+		}
 
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);

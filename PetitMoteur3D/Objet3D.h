@@ -21,6 +21,11 @@ namespace PM3D
 		{
 			matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
 		}
+		virtual void Rotate(float qx, float qy, float qz, float qw) { // Fonctionne pas
+			XMVECTOR quaternion = XMVectorSet(qx, qy, qz, qw);
+			XMMATRIX rotationMatrix = XMMatrixRotationQuaternion(quaternion);
+			matWorld = XMMatrixMultiply(rotationMatrix, matWorld);
+		}
 		virtual void Draw() {};
 		virtual void SetTexture(CTexture* pTexture) {};
 	};

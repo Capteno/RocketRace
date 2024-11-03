@@ -11,11 +11,9 @@ private:
 
 public:
 	StaticObject();
-	StaticObject(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene);
+	StaticObject(PxRigidStatic* _rigidStatic);
 
 	PxRigidStatic* GetRigidStatic() { return rigidStatic; }
 	void SetRigidStatic(PxRigidStatic* _rigidStatic) { rigidStatic = _rigidStatic; }
-
-	virtual void Update() {};
 };
 

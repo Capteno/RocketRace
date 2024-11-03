@@ -1,21 +1,32 @@
 #include "stdafx.h"
 #include "HandleCameraWithKeyboard.h"
 
-bool HandleCameraWithKeyboard::isCKeyPreviouslyPressed = false;
+bool HandleCameraWithKeyboard::isVKeyPreviouslyPressed = false;
 
 void HandleCameraWithKeyboard::handleChangementCamera(CDIManipulateur& GestionnaireDeSaisie,  ECameraType* currentTypeCamera) {
-	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_C)) {
-		if (!isCKeyPreviouslyPressed) {
-			*currentTypeCamera = (*currentTypeCamera == FREE) ? LEVEL : FREE;
-			isCKeyPreviouslyPressed = true;
+	if (GestionnaireDeSaisie.ToucheAppuyee(DIK_L) && *currentTypeCamera != LEVEL) { // Passer à la level caméra
+		*currentTypeCamera = LEVEL;
+	}
+	else if (GestionnaireDeSaisie.ToucheAppuyee(DIK_F) && *currentTypeCamera != FREE) { // Passer à la free caméra (debug)
+		*currentTypeCamera = FREE;
+	}
+	else if (GestionnaireDeSaisie.ToucheAppuyee(DIK_V)) { // Passer à la caméra du véhicule
+		if (*currentTypeCamera == LEVEL || *currentTypeCamera == FREE) { // Third Person par défaut si l'on est en level ou free cam
+			*currentTypeCamera = FIRST_PERSON;
+		}
+		else {
+			if (!isVKeyPreviouslyPressed) {
+				*currentTypeCamera = (*currentTypeCamera == FIRST_PERSON ? THIRD_PERSON : FIRST_PERSON);
+				isVKeyPreviouslyPressed = true;
+			}
 		}
 	}
 	else {
-		isCKeyPreviouslyPressed = false;
+		isVKeyPreviouslyPressed = false;
 	}
 }
 
-void HandleCameraWithKeyboard::handleDeplacementFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
+void HandleCameraWithKeyboard::handleDeplacementFreeCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera, const double TempsEcoule) {
 
 	XMVECTOR position = camera->GetPosition();
 	XMVECTOR direction = camera->GetDirection();
@@ -48,7 +59,7 @@ void HandleCameraWithKeyboard::handleDeplacementFreeCamera(CDIManipulateur& Gest
 	camera->Update();
 }
 
-void HandleCameraWithKeyboard::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
+void HandleCameraWithKeyboard::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera, const double TempsEcoule) {
 
 	const float yawSpeed = camera->GetSpeed() *  TempsEcoule;
 	const float pitchSpeed = camera->GetSpeed() * TempsEcoule;
@@ -70,7 +81,7 @@ void HandleCameraWithKeyboard::handleRotationFreeCamera(CDIManipulateur& Gestion
 	camera->Update();
 }
 
-void HandleCameraWithKeyboard::handleDeplacementLevelCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera, const double TempsEcoule) {
+void HandleCameraWithKeyboard::handleDeplacementLevelCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera, const double TempsEcoule) {
 	XMVECTOR position = camera->GetPosition();
 	const float speed = camera->GetSpeed() * TempsEcoule;
 

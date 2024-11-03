@@ -11,7 +11,7 @@ private:
 
 public:
 	MeshObject();
-	MeshObject(float size, PxTransform _transform, CDispositifD3D11* pDispositif);
+	MeshObject(std::unique_ptr<CObjet3D> _mesh);
 
 	CObjet3D* GetMesh() { return mesh.get(); }
 	void SetMesh(std::unique_ptr<CObjet3D> _mesh) { mesh = std::move(_mesh); }

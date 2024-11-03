@@ -19,6 +19,6 @@ protected:
 	//std::vector<float> scale;
 
 public:
-	virtual void Update() = 0;
+	virtual void Update() {};
 };
 

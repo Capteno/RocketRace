@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "HandleCameraWithMouse.h"
 
-void HandleCameraWithMouse::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, CCamera* camera) {
+void HandleCameraWithMouse::handleRotationFreeCamera(CDIManipulateur& GestionnaireDeSaisie, Camera* camera) {
 
 	if ((GestionnaireDeSaisie.EtatSouris().rgbButtons[0] & 0x80)) {
 		float dx = static_cast<float>(GestionnaireDeSaisie.EtatSouris().lX) * camera->GetSensibility_X();

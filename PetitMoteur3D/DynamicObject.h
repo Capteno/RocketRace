@@ -10,7 +10,7 @@ private:
 
 public:
 	DynamicObject();
-	DynamicObject(float size, PxTransform _transform, PxPhysics* pxPhysics, PxMaterial* pxMaterial, PxScene* pxScene);
+	DynamicObject(PxRigidDynamic* _rigidDynamic);
 
 	PxRigidDynamic* GetRigidDynamic() { return rigidDynamic; }
 	void SetRigidDynamic(PxRigidDynamic* _rigidDynamic) { rigidDynamic = _rigidDynamic; }

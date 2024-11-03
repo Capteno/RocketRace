@@ -25,7 +25,7 @@ void PhysicsManager::InitPhysics(bool interactive, PhysXData* pxData) {
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 	}
-	pxData->pxMaterial = pxData->pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
+	pxData->pxMaterial = pxData->pxPhysics->createMaterial(0.5f, 0.5f, 0.0f);
 }
 
 void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData, std::vector<DynamicMeshObject*> gameObjects) {
@@ -44,7 +44,7 @@ void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData, std::v
 			float norm = massCenter * gameobject->GetRigidDynamic()->getMass() * pxData->gravityValue;
 			//sqrdist = 1;
 			auto gravityForce = vec.getNormalized() * norm / sqrdist;
-			gameobject->GetRigidDynamic()->addForce(gravityForce);
+			gameobject->GetRigidDynamic()->addForce(gravityForce*5);
 		}
 		
 	}
