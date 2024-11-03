@@ -78,12 +78,6 @@
     <ClCompile Include="DDSTextureLoader11.cpp">
       <Filter>Fichiers sources\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="HandleCameraWithKeyboard.cpp">
-      <Filter>Fichiers sources\Camera</Filter>
-    </ClCompile>
-    <ClCompile Include="HandleCameraWithMouse.cpp">
-      <Filter>Fichiers sources\Camera</Filter>
-    </ClCompile>
     <ClCompile Include="Camera.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
@@ -150,6 +144,9 @@
     <ClCompile Include="VehiculeCamera.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
+    <ClCompile Include="CameraManager.cpp">
+      <Filter>Fichiers sources\Camera</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Skybox.h">
@@ -165,12 +162,6 @@
       <Filter>Fichiers d%27en-tête\Texture</Filter>
     </ClInclude>
     <ClInclude Include="Camera.h">
-      <Filter>Fichiers d%27en-tête\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="HandleCameraWithKeyboard.h">
-      <Filter>Fichiers d%27en-tête\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="HandleCameraWithMouse.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
     <ClInclude Include="Dispositif.h">
@@ -249,6 +240,12 @@
       <Filter>Fichiers d%27en-tête\Core</Filter>
     </ClInclude>
     <ClInclude Include="VehiculeCamera.h">
+      <Filter>Fichiers d%27en-tête\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Constantes.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="CameraManager.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
   </ItemGroup>

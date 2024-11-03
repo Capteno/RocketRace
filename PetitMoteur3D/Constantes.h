@@ -1,0 +1,58 @@
+#pragma once
+
+// Moteur 
+constexpr int	 IMAGES_PAR_SECONDE = 60;
+constexpr double ECART_TEMPS = 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
+
+// Camera
+constexpr float PLAN_RAPPROCHE = 0.1;
+constexpr float PLAN_ELOIGNE = 10000.0; // A changer
+constexpr float RATIO_WIDTH = 15.0f;
+constexpr float RATIO_HEIGHT = 15.0f;
+
+constexpr float SPEED = 0.25f;
+
+constexpr float DIRECTION_Y_MAX = 1.0f;
+constexpr float DIRECTION_Y_MIN = -1.0f;
+
+constexpr float SENSIBILITY_X = 0.0001f;
+constexpr float SENSIBILITY_Y = 0.0001f;
+
+constexpr float X_UP = 0.0f;
+constexpr float Y_UP = 1.0f;
+constexpr float Z_UP = 0.0f;
+constexpr float W_UP = 1.0f;
+
+	// Free Cam
+constexpr float INIT_POS_X_FREE = 0.0f;
+constexpr float INIT_POS_Y_FREE = 120.0f;
+constexpr float INIT_POS_Z_FREE = -100.0f;
+constexpr float INIT_POS_W_FREE = 1.0f;
+
+constexpr float INIT_DIR_X_FREE = 0.0f;
+constexpr float INIT_DIR_Y_FREE =0.0f;
+constexpr float INIT_DIR_Z_FREE = 1.0f;
+constexpr float INIT_DIR_W_FREE = 0.0f;
+
+	// Level Cam
+constexpr float INIT_POS_X_LEVEL = 0.0f;
+constexpr float INIT_POS_Y_LEVEL = 250.0f;
+constexpr float INIT_POS_Z_LEVEL = 0.0f;
+constexpr float INIT_POS_W_LEVEL = 1.0f;
+
+constexpr float INIT_DIR_X_LEVEL = 0.0f;
+constexpr float INIT_DIR_Y_LEVEL = -1.0f;
+constexpr float INIT_DIR_Z_LEVEL = 0.0f;
+constexpr float INIT_DIR_W_LEVEL = 0.0f;
+
+// Véhicule Camera
+constexpr float Y_DIFF_THIRD = 15.0f;
+constexpr float Y_DIFF_BACK = 15.0f;
+
+constexpr float Z_DIFF_FIRST = 15.0f;
+constexpr float Z_DIFF_THIRD = -150.0f;
+constexpr float Z_DIFF_BACK = 150.0f;
+
+constexpr float ORIENTATION_FIRST = 0.0f;
+constexpr float ORIENTATION_THIRD = -0.1f;
+constexpr float ORIENTATION_BACK = 0.0f;

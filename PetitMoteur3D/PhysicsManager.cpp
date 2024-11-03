@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "PhysicsManager.h"
 #include "DynamicMeshObject.h"
-void PhysicsManager::InitPhysics(bool interactive, PhysXData* pxData) {
+void PhysicsManager::InitPhysics(bool interactive, SPhysXData* pxData) {
 	pxData->pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxData->pxAllocator, pxData->pxErrorCallback);
 
 	pxData->pxPvd = PxCreatePvd(*pxData->pxFoundation);
@@ -28,7 +28,7 @@ void PhysicsManager::InitPhysics(bool interactive, PhysXData* pxData) {
 	pxData->pxMaterial = pxData->pxPhysics->createMaterial(0.5f, 0.5f, 0.0f);
 }
 
-void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData, std::vector<DynamicMeshObject*> gameObjects) {
+void PhysicsManager::StepPhysics(bool /*interactive*/, SPhysXData* pxData, std::vector<DynamicMeshObject*> gameObjects) {
 	const int n = pxData->pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 	PxActor** buffer = new PxActor * [n];
 	pxData->pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
@@ -52,7 +52,7 @@ void PhysicsManager::StepPhysics(bool /*interactive*/, PhysXData* pxData, std::v
 	pxData->pxScene->fetchResults(true);
 }
 
-void PhysicsManager::CleanupPhysics(bool /*interactive*/, PhysXData* pxData) {
+void PhysicsManager::CleanupPhysics(bool /*interactive*/, SPhysXData* pxData) {
 	PX_RELEASE(pxData->pxScene);
 	PX_RELEASE(pxData->pxDispatcher);
 	PX_RELEASE(pxData->pxPhysics);

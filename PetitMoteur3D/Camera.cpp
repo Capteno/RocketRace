@@ -55,13 +55,13 @@ void Camera::ChangeSize(float width, float height, ECameraType camType) {
 			pMatProj = XMMatrixPerspectiveFovLH(
 				champDeVision,
 				ratioDAspect,
-				planRapproche,
-				planEloigne);
+				PLAN_RAPPROCHE,
+				PLAN_ELOIGNE);
 		}
 		else {
-			float halfWidth = width / 15.0f;
-			float halfHeight = height / 15.0f;
-			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, planRapproche, planEloigne);
+			float halfWidth = width / RATIO_WIDTH;
+			float halfHeight = height / RATIO_HEIGHT;
+			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE);
 		}
 
 

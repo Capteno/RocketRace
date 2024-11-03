@@ -108,6 +108,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Bloc.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="CBlocEffet1.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CDIManipulateur.cpp" />
@@ -120,10 +121,8 @@
     <ClCompile Include="GestionnaireDeTexture.cpp" />
     <ClCompile Include="Horloge.cpp" />
     <ClCompile Include="InfoDispositif.cpp" />
-    <ClCompile Include="HandleCameraWithKeyboard.cpp" />
     <ClCompile Include="Moteur.cpp" />
     <ClCompile Include="MoteurWindows.cpp" />
-    <ClCompile Include="HandleCameraWithMouse.cpp" />
     <ClCompile Include="PetitMoteur3D.cpp" />
     <ClCompile Include="PhysicsManager.cpp" />
     <ClCompile Include="Skybox.cpp" />
@@ -141,9 +140,11 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bloc.h" />
+    <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CDIManipulateur.h" />
+    <ClInclude Include="Constantes.h" />
     <ClInclude Include="MeshObject.h" />
     <ClInclude Include="DynamicObject.h" />
     <ClInclude Include="DynamicMeshObject.h" />
@@ -154,10 +155,8 @@
     <ClInclude Include="GestionnaireDeTextures.h" />
     <ClInclude Include="Horloge.h" />
     <ClInclude Include="InfoDispositif.h" />
-    <ClInclude Include="HandleCameraWithKeyboard.h" />
     <ClInclude Include="Moteur.h" />
     <ClInclude Include="MoteurWindows.h" />
-    <ClInclude Include="HandleCameraWithMouse.h" />
     <ClInclude Include="Objet3D.h" />
     <ClInclude Include="PetitMoteur3D.h" />
     <ClInclude Include="PhysicsManager.h" />

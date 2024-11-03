@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Constantes.h"
+
 #include <DirectXMath.h>
 
 using namespace DirectX;
@@ -24,13 +26,6 @@ protected:
 
 	float champDeVision = XM_PI / 4; // 45 degrés 
 	float ratioDAspect = 1920 / 1080;
-	const float planRapproche = 0.1;
-	const float planEloigne = 10000.0; // A changer
-	const float SPEED = 0.25f; 
-	const float DIRECTION_Y_MAX = 1.0f;
-	const float DIRECTION_Y_MIN = -1.0f;
-	const float SENSIBILITY_X = 0.0001f;
-	const float SENSIBILITY_Y = 0.0001f;
 
 public :
 	Camera() = default;

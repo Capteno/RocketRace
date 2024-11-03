@@ -3,9 +3,11 @@
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
 #include "../physx/snippets/snippetcommon/SnippetPVD.h"
+
 using namespace physx;
+
 class DynamicMeshObject;
-struct PhysXData {
+struct SPhysXData {
 	inline static PxDefaultAllocator		pxAllocator;
 	inline static PxDefaultErrorCallback	pxErrorCallback;
 	inline static PxFoundation*				pxFoundation = NULL;

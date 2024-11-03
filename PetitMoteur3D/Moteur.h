@@ -11,8 +11,7 @@
 #include "Camera.h" 
 #include "VehiculeCamera.h" 
 #include "CDIManipulateur.h" 
-#include "HandleCameraWithKeyboard.h" 
-#include "HandleCameraWithMouse.h" 
+#include "CameraManager.h"
 #include "Terrain.h"
 
 #include "DynamicObject.h"
@@ -21,6 +20,7 @@
 #include "StaticMeshObject.h"
 #include "StaticObject.h"
 
+#include "Constantes.h"
 #include "PhysXData.h"
 #include "PhysicsManager.h"
 
@@ -31,8 +31,6 @@
 
 namespace PM3D
 {
-	constexpr int	 IMAGESPARSECONDE = 60;
-	constexpr double EcartTemps = 1.0 / static_cast<double>(IMAGESPARSECONDE);
 
 //
 //   TEMPLATE : CMoteur
@@ -74,12 +72,10 @@ protected:
 	VehiculeCamera firstPersonCamera;					// First Person Camera
 	VehiculeCamera thirdPersonCamera;					// Third Person Camera
 	VehiculeCamera backCamera;							// Camera regardant derrière le véhicule
-	ECameraType currentTypeCamera = THIRD_PERSON;
-	HandleCameraWithKeyboard handleCameraKeyboard;		// Gestionnaire de la caméra à partir de saisie clavier
-	HandleCameraWithMouse handleCameraMouse;			// Gestionnaire de la caméra à partir de saisie souris
+	ECameraType pCurrentTypeCamera = THIRD_PERSON;
 
 private:
-	PhysXData pxData;	// Données de PhysX
+	SPhysXData pxData;
 	PxRigidDynamic* pPhysXVehicule;
 
 public:
@@ -93,25 +89,7 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				handleCameraKeyboard.handleChangementCamera(inputManager, &currentTypeCamera);
-				if (currentTypeCamera == FREE) {
-					handleCameraKeyboard.handleDeplacementFreeCamera(inputManager, &freeCamera, tempsEcoule);
-					handleCameraKeyboard.handleRotationFreeCamera(inputManager, &freeCamera, tempsEcoule);
-					handleCameraMouse.handleRotationFreeCamera(inputManager, &freeCamera);
-				}
-				else if (currentTypeCamera == THIRD_PERSON) {
-					handleCameraMouse.handleRotationFreeCamera(inputManager, &thirdPersonCamera);
-					thirdPersonCamera.Update(THIRD_PERSON);
-				}
-				else if (currentTypeCamera == FIRST_PERSON) {
-					firstPersonCamera.Update(FIRST_PERSON);
-				}
-				else if (currentTypeCamera == BACK) {
-					backCamera.Update(BACK);
-				}
-				else if (currentTypeCamera == LEVEL) { 
-					handleCameraKeyboard.handleDeplacementLevelCamera(inputManager, &levelCamera, tempsEcoule); 
-				}
+				CameraManager::HandleCameras(inputManager, &pCurrentTypeCamera, &freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera, tempsEcoule);
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				if (inputManager.ToucheAppuyee(DIK_SPACE)) {
@@ -174,7 +152,7 @@ public:
 		const int64_t TempsCompteurCourant = GetTimeSpecific();	// Méthode pour lire l’heure et calculer le temps écoulé
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		 
-		if (TempsEcoule > EcartTemps) {	// Est-il temps de rendre l’image ?
+		if (TempsEcoule > ECART_TEMPS) {	// Est-il temps de rendre l’image ?
 			PhysicsManager::StepPhysics(true, &pxData, gameObjects_DMP); // On simule la physique
 			pDispositif->Present();	// Affichage optimisé 
 			AnimeScene(TempsEcoule); // On prépare la prochaine image 
@@ -193,7 +171,7 @@ public:
 	Camera& GetFirstPersonCamera() { return firstPersonCamera; }
 	Camera& GetThirdPersonCamera() { return thirdPersonCamera; }
 	Camera& GetBackCamera() { return backCamera; }
-	ECameraType GetTypeCurrentCamera() { return currentTypeCamera; }
+	ECameraType GetTypeCurrentCamera() { return pCurrentTypeCamera; }
 
 protected:
 	virtual ~CMoteur() {
@@ -211,19 +189,10 @@ protected:
 		if (!InitObjets()) return 1;
 
 		// Ajustement du ratio par rapport à la taille de la fenêtre
-		const float largeur = static_cast<float>(pDispositif->GetLargeurClient());
-		const float hauteur = static_cast<float>(pDispositif->GetHauteurClient());
+		const float width = static_cast<float>(pDispositif->GetLargeurClient());
+		const float height = static_cast<float>(pDispositif->GetHauteurClient());
 
-		// Initialisation des caméras
-		freeCamera.Init(XMVectorSet(0.0f, 120.0f, -100.0f, 1.0f),
-						XMVectorSet(0.0f, 0.0f, 10.0f, 0.0f),
-						XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FREE);
-		levelCamera.Init(XMVectorSet(0.0f, 250.0f, 0.0f, 1.0f),
-						XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f),
-						XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), largeur, hauteur, LEVEL);
-		firstPersonCamera.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, FIRST_PERSON, pPhysXVehicule);
-		thirdPersonCamera.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, THIRD_PERSON, pPhysXVehicule);
-		backCamera.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 1.0f), largeur, hauteur, BACK, pPhysXVehicule);
+		CameraManager::InitCameras(&freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera, width, height, pPhysXVehicule);
 
 		return 0;
 	}
