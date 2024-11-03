@@ -178,6 +178,25 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 	case WM_DESTROY:
 		PostQuitMessage(0);
 		break;
+
+	case WM_SETFOCUS:
+	{
+		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+		if (pMonMoteur && !pMonMoteur->HasFocus()) {
+			pMonMoteur->inputManager.Acquire();
+			pMonMoteur->SetFocus(true);
+		}
+
+		return DefWindowProc(hWnd, message, wParam, lParam);
+	}
+	case WM_KILLFOCUS:
+	{
+		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+		if (pMonMoteur && pMonMoteur->HasFocus()) {
+			pMonMoteur->SetFocus(false);
+		}
+		break;
+	}
 	case WM_SIZE:
 	{
 		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
@@ -185,8 +204,6 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 			
 			int width = LOWORD(lParam);
 			int height = HIWORD(lParam);
-
-			CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
 
 			pMonMoteur->GetFreeCamera().ChangeSize(width, height, FREE);
 			pMonMoteur->GetLevelCamera().ChangeSize(width, height, LEVEL);

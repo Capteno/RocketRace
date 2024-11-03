@@ -24,6 +24,8 @@ public:
 	bool ToucheRelachee(UINT touche) noexcept;
 	const DIMOUSESTATE& EtatSouris() { return mouseState; }
 
+	void Acquire() noexcept;
+
 protected:
 	DIMOUSESTATE mouseState;
 };

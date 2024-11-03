@@ -41,6 +41,13 @@ namespace PM3D
 		virtual void BeginRenderSceneSpecific() override;
 		virtual void EndRenderSceneSpecific() override;
 
+	private:
+		bool windowHasFocus = true;
+
+	public:
+		bool HasFocus() const { return windowHasFocus; }
+		void SetFocus(bool focus) { windowHasFocus = focus; }
+
 	};
 
 } // namespace PM3D
