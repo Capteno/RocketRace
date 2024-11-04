@@ -187,7 +187,8 @@
   <ItemGroup>
     <FxCompile Include="MiniPhong.fx" />
     <FxCompile Include="MiniPhong2.fx" />
-    <FxCompile Include="MiniPhong3.fx" />
+    <FxCompile Include="MiniPhongSkybox.fx" />
+    <FxCompile Include="MiniPhongSkybox2.fx" />
     <FxCompile Include="VSMiniPhong.hlsl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

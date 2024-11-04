@@ -275,9 +275,10 @@
   <ItemGroup>
     <FxCompile Include="MiniPhong2.fx" />
     <FxCompile Include="MiniPhong.fx" />
-    <FxCompile Include="MiniPhong3.fx" />
     <FxCompile Include="VSMiniPhong.hlsl">
       <Filter>Fichiers sources\Shaders</Filter>
     </FxCompile>
+    <FxCompile Include="MiniPhongSkybox.fx" />
+    <FxCompile Include="MiniPhongSkybox2.fx" />
   </ItemGroup>
 </Project>
