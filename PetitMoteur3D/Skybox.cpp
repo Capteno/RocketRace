@@ -12,7 +12,15 @@ namespace PM3D
 {
 	struct ShadersParams
 	{
-		XMMATRIX viewProj; // la matrice de vue-projection
+		XMMATRIX matWorldViewProj; // la matrice totale 
+		XMMATRIX matWorld; // matrice de transformation dans le monde 
+		XMMATRIX viewProj; // matrice de vue-projection
+		XMVECTOR vLumiere; // la position de la source d’éclairage (Point) 
+		XMVECTOR vCamera; // la position de la caméra 
+		XMVECTOR vAEcl; // la valeur ambiante de l’éclairage 
+		XMVECTOR vAMat; // la valeur ambiante du matériau 
+		XMVECTOR vDEcl; // la valeur diffuse de l’éclairage 
+		XMVECTOR vDMat; // la valeur diffuse du matériau 
 	};
 
 	CSkybox::~CSkybox()
@@ -140,66 +148,6 @@ namespace PM3D
 		matWorld = XMMatrixIdentity();
 	}
 
-	void CSkybox::InitShaders()
-	{
-		// Compilation et chargement du vertex shader 
-		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
-		ID3DBlob* pVSBlob = nullptr;
-
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.vhl",
-			NULL, NULL,
-			"MiniPhongVS",
-			"vs_5_0",
-			D3DCOMPILE_ENABLE_STRICTNESS,
-			0,
-			&pVSBlob,
-			NULL), DXE_FICHIER_VS);
-
-		DXEssayer(pD3DDevice->CreateVertexShader(pVSBlob->GetBufferPointer(),
-			pVSBlob->GetBufferSize(),
-			nullptr,
-			&pVertexShader),
-			0);
-
-		// Créer l’organisation des sommets 
-		pVertexLayout = nullptr;
-
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
-			pVSBlob->GetBufferPointer(),
-			pVSBlob->GetBufferSize(),
-			&pVertexLayout),
-			0);
-		pVSBlob->Release(); // On n’a plus besoin du blob
-
-		// Création d’un tampon pour les constantes du VS 
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer);
-
-		// Compilation et chargement du pixel shader 
-		ID3DBlob* pPSBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.phl",
-			NULL, NULL,
-			"MiniPhongPS",
-			"ps_5_0",
-			D3DCOMPILE_ENABLE_STRICTNESS,
-			0,
-			&pPSBlob,
-			NULL), DXE_FICHIER_PS);
-
-		DXEssayer(pD3DDevice->CreatePixelShader(pPSBlob->GetBufferPointer(),
-			pPSBlob->GetBufferSize(),
-			nullptr,
-			&pPixelShader),
-			0);
-		pPSBlob->Release(); // On n’a plus besoin du blob 
-	}
-
 	void CSkybox::Anime(float tempsEcoule)
 	{
 		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
@@ -237,15 +185,25 @@ namespace PM3D
 
 		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
 
-		//if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
-		//	sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
-		//else
-		//	sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
-
-		if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
+		switch (CMoteurWindows::GetInstance().GetTypeCurrentCamera()) {
+		case FREE:
 			sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera()->GetMatViewProj();
-		else
+			break;
+		case LEVEL:
 			sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera()->GetMatViewProj();
+			break;
+		case FIRST_PERSON:
+			sp.viewProj = CMoteurWindows::GetInstance().GetFirstPersonCamera()->GetMatViewProj();
+			break;
+		case THIRD_PERSON:
+			sp.viewProj = CMoteurWindows::GetInstance().GetThirdPersonCamera()->GetMatViewProj();
+			break;
+		case BACK:
+			sp.viewProj = CMoteurWindows::GetInstance().GetBackCamera()->GetMatViewProj();
+			break;
+		default:
+			break;
+		}
 
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
@@ -283,7 +241,7 @@ namespace PM3D
 		// Pour l’effet 
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhong3.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"MiniPhongSkybox2.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			0);

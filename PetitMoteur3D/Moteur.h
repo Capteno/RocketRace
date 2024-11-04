@@ -148,7 +148,7 @@ public:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		 
 		if (TempsEcoule > ECART_TEMPS) {	// Est-il temps de rendre l’image ?
-			PhysicsManager::StepPhysics(true, &pxData, gameObjects_DMP); // On simule la physique
+			//PhysicsManager::StepPhysics(true, &pxData, gameObjects_DMP); // On simule la physique
 			pDispositif->Present();	// Affichage optimisé 
 			AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
@@ -199,17 +199,17 @@ protected:
 		//listeScene.push_back(std::move(pBloc));
 
 		// =============== Skybox ===============
-		//auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		//pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
-		//listeScene.push_back(std::move(pSkybox));
+		auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
+		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
+		listeScene.push_back(std::move(pSkybox));
 		
 		// =============== Terrain ===============
 
-		//std::unique_ptr<CTerrain> pTerrain = std::make_unique<CTerrain>(pDispositif);
-		//pTerrain->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif),
-		//	texturesManager.GetNewTexture(L"snow.dds", pDispositif),
-		//	texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		//listeScene.push_back(std::move(pTerrain))
+		/*std::unique_ptr<CTerrain> pTerrain = std::make_unique<CTerrain>(pDispositif);
+		pTerrain->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif),
+			texturesManager.GetNewTexture(L"snow.dds", pDispositif),
+			texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		listeScene.push_back(std::move(pTerrain));*/
 
 		// =============== Sphere ===============
 		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
@@ -217,7 +217,7 @@ protected:
 		listeScene.push_back(std::move(pSphere));*/
 
 		// ============== PhysX =================
-		const PxTransform transformCentreGravite(PxVec3(0.0f, -1000.0f, 0.0f));
+		/*const PxTransform transformCentreGravite(PxVec3(0.0f, -1000.0f, 0.0f));
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
 		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
@@ -227,72 +227,72 @@ protected:
 		const float zMur = 500.0f;
 		const float xVehicule = 10.0f;
 		const float yVehicule = 10.0f;
-		const float zVehicule = 10.0f;
+		const float zVehicule = 10.0f;*/
 
 		// =========================================================== Centre de gravité ========================================================================= //
 
-		// Création du mesh
-		std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite, pDispositif);
-		pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
+		//// Création du mesh
+		//std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite, pDispositif);
+		//pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
 
-		// Création de l'objet physx
-		PxRigidDynamic* pPhysXGravityCenter = pxData.pxPhysics->createRigidDynamic(transformCentreGravite);
-		if (pPhysXGravityCenter) {
-			pPhysXGravityCenter->setMass(massCentreGravite);
-			PxShape* pShapeCentreGravite = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *pxData.pxMaterial);
-			if (pShapeCentreGravite) {
-				pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
-				pShapeCentreGravite->release();
-			}
-			pxData.pxScene->addActor(*pPhysXGravityCenter);
-		}
+		//// Création de l'objet physx
+		//PxRigidDynamic* pPhysXGravityCenter = pxData.pxPhysics->createRigidDynamic(transformCentreGravite);
+		//if (pPhysXGravityCenter) {
+		//	pPhysXGravityCenter->setMass(massCentreGravite);
+		//	PxShape* pShapeCentreGravite = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *pxData.pxMaterial);
+		//	if (pShapeCentreGravite) {
+		//		pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
+		//		pShapeCentreGravite->release();
+		//	}
+		//	pxData.pxScene->addActor(*pPhysXGravityCenter);
+		//}
 
-		// Création du DynamicMeshObject
-		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
-		pxData.gravityValue = 1.0f;
-		pxData.gravityCenter = pObjectCentreGravite;
-		gameObjects_DMP.push_back(pObjectCentreGravite);
+		//// Création du DynamicMeshObject
+		//DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
+		//pxData.gravityValue = 1.0f;
+		//pxData.gravityCenter = pObjectCentreGravite;
+		//gameObjects_DMP.push_back(pObjectCentreGravite);
 
 		// ================================================================== Mur ================================================================================ //
 
-		// Création du mesh
-		std::unique_ptr<CObjet3D> pMeshMur = std::make_unique<CBlocEffet1>(xMur, yMur, zMur, pDispositif);
-		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
-		pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
-		// Création de l'objet physx
-		PxRigidStatic* pPhysXMur = pxData.pxPhysics->createRigidStatic(transformMur);
-		PxShape* pShapeMur = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *pxData.pxMaterial);
-		if (pShapeMur) {
-			pPhysXMur->attachShape(*pShapeMur);
-			pShapeMur->release();
-		}
-		pxData.pxScene->addActor(*pPhysXMur);
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
-		gameObjects_SMP.push_back(pObjectMur);
+		//// Création du mesh
+		//std::unique_ptr<CObjet3D> pMeshMur = std::make_unique<CBlocEffet1>(xMur, yMur, zMur, pDispositif);
+		//pMeshMur->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
+		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
+		//// Création de l'objet physx
+		//PxRigidStatic* pPhysXMur = pxData.pxPhysics->createRigidStatic(transformMur);
+		//PxShape* pShapeMur = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *pxData.pxMaterial);
+		//if (pShapeMur) {
+		//	pPhysXMur->attachShape(*pShapeMur);
+		//	pShapeMur->release();
+		//}
+		//pxData.pxScene->addActor(*pPhysXMur);
+		//// Création du StaticMeshObject
+		//StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+		//gameObjects_SMP.push_back(pObjectMur);
 
 		// ================================================================ VEHICULE ============================================================================== //
 
-		// Création du mesh
-		std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
-		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
+		//// Création du mesh
+		//std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
+		//pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		//pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
 
-		// Création de l'objet physx
-		pPhysXVehicule = pxData.pxPhysics->createRigidDynamic(transformVehicule);
-		if (pPhysXVehicule) {
-			//pPhysXVehicule->setMass(100);
-			PxShape* pShapeVehicule = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *pxData.pxMaterial);
-			if (pShapeVehicule) {
-				pPhysXVehicule->attachShape(*pShapeVehicule);
-				pShapeVehicule->release();
-			}
-			pxData.pxScene->addActor(*pPhysXVehicule);
-		}
+		//// Création de l'objet physx
+		//pPhysXVehicule = pxData.pxPhysics->createRigidDynamic(transformVehicule);
+		//if (pPhysXVehicule) {
+		//	//pPhysXVehicule->setMass(100);
+		//	PxShape* pShapeVehicule = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *pxData.pxMaterial);
+		//	if (pShapeVehicule) {
+		//		pPhysXVehicule->attachShape(*pShapeVehicule);
+		//		pShapeVehicule->release();
+		//	}
+		//	pxData.pxScene->addActor(*pPhysXVehicule);
+		//}
 
-		// Création du DynamicMeshObject
-		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
-		gameObjects_DMP.push_back(pObjectVehicule);
+		//// Création du DynamicMeshObject
+		//DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
+		//gameObjects_DMP.push_back(pObjectVehicule);
 
 		return true;
 	}

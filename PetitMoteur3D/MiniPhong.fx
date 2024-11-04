@@ -22,6 +22,7 @@ struct VS_Sortie
 VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
 {
     VS_Sortie sortie = (VS_Sortie) 0;
+    
     sortie.Pos = mul(Pos, matWorldViewProj);
     sortie.Norm = mul(float4(Normale, 0.0f), matWorld).xyz;
     float3 PosWorld = mul(Pos, matWorld).xyz;
