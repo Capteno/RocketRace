@@ -43,17 +43,17 @@ void CameraManager::HandleDeplacementFreeCamera(CDIManipulateur& inputManager, C
 	float speed = pCamera->GetSpeed() * TempsEcoule;
 
 	// Déplacements de la caméra en fonction des touches directionnelles
-	if (inputManager.ToucheAppuyee(DIK_UP)) {
+	if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
 		position += XMVector3Normalize(direction) * speed; // Avancer
 	}
-	if (inputManager.ToucheAppuyee(DIK_DOWN)) {
+	if (inputManager.ToucheAppuyee(DIK_S)) {
 		position -= XMVector3Normalize(direction) * speed; // Reculer
 	}
-	if (inputManager.ToucheAppuyee(DIK_LEFT)) {
+	if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
 		XMVECTOR left = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 		position += XMVector3Normalize(left) * speed; // Gauche
 	}
-	if (inputManager.ToucheAppuyee(DIK_RIGHT)) {
+	if (inputManager.ToucheAppuyee(DIK_D)) {
 		XMVECTOR right = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 		position -= XMVector3Normalize(right) * speed; // Droite
 	}
@@ -75,16 +75,16 @@ void CameraManager::HandleRotationFreeCamera(CDIManipulateur& inputManager, Came
 	const float pitchSpeed = pCamera->GetSpeed() * TempsEcoule;
 
 	// Rotation de la caméra avec les touches de direction
-	if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
+	if (inputManager.ToucheAppuyee(DIK_LEFT)) {
 		pCamera->Rotate(TempsEcoule, -yawSpeed, 0.0f); // Rotation gauche
 	}
-	if (inputManager.ToucheAppuyee(DIK_D)) {
+	if (inputManager.ToucheAppuyee(DIK_RIGHT)) {
 		pCamera->Rotate(TempsEcoule, yawSpeed, 0.0f); // Rotation droite
 	}
-	if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z)) && XMVectorGetY(pCamera->GetDirection()) < pCamera->GetDirectionMax_Y()) {
+	if (inputManager.ToucheAppuyee(DIK_UP) && XMVectorGetY(pCamera->GetDirection()) < pCamera->GetDirectionMax_Y()) {
 		pCamera->Rotate(TempsEcoule, 0.0f, -pitchSpeed); // Rotation haut
 	}
-	if (inputManager.ToucheAppuyee(DIK_S) && XMVectorGetY(pCamera->GetDirection()) > pCamera->GetDirectionMin_Y()) {
+	if (inputManager.ToucheAppuyee(DIK_DOWN) && XMVectorGetY(pCamera->GetDirection()) > pCamera->GetDirectionMin_Y()) {
 		pCamera->Rotate(TempsEcoule, 0.0f, pitchSpeed); // Rotation bas
 	}
 
@@ -96,16 +96,16 @@ void CameraManager::HandleDeplacementLevelCamera(CDIManipulateur& inputManager, 
 	const float speed = pCamera->GetSpeed() * TempsEcoule;
 
 	// Déplacement uniquement sur les axes X et Z (plan horizontal)
-	if (inputManager.ToucheAppuyee(DIK_RIGHT)) {
+	if (inputManager.ToucheAppuyee(DIK_D)) {
 		position += XMVectorSet(speed, 0.0f, 0.0f, 0.0f); // Droite
 	}
-	if (inputManager.ToucheAppuyee(DIK_LEFT)) {
+	if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
 		position -= XMVectorSet(speed, 0.0f, 0.0f, 0.0f); // Gauche
 	}
-	if (inputManager.ToucheAppuyee(DIK_UP)) {
+	if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
 		position += XMVectorSet(0.0f, 0.0f, speed, 0.0f); // Avant
 	}
-	if (inputManager.ToucheAppuyee(DIK_DOWN)) {
+	if (inputManager.ToucheAppuyee(DIK_S)) {
 		position -= XMVectorSet(0.0f, 0.0f, speed, 0.0f); // Arrière
 	}
 
@@ -146,15 +146,15 @@ void CameraManager::InitCameras(SCameraData* cameraData, float width, float heig
 	
 	cameraData->pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 						XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
-						XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, FREE);
+						XMVectorSet(INIT_UP_X_FREE, INIT_UP_Y_FREE, INIT_UP_Z_FREE, INIT_UP_W_FREE), width, height, FREE);
 
 	cameraData->pLevelCamera->Init(	XMVectorSet(INIT_POS_X_LEVEL, INIT_POS_Y_LEVEL, INIT_POS_Z_LEVEL, INIT_POS_W_LEVEL),
 						XMVectorSet(INIT_DIR_X_LEVEL, INIT_DIR_Y_LEVEL, INIT_DIR_Z_LEVEL, INIT_DIR_W_LEVEL),
-						XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, LEVEL);
+						XMVectorSet(INIT_UP_X_LEVEL, INIT_UP_Y_LEVEL, INIT_UP_Z_LEVEL, INIT_UP_W_LEVEL), width, height, LEVEL);
 
-	cameraData->pFirstPersonCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, FIRST_PERSON, pPhysXVehicule);
-	cameraData->pThirdPersonCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, THIRD_PERSON, pPhysXVehicule);
-	cameraData->pBackCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, BACK, pPhysXVehicule);
+	cameraData->pFirstPersonCamera->Init(XMVectorSet(INIT_UP_X_FIRST, INIT_UP_Y_FIRST, INIT_UP_Z_FIRST, INIT_UP_W_FIRST), width, height, FIRST_PERSON, pPhysXVehicule);
+	cameraData->pThirdPersonCamera->Init(XMVectorSet(INIT_UP_X_THIRD, INIT_UP_Y_THIRD, INIT_UP_Z_THIRD, INIT_UP_W_THIRD), width, height, THIRD_PERSON, pPhysXVehicule);
+	cameraData->pBackCamera->Init(XMVectorSet(INIT_UP_X_BACK, INIT_UP_Y_BACK, INIT_UP_Z_BACK, INIT_UP_W_BACK), width, height, BACK, pPhysXVehicule);
 }
 
 void CameraManager::HandleCameras(CDIManipulateur& inputManager, SCameraData* cameraData, double tempsEcoule) {

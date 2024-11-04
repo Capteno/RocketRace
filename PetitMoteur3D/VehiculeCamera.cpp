@@ -48,7 +48,7 @@ void VehiculeCamera::Update(ECameraType camType) {
 void VehiculeCamera::GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECameraType camType) {
 	switch (camType) {
 		case FIRST_PERSON:
-			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, 0.0f, Z_DIFF_FIRST));
+			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
 			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, ORIENTATION_FIRST, 0.0f);
 			break;
 		case THIRD_PERSON:
