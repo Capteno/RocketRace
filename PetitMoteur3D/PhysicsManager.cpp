@@ -44,7 +44,7 @@ void PhysicsManager::StepPhysics(bool /*interactive*/, SPhysXData* pxData, std::
 			float norm = massCenter * gameobject->GetRigidDynamic()->getMass() * pxData->gravityValue;
 			//sqrdist = 1;
 			auto gravityForce = vec.getNormalized() * norm / sqrdist;
-			gameobject->GetRigidDynamic()->addForce(gravityForce*5);
+			gameobject->GetRigidDynamic()->addForce(gravityForce*200);
 		}
 		
 	}

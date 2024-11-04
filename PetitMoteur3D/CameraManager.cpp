@@ -36,7 +36,7 @@ void CameraManager::HandleChangementCamera(CDIManipulateur& inputManager, ECamer
 	}
 }
 
-void CameraManager::HandleDeplacementpFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule) {
+void CameraManager::HandleDeplacementFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule) {
 
 	XMVECTOR position = pCamera->GetPosition();
 	XMVECTOR direction = pCamera->GetDirection();
@@ -69,7 +69,7 @@ void CameraManager::HandleDeplacementpFreeCamera(CDIManipulateur& inputManager, 
 	pCamera->Update();
 }
 
-void CameraManager::HandleRotationpFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule) {
+void CameraManager::HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule) {
 
 	const float yawSpeed = pCamera->GetSpeed() * TempsEcoule;
 	const float pitchSpeed = pCamera->GetSpeed() * TempsEcoule;
@@ -91,7 +91,7 @@ void CameraManager::HandleRotationpFreeCamera(CDIManipulateur& inputManager, Cam
 	pCamera->Update();
 }
 
-void CameraManager::HandleDeplacementpLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule) {
+void CameraManager::HandleDeplacementLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule) {
 	XMVECTOR position = pCamera->GetPosition();
 	const float speed = pCamera->GetSpeed() * TempsEcoule;
 
@@ -115,7 +115,7 @@ void CameraManager::HandleDeplacementpLevelCamera(CDIManipulateur& inputManager,
 
 
 
-void CameraManager::HandleRotationpFreeCamera(CDIManipulateur& inputManager, Camera* pCamera) {
+void CameraManager::HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera) {
 
 	if ((inputManager.EtatSouris().rgbButtons[0] & 0x80)) {
 		float dx = static_cast<float>(inputManager.EtatSouris().lX) * pCamera->GetSensibility_X();
@@ -142,38 +142,38 @@ void CameraManager::HandleRotationpFreeCamera(CDIManipulateur& inputManager, Cam
 
 
 
-void CameraManager::InitCameras(Camera* pFreeCamera, Camera* pLevelCamera, VehiculeCamera* pFirstPersonCamera, VehiculeCamera* pThirdPersonCamera, VehiculeCamera* pBackCamera, float width, float height, PxRigidDynamic* pPhysXVehicule) {
+void CameraManager::InitCameras(SCameraData* cameraData, float width, float height, PxRigidDynamic* pPhysXVehicule) {
 	
-	pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
+	cameraData->pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 						XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
 						XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, FREE);
 
-	pLevelCamera->Init(	XMVectorSet(INIT_POS_X_LEVEL, INIT_POS_Y_LEVEL, INIT_POS_Z_LEVEL, INIT_POS_W_LEVEL),
+	cameraData->pLevelCamera->Init(	XMVectorSet(INIT_POS_X_LEVEL, INIT_POS_Y_LEVEL, INIT_POS_Z_LEVEL, INIT_POS_W_LEVEL),
 						XMVectorSet(INIT_DIR_X_LEVEL, INIT_DIR_Y_LEVEL, INIT_DIR_Z_LEVEL, INIT_DIR_W_LEVEL),
 						XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, LEVEL);
 
-	pFirstPersonCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, FIRST_PERSON, pPhysXVehicule);
-	pThirdPersonCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, THIRD_PERSON, pPhysXVehicule);
-	pBackCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, BACK, pPhysXVehicule);
+	cameraData->pFirstPersonCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, FIRST_PERSON, pPhysXVehicule);
+	cameraData->pThirdPersonCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, THIRD_PERSON, pPhysXVehicule);
+	cameraData->pBackCamera->Init(XMVectorSet(X_UP, Y_UP, Z_UP, W_UP), width, height, BACK, pPhysXVehicule);
 }
 
-void CameraManager::HandleCameras(CDIManipulateur& inputManager, ECameraType* pCurrentTypeCamera, Camera* pFreeCamera, Camera* pLevelCamera, VehiculeCamera* pFirstPersonCamera, VehiculeCamera* pThirdPersonCamera, VehiculeCamera* pBackCamera, double tempsEcoule) {
-	HandleChangementCamera(inputManager, pCurrentTypeCamera);
-	if (*pCurrentTypeCamera == FREE) {
-		HandleDeplacementpFreeCamera(inputManager, pFreeCamera, tempsEcoule);
-		HandleRotationpFreeCamera(inputManager, pFreeCamera, tempsEcoule);
-		HandleRotationpFreeCamera(inputManager, pFreeCamera);
+void CameraManager::HandleCameras(CDIManipulateur& inputManager, SCameraData* cameraData, double tempsEcoule) {
+	HandleChangementCamera(inputManager, &cameraData->currentTypeCamera);
+	if (cameraData->currentTypeCamera == FREE) {
+		HandleDeplacementFreeCamera(inputManager, cameraData->pFreeCamera, tempsEcoule);
+		HandleRotationFreeCamera(inputManager, cameraData->pFreeCamera, tempsEcoule);
+		HandleRotationFreeCamera(inputManager, cameraData->pFreeCamera);
 	}
-	else if (*pCurrentTypeCamera == THIRD_PERSON) {
-		pThirdPersonCamera->Update(THIRD_PERSON);
+	else if (cameraData->currentTypeCamera == THIRD_PERSON) {
+		cameraData->pThirdPersonCamera->Update(THIRD_PERSON);
 	}
-	else if (*pCurrentTypeCamera == FIRST_PERSON) {
-		pFirstPersonCamera->Update(FIRST_PERSON);
+	else if (cameraData->currentTypeCamera == FIRST_PERSON) {
+		cameraData->pFirstPersonCamera->Update(FIRST_PERSON);
 	}
-	else if (*pCurrentTypeCamera == BACK) {
-		pBackCamera->Update(BACK);
+	else if (cameraData->currentTypeCamera == BACK) {
+		cameraData->pBackCamera->Update(BACK);
 	}
-	else if (*pCurrentTypeCamera == LEVEL) {
-		HandleDeplacementpLevelCamera(inputManager, pLevelCamera, tempsEcoule);
+	else if (cameraData->currentTypeCamera == LEVEL) {
+		HandleDeplacementLevelCamera(inputManager, cameraData->pLevelCamera, tempsEcoule);
 	}
 }

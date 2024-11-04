@@ -205,8 +205,8 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 			int width = LOWORD(lParam);
 			int height = HIWORD(lParam);
 
-			pMonMoteur->GetFreeCamera().ChangeSize(width, height, FREE);
-			pMonMoteur->GetLevelCamera().ChangeSize(width, height, LEVEL);
+			pMonMoteur->GetFreeCamera()->ChangeSize(width, height, FREE);
+			pMonMoteur->GetLevelCamera()->ChangeSize(width, height, LEVEL);
 			
 			return 0;
 					}

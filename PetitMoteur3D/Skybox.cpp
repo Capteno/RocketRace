@@ -237,10 +237,15 @@ namespace PM3D
 
 		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
 
+		//if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
+		//	sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
+		//else
+		//	sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+
 		if (CMoteurWindows::GetInstance().GetTypeCurrentCamera() == FREE)
-			sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
+			sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera()->GetMatViewProj();
 		else
-			sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+			sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera()->GetMatViewProj();
 
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 

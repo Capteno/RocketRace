@@ -140,6 +140,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Bloc.h" />
+    <ClInclude Include="CameraData.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="Camera.h" />

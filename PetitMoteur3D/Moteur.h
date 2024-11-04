@@ -6,13 +6,14 @@
 #include "CBlocEffet1.h"
 #include "Skybox.h"
 #include "Sphere.h"
+#include "Terrain.h"
 
 #include "GestionnaireDeTextures.h" 
 #include "Camera.h" 
 #include "VehiculeCamera.h" 
 #include "CDIManipulateur.h" 
 #include "CameraManager.h"
-#include "Terrain.h"
+#include "PhysicsManager.h"
 
 #include "DynamicObject.h"
 #include "MeshObject.h"
@@ -22,7 +23,7 @@
 
 #include "Constantes.h"
 #include "PhysXData.h"
-#include "PhysicsManager.h"
+#include "CameraData.h"
 
 #include <iostream>
 #include <fstream>
@@ -67,15 +68,9 @@ protected:
 	CGestionnaireDeTextures texturesManager;			// Le gestionnaire de texture 
 	CDIManipulateur inputManager;						// Le gestionnaire de saisie
 
-	Camera freeCamera;									// Camera de debug
-	Camera levelCamera;									// Caméra vu de dessus
-	VehiculeCamera firstPersonCamera;					// First Person Camera
-	VehiculeCamera thirdPersonCamera;					// Third Person Camera
-	VehiculeCamera backCamera;							// Camera regardant derrière le véhicule
-	ECameraType pCurrentTypeCamera = THIRD_PERSON;
-
 private:
 	SPhysXData pxData;
+	SCameraData cameraData;
 	PxRigidDynamic* pPhysXVehicule;
 
 public:
@@ -89,7 +84,7 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				CameraManager::HandleCameras(inputManager, &pCurrentTypeCamera, &freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera, tempsEcoule);
+				CameraManager::HandleCameras(inputManager, &cameraData, tempsEcoule);
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				if (inputManager.ToucheAppuyee(DIK_SPACE)) {
@@ -166,12 +161,12 @@ public:
 	CGestionnaireDeTextures& GetTextureManager() { return texturesManager; }
 	CDIManipulateur& GetinputManager() { return inputManager; }
 	TClasseDispositif* GetDispositif() { return pDispositif; }
-	Camera& GetFreeCamera() { return freeCamera; }
-	Camera& GetLevelCamera() { return levelCamera; }
-	Camera& GetFirstPersonCamera() { return firstPersonCamera; }
-	Camera& GetThirdPersonCamera() { return thirdPersonCamera; }
-	Camera& GetBackCamera() { return backCamera; }
-	ECameraType GetTypeCurrentCamera() { return pCurrentTypeCamera; }
+	Camera* GetFreeCamera() { return cameraData.pFreeCamera; }
+	Camera* GetLevelCamera() { return cameraData.pLevelCamera; }
+	Camera* GetFirstPersonCamera() { return cameraData.pFirstPersonCamera; }
+	Camera* GetThirdPersonCamera() { return cameraData.pThirdPersonCamera; }
+	Camera* GetBackCamera() { return cameraData.pBackCamera; }
+	ECameraType GetTypeCurrentCamera() { return cameraData.currentTypeCamera; }
 
 protected:
 	virtual ~CMoteur() {
@@ -192,7 +187,7 @@ protected:
 		const float width = static_cast<float>(pDispositif->GetLargeurClient());
 		const float height = static_cast<float>(pDispositif->GetHauteurClient());
 
-		CameraManager::InitCameras(&freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera, width, height, pPhysXVehicule);
+		CameraManager::InitCameras(&cameraData, width, height, pPhysXVehicule);
 
 		return 0;
 	}
@@ -222,14 +217,14 @@ protected:
 		listeScene.push_back(std::move(pSphere));*/
 
 		// ============== PhysX =================
-		const PxTransform transformCentreGravite(PxVec3(0.0f, 0.0f, 0.0f));
+		const PxTransform transformCentreGravite(PxVec3(0.0f, -1000.0f, 0.0f));
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
 		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
 		const float sizeCentreGravite = 1.0f;
-		const float xMur = 10000.0f;
+		const float xMur = 500.0f;
 		const float yMur = 5.0f;
-		const float zMur = 10000.0f;
+		const float zMur = 500.0f;
 		const float xVehicule = 10.0f;
 		const float yVehicule = 10.0f;
 		const float zVehicule = 10.0f;

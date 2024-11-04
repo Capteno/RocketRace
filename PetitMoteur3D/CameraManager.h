@@ -1,9 +1,12 @@
 #pragma once
 
 #include "CDIManipulateur.h"
+
 #include "Camera.h"
 #include "VehiculeCamera.h"
+
 #include "Constantes.h"
+#include "CameraData.h"
 
 class CameraManager
 {
@@ -13,13 +16,12 @@ private:
 public:
 	CameraManager() = default;
 	static void HandleChangementCamera(CDIManipulateur& inputManager, ECameraType* pCurrentTypeCamera);
-	static void HandleDeplacementpFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-	static void HandleRotationpFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-	static void HandleDeplacementpLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+	static void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+	static void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+	static void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
 
-	static void HandleRotationpFreeCamera(CDIManipulateur& inputManager, Camera* pCamera);
+	static void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera);
 
-	// A FAIRE : Réduire le nombre de paramètres de ces fonctions avec une struct
-	static void InitCameras(Camera* pFreeCamera, Camera* pLevelCamera, VehiculeCamera* pFirstPersonCamera, VehiculeCamera* pThirdPersonCamera, VehiculeCamera* pBackCamera, float width, float height, PxRigidDynamic* pPhysXVehicule);
-	static void HandleCameras(CDIManipulateur& inputManager, ECameraType* pCurrentTypeCamera, Camera* pFreeCamera, Camera* pLevelCamera, VehiculeCamera* pFirstPersonCamera, VehiculeCamera* pThirdPersonCamera, VehiculeCamera* pBackCamera, double tempsEcoule);
+	static void InitCameras(SCameraData* cameraData, float width, float height, PxRigidDynamic* pPhysXVehicule);
+	static void HandleCameras(CDIManipulateur& inputManager, SCameraData* cameraData, double tempsEcoule);
 };

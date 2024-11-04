@@ -252,19 +252,19 @@ namespace PM3D
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
 		switch (CMoteurWindows::GetInstance().GetTypeCurrentCamera()) {
 			case FREE:
-				viewProj = CMoteurWindows::GetInstance().GetFreeCamera().GetMatViewProj();
+				viewProj = CMoteurWindows::GetInstance().GetFreeCamera()->GetMatViewProj();
 				break;
 			case LEVEL:
-				viewProj = CMoteurWindows::GetInstance().GetLevelCamera().GetMatViewProj();
+				viewProj = CMoteurWindows::GetInstance().GetLevelCamera()->GetMatViewProj();
 				break;
 			case FIRST_PERSON:
-				viewProj = CMoteurWindows::GetInstance().GetFirstPersonCamera().GetMatViewProj();
+				viewProj = CMoteurWindows::GetInstance().GetFirstPersonCamera()->GetMatViewProj();
 				break;
 			case THIRD_PERSON:
-				viewProj = CMoteurWindows::GetInstance().GetThirdPersonCamera().GetMatViewProj();
+				viewProj = CMoteurWindows::GetInstance().GetThirdPersonCamera()->GetMatViewProj();
 				break;
 			case BACK:
-				viewProj = CMoteurWindows::GetInstance().GetBackCamera().GetMatViewProj();
+				viewProj = CMoteurWindows::GetInstance().GetBackCamera()->GetMatViewProj();
 				break;
 			default:
 				break;
