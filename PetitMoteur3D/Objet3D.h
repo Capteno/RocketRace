@@ -17,16 +17,10 @@ namespace PM3D
 	public:
 		virtual ~CObjet3D() = default;
 		virtual void Anime(float tempsEcoule) {};
-		virtual void Move(float x, float y, float z)
-		{
-			matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
-		}
-		virtual void Rotate(float qx, float qy, float qz, float qw) { // Fonctionne pas
-			XMVECTOR quaternion = XMVectorSet(qx, qy, qz, qw);
-			XMMATRIX rotationMatrix = XMMatrixRotationQuaternion(quaternion);
-			matWorld = XMMatrixMultiply(rotationMatrix, matWorld);
-		}
 		virtual void Draw() {};
 		virtual void SetTexture(CTexture* pTexture) {};
+		void UpdateMatWorld(XMMATRIX newMatWorld) {
+			matWorld = newMatWorld;
+		}
 	};
 } // namespace PM3D

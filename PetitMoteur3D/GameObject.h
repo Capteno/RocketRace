@@ -16,9 +16,13 @@ class GameObject
 {
 protected:
 	PxTransform transform;
-	//std::vector<float> scale;
+	XMMATRIX scale;
 
 public:
 	virtual void Update() {};
+	PxTransform getTransform() { return transform; };
+	void ComputeScale(float x, float y, float z) {
+		scale = XMMatrixScaling(x,y,z);
+	}
 };
 

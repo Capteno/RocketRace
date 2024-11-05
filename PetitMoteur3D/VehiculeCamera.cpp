@@ -34,7 +34,7 @@ void VehiculeCamera::Update(ECameraType camType) {
 
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 
-		const XMVECTOR xmVecPosVehicule = XMVectorSet(pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
+		const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
 		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, pxVecDir.z, 0.0f);
 
 		position = xmVecPosVehicule;
@@ -50,6 +50,7 @@ void VehiculeCamera::GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECamera
 		case FIRST_PERSON:
 			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
 			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, ORIENTATION_FIRST, 0.0f);
+
 			break;
 		case THIRD_PERSON:
 			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_THIRD, Z_DIFF_THIRD));

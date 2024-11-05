@@ -84,8 +84,6 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				CameraManager::HandleCameras(inputManager, &cameraData, tempsEcoule);
-
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				if (cameraData.currentTypeCamera != FREE && cameraData.currentTypeCamera != LEVEL) {
 					if (inputManager.ToucheAppuyee(DIK_SPACE)) {
@@ -104,19 +102,20 @@ public:
 						pPhysXVehicule->setGlobalPose(newPose);
 					}
 					if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
-						//pPhysXVehicule->addForce(PxVec3(-0.5f, 0.0f, 0.0f));
-						PxTransform newPose = pPhysXVehicule->getGlobalPose();
-						newPose.p += PxVec3(-0.005f, 0.0f, 0.0f);
-						pPhysXVehicule->setGlobalPose(newPose);
-					}
-					if (inputManager.ToucheAppuyee(DIK_D)) {
 						//pPhysXVehicule->addForce(PxVec3(0.5f, 0.0f, 0.0f));
 						PxTransform newPose = pPhysXVehicule->getGlobalPose();
 						newPose.p += PxVec3(0.005f, 0.0f, 0.0f);
 						pPhysXVehicule->setGlobalPose(newPose);
 					}
+					if (inputManager.ToucheAppuyee(DIK_D)) {
+						//pPhysXVehicule->addForce(PxVec3(-0.5f, 0.0f, 0.0f));
+						PxTransform newPose = pPhysXVehicule->getGlobalPose();
+						newPose.p += PxVec3(-0.005f, 0.0f, 0.0f);
+						pPhysXVehicule->setGlobalPose(newPose);
+					}
 				}
 				bBoucle = Animation();
+				CameraManager::HandleCameras(inputManager, &cameraData, tempsEcoule);
 			}
 		}
 	}
@@ -223,9 +222,9 @@ protected:
 		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
 		const float sizeCentreGravite = 1.0f;
-		const float xMur = 5000.0f;
+		const float xMur = 10000.0f;
 		const float yMur = 5.0f;
-		const float zMur = 5000.0f;
+		const float zMur = 10000.0f;
 		const float xVehicule = 10.0f;
 		const float yVehicule = 10.0f;
 		const float zVehicule = 10.0f;
@@ -234,7 +233,7 @@ protected:
 
 		// Création du mesh
 		std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite, pDispositif);
-		pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
+		//pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
 		// Création de l'objet physx
 		PxRigidDynamic* pPhysXGravityCenter = pxData.pxPhysics->createRigidDynamic(transformCentreGravite);
 		if (pPhysXGravityCenter) {
@@ -257,7 +256,7 @@ protected:
 		// Création du mesh
 		std::unique_ptr<CObjet3D> pMeshMur = std::make_unique<CBlocEffet1>(xMur, yMur, zMur, pDispositif);
 		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
-		pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
+		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
 		// Création de l'objet physx
 		PxRigidStatic* pPhysXMur = pxData.pxPhysics->createRigidStatic(transformMur);
 		PxShape* pShapeMur = pxData.pxPhysics->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *pxData.pxMaterial);
@@ -275,7 +274,7 @@ protected:
 		// Création du mesh
 		std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
 		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
+		//pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
 		// Création de l'objet physx
 		pPhysXVehicule = pxData.pxPhysics->createRigidDynamic(transformVehicule);
 		if (pPhysXVehicule) {

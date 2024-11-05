@@ -25,7 +25,7 @@ void PhysicsManager::InitPhysics(bool interactive, SPhysXData* pxData) {
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 	}
-	pxData->pxMaterial = pxData->pxPhysics->createMaterial(0.5f, 0.5f, 0.0f);
+	pxData->pxMaterial = pxData->pxPhysics->createMaterial(0.5f, 0.5f, 0.5f);
 }
 
 void PhysicsManager::StepPhysics(bool /*interactive*/, SPhysXData* pxData, std::vector<DynamicMeshObject*> gameObjects) {

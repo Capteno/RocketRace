@@ -10,4 +10,14 @@ StaticMeshObject::StaticMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidStati
     transform.q = _rigidStatic->getGlobalPose().q;
     rigidStatic = _rigidStatic;
     mesh = std::move(_mesh);
+
+    ComputeScale(1.0f,1.0f,1.0f);
+
+    XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main droite et physx main gauche
+    XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // ????? pas touché svp
+
+    XMMATRIX scaleRotation = XMMatrixMultiply(scale, matRotation);
+    XMMATRIX newMatWorld = XMMatrixMultiply(scaleRotation, matTrans);
+
+    mesh->UpdateMatWorld(scale * matRotation * matTrans);
 }

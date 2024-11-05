@@ -58,6 +58,18 @@ namespace PM3D
 		XMFLOAT3(dx, dy, dz)
 		};
 
+		/*XMFLOAT3 point[8] =
+		{
+		XMFLOAT3(dx, -dy, dz),
+		XMFLOAT3(-dx, -dy, dz),
+		XMFLOAT3(-dx, dy, dz),
+		XMFLOAT3(dx, dy, dz),
+		XMFLOAT3(dx, -dy, -dz),
+		XMFLOAT3(dx, dy, -dz),
+		XMFLOAT3(-dx, dy, -dz),
+		XMFLOAT3(-dx, -dy, -dz)
+		};*/
+
 		// Calculer les normales 
 		XMFLOAT3 n0(0.0f, 0.0f, -1.0f); // devant 
 		XMFLOAT3 n1(0.0f, 0.0f, 1.0f); // arrière 
