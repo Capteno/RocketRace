@@ -20,6 +20,7 @@ namespace PM3D
 		// Pour le tampon de profondeur
 		ID3D11Texture2D* pDepthTexture;
 		ID3D11DepthStencilView* pDepthStencilView;
+		ID3D11DepthStencilState* pDepthStencilState;
 
 		void InitDepthBuffer();
 
@@ -36,6 +37,7 @@ namespace PM3D
 		IDXGISwapChain* GetSwapChain() { return pSwapChain; }
 		ID3D11RenderTargetView* GetRenderTargetView() { return pRenderTargetView; }
 		ID3D11DepthStencilView* GetDepthStencilView() { return pDepthStencilView; }
+		ID3D11DepthStencilState* GetDepthStencilState() { return pDepthStencilState; }
 	protected:
 		// Variables d’état
 		ID3D11RasterizerState* mSolidCullBackRS;

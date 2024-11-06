@@ -254,7 +254,7 @@ namespace PM3D
 		variableSampler->SetSampler(0, pSampleState);
 		// **** Rendu de l’objet
 		pPasse->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(nPolygones * sizeof(uint32_t), 0, 0);
+		pImmediateContext->DrawIndexed(nPolygones * 3, 0, 0);
 	}
 	CTerrain::~CTerrain()
 	{

@@ -266,6 +266,6 @@ namespace PM3D
 		pImmediateContext->PSSetConstantBuffers(0, 1, &pConstantBuffer);
 
 		// **** Rendu de l’objet 
-		pImmediateContext->DrawIndexed(sizeof(uint16_t) * 36, 0, 0);
+		pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 }

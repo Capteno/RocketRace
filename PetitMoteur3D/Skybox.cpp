@@ -12,23 +12,13 @@ namespace PM3D
 {
 	struct ShadersParams
 	{
-		XMMATRIX matWorldViewProj; // la matrice totale 
-		XMMATRIX matWorld; // matrice de transformation dans le monde 
 		XMMATRIX viewProj; // matrice de vue-projection
-		XMVECTOR vLumiere; // la position de la source d’éclairage (Point) 
-		XMVECTOR vCamera; // la position de la caméra 
-		XMVECTOR vAEcl; // la valeur ambiante de l’éclairage 
-		XMVECTOR vAMat; // la valeur ambiante du matériau 
-		XMVECTOR vDEcl; // la valeur diffuse de l’éclairage 
-		XMVECTOR vDMat; // la valeur diffuse du matériau 
 	};
 
 	CSkybox::~CSkybox()
 	{
-		DXRelacher(pPixelShader);
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pVertexLayout);
-		DXRelacher(pVertexShader);
 		DXRelacher(pIndexBuffer);
 		DXRelacher(pVertexBuffer);
 	}
@@ -42,9 +32,6 @@ namespace PM3D
 		CDispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
-		rotation = 0.0f;
-		pTextureD3D = 0;
-		pSampleState = 0;
 
 		// Les points 
 		XMFLOAT3 point[8] =
@@ -145,21 +132,17 @@ namespace PM3D
 			0);
 
 		InitEffet();
-		matWorld = XMMatrixIdentity();
 	}
 
 	void CSkybox::Anime(float tempsEcoule)
 	{
-		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
-
-		// modifier la matrice de l’objet bloc 
-		//matWorld = XMMatrixRotationX(rotation);
-		//matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
 
 	}
 
 	void CSkybox::Draw()
 	{
+		pDispositif->GetImmediateContext()->OMSetDepthStencilState(pDispositif->GetDepthStencilState(), 1);
+
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 
@@ -177,33 +160,11 @@ namespace PM3D
 		// input layout des sommets 
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 
-		// Activer le VS 
-		pImmediateContext->VSSetShader(pVertexShader, nullptr, 0);
-
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
 
 		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
-
-		switch (CMoteurWindows::GetInstance().GetTypeCurrentCamera()) {
-		case FREE:
-			sp.viewProj = CMoteurWindows::GetInstance().GetFreeCamera()->GetMatViewProj();
-			break;
-		case LEVEL:
-			sp.viewProj = CMoteurWindows::GetInstance().GetLevelCamera()->GetMatViewProj();
-			break;
-		case FIRST_PERSON:
-			sp.viewProj = CMoteurWindows::GetInstance().GetFirstPersonCamera()->GetMatViewProj();
-			break;
-		case THIRD_PERSON:
-			sp.viewProj = CMoteurWindows::GetInstance().GetThirdPersonCamera()->GetMatViewProj();
-			break;
-		case BACK:
-			sp.viewProj = CMoteurWindows::GetInstance().GetBackCamera()->GetMatViewProj();
-			break;
-		default:
-			break;
-		}
+		sp.viewProj = XMMatrixTranspose(CMoteurWindows::GetInstance().GetCurrentMatViewProj());
 
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
@@ -215,6 +176,7 @@ namespace PM3D
 		ID3DX11EffectShaderResourceVariable* variableTexture;
 		variableTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variableTexture->SetResource(pTextureD3D);
+
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
@@ -222,7 +184,10 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(sizeof(uint16_t) * 36, 0, 0);
+		pImmediateContext->DrawIndexed(36, 0, 0);
+
+		pDispositif->GetImmediateContext()->OMSetDepthStencilState(nullptr, 1);
+
 	}
 
 	void CSkybox::InitEffet()
@@ -241,7 +206,7 @@ namespace PM3D
 		// Pour l’effet 
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhongSkybox2.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"MiniPhongSkybox.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			0);

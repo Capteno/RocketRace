@@ -1,20 +1,12 @@
 cbuffer param
 {
-    float4x4 matWorldViewProj; // la matrice totale
-    float4x4 matWorld; // matrice de transformation dans le monde
     float4x4 viewProj; // la matrice de projection
-    float4 vLumiere; // la position de la source d’éclairage (Point)
-    float4 vCamera; // la position de la caméra
-    float4 vAEcl; // la valeur ambiante de l’éclairage
-    float4 vAMat; // la valeur ambiante du matériau
-    float4 vDEcl; // la valeur diffuse de l’éclairage
-    float4 vDMat; // la valeur diffuse du matériau
 }
 
 struct VS_Sortie
 {
     float3 worldPos : POSITION;
-    float4 Pos : SV_Position;
+    float4 PosCamera : SV_Position;
 };
 
 VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
@@ -22,7 +14,8 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
     VS_Sortie sortie = (VS_Sortie) 0;
     
     sortie.worldPos = Pos.xyz;
-    sortie.Pos = mul(float4(Pos.xyz, 0.0f), viewProj);
+    sortie.PosCamera = mul(float4(Pos.xyz, 0.0f), viewProj);
+    sortie.PosCamera.z = sortie.PosCamera.w;
 
     return sortie;
 }

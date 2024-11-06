@@ -167,6 +167,22 @@ public:
 	Camera* GetThirdPersonCamera() { return cameraData.pThirdPersonCamera; }
 	Camera* GetBackCamera() { return cameraData.pBackCamera; }
 	ECameraType GetTypeCurrentCamera() { return cameraData.currentTypeCamera; }
+	XMMATRIX GetCurrentMatViewProj() {
+		switch (cameraData.currentTypeCamera) {
+		case FREE:
+			return cameraData.pFreeCamera->GetMatViewProj();
+		case LEVEL:
+			return cameraData.pLevelCamera->GetMatViewProj();
+		case FIRST_PERSON:
+			return cameraData.pFirstPersonCamera->GetMatViewProj();
+		case THIRD_PERSON:
+			return cameraData.pThirdPersonCamera->GetMatViewProj();
+		case BACK:
+			return cameraData.pBackCamera->GetMatViewProj();
+		default:
+			return XMMatrixIdentity();
+		}
+	}
 
 protected:
 	virtual ~CMoteur() {
@@ -193,15 +209,15 @@ protected:
 	}
 
 	bool InitObjets() {
+		// =============== Skybox ===============
+		auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
+		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
+		listeScene.push_back(std::move(pSkybox));
+
 		// =============== CBlocEffet1 ===============
 		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
 		//pBloc->SetTexture(texturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
 		//listeScene.push_back(std::move(pBloc));
-
-		// =============== Skybox ===============
-		//auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		//pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
-		//listeScene.push_back(std::move(pSkybox));
 		
 		// =============== Terrain ===============
 
@@ -221,10 +237,10 @@ protected:
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
 		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
-		const float sizeCentreGravite = 1.0f;
-		const float xMur = 10000.0f;
+		const float sizeCentreGravite = 10.0f;
+		const float xMur = 1000.0f;
 		const float yMur = 5.0f;
-		const float zMur = 10000.0f;
+		const float zMur = 1000.0f;
 		const float xVehicule = 10.0f;
 		const float yVehicule = 10.0f;
 		const float zVehicule = 10.0f;

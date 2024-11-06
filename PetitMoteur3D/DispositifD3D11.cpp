@@ -168,6 +168,13 @@ namespace PM3D
 			&descDSView,
 			&pDepthStencilView),
 			0); //remplacer 0 par DXE_ERREURCREATIONDEPTHSTENCILTARGET
+
+		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
+		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
+		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
+		depthStencilDesc.DepthEnable = FALSE;
+
+		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
 	}
 
 }

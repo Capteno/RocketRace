@@ -13,18 +13,12 @@ namespace PM3D
 	class CSkybox : public CObjet3D
 	{
 	private:
-		void InitShaders();
 		void InitEffet();
 		CDispositifD3D11* pDispositif = nullptr;
 		ID3D11Buffer* pVertexBuffer = nullptr;
 		ID3D11Buffer* pIndexBuffer = nullptr;
-		ID3D11VertexShader* pVertexShader = nullptr;
 		ID3D11InputLayout* pVertexLayout = nullptr;
 		ID3D11Buffer* pConstantBuffer = nullptr;
-		ID3D11PixelShader* pPixelShader = nullptr;
-
-		XMMATRIX matWorld;
-		float rotation;
 
 		// Pour les effets
 		ID3DX11Effect* pEffet;
@@ -38,10 +32,9 @@ namespace PM3D
 		uint16_t* index_bloc;
 
 	public:
-		CSkybox(const float dx, const float dy, const float dz,
-			CDispositifD3D11* pDispositif_);
-		// Destructeur 
+		CSkybox(const float dx, const float dy, const float dz, CDispositifD3D11* pDispositif_);
 		virtual ~CSkybox();
+
 		virtual void Anime(float tempsEcoule);
 
 		void Draw();

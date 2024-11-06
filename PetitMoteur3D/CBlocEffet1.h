@@ -37,13 +37,13 @@ namespace PM3D
 		uint16_t* index_bloc;
 
 	public:
-		CBlocEffet1(const float dx, const float dy, const float dz,
-			CDispositifD3D11* pDispositif_);
-		// Destructeur 
+		CBlocEffet1(const float dx, const float dy, const float dz, CDispositifD3D11* pDispositif_);
 		virtual ~CBlocEffet1();
-		virtual void Anime(float tempsEcoule);
-		void Move(float x, float y, float z);
 
+		virtual void Anime(float tempsEcoule);
+		
+		void Move(float x, float y, float z);
+		
 		void Draw();
 
 		void SetTexture(CTexture* pTexture);
