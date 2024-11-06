@@ -99,9 +99,6 @@
     <ClCompile Include="DynamicMeshObject.cpp">
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="Bloc.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
-    </ClCompile>
     <ClCompile Include="CBlocEffet1.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
@@ -185,9 +182,6 @@
     <ClInclude Include="DynamicMeshObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="Bloc.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
-    </ClInclude>
     <ClInclude Include="CBlocEffet1.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
@@ -246,9 +240,6 @@
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
     <ClInclude Include="CameraManager.h">
-      <Filter>Fichiers d%27en-tête\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="CameraData.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
   </ItemGroup>

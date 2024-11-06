@@ -107,7 +107,6 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Bloc.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="CBlocEffet1.cpp" />
     <ClCompile Include="Camera.cpp" />
@@ -139,8 +138,6 @@
     <ClCompile Include="VehiculeCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Bloc.h" />
-    <ClInclude Include="CameraData.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="Camera.h" />

@@ -23,7 +23,6 @@
 
 #include "Constantes.h"
 #include "PhysXData.h"
-#include "CameraData.h"
 
 #include <iostream>
 #include <fstream>
@@ -70,7 +69,6 @@ protected:
 
 private:
 	SPhysXData pxData;
-	SCameraData cameraData;
 	PxRigidDynamic* pPhysXVehicule;
 
 public:
@@ -85,7 +83,7 @@ public:
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
-				if (cameraData.currentTypeCamera != FREE && cameraData.currentTypeCamera != LEVEL) {
+				if (CameraManager::GetCurrentCameraType() != FREE && CameraManager::GetCurrentCameraType() != LEVEL) {
 					if (inputManager.ToucheAppuyee(DIK_SPACE)) {
 						pPhysXVehicule->addForce(PxVec3(0.0f, 0.1f, 0.0f));
 					}
@@ -115,7 +113,7 @@ public:
 					}
 				}
 				bBoucle = Animation();
-				CameraManager::HandleCameras(inputManager, &cameraData, tempsEcoule);
+				CameraManager::HandleCameras(inputManager, tempsEcoule);
 			}
 		}
 	}
@@ -161,28 +159,6 @@ public:
 	CGestionnaireDeTextures& GetTextureManager() { return texturesManager; }
 	CDIManipulateur& GetinputManager() { return inputManager; }
 	TClasseDispositif* GetDispositif() { return pDispositif; }
-	Camera* GetFreeCamera() { return cameraData.pFreeCamera; }
-	Camera* GetLevelCamera() { return cameraData.pLevelCamera; }
-	Camera* GetFirstPersonCamera() { return cameraData.pFirstPersonCamera; }
-	Camera* GetThirdPersonCamera() { return cameraData.pThirdPersonCamera; }
-	Camera* GetBackCamera() { return cameraData.pBackCamera; }
-	ECameraType GetTypeCurrentCamera() { return cameraData.currentTypeCamera; }
-	XMMATRIX GetCurrentMatViewProj() {
-		switch (cameraData.currentTypeCamera) {
-		case FREE:
-			return cameraData.pFreeCamera->GetMatViewProj();
-		case LEVEL:
-			return cameraData.pLevelCamera->GetMatViewProj();
-		case FIRST_PERSON:
-			return cameraData.pFirstPersonCamera->GetMatViewProj();
-		case THIRD_PERSON:
-			return cameraData.pThirdPersonCamera->GetMatViewProj();
-		case BACK:
-			return cameraData.pBackCamera->GetMatViewProj();
-		default:
-			return XMMatrixIdentity();
-		}
-	}
 
 protected:
 	virtual ~CMoteur() {
@@ -203,7 +179,7 @@ protected:
 		const float width = static_cast<float>(pDispositif->GetLargeurClient());
 		const float height = static_cast<float>(pDispositif->GetHauteurClient());
 
-		CameraManager::InitCameras(&cameraData, width, height, pPhysXVehicule);
+		CameraManager::InitCameras(width, height, pPhysXVehicule);
 
 		return 0;
 	}
