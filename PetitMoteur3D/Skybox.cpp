@@ -2,7 +2,6 @@
 #include "Skybox.h"
 
 #include "stdafx.h" 
-#include "bloc.h" 
 #include "sommetbloc.h" 
 #include "MoteurWindows.h" 
 #include "resource.h" 

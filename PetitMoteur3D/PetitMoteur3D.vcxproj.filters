@@ -221,9 +221,6 @@
     <ClInclude Include="PhysicsManager.h">
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
-    <ClInclude Include="PhysXData.h">
-      <Filter>Fichiers d%27en-tête\PhysX</Filter>
-    </ClInclude>
     <ClInclude Include="Moteur.h">
       <Filter>Fichiers d%27en-tête\Core</Filter>
     </ClInclude>

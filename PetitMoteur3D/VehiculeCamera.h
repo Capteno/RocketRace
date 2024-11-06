@@ -1,8 +1,13 @@
 #pragma once
 
+#include "PxPhysicsAPI.h"
+#include "../physx/snippets/snippetcommon/SnippetPrint.h"
+#include "../physx/snippets/snippetcommon/SnippetPVD.h"
+
 #include "Camera.h"
-#include "PhysXData.h"
 #include "Constantes.h"
+
+using namespace physx;
 
 class VehiculeCamera : public Camera
 {

@@ -1,6 +1,8 @@
 #pragma once
 
-#include "PhysXData.h"
+#include "PxPhysicsAPI.h"
+#include "../physx/snippets/snippetcommon/SnippetPrint.h"
+#include "../physx/snippets/snippetcommon/SnippetPVD.h"
 
 #include "Objet3D.h"
 #include "DispositifD3D11.h"
