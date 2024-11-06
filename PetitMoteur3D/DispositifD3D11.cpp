@@ -92,6 +92,8 @@ namespace PM3D
 		pBackBuffer->Release();
 
 		InitDepthBuffer();
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
+
 		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
 		D3D11_VIEWPORT vp;
@@ -107,8 +109,9 @@ namespace PM3D
 		D3D11_RASTERIZER_DESC rsDesc;
 		ZeroMemory(&rsDesc, sizeof(D3D11_RASTERIZER_DESC));
 		rsDesc.FillMode = D3D11_FILL_SOLID;
-		rsDesc.CullMode = D3D11_CULL_NONE;
+		rsDesc.CullMode = D3D11_CULL_BACK;
 		rsDesc.FrontCounterClockwise = false;
+		rsDesc.DepthClipEnable = true;
 		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
 		pImmediateContext->RSSetState(mSolidCullBackRS);
 
@@ -172,7 +175,9 @@ namespace PM3D
 		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
 		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
-		depthStencilDesc.DepthEnable = FALSE;
+		depthStencilDesc.DepthEnable = TRUE;
+		depthStencilDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
+		depthStencilDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 
 		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
 	}

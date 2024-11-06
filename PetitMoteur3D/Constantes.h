@@ -36,7 +36,7 @@ constexpr float INIT_UP_W_FREE = 1.0f;
 
 	// Level Cam
 constexpr float INIT_POS_X_LEVEL = 0.0f;
-constexpr float INIT_POS_Y_LEVEL = 250.0f;
+constexpr float INIT_POS_Y_LEVEL = 500.0f;
 constexpr float INIT_POS_Z_LEVEL = 0.0f;
 constexpr float INIT_POS_W_LEVEL = 1.0f;
 

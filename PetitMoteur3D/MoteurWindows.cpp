@@ -76,7 +76,7 @@ ATOM CMoteurWindows::MyRegisterClass(HINSTANCE hInstance)
 	wcex.hInstance = hInstance;
 	wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_PETITMOTEUR3D));
 	wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
-	wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+	wcex.hbrBackground = 0;
 	wcex.lpszMenuName = MAKEINTRESOURCE(IDC_PETITMOTEUR3D);
 	wcex.lpszClassName = szWindowClass;
 	wcex.hIconSm = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
@@ -178,6 +178,8 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 	case WM_DESTROY:
 		PostQuitMessage(0);
 		break;
+	case WM_ERASEBKGND:
+		break;
 
 	case WM_SETFOCUS:
 	{
@@ -207,6 +209,9 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 
 			pMonMoteur->GetFreeCamera()->ChangeSize(width, height, FREE);
 			pMonMoteur->GetLevelCamera()->ChangeSize(width, height, LEVEL);
+			pMonMoteur->GetFirstPersonCamera()->ChangeSize(width, height, FIRST_PERSON);
+			pMonMoteur->GetThirdPersonCamera()->ChangeSize(width, height, THIRD_PERSON);
+			pMonMoteur->GetBackCamera()->ChangeSize(width, height, BACK);
 			
 			return 0;
 					}

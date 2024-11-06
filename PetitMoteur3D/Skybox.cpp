@@ -90,18 +90,18 @@ namespace PM3D
 
 		uint16_t index_bloc[36] =
 		{
-			0,1,2, // devant 
-			0,2,3, // devant 
-			5,6,7, // arrière 
-			5,7,4, // arrière 
-			8,9,10, // dessous 
-			8,10,11, // dessous 
-			13,14,15, // dessus 
-			13,15,12, // dessus 
-			19,16,17, // gauche 
-			19,17,18, // gauche 
-			20,21,22, // droite 
-			20,22,23 // droite 
+			2,1,0, // devant 
+			3,2,0, // devant 
+			7,6,5, // arrière 
+			4,7,5, // arrière 
+			10,9,8, // dessous 
+			11,10,8, // dessous 
+			15,14,13, // dessus 
+			12,15,13, // dessus 
+			17,16,19, // gauche 
+			18,17,19, // gauche 
+			22,21,20, // droite 
+			23,22,20 // droite 
 		};
 
 		// Création du vertex buffer et copie des sommets 
@@ -141,8 +141,6 @@ namespace PM3D
 
 	void CSkybox::Draw()
 	{
-		pDispositif->GetImmediateContext()->OMSetDepthStencilState(pDispositif->GetDepthStencilState(), 1);
-
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 
@@ -185,9 +183,6 @@ namespace PM3D
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
 		pImmediateContext->DrawIndexed(36, 0, 0);
-
-		pDispositif->GetImmediateContext()->OMSetDepthStencilState(nullptr, 1);
-
 	}
 
 	void CSkybox::InitEffet()
