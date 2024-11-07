@@ -36,10 +36,7 @@ void PhysicsManager::StepPhysics(bool /*interactive*/) {
 	const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 	PxActor** buffer = new PxActor * [n];
 	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
-	/*for (int i = 0; i < n; i++) {
-		PxRigidDynamic* rigidDynamic = (PxRigidDynamic*)buffer[i];
-		rigidDynamic->addForce(PxVec3(0, 0, 100));
-	}*/
+
 	float massCenter = gravityCenter->GetRigidDynamic()->getMass();
 	for (auto dynamicObject : dynamicObjects) {
 		PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
@@ -69,4 +66,14 @@ void PhysicsManager::CleanupPhysics(bool /*interactive*/) {
 	PX_RELEASE(pxFoundation);
 
 	printf("RocketRace done.\n");
+}
+
+void PhysicsManager::AnimeScene(float tempsEcoule) {
+	for (auto& meshObject : dynamicObjects) {
+		meshObject->Update();
+	}
+
+	for (auto& meshObject : staticObjects) {
+		meshObject->Update();
+	}
 }

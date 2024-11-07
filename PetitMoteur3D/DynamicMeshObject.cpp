@@ -20,8 +20,8 @@ DynamicMeshObject::DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDyn
 void DynamicMeshObject::Update() {
     transform = rigidDynamic->getGlobalPose();
 
-    XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main droite et physx main gauche
-    XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // ????? pas touché svp
+    XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
+    XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
 
     XMMATRIX scaleRotation = XMMatrixMultiply(scale, matRotation);
     XMMATRIX newMatWorld = XMMatrixMultiply(scaleRotation, matTrans);

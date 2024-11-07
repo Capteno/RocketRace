@@ -56,15 +56,7 @@ protected:
 	int64_t TempsCompteurPrecedent = 0;					//	Variables pour le temps de l’animation 
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
-	//std::vector<std::unique_ptr<CObjet3D>> listeScene;	// La seule scène
-	//std::vector<DynamicMeshObject*> gameObjects_DMP;	// Les gameObjects dynamic présents dans la scene avec une physique et un mesh
-	//std::vector<StaticMeshObject*> gameObjects_SMP;		// Les gameObjects static présents dans la scene avec une physique et un mesh
-	//std::vector<DynamicObject*> gameObjects_DP;			// Les gameObjects dynamic présents dans la scene avec uniquement une physique
-	//std::vector<StaticObject*> gameObjects_SP;			// Les gameObjects static présents dans la scene avec uniquement une physique
-	//std::vector<MeshObject*> gameObjects_M;				// Les gameObjects présents dans la scene avec uniquement un mesh
-
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
-
 	CGestionnaireDeTextures texturesManager;			// Le gestionnaire de texture 
 	CDIManipulateur inputManager;						// Le gestionnaire de saisie
 
@@ -287,14 +279,7 @@ protected:
 	virtual bool RenderScene() {
 		BeginRenderSceneSpecific();
 
-		//// Appeler les fonctions de dessin de chaque objet de la scène 
-		//for (auto& object3D : listeScene) {
-		//	object3D->Draw();
-		//}
-
-		for (auto& meshObject : RenderManager::GetMeshObjects()) {
-			meshObject->GetMesh()->Draw();
-		}
+		RenderManager::RenderScene();
 
 		EndRenderSceneSpecific();
 		return true;
@@ -304,17 +289,9 @@ protected:
 		inputManager.StatutClavier();
 		inputManager.SaisirEtatSouris();
 
-		//for (auto& gameObject : gameObjects_DMP) {
-		//	gameObject->Update();
-		//}
-		//for (auto& object3D : listeScene) {
-			//object3D->Anime(tempsEcoule);
-		//}
+		PhysicsManager::AnimeScene(tempsEcoule);
+		RenderManager::AnimeScene(tempsEcoule);
 
-		for (auto& meshObject : RenderManager::GetMeshObjects()) {
-			meshObject->Update();               // CA UPDATE PAS LE MESH POUR L'INSTANT JUSTE L'OBJET              NULLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL FAUT UPDATE SEULEMENT CEUX AVEC DE LA PHYSX
-			meshObject->Anime(tempsEcoule);    // CA ANIME PAS LE MESH POUR L'INSTANT JUSTE L'OBJET                   IL FAUT APPELER LA FONCTION ANIME DU MESH
-		}
 		return true;
 	}
 

@@ -51,7 +51,9 @@ public:
 	static std::vector<PhysXStaticObject*> GetStaticObjects() { return staticObjects; }
 	static void AddStaticObject(PhysXStaticObject* _staticObjects) { if (_staticObjects != nullptr) staticObjects.push_back(_staticObjects); }
 
-	static void SetGravityCenter(DynamicMeshObject* _gravityCenter) {gravityCenter = _gravityCenter; }
-	static void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; }
+	static void AnimeScene(float tempsEcoule);
+
+	static void SetGravityCenter(DynamicMeshObject* _gravityCenter) {gravityCenter = _gravityCenter; } // --- A METTRE AILLEURS
+	static void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; } // --- A METTRE AILLEURS
 };
 
