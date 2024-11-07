@@ -6,5 +6,5 @@ PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic) {
 	transform.q = _rigidStatic->getGlobalPose().q;
 	rigidStatic = _rigidStatic;
 
-	PhysicsManager::AddStaticObject(this);
+	//PhysicsManager::AddStaticObject(this);
 }

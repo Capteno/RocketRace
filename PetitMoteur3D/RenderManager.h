@@ -1,13 +1,12 @@
 #pragma once
 
 #include <vector>
-
-class DirectXMeshObject;
+#include "DirectXMeshObject.h"
 
 class RenderManager
 {
 private:
-	static std::vector<DirectXMeshObject*> meshObjects;
+	inline static std::vector<DirectXMeshObject*> meshObjects;
 public:
 	static void RenderScene();
 	static void AnimeScene();

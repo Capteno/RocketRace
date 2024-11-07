@@ -13,6 +13,7 @@ public:
 
 	CObjet3D* GetMesh() { return mesh.get(); }
 	void SetMesh(std::unique_ptr<CObjet3D> _mesh) { mesh = std::move(_mesh); }
+
 	PxRigidStatic* GetRigidStatic() { return rigidStatic; }
 	void SetRigidStatic(PxRigidStatic* _rigidStatic) { rigidStatic = _rigidStatic; }
 };

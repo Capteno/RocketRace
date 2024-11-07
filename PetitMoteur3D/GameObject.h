@@ -5,8 +5,7 @@
 #include "../physx/snippets/snippetcommon/SnippetPVD.h"
 
 #include "Objet3D.h"
-#include "RenderManager.h"
-#include "PhysicsManager.h"
+
 #include "DispositifD3D11.h"
 
 #include <vector>

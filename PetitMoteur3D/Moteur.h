@@ -12,14 +12,16 @@
 #include "VehiculeCamera.h" 
 #include "CDIManipulateur.h" 
 #include "CameraManager.h"
-#include "PhysicsManager.h"
-#include "RenderManager.h"
+
 
 #include "DynamicObject.h"
-#include "MeshObject.h"
 #include "DynamicMeshObject.h"
 #include "StaticMeshObject.h"
 #include "StaticObject.h"
+#include "DirectXMeshObject.h"
+
+#include "PhysicsManager.h"
+#include "RenderManager.h"
 
 #include "Constantes.h"
 
@@ -144,7 +146,7 @@ public:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		 
 		if (TempsEcoule > ECART_TEMPS) {	// Est-il temps de rendre l’image ?
-			PhysicsManager::StepPhysics(true, gameObjects_DMP); // On simule la physique
+			PhysicsManager::StepPhysics(true); // On simule la physique
 			pDispositif->Present();	// Affichage optimisé 
 			AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
@@ -186,7 +188,8 @@ protected:
 		// =============== Skybox ===============
 		auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
-		listeScene.push_back(std::move(pSkybox));
+		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
+		//listeScene.push_back(std::move(pSkybox));
 
 		// =============== CBlocEffet1 ===============
 		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
@@ -289,21 +292,6 @@ protected:
 		//	object3D->Draw();
 		//}
 
-		//// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (dynamic)
-		//for (auto& gameObject : gameObjects_DMP) {
-		//	gameObject->GetMesh()->Draw();
-		//}
-
-		//// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (static)
-		//for (auto& gameObject : gameObjects_SMP) {
-		//	gameObject->GetMesh()->Draw();
-		//}
-
-		//// Appeler les fonctions de dessin de chaque game object ayant uniquement une mesh
-		//for (auto& gameObject : gameObjects_M) {
-		//	gameObject->GetMesh()->Draw();
-		//}
-
 		for (auto& meshObject : RenderManager::GetMeshObjects()) {
 			meshObject->GetMesh()->Draw();
 		}
@@ -324,15 +312,15 @@ protected:
 		//}
 
 		for (auto& meshObject : RenderManager::GetMeshObjects()) {
-			meshObject->Update();
-			meshObject->Anime(tempsEcoule);
+			meshObject->Update();               // CA UPDATE PAS LE MESH POUR L'INSTANT JUSTE L'OBJET              NULLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL FAUT UPDATE SEULEMENT CEUX AVEC DE LA PHYSX
+			meshObject->Anime(tempsEcoule);    // CA ANIME PAS LE MESH POUR L'INSTANT JUSTE L'OBJET                   IL FAUT APPELER LA FONCTION ANIME DU MESH
 		}
 		return true;
 	}
 
 	virtual void Cleanup() {
 		
-		listeScene.clear(); // Détruire les objets 
+		//listeScene.clear(); // Détruire les objets 
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;

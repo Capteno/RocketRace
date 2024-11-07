@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "PhysXDynamicObject.h"
+#include "PhysicsManager.h"
 
 PhysXDynamicObject::PhysXDynamicObject(PxRigidDynamic* _rigidDynamic) {
 	transform.p = _rigidDynamic->getGlobalPose().p;

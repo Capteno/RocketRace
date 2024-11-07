@@ -1,6 +1,10 @@
 #include "stdafx.h"
 #include "PhysicsManager.h"
 
+//std::vector<PhysXDynamicObject*> PhysicsManager::dynamicObjects;
+//std::vector<PhysXStaticObject*> PhysicsManager::staticObjects;
+
+
 void PhysicsManager::InitPhysics(bool interactive) {
 	pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 
