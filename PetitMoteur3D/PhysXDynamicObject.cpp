@@ -1,2 +1,10 @@
 #include "stdafx.h"
 #include "PhysXDynamicObject.h"
+
+PhysXDynamicObject::PhysXDynamicObject(PxRigidDynamic* _rigidDynamic) {
+	transform.p = _rigidDynamic->getGlobalPose().p;
+	transform.q = _rigidDynamic->getGlobalPose().q;
+	rigidDynamic = _rigidDynamic;
+
+	PhysicsManager::AddDynamicObject(this);
+}

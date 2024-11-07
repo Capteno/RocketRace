@@ -5,6 +5,9 @@ StaticMeshObject::StaticMeshObject() { rigidStatic = nullptr; mesh = nullptr; }
 
 StaticMeshObject::StaticMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidStatic* _rigidStatic) {
 
+    RenderManager::AddMeshObject(this);
+    PhysicsManager::AddStaticObject(this);
+
     // Init GameObject
     transform.p = _rigidStatic->getGlobalPose().p;
     transform.q = _rigidStatic->getGlobalPose().q;

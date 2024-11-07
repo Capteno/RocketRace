@@ -28,7 +28,7 @@ void PhysicsManager::InitPhysics(bool interactive) {
 	pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.5f);
 }
 
-void PhysicsManager::StepPhysics(bool /*interactive*/, std::vector<DynamicMeshObject*> gameObjects) {
+void PhysicsManager::StepPhysics(bool /*interactive*/) {
 	const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 	PxActor** buffer = new PxActor * [n];
 	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
@@ -37,14 +37,14 @@ void PhysicsManager::StepPhysics(bool /*interactive*/, std::vector<DynamicMeshOb
 		rigidDynamic->addForce(PxVec3(0, 0, 100));
 	}*/
 	float massCenter = gravityCenter->GetRigidDynamic()->getMass();
-	for (auto gameobject : gameObjects) { 
-		PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - gameobject->GetRigidDynamic()->getGlobalPose().p);
+	for (auto dynamicObject : dynamicObjects) {
+		PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
 		float sqrdist = vec.magnitudeSquared();
 		if (sqrdist > 0) {
-			float norm = massCenter * gameobject->GetRigidDynamic()->getMass() * gravityValue;
+			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * gravityValue;
 			//sqrdist = 1;
 			auto gravityForce = vec.getNormalized() * norm / sqrdist;
-			gameobject->GetRigidDynamic()->addForce(gravityForce*200);
+			dynamicObject->GetRigidDynamic()->addForce(gravityForce*200);
 		}
 		
 	}

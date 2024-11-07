@@ -1,9 +1,18 @@
 #include "stdafx.h"
 #include "DynamicMeshObject.h"
+#include "RenderManager.h"
 
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
+DynamicMeshObject::DirectXMeshObject(std::unique_ptr<CObjet3D> _mesh) {
+    mesh = std::move(_mesh);
+    RenderManager::AddMeshObject(this);
+}
+
 DynamicMeshObject::DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
+    RenderManager::AddMeshObject(this);
+    PhysicsManager::AddDynamicObject(this);
+
     transform.p = _rigidDynamic->getGlobalPose().p;
     transform.q = _rigidDynamic->getGlobalPose().q;
     rigidDynamic = _rigidDynamic;

@@ -13,6 +13,7 @@
 #include "CDIManipulateur.h" 
 #include "CameraManager.h"
 #include "PhysicsManager.h"
+#include "RenderManager.h"
 
 #include "DynamicObject.h"
 #include "MeshObject.h"
@@ -53,12 +54,12 @@ protected:
 	int64_t TempsCompteurPrecedent = 0;					//	Variables pour le temps de l’animation 
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
-	std::vector<std::unique_ptr<CObjet3D>> listeScene;	// La seule scène
-	std::vector<DynamicMeshObject*> gameObjects_DMP;	// Les gameObjects dynamic présents dans la scene avec une physique et un mesh
-	std::vector<StaticMeshObject*> gameObjects_SMP;		// Les gameObjects static présents dans la scene avec une physique et un mesh
-	std::vector<DynamicObject*> gameObjects_DP;			// Les gameObjects dynamic présents dans la scene avec uniquement une physique
-	std::vector<StaticObject*> gameObjects_SP;			// Les gameObjects static présents dans la scene avec uniquement une physique
-	std::vector<MeshObject*> gameObjects_M;				// Les gameObjects présents dans la scene avec uniquement un mesh
+	//std::vector<std::unique_ptr<CObjet3D>> listeScene;	// La seule scène
+	//std::vector<DynamicMeshObject*> gameObjects_DMP;	// Les gameObjects dynamic présents dans la scene avec une physique et un mesh
+	//std::vector<StaticMeshObject*> gameObjects_SMP;		// Les gameObjects static présents dans la scene avec une physique et un mesh
+	//std::vector<DynamicObject*> gameObjects_DP;			// Les gameObjects dynamic présents dans la scene avec uniquement une physique
+	//std::vector<StaticObject*> gameObjects_SP;			// Les gameObjects static présents dans la scene avec uniquement une physique
+	//std::vector<MeshObject*> gameObjects_M;				// Les gameObjects présents dans la scene avec uniquement un mesh
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
 
@@ -238,7 +239,6 @@ protected:
 		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
 		PhysicsManager::SetGravityCenterValue(1.0f);
 		PhysicsManager::SetGravityCenter(pObjectCentreGravite);
-		gameObjects_DMP.push_back(pObjectCentreGravite);
 
 		// ================================================================== Mur ================================================================================ //
 
@@ -256,7 +256,6 @@ protected:
 		PhysicsManager::GetScene()->addActor(*pPhysXMur);
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
-		gameObjects_SMP.push_back(pObjectMur);
 
 		// ================================================================ VEHICULE ============================================================================== //
 
@@ -277,7 +276,6 @@ protected:
 		}
 		// Création du DynamicMeshObject
 		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
-		gameObjects_DMP.push_back(pObjectVehicule);
 
 		return true;
 	}
@@ -286,24 +284,28 @@ protected:
 	virtual bool RenderScene() {
 		BeginRenderSceneSpecific();
 
-		// Appeler les fonctions de dessin de chaque objet de la scène 
-		for (auto& object3D : listeScene) {
-			object3D->Draw();
-		}
+		//// Appeler les fonctions de dessin de chaque objet de la scène 
+		//for (auto& object3D : listeScene) {
+		//	object3D->Draw();
+		//}
 
-		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (dynamic)
-		for (auto& gameObject : gameObjects_DMP) {
-			gameObject->GetMesh()->Draw();
-		}
+		//// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (dynamic)
+		//for (auto& gameObject : gameObjects_DMP) {
+		//	gameObject->GetMesh()->Draw();
+		//}
 
-		// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (static)
-		for (auto& gameObject : gameObjects_SMP) {
-			gameObject->GetMesh()->Draw();
-		}
+		//// Appeler les fonctions de dessin de chaque game object ayant une physique et une mesh (static)
+		//for (auto& gameObject : gameObjects_SMP) {
+		//	gameObject->GetMesh()->Draw();
+		//}
 
-		// Appeler les fonctions de dessin de chaque game object ayant uniquement une mesh
-		for (auto& gameObject : gameObjects_M) {
-			gameObject->GetMesh()->Draw();
+		//// Appeler les fonctions de dessin de chaque game object ayant uniquement une mesh
+		//for (auto& gameObject : gameObjects_M) {
+		//	gameObject->GetMesh()->Draw();
+		//}
+
+		for (auto& meshObject : RenderManager::GetMeshObjects()) {
+			meshObject->GetMesh()->Draw();
 		}
 
 		EndRenderSceneSpecific();
@@ -314,11 +316,16 @@ protected:
 		inputManager.StatutClavier();
 		inputManager.SaisirEtatSouris();
 
-		for (auto& gameObject : gameObjects_DMP) {
-			gameObject->Update();
-		}
-		for (auto& object3D : listeScene) {
-			object3D->Anime(tempsEcoule);
+		//for (auto& gameObject : gameObjects_DMP) {
+		//	gameObject->Update();
+		//}
+		//for (auto& object3D : listeScene) {
+			//object3D->Anime(tempsEcoule);
+		//}
+
+		for (auto& meshObject : RenderManager::GetMeshObjects()) {
+			meshObject->Update();
+			meshObject->Anime(tempsEcoule);
 		}
 		return true;
 	}
