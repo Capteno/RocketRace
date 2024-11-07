@@ -13,8 +13,7 @@
 #include "CDIManipulateur.h" 
 #include "CameraManager.h"
 
-
-#include "DynamicObject.h"
+#include "TypeObject.h"
 #include "DynamicMeshObject.h"
 #include "StaticMeshObject.h"
 #include "StaticObject.h"
@@ -181,7 +180,6 @@ protected:
 		auto pSkybox = std::make_unique<CSkybox>(20.0f, 20.0f, 20.0f, pDispositif);
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
 		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
-		//listeScene.push_back(std::move(pSkybox));
 
 		// =============== CBlocEffet1 ===============
 		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
@@ -207,9 +205,9 @@ protected:
 		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
 		const float sizeCentreGravite = 10.0f;
-		const float xMur = 1000.0f;
+		const float xMur = 750.0f;
 		const float yMur = 5.0f;
-		const float zMur = 1000.0f;
+		const float zMur = 750.0f;
 		const float xVehicule = 10.0f;
 		const float yVehicule = 10.0f;
 		const float zVehicule = 10.0f;
@@ -225,6 +223,9 @@ protected:
 			pPhysXGravityCenter->setMass(massCentreGravite);
 			PxShape* pShapeCentreGravite = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *PhysicsManager::GetMaterial());
 			if (pShapeCentreGravite) {
+				PxFilterData gravityCenterFilterData;
+				gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
+				pShapeCentreGravite->setSimulationFilterData(gravityCenterFilterData);
 				pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
 				pShapeCentreGravite->release();
 			}
@@ -245,6 +246,9 @@ protected:
 		PxRigidStatic* pPhysXMur = PhysicsManager::GetPhysics()->createRigidStatic(transformMur);
 		PxShape* pShapeMur = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysicsManager::GetMaterial());
 		if (pShapeMur) {
+			PxFilterData planetFilterData;
+			planetFilterData.word0 = STypeObject::ePlanet;
+			pShapeMur->setSimulationFilterData(planetFilterData);
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
@@ -264,6 +268,9 @@ protected:
 			//pPhysXVehicule->setMass(100);
 			PxShape* pShapeVehicule = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *PhysicsManager::GetMaterial());
 			if (pShapeVehicule) {
+				PxFilterData vehiculeFilterData;
+				vehiculeFilterData.word0 = STypeObject::eVehicule;
+				pShapeVehicule->setSimulationFilterData(vehiculeFilterData);
 				pPhysXVehicule->attachShape(*pShapeVehicule);
 				pShapeVehicule->release();
 			}

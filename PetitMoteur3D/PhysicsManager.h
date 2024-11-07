@@ -53,6 +53,8 @@ public:
 
 	static void AnimeScene(float tempsEcoule);
 
+	static PxRigidActor* GetCameraToRemove();
+
 	static void SetGravityCenter(DynamicMeshObject* _gravityCenter) {gravityCenter = _gravityCenter; } // --- A METTRE AILLEURS
 	static void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; } // --- A METTRE AILLEURS
 };

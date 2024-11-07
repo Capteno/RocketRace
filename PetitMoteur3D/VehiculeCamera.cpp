@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "VehiculeCamera.h"
+#include "CameraManager.h"
+#include "TypeObject.h"
 
 VehiculeCamera::VehiculeCamera(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidDynamic* _vehicule) {
 	Init(up_in, largeur, hauteur, camType, _vehicule);
@@ -14,6 +16,8 @@ void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, E
 
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 
+		InitPhysXCamera(pxVecPos, pxVecDir, camType);
+
 		const XMVECTOR xmVecPosVehicule = XMVectorSet(pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
 		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, pxVecDir.z, 0.0f);
 
@@ -26,6 +30,25 @@ void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, E
 	}
 }
 
+void VehiculeCamera::InitPhysXCamera(PxVec3 pxVecPos, PxVec3 pxVecDir, ECameraType camType) {
+	PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
+	const PxMat33 m(pxVecDir.cross(viewY), viewY, -pxVecDir);
+	PxTransform transformCamera(pxVecPos, PxQuat(m));
+	rigidDynamic = PhysicsManager::GetPhysics()->createRigidDynamic(transformCamera);
+	if (rigidDynamic) {
+		PxShape* pShapeCamera = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(X_PHYSX_CAMERA, Y_PHYSX_CAMERA, Z_PHYSX_CAMERA)), *PhysicsManager::GetMaterial());
+		if (pShapeCamera) {
+			PxFilterData cameraFilterData;
+			cameraFilterData.word0 = STypeObject::eCamera;
+			pShapeCamera->setSimulationFilterData(cameraFilterData);
+			rigidDynamic->attachShape(*pShapeCamera);
+			pShapeCamera->release();
+		}
+		if(camType == CameraManager::GetCurrentCameraType())
+			PhysicsManager::GetScene()->addActor(*rigidDynamic);
+	}
+}
+
 void VehiculeCamera::Update(ECameraType camType) {
 	if (vehicule != nullptr) {
 
@@ -34,8 +57,16 @@ void VehiculeCamera::Update(ECameraType camType) {
 
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 
+		// Update Direction objet PhysX
+		PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
+		const PxMat33 mat(pxVecDir.cross(viewY), viewY, -pxVecDir);
+
+		// Update Position objet PhysX
+		PxTransform transformCamera(pxVecPos, PxQuat(mat));
+		rigidDynamic->setGlobalPose(transformCamera);
+
 		const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
-		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, pxVecDir.z, 0.0f);
+		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, -pxVecDir.z, 0.0f);
 
 		position = xmVecPosVehicule;
 		direction = XMVector3Normalize(xmVecDirVehicule);
@@ -49,17 +80,16 @@ void VehiculeCamera::GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECamera
 	switch (camType) {
 		case FIRST_PERSON:
 			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
-			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, ORIENTATION_FIRST, 0.0f);
-
+			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, -1));
+			vehicule->isReleasable();
 			break;
 		case THIRD_PERSON:
 			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_THIRD, Z_DIFF_THIRD));
-			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, ORIENTATION_THIRD, 0.0f);
+			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, -1));
 			break;
 		case BACK:
 			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_BACK, Z_DIFF_BACK));
-			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1)) + PxVec3(0.0f, ORIENTATION_BACK, 0.0f);
-			*pxVecDir = -*pxVecDir;
+			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, 1));
 			break;
 		default:
 			break;

@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "PhysicsManager.h"
+#include "TypeObject.h"
 
 //std::vector<PhysXDynamicObject*> PhysicsManager::dynamicObjects;
 //std::vector<PhysXStaticObject*> PhysicsManager::staticObjects;
@@ -75,5 +76,22 @@ void PhysicsManager::AnimeScene(float tempsEcoule) {
 
 	for (auto& meshObject : staticObjects) {
 		meshObject->Update();
+	}
+}
+
+PxRigidActor* PhysicsManager::GetCameraToRemove() {
+	PxU32 nbActors = PhysicsManager::GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
+	std::vector<PxRigidActor*> actors(nbActors);
+	PhysicsManager::GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
+
+	for (int i = 0; i < nbActors; ++i) {
+		PxShape* shapes[10];
+		int nbShapes = actors[i]->getShapes(shapes, 10);
+		for (int j = 0; j < nbShapes; ++j) {
+			PxFilterData filterData = shapes[j]->getSimulationFilterData();
+			if (filterData.word0 == STypeObject::eCamera) {
+				return actors[i];
+			}
+		}
 	}
 }

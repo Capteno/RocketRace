@@ -171,6 +171,7 @@
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />
+    <ClInclude Include="TypeObject.h" />
     <ClInclude Include="util.h" />
     <ClInclude Include="VehiculeCamera.h" />
   </ItemGroup>

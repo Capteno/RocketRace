@@ -52,6 +52,10 @@ constexpr float INIT_UP_W_LEVEL = 0.0f;
 
 // Véhicule Camera
 
+constexpr float X_PHYSX_CAMERA = 1.0f;
+constexpr float Y_PHYSX_CAMERA = 1.0f;
+constexpr float Z_PHYSX_CAMERA = 2.0f;
+
 	// First Person Camera
 constexpr float Y_DIFF_FIRST = 0.0f;
 constexpr float Z_DIFF_FIRST = 15.0f;

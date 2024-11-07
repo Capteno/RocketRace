@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CameraManager.h"
+#include "TypeObject.h"
 
 bool CameraManager::isVKeyPreviouslyPressed = false;
 ECameraType CameraManager::lastCamera = THIRD_PERSON;
@@ -28,21 +29,37 @@ Camera* CameraManager::GetCurrentCamera() {
 	}
 }
 
-void CameraManager::HandleChangementCamera(CDIManipulateur& inputManager, ECameraType* pCurrentTypeCamera) {
+void CameraManager::HandleChangementCamera(CDIManipulateur& inputManager) {
 
-	if (inputManager.ToucheAppuyee(DIK_L) && *pCurrentTypeCamera != LEVEL) {	// Passer à la level caméra
-		*pCurrentTypeCamera = LEVEL;
+	PxRigidActor* pCameraToRemove = PhysicsManager::GetCameraToRemove();
+
+	if (inputManager.ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
+		currentTypeCamera = LEVEL;
+		if(pCameraToRemove != nullptr)
+			PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
 	}
-	else if (inputManager.ToucheAppuyee(DIK_F) && *pCurrentTypeCamera != FREE) { // Passer à la free caméra
-		*pCurrentTypeCamera = FREE;
+	else if (inputManager.ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
+		currentTypeCamera = FREE;
+		if (pCameraToRemove != nullptr)
+			PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
 	}
 	else if (inputManager.ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
-		if (*pCurrentTypeCamera == LEVEL || *pCurrentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
-			*pCurrentTypeCamera = FIRST_PERSON;
+		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
+			currentTypeCamera = FIRST_PERSON;
+			PhysicsManager::GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
 		}
 		else { // Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
-				*pCurrentTypeCamera = (*pCurrentTypeCamera == FIRST_PERSON ? THIRD_PERSON : FIRST_PERSON);
+				if (currentTypeCamera == FIRST_PERSON) {
+					currentTypeCamera = THIRD_PERSON;
+					PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+					PhysicsManager::GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+				}
+				else {
+					currentTypeCamera = FIRST_PERSON;
+					PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+					PhysicsManager::GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
+				}
 				isVKeyPreviouslyPressed = true;
 			}
 		}
@@ -51,12 +68,21 @@ void CameraManager::HandleChangementCamera(CDIManipulateur& inputManager, ECamer
 		isVKeyPreviouslyPressed = false;
 	}
 
-	if (inputManager.ToucheAppuyee(DIK_B) && (*pCurrentTypeCamera == FIRST_PERSON || *pCurrentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
-		lastCamera = *pCurrentTypeCamera;
-		*pCurrentTypeCamera = BACK;
+	if (inputManager.ToucheAppuyee(DIK_B) && (currentTypeCamera == FIRST_PERSON || currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
+		lastCamera = currentTypeCamera;
+		currentTypeCamera = BACK;
+		PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+		PhysicsManager::GetScene()->addActor(*CameraManager::GetBackCamera()->GetRigidDynamic());
 	}
 	if (inputManager.ToucheRelachee(DIK_B)) {
-		*pCurrentTypeCamera = lastCamera;
+		currentTypeCamera = lastCamera;
+		PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+		if (currentTypeCamera == FIRST_PERSON) {
+			PhysicsManager::GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
+		}
+		else {
+			PhysicsManager::GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+		}
 	}
 }
 
@@ -182,7 +208,7 @@ void CameraManager::InitCameras(float width, float height, PxRigidDynamic* pPhys
 }
 
 void CameraManager::HandleCameras(CDIManipulateur& inputManager, double tempsEcoule) {
-	HandleChangementCamera(inputManager, &currentTypeCamera);
+	HandleChangementCamera(inputManager);
 	if (currentTypeCamera == FREE) {
 		HandleDeplacementFreeCamera(inputManager, pFreeCamera, tempsEcoule);
 		HandleRotationFreeCamera(inputManager, pFreeCamera, tempsEcoule);

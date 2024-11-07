@@ -24,13 +24,13 @@ public:
 
 	static Camera* GetFreeCamera() { return pFreeCamera; }
 	static Camera* GetLevelCamera() { return pLevelCamera; }
-	static Camera* GetFirstPersonCamera() { return pFirstPersonCamera; }
-	static Camera* GetThirdPersonCamera() { return pThirdPersonCamera; }
-	static Camera* GetBackCamera() { return pBackCamera; }
+	static VehiculeCamera* GetFirstPersonCamera() { return pFirstPersonCamera; }
+	static VehiculeCamera* GetThirdPersonCamera() { return pThirdPersonCamera; }
+	static VehiculeCamera* GetBackCamera() { return pBackCamera; }
 	static ECameraType GetCurrentCameraType() { return currentTypeCamera; }
 	static Camera* GetCurrentCamera();
 
-	static void HandleChangementCamera(CDIManipulateur& inputManager, ECameraType* pCurrentTypeCamera);
+	static void HandleChangementCamera(CDIManipulateur& inputManager);
 	static void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
 	static void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
 	static void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
