@@ -15,5 +15,5 @@ public:
 	PxRigidDynamic* GetRigidDynamic() { return rigidDynamic; }
 	void SetRigidDynamic(PxRigidDynamic* _rigidDynamic) { rigidDynamic = _rigidDynamic; }
 
-	virtual void Update() {};
+	virtual void Update() {}; // !!! PRIMORDIALE !!!
 };

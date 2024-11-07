@@ -1,25 +1,16 @@
 #pragma once
 
-#include "GameObject.h"
-#include "Terrain.h"
+#include "DirectXMeshObject.h"
+#include "PhysXDynamicObject.h"
 
-//==========Dynamic, has physics and has render===============
-class DynamicMeshObject : public GameObject
+class DynamicMeshObject : public DirectXMeshObject, public PhysXDynamicObject
 {
-private:
-	std::unique_ptr<CObjet3D> mesh;
-	PxRigidDynamic* rigidDynamic;
-
 public:
 	DynamicMeshObject();
 	DynamicMeshObject(const DynamicMeshObject&) = default;
 	DynamicMeshObject& operator=(const DynamicMeshObject&) = default;
-	DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDynamic* rigidDynamic);
+	DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDynamic* _rigidDynamic);
 
-	CObjet3D* GetMesh() { return mesh.get(); }
-	void SetMesh(std::unique_ptr<CObjet3D> _mesh) { mesh = std::move(_mesh); }
-	PxRigidDynamic* GetRigidDynamic() { return rigidDynamic; }
-	void SetRigidDynamic(PxRigidDynamic* _rigidDynamic) { rigidDynamic = _rigidDynamic; }
-
-	/*virtual*/ void Update();
+	void Update();
 };
+

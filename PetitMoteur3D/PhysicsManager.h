@@ -9,7 +9,7 @@
 
 using namespace physx;
 
-class DynamicMeshObject;
+class DynamicMeshObjectOld;
 
 class PhysicsManager
 {

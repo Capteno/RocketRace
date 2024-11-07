@@ -6,7 +6,6 @@
 
 #include "Objet3D.h"
 #include "DispositifD3D11.h"
-#include "CBlocEffet1.h"
 
 #include <vector>
 #include <memory>

@@ -4,8 +4,8 @@
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
 DynamicMeshObject::DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
-	transform.p = _rigidDynamic->getGlobalPose().p;
-	transform.q = _rigidDynamic->getGlobalPose().q;
+    transform.p = _rigidDynamic->getGlobalPose().p;
+    transform.q = _rigidDynamic->getGlobalPose().q;
     rigidDynamic = _rigidDynamic;
     mesh = std::move(_mesh);
     ComputeScale(1.0f, 1.0f, 1.0f);
@@ -21,5 +21,5 @@ void DynamicMeshObject::Update() {
     XMMATRIX scaleRotation = XMMatrixMultiply(scale, matRotation);
     XMMATRIX newMatWorld = XMMatrixMultiply(scaleRotation, matTrans);
 
-    mesh->UpdateMatWorld(scale* matRotation* matTrans);
+    mesh->UpdateMatWorld(scale * matRotation * matTrans);
 }

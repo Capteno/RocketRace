@@ -1,16 +1,10 @@
 #pragma once
 
-#include "GameObject.h"
-#include "Terrain.h"
+#include "DirectXMeshObject.h"
+#include "PhysXStaticObject.h"
 
-
-//==========Static, has physics and render===============
-class StaticMeshObject : public GameObject
+class StaticMeshObject : public DirectXMeshObject, public PhysXStaticObject
 {
-private:
-	std::unique_ptr<CObjet3D> mesh;
-	PxRigidStatic* rigidStatic;
-
 public:
 	StaticMeshObject();
 	StaticMeshObject(const StaticMeshObject&) = default;
@@ -22,3 +16,4 @@ public:
 	PxRigidStatic* GetRigidStatic() { return rigidStatic; }
 	void SetRigidStatic(PxRigidStatic* _rigidStatic) { rigidStatic = _rigidStatic; }
 };
+

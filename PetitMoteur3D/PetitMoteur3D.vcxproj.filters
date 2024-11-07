@@ -34,12 +34,6 @@
     <Filter Include="Fichiers sources\Shaders">
       <UniqueIdentifier>{d229e2f3-d30e-4eda-9ae3-c650aa4eb845}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\GameObject">
-      <UniqueIdentifier>{e1b5c547-5d65-4394-9d68-075add98e5ac}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameObject">
-      <UniqueIdentifier>{c0168ece-e84d-4485-9e7c-542418f00b0d}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\MeshObject">
       <UniqueIdentifier>{86179429-709c-4851-b499-ed0346890890}</UniqueIdentifier>
     </Filter>
@@ -64,11 +58,14 @@
     <Filter Include="Fichiers sources\Core">
       <UniqueIdentifier>{19772b11-c461-41b0-9ce4-91f688e1057c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\GameObject">
+      <UniqueIdentifier>{56034e04-ef5a-4122-92fb-38719ddc1e4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\GameObject">
+      <UniqueIdentifier>{3f3ca2ce-7d54-4a16-aab7-ef64f14f7e11}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Skybox.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Texture.cpp">
       <Filter>Fichiers sources\Texture</Filter>
     </ClCompile>
@@ -86,18 +83,6 @@
     </ClCompile>
     <ClCompile Include="InfoDispositif.cpp">
       <Filter>Fichiers sources\Dispositif</Filter>
-    </ClCompile>
-    <ClCompile Include="GameObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="MeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="DynamicObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="DynamicMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="CBlocEffet1.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
@@ -120,12 +105,6 @@
     <ClCompile Include="stdafx.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="StaticMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="StaticObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
     <ClCompile Include="PhysicsManager.cpp">
       <Filter>Fichiers sources\PhysX</Filter>
     </ClCompile>
@@ -144,11 +123,32 @@
     <ClCompile Include="CameraManager.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
+    <ClCompile Include="Skybox.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysXObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysXDynamicObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="PhysXStaticObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="DirectXMeshObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="DynamicMeshObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="StaticMeshObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Skybox.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Texture.h">
       <Filter>Fichiers d%27en-tête\Texture</Filter>
     </ClInclude>
@@ -169,18 +169,6 @@
     </ClInclude>
     <ClInclude Include="InfoDispositif.h">
       <Filter>Fichiers d%27en-tête\Dispositif</Filter>
-    </ClInclude>
-    <ClInclude Include="GameObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="MeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="DynamicObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="DynamicMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="CBlocEffet1.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
@@ -212,12 +200,6 @@
     <ClInclude Include="CDIManipulateur.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="StaticMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="StaticObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
     <ClInclude Include="PhysicsManager.h">
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
@@ -238,6 +220,30 @@
     </ClInclude>
     <ClInclude Include="CameraManager.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
+    </ClInclude>
+    <ClInclude Include="Skybox.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysXObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysXDynamicObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="PhysXStaticObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="DirectXMeshObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="DynamicMeshObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="StaticMeshObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -267,6 +273,5 @@
       <Filter>Fichiers sources\Shaders</Filter>
     </FxCompile>
     <FxCompile Include="MiniPhongSkybox.fx" />
-    <FxCompile Include="MiniPhongSkybox2.fx" />
   </ItemGroup>
 </Project>
