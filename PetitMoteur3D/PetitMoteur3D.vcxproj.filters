@@ -13,26 +13,17 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Texture">
-      <UniqueIdentifier>{ba027bfc-41e2-4c48-b49d-281607bf9728}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\Camera">
       <UniqueIdentifier>{95c5919e-b908-4de1-a314-b86ffee44ff6}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers sources\Camera">
       <UniqueIdentifier>{6fdfda0e-0f93-4881-87e5-3383af76a2a6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\Texture">
-      <UniqueIdentifier>{efcfcf44-62a8-4d09-a20a-9100ef3fc7a2}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\Dispositif">
       <UniqueIdentifier>{d56ebad6-0f17-422e-a69a-40aa2984ce12}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers sources\Dispositif">
       <UniqueIdentifier>{1ff50f07-38de-4c6d-b831-4b680cac6bbd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Shaders">
-      <UniqueIdentifier>{d229e2f3-d30e-4eda-9ae3-c650aa4eb845}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers d%27en-tête\MeshObject">
       <UniqueIdentifier>{86179429-709c-4851-b499-ed0346890890}</UniqueIdentifier>
@@ -64,16 +55,31 @@
     <Filter Include="Fichiers sources\GameObject">
       <UniqueIdentifier>{3f3ca2ce-7d54-4a16-aab7-ef64f14f7e11}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\Render">
+      <UniqueIdentifier>{13c12d8d-014f-4930-abdf-964333bfe3ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Render\Shaders">
+      <UniqueIdentifier>{d229e2f3-d30e-4eda-9ae3-c650aa4eb845}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Render\Texture">
+      <UniqueIdentifier>{efcfcf44-62a8-4d09-a20a-9100ef3fc7a2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Render">
+      <UniqueIdentifier>{942b8058-2704-49b1-9bde-bd21d00ae5ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Render\Texture">
+      <UniqueIdentifier>{ba027bfc-41e2-4c48-b49d-281607bf9728}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
-      <Filter>Fichiers sources\Texture</Filter>
+      <Filter>Fichiers sources\Render\Texture</Filter>
     </ClCompile>
     <ClCompile Include="GestionnaireDeTexture.cpp">
-      <Filter>Fichiers sources\Texture</Filter>
+      <Filter>Fichiers sources\Render\Texture</Filter>
     </ClCompile>
     <ClCompile Include="DDSTextureLoader11.cpp">
-      <Filter>Fichiers sources\Texture</Filter>
+      <Filter>Fichiers sources\Render\Texture</Filter>
     </ClCompile>
     <ClCompile Include="Camera.cpp">
       <Filter>Fichiers sources\Camera</Filter>
@@ -148,18 +154,18 @@
       <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="RenderManager.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\Render</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
-      <Filter>Fichiers d%27en-tête\Texture</Filter>
+      <Filter>Fichiers d%27en-tête\Render\Texture</Filter>
     </ClInclude>
     <ClInclude Include="GestionnaireDeTextures.h">
-      <Filter>Fichiers d%27en-tête\Texture</Filter>
+      <Filter>Fichiers d%27en-tête\Render\Texture</Filter>
     </ClInclude>
     <ClInclude Include="DDSTextureLoader11.h">
-      <Filter>Fichiers d%27en-tête\Texture</Filter>
+      <Filter>Fichiers d%27en-tête\Render\Texture</Filter>
     </ClInclude>
     <ClInclude Include="Camera.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
@@ -248,11 +254,11 @@
     <ClInclude Include="GameObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="RenderManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="TypeObject.h">
       <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderManager.h">
+      <Filter>Fichiers d%27en-tête\Render</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -264,10 +270,10 @@
     </None>
     <None Include="ReadMe.txt" />
     <None Include="PSMiniPhong.hlsl">
-      <Filter>Fichiers sources\Shaders</Filter>
+      <Filter>Fichiers sources\Render\Shaders</Filter>
     </None>
     <None Include="VS1.vhl">
-      <Filter>Fichiers sources\Shaders</Filter>
+      <Filter>Fichiers sources\Render\Shaders</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
@@ -279,7 +285,7 @@
     <FxCompile Include="MiniPhong2.fx" />
     <FxCompile Include="MiniPhong.fx" />
     <FxCompile Include="VSMiniPhong.hlsl">
-      <Filter>Fichiers sources\Shaders</Filter>
+      <Filter>Fichiers sources\Render\Shaders</Filter>
     </FxCompile>
     <FxCompile Include="MiniPhongSkybox.fx" />
   </ItemGroup>

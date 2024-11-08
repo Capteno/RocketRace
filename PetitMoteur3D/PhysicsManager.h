@@ -1,11 +1,9 @@
 #pragma once
 
 #include <vector>
-
 #include "DynamicMeshObject.h"
 #include "PhysXDynamicObject.h"
 #include "PhysXStaticObject.h"
-
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
 #include "../physx/snippets/snippetcommon/SnippetPVD.h"
@@ -15,47 +13,62 @@ using namespace physx;
 class PhysicsManager
 {
 private:
-	inline static PxDefaultAllocator		pxAllocator;
-	inline static PxDefaultErrorCallback	pxErrorCallback;
-	inline static PxFoundation*				pxFoundation = NULL;
-	inline static PxPhysics*				pxPhysics = NULL;
-	inline static PxDefaultCpuDispatcher*	pxDispatcher = NULL;
-	inline static PxScene*					pxScene = NULL;
-	inline static PxMaterial*				pxMaterial = NULL;
-	inline static PxPvd*					pxPvd = NULL;
+    // Constructeur et destructeur privés pour éviter toute instance extérieure
+    PhysicsManager() = default;
+    ~PhysicsManager() = default;
 
-	inline static std::vector<PhysXDynamicObject*> dynamicObjects;
-	inline static std::vector<PhysXStaticObject*> staticObjects;
+    // Interdiction de la copie et de l'affectation
+    PhysicsManager(const PhysicsManager&) = delete;
+    PhysicsManager& operator=(const PhysicsManager&) = delete;
 
-	inline static DynamicMeshObject*		gravityCenter; // Le GameObject qui applique la gravité --- A METTRE AILLEURS
-	inline static float						gravityValue; // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+    // Variables statiques utilisées pour gérer la physique
+    inline static PxDefaultAllocator		pxAllocator;
+    inline static PxDefaultErrorCallback	pxErrorCallback;
+    inline static PxFoundation* pxFoundation = NULL;
+    inline static PxPhysics* pxPhysics = NULL;
+    inline static PxDefaultCpuDispatcher* pxDispatcher = NULL;
+    inline static PxScene* pxScene = NULL;
+    inline static PxMaterial* pxMaterial = NULL;
+    inline static PxPvd* pxPvd = NULL;
+
+    inline static std::vector<PhysXDynamicObject*>	dynamicObjects;
+    inline static std::vector<PhysXStaticObject*>	staticObjects;
+
+    inline static DynamicMeshObject* gravityCenter; // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+    inline static float						gravityValue; // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
 public:
-	static void InitPhysics(bool interactive);
-	static void StepPhysics(bool /*interactive*/);
-	static void CleanupPhysics(bool /*interactive*/);
+    // Accès à l'instance Singleton
+    static PhysicsManager& GetInstance() {
+        static PhysicsManager instance;  // Création de l'instance au premier appel
+        return instance;
+    }
 
-	static PxDefaultAllocator GetDefaultAllocator() { return pxAllocator; }
-	static PxDefaultErrorCallback GeDefaultErrorCallback() { return pxErrorCallback; }
-	static PxFoundation* GetFoundation() { return pxFoundation; }
-	static PxPhysics* GetPhysics() { return pxPhysics; }
-	static PxDefaultCpuDispatcher* GetDefaultCpuDispatcher() { return pxDispatcher; }
-	static PxScene* GetScene() { return pxScene; }
-	static PxMaterial* GetMaterial() { return pxMaterial; }
-	static PxPvd* GetPvd() { return pxPvd; }
-	static DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
-	static float GetGravityValue() { return gravityValue; }
+    // Méthodes de gestion de la physique
+    void InitPhysics(bool interactive);
+    void StepPhysics(bool interactive);
+    void CleanupPhysics(bool interactive);
 
-	static std::vector<PhysXDynamicObject*> GetDynamicObjects() { return dynamicObjects; }
-	static void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
-	static std::vector<PhysXStaticObject*> GetStaticObjects() { return staticObjects; }
-	static void AddStaticObject(PhysXStaticObject* _staticObjects) { if (_staticObjects != nullptr) staticObjects.push_back(_staticObjects); }
+    PxDefaultAllocator GetDefaultAllocator() { return pxAllocator; }
+    PxDefaultErrorCallback GeDefaultErrorCallback() { return pxErrorCallback; }
+    PxFoundation* GetFoundation() { return pxFoundation; }
+    PxPhysics* GetPhysics() { return pxPhysics; }
+    PxDefaultCpuDispatcher* GetDefaultCpuDispatcher() { return pxDispatcher; }
+    PxScene* GetScene() { return pxScene; }
+    PxMaterial* GetMaterial() { return pxMaterial; }
+    PxPvd* GetPvd() { return pxPvd; }
+    DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
+    float GetGravityValue() { return gravityValue; }
 
-	static void AnimeScene(float tempsEcoule);
+    std::vector<PhysXDynamicObject*> GetDynamicObjects() { return dynamicObjects; }
+    void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
+    std::vector<PhysXStaticObject*> GetStaticObjects() { return staticObjects; }
+    void AddStaticObject(PhysXStaticObject* _staticObjects) { if (_staticObjects != nullptr) staticObjects.push_back(_staticObjects); }
 
-	static PxRigidActor* GetCameraToRemove();
+    void AnimeScene(float tempsEcoule);
 
-	static void SetGravityCenter(DynamicMeshObject* _gravityCenter) {gravityCenter = _gravityCenter; } // --- A METTRE AILLEURS
-	static void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; } // --- A METTRE AILLEURS
+    PxRigidActor* GetCameraToRemove();
+
+    void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
+    void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; }
 };
-

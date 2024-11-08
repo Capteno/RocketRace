@@ -110,7 +110,7 @@ public:
 	}
 
 	virtual int Initialisations() {
-		PhysicsManager::InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
+		PhysicsManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
 		InitScene(); // Initialisation de la scène 
@@ -137,7 +137,7 @@ public:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		 
 		if (TempsEcoule > ECART_TEMPS) {	// Est-il temps de rendre l’image ?
-			PhysicsManager::StepPhysics(true); // On simule la physique
+			PhysicsManager::GetInstance().StepPhysics(true); // On simule la physique
 			pDispositif->Present();	// Affichage optimisé 
 			AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
@@ -218,10 +218,10 @@ protected:
 		std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite, pDispositif);
 		//pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
 		// Création de l'objet physx
-		PxRigidDynamic* pPhysXGravityCenter = PhysicsManager::GetPhysics()->createRigidDynamic(transformCentreGravite);
+		PxRigidDynamic* pPhysXGravityCenter = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformCentreGravite);
 		if (pPhysXGravityCenter) {
 			pPhysXGravityCenter->setMass(massCentreGravite);
-			PxShape* pShapeCentreGravite = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *PhysicsManager::GetMaterial());
+			PxShape* pShapeCentreGravite = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *PhysicsManager::GetInstance().GetMaterial());
 			if (pShapeCentreGravite) {
 				PxFilterData gravityCenterFilterData;
 				gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
@@ -229,12 +229,12 @@ protected:
 				pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
 				pShapeCentreGravite->release();
 			}
-			PhysicsManager::GetScene()->addActor(*pPhysXGravityCenter);
+			PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
 		}
 		// Création du DynamicMeshObject
 		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
-		PhysicsManager::SetGravityCenterValue(1.0f);
-		PhysicsManager::SetGravityCenter(pObjectCentreGravite);
+		PhysicsManager::GetInstance().SetGravityCenterValue(1.0f);
+		PhysicsManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
 
 		// ================================================================== Mur ================================================================================ //
 
@@ -243,8 +243,8 @@ protected:
 		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
 		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
 		// Création de l'objet physx
-		PxRigidStatic* pPhysXMur = PhysicsManager::GetPhysics()->createRigidStatic(transformMur);
-		PxShape* pShapeMur = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysicsManager::GetMaterial());
+		PxRigidStatic* pPhysXMur = PhysicsManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
+		PxShape* pShapeMur = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysicsManager::GetInstance().GetMaterial());
 		if (pShapeMur) {
 			PxFilterData planetFilterData;
 			planetFilterData.word0 = STypeObject::ePlanet;
@@ -252,7 +252,7 @@ protected:
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
-		PhysicsManager::GetScene()->addActor(*pPhysXMur);
+		PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXMur);
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
@@ -263,10 +263,10 @@ protected:
 		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
 		//pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
 		// Création de l'objet physx
-		pPhysXVehicule = PhysicsManager::GetPhysics()->createRigidDynamic(transformVehicule);
+		pPhysXVehicule = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformVehicule);
 		if (pPhysXVehicule) {
 			//pPhysXVehicule->setMass(100);
-			PxShape* pShapeVehicule = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *PhysicsManager::GetMaterial());
+			PxShape* pShapeVehicule = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *PhysicsManager::GetInstance().GetMaterial());
 			if (pShapeVehicule) {
 				PxFilterData vehiculeFilterData;
 				vehiculeFilterData.word0 = STypeObject::eVehicule;
@@ -274,7 +274,7 @@ protected:
 				pPhysXVehicule->attachShape(*pShapeVehicule);
 				pShapeVehicule->release();
 			}
-			PhysicsManager::GetScene()->addActor(*pPhysXVehicule);
+			PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXVehicule);
 		}
 		// Création du DynamicMeshObject
 		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
@@ -296,7 +296,7 @@ protected:
 		inputManager.StatutClavier();
 		inputManager.SaisirEtatSouris();
 
-		PhysicsManager::AnimeScene(tempsEcoule);
+		PhysicsManager::GetInstance().AnimeScene(tempsEcoule);
 		RenderManager::GetInstance().AnimeScene(tempsEcoule);
 
 		return true;
@@ -310,7 +310,7 @@ protected:
 			delete pDispositif;
 			pDispositif = nullptr;
 		}
-		PhysicsManager::CleanupPhysics(true);
+		PhysicsManager::GetInstance().CleanupPhysics(true);
 	}
 
 	virtual bool RunSpecific() = 0; // Spécifiques - Doivent être implantés

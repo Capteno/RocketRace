@@ -31,34 +31,34 @@ Camera* CameraManager::GetCurrentCamera() {
 
 void CameraManager::HandleChangementCamera(CDIManipulateur& inputManager) {
 
-	PxRigidActor* pCameraToRemove = PhysicsManager::GetCameraToRemove();
+	PxRigidActor* pCameraToRemove = PhysicsManager::GetInstance().GetCameraToRemove();
 
 	if (inputManager.ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
 		currentTypeCamera = LEVEL;
 		if(pCameraToRemove != nullptr)
-			PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+			PhysicsManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
 	else if (inputManager.ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
 		currentTypeCamera = FREE;
 		if (pCameraToRemove != nullptr)
-			PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+			PhysicsManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
 	else if (inputManager.ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
 		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 			currentTypeCamera = FIRST_PERSON;
-			PhysicsManager::GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+			PhysicsManager::GetInstance().GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
 		}
 		else { // Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
 				if (currentTypeCamera == FIRST_PERSON) {
 					currentTypeCamera = THIRD_PERSON;
-					PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
-					PhysicsManager::GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+					PhysicsManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+					PhysicsManager::GetInstance().GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
 				}
 				else {
 					currentTypeCamera = FIRST_PERSON;
-					PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
-					PhysicsManager::GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
+					PhysicsManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+					PhysicsManager::GetInstance().GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
 				}
 				isVKeyPreviouslyPressed = true;
 			}
@@ -71,17 +71,17 @@ void CameraManager::HandleChangementCamera(CDIManipulateur& inputManager) {
 	if (inputManager.ToucheAppuyee(DIK_B) && (currentTypeCamera == FIRST_PERSON || currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
 		lastCamera = currentTypeCamera;
 		currentTypeCamera = BACK;
-		PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
-		PhysicsManager::GetScene()->addActor(*CameraManager::GetBackCamera()->GetRigidDynamic());
+		PhysicsManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+		PhysicsManager::GetInstance().GetScene()->addActor(*CameraManager::GetBackCamera()->GetRigidDynamic());
 	}
 	if (inputManager.ToucheRelachee(DIK_B)) {
 		currentTypeCamera = lastCamera;
-		PhysicsManager::GetScene()->removeActor(*pCameraToRemove);
+		PhysicsManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 		if (currentTypeCamera == FIRST_PERSON) {
-			PhysicsManager::GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
+			PhysicsManager::GetInstance().GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
 		}
 		else {
-			PhysicsManager::GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+			PhysicsManager::GetInstance().GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
 		}
 	}
 }

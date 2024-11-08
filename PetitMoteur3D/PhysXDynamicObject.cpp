@@ -7,5 +7,5 @@ PhysXDynamicObject::PhysXDynamicObject(PxRigidDynamic* _rigidDynamic) {
 	transform.q = _rigidDynamic->getGlobalPose().q;
 	rigidDynamic = _rigidDynamic;
 
-	PhysicsManager::AddDynamicObject(this);
+	PhysicsManager::GetInstance().AddDynamicObject(this);
 }

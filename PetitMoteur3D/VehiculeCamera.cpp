@@ -34,9 +34,9 @@ void VehiculeCamera::InitPhysXCamera(PxVec3 pxVecPos, PxVec3 pxVecDir, ECameraTy
 	PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
 	const PxMat33 m(pxVecDir.cross(viewY), viewY, -pxVecDir);
 	PxTransform transformCamera(pxVecPos, PxQuat(m));
-	rigidDynamic = PhysicsManager::GetPhysics()->createRigidDynamic(transformCamera);
+	rigidDynamic = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformCamera);
 	if (rigidDynamic) {
-		PxShape* pShapeCamera = PhysicsManager::GetPhysics()->createShape(PxBoxGeometry(PxVec3(X_PHYSX_CAMERA, Y_PHYSX_CAMERA, Z_PHYSX_CAMERA)), *PhysicsManager::GetMaterial());
+		PxShape* pShapeCamera = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(X_PHYSX_CAMERA, Y_PHYSX_CAMERA, Z_PHYSX_CAMERA)), *PhysicsManager::GetInstance().GetMaterial());
 		if (pShapeCamera) {
 			PxFilterData cameraFilterData;
 			cameraFilterData.word0 = STypeObject::eCamera;
@@ -45,7 +45,7 @@ void VehiculeCamera::InitPhysXCamera(PxVec3 pxVecPos, PxVec3 pxVecDir, ECameraTy
 			pShapeCamera->release();
 		}
 		if(camType == CameraManager::GetCurrentCameraType())
-			PhysicsManager::GetScene()->addActor(*rigidDynamic);
+			PhysicsManager::GetInstance().GetScene()->addActor(*rigidDynamic);
 	}
 }
 
