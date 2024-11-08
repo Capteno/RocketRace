@@ -3,8 +3,6 @@
 #include "RenderManager.h"
 
 DirectXMeshObject::DirectXMeshObject(std::unique_ptr<CObjet3D> _mesh) {
-
-	RenderManager::AddMeshObject(this);
-
+	RenderManager::GetInstance().AddMeshObject(this);
 	mesh = std::move(_mesh);
 }

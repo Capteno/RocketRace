@@ -6,7 +6,7 @@
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
 DynamicMeshObject::DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
-    RenderManager::AddMeshObject(this);
+    RenderManager::GetInstance().AddMeshObject(this);
     PhysicsManager::AddDynamicObject(this);
 
     transform.p = _rigidDynamic->getGlobalPose().p;

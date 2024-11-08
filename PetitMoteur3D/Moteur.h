@@ -286,7 +286,7 @@ protected:
 	virtual bool RenderScene() {
 		BeginRenderSceneSpecific();
 
-		RenderManager::RenderScene();
+		RenderManager::GetInstance().RenderScene();
 
 		EndRenderSceneSpecific();
 		return true;
@@ -297,7 +297,7 @@ protected:
 		inputManager.SaisirEtatSouris();
 
 		PhysicsManager::AnimeScene(tempsEcoule);
-		RenderManager::AnimeScene(tempsEcoule);
+		RenderManager::GetInstance().AnimeScene(tempsEcoule);
 
 		return true;
 	}

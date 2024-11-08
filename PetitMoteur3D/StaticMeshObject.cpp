@@ -7,7 +7,7 @@ StaticMeshObject::StaticMeshObject() { rigidStatic = nullptr; mesh = nullptr; }
 
 StaticMeshObject::StaticMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidStatic* _rigidStatic) {
 
-    RenderManager::AddMeshObject(this);
+    RenderManager::GetInstance().AddMeshObject(this);
     PhysicsManager::AddStaticObject(this);
 
     // Init GameObject
