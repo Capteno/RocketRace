@@ -44,7 +44,7 @@ void VehiculeCamera::InitPhysXCamera(PxVec3 pxVecPos, PxVec3 pxVecDir, ECameraTy
 			rigidDynamic->attachShape(*pShapeCamera);
 			pShapeCamera->release();
 		}
-		if(camType == CameraManager::GetCurrentCameraType())
+		if(camType == CameraManager::GetInstance().GetCurrentCameraType())
 			PhysicsManager::GetInstance().GetScene()->addActor(*rigidDynamic);
 	}
 }

@@ -161,7 +161,7 @@ namespace PM3D
 		ShadersParams sp;
 
 		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
-		sp.viewProj = XMMatrixTranspose(CameraManager::GetCurrentCamera()->GetMatViewProj());
+		sp.viewProj = XMMatrixTranspose(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj());
 
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 

@@ -1,42 +1,53 @@
 #pragma once
 
 #include "CDIManipulateur.h"
-
 #include "Camera.h"
 #include "VehiculeCamera.h"
-
 #include "Constantes.h"
 
 class CameraManager
 {
 private:
-	static bool isVKeyPreviouslyPressed;
-	static ECameraType lastCamera;
+    CameraManager() = default;
+    ~CameraManager() = default;
 
-	static Camera*			pFreeCamera;				// Camera de debug
-	static Camera*			pLevelCamera;				// Caméra vu de dessus
-	static VehiculeCamera*	pFirstPersonCamera;			// First Person Camera
-	static VehiculeCamera*	pThirdPersonCamera;			// Third Person Camera
-	static VehiculeCamera*	pBackCamera;				// Camera regardant derrière le véhicule
-	static ECameraType		currentTypeCamera;
+    CameraManager(const CameraManager&) = delete;
+    CameraManager& operator=(const CameraManager&) = delete;
+
+    bool isVKeyPreviouslyPressed = false;
+    ECameraType lastCamera  = THIRD_PERSON;
+
+    Camera*         pFreeCamera = new Camera();                 // Camera de debug
+    Camera*         pLevelCamera = new Camera();                // Caméra vue de dessus
+    VehiculeCamera* pFirstPersonCamera = new VehiculeCamera();  // First Person Camera
+    VehiculeCamera* pThirdPersonCamera = new VehiculeCamera();  // Third Person Camera
+    VehiculeCamera* pBackCamera = new VehiculeCamera();         // Camera regardant derrière le véhicule
+    ECameraType     currentTypeCamera = THIRD_PERSON;
+
 public:
-	CameraManager() = default;
+    // Accès à l'instance Singleton
+    static CameraManager& GetInstance() {
+        static CameraManager instance;  // Instanciation paresseuse (lors du premier appel)
+        return instance;
+    }
 
-	static Camera* GetFreeCamera() { return pFreeCamera; }
-	static Camera* GetLevelCamera() { return pLevelCamera; }
-	static VehiculeCamera* GetFirstPersonCamera() { return pFirstPersonCamera; }
-	static VehiculeCamera* GetThirdPersonCamera() { return pThirdPersonCamera; }
-	static VehiculeCamera* GetBackCamera() { return pBackCamera; }
-	static ECameraType GetCurrentCameraType() { return currentTypeCamera; }
-	static Camera* GetCurrentCamera();
+    // Méthodes d'accès aux caméras
+    Camera* GetFreeCamera() { return pFreeCamera; }
+    Camera* GetLevelCamera() { return pLevelCamera; }
+    VehiculeCamera* GetFirstPersonCamera() { return pFirstPersonCamera; }
+    VehiculeCamera* GetThirdPersonCamera() { return pThirdPersonCamera; }
+    VehiculeCamera* GetBackCamera() { return pBackCamera; }
+    ECameraType GetCurrentCameraType() { return currentTypeCamera; }
+    Camera* GetCurrentCamera();
 
-	static void HandleChangementCamera(CDIManipulateur& inputManager);
-	static void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-	static void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-	static void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+    // Gestion des caméras
+    void HandleChangementCamera(CDIManipulateur& inputManager);
+    void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+    void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+    void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
+    void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera);
 
-	static void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera);
-
-	static void InitCameras(float width, float height, PxRigidDynamic* pPhysXVehicule);
-	static void HandleCameras(CDIManipulateur& inputManager, double tempsEcoule);
+    // Initialisation des caméras
+    void InitCameras(float width, float height, PxRigidDynamic* pPhysXVehicule);
+    void HandleCameras(CDIManipulateur& inputManager, double tempsEcoule);
 };

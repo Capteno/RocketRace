@@ -94,4 +94,5 @@ PxRigidActor* PhysicsManager::GetCameraToRemove() {
 			}
 		}
 	}
+	return nullptr;
 }

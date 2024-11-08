@@ -2,16 +2,6 @@
 #include "CameraManager.h"
 #include "TypeObject.h"
 
-bool CameraManager::isVKeyPreviouslyPressed = false;
-ECameraType CameraManager::lastCamera = THIRD_PERSON;
-
-Camera* CameraManager::pFreeCamera = new Camera();
-Camera* CameraManager::pLevelCamera = new Camera();
-VehiculeCamera* CameraManager::pFirstPersonCamera = new VehiculeCamera();
-VehiculeCamera* CameraManager::pThirdPersonCamera = new VehiculeCamera();
-VehiculeCamera* CameraManager::pBackCamera = new VehiculeCamera();
-ECameraType CameraManager::currentTypeCamera = THIRD_PERSON;
-
 Camera* CameraManager::GetCurrentCamera() {
 	switch (currentTypeCamera) {
 	case FREE:

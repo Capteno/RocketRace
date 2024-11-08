@@ -74,7 +74,7 @@ public:
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
-				if (CameraManager::GetCurrentCameraType() != FREE && CameraManager::GetCurrentCameraType() != LEVEL) {
+				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE && CameraManager::GetInstance().GetCurrentCameraType() != LEVEL) {
 					if (inputManager.ToucheAppuyee(DIK_SPACE)) {
 						pPhysXVehicule->addForce(PxVec3(0.0f, 0.1f, 0.0f));
 					}
@@ -104,7 +104,7 @@ public:
 					}
 				}
 				bBoucle = Animation();
-				CameraManager::HandleCameras(inputManager, tempsEcoule);
+				CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
 			}
 		}
 	}
@@ -170,7 +170,7 @@ protected:
 		const float width = static_cast<float>(pDispositif->GetLargeurClient());
 		const float height = static_cast<float>(pDispositif->GetHauteurClient());
 
-		CameraManager::InitCameras(width, height, pPhysXVehicule);
+		CameraManager::GetInstance().InitCameras(width, height, pPhysXVehicule);
 
 		return 0;
 	}

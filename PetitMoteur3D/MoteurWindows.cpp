@@ -208,7 +208,7 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 			int width = LOWORD(lParam);
 			int height = HIWORD(lParam);
 
-			CameraManager::GetCurrentCamera()->ChangeSize(width, height, CameraManager::GetCurrentCameraType());
+			CameraManager::GetInstance().GetCurrentCamera()->ChangeSize(width, height, CameraManager::GetInstance().GetCurrentCameraType());
 			
 			return 0;
 					}

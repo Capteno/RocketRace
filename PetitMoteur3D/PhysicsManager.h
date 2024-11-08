@@ -13,34 +13,30 @@ using namespace physx;
 class PhysicsManager
 {
 private:
-    // Constructeur et destructeur privés pour éviter toute instance extérieure
     PhysicsManager() = default;
     ~PhysicsManager() = default;
 
-    // Interdiction de la copie et de l'affectation
     PhysicsManager(const PhysicsManager&) = delete;
     PhysicsManager& operator=(const PhysicsManager&) = delete;
 
-    // Variables statiques utilisées pour gérer la physique
-    inline static PxDefaultAllocator		pxAllocator;
-    inline static PxDefaultErrorCallback	pxErrorCallback;
-    inline static PxFoundation* pxFoundation = NULL;
-    inline static PxPhysics* pxPhysics = NULL;
-    inline static PxDefaultCpuDispatcher* pxDispatcher = NULL;
-    inline static PxScene* pxScene = NULL;
-    inline static PxMaterial* pxMaterial = NULL;
-    inline static PxPvd* pxPvd = NULL;
+    PxDefaultAllocator		pxAllocator;
+    PxDefaultErrorCallback	pxErrorCallback;
+    PxFoundation* pxFoundation = NULL;
+    PxPhysics* pxPhysics = NULL;
+    PxDefaultCpuDispatcher* pxDispatcher = NULL;
+    PxScene* pxScene = NULL;
+    PxMaterial* pxMaterial = NULL;
+    PxPvd* pxPvd = NULL;
 
-    inline static std::vector<PhysXDynamicObject*>	dynamicObjects;
-    inline static std::vector<PhysXStaticObject*>	staticObjects;
+    std::vector<PhysXDynamicObject*>	dynamicObjects;
+    std::vector<PhysXStaticObject*>	staticObjects;
 
-    inline static DynamicMeshObject* gravityCenter; // Le GameObject qui applique la gravité --- A METTRE AILLEURS
-    inline static float						gravityValue; // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+    DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+    float gravityValue;                 // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
 public:
-    // Accès à l'instance Singleton
     static PhysicsManager& GetInstance() {
-        static PhysicsManager instance;  // Création de l'instance au premier appel
+        static PhysicsManager instance;
         return instance;
     }
 

@@ -256,7 +256,7 @@ namespace PM3D
 		XMMATRIX viewProj;
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-		viewProj = CameraManager::GetCurrentCamera()->GetMatViewProj();
+		viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
