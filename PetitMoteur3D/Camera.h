@@ -47,11 +47,6 @@ public :
 	XMMATRIX& GetMatView() { return pMatView; }
 	XMMATRIX& GetMatProj() { return pMatProj; }
 	XMMATRIX& GetMatViewProj() { return pMatViewProj; }
-	float GetSpeed() { return SPEED; }
-	float GetDirectionMax_Y() { return DIRECTION_Y_MAX ; }
-	float GetDirectionMin_Y() { return DIRECTION_Y_MIN ; }
-	float GetSensibility_X() { return SENSIBILITY_X; }
-	float GetSensibility_Y() { return SENSIBILITY_Y; }
 
 	virtual void Update();
 	void ChangeSize(float width, float height, ECameraType camType);

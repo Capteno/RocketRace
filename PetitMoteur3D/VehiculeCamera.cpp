@@ -15,11 +15,12 @@ void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, E
 		PxVec3 pxVecDir;
 
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
-
 		InitPhysXCamera(pxVecPos, pxVecDir, camType);
 
-		const XMVECTOR xmVecPosVehicule = XMVectorSet(pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
-		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, pxVecDir.z, 0.0f);
+		const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
+		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
+		const XMVECTOR xmVecDirVehicule = XMVectorSet(rigidDynamic->getGlobalPose().q.x, rigidDynamic->getGlobalPose().q.y, -rigidDynamic->getGlobalPose().q.z, rigidDynamic->getGlobalPose().q.w);
+		//const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, -pxVecDir.z, 0.0f);
 
 		position = xmVecPosVehicule;
 		direction = XMVector3Normalize(xmVecDirVehicule);
@@ -57,15 +58,15 @@ void VehiculeCamera::Update(ECameraType camType) {
 
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 
-		// Update Direction objet PhysX
+		// Update Trasnform objet PhysX
 		PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
 		const PxMat33 mat(pxVecDir.cross(viewY), viewY, -pxVecDir);
-
-		// Update Position objet PhysX
 		PxTransform transformCamera(pxVecPos, PxQuat(mat));
 		rigidDynamic->setGlobalPose(transformCamera);
 
+		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
 		const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
+		//const XMVECTOR xmVecDirVehicule = XMVectorSet(rigidDynamic->getGlobalPose().q.x, rigidDynamic->getGlobalPose().q.y, -rigidDynamic->getGlobalPose().q.z, rigidDynamic->getGlobalPose().q.w);
 		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, -pxVecDir.z, 0.0f);
 
 		position = xmVecPosVehicule;

@@ -42,10 +42,10 @@ public:
 
     // Gestion des caméras
     void HandleChangementCamera(CDIManipulateur& inputManager);
-    void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-    void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-    void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, Camera* pCamera, const double TempsEcoule);
-    void HandleRotationFreeCamera(CDIManipulateur& inputManager, Camera* pCamera);
+    void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, const double TempsEcoule);
+    void HandleRotationKeyboardFreeCamera(CDIManipulateur& inputManager, const double TempsEcoule);
+    void HandleRotationMouseFreeCamera(CDIManipulateur& inputManager);
+    void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, const double TempsEcoule);
 
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidDynamic* pPhysXVehicule);
