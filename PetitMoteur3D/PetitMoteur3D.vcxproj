@@ -62,13 +62,13 @@
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_NONSTDC_NO_DEPRECATE;_CRT_SECURE_NO_DEPRECATE;RENDER_SNIPPET;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;WIN64;_DEBUG;_WINDOWS;_CRT_NONSTDC_NO_DEPRECATE;_CRT_SECURE_NO_DEPRECATE;RENDER_SNIPPET;PX_PUBLIC_RELEASE=1;PX_DEBUG=1;PX_CHECKED=1;PX_NVTX=0;PX_SUPPORT_PVD=1;PX_SUPPORT_OMNI_PVD=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -78,7 +78,7 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
-      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
@@ -107,6 +107,14 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Autres\base\Base.cpp" />
+    <ClCompile Include="Autres\directdrivetrain\DirectDrivetrain.cpp" />
+    <ClCompile Include="Autres\enginedrivetrain\EngineDrivetrain.cpp" />
+    <ClCompile Include="Autres\physxintegration\PhysXIntegration.cpp" />
+    <ClCompile Include="Autres\serialization\BaseSerialization.cpp" />
+    <ClCompile Include="Autres\serialization\DirectDrivetrainSerialization.cpp" />
+    <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
+    <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="CBlocEffet1.cpp" />
     <ClCompile Include="Camera.cpp" />
@@ -137,9 +145,18 @@
     </ClCompile>
     <ClCompile Include="Terrain.cpp" />
     <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="Vehicle.cpp" />
     <ClCompile Include="VehiculeCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Autres\base\Base.h" />
+    <ClInclude Include="Autres\directdrivetrain\DirectDrivetrain.h" />
+    <ClInclude Include="Autres\enginedrivetrain\EngineDrivetrain.h" />
+    <ClInclude Include="Autres\physxintegration\PhysXIntegration.h" />
+    <ClInclude Include="Autres\serialization\BaseSerialization.h" />
+    <ClInclude Include="Autres\serialization\DirectDrivetrainSerialization.h" />
+    <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
+    <ClInclude Include="Autres\serialization\SerializationCommon.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="Camera.h" />
@@ -173,6 +190,7 @@
     <ClInclude Include="Texture.h" />
     <ClInclude Include="TypeObject.h" />
     <ClInclude Include="util.h" />
+    <ClInclude Include="Vehicle.h" />
     <ClInclude Include="VehiculeCamera.h" />
   </ItemGroup>
   <ItemGroup>

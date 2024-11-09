@@ -18,6 +18,7 @@
 #include "StaticMeshObject.h"
 #include "StaticObject.h"
 #include "DirectXMeshObject.h"
+#include "Vehicle.h"
 
 #include "PhysicsManager.h"
 #include "RenderManager.h"
@@ -278,6 +279,13 @@ protected:
 		}
 		// Création du DynamicMeshObject
 		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
+
+
+		// ================================================================ VRAI VEHICULE ============================================================================== //
+		
+		VehicleObject* pVehicle = new VehicleObject();
+		pVehicle->initMaterialFrictionTable();
+		pVehicle->initVehicle();
 
 		return true;
 	}

@@ -70,6 +70,24 @@
     <Filter Include="Fichiers d%27en-tête\Render\Texture">
       <UniqueIdentifier>{ba027bfc-41e2-4c48-b49d-281607bf9728}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Autres">
+      <UniqueIdentifier>{15e1e570-e3c2-4b7f-a27b-c368177a153f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Autres\base">
+      <UniqueIdentifier>{54de6e15-322c-4283-82f5-7d7edbc27414}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Autres\directdrivetrain">
+      <UniqueIdentifier>{2638fc0e-afdf-4899-b7b4-fc792890d291}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Autres\enginedrivetrain">
+      <UniqueIdentifier>{3419bc85-ad82-4668-8c93-a1d9829554e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Autres\physxintegration">
+      <UniqueIdentifier>{9c3e6688-4416-4855-9b71-d467023d0529}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Autres\serialization">
+      <UniqueIdentifier>{d962dec5-857b-4f49-bbed-7ef1470ac2b3}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -155,6 +173,33 @@
     </ClCompile>
     <ClCompile Include="RenderManager.cpp">
       <Filter>Fichiers sources\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Vehicle.cpp">
+      <Filter>Fichiers sources\GameObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\base\Base.cpp">
+      <Filter>Autres\base</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\directdrivetrain\DirectDrivetrain.cpp">
+      <Filter>Autres\directdrivetrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\enginedrivetrain\EngineDrivetrain.cpp">
+      <Filter>Autres\enginedrivetrain</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\serialization\BaseSerialization.cpp">
+      <Filter>Autres\serialization</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\serialization\DirectDrivetrainSerialization.cpp">
+      <Filter>Autres\serialization</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp">
+      <Filter>Autres\serialization</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\serialization\SerializationCommon.cpp">
+      <Filter>Autres\serialization</Filter>
+    </ClCompile>
+    <ClCompile Include="Autres\physxintegration\PhysXIntegration.cpp">
+      <Filter>Autres\physxintegration</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -259,6 +304,33 @@
     </ClInclude>
     <ClInclude Include="RenderManager.h">
       <Filter>Fichiers d%27en-tête\Render</Filter>
+    </ClInclude>
+    <ClInclude Include="Vehicle.h">
+      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\base\Base.h">
+      <Filter>Autres\base</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\directdrivetrain\DirectDrivetrain.h">
+      <Filter>Autres\directdrivetrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\enginedrivetrain\EngineDrivetrain.h">
+      <Filter>Autres\enginedrivetrain</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\serialization\BaseSerialization.h">
+      <Filter>Autres\serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\serialization\DirectDrivetrainSerialization.h">
+      <Filter>Autres\serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h">
+      <Filter>Autres\serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\serialization\SerializationCommon.h">
+      <Filter>Autres\serialization</Filter>
+    </ClInclude>
+    <ClInclude Include="Autres\physxintegration\PhysXIntegration.h">
+      <Filter>Autres\physxintegration</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

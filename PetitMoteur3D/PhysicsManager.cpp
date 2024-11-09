@@ -2,27 +2,32 @@
 #include "PhysicsManager.h"
 #include "TypeObject.h"
 
+#include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
+#include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
+#include "../physx/snippets/snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
+#include "../physx/snippets/snippetvehicle2common/SnippetVehicleHelpers.h"
+
 //std::vector<PhysXDynamicObject*> PhysicsManager::dynamicObjects;
 //std::vector<PhysXStaticObject*> PhysicsManager::staticObjects;
 
-
 void PhysicsManager::InitPhysics(bool interactive) {
-	pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 
+	pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 	pxPvd = PxCreatePvd(*pxFoundation);
 	PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate(PVD_HOST, 5425, 10);
 	pxPvd->connect(*transport, PxPvdInstrumentationFlag::eALL);
 	pxPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *pxFoundation, PxTolerancesScale(), true, pxPvd);
 
 	PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
-	//sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);
-	pxDispatcher = PxDefaultCpuDispatcherCreate(2);
+	sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);          // ============================================================ POUR TESTER LE VEHICULE
+
+	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
 	sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 	//sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
 	//sceneDesc.simulationEventCallback = myCallback;
+	
 	pxScene = pxPhysics->createScene(sceneDesc);
-
 	PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();
 	if (pvdClient)
 	{
@@ -30,7 +35,9 @@ void PhysicsManager::InitPhysics(bool interactive) {
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 	}
-	pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.5f);
+	pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
+
+	PxInitVehicleExtension(*pxFoundation);
 }
 
 void PhysicsManager::StepPhysics(bool /*interactive*/) {
@@ -50,11 +57,15 @@ void PhysicsManager::StepPhysics(bool /*interactive*/) {
 		}
 		
 	}
+
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
 }
 
 void PhysicsManager::CleanupPhysics(bool /*interactive*/) {
+	PxCloseVehicleExtension();
+
+	PX_RELEASE(pxMaterial);
 	PX_RELEASE(pxScene);
 	PX_RELEASE(pxDispatcher);
 	PX_RELEASE(pxPhysics);

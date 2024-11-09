@@ -4,11 +4,19 @@
 #include "DynamicMeshObject.h"
 #include "PhysXDynamicObject.h"
 #include "PhysXStaticObject.h"
+
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
 #include "../physx/snippets/snippetcommon/SnippetPVD.h"
 
+#include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
+#include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
+#include "../physx/snippets/snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
+#include "../physx/snippets/snippetvehicle2common/SnippetVehicleHelpers.h"
+
 using namespace physx;
+using namespace physx::vehicle2;
+using namespace snippetvehicle2;
 
 class PhysicsManager
 {
