@@ -58,6 +58,8 @@ void PhysicsManager::StepPhysics(bool /*interactive*/) {
 		
 	}
 
+	vehicleObject->stepPhysics(1.0f / 60.0f);
+
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
 }
@@ -66,7 +68,7 @@ void PhysicsManager::CleanupPhysics(bool /*interactive*/) {
 	PxCloseVehicleExtension();
 
 	PX_RELEASE(pxMaterial);
-	PX_RELEASE(pxScene);
+	PX_RELEASE(pxScene); // Bizarre !!!
 	PX_RELEASE(pxDispatcher);
 	PX_RELEASE(pxPhysics);
 	if (pxPvd)
@@ -88,6 +90,8 @@ void PhysicsManager::AnimeScene(float tempsEcoule) {
 	for (auto& meshObject : staticObjects) {
 		meshObject->Update();
 	}
+
+	vehicleObject->Update();
 }
 
 PxRigidActor* PhysicsManager::GetCameraToRemove() {

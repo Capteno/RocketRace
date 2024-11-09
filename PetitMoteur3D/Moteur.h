@@ -75,33 +75,50 @@ public:
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
+				VehicleObject* pVehicle = PhysicsManager::GetInstance().GetVehicleObject();
 				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE && CameraManager::GetInstance().GetCurrentCameraType() != LEVEL) {
 					if (inputManager.ToucheAppuyee(DIK_SPACE)) {
 						pPhysXVehicule->addForce(PxVec3(0.0f, 0.1f, 0.0f));
 					}
 					if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
 						//pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, 0.5f));
-						PxTransform newPose = pPhysXVehicule->getGlobalPose();
+						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
 						newPose.p += PxVec3(0.0f, 0.0f, 0.005f);
-						pPhysXVehicule->setGlobalPose(newPose);
+						pPhysXVehicule->setGlobalPose(newPose);*/
+						pVehicle->SetPressKeyAccel(true);
+					}
+					else {
+						pVehicle->SetPressKeyAccel(false);
 					}
 					if (inputManager.ToucheAppuyee(DIK_S)) {
 						//pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, -0.5f));
-						PxTransform newPose = pPhysXVehicule->getGlobalPose();
+						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
 						newPose.p += PxVec3(0.0f, 0.0f, -0.005f);
-						pPhysXVehicule->setGlobalPose(newPose);
+						pPhysXVehicule->setGlobalPose(newPose);*/
+						pVehicle->SetPressKeyBrake(true);
+					}
+					else {
+						pVehicle->SetPressKeyBrake(false);
 					}
 					if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
 						//pPhysXVehicule->addForce(PxVec3(0.5f, 0.0f, 0.0f));
-						PxTransform newPose = pPhysXVehicule->getGlobalPose();
+						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
 						newPose.p += PxVec3(0.005f, 0.0f, 0.0f);
-						pPhysXVehicule->setGlobalPose(newPose);
+						pPhysXVehicule->setGlobalPose(newPose);*/
+						pVehicle->SetPressKeyLeft(true);
+					}
+					else {
+						pVehicle->SetPressKeyLeft(false);
 					}
 					if (inputManager.ToucheAppuyee(DIK_D)) {
 						//pPhysXVehicule->addForce(PxVec3(-0.5f, 0.0f, 0.0f));
-						PxTransform newPose = pPhysXVehicule->getGlobalPose();
+						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
 						newPose.p += PxVec3(-0.005f, 0.0f, 0.0f);
-						pPhysXVehicule->setGlobalPose(newPose);
+						pPhysXVehicule->setGlobalPose(newPose);*/
+						pVehicle->SetPressKeyRight(true);
+					}
+					else {
+						pVehicle->SetPressKeyRight(false);
 					}
 				}
 				bBoucle = Animation();
@@ -278,14 +295,21 @@ protected:
 			PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXVehicule);
 		}
 		// Création du DynamicMeshObject
-		DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
+		//DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
 
 
 		// ================================================================ VRAI VEHICULE ============================================================================== //
-		
+		std::unique_ptr<CObjet3D> pMeshVehicule2 = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
+		pMeshVehicule2->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+
 		VehicleObject* pVehicle = new VehicleObject();
+
+		pVehicle->SetMesh(std::move(pMeshVehicule2));
+
 		pVehicle->initMaterialFrictionTable();
 		pVehicle->initVehicle();
+		PhysicsManager::GetInstance().SetVehicleObject(pVehicle);
+		RenderManager::GetInstance().AddMeshObject(pVehicle);
 
 		return true;
 	}

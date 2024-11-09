@@ -3,39 +3,13 @@
 #include "Vehicle.h"
 
 #include "PhysicsManager.h"
+#include "TypeObject.h"
 
 #include "../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
 
-//The vehicle with engine drivetrain
-EngineDriveVehicle gVehicle;
-
-//Vehicle simulation needs a simulation context
-	//to store global parameters of the simulation such as 
-	//gravitational acceleration.
-PxVehiclePhysXSimulationContext gVehicleSimulationContext;
 
 
 
-PxPhysics* gPhysics;
-PxScene* gScene;
-PxMaterial* gMaterial;
-
-
-//The path to the vehicle json files to be loaded.
-//const char* gVehicleDataPath = ".\\snippets\\media\\vehicledata\\";
-const char* gVehicleDataPath = "..\\physx\\snippets\\media\\vehicledata";
-
-
-//Gravitational acceleration
-const PxVec3 gGravity = PxVec3(0.0f, -9.81f, 0.0f);
-
-//The mapping between PxMaterial and friction.
-PxVehiclePhysXMaterialFriction gPhysXMaterialFrictions[16];
-PxU32 gNbPhysXMaterialFrictions = 0;
-PxReal gPhysXDefaultMaterialFriction = 1.0f;
-
-//Give the vehicle a name so it can be identified in PVD.
-const char* gVehicleName = "engineDrive";
 
 using namespace physx;
 using namespace physx::vehicle2;
@@ -105,7 +79,19 @@ bool VehicleObject::initVehicle()
 	}
 
 	//Apply a start pose to the physx actor and add it to the physx scene.
-	PxTransform pose(PxVec3(1.000000000f, 1.0500000119f, 1.59399998f), PxQuat(PxIdentity));
+	PxTransform pose(PxVec3(0.0f, 120.0f, 0.0f), PxQuat(PxIdentity));
+
+	PxFilterData vehiculeFilterData;
+	vehiculeFilterData.word0 = STypeObject::eVehicule;
+
+
+	for (PxU32 i = 0; i < gVehicle.mPhysXState.physxActor.rigidBody->getNbShapes(); i++)
+	{
+		PxShape* shape = NULL;
+		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
+		shape->setSimulationFilterData(vehiculeFilterData);
+	}
+
 	gVehicle.setUpActor(*gScene, pose, gVehicleName);
 
 	//Set the vehicle in 1st gear.
@@ -148,8 +134,23 @@ void VehicleObject::stepPhysics(float timestep)
 	gVehicle.mCommandState.throttle = command.throttle;
 	gVehicle.mCommandState.steer = command.steer;*/
 	gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
-	gVehicle.mCommandState.throttle = 1.0f;
-	gVehicle.mCommandState.steer = 1.0f;
+
+	if (GetPressKeyAccel())
+		gVehicle.mCommandState.throttle = 1.0f;
+	else
+		gVehicle.mCommandState.throttle = 0.0f;
+
+	if (GetPressKeyBrake())
+		gVehicle.mCommandState.brakes[0] = 1.0f;
+	else
+		gVehicle.mCommandState.brakes[0] = 0.0f;
+
+	if (GetPressKeyLeft())
+		gVehicle.mCommandState.steer = 1.0f;
+	else if (GetPressKeyRight())
+		gVehicle.mCommandState.steer = -1.0f;
+	else
+		gVehicle.mCommandState.steer = 0.0f;
 
 	//Forward integrate the vehicle by a single timestep.
 	//Apply substepping at low forward speed to improve simulation fidelity.
@@ -163,4 +164,18 @@ void VehicleObject::stepPhysics(float timestep)
 	//Forward integrate the phsyx scene by a single timestep.
 	gScene->simulate(timestep);
 	gScene->fetchResults(true);
+}
+
+void VehicleObject::Update() {
+	transform = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose();
+
+	XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
+	XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
+
+	XMMATRIX scale = XMMatrixScaling(0.2f, 0.2f, 0.2f);
+
+	XMMATRIX scaleRotation = XMMatrixMultiply(scale, matRotation);
+	XMMATRIX newMatWorld = XMMatrixMultiply(scaleRotation, matTrans);
+
+	mesh->UpdateMatWorld(scale * matRotation * matTrans);
 }

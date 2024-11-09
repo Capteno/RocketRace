@@ -3,6 +3,7 @@
 #include "DynamicMeshObject.h"
 
 #include "../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
+#include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDriveTrain.h"
 
 using namespace physx;
 using namespace physx::vehicle2;
@@ -26,8 +27,59 @@ public:
 
 	void stepPhysics(float timestep);
 
+	
+
+
+
+	PxPhysics* gPhysics;
+	PxScene* gScene;
+	PxMaterial* gMaterial;
+
+	bool GetPressKeyAccel() { return pressKeyAccel; }
+	bool GetPressKeyBrake() { return pressKeyBrake; }
+	bool GetPressKeyLeft() { return pressKeyLeft; }
+	bool GetPressKeyRight() { return pressKeyRight; }
+
+	void SetPressKeyAccel(bool value) { pressKeyAccel = value; }
+	void SetPressKeyBrake(bool value) { pressKeyBrake = value; }
+	void SetPressKeyLeft(bool value) { pressKeyLeft = value; }
+	void SetPressKeyRight(bool value) { pressKeyRight = value; }
+
+
+	void Update();
+
 
 private:
+
+	//The vehicle with engine drivetrain
+	EngineDriveVehicle gVehicle;
+
+	//Vehicle simulation needs a simulation context
+	//to store global parameters of the simulation such as 
+	//gravitational acceleration.
+	PxVehiclePhysXSimulationContext gVehicleSimulationContext;
+
+	//The path to the vehicle json files to be loaded.
+	//const char* gVehicleDataPath = ".\\snippets\\media\\vehicledata\\";
+	const char* gVehicleDataPath = "..\\physx\\snippets\\media\\vehicledata";
+
+
+	//Gravitational acceleration
+	const PxVec3 gGravity = PxVec3(0.0f, -9.81f, 0.0f);
+
+	//The mapping between PxMaterial and friction.
+	PxVehiclePhysXMaterialFriction gPhysXMaterialFrictions[16];
+	PxU32 gNbPhysXMaterialFrictions = 0;
+	PxReal gPhysXDefaultMaterialFriction = 1.0f;
+
+	//Give the vehicle a name so it can be identified in PVD.
+	const char* gVehicleName = "engineDrive";
+
+
+	bool pressKeyAccel = false;
+	bool pressKeyBrake = false;
+	bool pressKeyLeft = false;
+	bool pressKeyRight = false;
 	
 
 };
