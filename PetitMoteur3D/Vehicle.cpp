@@ -3,6 +3,7 @@
 #include "Vehicle.h"
 
 #include "PhysicsManager.h"
+#include "RenderManager.h"
 #include "TypeObject.h"
 
 #include "../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
@@ -17,23 +18,25 @@ using namespace snippetvehicle2;
 
 VehicleObject::VehicleObject()
 {
+	gPhysics = PhysicsManager::GetInstance().GetPhysics();
+	gScene = PhysicsManager::GetInstance().GetScene();
+	gMaterial = PhysicsManager::GetInstance().GetMaterial();
+}
 
-	//Check that we can read from the json file before continuing.
-	BaseVehicleParams baseParams;
-	if (!readBaseParamsFromJsonFile(gVehicleDataPath, "Base.json", baseParams))
-		int a = 3;
-
-	//Check that we can read from the json file before continuing.
-	EngineDrivetrainParams engineDrivetrainParams;
-	if (!readEngineDrivetrainParamsFromJsonFile(gVehicleDataPath, "EngineDrive.json",
-		engineDrivetrainParams))
-		int a = 3;
+VehicleObject::VehicleObject(std::unique_ptr<CObjet3D> _mesh) {
+	SetMesh(std::move(_mesh));
 
 	gPhysics = PhysicsManager::GetInstance().GetPhysics();
 	gScene = PhysicsManager::GetInstance().GetScene();
 	gMaterial = PhysicsManager::GetInstance().GetMaterial();
 
+	initMaterialFrictionTable();
+	initVehicle();
 
+	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
+	PhysicsManager::GetInstance().AddDynamicObject(this);
+	PhysicsManager::GetInstance().SetVehicleObject(this);
+	RenderManager::GetInstance().AddMeshObject(this);
 }
 
 VehicleObject::~VehicleObject()
@@ -63,14 +66,14 @@ void VehicleObject::initMaterialFrictionTable()
 bool VehicleObject::initVehicle()
 {
 	//Load the params from json or set directly.
-	readBaseParamsFromJsonFile(gVehicleDataPath, "Base.json", gVehicle.mBaseParams);
+	if (!readBaseParamsFromJsonFile(gVehicleDataPath, "Base.json", gVehicle.mBaseParams))
+		return false;
 	setPhysXIntegrationParams(gVehicle.mBaseParams.axleDescription,
 		gPhysXMaterialFrictions, gNbPhysXMaterialFrictions, gPhysXDefaultMaterialFriction,
 		gVehicle.mPhysXParams);
-	readEngineDrivetrainParamsFromJsonFile(gVehicleDataPath, "EngineDrive.json",
-		gVehicle.mEngineDriveParams);
-
-
+	if (!readEngineDrivetrainParamsFromJsonFile(gVehicleDataPath, "EngineDrive.json",
+		gVehicle.mEngineDriveParams))
+		return false;
 
 	//Set the states to default.
 	if (!gVehicle.initialize(*gPhysics, PxCookingParams(PxTolerancesScale()), *gMaterial, EngineDriveVehicle::eDIFFTYPE_FOURWHEELDRIVE))
@@ -81,15 +84,16 @@ bool VehicleObject::initVehicle()
 	//Apply a start pose to the physx actor and add it to the physx scene.
 	PxTransform pose(PxVec3(0.0f, 120.0f, 0.0f), PxQuat(PxIdentity));
 
-	PxFilterData vehiculeFilterData;
-	vehiculeFilterData.word0 = STypeObject::eVehicule;
-
+	
 
 	for (PxU32 i = 0; i < gVehicle.mPhysXState.physxActor.rigidBody->getNbShapes(); i++)
 	{
+		PxFilterData vehiculeFilterData;
+		vehiculeFilterData.word0 = STypeObject::eVehicule;
 		PxShape* shape = NULL;
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
 		shape->setSimulationFilterData(vehiculeFilterData);
+		shape->release();
 	}
 
 	gVehicle.setUpActor(*gScene, pose, gVehicleName);
@@ -112,11 +116,10 @@ bool VehicleObject::initVehicle()
 	gVehicleSimulationContext.frame.latAxis = PxVehicleAxes::ePosX;
 	gVehicleSimulationContext.frame.vrtAxis = PxVehicleAxes::ePosY;
 	gVehicleSimulationContext.scale.scale = 1.0f;
-	gVehicleSimulationContext.gravity = PhysicsManager::GetInstance().GetScene()->getGravity();
+	gVehicleSimulationContext.gravity = PxVec3(0.0f, 0.0f, 0.0f);
 	gVehicleSimulationContext.physxScene = gScene;
 	gVehicleSimulationContext.physxActorUpdateMode = PxVehiclePhysXActorUpdateMode::eAPPLY_ACCELERATION;
 	return true;
-
 }
 
 void VehicleObject::cleanupVehicle()
@@ -126,7 +129,6 @@ void VehicleObject::cleanupVehicle()
 
 void VehicleObject::stepPhysics(float timestep)
 {
-
 	//Apply the brake, throttle and steer to the command state of the vehicle.
 	/*const Command& command = gCommands[gCommandProgress];
 	gVehicle.mCommandState.brakes[0] = command.brake;

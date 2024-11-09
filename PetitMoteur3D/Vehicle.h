@@ -11,10 +11,9 @@ using namespace snippetvehicle2;
 
 class VehicleObject : public DynamicMeshObject
 {
-
-
 public:
 	VehicleObject();
+	VehicleObject(std::unique_ptr<CObjet3D> _mesh);
 	~VehicleObject();
 
 	void Update(float deltaTime);
@@ -27,13 +26,7 @@ public:
 
 	void stepPhysics(float timestep);
 
-	
-
-
-
-	PxPhysics* gPhysics;
-	PxScene* gScene;
-	PxMaterial* gMaterial;
+	EngineDriveVehicle* GetVehicle() { return &gVehicle; }
 
 	bool GetPressKeyAccel() { return pressKeyAccel; }
 	bool GetPressKeyBrake() { return pressKeyBrake; }
@@ -48,8 +41,12 @@ public:
 
 	void Update();
 
-
 private:
+
+	// PhysX objects
+	PxPhysics* gPhysics;
+	PxScene* gScene;
+	PxMaterial* gMaterial;
 
 	//The vehicle with engine drivetrain
 	EngineDriveVehicle gVehicle;
@@ -63,7 +60,6 @@ private:
 	//const char* gVehicleDataPath = ".\\snippets\\media\\vehicledata\\";
 	const char* gVehicleDataPath = "..\\physx\\snippets\\media\\vehicledata";
 
-
 	//Gravitational acceleration
 	const PxVec3 gGravity = PxVec3(0.0f, -9.81f, 0.0f);
 
@@ -75,11 +71,8 @@ private:
 	//Give the vehicle a name so it can be identified in PVD.
 	const char* gVehicleName = "engineDrive";
 
-
 	bool pressKeyAccel = false;
 	bool pressKeyBrake = false;
 	bool pressKeyLeft = false;
 	bool pressKeyRight = false;
-	
-
 };

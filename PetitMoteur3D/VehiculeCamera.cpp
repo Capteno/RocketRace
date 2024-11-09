@@ -3,11 +3,11 @@
 #include "CameraManager.h"
 #include "TypeObject.h"
 
-VehiculeCamera::VehiculeCamera(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidDynamic* _vehicule) {
+VehiculeCamera::VehiculeCamera(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
 	Init(up_in, largeur, hauteur, camType, _vehicule);
 }
 
-void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidDynamic* _vehicule) {
+void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
 	if (_vehicule != nullptr) {
 		vehicule = _vehicule;
 

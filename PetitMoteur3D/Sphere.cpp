@@ -38,8 +38,8 @@ namespace PM3D
 	CSphere::CSphere(CDispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
-		LatLines = 10;
-		LongLines = 10;
+		LatLines = 20;
+		LongLines = 20;
 
 		NumSphereVertices = ((LatLines - 2) * LongLines) + 2;
 		NumSphereFaces = ((LatLines - 3) * (LongLines) * 2) + (LongLines * 2);
@@ -157,6 +157,7 @@ namespace PM3D
 
 		InitEffet();
 		matWorld = XMMatrixIdentity();
+		matWorld = XMMatrixMultiply(XMMatrixScaling(10.0, 10.0, 10.0), matWorld);
 	}
 
 	void CSphere::InitShaders()

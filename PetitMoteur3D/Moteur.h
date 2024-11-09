@@ -188,7 +188,8 @@ protected:
 		const float width = static_cast<float>(pDispositif->GetLargeurClient());
 		const float height = static_cast<float>(pDispositif->GetHauteurClient());
 
-		CameraManager::GetInstance().InitCameras(width, height, pPhysXVehicule);
+		VehicleObject* pVehicle = PhysicsManager::GetInstance().GetVehicleObject();
+		CameraManager::GetInstance().InitCameras(width, height, pVehicle->GetVehicle()->mPhysXState.physxActor.rigidBody);
 
 		return 0;
 	}
@@ -213,18 +214,18 @@ protected:
 		listeScene.push_back(std::move(pTerrain));*/
 
 		// =============== Sphere ===============
-		/*auto pSphere = std::make_unique<CSphere>(pDispositif);
+		std::unique_ptr<CObjet3D> pSphere = std::make_unique<CSphere>(pDispositif);
 		pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-		listeScene.push_back(std::move(pSphere));*/
+		DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
 
 		// ============== PhysX =================
-		const PxTransform transformCentreGravite(PxVec3(0.0f, -1000.0f, 0.0f));
+		const PxTransform transformCentreGravite(PxVec3(0.0f, -50.0f, 0.0f));
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
 		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
 		const int massCentreGravite = 50000;
 		const float sizeCentreGravite = 10.0f;
 		const float xMur = 750.0f;
-		const float yMur = 5.0f;
+		const float yMur = 10.0f;
 		const float zMur = 750.0f;
 		const float xVehicule = 10.0f;
 		const float yVehicule = 10.0f;
@@ -276,40 +277,34 @@ protected:
 
 		// ================================================================ VEHICULE ============================================================================== //
 
-		// Création du mesh
-		std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
-		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		//pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
-		// Création de l'objet physx
-		pPhysXVehicule = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformVehicule);
-		if (pPhysXVehicule) {
-			//pPhysXVehicule->setMass(100);
-			PxShape* pShapeVehicule = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *PhysicsManager::GetInstance().GetMaterial());
-			if (pShapeVehicule) {
-				PxFilterData vehiculeFilterData;
-				vehiculeFilterData.word0 = STypeObject::eVehicule;
-				pShapeVehicule->setSimulationFilterData(vehiculeFilterData);
-				pPhysXVehicule->attachShape(*pShapeVehicule);
-				pShapeVehicule->release();
-			}
-			PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXVehicule);
-		}
+		//// Création du mesh
+		//std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
+		//pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		////pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
+		//// Création de l'objet physx
+		//pPhysXVehicule = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformVehicule);
+		//if (pPhysXVehicule) {
+		//	//pPhysXVehicule->setMass(100);
+		//	PxShape* pShapeVehicule = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *PhysicsManager::GetInstance().GetMaterial());
+		//	if (pShapeVehicule) {
+		//		PxFilterData vehiculeFilterData;
+		//		vehiculeFilterData.word0 = STypeObject::eVehicule;
+		//		pShapeVehicule->setSimulationFilterData(vehiculeFilterData);
+		//		pPhysXVehicule->attachShape(*pShapeVehicule);
+		//		pShapeVehicule->release();
+		//	}
+		//	PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXVehicule);
+		//}
 		// Création du DynamicMeshObject
 		//DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
 
 
 		// ================================================================ VRAI VEHICULE ============================================================================== //
-		std::unique_ptr<CObjet3D> pMeshVehicule2 = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
+		std::unique_ptr<CBlocEffet1> pMeshVehicule2 = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
 		pMeshVehicule2->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		pMeshVehicule2->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
 
-		VehicleObject* pVehicle = new VehicleObject();
-
-		pVehicle->SetMesh(std::move(pMeshVehicule2));
-
-		pVehicle->initMaterialFrictionTable();
-		pVehicle->initVehicle();
-		PhysicsManager::GetInstance().SetVehicleObject(pVehicle);
-		RenderManager::GetInstance().AddMeshObject(pVehicle);
+		VehicleObject* pVehicle = new VehicleObject(std::move(pMeshVehicule2));
 
 		return true;
 	}

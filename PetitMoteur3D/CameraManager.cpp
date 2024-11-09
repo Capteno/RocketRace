@@ -171,7 +171,7 @@ void CameraManager::HandleDeplacementLevelCamera(CDIManipulateur& inputManager, 
 	pLevelCamera->SetPosition(position);
 }
 
-void CameraManager::InitCameras(float width, float height, PxRigidDynamic* pPhysXVehicule) {
+void CameraManager::InitCameras(float width, float height, PxRigidBody* pPhysXVehicule) {
 	
 	pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 						XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),

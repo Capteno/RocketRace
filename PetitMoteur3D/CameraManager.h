@@ -48,6 +48,6 @@ public:
     void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, const double TempsEcoule);
 
     // Initialisation des caméras
-    void InitCameras(float width, float height, PxRigidDynamic* pPhysXVehicule);
+    void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
     void HandleCameras(CDIManipulateur& inputManager, double tempsEcoule);
 };

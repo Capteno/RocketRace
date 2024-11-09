@@ -2,7 +2,7 @@
 #include "PhysXDynamicObject.h"
 #include "PhysicsManager.h"
 
-PhysXDynamicObject::PhysXDynamicObject(PxRigidDynamic* _rigidDynamic) {
+PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic) {
 	transform.p = _rigidDynamic->getGlobalPose().p;
 	transform.q = _rigidDynamic->getGlobalPose().q;
 	rigidDynamic = _rigidDynamic;

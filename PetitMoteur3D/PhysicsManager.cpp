@@ -19,7 +19,8 @@ void PhysicsManager::InitPhysics(bool interactive) {
 	pxPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *pxFoundation, PxTolerancesScale(), true, pxPvd);
 
 	PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
-	sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);          // ============================================================ POUR TESTER LE VEHICULE
+	sceneDesc.gravity = PxVec3(0.0f, 0.0f, 0.0f);
+	//sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);          // ============================================================ POUR TESTER LE VEHICULE
 
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
@@ -51,12 +52,20 @@ void PhysicsManager::StepPhysics(bool /*interactive*/) {
 		float sqrdist = vec.magnitudeSquared();
 		if (sqrdist > 0) {
 			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * gravityValue;
-			//sqrdist = 1;
 			auto gravityForce = vec.getNormalized() * norm / sqrdist;
-			dynamicObject->GetRigidDynamic()->addForce(gravityForce*200);
+			dynamicObject->GetRigidDynamic()->addForce(gravityForce*2);
 		}
 		
 	}
+
+	//PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - vehicleObject->GetVehicle()->mPhysXState.physxActor.rigidBody->getGlobalPose().p);
+	//float sqrdist = vec.magnitudeSquared();
+	//if (sqrdist > 0) {
+	//	float norm = massCenter * vehicleObject->GetVehicle()->mPhysXState.physxActor.rigidBody->getMass() * gravityValue;
+	//	//sqrdist = 1;
+	//	auto gravityForce = vec.getNormalized() * norm / sqrdist;
+	//	vehicleObject->GetVehicle()->mPhysXState.physxActor.rigidBody->addForce(gravityForce * 200);
+	//}
 
 	vehicleObject->stepPhysics(1.0f / 60.0f);
 
