@@ -244,7 +244,7 @@ namespace PM3D
 				sp.vAMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Ambient);
 				sp.vDMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Diffuse);
 				sp.vSMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Specular);
-				sp.puissance = Material[SubsetMaterialIndex[i]].Puissance;
+				sp.puissance = 4;
 				// Activation de la texture ou non
 				if (Material[SubsetMaterialIndex[i]].pTextureD3D != nullptr)
 				{
