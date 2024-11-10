@@ -28,21 +28,21 @@ private:
     PhysicsManager(const PhysicsManager&) = delete;
     PhysicsManager& operator=(const PhysicsManager&) = delete;
 
-    PxDefaultAllocator		pxAllocator;
-    PxDefaultErrorCallback	pxErrorCallback;
-    PxFoundation* pxFoundation = NULL;
-    PxPhysics* pxPhysics = NULL;
-    PxDefaultCpuDispatcher* pxDispatcher = NULL;
-    PxScene* pxScene = NULL;
-    PxMaterial* pxMaterial = NULL;
-    PxPvd* pxPvd = NULL;
+    // Si l'on enlève inline static il y aura un bug lors du clean up
+    inline static PxDefaultAllocator		pxAllocator;
+    inline static PxDefaultErrorCallback	pxErrorCallback;
+    inline static PxFoundation*             pxFoundation = NULL;
+    inline static PxPhysics*                pxPhysics = NULL;
+    inline static PxDefaultCpuDispatcher*   pxDispatcher = NULL;
+    inline static PxScene*                  pxScene = NULL;
+    inline static PxMaterial*               pxMaterial = NULL;
+    inline static PxPvd*                    pxPvd = NULL;
 
-    std::vector<PhysXDynamicObject*>	dynamicObjects;
-    std::vector<PhysXStaticObject*>	staticObjects;
+    std::vector<PhysXDynamicObject*>	    dynamicObjects;
+    std::vector<PhysXStaticObject*>	        staticObjects;
 	VehicleObject* vehicleObject;
 
     DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
-    float gravityValue;                 // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
 public:
     static PhysicsManager& GetInstance() {
@@ -64,7 +64,6 @@ public:
     PxMaterial* GetMaterial() { return pxMaterial; }
     PxPvd* GetPvd() { return pxPvd; }
     DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
-    float GetGravityValue() { return gravityValue; }
 
     std::vector<PhysXDynamicObject*> GetDynamicObjects() { return dynamicObjects; }
     void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
@@ -78,5 +77,4 @@ public:
     PxRigidActor* GetCameraToRemove();
 
     void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
-    void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; }
 };

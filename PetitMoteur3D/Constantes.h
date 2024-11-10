@@ -1,5 +1,9 @@
 #pragma once
 
+#include "PxPhysicsAPI.h"
+
+using namespace physx;
+
 // Moteur 
 constexpr int	 IMAGES_PAR_SECONDE = 60;
 constexpr double ECART_TEMPS = 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
@@ -85,3 +89,21 @@ constexpr float INIT_UP_X_BACK = 0.0f;
 constexpr float INIT_UP_Y_BACK = 1.0f;
 constexpr float INIT_UP_Z_BACK = 0.0f;
 constexpr float INIT_UP_W_BACK = 1.0f;
+
+// PhysX
+
+	// Planet
+constexpr float		INIT_X_POS_PLANET = 0.0f;
+constexpr float		INIT_Y_POS_PLANET = 0.0f;
+constexpr float		INIT_Z_POS_PLANET = 0.0f;
+const PxTransform	TRANSFORM_PLANET(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET, INIT_Z_POS_PLANET));
+constexpr float		RADIUS_PLANET = 500.0f;
+constexpr float		GRAVITY_VALUE = 50.0f;
+constexpr int		MASS_GRAVITY_CENTER = 50000;
+constexpr float		SIZE_GRAVITY_CENTER = 10.0f;
+
+	// Vehicule 
+constexpr float SIZE_X_VEHICLE = 10.0f;
+constexpr float SIZE_Y_VEHICLE = 10.0f;
+constexpr float SIZE_Z_VEHICLE = 10.0f;
+const PxTransform TRANSFORM_VEHICLE(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET + RADIUS_PLANET + 4.0f, INIT_Z_POS_PLANET), PxQuat(PxIdentity));
