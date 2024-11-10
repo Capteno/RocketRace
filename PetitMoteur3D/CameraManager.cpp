@@ -181,9 +181,9 @@ void CameraManager::InitCameras(float width, float height, PxRigidBody* pPhysXVe
 						XMVectorSet(INIT_DIR_X_LEVEL, INIT_DIR_Y_LEVEL, INIT_DIR_Z_LEVEL, INIT_DIR_W_LEVEL),
 						XMVectorSet(INIT_UP_X_LEVEL, INIT_UP_Y_LEVEL, INIT_UP_Z_LEVEL, INIT_UP_W_LEVEL), width, height, LEVEL);
 
-	pFirstPersonCamera->Init(XMVectorSet(INIT_UP_X_FIRST, INIT_UP_Y_FIRST, INIT_UP_Z_FIRST, INIT_UP_W_FIRST), width, height, FIRST_PERSON, pPhysXVehicule);
-	pThirdPersonCamera->Init(XMVectorSet(INIT_UP_X_THIRD, INIT_UP_Y_THIRD, INIT_UP_Z_THIRD, INIT_UP_W_THIRD), width, height, THIRD_PERSON, pPhysXVehicule);
-	pBackCamera->Init(XMVectorSet(INIT_UP_X_BACK, INIT_UP_Y_BACK, INIT_UP_Z_BACK, INIT_UP_W_BACK), width, height, BACK, pPhysXVehicule);
+	pFirstPersonCamera->Init(width, height, FIRST_PERSON, pPhysXVehicule);
+	pThirdPersonCamera->Init(width, height, THIRD_PERSON, pPhysXVehicule);
+	pBackCamera->Init(width, height, BACK, pPhysXVehicule);
 }
 
 void CameraManager::HandleCameras(CDIManipulateur& inputManager, double tempsEcoule) {
