@@ -194,11 +194,6 @@ protected:
 			texturesManager.GetNewTexture(L"water2.dds", pDispositif));
 		listeScene.push_back(std::move(pTerrain));*/
 
-		// =============== Sphere ===============
-		//std::unique_ptr<CObjet3D> pSphere = std::make_unique<CSphere>(pDispositif);
-		//pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-		//DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
-
 		// ============== PhysX =================
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
 		const float xMur = 750.0f;
@@ -259,24 +254,13 @@ protected:
 			pShapePlanet->release();
 		}
 		PhysicsManager::GetInstance().GetScene()->addActor(*pPlanet);
-		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pSphere), pPlanet);
-
-		// ================================================================ VEHICULE ============================================================================== //
-
-		std::unique_ptr<CBlocEffet1> pMeshVehicule = std::make_unique<CBlocEffet1>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
-		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		pMeshVehicule->Move(TRANSFORM_VEHICLE.p.x, TRANSFORM_VEHICLE.p.y, TRANSFORM_VEHICLE.p.z);
-
-		VehicleObject* pVehicle = new VehicleObject(std::move(pMeshVehicule));
-
-		// ================================================================ TEST ============================================================================== //
 
 		CParametresChargement param = CParametresChargement{};
 		//param.NomFichier = ".\\modeles\\jin\\jin.obj";
 		param.NomFichier = ".\\modeles\\boule2.obj";
 		//param.NomFichier = ".\\modeles\\PoliceCar\\Police car.obj";
 		param.NomChemin = "";
-		param.bInverserCulling = false;
+		param.bInverserCulling = true;
 		param.bMainGauche = false;
 
 
@@ -286,8 +270,16 @@ protected:
 
 		//CObjetMesh* pMesh = new CObjetMesh()
 		std::unique_ptr<CObjetMesh> pVoit = std::make_unique<CObjetMesh>(chargeur, pDispositif);
-		// Puis, il est ajouté à la scène
-		DirectXMeshObject* pObjectVoit = new DirectXMeshObject(std::move(pVoit));
+
+		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pVoit), pPlanet);
+
+		// ================================================================ VEHICULE ============================================================================== //
+
+		std::unique_ptr<CBlocEffet1> pMeshVehicule = std::make_unique<CBlocEffet1>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
+		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		pMeshVehicule->Move(TRANSFORM_VEHICLE.p.x, TRANSFORM_VEHICLE.p.y, TRANSFORM_VEHICLE.p.z);
+
+		VehicleObject* pVehicle = new VehicleObject(std::move(pMeshVehicule));
 
 		return true;
 	}

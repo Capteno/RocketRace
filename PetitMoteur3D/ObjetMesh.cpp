@@ -4,6 +4,7 @@
 #include "moteurWindows.h"
 #include "util.h"
 #include "resource.h"
+#include "Constantes.h"
 
 namespace PM3D
 {
@@ -29,7 +30,6 @@ namespace PM3D
 		// Initialisation de l'effet
 		InitEffet();
 		matWorld = XMMatrixIdentity();
-		matWorld = XMMatrixScaling(100.0f, 100.0f, 100.0f);
 		rotation = 0.0f;
 	}
 
@@ -225,7 +225,7 @@ namespace PM3D
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 
-		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -15.0f, 1.0f);
+		sp.vLumiere = XMVectorSet(-10000.0f, 10000.0f, -15000.0f, 1.0f);
 		sp.vCamera = XMVectorSet(0.0f, 3.0f, -5.0f, 1.0f);
 		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
 		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
@@ -277,7 +277,8 @@ namespace PM3D
 		rotation = rotation + ((XM_PI * 2.0f) / 10.0f * tempsEcoule);
 
 		// modifier la matrice de l’objet bloc
-		matWorld = XMMatrixRotationZ(rotation);
+		matWorld = XMMatrixIdentity();
+		matWorld = XMMatrixMultiply(matWorld, XMMatrixScaling(RADIUS_PLANET - 2.0f, RADIUS_PLANET - 2.0f, RADIUS_PLANET - 2.0f));
 	}
 
 }
