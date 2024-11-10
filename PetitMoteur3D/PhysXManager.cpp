@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "PhysicsManager.h"
+#include "PhysXManager.h"
 #include "TypeObject.h"
 #include "Constantes.h"
 
@@ -27,7 +27,7 @@ PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilter
 	return PxFilterFlag::eDEFAULT;
 }
 
-void PhysicsManager::InitPhysics(bool interactive) {
+void PhysXManager::InitPhysics(bool interactive) {
 
 	pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 	pxPvd = PxCreatePvd(*pxFoundation);
@@ -58,7 +58,7 @@ void PhysicsManager::InitPhysics(bool interactive) {
 	PxInitVehicleExtension(*pxFoundation);
 }
 
-void PhysicsManager::StepPhysics(bool /*interactive*/) {
+void PhysXManager::StepPhysics(bool /*interactive*/) {
 	const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 	PxActor** buffer = new PxActor * [n];
 	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
@@ -81,7 +81,7 @@ void PhysicsManager::StepPhysics(bool /*interactive*/) {
 	pxScene->fetchResults(true);
 }
 
-void PhysicsManager::CleanupPhysics(bool /*interactive*/) {
+void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	PxCloseVehicleExtension();
 
 	PX_RELEASE(pxMaterial);
@@ -99,7 +99,7 @@ void PhysicsManager::CleanupPhysics(bool /*interactive*/) {
 	printf("RocketRace done.\n");
 }
 
-void PhysicsManager::AnimeScene(float tempsEcoule) {
+void PhysXManager::AnimeScene(float tempsEcoule) {
 	for (auto& meshObject : dynamicObjects) {
 		meshObject->Update();
 	}
@@ -111,10 +111,10 @@ void PhysicsManager::AnimeScene(float tempsEcoule) {
 	vehicleObject->Update();
 }
 
-PxRigidActor* PhysicsManager::GetCameraToRemove() {
-	PxU32 nbActors = PhysicsManager::GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
+PxRigidActor* PhysXManager::GetCameraToRemove() {
+	PxU32 nbActors = PhysXManager::GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
-	PhysicsManager::GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
+	PhysXManager::GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
 
 	for (int i = 0; i < nbActors; ++i) {
 		PxShape* shapes[10];

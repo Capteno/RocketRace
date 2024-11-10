@@ -5,7 +5,7 @@
 #include "Util.h" 
 namespace PM3D
 {
-	// FONCTION : CDispositifD3D11, constructeur paramètré 
+	// FONCTION : DispositifD3D11, constructeur paramètré 
 	// BUT : Constructeur de notre classe spécifique de dispositif 
 	// PARAMÈTRES: 
 	// cdsMode: CDS_FENETRE application fenêtrée 
@@ -14,7 +14,7 @@ namespace PM3D
 	// hWnd: Handle sur la fenêtre Windows de l'application, 
 	// nécessaire pour la fonction de création du 
 	// dispositif 
-	CDispositifD3D11::CDispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd) {
+	DispositifD3D11::DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd) {
 		UINT createDeviceFlags = 0;
 
 		#ifdef _DEBUG 
@@ -38,7 +38,7 @@ namespace PM3D
 		ZeroMemory(&sd, sizeof(sd));
 
 		// Obtenir les informations de l’adaptateur de défaut
-		const CInfoDispositif Dispo0(ADAPTATEUR_COURANT);
+		const InfoDispositif Dispo0(ADAPTATEUR_COURANT);
 
 		largeurEcran = Dispo0.GetLargeur();
 		hauteurEcran = Dispo0.GetHauteur();
@@ -123,7 +123,7 @@ namespace PM3D
 
 	}
 
-	CDispositifD3D11::~CDispositifD3D11()
+	DispositifD3D11::~DispositifD3D11()
 	{
 		if (pImmediateContext)
 		{
@@ -139,11 +139,11 @@ namespace PM3D
 		DXRelacher(mSolidCullBackRS);
 	}
 
-	void CDispositifD3D11::PresentSpecific() {
+	void DispositifD3D11::PresentSpecific() {
 		pSwapChain->Present(1, 0);
 	}
 
-	void CDispositifD3D11::InitDepthBuffer()
+	void DispositifD3D11::InitDepthBuffer()
 	{
 		D3D11_TEXTURE2D_DESC depthTextureDesc;
 		ZeroMemory(&depthTextureDesc, sizeof(depthTextureDesc));

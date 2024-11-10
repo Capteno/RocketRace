@@ -1,18 +1,18 @@
 #include "stdafx.h"
-#include "CDIManipulateur.h"
+#include "DIManipulateur.h"
 #include "util.h" 
 #include "resource.h" 
 
-bool CDIManipulateur::bDejaInit = false;
+bool DIManipulateur::bDejaInit = false;
 
-CDIManipulateur::CDIManipulateur() {
+DIManipulateur::DIManipulateur() {
 	pDirectInput = nullptr;
 	pClavier = nullptr;
 	pSouris = nullptr;
 	pJoystick = nullptr;
 }
 
-CDIManipulateur::~CDIManipulateur() {
+DIManipulateur::~DIManipulateur() {
 	if (pClavier)
 	{
 		pClavier->Unacquire();
@@ -38,7 +38,7 @@ CDIManipulateur::~CDIManipulateur() {
 	}
 }
 
-bool CDIManipulateur::Init(HINSTANCE hInstance, HWND hWnd)
+bool DIManipulateur::Init(HINSTANCE hInstance, HWND hWnd)
 {
 	// Un seul objet DirectInput est permis 
 	if (!bDejaInit)
@@ -75,7 +75,7 @@ bool CDIManipulateur::Init(HINSTANCE hInstance, HWND hWnd)
 	return true;
 }
 
-void CDIManipulateur::StatutClavier() noexcept
+void DIManipulateur::StatutClavier() noexcept
 {
 	// Save current state to previous state
 	memcpy(ancienTamponClavier, tamponClavier, sizeof(tamponClavier));
@@ -84,22 +84,22 @@ void CDIManipulateur::StatutClavier() noexcept
 	pClavier->GetDeviceState(sizeof(tamponClavier), (void*)&tamponClavier);
 }
 
-bool CDIManipulateur::ToucheAppuyee(UINT touche) noexcept
+bool DIManipulateur::ToucheAppuyee(UINT touche) noexcept
 {
 	return (tamponClavier[touche] & 0x80);
 }
 
-bool CDIManipulateur::ToucheRelachee(UINT touche) noexcept
+bool DIManipulateur::ToucheRelachee(UINT touche) noexcept
 {
 	return (ancienTamponClavier[touche] & 0x80) && !(tamponClavier[touche] & 0x80);
 }
 
-void CDIManipulateur::SaisirEtatSouris() noexcept
+void DIManipulateur::SaisirEtatSouris() noexcept
 {
 	pSouris->GetDeviceState(sizeof(mouseState), (void*)&mouseState);
 }
 
-void CDIManipulateur::Acquire() noexcept
+void DIManipulateur::Acquire() noexcept
 {
 	pClavier->Acquire();
 	pSouris->Acquire();

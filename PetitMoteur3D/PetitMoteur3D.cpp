@@ -21,7 +21,7 @@ int APIENTRY _tWinMain(
 	try
 	{
 		// Création de l'objet Moteur
-		CMoteurWindows& rMoteur = CMoteurWindows::GetInstance();
+		MoteurWindows& rMoteur = MoteurWindows::GetInstance();
 
 		// Spécifiques à une application Windows
 		rMoteur.SetWindowsAppInstance(hInstance);

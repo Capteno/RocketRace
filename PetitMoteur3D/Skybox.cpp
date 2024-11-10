@@ -2,7 +2,7 @@
 #include "Skybox.h"
 
 #include "stdafx.h" 
-#include "sommetbloc.h" 
+#include "Sommet.h" 
 #include "MoteurWindows.h" 
 #include "resource.h" 
 #include "util.h" 
@@ -14,7 +14,7 @@ namespace PM3D
 		XMMATRIX viewProj; // matrice de vue-projection
 	};
 
-	CSkybox::~CSkybox()
+	Skybox::~Skybox()
 	{
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pVertexLayout);
@@ -27,8 +27,8 @@ namespace PM3D
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
 	// pDispositif: pointeur sur notre objet dispositif 
-	CSkybox::CSkybox(const float dx, const float dy, const float dz,
-		CDispositifD3D11* pDispositif_)
+	Skybox::Skybox(const float dx, const float dy, const float dz,
+		DispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
 
@@ -53,38 +53,38 @@ namespace PM3D
 		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
 		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
 
-		CSommetBloc sommets[24] =
+		Sommet sommets[24] =
 		{
 			// Le devant du bloc 
-			CSommetBloc(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
 			// L’arrière du bloc 
-			CSommetBloc(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
-			CSommetBloc(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
 			// Le dessous du bloc 
-			CSommetBloc(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
 			// Le dessus du bloc 
-			CSommetBloc(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
-			CSommetBloc(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
 			// La face gauche 
-			CSommetBloc(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
 			// La face droite 
-			CSommetBloc(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[2], n5, XMFLOAT2(0.0f, 1.0f))
+			Sommet(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[2], n5, XMFLOAT2(0.0f, 1.0f))
 		};
 
 		uint16_t index_bloc[36] =
@@ -133,12 +133,12 @@ namespace PM3D
 		InitEffet();
 	}
 
-	void CSkybox::Anime(float tempsEcoule)
+	void Skybox::Anime(float tempsEcoule)
 	{
 
 	}
 
-	void CSkybox::Draw()
+	void Skybox::Draw()
 	{
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -147,7 +147,7 @@ namespace PM3D
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		// Source des sommets 
-		const UINT stride = sizeof(CSommetBloc);
+		const UINT stride = sizeof(Sommet);
 		const UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 
@@ -184,7 +184,7 @@ namespace PM3D
 		pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
-	void CSkybox::InitEffet()
+	void Skybox::InitEffet()
 	{
 		// Compilation et chargement du vertex shader 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -223,8 +223,8 @@ namespace PM3D
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
 		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+			Sommet::numElements,
 			vsCodePtr,
 			vsCodeLen,
 			&pVertexLayout),
@@ -249,7 +249,7 @@ namespace PM3D
 		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void CSkybox::SetTexture(CTexture* pTexture)
+	void Skybox::SetTexture(Texture* pTexture)
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
 	}

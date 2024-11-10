@@ -11,17 +11,17 @@
 using namespace DirectX;
 namespace PM3D
 {
-	CTexture::CTexture()
+	Texture::Texture()
 	{
 	}
 
-	CTexture::~CTexture()
+	Texture::~Texture()
 	{
 		DXRelacher(m_Texture);
 	}
 
 
-	CTexture::CTexture(const std::wstring& filename, CDispositifD3D11*
+	Texture::Texture(const std::wstring& filename, DispositifD3D11*
 		pDispositif)
 		: m_Filename(filename)
 		, m_Texture(nullptr)
@@ -34,7 +34,7 @@ namespace PM3D
 			&m_Texture), 0);//DXE_FICHIERTEXTUREINTROUVABLE
 	}
 
-	CTexture::CTexture(const std::wstring& filename, CDispositifD3D11*
+	Texture::Texture(const std::wstring& filename, DispositifD3D11*
 		pDispositif, bool autre)
 		: m_Filename(filename)
 		, m_Texture(nullptr)

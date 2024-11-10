@@ -3,13 +3,13 @@
 #include <string>
 namespace PM3D
 {
-	class CTexture
+	class Texture
 	{
 	public:
-		CTexture();
-		CTexture(const std::wstring& filename, CDispositifD3D11* pDispositif, bool autre);
-		CTexture(const std::wstring& filename, CDispositifD3D11* pDispositif);
-		~CTexture();
+		Texture();
+		Texture(const std::wstring& filename, DispositifD3D11* pDispositif, bool autre);
+		Texture(const std::wstring& filename, DispositifD3D11* pDispositif);
+		~Texture();
 
 		const std::wstring& GetFilename() const { return m_Filename; }
 		ID3D11ShaderResourceView* GetD3DTexture() { return m_Texture; }

@@ -4,17 +4,17 @@
 #include <memory>
 namespace PM3D
 {
-	class CDispositifD3D11;
-	class CGestionnaireDeTextures
+	class DispositifD3D11;
+	class GestionnaireDeTextures
 	{
 	public:
-		CTexture* const GetNewTexture(const std::wstring& filename,
-			CDispositifD3D11* pDispositif);
-		CTexture* const GetNewTexture2(const std::wstring& filename,
-			CDispositifD3D11* pDispositif);
-		CTexture* const GetTexture(const std::wstring& filename);
+		Texture* const GetNewTexture(const std::wstring& filename,
+			DispositifD3D11* pDispositif);
+		Texture* const GetNewTexture2(const std::wstring& filename,
+			DispositifD3D11* pDispositif);
+		Texture* const GetTexture(const std::wstring& filename);
 	private:
 		// Le tableau de textures
-		std::vector<std::unique_ptr<CTexture>> ListeTextures;
+		std::vector<std::unique_ptr<Texture>> ListeTextures;
 	};
 } // namespace PM3D#pragma once

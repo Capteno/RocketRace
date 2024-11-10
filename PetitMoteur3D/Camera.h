@@ -13,8 +13,7 @@ enum ECameraType {
 	BACK
 };
 
-class Camera
-{
+class Camera {
 protected:
 	XMVECTOR position;
 	XMVECTOR direction;

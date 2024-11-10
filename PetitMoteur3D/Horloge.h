@@ -1,8 +1,7 @@
 #pragma once 
 namespace PM3D
 {
-	class Horloge
-	{
+	class Horloge {
 	public:
 		Horloge();
 		int64_t GetTimeCount() const;

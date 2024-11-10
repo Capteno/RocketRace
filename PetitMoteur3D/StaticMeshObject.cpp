@@ -1,14 +1,14 @@
 #include "stdafx.h"
 #include "StaticMeshObject.h"
 #include "RenderManager.h"
-#include "PhysicsManager.h"
+#include "PhysXManager.h"
 
 StaticMeshObject::StaticMeshObject() { rigidStatic = nullptr; mesh = nullptr; }
 
-StaticMeshObject::StaticMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidStatic* _rigidStatic) {
+StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic) {
 
     RenderManager::GetInstance().AddMeshObject(this);
-    PhysicsManager::GetInstance().AddStaticObject(this);
+    PhysXManager::GetInstance().AddStaticObject(this);
 
     // Init GameObject
     transform.p = _rigidStatic->getGlobalPose().p;

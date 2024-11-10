@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "Terrain.h"
-#include "sommetbloc.h"
+#include "Sommet.h"
 #include "MoteurWindows.h"
 
 #include <fstream>
@@ -22,7 +22,7 @@ namespace PM3D
 		XMVECTOR vSMat; // la valeur spéculaire du matériau
 	};
 
-	void CTerrain::ReadMesh() {
+	void Terrain::ReadMesh() {
 		ifstream file("reunion.bin", ios::binary);
 
 		if (!file) {
@@ -36,7 +36,7 @@ namespace PM3D
 		nSommets = nbSommets;
 		M = sqrt(nbSommets) + 1;
 
-		sommets = new CSommetBloc[nSommets];
+		sommets = new Sommet[nSommets];
 
 		for (unsigned int i = 0; i < nbSommets; ++i) {
 			XMFLOAT3 pos, normale;
@@ -69,7 +69,7 @@ namespace PM3D
 	// PARAMÈTRES:
 	// dx, dy, dz:dimension en x, y, et z
 	// pDispositif: pointeur sur notre objet dispositif
-	CTerrain::CTerrain(CDispositifD3D11* pDispositif_)
+	Terrain::Terrain(DispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif
 	{
 
@@ -82,7 +82,7 @@ namespace PM3D
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = sizeof(CSommetBloc) * nSommets;			//=================
+		bd.ByteWidth = sizeof(Sommet) * nSommets;			//=================
 		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bd.CPUAccessFlags = 0;
 		D3D11_SUBRESOURCE_DATA InitData;
@@ -106,7 +106,7 @@ namespace PM3D
 		rotation = 0.0f;
 
 	}
-	void CTerrain::InitEffet()
+	void Terrain::InitEffet()
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -147,8 +147,8 @@ namespace PM3D
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
 		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+			Sommet::numElements,
 			vsCodePtr,
 			vsCodeLen,
 			&pVertexLayout),
@@ -174,7 +174,7 @@ namespace PM3D
 
 	}
 
-	void CTerrain::Anime(float tempsEcoule)
+	void Terrain::Anime(float tempsEcoule)
 	{
 		float const maxIJ = 1081.0;
 		float const scaleIJ = 0.01;
@@ -188,7 +188,7 @@ namespace PM3D
 		
 
 	}
-	void CTerrain::Draw()
+	void Terrain::Draw()
 	{
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -197,7 +197,7 @@ namespace PM3D
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		// Source des sommets
-		const UINT stride = sizeof(CSommetBloc);
+		const UINT stride = sizeof(Sommet);
 		const UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 
@@ -219,14 +219,17 @@ namespace PM3D
 			
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
-		sp.vLumiere = XMVectorSet(-1000.0f, 1000.0f, -1000.0f, 1.0f);
-		sp.vCamera = XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f);
-		sp.vAEcl = XMVectorSet(0.1f, 0.1f, 0.1f, 1.0f);
+
+		sp.vLumiere = XMVectorSet(INIT_X_POS_SUNLIGHT, INIT_Y_POS_SUNLIGHT, INIT_Z_POS_SUNLIGHT, INIT_W_POS_SUNLIGHT);
+		sp.vCamera	= XMVectorSet(INIT_X_POS_CAM, INIT_Y_POS_CAM, INIT_Z_POS_CAM, INIT_W_POS_CAM);
+		sp.vAEcl	= XMVectorSet(INIT_X_VALUE_AMBIENT, INIT_Y_VALUE_AMBIENT, INIT_Z_VALUE_AMBIENT, INIT_W_VALUE_AMBIENT);
+		sp.vDEcl	= XMVectorSet(INIT_X_VALUE_DIFFUSE, INIT_Y_VALUE_DIFFUSE, INIT_Z_VALUE_DIFFUSE, INIT_W_VALUE_DIFFUSE);
+		sp.vSEcl	= XMVectorSet(INIT_X_VALUE_SPECULAR, INIT_Y_VALUE_SPECULAR, INIT_Z_VALUE_SPECULAR, INIT_W_VALUE_SPECULAR);
+
 		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vSEcl = XMVectorSet(0.5f, 0.5f, 0.5f, 1.0f);
 		sp.vSMat = XMVectorSet(0.5f, 0.5f, 0.5f, 1.0f);
+		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0,
 			0);
 		// Nous n’avons qu’un seul CBuffer
@@ -253,7 +256,7 @@ namespace PM3D
 		pPasse->Apply(0, pImmediateContext);
 		pImmediateContext->DrawIndexed(nPolygones * 3, 0, 0);
 	}
-	CTerrain::~CTerrain()
+	Terrain::~Terrain()
 	{
 		//DXRelacher(pPixelShader);
 		DXRelacher(pConstantBuffer);
@@ -263,7 +266,7 @@ namespace PM3D
 		DXRelacher(pVertexBuffer);
 	}
 
-	void CTerrain::InitShaders()
+	void Terrain::InitShaders()
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -283,8 +286,8 @@ namespace PM3D
 			DXE_CREATION_VS);
 		// Créer l’organisation des sommets
 		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+			Sommet::numElements,
 			pVSBlob->GetBufferPointer(),
 			pVSBlob->GetBufferSize(),
 			&pVertexLayout),
@@ -315,7 +318,7 @@ namespace PM3D
 			DXE_CREATION_PS);
 		pPSBlob->Release(); // On n’a plus besoin du blob
 	}
-	void CTerrain::SetTexture(CTexture* pTexture, CTexture* pTexture_2, CTexture* pTexture_3)
+	void Terrain::SetTexture(Texture* pTexture, Texture* pTexture_2, Texture* pTexture_3)
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
 		pTextureD3D_2 = pTexture_2->GetD3DTexture();

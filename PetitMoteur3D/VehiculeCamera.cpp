@@ -4,7 +4,7 @@
 #include "TypeObject.h"
 
 VehiculeCamera::VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
-	Init(largeur, hauteur, camType, _vehicule);
+	if (_vehicule != nullptr) { Init(largeur, hauteur, camType, _vehicule); }
 }
 
 void VehiculeCamera::Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
@@ -23,21 +23,23 @@ void VehiculeCamera::Init(float largeur, float hauteur, ECameraType camType, PxR
 }
 
 void VehiculeCamera::InitPhysXCamera(PxVec3 pxVecPos, PxVec3 pxVecDir, ECameraType camType) {
-	PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
-	const PxMat33 m(pxVecDir.cross(viewY), viewY, -pxVecDir);
-	PxTransform transformCamera(pxVecPos, PxQuat(m));
-	rigidDynamic = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformCamera);
-	if (rigidDynamic) {
-		PxShape* pShapeCamera = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(X_PHYSX_CAMERA, Y_PHYSX_CAMERA, Z_PHYSX_CAMERA)), *PhysicsManager::GetInstance().GetMaterial());
-		if (pShapeCamera) {
-			PxFilterData cameraFilterData;
-			cameraFilterData.word0 = STypeObject::eCamera;
-			pShapeCamera->setSimulationFilterData(cameraFilterData);
-			rigidDynamic->attachShape(*pShapeCamera);
-			pShapeCamera->release();
+	if (vehicule != nullptr) {
+		PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
+		const PxMat33 m(pxVecDir.cross(viewY), viewY, -pxVecDir);
+		PxTransform transformCamera(pxVecPos, PxQuat(m));
+		rigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transformCamera);
+		if (rigidDynamic) {
+			PxShape* pShapeCamera = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(X_PHYSX_CAMERA, Y_PHYSX_CAMERA, Z_PHYSX_CAMERA)), *PhysXManager::GetInstance().GetMaterial());
+			if (pShapeCamera) {
+				PxFilterData cameraFilterData;
+				cameraFilterData.word0 = STypeObject::eCamera;
+				pShapeCamera->setSimulationFilterData(cameraFilterData);
+				rigidDynamic->attachShape(*pShapeCamera);
+				pShapeCamera->release();
+			}
+			if (camType == CameraManager::GetInstance().GetCurrentCameraType())
+				PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic);
 		}
-		if(camType == CameraManager::GetInstance().GetCurrentCameraType())
-			PhysicsManager::GetInstance().GetScene()->addActor(*rigidDynamic);
 	}
 }
 
@@ -79,7 +81,8 @@ void VehiculeCamera::Update(ECameraType camType) {
 }
 
 void VehiculeCamera::GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECameraType camType) {
-	switch (camType) {
+	if (vehicule != nullptr) {
+		switch (camType) {
 		case FIRST_PERSON:
 			*pxVecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
 			*pxVecDir = vehicule->getGlobalPose().q.rotate(PxVec3(0, 0, -1));
@@ -95,5 +98,6 @@ void VehiculeCamera::GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECamera
 			break;
 		default:
 			break;
+		}
 	}
 }

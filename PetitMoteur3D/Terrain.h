@@ -1,6 +1,6 @@
 #pragma once
 #include "Objet3D.h"
-#include "sommetbloc.h"
+#include "Sommet.h"
 #include "DispositifD3D11.h"
 #include "d3dx11effect.h"
 #include "resource.h"
@@ -10,21 +10,21 @@ namespace PM3D
 {
 	// Classe : CTerrain
 	// BUT : Classe de bloc
-	class CTerrain : public CObjet3D
+	class Terrain : public Objet3D
 	{
 	public:
-		CTerrain(CDispositifD3D11* pDispositif_);
+		Terrain(DispositifD3D11* pDispositif_);
 		// Destructeur
-		virtual ~CTerrain();
+		virtual ~Terrain();
 		virtual void Anime(float tempsEcoule);
 		void Draw();
-		void CTerrain::SetTexture(CTexture* pTexture, CTexture* pTexture_2, CTexture* pTexture_3);
+		void Terrain::SetTexture(Texture* pTexture, Texture* pTexture_2, Texture* pTexture_3);
 	private:
-		void CTerrain::ReadMesh();
-		void CTerrain::ReadMesh2();
-		void CTerrain::InitEffet();
+		void Terrain::ReadMesh();
+		void Terrain::ReadMesh2();
+		void Terrain::InitEffet();
 
-		CDispositifD3D11* pDispositif;
+		DispositifD3D11* pDispositif;
 		ID3D11Buffer* pVertexBuffer;
 		ID3D11Buffer* pIndexBuffer;
 		ID3D11VertexShader* pVertexShader;
@@ -49,7 +49,7 @@ namespace PM3D
 		int nSommets;
 		int nPolygones;
 
-		CSommetBloc* sommets;
+		Sommet* sommets;
 		uint32_t* index_bloc;
 	};
 }

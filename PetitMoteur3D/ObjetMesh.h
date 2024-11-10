@@ -9,11 +9,11 @@ namespace PM3D
 {
 
 
-	class CObjetMesh : public CObjet3D
+	class ObjetMesh : public Objet3D
 	{
 	public:
-		CObjetMesh(const IChargeur& chargeur, CDispositifD3D11* pDispositif);
-		virtual ~CObjetMesh(void);
+		ObjetMesh(const IChargeur& chargeur, DispositifD3D11* pDispositif);
+		virtual ~ObjetMesh(void);
 
 		void Draw();
 		void InitEffet();
@@ -24,7 +24,7 @@ namespace PM3D
 		vector<int> SubsetMaterialIndex;
 
 
-		CObjetMesh();
+		ObjetMesh();
 
 		class CSommetMesh
 		{
@@ -85,7 +85,7 @@ namespace PM3D
 		XMMATRIX matWorld; // Matrice de transformation dans le monde
 		float rotation;
 		// Pour le dessin
-		CDispositifD3D11* pDispositif; // On prend en note le dispositif
+		DispositifD3D11* pDispositif; // On prend en note le dispositif
 		ID3D11Buffer* pVertexBuffer;
 		ID3D11Buffer* pIndexBuffer;
 		// Les sous-objets

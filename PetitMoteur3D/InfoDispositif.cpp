@@ -14,7 +14,7 @@ namespace PM3D
 {
 	// Pour obtenir les informations à partir d’un numéro d’adaptateur
 	// 0 = courant = ADAPTATEUR_COURANT
-	CInfoDispositif::CInfoDispositif(int NoAdaptateur)
+	InfoDispositif::InfoDispositif(int NoAdaptateur)
 	{
 		IDXGIFactory* pFactory = nullptr;
 		IDXGIAdapter* pAdapter = nullptr;
@@ -45,7 +45,7 @@ namespace PM3D
 		DXRelacher(pFactory);
 	}
 
-	CInfoDispositif::CInfoDispositif(DXGI_MODE_DESC modeDesc)
+	InfoDispositif::InfoDispositif(DXGI_MODE_DESC modeDesc)
 	{
 		// Énumération des adaptateurs
 		IDXGIFactory* pFactory = nullptr;
@@ -59,7 +59,7 @@ namespace PM3D
 		}
 		// On travaille presque toujours avec vAdapters[0]
 		// à moins d’avoir plusieurs cartes non-hybrides
-		*this = CInfoDispositif(0);
+		*this = InfoDispositif(0);
 		// Obtenir la sortie 0 - le moniteur principal
 		IDXGIOutput* pOutput = nullptr;
 		vAdapters[0]->EnumOutputs(0, &pOutput);

@@ -19,14 +19,13 @@ using namespace physx;
 using namespace physx::vehicle2;
 using namespace snippetvehicle2;
 
-class PhysicsManager
-{
+class PhysXManager {
 private:
-    PhysicsManager() = default;
-    ~PhysicsManager() = default;
+    PhysXManager() = default;
+    ~PhysXManager() = default;
 
-    PhysicsManager(const PhysicsManager&) = delete;
-    PhysicsManager& operator=(const PhysicsManager&) = delete;
+    PhysXManager(const PhysXManager&) = delete;
+    PhysXManager& operator=(const PhysXManager&) = delete;
 
     // Si l'on enlève inline static il y aura un bug lors du clean up
     inline static PxDefaultAllocator		pxAllocator;
@@ -40,13 +39,13 @@ private:
 
     std::vector<PhysXDynamicObject*>	    dynamicObjects;
     std::vector<PhysXStaticObject*>	        staticObjects;
-	VehicleObject* vehicleObject;
+	Vehicle* vehicleObject;
 
     DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
 public:
-    static PhysicsManager& GetInstance() {
-        static PhysicsManager instance;
+    static PhysXManager& GetInstance() {
+        static PhysXManager instance;
         return instance;
     }
 
@@ -69,8 +68,8 @@ public:
     void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
     std::vector<PhysXStaticObject*> GetStaticObjects() { return staticObjects; }
     void AddStaticObject(PhysXStaticObject* _staticObjects) { if (_staticObjects != nullptr) staticObjects.push_back(_staticObjects); }
-	VehicleObject* GetVehicleObject() { return vehicleObject; }
-	void SetVehicleObject(VehicleObject* _vehicleObject) { vehicleObject = _vehicleObject; }
+	Vehicle* GetVehicleObject() { return vehicleObject; }
+	void SetVehicleObject(Vehicle* _vehicleObject) { vehicleObject = _vehicleObject; }
 
     void AnimeScene(float tempsEcoule);
 

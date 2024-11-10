@@ -9,12 +9,12 @@ using namespace physx;
 using namespace physx::vehicle2;
 using namespace snippetvehicle2;
 
-class VehicleObject : public DynamicMeshObject
+class Vehicle : public DynamicMeshObject
 {
 public:
-	VehicleObject();
-	VehicleObject(std::unique_ptr<CObjet3D> _mesh);
-	~VehicleObject();
+	Vehicle();
+	Vehicle(std::unique_ptr<Objet3D> _mesh);
+	~Vehicle();
 
 	void Update(float deltaTime);
 	void Draw();

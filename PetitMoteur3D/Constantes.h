@@ -102,3 +102,29 @@ constexpr float SIZE_X_VEHICLE = 10.0f;
 constexpr float SIZE_Y_VEHICLE = 10.0f;
 constexpr float SIZE_Z_VEHICLE = 10.0f;
 const PxTransform TRANSFORM_VEHICLE(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET + RADIUS_PLANET + 0.0f, INIT_Z_POS_PLANET), PxQuat(PxIdentity));
+
+// Lumière
+constexpr float INIT_X_POS_SUNLIGHT = -1000.0f;
+constexpr float INIT_Y_POS_SUNLIGHT = 1000.0f;
+constexpr float INIT_Z_POS_SUNLIGHT = -1500.0f;
+constexpr float INIT_W_POS_SUNLIGHT = 1.0f;
+
+constexpr float INIT_X_POS_CAM = 0.0f;
+constexpr float INIT_Y_POS_CAM = 3.0f;
+constexpr float INIT_Z_POS_CAM = -5.0f;
+constexpr float INIT_W_POS_CAM = 1.0f;
+
+constexpr float INIT_X_VALUE_AMBIENT = 0.2f;
+constexpr float INIT_Y_VALUE_AMBIENT = 0.2f;
+constexpr float INIT_Z_VALUE_AMBIENT = 0.2f;
+constexpr float INIT_W_VALUE_AMBIENT = 1.0f;
+
+constexpr float INIT_X_VALUE_DIFFUSE = 1.0f;
+constexpr float INIT_Y_VALUE_DIFFUSE = 1.0f;
+constexpr float INIT_Z_VALUE_DIFFUSE = 1.0f;
+constexpr float INIT_W_VALUE_DIFFUSE = 1.0f;
+
+constexpr float INIT_X_VALUE_SPECULAR = 0.6f;
+constexpr float INIT_Y_VALUE_SPECULAR = 0.6f;
+constexpr float INIT_Z_VALUE_SPECULAR = 0.6f;
+constexpr float INIT_W_VALUE_SPECULAR = 1.0f;

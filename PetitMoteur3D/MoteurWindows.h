@@ -1,6 +1,6 @@
 #pragma once
 
-#include "moteur.h"
+#include "Moteur.h"
 #include "Horloge.h"
 #include "DispositifD3D11.h"
 
@@ -9,7 +9,7 @@ namespace PM3D
 {
 	#define MAX_LOADSTRING 100
 
-	class CMoteurWindows final : public CMoteur<CMoteurWindows, CDispositifD3D11>
+	class MoteurWindows final : public Moteur<MoteurWindows, DispositifD3D11>
 	{
 	public:
 		void SetWindowsAppInstance(HINSTANCE hInstance);
@@ -25,7 +25,7 @@ namespace PM3D
 		virtual int64_t GetTimeSpecific() const override;
 		virtual double GetTimeIntervalsInSec(int64_t start,
 			int64_t stop) const override;
-		virtual CDispositifD3D11* CreationDispositifSpecific(const CDS_MODE cdsMode) override;
+		virtual DispositifD3D11* CreationDispositifSpecific(const CDS_MODE cdsMode) override;
 
 		// Fonctions "Callback" -- Doivent être statiques
 		static LRESULT CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);

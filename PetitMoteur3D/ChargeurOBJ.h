@@ -7,7 +7,7 @@ using namespace DirectX;
 namespace PM3D
 {
 
-class CChargeurOBJ : public IChargeur
+class ChargeurOBJ : public IChargeur
 {
 private:
 	class OBJVertexInfo
@@ -48,7 +48,7 @@ private:
 
 public:
 
-	void Chargement(const CParametresChargement& param) override;
+	void Chargement(const ParametresChargement& param) override;
 
 	size_t GetNombreSommets() const override { return tabVertexInfo.size(); }
 	size_t GetNombreIndex() const override { return tabIndex.size(); }

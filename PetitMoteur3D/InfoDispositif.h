@@ -11,13 +11,13 @@ namespace PM3D
 	};
 
 
-	class CInfoDispositif
+	class InfoDispositif
 	{
 	public:
 
-		CInfoDispositif(int NoAdaptateur);
+		InfoDispositif(int NoAdaptateur);
 
-		CInfoDispositif(DXGI_MODE_DESC modeDesc);
+		InfoDispositif(DXGI_MODE_DESC modeDesc);
 
 
 		bool EstValide() const { return valide; }

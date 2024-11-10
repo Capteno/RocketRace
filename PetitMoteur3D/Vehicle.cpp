@@ -2,7 +2,7 @@
 
 #include "Vehicle.h"
 
-#include "PhysicsManager.h"
+#include "PhysXManager.h"
 #include "RenderManager.h"
 #include "TypeObject.h"
 #include "Constantes.h"
@@ -13,42 +13,42 @@ using namespace physx;
 using namespace physx::vehicle2;
 using namespace snippetvehicle2;
 
-VehicleObject::VehicleObject()
+Vehicle::Vehicle()
 {
-	gPhysics = PhysicsManager::GetInstance().GetPhysics();
-	gScene = PhysicsManager::GetInstance().GetScene();
-	gMaterial = PhysicsManager::GetInstance().GetMaterial();
+	gPhysics = PhysXManager::GetInstance().GetPhysics();
+	gScene = PhysXManager::GetInstance().GetScene();
+	gMaterial = PhysXManager::GetInstance().GetMaterial();
 }
 
-VehicleObject::VehicleObject(std::unique_ptr<CObjet3D> _mesh) {
+Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 	SetMesh(std::move(_mesh));
 
-	gPhysics = PhysicsManager::GetInstance().GetPhysics();
-	gScene = PhysicsManager::GetInstance().GetScene();
-	gMaterial = PhysicsManager::GetInstance().GetMaterial();
+	gPhysics = PhysXManager::GetInstance().GetPhysics();
+	gScene = PhysXManager::GetInstance().GetScene();
+	gMaterial = PhysXManager::GetInstance().GetMaterial();
 
 	initMaterialFrictionTable();
 	initVehicle();
 
 	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
-	PhysicsManager::GetInstance().AddDynamicObject(this);
-	PhysicsManager::GetInstance().SetVehicleObject(this);
+	PhysXManager::GetInstance().AddDynamicObject(this);
+	PhysXManager::GetInstance().SetVehicleObject(this);
 	RenderManager::GetInstance().AddMeshObject(this);
 }
 
-VehicleObject::~VehicleObject()
+Vehicle::~Vehicle()
 {
 }
 
-void VehicleObject::Update(float deltaTime)
+void Vehicle::Update(float deltaTime)
 {
 }
 
-void VehicleObject::Draw()
+void Vehicle::Draw()
 {
 }
 
-void VehicleObject::initMaterialFrictionTable()
+void Vehicle::initMaterialFrictionTable()
 {
 	//Each physx material can be mapped to a tire friction value on a per tire basis.
 	//If a material is encountered that is not mapped to a friction value, the friction value used is the specified default value.
@@ -60,7 +60,7 @@ void VehicleObject::initMaterialFrictionTable()
 	gNbPhysXMaterialFrictions = 1;
 }
 
-bool VehicleObject::initVehicle()
+bool Vehicle::initVehicle()
 {
 	//Load the params from json or set directly.
 	if (!readBaseParamsFromJsonFile(gVehicleDataPath, "Base.json", gVehicle.mBaseParams))
@@ -114,12 +114,12 @@ bool VehicleObject::initVehicle()
 	return true;
 }
 
-void VehicleObject::cleanupVehicle()
+void Vehicle::cleanupVehicle()
 {
 	gVehicle.destroy();
 }
 
-void VehicleObject::stepPhysics(float timestep)
+void Vehicle::stepPhysics(float timestep)
 {
 	//Apply the brake, throttle and steer to the command state of the vehicle.
 	/*const Command& command = gCommands[gCommandProgress];
@@ -160,7 +160,7 @@ void VehicleObject::stepPhysics(float timestep)
 	gScene->fetchResults(true);
 }
 
-void VehicleObject::Update() {
+void Vehicle::Update() {
 	transform = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose();
 
 	XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite

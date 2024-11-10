@@ -1,8 +1,8 @@
 ﻿#include "stdafx.h"
-#include "CBlocEffet1.h"
+#include "Bloc.h"
 
 #include "stdafx.h" 
-#include "sommetbloc.h" 
+#include "Sommet.h" 
 #include "MoteurWindows.h" 
 #include "resource.h" 
 #include "util.h" 
@@ -21,7 +21,7 @@ namespace PM3D
 		XMVECTOR vDMat; // la valeur diffuse du matériau 
 	};
 
-	CBlocEffet1::~CBlocEffet1()
+	Bloc::~Bloc()
 	{
 		DXRelacher(pPixelShader);
 		DXRelacher(pConstantBuffer);
@@ -31,13 +31,13 @@ namespace PM3D
 		DXRelacher(pVertexBuffer);
 	}
 
-	// FONCTION : CBloc, constructeur paramétré 
+	// FONCTION : Bloc, constructeur paramétré 
 	// BUT : Constructeur d’une classe de bloc 
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
 	// pDispositif: pointeur sur notre objet dispositif 
-	CBlocEffet1::CBlocEffet1(const float dx, const float dy, const float dz,
-		CDispositifD3D11* pDispositif_)
+	Bloc::Bloc(const float dx, const float dy, const float dz,
+		DispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
 		rotation = 0.0f;
@@ -77,38 +77,38 @@ namespace PM3D
 		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
 		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
 
-		CSommetBloc sommets[24] =
+		Sommet sommets[24] =
 		{
 			// Le devant du bloc 
-			CSommetBloc(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
 			// L’arrière du bloc 
-			CSommetBloc(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
-			CSommetBloc(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
 			// Le dessous du bloc 
-			CSommetBloc(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
 			// Le dessus du bloc 
-			CSommetBloc(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
-			CSommetBloc(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
 			// La face gauche 
-			CSommetBloc(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
+			Sommet(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
 			// La face droite 
-			CSommetBloc(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
-			CSommetBloc(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
-			CSommetBloc(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
-			CSommetBloc(point[2], n5, XMFLOAT2(0.0f, 1.0f))
+			Sommet(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
+			Sommet(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
+			Sommet(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
+			Sommet(point[2], n5, XMFLOAT2(0.0f, 1.0f))
 		};
 
 		uint16_t index_bloc[36] =
@@ -158,7 +158,7 @@ namespace PM3D
 		matWorld = XMMatrixIdentity();
 	}
 
-	void CBlocEffet1::Anime(float tempsEcoule)
+	void Bloc::Anime(float tempsEcoule)
 	{
 		//rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
 
@@ -168,7 +168,7 @@ namespace PM3D
 
 	}
 
-	void CBlocEffet1::Draw()
+	void Bloc::Draw()
 	{
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -177,7 +177,7 @@ namespace PM3D
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		// Source des sommets 
-		const UINT stride = sizeof(CSommetBloc);
+		const UINT stride = sizeof(Sommet);
 		const UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 
@@ -199,14 +199,20 @@ namespace PM3D
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 
-		sp.vLumiere = XMVectorSet(100.0f, 1000.0f, 100.0f, 1.0f);
-		sp.vCamera = XMVectorSet(100.0f, 100.0f, 100.0f, 1.0f);
-		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
+		//sp.vLumiere = XMVectorSet(100.0f, 1000.0f, 100.0f, 1.0f);
+		sp.vLumiere = XMVectorSet(INIT_X_POS_SUNLIGHT, INIT_Y_POS_SUNLIGHT, INIT_Z_POS_SUNLIGHT, INIT_W_POS_SUNLIGHT);
+		//sp.vCamera = XMVectorSet(100.0f, 100.0f, 100.0f, 1.0f);
+		sp.vCamera = XMVectorSet(INIT_X_POS_CAM, INIT_Y_POS_CAM, INIT_Z_POS_CAM, INIT_W_POS_CAM);
+		//sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
+		sp.vAEcl = XMVectorSet(INIT_X_VALUE_AMBIENT, INIT_Y_VALUE_AMBIENT, INIT_Z_VALUE_AMBIENT, INIT_W_VALUE_AMBIENT);
+		//sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+		sp.vDEcl = XMVectorSet(INIT_X_VALUE_DIFFUSE, INIT_Y_VALUE_DIFFUSE, INIT_Z_VALUE_DIFFUSE, INIT_W_VALUE_DIFFUSE);
+
 		//sp.vAMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
 		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		//sp.vDMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
 		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
@@ -228,7 +234,7 @@ namespace PM3D
 		pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
-	void CBlocEffet1::InitEffet()
+	void Bloc::InitEffet()
 	{
 		// Compilation et chargement du vertex shader 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -267,8 +273,8 @@ namespace PM3D
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
 		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+			Sommet::numElements,
 			vsCodePtr,
 			vsCodeLen,
 			&pVertexLayout),
@@ -293,12 +299,12 @@ namespace PM3D
 		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void CBlocEffet1::SetTexture(CTexture* pTexture) 
+	void Bloc::SetTexture(Texture* pTexture) 
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
 	}
 
-	void CBlocEffet1::Move(float x, float y, float z)
+	void Bloc::Move(float x, float y, float z)
 	{
 		matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
 	}

@@ -1,12 +1,11 @@
 #pragma once
 
-#include "CDIManipulateur.h"
+#include "DIManipulateur.h"
 #include "Camera.h"
 #include "VehiculeCamera.h"
 #include "Constantes.h"
 
-class CameraManager
-{
+class CameraManager {
 private:
     CameraManager() = default;
     ~CameraManager() = default;
@@ -41,13 +40,13 @@ public:
     Camera* GetCurrentCamera();
 
     // Gestion des caméras
-    void HandleChangementCamera(CDIManipulateur& inputManager);
-    void HandleDeplacementFreeCamera(CDIManipulateur& inputManager, const double TempsEcoule);
-    void HandleRotationKeyboardFreeCamera(CDIManipulateur& inputManager, const double TempsEcoule);
-    void HandleRotationMouseFreeCamera(CDIManipulateur& inputManager);
-    void HandleDeplacementLevelCamera(CDIManipulateur& inputManager, const double TempsEcoule);
+    void HandleChangementCamera(DIManipulateur& inputManager);
+    void HandleDeplacementFreeCamera(DIManipulateur& inputManager, const double TempsEcoule);
+    void HandleRotationKeyboardFreeCamera(DIManipulateur& inputManager, const double TempsEcoule);
+    void HandleRotationMouseFreeCamera(DIManipulateur& inputManager);
+    void HandleDeplacementLevelCamera(DIManipulateur& inputManager, const double TempsEcoule);
 
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
-    void HandleCameras(CDIManipulateur& inputManager, double tempsEcoule);
+    void HandleCameras(DIManipulateur& inputManager, double tempsEcoule);
 };

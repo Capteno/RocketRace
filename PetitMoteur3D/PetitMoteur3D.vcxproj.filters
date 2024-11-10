@@ -108,10 +108,10 @@
     <ClCompile Include="InfoDispositif.cpp">
       <Filter>Fichiers sources\Dispositif</Filter>
     </ClCompile>
-    <ClCompile Include="CBlocEffet1.cpp">
+    <ClCompile Include="Bloc.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="sommetbloc.cpp">
+    <ClCompile Include="Sommet.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
     <ClCompile Include="Sphere.cpp">
@@ -120,7 +120,7 @@
     <ClCompile Include="Terrain.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="CDIManipulateur.cpp">
+    <ClCompile Include="DIManipulateur.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
     <ClCompile Include="Horloge.cpp">
@@ -129,7 +129,7 @@
     <ClCompile Include="stdafx.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="PhysicsManager.cpp">
+    <ClCompile Include="PhysXManager.cpp">
       <Filter>Fichiers sources\PhysX</Filter>
     </ClCompile>
     <ClCompile Include="Moteur.cpp">
@@ -201,11 +201,11 @@
     <ClCompile Include="Autres\physxintegration\PhysXIntegration.cpp">
       <Filter>Autres\physxintegration</Filter>
     </ClCompile>
-    <ClCompile Include="ObjetMesh.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="ChargeurOBJ.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
+    <ClCompile Include="ObjetMesh.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -230,13 +230,13 @@
     <ClInclude Include="InfoDispositif.h">
       <Filter>Fichiers d%27en-tête\Dispositif</Filter>
     </ClInclude>
-    <ClInclude Include="CBlocEffet1.h">
+    <ClInclude Include="Bloc.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Objet3D.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="sommetbloc.h">
+    <ClInclude Include="Sommet.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Sphere.h">
@@ -257,10 +257,10 @@
     <ClInclude Include="Horloge.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="CDIManipulateur.h">
+    <ClInclude Include="DIManipulateur.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="PhysicsManager.h">
+    <ClInclude Include="PhysXManager.h">
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
     <ClInclude Include="Moteur.h">
@@ -338,14 +338,14 @@
     <ClInclude Include="Autres\physxintegration\PhysXIntegration.h">
       <Filter>Autres\physxintegration</Filter>
     </ClInclude>
-    <ClInclude Include="ObjetMesh.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Chargeur.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
     <ClInclude Include="ChargeurOBJ.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="ObjetMesh.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -20,7 +20,7 @@ namespace PM3D
 		XMVECTOR vDMat; // la valeur diffuse du matériau 
 	};
 
-	CSphere::~CSphere()
+	Sphere::~Sphere()
 	{
 		DXRelacher(pPixelShader);
 		DXRelacher(pConstantBuffer);
@@ -35,7 +35,7 @@ namespace PM3D
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
 	// pDispositif: pointeur sur notre objet dispositif 
-	CSphere::CSphere(CDispositifD3D11* pDispositif_)
+	Sphere::Sphere(DispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
 		LatLines = 20;
@@ -47,7 +47,7 @@ namespace PM3D
 		float sphereYaw = 0.0f;
 		float spherePitch = 0.0f;
 
-		sommets = new CSommetBloc[NumSphereVertices];
+		sommets = new Sommet[NumSphereVertices];
 		index_bloc = new uint32_t[NumSphereFaces * 3];
 
 
@@ -56,7 +56,7 @@ namespace PM3D
 
 		XMVECTOR currVertPos = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
 
-		sommets[0] = CSommetBloc(XMFLOAT3(0.0f, 0.0f, 1.0f), XMFLOAT3(0.0f, 1.0f, 0.0f));
+		sommets[0] = Sommet(XMFLOAT3(0.0f, 0.0f, 1.0f), XMFLOAT3(0.0f, 1.0f, 0.0f));
 
 		for (DWORD i = 0; i < LatLines - 2; ++i)
 		{
@@ -68,11 +68,11 @@ namespace PM3D
 				Rotationy = XMMatrixRotationZ(sphereYaw);
 				currVertPos = XMVector3TransformNormal(XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f), (Rotationx * Rotationy));
 				currVertPos = XMVector3Normalize(currVertPos);
-				sommets[i * LongLines + j + 1] = CSommetBloc(XMFLOAT3(XMVectorGetX(currVertPos), XMVectorGetY(currVertPos), XMVectorGetZ(currVertPos)), XMFLOAT3(1.0f, 1.0f, 1.0f));
+				sommets[i * LongLines + j + 1] = Sommet(XMFLOAT3(XMVectorGetX(currVertPos), XMVectorGetY(currVertPos), XMVectorGetZ(currVertPos)), XMFLOAT3(1.0f, 1.0f, 1.0f));
 			}
 		}
 
-		sommets[NumSphereVertices - 1] = CSommetBloc(XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT3(0.0f, -1.0f, 0.0f));
+		sommets[NumSphereVertices - 1] = Sommet(XMFLOAT3(0.0f, 0.0f, -1.0f), XMFLOAT3(0.0f, -1.0f, 0.0f));
 
 
 		int k = 0;
@@ -133,7 +133,7 @@ namespace PM3D
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = sizeof(CSommetBloc) * NumSphereVertices;
+		bd.ByteWidth = sizeof(Sommet) * NumSphereVertices;
 		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bd.CPUAccessFlags = 0;
 
@@ -160,7 +160,7 @@ namespace PM3D
 		matWorld = XMMatrixMultiply(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET), matWorld);
 	}
 
-	void CSphere::InitShaders()
+	void Sphere::InitShaders()
 	{
 		// Compilation et chargement du vertex shader 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -184,8 +184,8 @@ namespace PM3D
 		// Créer l’organisation des sommets 
 		pVertexLayout = nullptr;
 
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+			Sommet::numElements,
 			pVSBlob->GetBufferPointer(),
 			pVSBlob->GetBufferSize(),
 			&pVertexLayout),
@@ -220,7 +220,7 @@ namespace PM3D
 		pPSBlob->Release(); // On n’a plus besoin du blob 
 	}
 
-	void CSphere::Anime(float tempsEcoule)
+	void Sphere::Anime(float tempsEcoule)
 	{
 		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
 
@@ -230,7 +230,7 @@ namespace PM3D
 		//matWorld = XMMatrixMultiply(XMMatrixScaling(10.0, 10.0, 10.0), matWorld);
 	}
 
-	void CSphere::Draw()
+	void Sphere::Draw()
 	{
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -239,7 +239,7 @@ namespace PM3D
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		// Source des sommets 
-		const UINT stride = sizeof(CSommetBloc);
+		const UINT stride = sizeof(Sommet);
 		const UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 
@@ -262,14 +262,16 @@ namespace PM3D
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 
-		sp.vLumiere = XMVectorSet(-10.0f, 10.0f, -10.0f, 1.0f);
-		sp.vCamera = XMVectorSet(0.0f, 0.0f, -10.0f, 1.0f);
-		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
+		sp.vLumiere = XMVectorSet(INIT_X_POS_SUNLIGHT, INIT_Y_POS_SUNLIGHT, INIT_Z_POS_SUNLIGHT, INIT_W_POS_SUNLIGHT);
+		sp.vCamera	= XMVectorSet(INIT_X_POS_CAM, INIT_Y_POS_CAM, INIT_Z_POS_CAM, INIT_W_POS_CAM);
+		sp.vAEcl	= XMVectorSet(INIT_X_VALUE_AMBIENT, INIT_Y_VALUE_AMBIENT, INIT_Z_VALUE_AMBIENT, INIT_W_VALUE_AMBIENT);
+		sp.vDEcl	= XMVectorSet(INIT_X_VALUE_DIFFUSE, INIT_Y_VALUE_DIFFUSE, INIT_Z_VALUE_DIFFUSE, INIT_W_VALUE_DIFFUSE);
+
 		//sp.vAMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
 		sp.vAMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		//sp.vDMat = XMVectorSet(1.0f, 0.0f, 0.0f, 1.0f);
 		sp.vDMat = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
+
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
@@ -290,7 +292,7 @@ namespace PM3D
 		pImmediateContext->DrawIndexed(sizeof(uint32_t) * NumSphereFaces * 3, 0, 0);
 	}
 
-	void CSphere::InitEffet()
+	void Sphere::InitEffet()
 	{
 		// Compilation et chargement du vertex shader 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -329,8 +331,8 @@ namespace PM3D
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
 		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(CSommetBloc::layout,
-			CSommetBloc::numElements,
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+			Sommet::numElements,
 			vsCodePtr,
 			vsCodeLen,
 			&pVertexLayout),
@@ -355,7 +357,7 @@ namespace PM3D
 		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void CSphere::SetTexture(CTexture* pTexture)
+	void Sphere::SetTexture(Texture* pTexture)
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
 	}

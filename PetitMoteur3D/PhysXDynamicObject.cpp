@@ -1,11 +1,11 @@
 #include "stdafx.h"
 #include "PhysXDynamicObject.h"
-#include "PhysicsManager.h"
+#include "PhysXManager.h"
 
 PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic) {
 	transform.p = _rigidDynamic->getGlobalPose().p;
 	transform.q = _rigidDynamic->getGlobalPose().q;
 	rigidDynamic = _rigidDynamic;
 
-	PhysicsManager::GetInstance().AddDynamicObject(this);
+	PhysXManager::GetInstance().AddDynamicObject(this);
 }

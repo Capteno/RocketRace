@@ -57,7 +57,7 @@ namespace
 namespace PM3D
 {
 
-	void CChargeurOBJ::Chargement(const CParametresChargement& param)
+	void ChargeurOBJ::Chargement(const ParametresChargement& param)
 	{
 		// Les indices de OBJ commencent à 1
 		Position.emplace_back(0.0f, 0.0f, 0.0f);
@@ -82,7 +82,7 @@ namespace PM3D
 		}
 	}
 
-	void CChargeurOBJ::GetMaterial(
+	void ChargeurOBJ::GetMaterial(
 		int _i,
 		std::string& _NomFichierTexture,
 		std::string& _NomMateriau,
@@ -99,7 +99,7 @@ namespace PM3D
 		_Puissance = material[_i].Puissance;
 	}
 
-	bool CChargeurOBJ::LireFichier(const std::string& nomFichier)
+	bool ChargeurOBJ::LireFichier(const std::string& nomFichier)
 	{
 		std::ifstream fichier(nomFichier, std::ifstream::in);
 
@@ -152,7 +152,7 @@ namespace PM3D
 		return true;
 	}
 
-	bool CChargeurOBJ::LireFichierMateriel()
+	bool ChargeurOBJ::LireFichierMateriel()
 	{
 		std::ifstream fichier( OBJMaterialLib, std::ifstream::in);
 
@@ -206,7 +206,7 @@ namespace PM3D
 		return true;
 	}
 
-	void CChargeurOBJ::TraiterLigneOBJ(const std::string& Instr)
+	void ChargeurOBJ::TraiterLigneOBJ(const std::string& Instr)
 	{
 		OBJVertexInfo faceVertex;
 		int nbrSlash = 0;
@@ -387,7 +387,7 @@ namespace PM3D
 		}
 	}
 
-	void CChargeurOBJ::TraiterLigneMAT(const std::string& Instr)
+	void ChargeurOBJ::TraiterLigneMAT(const std::string& Instr)
 	{
 		char leCar;
 		std::istringstream iss(Instr);
@@ -528,7 +528,7 @@ namespace PM3D
 
 	}
 
-	int CChargeurOBJ::TrouverVertex(const OBJVertexInfo& vertex)
+	int ChargeurOBJ::TrouverVertex(const OBJVertexInfo& vertex)
 	{
 		int index = 0;  // Pas trouvé
 		bool trouve = false;

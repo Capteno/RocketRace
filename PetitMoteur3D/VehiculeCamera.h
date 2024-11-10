@@ -7,7 +7,7 @@
 #include "Camera.h"
 #include "Constantes.h"
 
-#include "PhysicsManager.h"
+#include "PhysXManager.h"
 
 using namespace physx;
 

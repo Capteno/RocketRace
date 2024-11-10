@@ -15,10 +15,10 @@ namespace PM3D
 	// qui implantera les aspects "génériques" du dispositif de 
 	// rendu 
 	// 
-	class CDispositif
+	class Dispositif
 	{
 	public:
-		virtual ~CDispositif() = default;
+		virtual ~Dispositif() = default;
 		virtual void Present()
 		{
 			PresentSpecific();

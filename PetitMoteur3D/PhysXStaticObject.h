@@ -2,8 +2,7 @@
 
 #include "PhysXObject.h"
 
-class PhysXStaticObject : public PhysXObject
-{
+class PhysXStaticObject : public PhysXObject {
 protected:
 	PxRigidStatic* rigidStatic;
 

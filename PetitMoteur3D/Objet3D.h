@@ -5,20 +5,19 @@
 using namespace DirectX;
 namespace PM3D
 {
-	class CTexture;
+	class Texture;
 	// Classe : CObjet3D 
 	// 
 	// BUT : Classe de base de tous nos objets 3D 
 	// 
-	class CObjet3D
-	{
+	class Objet3D {
 	protected:
 		XMMATRIX matWorld;
 	public:
-		virtual ~CObjet3D() = default;
+		virtual ~Objet3D() = default;
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw() {};
-		virtual void SetTexture(CTexture* pTexture) {};
+		virtual void SetTexture(Texture* pTexture) {};
 		void UpdateMatWorld(XMMATRIX newMatWorld) {
 			matWorld = newMatWorld;
 		}

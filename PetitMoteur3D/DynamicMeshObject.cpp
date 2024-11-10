@@ -1,13 +1,13 @@
 #include "stdafx.h"
 #include "DynamicMeshObject.h"
 #include "RenderManager.h"
-#include "PhysicsManager.h"
+#include "PhysXManager.h"
 
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
-DynamicMeshObject::DynamicMeshObject(std::unique_ptr<CObjet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
+DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
     RenderManager::GetInstance().AddMeshObject(this);
-    PhysicsManager::GetInstance().AddDynamicObject(this);
+    PhysXManager::GetInstance().AddDynamicObject(this);
 
     transform.p = _rigidDynamic->getGlobalPose().p;
     transform.q = _rigidDynamic->getGlobalPose().q;

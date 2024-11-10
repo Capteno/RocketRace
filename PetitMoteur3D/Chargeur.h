@@ -6,10 +6,9 @@
 using namespace DirectX;
 namespace PM3D
 {
-	class CParametresChargement
-	{
+	class ParametresChargement {
 	public:
-		CParametresChargement()
+		ParametresChargement()
 		{
 			bInverserCulling = false;
 			bMainGauche = false;
@@ -19,11 +18,10 @@ namespace PM3D
 		bool bInverserCulling;
 		bool bMainGauche;
 	};
-	class IChargeur
-	{
+	class IChargeur {
 	public:
 		virtual ~IChargeur() = default;
-		virtual void Chargement(const CParametresChargement& param) = 0;
+		virtual void Chargement(const ParametresChargement& param) = 0;
 		virtual size_t GetNombreSommets() const = 0;
 		virtual size_t GetNombreIndex() const = 0;
 		virtual const void* GetIndexData() const = 0;

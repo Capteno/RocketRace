@@ -6,13 +6,13 @@
 namespace PM3D
 {
 
-HINSTANCE CMoteurWindows::hAppInstance;	// handle Windows de l'instance actuelle de l'application
+HINSTANCE MoteurWindows::hAppInstance;	// handle Windows de l'instance actuelle de l'application
 
 //   FONCTION : SetWindowsAppInstance(HANDLE, int)
 //
 //   BUT : Prend en note le handle de l'instance
 //
-void CMoteurWindows::SetWindowsAppInstance(HINSTANCE hInstance)
+void MoteurWindows::SetWindowsAppInstance(HINSTANCE hInstance)
 {
 	hAppInstance = hInstance; // Stocke le handle d'instance de l'application, plusieurs fonctions spécifiques en auront besoin
 }
@@ -26,7 +26,7 @@ void CMoteurWindows::SetWindowsAppInstance(HINSTANCE hInstance)
 //        Dans cette fonction, nous enregistrons le handle de l'instance dans une variable globale, puis
 //        créons et affichons la fenêtre principale du programme.
 //
-bool CMoteurWindows::InitAppInstance()
+bool MoteurWindows::InitAppInstance()
 {
 	TCHAR szTitle[MAX_LOADSTRING];					// Le texte de la barre de titre
 
@@ -64,7 +64,7 @@ bool CMoteurWindows::InitAppInstance()
 //	  FJ:  Copie-coller de la fonction MyRegisterClass générée automatiquement
 //
 
-ATOM CMoteurWindows::MyRegisterClass(HINSTANCE hInstance)
+ATOM MoteurWindows::MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
@@ -85,7 +85,7 @@ ATOM CMoteurWindows::MyRegisterClass(HINSTANCE hInstance)
 	return RegisterClassEx(&wcex);
 }
 
-int CMoteurWindows::Show()
+int MoteurWindows::Show()
 {
 	ShowWindow(hMainWnd, SW_SHOWNORMAL);
 	UpdateWindow(hMainWnd);
@@ -102,7 +102,7 @@ int CMoteurWindows::Show()
 //		Il s'agit d'une version modifiée spécifiquement pour nos besoins des
 //		éléments de la boucle message de Windows
 //
-bool CMoteurWindows::RunSpecific()
+bool MoteurWindows::RunSpecific()
 {
 	MSG msg;
 	bool bBoucle = true;
@@ -127,7 +127,7 @@ bool CMoteurWindows::RunSpecific()
 	return bBoucle;
 }
 
-int CMoteurWindows::InitialisationsSpecific()
+int MoteurWindows::InitialisationsSpecific()
 {
 	// Initialisations de l'application;
 	InitAppInstance();
@@ -147,7 +147,7 @@ int CMoteurWindows::InitialisationsSpecific()
 //  WM_DESTROY	- génère un message d'arrêt et retourne
 //
 //
-LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	int wmId, wmEvent;
 	PAINTSTRUCT ps;
@@ -184,7 +184,7 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 
 	case WM_SETFOCUS:
 	{
-		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && !pMonMoteur->HasFocus()) {
 			pMonMoteur->inputManager.Acquire();
 			pMonMoteur->SetFocus(true);
@@ -194,7 +194,7 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 	}
 	case WM_KILLFOCUS:
 	{
-		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && pMonMoteur->HasFocus()) {
 			pMonMoteur->SetFocus(false);
 		}
@@ -202,7 +202,7 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 	}
 	case WM_SIZE:
 	{
-		CMoteurWindows* pMonMoteur = &CMoteurWindows::GetInstance();
+		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && pMonMoteur->GetDispositif()) {
 			
 			int width = LOWORD(lParam);
@@ -221,7 +221,7 @@ LRESULT CALLBACK CMoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam,
 }
 
 // Gestionnaire de messages pour la boîte de dialogue À propos de.
-INT_PTR CALLBACK CMoteurWindows::About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+INT_PTR CALLBACK MoteurWindows::About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	UNREFERENCED_PARAMETER(lParam);
 	switch (message)
@@ -246,11 +246,11 @@ INT_PTR CALLBACK CMoteurWindows::About(HWND hDlg, UINT message, WPARAM wParam, L
 // millièmes de seconde 
 // 
 // 
-int64_t CMoteurWindows::GetTimeSpecific() const
+int64_t MoteurWindows::GetTimeSpecific() const
 {
 	return m_Horloge.GetTimeCount();
 }
-double CMoteurWindows::GetTimeIntervalsInSec(int64_t start,
+double MoteurWindows::GetTimeIntervalsInSec(int64_t start,
 	int64_t stop) const
 {
 	return m_Horloge.GetTimeBetweenCounts(start, stop);
@@ -264,13 +264,13 @@ double CMoteurWindows::GetTimeIntervalsInSec(int64_t start,
 // CDS_MODE: CDS_FENETRE application fenêtrée 
 // CDS_PLEIN_ECRAN application plein écran 
 // 
-CDispositifD3D11* CMoteurWindows::CreationDispositifSpecific(const CDS_MODE
+DispositifD3D11* MoteurWindows::CreationDispositifSpecific(const CDS_MODE
 	cdsMode)
 {
-	return new CDispositifD3D11(cdsMode, hMainWnd);
+	return new DispositifD3D11(cdsMode, hMainWnd);
 }
 
-void CMoteurWindows::BeginRenderSceneSpecific()
+void MoteurWindows::BeginRenderSceneSpecific()
 {
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11RenderTargetView* pRenderTargetView = pDispositif->GetRenderTargetView();
@@ -285,7 +285,7 @@ void CMoteurWindows::BeginRenderSceneSpecific()
 
 }
 
-void CMoteurWindows::EndRenderSceneSpecific()
+void MoteurWindows::EndRenderSceneSpecific()
 {
 
 }

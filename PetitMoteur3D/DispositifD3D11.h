@@ -4,12 +4,12 @@
 namespace PM3D
 {
 	// 
-	// Classe CDispositifD3D11 
+	// Classe DispositifD3D11 
 	// 
 	// BUT : Classe permettant d'implanter un dispositif de rendu 
 	// Direct3D 
 	// 
-	class CDispositifD3D11 : public CDispositif
+	class DispositifD3D11 : public Dispositif
 	{
 	private:
 		ID3D11Device* pD3DDevice;
@@ -25,8 +25,8 @@ namespace PM3D
 		void InitDepthBuffer();
 
 	public:
-		CDispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd);
-		~CDispositifD3D11();
+		DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd);
+		~DispositifD3D11();
 
 		//virtual void Present() override;
 		virtual void PresentSpecific() override;

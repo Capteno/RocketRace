@@ -3,19 +3,19 @@
 #include "DispositifD3D11.h" 
 #include "d3dx11effect.h" 
 #include "Texture.h" 
-#include "sommetbloc.h" 
+#include "Sommet.h" 
 
 namespace PM3D
 {
 	// Classe : CBloc 
 	// BUT : Classe de bloc 
-	class CSphere : public CObjet3D
+	class Sphere : public Objet3D
 	{
 	private:
 		void InitShaders();
 		void InitEffet();
 
-		CDispositifD3D11* pDispositif = nullptr;
+		DispositifD3D11* pDispositif = nullptr;
 		ID3D11Buffer* pVertexBuffer = nullptr;
 		ID3D11Buffer* pIndexBuffer = nullptr;
 		ID3D11VertexShader* pVertexShader = nullptr;
@@ -41,20 +41,20 @@ namespace PM3D
 		int NumSphereFaces;
 
 
-		CSommetBloc* sommets;
+		Sommet* sommets;
 		uint32_t* index_bloc;
 
 
 	public:
-		CSphere(CDispositifD3D11* pDispositif_);
+		Sphere(DispositifD3D11* pDispositif_);
 
-		virtual ~CSphere();
+		virtual ~Sphere();
 
 		virtual void Anime(float tempsEcoule);
 
 		void Draw();
 
-		void SetTexture(CTexture* pTexture);
+		void SetTexture(Texture* pTexture);
 	};
 
 }

@@ -9,7 +9,7 @@
 namespace PM3D
 {
 	// Definir l’organisation de notre sommet
-	D3D11_INPUT_ELEMENT_DESC CObjetMesh::CSommetMesh::layout[] =
+	D3D11_INPUT_ELEMENT_DESC ObjetMesh::CSommetMesh::layout[] =
 	{
 	 { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,
 	D3D11_INPUT_PER_VERTEX_DATA, 0 },
@@ -19,10 +19,10 @@ namespace PM3D
 	D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
 
-	UINT CObjetMesh::CSommetMesh::numElements;
+	UINT ObjetMesh::CSommetMesh::numElements;
 
 
-	CObjetMesh::CObjetMesh(const IChargeur& chargeur, CDispositifD3D11* _pDispositif)
+	ObjetMesh::ObjetMesh(const IChargeur& chargeur, DispositifD3D11* _pDispositif)
 		: pDispositif(_pDispositif) // prendre en note le dispositif
 	{
 		// Placer l'objet sur la carte graphique
@@ -33,7 +33,7 @@ namespace PM3D
 		rotation = 0.0f;
 	}
 
-	CObjetMesh::~CObjetMesh()
+	ObjetMesh::~ObjetMesh()
 	{
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pSampleState);
@@ -43,7 +43,7 @@ namespace PM3D
 		DXRelacher(pVertexBuffer);
 	}
 
-	void CObjetMesh::TransfertObjet(const IChargeur& chargeur)
+	void ObjetMesh::TransfertObjet(const IChargeur& chargeur)
 	{
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
 		// 1. SOMMETS a) Créations des sommets dans un tableau temporaire
@@ -132,8 +132,8 @@ namespace PM3D
 			SubsetMaterialIndex.push_back(index);
 		}
 		// 4d) Chargement des textures
-		CGestionnaireDeTextures& TexturesManager =
-			CMoteurWindows::GetInstance().GetTextureManager();
+		GestionnaireDeTextures& TexturesManager =
+			MoteurWindows::GetInstance().GetTextureManager();
 		for (uint32_t i = 0; i < Material.size(); ++i)
 		{
 			if (Material[i].NomFichierTexture.length() > 0)
@@ -147,7 +147,7 @@ namespace PM3D
 	}
 
 
-	void CObjetMesh::InitEffet()
+	void ObjetMesh::InitEffet()
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -203,7 +203,7 @@ namespace PM3D
 			pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void CObjetMesh::Draw()
+	void ObjetMesh::Draw()
 	{
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -225,15 +225,17 @@ namespace PM3D
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 
-		sp.vLumiere = XMVectorSet(-1000.0f, 1000.0f, -1500.0f, 1.0f);
-		sp.vCamera = XMVectorSet(0.0f, 3.0f, -5.0f, 1.0f);
-		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
-		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vSEcl = XMVectorSet(0.6f, 0.6f, 0.6f, 1.0f);
+		sp.vLumiere = XMVectorSet(INIT_X_POS_SUNLIGHT, INIT_Y_POS_SUNLIGHT, INIT_Z_POS_SUNLIGHT, INIT_W_POS_SUNLIGHT);
+		sp.vCamera	= XMVectorSet(INIT_X_POS_CAM, INIT_Y_POS_CAM, INIT_Z_POS_CAM, INIT_W_POS_CAM);
+		sp.vAEcl	= XMVectorSet(INIT_X_VALUE_AMBIENT, INIT_Y_VALUE_AMBIENT, INIT_Z_VALUE_AMBIENT, INIT_W_VALUE_AMBIENT);
+		sp.vDEcl	= XMVectorSet(INIT_X_VALUE_DIFFUSE, INIT_Y_VALUE_DIFFUSE, INIT_Z_VALUE_DIFFUSE, INIT_W_VALUE_DIFFUSE);
+		sp.vSEcl	= XMVectorSet(INIT_X_VALUE_SPECULAR, INIT_Y_VALUE_SPECULAR, INIT_Z_VALUE_SPECULAR, INIT_W_VALUE_SPECULAR);
+		
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
+		
 		// Dessiner les sous-objets non-transparents
 		for (int i = 0; i < NombreSubmesh; ++i)
 		{
@@ -272,7 +274,7 @@ namespace PM3D
 		}
 	}
 
-	void CObjetMesh::Anime(float tempsEcoule)
+	void ObjetMesh::Anime(float tempsEcoule)
 	{
 		rotation = rotation + ((XM_PI * 2.0f) / 10.0f * tempsEcoule);
 

@@ -3,7 +3,7 @@
 using namespace DirectX;
 
 
-class CDIManipulateur
+class DIManipulateur
 {
 	IDirectInput8* pDirectInput;
 	IDirectInputDevice8* pClavier;
@@ -14,9 +14,9 @@ class CDIManipulateur
 	char ancienTamponClavier[256];
 
 public:
-	CDIManipulateur();
+	DIManipulateur();
 	bool Init(HINSTANCE hInstance, HWND hWnd);
-	~CDIManipulateur();
+	~DIManipulateur();
 
 	void StatutClavier() noexcept;
 	void SaisirEtatSouris() noexcept;

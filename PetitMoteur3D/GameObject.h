@@ -14,8 +14,7 @@
 using namespace PM3D;
 using namespace physx;
 
-class GameObject
-{
+class GameObject {
 protected:
 	PxTransform transform;
 	XMMATRIX scale;

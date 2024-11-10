@@ -4,11 +4,11 @@ using namespace DirectX;
 
 namespace PM3D
 {
-	class CSommetBloc
+	class Sommet
 	{
 	public:
-		CSommetBloc() = default;
-		CSommetBloc(XMFLOAT3& position, XMFLOAT3& normal, const
+		Sommet() = default;
+		Sommet(XMFLOAT3& position, XMFLOAT3& normal, const
 			XMFLOAT2& coordTex = XMFLOAT2(0.0f, 0.0f));
 
 		void SetPosition(const XMFLOAT3& position);

@@ -4,15 +4,15 @@
 #include <string>
 namespace PM3D
 {
-	CTexture* const CGestionnaireDeTextures::GetNewTexture(const std::wstring&
-		filename, CDispositifD3D11* pDispositif)
+	Texture* const GestionnaireDeTextures::GetNewTexture(const std::wstring&
+		filename, DispositifD3D11* pDispositif)
 	{
 		// On vérifie si la texture est déjà dans notre liste
-		CTexture* pTexture = GetTexture(filename);
+		Texture* pTexture = GetTexture(filename);
 		// Si non, on la crée
 		if (!pTexture)
 		{
-			auto texture = std::make_unique<CTexture>(filename, pDispositif);
+			auto texture = std::make_unique<Texture>(filename, pDispositif);
 			pTexture = texture.get();
 			// Puis, il est ajouté à la scène
 			ListeTextures.push_back(std::move(texture));
@@ -21,15 +21,15 @@ namespace PM3D
 		return pTexture;
 	}
 
-	CTexture* const CGestionnaireDeTextures::GetNewTexture2(const std::wstring&
-		filename, CDispositifD3D11* pDispositif)
+	Texture* const GestionnaireDeTextures::GetNewTexture2(const std::wstring&
+		filename, DispositifD3D11* pDispositif)
 	{
 		// On vérifie si la texture est déjà dans notre liste
-		CTexture* pTexture = GetTexture(filename);
+		Texture* pTexture = GetTexture(filename);
 		// Si non, on la crée
 		if (!pTexture)
 		{
-			auto texture = std::make_unique<CTexture>(filename, pDispositif, true);
+			auto texture = std::make_unique<Texture>(filename, pDispositif, true);
 			pTexture = texture.get();
 			// Puis, il est ajouté à la scène
 			ListeTextures.push_back(std::move(texture));
@@ -38,10 +38,10 @@ namespace PM3D
 		return pTexture;
 	}
 
-	CTexture* const CGestionnaireDeTextures::GetTexture(const std::wstring&
+	Texture* const GestionnaireDeTextures::GetTexture(const std::wstring&
 		filename)
 	{
-		CTexture* pTexture = nullptr;
+		Texture* pTexture = nullptr;
 		for (auto& texture : ListeTextures)
 		{
 			if (texture->GetFilename() == filename)
