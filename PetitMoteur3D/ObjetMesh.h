@@ -56,7 +56,7 @@ namespace PM3D
 				Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
 				Specular = XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f);
 				transparent = false;
-				Puissance = 0;
+				Puissance = 4;
 				pTextureD3D = NULL;
 				NomFichierTexture = "";
 			}
