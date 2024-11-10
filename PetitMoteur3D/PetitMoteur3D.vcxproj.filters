@@ -201,6 +201,12 @@
     <ClCompile Include="Autres\physxintegration\PhysXIntegration.cpp">
       <Filter>Autres\physxintegration</Filter>
     </ClCompile>
+    <ClCompile Include="ObjetMesh.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="ChargeurOBJ.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -332,6 +338,15 @@
     <ClInclude Include="Autres\physxintegration\PhysXIntegration.h">
       <Filter>Autres\physxintegration</Filter>
     </ClInclude>
+    <ClInclude Include="ObjetMesh.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Chargeur.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ChargeurOBJ.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">
@@ -360,5 +375,6 @@
       <Filter>Fichiers sources\Render\Shaders</Filter>
     </FxCompile>
     <FxCompile Include="MiniPhongSkybox.fx" />
+    <FxCompile Include="MiniPhongOBJ.fx" />
   </ItemGroup>
 </Project>

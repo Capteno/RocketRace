@@ -13,6 +13,9 @@
 #include "CDIManipulateur.h" 
 #include "CameraManager.h"
 
+#include "ObjetMesh.h"
+#include "ChargeurOBJ.h" 
+
 #include "TypeObject.h"
 #include "DynamicMeshObject.h"
 #include "StaticMeshObject.h"
@@ -191,11 +194,6 @@ protected:
 			texturesManager.GetNewTexture(L"water2.dds", pDispositif));
 		listeScene.push_back(std::move(pTerrain));*/
 
-		// =============== Sphere ===============
-		std::unique_ptr<CObjet3D> pSphere = std::make_unique<CSphere>(pDispositif);
-		pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-		//DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
-
 		// ============== PhysX =================
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
 		const float xMur = 750.0f;
@@ -256,7 +254,24 @@ protected:
 			pShapePlanet->release();
 		}
 		PhysicsManager::GetInstance().GetScene()->addActor(*pPlanet);
-		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pSphere), pPlanet);
+
+		CParametresChargement param = CParametresChargement{};
+		//param.NomFichier = ".\\modeles\\jin\\jin.obj";
+		param.NomFichier = ".\\modeles\\boule2.obj";
+		//param.NomFichier = ".\\modeles\\PoliceCar\\Police car.obj";
+		param.NomChemin = "";
+		param.bInverserCulling = true;
+		param.bMainGauche = false;
+
+
+		// Constructeur avec format binaire
+		CChargeurOBJ chargeur;
+		chargeur.Chargement(param);
+
+		//CObjetMesh* pMesh = new CObjetMesh()
+		std::unique_ptr<CObjetMesh> pVoit = std::make_unique<CObjetMesh>(chargeur, pDispositif);
+
+		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pVoit), pPlanet);
 
 		// ================================================================ VEHICULE ============================================================================== //
 

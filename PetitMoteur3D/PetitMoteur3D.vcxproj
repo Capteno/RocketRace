@@ -119,6 +119,8 @@
     <ClCompile Include="CBlocEffet1.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CDIManipulateur.cpp" />
+    <ClCompile Include="ChargeurOBJ.cpp" />
+    <ClCompile Include="ObjetMesh.cpp" />
     <ClCompile Include="DirectXMeshObject.cpp" />
     <ClCompile Include="DynamicMeshObject.cpp" />
     <ClCompile Include="DDSTextureLoader11.cpp" />
@@ -161,6 +163,9 @@
     <ClInclude Include="CBlocEffet1.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CDIManipulateur.h" />
+    <ClInclude Include="Chargeur.h" />
+    <ClInclude Include="ChargeurOBJ.h" />
+    <ClInclude Include="ObjetMesh.h" />
     <ClInclude Include="Constantes.h" />
     <ClInclude Include="DirectXMeshObject.h" />
     <ClInclude Include="DynamicMeshObject.h" />
@@ -206,6 +211,7 @@
   <ItemGroup>
     <FxCompile Include="MiniPhong.fx" />
     <FxCompile Include="MiniPhong2.fx" />
+    <FxCompile Include="MiniPhongOBJ.fx" />
     <FxCompile Include="MiniPhongSkybox.fx" />
     <FxCompile Include="VSMiniPhong.hlsl" />
   </ItemGroup>
