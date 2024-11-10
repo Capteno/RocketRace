@@ -194,7 +194,7 @@ protected:
 		// =============== Sphere ===============
 		std::unique_ptr<CObjet3D> pSphere = std::make_unique<CSphere>(pDispositif);
 		pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-		DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
+		//DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
 
 		// ============== PhysX =================
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
@@ -256,7 +256,7 @@ protected:
 			pShapePlanet->release();
 		}
 		PhysicsManager::GetInstance().GetScene()->addActor(*pPlanet);
-		PhysXStaticObject* pObjectPlanet = new PhysXStaticObject(pPlanet);
+		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pSphere), pPlanet);
 
 		// ================================================================ VEHICULE ============================================================================== //
 

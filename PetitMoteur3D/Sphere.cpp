@@ -157,7 +157,7 @@ namespace PM3D
 
 		InitEffet();
 		matWorld = XMMatrixIdentity();
-		matWorld = XMMatrixMultiply(XMMatrixScaling(10.0, 10.0, 10.0), matWorld);
+		matWorld = XMMatrixMultiply(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET), matWorld);
 	}
 
 	void CSphere::InitShaders()

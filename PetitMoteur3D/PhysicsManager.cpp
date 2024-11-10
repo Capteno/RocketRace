@@ -20,6 +20,10 @@ PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilter
 		return PxFilterFlag::eKILL;
 	}
 
+	if (filterData0.word0 == STypeObject::eCamera || filterData1.word0 == STypeObject::eCamera) {
+		return PxFilterFlag::eKILL;
+	}
+
 	return PxFilterFlag::eDEFAULT;
 }
 

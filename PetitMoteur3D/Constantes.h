@@ -98,7 +98,7 @@ constexpr float		INIT_Y_POS_PLANET = 0.0f;
 constexpr float		INIT_Z_POS_PLANET = 0.0f;
 const PxTransform	TRANSFORM_PLANET(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET, INIT_Z_POS_PLANET));
 constexpr float		RADIUS_PLANET = 500.0f;
-constexpr float		GRAVITY_VALUE = 40.0f;
+constexpr float		GRAVITY_VALUE = 50.0f;
 constexpr int		MASS_GRAVITY_CENTER = 50000;
 constexpr float		SIZE_GRAVITY_CENTER = 10.0f;
 
