@@ -38,12 +38,11 @@ private:
     inline static PxMaterial*               pxMaterial = NULL;
     inline static PxPvd*                    pxPvd = NULL;
 
-    std::vector<PhysXDynamicObject*>	dynamicObjects;
-    std::vector<PhysXStaticObject*>	staticObjects;
+    std::vector<PhysXDynamicObject*>	    dynamicObjects;
+    std::vector<PhysXStaticObject*>	        staticObjects;
 	VehicleObject* vehicleObject;
 
     DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
-    float gravityValue;                 // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
 public:
     static PhysicsManager& GetInstance() {
@@ -65,7 +64,6 @@ public:
     PxMaterial* GetMaterial() { return pxMaterial; }
     PxPvd* GetPvd() { return pxPvd; }
     DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
-    float GetGravityValue() { return gravityValue; }
 
     std::vector<PhysXDynamicObject*> GetDynamicObjects() { return dynamicObjects; }
     void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
@@ -79,5 +77,4 @@ public:
     PxRigidActor* GetCameraToRemove();
 
     void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
-    void SetGravityCenterValue(float _gravityCenterValue) { gravityValue = _gravityCenterValue; }
 };

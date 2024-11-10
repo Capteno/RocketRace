@@ -59,10 +59,10 @@ void VehiculeCamera::Update(ECameraType camType) {
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 
 		// Update Trasnform objet PhysX
-		PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
-		const PxMat33 mat(pxVecDir.cross(viewY), viewY, -pxVecDir);
-		PxTransform transformCamera(pxVecPos, PxQuat(mat));
-		rigidDynamic->setGlobalPose(transformCamera);
+		//PxVec3 viewY = pxVecDir.cross(PxVec3(0, 1, 0));
+		//const PxMat33 mat(pxVecDir.cross(viewY), viewY, -pxVecDir);
+		//PxTransform transformCamera(pxVecPos, PxQuat(mat));
+		//rigidDynamic->setGlobalPose(transformCamera);
 
 		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
 		const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);

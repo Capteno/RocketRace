@@ -5,12 +5,9 @@
 #include "PhysicsManager.h"
 #include "RenderManager.h"
 #include "TypeObject.h"
+#include "Constantes.h"
 
 #include "../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
-
-
-
-
 
 using namespace physx;
 using namespace physx::vehicle2;
@@ -81,11 +78,6 @@ bool VehicleObject::initVehicle()
 		return false;
 	}
 
-	//Apply a start pose to the physx actor and add it to the physx scene.
-	PxTransform pose(PxVec3(0.0f, 120.0f, 0.0f), PxQuat(PxIdentity));
-
-	
-
 	for (PxU32 i = 0; i < gVehicle.mPhysXState.physxActor.rigidBody->getNbShapes(); i++)
 	{
 		PxFilterData vehiculeFilterData;
@@ -96,7 +88,7 @@ bool VehicleObject::initVehicle()
 		shape->release();
 	}
 
-	gVehicle.setUpActor(*gScene, pose, gVehicleName);
+	gVehicle.setUpActor(*gScene, TRANSFORM_VEHICLE, gVehicleName);
 
 	//Set the vehicle in 1st gear.
 	gVehicle.mEngineDriveState.gearboxState.currentGear = gVehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;

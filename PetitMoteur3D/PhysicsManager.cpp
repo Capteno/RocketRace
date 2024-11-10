@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "PhysicsManager.h"
 #include "TypeObject.h"
+#include "Constantes.h"
 
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
@@ -9,6 +10,18 @@
 
 //std::vector<PhysXDynamicObject*> PhysicsManager::dynamicObjects;
 //std::vector<PhysXStaticObject*> PhysicsManager::staticObjects;
+
+PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilterData filterData0,
+									PxFilterObjectAttributes attributes1, PxFilterData filterData1,
+									PxPairFlags& pairFlags, const void* constantBlock, PxU32 constantBlockSize) {
+
+	if (filterData0.word0 == STypeObject::ePlanet && filterData1.word0 == STypeObject::eGravityCenter ||
+		filterData1.word0 == STypeObject::ePlanet && filterData0.word0 == STypeObject::eGravityCenter) {
+		return PxFilterFlag::eKILL;
+	}
+
+	return PxFilterFlag::eDEFAULT;
+}
 
 void PhysicsManager::InitPhysics(bool interactive) {
 
@@ -25,7 +38,7 @@ void PhysicsManager::InitPhysics(bool interactive) {
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
 	sceneDesc.filterShader = PxDefaultSimulationFilterShader;
-	//sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
+	sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
 	//sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
@@ -51,21 +64,12 @@ void PhysicsManager::StepPhysics(bool /*interactive*/) {
 		PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
 		float sqrdist = vec.magnitudeSquared();
 		if (sqrdist > 0) {
-			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * gravityValue;
+			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
 			auto gravityForce = vec.getNormalized() * norm / sqrdist;
-			dynamicObject->GetRigidDynamic()->addForce(gravityForce*2);
+			dynamicObject->GetRigidDynamic()->addForce(gravityForce);
 		}
 		
 	}
-
-	//PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - vehicleObject->GetVehicle()->mPhysXState.physxActor.rigidBody->getGlobalPose().p);
-	//float sqrdist = vec.magnitudeSquared();
-	//if (sqrdist > 0) {
-	//	float norm = massCenter * vehicleObject->GetVehicle()->mPhysXState.physxActor.rigidBody->getMass() * gravityValue;
-	//	//sqrdist = 1;
-	//	auto gravityForce = vec.getNormalized() * norm / sqrdist;
-	//	vehicleObject->GetVehicle()->mPhysXState.physxActor.rigidBody->addForce(gravityForce * 200);
-	//}
 
 	vehicleObject->stepPhysics(1.0f / 60.0f);
 

@@ -77,44 +77,25 @@ public:
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				VehicleObject* pVehicle = PhysicsManager::GetInstance().GetVehicleObject();
 				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE && CameraManager::GetInstance().GetCurrentCameraType() != LEVEL) {
-					if (inputManager.ToucheAppuyee(DIK_SPACE)) {
-						pPhysXVehicule->addForce(PxVec3(0.0f, 0.1f, 0.0f));
-					}
 					if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
-						//pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, 0.5f));
-						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
-						newPose.p += PxVec3(0.0f, 0.0f, 0.005f);
-						pPhysXVehicule->setGlobalPose(newPose);*/
 						pVehicle->SetPressKeyAccel(true);
 					}
 					else {
 						pVehicle->SetPressKeyAccel(false);
 					}
 					if (inputManager.ToucheAppuyee(DIK_S)) {
-						//pPhysXVehicule->addForce(PxVec3(0.0f, 0.0f, -0.5f));
-						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
-						newPose.p += PxVec3(0.0f, 0.0f, -0.005f);
-						pPhysXVehicule->setGlobalPose(newPose);*/
 						pVehicle->SetPressKeyBrake(true);
 					}
 					else {
 						pVehicle->SetPressKeyBrake(false);
 					}
 					if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
-						//pPhysXVehicule->addForce(PxVec3(0.5f, 0.0f, 0.0f));
-						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
-						newPose.p += PxVec3(0.005f, 0.0f, 0.0f);
-						pPhysXVehicule->setGlobalPose(newPose);*/
 						pVehicle->SetPressKeyLeft(true);
 					}
 					else {
 						pVehicle->SetPressKeyLeft(false);
 					}
 					if (inputManager.ToucheAppuyee(DIK_D)) {
-						//pPhysXVehicule->addForce(PxVec3(-0.5f, 0.0f, 0.0f));
-						/*PxTransform newPose = pPhysXVehicule->getGlobalPose();
-						newPose.p += PxVec3(-0.005f, 0.0f, 0.0f);
-						pPhysXVehicule->setGlobalPose(newPose);*/
 						pVehicle->SetPressKeyRight(true);
 					}
 					else {
@@ -200,9 +181,6 @@ protected:
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
 		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
 
-		// =============== CBlocEffet1 ===============
-		//std::unique_ptr<CBlocEffet1> pBloc = std::make_unique<CBlocEffet1>(2.0f, 2.0f, 2.0f, pDispositif);
-		//pBloc->SetTexture(texturesManager.GetNewTexture(L"UneTexture.dds", pDispositif));
 		//listeScene.push_back(std::move(pBloc));
 		
 		// =============== Terrain ===============
@@ -219,28 +197,21 @@ protected:
 		DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
 
 		// ============== PhysX =================
-		const PxTransform transformCentreGravite(PxVec3(0.0f, -50.0f, 0.0f));
 		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
-		const PxTransform transformVehicule(PxVec3(0.0f, 116.0f, 0.0f));
-		const int massCentreGravite = 50000;
-		const float sizeCentreGravite = 10.0f;
 		const float xMur = 750.0f;
 		const float yMur = 10.0f;
 		const float zMur = 750.0f;
-		const float xVehicule = 10.0f;
-		const float yVehicule = 10.0f;
-		const float zVehicule = 10.0f;
 
 		// =========================================================== Centre de gravité ========================================================================= //
 
 		// Création du mesh
-		std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite, pDispositif);
+		std::unique_ptr<CObjet3D> pMeshCentreGravite = std::make_unique<CBlocEffet1>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
 		//pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
 		// Création de l'objet physx
-		PxRigidDynamic* pPhysXGravityCenter = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformCentreGravite);
+		PxRigidDynamic* pPhysXGravityCenter = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(TRANSFORM_PLANET);
 		if (pPhysXGravityCenter) {
-			pPhysXGravityCenter->setMass(massCentreGravite);
-			PxShape* pShapeCentreGravite = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(sizeCentreGravite, sizeCentreGravite, sizeCentreGravite)), *PhysicsManager::GetInstance().GetMaterial());
+			pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
+			PxShape* pShapeCentreGravite = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER)), *PhysicsManager::GetInstance().GetMaterial());
 			if (pShapeCentreGravite) {
 				PxFilterData gravityCenterFilterData;
 				gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
@@ -251,9 +222,7 @@ protected:
 			PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
 		}
 		// Création du DynamicMeshObject
-		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
-		PhysicsManager::GetInstance().SetGravityCenterValue(1.0f);
-		PhysicsManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
+		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);		PhysicsManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
 
 		// ================================================================== Mur ================================================================================ //
 
@@ -271,40 +240,31 @@ protected:
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
-		PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXMur);
+		//PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXMur);
 		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+		//StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+
+		// ================================================================== Planet ================================================================================ //
+
+		PxRigidStatic* pPlanet = PhysicsManager::GetInstance().GetPhysics()->createRigidStatic(TRANSFORM_PLANET);
+		PxShape* pShapePlanet = PhysicsManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_PLANET), * PhysicsManager::GetInstance().GetMaterial());
+		if (pShapePlanet) {
+			PxFilterData planetFilterData;
+			planetFilterData.word0 = STypeObject::ePlanet;
+			pShapePlanet->setSimulationFilterData(planetFilterData);
+			pPlanet->attachShape(*pShapePlanet);
+			pShapePlanet->release();
+		}
+		PhysicsManager::GetInstance().GetScene()->addActor(*pPlanet);
+		PhysXStaticObject* pObjectPlanet = new PhysXStaticObject(pPlanet);
 
 		// ================================================================ VEHICULE ============================================================================== //
 
-		//// Création du mesh
-		//std::unique_ptr<CObjet3D> pMeshVehicule = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
-		//pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		////pMeshVehicule->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
-		//// Création de l'objet physx
-		//pPhysXVehicule = PhysicsManager::GetInstance().GetPhysics()->createRigidDynamic(transformVehicule);
-		//if (pPhysXVehicule) {
-		//	//pPhysXVehicule->setMass(100);
-		//	PxShape* pShapeVehicule = PhysicsManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xVehicule, yVehicule, zVehicule)), *PhysicsManager::GetInstance().GetMaterial());
-		//	if (pShapeVehicule) {
-		//		PxFilterData vehiculeFilterData;
-		//		vehiculeFilterData.word0 = STypeObject::eVehicule;
-		//		pShapeVehicule->setSimulationFilterData(vehiculeFilterData);
-		//		pPhysXVehicule->attachShape(*pShapeVehicule);
-		//		pShapeVehicule->release();
-		//	}
-		//	PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXVehicule);
-		//}
-		// Création du DynamicMeshObject
-		//DynamicMeshObject* pObjectVehicule = new DynamicMeshObject(std::move(pMeshVehicule), pPhysXVehicule);
+		std::unique_ptr<CBlocEffet1> pMeshVehicule = std::make_unique<CBlocEffet1>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
+		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		pMeshVehicule->Move(TRANSFORM_VEHICLE.p.x, TRANSFORM_VEHICLE.p.y, TRANSFORM_VEHICLE.p.z);
 
-
-		// ================================================================ VRAI VEHICULE ============================================================================== //
-		std::unique_ptr<CBlocEffet1> pMeshVehicule2 = std::make_unique<CBlocEffet1>(xVehicule, yVehicule, zVehicule, pDispositif);
-		pMeshVehicule2->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		pMeshVehicule2->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
-
-		VehicleObject* pVehicle = new VehicleObject(std::move(pMeshVehicule2));
+		VehicleObject* pVehicle = new VehicleObject(std::move(pMeshVehicule));
 
 		return true;
 	}
