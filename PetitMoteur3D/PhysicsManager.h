@@ -28,14 +28,15 @@ private:
     PhysicsManager(const PhysicsManager&) = delete;
     PhysicsManager& operator=(const PhysicsManager&) = delete;
 
-    PxDefaultAllocator		pxAllocator;
-    PxDefaultErrorCallback	pxErrorCallback;
-    PxFoundation* pxFoundation = NULL;
-    PxPhysics* pxPhysics = NULL;
-    PxDefaultCpuDispatcher* pxDispatcher = NULL;
-    PxScene* pxScene = NULL;
-    PxMaterial* pxMaterial = NULL;
-    PxPvd* pxPvd = NULL;
+    // Si l'on enlève inline static il y aura un bug lors du clean up
+    inline static PxDefaultAllocator		pxAllocator;
+    inline static PxDefaultErrorCallback	pxErrorCallback;
+    inline static PxFoundation*             pxFoundation = NULL;
+    inline static PxPhysics*                pxPhysics = NULL;
+    inline static PxDefaultCpuDispatcher*   pxDispatcher = NULL;
+    inline static PxScene*                  pxScene = NULL;
+    inline static PxMaterial*               pxMaterial = NULL;
+    inline static PxPvd*                    pxPvd = NULL;
 
     std::vector<PhysXDynamicObject*>	dynamicObjects;
     std::vector<PhysXStaticObject*>	staticObjects;
