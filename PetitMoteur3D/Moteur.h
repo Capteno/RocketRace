@@ -13,6 +13,9 @@
 #include "CDIManipulateur.h" 
 #include "CameraManager.h"
 
+#include "ObjetMesh.h"
+#include "ChargeurOBJ.h" 
+
 #include "TypeObject.h"
 #include "DynamicMeshObject.h"
 #include "StaticMeshObject.h"
@@ -214,9 +217,9 @@ protected:
 		listeScene.push_back(std::move(pTerrain));*/
 
 		// =============== Sphere ===============
-		std::unique_ptr<CObjet3D> pSphere = std::make_unique<CSphere>(pDispositif);
-		pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
-		DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
+		//std::unique_ptr<CObjet3D> pSphere = std::make_unique<CSphere>(pDispositif);
+		//pSphere->SetTexture(texturesManager.GetNewTexture(L"dirt.dds", pDispositif));
+		//DirectXMeshObject* pObjectSphere = new DirectXMeshObject(std::move(pSphere));
 
 		// ============== PhysX =================
 		const PxTransform transformCentreGravite(PxVec3(0.0f, -50.0f, 0.0f));
@@ -305,6 +308,26 @@ protected:
 		pMeshVehicule2->Move(transformVehicule.p.x, transformVehicule.p.y, transformVehicule.p.z);
 
 		VehicleObject* pVehicle = new VehicleObject(std::move(pMeshVehicule2));
+
+		// ================================================================ TEST ============================================================================== //
+
+		CParametresChargement param = CParametresChargement{};
+		//param.NomFichier = ".\\modeles\\jin\\jin.obj";
+		param.NomFichier = ".\\modeles\\boule2.obj";
+		//param.NomFichier = ".\\modeles\\PoliceCar\\Police car.obj";
+		param.NomChemin = "";
+		param.bInverserCulling = false;
+		param.bMainGauche = false;
+
+
+		// Constructeur avec format binaire
+		CChargeurOBJ chargeur;
+		chargeur.Chargement(param);
+
+		//CObjetMesh* pMesh = new CObjetMesh()
+		std::unique_ptr<CObjetMesh> pVoit = std::make_unique<CObjetMesh>(chargeur, pDispositif);
+		// Puis, il est ajouté à la scène
+		DirectXMeshObject* pObjectVoit = new DirectXMeshObject(std::move(pVoit));
 
 		return true;
 	}
