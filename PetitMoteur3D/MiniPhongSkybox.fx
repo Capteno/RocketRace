@@ -15,7 +15,11 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
     
     sortie.worldPos = Pos.xyz;
     sortie.PosCamera = mul(float4(Pos.xyz, 0.0f), viewProj);
-    sortie.PosCamera.z = sortie.PosCamera.w;
+    if (sortie.PosCamera.w != 0.0f)
+        sortie.PosCamera.z = sortie.PosCamera.w;
+    else
+        sortie.PosCamera.w = sortie.PosCamera.z;
+    
 
     return sortie;
 }
