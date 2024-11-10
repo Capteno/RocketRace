@@ -31,7 +31,7 @@ PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilter
 			<< "filterData1.word0 = " << filterData1.word0 << "\n";
 		logFile.close();
 
-		// Collision avec la caméra pour test car avec véhicule ça marche pas
+		// Pour l'instant collision avec caméra pour test car marche pas avec véhicule
 		if (filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eEndCollade ||
 			filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eEndCollade) {
 			PhysXManager::GetInstance().SetReachedEnd(true);
@@ -92,8 +92,14 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 	pVehicleObject->stepPhysics(1.0f / 60.0f);
 
 	if (hasReachedEnd) {
-		pVehicleObject->GetRigidDynamic()->setGlobalPose(TRANSFORM_VEHICLE);
-		// Reste à mettre la vitesse à 0
+		//pVehicleObject->GetRigidDynamic()->setGlobalPose(TRANSFORM_VEHICLE);
+		pVehicleObject->GetVehicle()->destroy();
+
+		pVehicleObject->initMaterialFrictionTable();
+		pVehicleObject->initVehicle();
+
+		PxInitVehicleExtension(*pxFoundation);
+
 		hasReachedEnd = false;
 	}
 

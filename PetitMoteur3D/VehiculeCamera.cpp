@@ -64,9 +64,9 @@ void VehiculeCamera::Update(ECameraType camType) {
 		XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
 		XMVECTOR xmVecDirVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector2().x, rigidDynamic->getGlobalPose().q.getBasisVector2().y, rigidDynamic->getGlobalPose().q.getBasisVector2().z, 0.0f);
 		
-		if		(CameraManager::GetInstance().GetCurrentCameraType() == FIRST_PERSON)	{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_FIRST, 0.0f, 0.0f); }
-		else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON)	{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_THIRD, 0.0f, 0.0f); }
-		else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK)			{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_BACK, 0.0f, 0.0f); }
+		//if		(CameraManager::GetInstance().GetCurrentCameraType() == FIRST_PERSON)	{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_FIRST, 0.0f, 0.0f); }
+		//else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON)	{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_THIRD, 0.0f, 0.0f); }
+		//else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK)			{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_BACK, 0.0f, 0.0f); }
 
 		position = xmVecPosVehicule;
 		direction = XMVector3Normalize(xmVecDirVehicule);

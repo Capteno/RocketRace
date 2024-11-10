@@ -238,9 +238,9 @@ protected:
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+		//PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
+		//// Création du StaticMeshObject
+		//StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
 		// ================================================================== Planet ================================================================================ //
 
