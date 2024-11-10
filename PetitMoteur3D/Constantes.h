@@ -75,11 +75,6 @@ constexpr float Y_DIFF_THIRD = 15.0f;
 constexpr float Z_DIFF_THIRD = -150.0f;
 constexpr float ORIENTATION_THIRD = -0.1f;
 
-constexpr float INIT_UP_X_THIRD = 0.0f;
-constexpr float INIT_UP_Y_THIRD = 1.0f;
-constexpr float INIT_UP_Z_THIRD = 0.0f;
-constexpr float INIT_UP_W_THIRD = 1.0f;
-
 	// Back Person Camera
 constexpr float Y_DIFF_BACK = 15.0f;
 constexpr float Z_DIFF_BACK = 150.0f;
@@ -98,7 +93,7 @@ constexpr float		INIT_Y_POS_PLANET = 0.0f;
 constexpr float		INIT_Z_POS_PLANET = 0.0f;
 const PxTransform	TRANSFORM_PLANET(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET, INIT_Z_POS_PLANET));
 constexpr float		RADIUS_PLANET = 500.0f;
-constexpr float		GRAVITY_VALUE = 50.0f;
+constexpr float		GRAVITY_VALUE = 60.0f;
 constexpr int		MASS_GRAVITY_CENTER = 50000;
 constexpr float		SIZE_GRAVITY_CENTER = 10.0f;
 
@@ -106,4 +101,4 @@ constexpr float		SIZE_GRAVITY_CENTER = 10.0f;
 constexpr float SIZE_X_VEHICLE = 10.0f;
 constexpr float SIZE_Y_VEHICLE = 10.0f;
 constexpr float SIZE_Z_VEHICLE = 10.0f;
-const PxTransform TRANSFORM_VEHICLE(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET + RADIUS_PLANET + 4.0f, INIT_Z_POS_PLANET), PxQuat(PxIdentity));
+const PxTransform TRANSFORM_VEHICLE(PxVec3(INIT_X_POS_PLANET, INIT_Y_POS_PLANET + RADIUS_PLANET + 0.0f, INIT_Z_POS_PLANET), PxQuat(PxIdentity));

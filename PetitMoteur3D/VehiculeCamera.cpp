@@ -3,11 +3,11 @@
 #include "CameraManager.h"
 #include "TypeObject.h"
 
-VehiculeCamera::VehiculeCamera(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
-	Init(up_in, largeur, hauteur, camType, _vehicule);
+VehiculeCamera::VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
+	Init(largeur, hauteur, camType, _vehicule);
 }
 
-void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
+void VehiculeCamera::Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
 	if (_vehicule != nullptr) {
 		vehicule = _vehicule;
 
@@ -16,17 +16,8 @@ void VehiculeCamera::Init(const XMVECTOR& up_in, float largeur, float hauteur, E
 
 		GetPosDirCamera(&pxVecPos, &pxVecDir, camType);
 		InitPhysXCamera(pxVecPos, pxVecDir, camType);
-
-		const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
-		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
-		const XMVECTOR xmVecDirVehicule = XMVectorSet(rigidDynamic->getGlobalPose().q.x, rigidDynamic->getGlobalPose().q.y, -rigidDynamic->getGlobalPose().q.z, rigidDynamic->getGlobalPose().q.w);
-		//const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, pxVecDir.y, -pxVecDir.z, 0.0f);
-
-		position = xmVecPosVehicule;
-		direction = XMVector3Normalize(xmVecDirVehicule);
-		up = XMVector3Normalize(up_in);
-
-		pMatView = XMMatrixLookAtLH(xmVecPosVehicule, xmVecPosVehicule + xmVecDirVehicule, up_in);
+		
+		Update(camType);
 		ChangeSize(largeur, hauteur, camType);
 	}
 }
@@ -70,12 +61,18 @@ void VehiculeCamera::Update(ECameraType camType) {
 
 		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
 		const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
-		//const XMVECTOR xmVecDirVehicule = XMVectorSet(rigidDynamic->getGlobalPose().q.x, rigidDynamic->getGlobalPose().q.y, -rigidDynamic->getGlobalPose().q.z, rigidDynamic->getGlobalPose().q.w);
+		//const XMVECTOR xmVecDirVehicule = XMVectorSet(rigidDynamic->getGlobalPose().q.x, rigidDynamic->getGlobalPose().q.y, -rigidDynamic->getGlobalPose().q.z, 0.0f);
 		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, -pxVecDir.y, -pxVecDir.z, 0.0f);
 
 		position = xmVecPosVehicule;
 		direction = XMVector3Normalize(xmVecDirVehicule);
+		XMVECTOR posCenterPlanet = XMVectorSet(INIT_X_POS_PLANET, INIT_Y_POS_PLANET, INIT_Z_POS_PLANET, 1.0f);
+		XMVECTOR posVehicule = XMVectorSet(vehicule->getGlobalPose().p.x, vehicule->getGlobalPose().p.y, vehicule->getGlobalPose().p.z, 1.0f);
+		up = XMVector3Normalize(posVehicule - posCenterPlanet);
 
+		//if (rigidDynamic->getGlobalPose().p.y < 0.0f) {
+		//	up = -up;
+		//}
 		pMatView = XMMatrixLookAtLH(position, position + direction, up);
 		pMatViewProj = (pMatView) * (pMatProj);
 	}
