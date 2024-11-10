@@ -64,7 +64,7 @@ protected:
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
 
 private:
-	PxRigidDynamic* pPhysXVehicule;
+	// ... //
 
 public:
 	virtual void Run() {

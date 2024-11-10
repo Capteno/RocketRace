@@ -2,6 +2,7 @@
 #include "PhysXManager.h"
 #include "TypeObject.h"
 #include "Constantes.h"
+#include "Vehicle.h"
 
 #include "fstream"
 #include "iostream"
@@ -18,11 +19,6 @@ PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilter
 									PxFilterObjectAttributes attributes1, PxFilterData filterData1,
 									PxPairFlags& pairFlags, const void* constantBlock, PxU32 constantBlockSize) {
 
-	PX_UNUSED(attributes0);
-	PX_UNUSED(attributes1);
-	PX_UNUSED(constantBlock);
-	PX_UNUSED(constantBlockSize);
-
 	if (filterData0.word0 == STypeObject::ePlanet && filterData1.word0 == STypeObject::eGravityCenter ||
 		filterData1.word0 == STypeObject::ePlanet && filterData0.word0 == STypeObject::eGravityCenter) {
 		return PxFilterFlag::eSUPPRESS;
@@ -35,13 +31,10 @@ PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilter
 			<< "filterData1.word0 = " << filterData1.word0 << "\n";
 		logFile.close();
 
-		if (filterData0.word0 == STypeObject::eCamera || filterData1.word0 == STypeObject::eCamera) {
-			return PxFilterFlag::eSUPPRESS;
-		}
-
-		if (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eEndCollade ||
-			filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eEndCollade) {
-			return PxFilterFlag::eSUPPRESS;
+		// Collision avec la caméra pour test car avec véhicule ça marche pas
+		if (filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eEndCollade ||
+			filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eEndCollade) {
+			PhysXManager::GetInstance().SetReachedEnd(true);
 		}
 
 		return PxFilterFlag::eDEFAULT;
@@ -62,7 +55,6 @@ void PhysXManager::InitPhysics(bool interactive) {
 
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
-	sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 	sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
 	//sceneDesc.simulationEventCallback = myCallback;
 	
@@ -80,6 +72,8 @@ void PhysXManager::InitPhysics(bool interactive) {
 }
 
 void PhysXManager::StepPhysics(bool /*interactive*/) {
+
+	// ======================================== SIMULATION GRAVITE ======================================== //
 	const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 	PxActor** buffer = new PxActor * [n];
 	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
@@ -93,10 +87,15 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 			auto gravityForce = vec.getNormalized() * norm / sqrdist;
 			dynamicObject->GetRigidDynamic()->addForce(gravityForce);
 		}
-		
 	}
 
-	vehicleObject->stepPhysics(1.0f / 60.0f);
+	pVehicleObject->stepPhysics(1.0f / 60.0f);
+
+	if (hasReachedEnd) {
+		pVehicleObject->GetRigidDynamic()->setGlobalPose(TRANSFORM_VEHICLE);
+		// Reste à mettre la vitesse à 0
+		hasReachedEnd = false;
+	}
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -106,7 +105,7 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	PxCloseVehicleExtension();
 
 	PX_RELEASE(pxMaterial);
-	PX_RELEASE(pxScene); // Bizarre !!!
+	PX_RELEASE(pxScene);
 	PX_RELEASE(pxDispatcher);
 	PX_RELEASE(pxPhysics);
 	if (pxPvd)
@@ -129,7 +128,7 @@ void PhysXManager::AnimeScene(float tempsEcoule) {
 		meshObject->Update();
 	}
 
-	vehicleObject->Update();
+	pVehicleObject->Update();
 }
 
 PxRigidActor* PhysXManager::GetCameraToRemove() {

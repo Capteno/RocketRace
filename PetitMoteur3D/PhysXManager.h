@@ -39,9 +39,11 @@ private:
 
     std::vector<PhysXDynamicObject*>	    dynamicObjects;
     std::vector<PhysXStaticObject*>	        staticObjects;
-	Vehicle* vehicleObject;
+	Vehicle* pVehicleObject;
 
     DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+
+    bool hasReachedEnd = false;
 
 public:
     static PhysXManager& GetInstance() {
@@ -68,12 +70,14 @@ public:
     void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
     std::vector<PhysXStaticObject*> GetStaticObjects() { return staticObjects; }
     void AddStaticObject(PhysXStaticObject* _staticObjects) { if (_staticObjects != nullptr) staticObjects.push_back(_staticObjects); }
-	Vehicle* GetVehicleObject() { return vehicleObject; }
-	void SetVehicleObject(Vehicle* _vehicleObject) { vehicleObject = _vehicleObject; }
+	Vehicle* GetVehicleObject() { return pVehicleObject; }
+	void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicleObject = _pVehicleObject; }
 
     void AnimeScene(float tempsEcoule);
 
     PxRigidActor* GetCameraToRemove();
 
     void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
+
+    void SetReachedEnd(bool boolean) { hasReachedEnd = boolean; }
 };
