@@ -195,10 +195,10 @@ protected:
 		listeScene.push_back(std::move(pTerrain));*/
 
 		// ============== PhysX =================
-		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 0.0f));
-		const float xMur = 750.0f;
-		const float yMur = 10.0f;
-		const float zMur = 750.0f;
+		const PxTransform transformMur(PxVec3(0.0f, 100.0f, 50.0f));
+		const float xMur = 50.0f;
+		const float yMur = 750.0f;
+		const float zMur = 10.0f;
 
 		// =========================================================== Centre de gravité ========================================================================= //
 
@@ -233,14 +233,14 @@ protected:
 		PxShape* pShapeMur = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeMur) {
 			PxFilterData planetFilterData;
-			planetFilterData.word0 = STypeObject::ePlanet;
+			planetFilterData.word0 = STypeObject::eEndCollade;
 			pShapeMur->setSimulationFilterData(planetFilterData);
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
-		//PhysicsManager::GetInstance().GetScene()->addActor(*pPhysXMur);
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
 		// Création du StaticMeshObject
-		//StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
 		// ================================================================== Planet ================================================================================ //
 

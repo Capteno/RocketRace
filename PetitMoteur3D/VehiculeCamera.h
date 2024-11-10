@@ -27,5 +27,5 @@ public:
 
 	void Update(ECameraType camType);
 
-	void GetPosDirCamera(PxVec3* pxVecPos, PxVec3* pxVecDir, ECameraType camType);
+	void GetPosDirVehicule(PxVec3* pxVecPos, PxVec3* pxVecDir, ECameraType camType);
 };

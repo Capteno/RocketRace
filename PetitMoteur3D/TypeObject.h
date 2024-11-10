@@ -8,5 +8,6 @@ struct STypeObject
 		ePlanet			= 1,	
 		eVehicule		= 2,
 		eCamera			= 3,
+		eEndCollade		= 4
 	};
 };

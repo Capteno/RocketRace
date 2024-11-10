@@ -3,6 +3,9 @@
 #include "TypeObject.h"
 #include "Constantes.h"
 
+#include "fstream"
+#include "iostream"
+
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
@@ -15,16 +18,34 @@ PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilter
 									PxFilterObjectAttributes attributes1, PxFilterData filterData1,
 									PxPairFlags& pairFlags, const void* constantBlock, PxU32 constantBlockSize) {
 
+	PX_UNUSED(attributes0);
+	PX_UNUSED(attributes1);
+	PX_UNUSED(constantBlock);
+	PX_UNUSED(constantBlockSize);
+
 	if (filterData0.word0 == STypeObject::ePlanet && filterData1.word0 == STypeObject::eGravityCenter ||
 		filterData1.word0 == STypeObject::ePlanet && filterData0.word0 == STypeObject::eGravityCenter) {
-		return PxFilterFlag::eKILL;
+		return PxFilterFlag::eSUPPRESS;
 	}
+	else {
 
-	if (filterData0.word0 == STypeObject::eCamera || filterData1.word0 == STypeObject::eCamera) {
-		return PxFilterFlag::eKILL;
+		std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+		logFile << "Collisions detected : "
+			<< "filterData0.word0 = " << filterData0.word0 << " | "
+			<< "filterData1.word0 = " << filterData1.word0 << "\n";
+		logFile.close();
+
+		if (filterData0.word0 == STypeObject::eCamera || filterData1.word0 == STypeObject::eCamera) {
+			return PxFilterFlag::eSUPPRESS;
+		}
+
+		if (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eEndCollade ||
+			filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eEndCollade) {
+			return PxFilterFlag::eSUPPRESS;
+		}
+
+		return PxFilterFlag::eDEFAULT;
 	}
-
-	return PxFilterFlag::eDEFAULT;
 }
 
 void PhysXManager::InitPhysics(bool interactive) {

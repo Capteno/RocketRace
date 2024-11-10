@@ -71,13 +71,13 @@ constexpr float INIT_UP_Z_FIRST = 0.0f;
 constexpr float INIT_UP_W_FIRST = 1.0f;
 
 	// Third Person Camera
-constexpr float Y_DIFF_THIRD = 15.0f;
-constexpr float Z_DIFF_THIRD = -150.0f;
-constexpr float ORIENTATION_THIRD = -0.1f;
+constexpr float Y_DIFF_THIRD = 20.0f;
+constexpr float Z_DIFF_THIRD = -55.0f;
+constexpr float ORIENTATION_THIRD = -0.25f;
 
 	// Back Person Camera
-constexpr float Y_DIFF_BACK = 15.0f;
-constexpr float Z_DIFF_BACK = 150.0f;
+constexpr float Y_DIFF_BACK = 5.0f;
+constexpr float Z_DIFF_BACK = 55.0f;
 constexpr float ORIENTATION_BACK = 0.0f;
 
 constexpr float INIT_UP_X_BACK = 0.0f;
