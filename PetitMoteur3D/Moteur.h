@@ -257,7 +257,7 @@ protected:
 
 		CParametresChargement param = CParametresChargement{};
 		//param.NomFichier = ".\\modeles\\jin\\jin.obj";
-		param.NomFichier = ".\\modeles\\boule2.obj";
+		param.NomFichier = ".\\modeles\\boule4.obj";
 		//param.NomFichier = ".\\modeles\\PoliceCar\\Police car.obj";
 		param.NomChemin = "";
 		param.bInverserCulling = true;
@@ -270,6 +270,7 @@ protected:
 
 		//CObjetMesh* pMesh = new CObjetMesh()
 		std::unique_ptr<CObjetMesh> pVoit = std::make_unique<CObjetMesh>(chargeur, pDispositif);
+		
 
 		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pVoit), pPlanet);
 
