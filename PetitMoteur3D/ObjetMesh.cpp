@@ -225,7 +225,7 @@ namespace PM3D
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 
-		sp.vLumiere = XMVectorSet(-10000.0f, 10000.0f, -15000.0f, 1.0f);
+		sp.vLumiere = XMVectorSet(-1000.0f, 1000.0f, -1500.0f, 1.0f);
 		sp.vCamera = XMVectorSet(0.0f, 3.0f, -5.0f, 1.0f);
 		sp.vAEcl = XMVectorSet(0.2f, 0.2f, 0.2f, 1.0f);
 		sp.vDEcl = XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);

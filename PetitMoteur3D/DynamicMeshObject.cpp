@@ -21,10 +21,9 @@ void DynamicMeshObject::Update() {
     transform = rigidDynamic->getGlobalPose();
 
     XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
-    XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
+    XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, transform.q.w)); // Idem
 
-    XMMATRIX scaleRotation = XMMatrixMultiply(scale, matRotation);
-    XMMATRIX newMatWorld = XMMatrixMultiply(scaleRotation, matTrans);
+    XMMATRIX newMatWorld = XMMatrixMultiply(XMMatrixMultiply(scale, matRotation), matTrans);
 
     mesh->UpdateMatWorld(scale * matRotation * matTrans);
 }

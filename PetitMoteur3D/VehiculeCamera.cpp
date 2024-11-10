@@ -59,15 +59,15 @@ void VehiculeCamera::Update(ECameraType camType) {
 		PxTransform transformCamera(pxVecPos, PxQuat(mat));
 		rigidDynamic->setGlobalPose(transformCamera);
 
-		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
-		const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
-		//const XMVECTOR xmVecDirVehicule = XMVectorSet(rigidDynamic->getGlobalPose().q.x, rigidDynamic->getGlobalPose().q.y, -rigidDynamic->getGlobalPose().q.z, 0.0f);
-		const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, -pxVecDir.y, -pxVecDir.z, 0.0f);
+		const XMVECTOR xmVecPosVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
+		//const XMVECTOR xmVecPosVehicule = XMVectorSet(-pxVecPos.x, pxVecPos.y, pxVecPos.z, 1.0f);
+		const XMVECTOR xmVecDirVehicule = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector2().x, rigidDynamic->getGlobalPose().q.getBasisVector2().y, rigidDynamic->getGlobalPose().q.getBasisVector2().z, 0.0f);
+		//const XMVECTOR xmVecDirVehicule = XMVectorSet(pxVecDir.x, -pxVecDir.y, -pxVecDir.z, 0.0f);
 
 		position = xmVecPosVehicule;
 		direction = XMVector3Normalize(xmVecDirVehicule);
 		XMVECTOR posCenterPlanet = XMVectorSet(INIT_X_POS_PLANET, INIT_Y_POS_PLANET, INIT_Z_POS_PLANET, 1.0f);
-		XMVECTOR posVehicule = XMVectorSet(vehicule->getGlobalPose().p.x, vehicule->getGlobalPose().p.y, vehicule->getGlobalPose().p.z, 1.0f);
+		XMVECTOR posVehicule = XMVectorSet(-vehicule->getGlobalPose().p.x, vehicule->getGlobalPose().p.y, vehicule->getGlobalPose().p.z, 1.0f);
 		up = XMVector3Normalize(posVehicule - posCenterPlanet);
 
 		//if (rigidDynamic->getGlobalPose().p.y < 0.0f) {
