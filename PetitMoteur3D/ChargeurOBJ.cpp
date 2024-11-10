@@ -2,6 +2,9 @@
 #include "ChargeurOBJ.h"
 #include <fstream>
 #include <sstream>
+#include <cerrno>
+#include <cstring> 
+#include <iostream>
 
 namespace
 {
@@ -151,11 +154,14 @@ namespace PM3D
 
 	bool CChargeurOBJ::LireFichierMateriel()
 	{
-		std::ifstream fichier(OBJMaterialLib, std::ifstream::in);
+		std::ifstream fichier( OBJMaterialLib, std::ifstream::in);
 
 		// Partie 1 - Lecture du fichier materiel en tampon
 		if (!fichier.is_open())
 		{
+			std::string error = strerror(errno); // Récupère le message d'erreur
+			std::cerr << "Raison : " << strerror(errno) << std::endl;  // Affiche la raison spécifique
+
 			return false;
 		}
 
@@ -485,13 +491,13 @@ namespace PM3D
 		}
 		break;
 
-		case 'N':     // Nd - Puissance de spécularité
+		case 'N':     // Ns - Puissance de spécularité
 		{
 			leCar = iss.get();
 
-			if (leCar == 'd')
+			if (leCar == 's')
 			{
-				iss >> material[NombreMateriaux].Puissance;
+				iss >> material[NombreMateriaux - 1].Puissance;
 			}
 
 		}
