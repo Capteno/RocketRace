@@ -39,9 +39,11 @@ private:
 
     std::vector<PhysXDynamicObject*>	    dynamicObjects;
     std::vector<PhysXStaticObject*>	        staticObjects;
-	Vehicle* vehicleObject;
 
+	Vehicle* pVehicleObject; // --- A CHANGER DE CLASSE PEUT ETRE
     DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+
+    bool hasReachedEnd = false;
 
 public:
     static PhysXManager& GetInstance() {
@@ -52,28 +54,35 @@ public:
     // Méthodes de gestion de la physique
     void InitPhysics(bool interactive);
     void StepPhysics(bool interactive);
+    void AnimeScene(float tempsEcoule);
     void CleanupPhysics(bool interactive);
 
-    PxDefaultAllocator GetDefaultAllocator() { return pxAllocator; }
-    PxDefaultErrorCallback GeDefaultErrorCallback() { return pxErrorCallback; }
-    PxFoundation* GetFoundation() { return pxFoundation; }
-    PxPhysics* GetPhysics() { return pxPhysics; }
-    PxDefaultCpuDispatcher* GetDefaultCpuDispatcher() { return pxDispatcher; }
-    PxScene* GetScene() { return pxScene; }
-    PxMaterial* GetMaterial() { return pxMaterial; }
-    PxPvd* GetPvd() { return pxPvd; }
+    // Getters objets PhysX
+    PxDefaultAllocator      GetDefaultAllocator()       { return pxAllocator; }
+    PxDefaultErrorCallback  GeDefaultErrorCallback()    { return pxErrorCallback; }
+    PxFoundation*           GetFoundation()             { return pxFoundation; }
+    PxPhysics*              GetPhysics()                { return pxPhysics; }
+    PxDefaultCpuDispatcher* GetDefaultCpuDispatcher()   { return pxDispatcher; }
+    PxScene*                GetScene()                  { return pxScene; }
+    PxMaterial*             GetMaterial()               { return pxMaterial; }
+    PxPvd*                  GetPvd()                    { return pxPvd; }
+
+    // Getters des GameObject PhysX
+    std::vector<PhysXDynamicObject*>    GetDynamicObjects() { return dynamicObjects; }
+    std::vector<PhysXStaticObject*>     GetStaticObjects()  { return staticObjects; }
+
+    void AddDynamicObject(PhysXDynamicObject* _dynamicObjects);
+    void AddStaticObject(PhysXStaticObject* _staticObjects);
+
+    void SimulateGravity();
+    void SimulateEndGame();
+
+    PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
+    void SetReachedEnd(bool boolean) { hasReachedEnd = boolean; }
+
+    // Getters & Setters a potentiellement changer de classe
     DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
-
-    std::vector<PhysXDynamicObject*> GetDynamicObjects() { return dynamicObjects; }
-    void AddDynamicObject(PhysXDynamicObject* _dynamicObjects) { if (_dynamicObjects != nullptr) dynamicObjects.push_back(_dynamicObjects); }
-    std::vector<PhysXStaticObject*> GetStaticObjects() { return staticObjects; }
-    void AddStaticObject(PhysXStaticObject* _staticObjects) { if (_staticObjects != nullptr) staticObjects.push_back(_staticObjects); }
-	Vehicle* GetVehicleObject() { return vehicleObject; }
-	void SetVehicleObject(Vehicle* _vehicleObject) { vehicleObject = _vehicleObject; }
-
-    void AnimeScene(float tempsEcoule);
-
-    PxRigidActor* GetCameraToRemove();
-
+    Vehicle* GetVehicleObject() { return pVehicleObject; }
     void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
+    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicleObject = _pVehicleObject; }
 };

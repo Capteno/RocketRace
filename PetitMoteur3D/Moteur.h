@@ -64,7 +64,7 @@ protected:
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
 
 private:
-	PxRigidDynamic* pPhysXVehicule;
+	// ... //
 
 public:
 	virtual void Run() {
@@ -206,7 +206,7 @@ protected:
 		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
 		//pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
 		// Création de l'objet physx
-		PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(TRANSFORM_PLANET);
+		PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_PLANET);
 		if (pPhysXGravityCenter) {
 			pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
 			PxShape* pShapeCentreGravite = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER)), *PhysXManager::GetInstance().GetMaterial());
@@ -238,13 +238,13 @@ protected:
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+		//PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
+		//// Création du StaticMeshObject
+		//StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
 		// ================================================================== Planet ================================================================================ //
 
-		PxRigidStatic* pPlanet = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(TRANSFORM_PLANET);
+		PxRigidStatic* pPlanet = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_PLANET);
 		PxShape* pShapePlanet = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_PLANET), * PhysXManager::GetInstance().GetMaterial());
 		if (pShapePlanet) {
 			PxFilterData planetFilterData;
@@ -278,7 +278,7 @@ protected:
 
 		std::unique_ptr<Bloc> pMeshVehicule = std::make_unique<Bloc>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
 		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		pMeshVehicule->Move(TRANSFORM_VEHICLE.p.x, TRANSFORM_VEHICLE.p.y, TRANSFORM_VEHICLE.p.z);
+		pMeshVehicule->Move(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z);
 
 		Vehicle* pVehicle = new Vehicle(std::move(pMeshVehicule));
 

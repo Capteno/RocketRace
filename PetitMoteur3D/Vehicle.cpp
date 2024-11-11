@@ -88,7 +88,7 @@ bool Vehicle::initVehicle()
 		shape->release();
 	}
 
-	gVehicle.setUpActor(*gScene, TRANSFORM_VEHICLE, gVehicleName);
+	gVehicle.setUpActor(*gScene, INIT_TRANSFORM_VEHICLE, gVehicleName);
 
 	//Set the vehicle in 1st gear.
 	gVehicle.mEngineDriveState.gearboxState.currentGear = gVehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
