@@ -44,7 +44,11 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SimulateGravity();
 	pVehicleObject->stepPhysics(1.0f / 60.0f);
-	if (needRespawn) { RespawnVehicle(); }
+	if (needRespawn) { RespawnVehicle(); 
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "RESET \n";
+	logFile.close();
+	}
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -116,9 +120,9 @@ void PhysXManager::SimulateGravity() {
 
 void PhysXManager::RespawnVehicle() {
 	pVehicleObject->GetVehicle()->destroy();
-	pVehicleObject->initMaterialFrictionTable();
 	pVehicleObject->initVehicle();
-	PxInitVehicleExtension(*pxFoundation);
+	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
+	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
 	needRespawn = false;
 }
 

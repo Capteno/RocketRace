@@ -195,10 +195,10 @@ protected:
 		listeScene.push_back(std::move(pTerrain));*/
 
 		// ============== PhysX =================
-		const PxTransform transformMur(PxVec3(0.0f, -540.0f, 50.0f));
-		const float xMur = 25.0f;
-		const float yMur = 50.0f;
-		const float zMur = 5.0f;
+		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
+		const float xMur = 15.0f;
+		const float yMur = 25.0f;
+		const float zMur = 3.0f;
 
 		// =========================================================== Centre de gravité ========================================================================= //
 
@@ -226,7 +226,7 @@ protected:
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
-		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/grass.dds", pDispositif));
+		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", pDispositif));
 		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
 		// Création de l'objet physx
 		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
