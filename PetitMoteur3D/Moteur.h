@@ -257,7 +257,7 @@ protected:
 
 		ParametresChargement param = ParametresChargement{};
 		//param.NomFichier = ".\\modeles\\jin\\jin.obj";
-		param.NomFichier = "boule4.obj";
+		param.NomFichier = "boule.obj";
 		//param.NomFichier = ".\\modeles\\PoliceCar\\Police car.obj";
 		param.NomChemin = ".\\modeles\\";
 		param.bInverserCulling = true;

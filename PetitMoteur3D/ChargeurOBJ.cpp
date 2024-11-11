@@ -323,12 +323,15 @@ namespace PM3D
 				size_t pos = sPoly.find(' ');
 				sPoly = sPoly.substr(pos + 1);
 
-				int index = TrouverVertex(faceVertex);
-				if (index == -1)
-				{
-					tabVertexInfo.push_back(faceVertex);
-					index = static_cast<int>(tabVertexInfo.size()) - 1;
-				}
+				//int index = TrouverVertex(faceVertex);
+				//if (index == -1)
+				//{
+				//	tabVertexInfo.push_back(faceVertex);
+				//	index = static_cast<int>(tabVertexInfo.size()) - 1;
+				//}
+
+				tabVertexInfo.push_back(faceVertex);
+				int index = static_cast<int>(tabVertexInfo.size()) - 1;
 
 				tabIndexTemp[i] = index;
 			}
@@ -532,6 +535,11 @@ namespace PM3D
 	{
 		int index = 0;  // Pas trouvé
 		bool trouve = false;
+
+		if (vertex.TextCoordIndex > 650)
+		{
+			int iiiiii = 0;
+		}
 
 		while (index < tabVertexInfo.size() && !trouve)
 		{
