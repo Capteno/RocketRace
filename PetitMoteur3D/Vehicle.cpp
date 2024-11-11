@@ -122,22 +122,16 @@ void Vehicle::cleanupVehicle()
 void Vehicle::stepPhysics(float timestep)
 {
 	//Apply the brake, throttle and steer to the command state of the vehicle.
-	/*const Command& command = gCommands[gCommandProgress];
-	gVehicle.mCommandState.brakes[0] = command.brake;
-	gVehicle.mCommandState.nbBrakes = 1;
-	gVehicle.mCommandState.throttle = command.throttle;
-	gVehicle.mCommandState.steer = command.steer;*/
-	gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
-
-	if (GetPressKeyAccel())
+	if (GetPressKeyAccel()) {
+		gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
 		gVehicle.mCommandState.throttle = 1.0f;
+	}
+	else if (GetPressKeyBrake()) {
+		gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
+		gVehicle.mCommandState.throttle = 1.0f;
+	}
 	else
 		gVehicle.mCommandState.throttle = 0.0f;
-
-	if (GetPressKeyBrake())
-		gVehicle.mCommandState.brakes[0] = 1.0f;
-	else
-		gVehicle.mCommandState.brakes[0] = 0.0f;
 
 	if (GetPressKeyLeft())
 		gVehicle.mCommandState.steer = 1.0f;
