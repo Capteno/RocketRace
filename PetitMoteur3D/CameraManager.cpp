@@ -119,10 +119,10 @@ void CameraManager::HandleRotationKeyboardFreeCamera(DIManipulateur& inputManage
 	if (inputManager.ToucheAppuyee(DIK_RIGHT)) {
 		pFreeCamera->Rotate(TempsEcoule, yawSpeed, 0.0f); // Rotation droite
 	}
-	if (inputManager.ToucheAppuyee(DIK_UP) && XMVectorGetY(pFreeCamera->GetDirection()) < DIRECTION_Y_MAX) {
+	if (inputManager.ToucheAppuyee(DIK_UP) && XMVectorGetY(pFreeCamera->GetDirection()) < DIR_Y_MAX_FREE) {
 		pFreeCamera->Rotate(TempsEcoule, 0.0f, -pitchSpeed); // Rotation haut
 	}
-	if (inputManager.ToucheAppuyee(DIK_DOWN) && XMVectorGetY(pFreeCamera->GetDirection()) > DIRECTION_Y_MIN) {
+	if (inputManager.ToucheAppuyee(DIK_DOWN) && XMVectorGetY(pFreeCamera->GetDirection()) > DIR_Y_MIN_FREE) {
 		pFreeCamera->Rotate(TempsEcoule, 0.0f, pitchSpeed); // Rotation bas
 	}
 }
