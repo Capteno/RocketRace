@@ -3,43 +3,12 @@
 #include "TypeObject.h"
 #include "Constantes.h"
 #include "Vehicle.h"
-
-#include "fstream"
-#include "iostream"
+#include "PlanetFilterShader.h"
 
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
 #include "../physx/snippets/snippetvehicle2common/SnippetVehicleHelpers.h"
-
-//std::vector<PhysXDynamicObject*> PhysicsManager::dynamicObjects;
-//std::vector<PhysXStaticObject*> PhysicsManager::staticObjects;
-
-PxFilterFlags CustomFilterShader(	PxFilterObjectAttributes attributes0, PxFilterData filterData0,
-									PxFilterObjectAttributes attributes1, PxFilterData filterData1,
-									PxPairFlags& pairFlags, const void* constantBlock, PxU32 constantBlockSize) {
-
-	if (filterData0.word0 == STypeObject::ePlanet && filterData1.word0 == STypeObject::eGravityCenter ||
-		filterData1.word0 == STypeObject::ePlanet && filterData0.word0 == STypeObject::eGravityCenter) {
-		return PxFilterFlag::eSUPPRESS;
-	}
-	else {
-
-		std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-		logFile << "Collisions detected : "
-			<< "filterData0.word0 = " << filterData0.word0 << " | "
-			<< "filterData1.word0 = " << filterData1.word0 << "\n";
-		logFile.close();
-
-		// Pour l'instant collision avec caméra pour test car marche pas avec véhicule
-		if (filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eEndCollade ||
-			filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eEndCollade) {
-			PhysXManager::GetInstance().SetReachedEnd(true);
-		}
-
-		return PxFilterFlag::eDEFAULT;
-	}
-}
 
 void PhysXManager::InitPhysics(bool interactive) {
 
@@ -55,7 +24,7 @@ void PhysXManager::InitPhysics(bool interactive) {
 
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
-	sceneDesc.filterShader = CustomFilterShader;//PxDefaultSimulationFilterShader; 
+	sceneDesc.filterShader = PlanetFilterShader;//PxDefaultSimulationFilterShader; 
 	//sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
@@ -73,38 +42,24 @@ void PhysXManager::InitPhysics(bool interactive) {
 
 void PhysXManager::StepPhysics(bool /*interactive*/) {
 
-	// ======================================== SIMULATION GRAVITE ======================================== //
-	const int n = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
-	PxActor** buffer = new PxActor * [n];
-	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, n);
-
-	float massCenter = gravityCenter->GetRigidDynamic()->getMass();
-	for (auto dynamicObject : dynamicObjects) {
-		PxVec3 vec = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
-		float sqrdist = vec.magnitudeSquared();
-		if (sqrdist > 0) {
-			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
-			auto gravityForce = vec.getNormalized() * norm / sqrdist;
-			dynamicObject->GetRigidDynamic()->addForce(gravityForce);
-		}
-	}
-
+	SimulateGravity();
 	pVehicleObject->stepPhysics(1.0f / 60.0f);
-
-	if (hasReachedEnd) {
-		//pVehicleObject->GetRigidDynamic()->setGlobalPose(TRANSFORM_VEHICLE);
-		pVehicleObject->GetVehicle()->destroy();
-
-		pVehicleObject->initMaterialFrictionTable();
-		pVehicleObject->initVehicle();
-
-		PxInitVehicleExtension(*pxFoundation);
-
-		hasReachedEnd = false;
-	}
+	SimulateEndGame();
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
+}
+
+void PhysXManager::AnimeScene(float tempsEcoule) {
+	for (auto& meshObject : dynamicObjects) {
+		meshObject->Update();
+	}
+
+	for (auto& meshObject : staticObjects) {
+		meshObject->Update();
+	}
+
+	pVehicleObject->Update();
 }
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
@@ -125,16 +80,44 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	printf("RocketRace done.\n");
 }
 
-void PhysXManager::AnimeScene(float tempsEcoule) {
-	for (auto& meshObject : dynamicObjects) {
-		meshObject->Update();
+void PhysXManager::AddDynamicObject(PhysXDynamicObject* _dynamicObjects) {
+	if (_dynamicObjects != nullptr) {
+		dynamicObjects.push_back(_dynamicObjects);
 	}
+}
 
-	for (auto& meshObject : staticObjects) {
-		meshObject->Update();
+void PhysXManager::AddStaticObject(PhysXStaticObject* _staticObjects) {
+	if (_staticObjects != nullptr) {
+		staticObjects.push_back(_staticObjects);
 	}
+}
 
-	pVehicleObject->Update();
+void PhysXManager::SimulateGravity() {
+	const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
+	PxActor** buffer = new PxActor * [nbActors];
+	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
+	float massCenter = gravityCenter->GetRigidDynamic()->getMass();
+
+	for (auto& dynamicObject : dynamicObjects) {
+		PxVec3 vecOriginToObject = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
+		float distance = vecOriginToObject.magnitudeSquared();
+
+		if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
+			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
+			auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
+			dynamicObject->GetRigidDynamic()->addForce(gravityForce);
+		}
+	}
+}
+
+void PhysXManager::SimulateEndGame() {
+	if (hasReachedEnd) {
+		pVehicleObject->GetVehicle()->destroy();
+		pVehicleObject->initMaterialFrictionTable();
+		pVehicleObject->initVehicle();
+		PxInitVehicleExtension(*pxFoundation);
+		hasReachedEnd = false;
+	}
 }
 
 PxRigidActor* PhysXManager::GetCameraToRemove() {

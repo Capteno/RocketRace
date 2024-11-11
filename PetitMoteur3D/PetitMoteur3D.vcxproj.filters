@@ -347,6 +347,9 @@
     <ClInclude Include="ObjetMesh.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
+    <ClInclude Include="PlanetFilterShader.h">
+      <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">

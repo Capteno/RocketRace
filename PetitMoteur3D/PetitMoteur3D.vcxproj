@@ -184,6 +184,7 @@
     <ClInclude Include="PhysXDynamicObject.h" />
     <ClInclude Include="PhysXObject.h" />
     <ClInclude Include="PhysXStaticObject.h" />
+    <ClInclude Include="PlanetFilterShader.h" />
     <ClInclude Include="RenderManager.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Skybox.h" />
