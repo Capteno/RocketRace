@@ -2,6 +2,7 @@
 
 #include "PxPhysicsAPI.h"
 using namespace physx;
+using namespace DirectX;
 
 
 // ====================================================================== MOTEUR ====================================================================== //
@@ -50,25 +51,25 @@ constexpr float DIR_Y_MIN_FREE	= -1.0f;									//
 																			//
 constexpr float Y_DIFF_LEVEL		= 300.0f;								//
 constexpr float Z_DIFF_LEVEL		= 0.0f;									//
-constexpr float ORIENTATION_LEVEL	= -1.0f;								//
+constexpr float ORIENTATION_LEVEL	= 0.0f * XM_PI/2;						//
 																			//
 // =========================== FIRST PERSON CAM =========================== //
 																			//
 constexpr float Y_DIFF_FIRST		= 0.0f;									//
 constexpr float Z_DIFF_FIRST		= 15.0f;								//
-constexpr float ORIENTATION_FIRST	= 0.0f;									//
+constexpr float ORIENTATION_FIRST	= 0.0f * XM_PI / 2;						//
 																			//
 // =========================== THIRD PERSON CAM =========================== //
 																			//
-constexpr float Y_DIFF_THIRD		= 15.0f;								//
-constexpr float Z_DIFF_THIRD		= -75.0f;								//
-constexpr float ORIENTATION_THIRD	= -0.25f;								//
+constexpr float Y_DIFF_THIRD		= 55.0f;								//
+constexpr float Z_DIFF_THIRD		= -65.0f;								//
+constexpr float ORIENTATION_THIRD	= -0.35f * XM_PI / 2;					//
 																			//
 // ============================ BACK PERSON CAM =========================== //
 																			//
-constexpr float Y_DIFF_BACK			= 5.0f;									//
-constexpr float Z_DIFF_BACK			= 55.0f;								//
-constexpr float ORIENTATION_BACK	= 0.0f;									//
+constexpr float Y_DIFF_BACK			= 55.0f;								//
+constexpr float Z_DIFF_BACK			= 65.0f;								//
+constexpr float ORIENTATION_BACK	= -0.35f * XM_PI / 2;					//
 																			//
 // ======================================================================== //
 
