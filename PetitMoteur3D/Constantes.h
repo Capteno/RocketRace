@@ -48,20 +48,9 @@ constexpr float DIR_Y_MIN_FREE	= -1.0f;									//
 																			//
 // ============================== LEVEL CAM =============================== //
 																			//
-constexpr float INIT_POS_X_LEVEL	= 0.0f;									//
-constexpr float INIT_POS_Y_LEVEL	= 500.0f;								//
-constexpr float INIT_POS_Z_LEVEL	= 0.0f;									//
-constexpr float INIT_POS_W_LEVEL	= 1.0f;									//
-																			//
-constexpr float INIT_DIR_X_LEVEL	= 0.0f;									//
-constexpr float INIT_DIR_Y_LEVEL	= -1.0f;								//
-constexpr float INIT_DIR_Z_LEVEL	= 0.0f;									//
-constexpr float INIT_DIR_W_LEVEL	= 0.0f;									//
-																			//
-constexpr float INIT_UP_X_LEVEL		= 0.0f;									//
-constexpr float INIT_UP_Y_LEVEL		= 0.0f;									//
-constexpr float INIT_UP_Z_LEVEL		= 1.0f;									//
-constexpr float INIT_UP_W_LEVEL		= 0.0f;									//
+constexpr float Y_DIFF_LEVEL		= 300.0f;								//
+constexpr float Z_DIFF_LEVEL		= 0.0f;									//
+constexpr float ORIENTATION_LEVEL	= -1.0f;								//
 																			//
 // =========================== FIRST PERSON CAM =========================== //
 																			//
