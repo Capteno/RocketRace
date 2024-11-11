@@ -161,7 +161,7 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 		// Pour l’effet
 		ID3DBlob* pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"MiniPhongOBJ.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongOBJ.fx", 0, 0, 0,
 			"fx_5_0", 0, 0, &pFXBlob, 0),
 			DXE_ERREURCREATION_FX);
 		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob -> GetBufferSize(), 0, pD3DDevice, &pEffet);

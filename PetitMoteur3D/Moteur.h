@@ -10,16 +10,16 @@
 #include "GestionnaireDeTextures.h" 
 #include "Camera.h" 
 #include "VehiculeCamera.h" 
-#include "DIManipulateur.h" 
 #include "CameraManager.h"
 
-#include "ObjetMesh.h"
+#include "DIManipulateur.h" 
+
 #include "ChargeurOBJ.h" 
 
 #include "TypeObject.h"
+#include "ObjetMesh.h"
 #include "DynamicMeshObject.h"
 #include "StaticMeshObject.h"
-#include "StaticObject.h"
 #include "DirectXMeshObject.h"
 #include "Vehicle.h"
 
@@ -181,7 +181,7 @@ protected:
 	bool InitObjets() {
 		// =============== Skybox ===============
 		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
+		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
 		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
 
 		//listeScene.push_back(std::move(pBloc));
@@ -226,7 +226,7 @@ protected:
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
-		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif));
+		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/grass.dds", pDispositif));
 		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
 		// Création de l'objet physx
 		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
@@ -277,7 +277,7 @@ protected:
 		// ================================================================ VEHICULE ============================================================================== //
 
 		std::unique_ptr<Bloc> pMeshVehicule = std::make_unique<Bloc>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
-		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"water2.dds", pDispositif));
+		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"Textures/water2.dds", pDispositif));
 		pMeshVehicule->Move(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z);
 
 		Vehicle* pVehicle = new Vehicle(std::move(pMeshVehicule));
@@ -306,13 +306,12 @@ protected:
 	}
 
 	virtual void Cleanup() {
-		
-		//listeScene.clear(); // Détruire les objets 
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;
 			pDispositif = nullptr;
 		}
+
 		PhysXManager::GetInstance().CleanupPhysics(true);
 	}
 
@@ -323,7 +322,5 @@ protected:
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
 
-private:
-	// ... //
 };
 } // namespace PM3D

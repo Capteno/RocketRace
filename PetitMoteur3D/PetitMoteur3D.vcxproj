@@ -200,21 +200,18 @@
     <ClInclude Include="VehiculeCamera.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="PSMiniPhong.hlsl" />
     <None Include="PetitMoteur3D.ico" />
     <None Include="small.ico" />
     <None Include="ReadMe.txt" />
-    <None Include="VS1.vhl" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PetitMoteur3D.rc" />
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="MiniPhong.fx" />
-    <FxCompile Include="MiniPhong2.fx" />
-    <FxCompile Include="MiniPhongOBJ.fx" />
-    <FxCompile Include="MiniPhongSkybox.fx" />
-    <FxCompile Include="VSMiniPhong.hlsl" />
+    <FxCompile Include="Shaders\MiniPhong.fx" />
+    <FxCompile Include="Shaders\MiniPhong2.fx" />
+    <FxCompile Include="Shaders\MiniPhongOBJ.fx" />
+    <FxCompile Include="Shaders\MiniPhongSkybox.fx" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

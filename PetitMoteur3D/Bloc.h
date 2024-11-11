@@ -12,7 +12,6 @@ namespace PM3D
 	// BUT : Classe de bloc 
 	class Bloc : public Objet3D {
 	private:
-		void InitShaders();
 		void InitEffet();
 		DispositifD3D11* pDispositif = nullptr;
 		ID3D11Buffer* pVertexBuffer = nullptr;

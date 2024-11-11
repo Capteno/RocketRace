@@ -1,15 +1,11 @@
 #include "stdafx.h"
 #include "Camera.h"
 
-Camera::Camera(	const XMVECTOR& position_in,
-				const XMVECTOR& direction_in,
-				const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType) {
-	Init(position_in, direction_in, up_in, largeur, hauteur, camType);
-}
-
 void Camera::Init(	const XMVECTOR& position_in,
 					const XMVECTOR& direction_in,
-					const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType) {
+					const XMVECTOR& up_in, float largeur, float hauteur, ECameraType _camType) {
+
+	camType = _camType;
 
 	position = position_in;
 	direction = XMVector3Normalize(direction_in);
@@ -18,7 +14,7 @@ void Camera::Init(	const XMVECTOR& position_in,
 	// Définir les matrices de vue et de projection
 	pMatView = XMMatrixLookAtLH(position_in, direction_in, up_in);
 
-	ChangeSize(largeur, hauteur, camType);
+	ChangeSize(largeur, hauteur);
 
 }
 
@@ -45,13 +41,13 @@ void Camera::Rotate(float deltaTime, float yaw, float pitch) {
 
 }
 
-void Camera::ChangeSize(float width, float height, ECameraType camType) {
+void Camera::ChangeSize(float width, float height) {
 	if (!XMScalarNearEqual(height, 0.0f, 0.00001f * 2.0f)) {
 		champDeVision = XM_PI / 4 * height / 1080;
 
 		ratioDAspect = width / height;
 
-		if (true) {
+		if (camType != LEVEL) {
 			pMatProj = XMMatrixPerspectiveFovLH(
 				champDeVision,
 				ratioDAspect,
@@ -63,11 +59,6 @@ void Camera::ChangeSize(float width, float height, ECameraType camType) {
 			float halfHeight = height / RATIO_HEIGHT;
 			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE);
 		}
-
-
-		// Calcul de VP à l’avance 
-		pMatViewProj = pMatView * pMatProj;
-
 	}
 
 	Update();

@@ -160,66 +160,6 @@ namespace PM3D
 		matWorld = XMMatrixMultiply(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET), matWorld);
 	}
 
-	void Sphere::InitShaders()
-	{
-		// Compilation et chargement du vertex shader 
-		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
-		ID3DBlob* pVSBlob = nullptr;
-
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.vhl",
-			NULL, NULL,
-			"MiniPhongVS",
-			"vs_5_0",
-			D3DCOMPILE_ENABLE_STRICTNESS,
-			0,
-			&pVSBlob,
-			NULL), DXE_FICHIER_VS);
-
-		DXEssayer(pD3DDevice->CreateVertexShader(pVSBlob->GetBufferPointer(),
-			pVSBlob->GetBufferSize(),
-			nullptr,
-			&pVertexShader),
-			0);
-
-		// Créer l’organisation des sommets 
-		pVertexLayout = nullptr;
-
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
-			Sommet::numElements,
-			pVSBlob->GetBufferPointer(),
-			pVSBlob->GetBufferSize(),
-			&pVertexLayout),
-			0);
-		pVSBlob->Release(); // On n’a plus besoin du blob
-
-		// Création d’un tampon pour les constantes du VS 
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer);
-
-		// Compilation et chargement du pixel shader 
-		ID3DBlob* pPSBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.phl",
-			NULL, NULL,
-			"MiniPhongPS",
-			"ps_5_0",
-			D3DCOMPILE_ENABLE_STRICTNESS,
-			0,
-			&pPSBlob,
-			NULL), DXE_FICHIER_PS);
-
-		DXEssayer(pD3DDevice->CreatePixelShader(pPSBlob->GetBufferPointer(),
-			pPSBlob->GetBufferSize(),
-			nullptr,
-			&pPixelShader),
-			0);
-		pPSBlob->Release(); // On n’a plus besoin du blob 
-	}
-
 	void Sphere::Anime(float tempsEcoule)
 	{
 		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
@@ -308,7 +248,7 @@ namespace PM3D
 		// Pour l’effet 
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhong.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			0);

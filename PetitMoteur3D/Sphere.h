@@ -12,7 +12,6 @@ namespace PM3D
 	class Sphere : public Objet3D
 	{
 	private:
-		void InitShaders();
 		void InitEffet();
 
 		DispositifD3D11* pDispositif = nullptr;

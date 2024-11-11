@@ -123,7 +123,7 @@ namespace PM3D
 		// Pour l’effet
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhong2.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhong2.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			DXE_ERREURCREATION_FX);
@@ -266,58 +266,6 @@ namespace PM3D
 		DXRelacher(pVertexBuffer);
 	}
 
-	void Terrain::InitShaders()
-	{
-		// Compilation et chargement du vertex shader
-		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
-
-		ID3DBlob* pVSBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.vhl",
-			nullptr, nullptr,
-			"MiniPhongVS",
-			"vs_5_0",
-			D3DCOMPILE_ENABLE_STRICTNESS,
-			0,
-			&pVSBlob, nullptr), DXE_FICHIER_VS);
-		DXEssayer(pD3DDevice->CreateVertexShader(pVSBlob->GetBufferPointer(),
-			pVSBlob->GetBufferSize(),
-			nullptr,
-			&pVertexShader),
-			DXE_CREATION_VS);
-		// Créer l’organisation des sommets
-		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
-			Sommet::numElements,
-			pVSBlob->GetBufferPointer(),
-			pVSBlob->GetBufferSize(),
-			&pVertexLayout),
-			DXE_CREATIONLAYOUT);
-		pVSBlob->Release(); // On n’a plus besoin du blob
-		// Création d’un tampon pour les constantes du VS
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer);
-		// Compilation et chargement du pixel shader
-		ID3DBlob* pPSBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.phl",
-			nullptr, nullptr,
-			"MiniPhongPS",
-			"ps_5_0",
-			D3DCOMPILE_ENABLE_STRICTNESS,
-			0,
-			&pPSBlob,
-			nullptr), DXE_FICHIER_PS);
-		DXEssayer(pD3DDevice->CreatePixelShader(pPSBlob->GetBufferPointer(),
-			pPSBlob->GetBufferSize(),
-			nullptr,
-			&pPixelShader),
-			DXE_CREATION_PS);
-		pPSBlob->Release(); // On n’a plus besoin du blob
-	}
 	void Terrain::SetTexture(Texture* pTexture, Texture* pTexture_2, Texture* pTexture_3)
 	{
 		pTextureD3D = pTexture->GetD3DTexture();

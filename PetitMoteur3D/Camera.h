@@ -23,14 +23,13 @@ protected:
 	XMMATRIX pMatProj;
 	XMMATRIX pMatViewProj;
 
+	ECameraType camType;
+
 	float champDeVision = XM_PI / 4; // 45 degrés 
 	float ratioDAspect = 1920 / 1080;
 
 public :
 	Camera() = default;
-	Camera(const XMVECTOR& position_in,
-			const XMVECTOR& direction_in,
-			const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType);
 
 	void Init(const XMVECTOR& position_in,
 			const XMVECTOR& direction_in,
@@ -40,13 +39,19 @@ public :
 	void SetDirection(const XMVECTOR& direction_in) { direction = direction_in; }
 	void SetUp(const XMVECTOR& up_in) { up = up_in; }
 	void Rotate(float deltaTime, float yaw, float pitch);
+
 	XMVECTOR& GetPosition() { return position; }
 	XMVECTOR& GetDirection() { return direction; }
 	XMVECTOR& GetUp() { return up; }
+
 	XMMATRIX& GetMatView() { return pMatView; }
 	XMMATRIX& GetMatProj() { return pMatProj; }
 	XMMATRIX& GetMatViewProj() { return pMatViewProj; }
 
+	ECameraType GetType() { return camType; }
+
 	virtual void Update();
-	void ChangeSize(float width, float height, ECameraType camType);
+	void ChangeSize(float width, float height);
+
+
 };

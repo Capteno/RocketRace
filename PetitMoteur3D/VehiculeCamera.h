@@ -17,15 +17,16 @@ private:
 	PxRigidBody* vehicule;
 
 public:
-	VehiculeCamera() = default;																																		 
+	VehiculeCamera() = default;
 	VehiculeCamera(const XMVECTOR& position_in, const XMVECTOR& direction_in, const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType) = delete;
 	void Init(const XMVECTOR& position_in, const XMVECTOR& direction_in, const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType) = delete;
 
 	VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
 	void Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
-	void InitPhysXCamera(PxTransform transformCamera, ECameraType camType);
 
-	void Update(ECameraType camType);
+	void InitPhysXCamera();
 
-	void GetPosDirVehicule(PxTransform* transformCamera, ECameraType camType);
+	void Update();
+
+	PxTransform GetTransformCamera();
 };

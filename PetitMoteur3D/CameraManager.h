@@ -13,15 +13,20 @@ private:
     CameraManager(const CameraManager&) = delete;
     CameraManager& operator=(const CameraManager&) = delete;
 
-    bool isVKeyPreviouslyPressed = false;
-    ECameraType lastCamera  = THIRD_PERSON;
+    float 		   width = 1920;
+    float 		   height = 1080;
 
     Camera*         pFreeCamera = new Camera();                 // Camera de debug
     VehiculeCamera* pLevelCamera = new VehiculeCamera();        // Caméra vue de dessus
     VehiculeCamera* pFirstPersonCamera = new VehiculeCamera();  // First Person Camera
     VehiculeCamera* pThirdPersonCamera = new VehiculeCamera();  // Third Person Camera
     VehiculeCamera* pBackCamera = new VehiculeCamera();         // Camera regardant derrière le véhicule
+
+    bool isVKeyPreviouslyPressed = false;
     ECameraType     currentTypeCamera = THIRD_PERSON;
+    ECameraType lastCamera = THIRD_PERSON;
+	Camera*         pCurrentCamera = pThirdPersonCamera;
+	Camera*         pLastCamera = pThirdPersonCamera;
 
 public:
     // Accès à l'instance Singleton
@@ -37,7 +42,10 @@ public:
     VehiculeCamera* GetThirdPersonCamera() { return pThirdPersonCamera; }
     VehiculeCamera* GetBackCamera() { return pBackCamera; }
     ECameraType GetCurrentCameraType() { return currentTypeCamera; }
-    Camera* GetCurrentCamera();
+	Camera* GetCurrentCamera() { return pCurrentCamera; }
+
+    float GetWidth() { return width; }
+    float GetHeight() { return height; }
 
     // Gestion des caméras
     void HandleChangementCamera(DIManipulateur& inputManager);
@@ -48,4 +56,7 @@ public:
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
     void HandleCameras(DIManipulateur& inputManager, double tempsEcoule);
+
+    void ChangeSize();
+	void ChangeSize(float width, float height);
 };

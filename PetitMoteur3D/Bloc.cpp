@@ -250,7 +250,7 @@ namespace PM3D
 			// Pour l’effet 
 			ID3DBlob * pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"MiniPhong.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhong.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			0);

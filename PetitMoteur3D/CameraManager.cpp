@@ -2,53 +2,46 @@
 #include "CameraManager.h"
 #include "TypeObject.h"
 
-Camera* CameraManager::GetCurrentCamera() {
-	switch (currentTypeCamera) {
-	case FREE:
-		return pFreeCamera;
-	case LEVEL:
-		return pLevelCamera;
-	case FIRST_PERSON:
-		return pFirstPersonCamera;
-	case THIRD_PERSON:
-		return pThirdPersonCamera;
-	case BACK:
-		return pBackCamera;
-	default:
-		return nullptr; // Peut etre à changer
-	}
-}
-
 void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 
 	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
 
 	if (inputManager.ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
 		currentTypeCamera = LEVEL;
+		pCurrentCamera = pLevelCamera;
+
 		if(pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-		PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetLevelCamera()->GetRigidDynamic());
+
+		PhysXManager::GetInstance().GetScene()->addActor(*pLevelCamera->GetRigidDynamic());
 	}
 	else if (inputManager.ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
 		currentTypeCamera = FREE;
+		pCurrentCamera = pFreeCamera;
+
 		if (pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
 	else if (inputManager.ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
 		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 			currentTypeCamera = FIRST_PERSON;
-			PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+			pCurrentCamera = pFirstPersonCamera;
+			PhysXManager::GetInstance().GetScene()->addActor(*pFirstPersonCamera->GetRigidDynamic());
 		}
 		else { // Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
-				PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+				if (pCameraToRemove != nullptr)
+					PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+
 				if (currentTypeCamera == FIRST_PERSON) {
 					currentTypeCamera = THIRD_PERSON;
-					PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
+					pCurrentCamera = pThirdPersonCamera;
+					PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
 				}
 				else {
 					currentTypeCamera = FIRST_PERSON;
-					PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
+					pCurrentCamera = pFirstPersonCamera;
+					PhysXManager::GetInstance().GetScene()->addActor(*pFirstPersonCamera->GetRigidDynamic());
 				}
 				isVKeyPreviouslyPressed = true;
 			}
@@ -61,18 +54,21 @@ void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 	if (inputManager.ToucheAppuyee(DIK_B) && (currentTypeCamera == FIRST_PERSON || currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
 		lastCamera = currentTypeCamera;
 		currentTypeCamera = BACK;
-		PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-		PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetBackCamera()->GetRigidDynamic());
+		pLastCamera = pCurrentCamera;
+		pCurrentCamera = pBackCamera;
+
+		if (pCameraToRemove != nullptr)
+			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+		PhysXManager::GetInstance().GetScene()->addActor(*pBackCamera->GetRigidDynamic());
 	}
-	if (inputManager.ToucheRelachee(DIK_B)) {
+
+	if (inputManager.ToucheRelachee(DIK_B) && currentTypeCamera == BACK) {
 		currentTypeCamera = lastCamera;
-		PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-		if (currentTypeCamera == FIRST_PERSON) {
-			PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetFirstPersonCamera()->GetRigidDynamic());
-		}
-		else {
-			PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetThirdPersonCamera()->GetRigidDynamic());
-		}
+		pCurrentCamera = pLastCamera;
+
+		if (pCameraToRemove != nullptr)
+			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+		PhysXManager::GetInstance().GetScene()->addActor(*static_cast<VehiculeCamera*>(pCurrentCamera)->GetRigidDynamic());
 	}
 }
 
@@ -136,18 +132,25 @@ void CameraManager::HandleRotationMouseFreeCamera(DIManipulateur& inputManager) 
 
 		const float sensitivity = XM_PI * 0.5f / 180.0f;
 
+		XMVECTOR direction = pFreeCamera->GetDirection();
+
 		// Rotation autour de l'axe Y (gauche-droite)
 		XMVECTOR rotationAxisY = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 		XMVECTOR quaternionY = XMQuaternionRotationAxis(rotationAxisY, sensitivity * dx);
-		pFreeCamera->SetDirection(XMVector3Rotate(pFreeCamera->GetDirection(), quaternionY));
+		direction = (XMVector3Rotate(direction, quaternionY));
 
 		// Rotation autour de l'axe X (haut-bas) avec la normale
-		XMVECTOR viewY = XMVector3Cross(pFreeCamera->GetDirection(), XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+		XMVECTOR viewY = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 		XMVECTOR quaternionX = XMQuaternionRotationAxis(-viewY, sensitivity * dy);
-		pFreeCamera->SetDirection(XMVector3Rotate(pFreeCamera->GetDirection(), quaternionX));
+		direction = (XMVector3Rotate(direction, quaternionX));
 
-		// Normaliser la direction pour éviter les erreurs numériques
-		pFreeCamera->SetDirection(XMVector3Normalize(pFreeCamera->GetDirection()));
+		direction = XMVector3Normalize(direction);
+
+		if (XMVectorGetY(direction) < DIR_Y_MAX_FREE && XMVectorGetY(direction) > DIR_Y_MIN_FREE) {
+
+			// Normaliser la direction pour éviter les erreurs numériques
+			pFreeCamera->SetDirection(direction);
+		}
 	}
 }
 
@@ -172,16 +175,21 @@ void CameraManager::HandleCameras(DIManipulateur& inputManager, double tempsEcou
 		HandleRotationMouseFreeCamera(inputManager);
 		pFreeCamera->Update();
 	}
-	else if (currentTypeCamera == THIRD_PERSON) {
-		pThirdPersonCamera->Update(THIRD_PERSON);
+	else {
+		pCurrentCamera->Update();
 	}
-	else if (currentTypeCamera == FIRST_PERSON) {
-		pFirstPersonCamera->Update(FIRST_PERSON);
-	}
-	else if (currentTypeCamera == BACK) {
-		pBackCamera->Update(BACK);
-	}
-	else if (currentTypeCamera == LEVEL) {
-		pLevelCamera->Update(LEVEL);
-	}
+}
+
+void CameraManager::ChangeSize() {
+	pFreeCamera->ChangeSize(width, height);
+	pLevelCamera->ChangeSize(width, height);
+	pFirstPersonCamera->ChangeSize(width, height);
+	pThirdPersonCamera->ChangeSize(width, height);
+	pBackCamera->ChangeSize(width, height);
+}
+
+void CameraManager::ChangeSize(float _width, float _height) {
+	width = _width;
+	height = _height;
+	ChangeSize();
 }

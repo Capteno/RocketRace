@@ -63,6 +63,10 @@ void PhysXManager::AnimeScene(float tempsEcoule) {
 }
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
+
+	staticObjects.clear();
+	dynamicObjects.clear();
+
 	PxCloseVehicleExtension();
 
 	PX_RELEASE(pxMaterial);
