@@ -43,7 +43,7 @@ private:
 	Vehicle* pVehicleObject; // --- A CHANGER DE CLASSE PEUT ETRE
     DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
-    bool hasReachedEnd = false;
+    bool needRespawn = false;
 
 public:
     static PhysXManager& GetInstance() {
@@ -75,10 +75,10 @@ public:
     void AddStaticObject(PhysXStaticObject* _staticObjects);
 
     void SimulateGravity();
-    void SimulateEndGame();
+    void RespawnVehicle();
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
-    void SetReachedEnd(bool boolean) { hasReachedEnd = boolean; }
+    void NeedRespawn() { needRespawn = true; }
 
     // Getters & Setters a potentiellement changer de classe
     DynamicMeshObject* GetGravityCenter() { return gravityCenter; }

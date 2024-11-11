@@ -44,7 +44,7 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SimulateGravity();
 	pVehicleObject->stepPhysics(1.0f / 60.0f);
-	SimulateEndGame();
+	if (needRespawn) { RespawnVehicle(); }
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -114,14 +114,12 @@ void PhysXManager::SimulateGravity() {
 	}
 }
 
-void PhysXManager::SimulateEndGame() {
-	if (hasReachedEnd) {
-		pVehicleObject->GetVehicle()->destroy();
-		pVehicleObject->initMaterialFrictionTable();
-		pVehicleObject->initVehicle();
-		PxInitVehicleExtension(*pxFoundation);
-		hasReachedEnd = false;
-	}
+void PhysXManager::RespawnVehicle() {
+	pVehicleObject->GetVehicle()->destroy();
+	pVehicleObject->initMaterialFrictionTable();
+	pVehicleObject->initVehicle();
+	PxInitVehicleExtension(*pxFoundation);
+	needRespawn = false;
 }
 
 PxRigidActor* PhysXManager::GetCameraToRemove() {

@@ -84,6 +84,9 @@ bool Vehicle::initVehicle()
 		vehiculeFilterData.word0 = STypeObject::eVehicule;
 		PxShape* shape = NULL;
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
+		shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
+		shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
+		shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
 		shape->setSimulationFilterData(vehiculeFilterData);
 		shape->release();
 	}
