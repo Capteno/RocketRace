@@ -23,9 +23,9 @@ public:
 
 	VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
 	void Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
-	void InitPhysXCamera(PxVec3 pxVecPos, PxVec3 pxVecDir, ECameraType camType);
+	void InitPhysXCamera(PxTransform transformCamera, ECameraType camType);
 
 	void Update(ECameraType camType);
 
-	void GetPosDirVehicule(PxVec3* pxVecPos, PxVec3* pxVecDir, ECameraType camType);
+	void GetPosDirVehicule(PxTransform* transformCamera, ECameraType camType);
 };

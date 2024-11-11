@@ -39,20 +39,9 @@ constexpr float INIT_UP_Z_FREE = 0.0f;
 constexpr float INIT_UP_W_FREE = 1.0f;
 
 	// Level Cam
-constexpr float INIT_POS_X_LEVEL = 0.0f;
-constexpr float INIT_POS_Y_LEVEL = 500.0f;
-constexpr float INIT_POS_Z_LEVEL = 0.0f;
-constexpr float INIT_POS_W_LEVEL = 1.0f;
-
-constexpr float INIT_DIR_X_LEVEL = 0.0f;
-constexpr float INIT_DIR_Y_LEVEL = -1.0f;
-constexpr float INIT_DIR_Z_LEVEL = 0.0f;
-constexpr float INIT_DIR_W_LEVEL = 0.0f;
-
-constexpr float INIT_UP_X_LEVEL = 0.0f;
-constexpr float INIT_UP_Y_LEVEL = 0.0f;
-constexpr float INIT_UP_Z_LEVEL = 1.0f;
-constexpr float INIT_UP_W_LEVEL = 0.0f;
+constexpr float Y_DIFF_LEVEL = 300.0f;
+constexpr float Z_DIFF_LEVEL = 0.0f;
+constexpr float ORIENTATION_LEVEL = -1.0f;
 
 // Véhicule Camera
 
@@ -65,25 +54,15 @@ constexpr float Y_DIFF_FIRST = 0.0f;
 constexpr float Z_DIFF_FIRST = 15.0f;
 constexpr float ORIENTATION_FIRST = 0.0f;
 
-constexpr float INIT_UP_X_FIRST = 0.0f;
-constexpr float INIT_UP_Y_FIRST = 1.0f;
-constexpr float INIT_UP_Z_FIRST = 0.0f;
-constexpr float INIT_UP_W_FIRST = 1.0f;
-
 	// Third Person Camera
 constexpr float Y_DIFF_THIRD = 20.0f;
-constexpr float Z_DIFF_THIRD = -55.0f;
+constexpr float Z_DIFF_THIRD = -75.0f;
 constexpr float ORIENTATION_THIRD = -0.25f;
 
 	// Back Person Camera
 constexpr float Y_DIFF_BACK = 5.0f;
 constexpr float Z_DIFF_BACK = 55.0f;
 constexpr float ORIENTATION_BACK = 0.0f;
-
-constexpr float INIT_UP_X_BACK = 0.0f;
-constexpr float INIT_UP_Y_BACK = 1.0f;
-constexpr float INIT_UP_Z_BACK = 0.0f;
-constexpr float INIT_UP_W_BACK = 1.0f;
 
 // PhysX
 

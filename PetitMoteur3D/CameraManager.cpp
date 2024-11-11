@@ -27,6 +27,7 @@ void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 		currentTypeCamera = LEVEL;
 		if(pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+		PhysXManager::GetInstance().GetScene()->addActor(*CameraManager::GetLevelCamera()->GetRigidDynamic());
 	}
 	else if (inputManager.ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
 		currentTypeCamera = FREE;
@@ -150,37 +151,13 @@ void CameraManager::HandleRotationMouseFreeCamera(DIManipulateur& inputManager) 
 	}
 }
 
-void CameraManager::HandleDeplacementLevelCamera(DIManipulateur& inputManager, const double TempsEcoule) {
-	XMVECTOR position = pLevelCamera->GetPosition();
-	const float speed = SPEED * TempsEcoule;
-
-	// Déplacement uniquement sur les axes X et Z (plan horizontal)
-	if (inputManager.ToucheAppuyee(DIK_D)) {
-		position += XMVectorSet(speed, 0.0f, 0.0f, 0.0f); // Droite
-	}
-	if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
-		position -= XMVectorSet(speed, 0.0f, 0.0f, 0.0f); // Gauche
-	}
-	if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
-		position += XMVectorSet(0.0f, 0.0f, speed, 0.0f); // Avant
-	}
-	if (inputManager.ToucheAppuyee(DIK_S)) {
-		position -= XMVectorSet(0.0f, 0.0f, speed, 0.0f); // Arrière
-	}
-
-	pLevelCamera->SetPosition(position);
-}
-
 void CameraManager::InitCameras(float width, float height, PxRigidBody* pPhysXVehicule) {
 	
 	pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 						XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
 						XMVectorSet(INIT_UP_X_FREE, INIT_UP_Y_FREE, INIT_UP_Z_FREE, INIT_UP_W_FREE), width, height, FREE);
 
-	pLevelCamera->Init(	XMVectorSet(INIT_POS_X_LEVEL, INIT_POS_Y_LEVEL, INIT_POS_Z_LEVEL, INIT_POS_W_LEVEL),
-						XMVectorSet(INIT_DIR_X_LEVEL, INIT_DIR_Y_LEVEL, INIT_DIR_Z_LEVEL, INIT_DIR_W_LEVEL),
-						XMVectorSet(INIT_UP_X_LEVEL, INIT_UP_Y_LEVEL, INIT_UP_Z_LEVEL, INIT_UP_W_LEVEL), width, height, LEVEL);
-
+	pLevelCamera->Init(width, height, LEVEL, pPhysXVehicule);
 	pFirstPersonCamera->Init(width, height, FIRST_PERSON, pPhysXVehicule);
 	pThirdPersonCamera->Init(width, height, THIRD_PERSON, pPhysXVehicule);
 	pBackCamera->Init(width, height, BACK, pPhysXVehicule);
@@ -205,7 +182,6 @@ void CameraManager::HandleCameras(DIManipulateur& inputManager, double tempsEcou
 		pBackCamera->Update(BACK);
 	}
 	else if (currentTypeCamera == LEVEL) {
-		HandleDeplacementLevelCamera(inputManager, tempsEcoule);
-		pLevelCamera->Update();
+		pLevelCamera->Update(LEVEL);
 	}
 }

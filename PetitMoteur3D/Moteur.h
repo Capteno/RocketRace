@@ -79,7 +79,7 @@ public:
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
-				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE && CameraManager::GetInstance().GetCurrentCameraType() != LEVEL) {
+				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
 					if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
 						pVehicle->SetPressKeyAccel(true);
 					}

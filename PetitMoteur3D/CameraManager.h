@@ -17,7 +17,7 @@ private:
     ECameraType lastCamera  = THIRD_PERSON;
 
     Camera*         pFreeCamera = new Camera();                 // Camera de debug
-    Camera*         pLevelCamera = new Camera();                // Caméra vue de dessus
+    VehiculeCamera* pLevelCamera = new VehiculeCamera();        // Caméra vue de dessus
     VehiculeCamera* pFirstPersonCamera = new VehiculeCamera();  // First Person Camera
     VehiculeCamera* pThirdPersonCamera = new VehiculeCamera();  // Third Person Camera
     VehiculeCamera* pBackCamera = new VehiculeCamera();         // Camera regardant derrière le véhicule
@@ -32,7 +32,7 @@ public:
 
     // Méthodes d'accès aux caméras
     Camera* GetFreeCamera() { return pFreeCamera; }
-    Camera* GetLevelCamera() { return pLevelCamera; }
+    VehiculeCamera* GetLevelCamera() { return pLevelCamera; }
     VehiculeCamera* GetFirstPersonCamera() { return pFirstPersonCamera; }
     VehiculeCamera* GetThirdPersonCamera() { return pThirdPersonCamera; }
     VehiculeCamera* GetBackCamera() { return pBackCamera; }
@@ -44,7 +44,6 @@ public:
     void HandleDeplacementFreeCamera(DIManipulateur& inputManager, const double TempsEcoule);
     void HandleRotationKeyboardFreeCamera(DIManipulateur& inputManager, const double TempsEcoule);
     void HandleRotationMouseFreeCamera(DIManipulateur& inputManager);
-    void HandleDeplacementLevelCamera(DIManipulateur& inputManager, const double TempsEcoule);
 
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);

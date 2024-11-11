@@ -51,7 +51,7 @@ void Camera::ChangeSize(float width, float height, ECameraType camType) {
 
 		ratioDAspect = width / height;
 
-		if (camType != LEVEL) {
+		if (true) {
 			pMatProj = XMMatrixPerspectiveFovLH(
 				champDeVision,
 				ratioDAspect,
