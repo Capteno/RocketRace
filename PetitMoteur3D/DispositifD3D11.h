@@ -28,6 +28,8 @@ namespace PM3D
 		DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd);
 		~DispositifD3D11();
 
+		void Relacher();
+
 		//virtual void Present() override;
 		virtual void PresentSpecific() override;
 

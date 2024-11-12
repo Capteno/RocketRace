@@ -85,15 +85,16 @@ namespace PM3D
 				(LPVOID*)&pBackBuffer),
 			DXE_ERREUROBTENTIONBUFFER);
 
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pBackBuffer,
+		DXEssayer(pD3DDevice->CreateRenderTargetView(
+				pBackBuffer,
 				NULL,
 				&pRenderTargetView),
-			DXE_ERREURCREATIONRENDERTARGET);
+				DXE_ERREURCREATIONRENDERTARGET);
 		pBackBuffer->Release();
 
 		InitDepthBuffer();
-		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
 		D3D11_VIEWPORT vp;
@@ -137,6 +138,22 @@ namespace PM3D
 		DXRelacher(pDepthStencilView);
 		DXRelacher(pDepthTexture);
 		DXRelacher(mSolidCullBackRS);
+	}
+
+	void DispositifD3D11::Relacher()
+	{
+		/*if (pImmediateContext)
+		{
+			pImmediateContext->ClearState();
+		}*/
+		//DXRelacher(pRenderTargetView);
+		//DXRelacher(pImmediateContext);
+		//DXRelacher(pSwapChain);
+		//DXRelacher(pD3DDevice);
+
+		//DXRelacher(pDepthStencilView);
+		//DXRelacher(pDepthTexture);
+		//DXRelacher(mSolidCullBackRS);
 	}
 
 	void DispositifD3D11::PresentSpecific() {
