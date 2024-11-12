@@ -36,8 +36,7 @@
 #include <fstream>
 #include <vector>
 #include <memory>
-
-
+#include <chrono>
 
 namespace PM3D
 {
@@ -58,6 +57,8 @@ template <class T, class TClasseDispositif> class Moteur : public CSingleton<T>
 {
 public:
 	// ... //
+	std::chrono::high_resolution_clock::time_point start_time;
+	bool running = false;
 
 protected: 
 	int64_t TempsSuivant = 0;							//
@@ -70,9 +71,34 @@ protected:
 
 private:
 	// ... //
-	float test = 100.0f;
 
 public:
+
+	void startChrono() {
+		start_time = std::chrono::high_resolution_clock::now();
+		running = true;
+	}
+
+	double stop() {
+		if (running) {
+			auto end_time = std::chrono::high_resolution_clock::now();
+			std::chrono::duration<double> duration = end_time - start_time;
+			running = false;
+			return duration.count();
+		}
+		return 0.0;  // Si le chrono n'a pas été démarré, retourner 0
+	}
+
+	double elapsed() {
+		if (running) {
+
+			auto current_time = std::chrono::high_resolution_clock::now();
+			std::chrono::duration<double> duration = current_time - start_time;
+			return duration.count();
+		}
+		return 0.0;
+	}
+
 	virtual void Run() {
 		bool bBoucle = true;
 
@@ -132,6 +158,8 @@ public:
 		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
 		ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
 
+		startChrono();
+
 		return 0;
 	}
 
@@ -160,16 +188,25 @@ public:
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 
-			// Début du frame ImGui
+			////ImGui::ShowDemoWindow();
+
+			Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
+
 			ImGui_ImplDX11_NewFrame();
 			ImGui_ImplWin32_NewFrame();
 			ImGui::NewFrame();
+			ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
+			ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
+			ImGui::SetNextWindowSize(ImVec2(1000,1000));
 
-			//ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
-			//ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
+			ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+			ImGui::Text("%.1f km/h", abs(pVehicle->GetCurrentSpeed()));
 
-			ImGui::ShowDemoWindow();
+			double elapsedTime = elapsed(); // Récupérer le temps écoulé
+			ImGui::Text("Elapsed Time : %.1f sec", elapsedTime);
 
+			// Fin de la fenêtre
+			ImGui::End();
 			ImGui::Render();
 			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 		}

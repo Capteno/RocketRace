@@ -38,6 +38,7 @@ public:
 	void SetPressKeyLeft(bool value) { pressKeyLeft = value; }
 	void SetPressKeyRight(bool value) { pressKeyRight = value; }
 
+	float GetCurrentSpeed();
 
 	void Update();
 

@@ -162,6 +162,12 @@ void Vehicle::stepPhysics(float timestep)
 	gScene->fetchResults(true);
 }
 
+float Vehicle::GetCurrentSpeed() {
+	const PxVec3 linVel = gVehicle.mPhysXState.physxActor.rigidBody->getLinearVelocity();
+	const PxVec3 forwardDir = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose().q.getBasisVector2();
+	return linVel.dot(forwardDir);
+}
+
 void Vehicle::Update() {
 	PxTransform transform = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose();
 
