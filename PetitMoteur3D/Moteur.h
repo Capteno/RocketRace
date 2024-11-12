@@ -197,8 +197,8 @@ protected:
 		if (!InitObjets()) return 1;
 
 		// Ajustement du ratio par rapport à la taille de la fenêtre
-		const float width = static_cast<float>(pDispositif->GetLargeurClient());
-		const float height = static_cast<float>(pDispositif->GetHauteurClient());
+		const float width = static_cast<float>(pDispositif->GetLargeur());
+		const float height = static_cast<float>(pDispositif->GetHauteur());
 
 		Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
 		CameraManager::GetInstance().InitCameras(width, height, pVehicle->GetVehicle()->mPhysXState.physxActor.rigidBody);

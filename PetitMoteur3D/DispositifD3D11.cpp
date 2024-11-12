@@ -2,6 +2,7 @@
 #include "resource.h" 
 #include "DispositifD3D11.h" 
 #include "InfoDispositif.h"
+#include "CameraManager.h"
 #include "Util.h" 
 namespace PM3D
 {
@@ -33,15 +34,21 @@ namespace PM3D
 		pImmediateContext = nullptr;
 		pSwapChain = nullptr;
 		pRenderTargetView = nullptr;
+		mSolidCullBackRS = nullptr;
 
 		DXGI_SWAP_CHAIN_DESC sd;
 		ZeroMemory(&sd, sizeof(sd));
 
-		// Obtenir les informations de l’adaptateur de défaut
+		// Obtenir les informations de l’adaptateur de défaut (ie sur l'ecran)
 		const InfoDispositif Dispo0(ADAPTATEUR_COURANT);
+		widthScreen = Dispo0.GetLargeur();
+		heightScreen = Dispo0.GetHauteur();
 
-		largeurEcran = Dispo0.GetLargeur();
-		hauteurEcran = Dispo0.GetHauteur();
+		// Obtenir les informations sur la fenêtre
+		RECT rc;
+		GetClientRect(hWnd, &rc);
+		widthWindow = rc.right - rc.left;
+		heightWindow = rc.bottom - rc.top;
 
 		switch (cdsMode)
 		{
@@ -50,12 +57,15 @@ namespace PM3D
 			break;
 		case CDS_PLEIN_ECRAN:
 			sd.Windowed = FALSE;
+			widthWindow = widthScreen;
+			heightWindow = heightScreen;
 			break;
 		}
 
+
 		sd.BufferCount = 1;
-		sd.BufferDesc.Width = largeurEcran;
-		sd.BufferDesc.Height = hauteurEcran;
+		sd.BufferDesc.Width = widthWindow;						// On peut aussi mettre 0 (il s'adaptera à la taille de la fenêtre)
+		sd.BufferDesc.Height = heightWindow;					// On peut aussi mettre 0 (il s'adaptera à la taille de la fenêtre)
 		sd.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 		sd.BufferDesc.RefreshRate.Numerator = 60;
 		sd.BufferDesc.RefreshRate.Denominator = 1;
@@ -98,15 +108,14 @@ namespace PM3D
 		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
 		D3D11_VIEWPORT vp;
-		vp.Width = (FLOAT)largeurEcran;
-		vp.Height = (FLOAT)hauteurEcran;
+		vp.Width = (FLOAT)widthWindow;
+		vp.Height = (FLOAT)heightWindow;
 		vp.MinDepth = 0.0f;
 		vp.MaxDepth = 1.0f;
 		vp.TopLeftX = 0;
 		vp.TopLeftY = 0;
 		pImmediateContext->RSSetViewports(1, &vp);
 
-		//ID3D11RasterizerState* mSolidCullBackRS = nullptr;;
 		D3D11_RASTERIZER_DESC rsDesc;
 		ZeroMemory(&rsDesc, sizeof(D3D11_RASTERIZER_DESC));
 		rsDesc.FillMode = D3D11_FILL_SOLID;
@@ -115,13 +124,6 @@ namespace PM3D
 		rsDesc.DepthClipEnable = true;
 		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
 		pImmediateContext->RSSetState(mSolidCullBackRS);
-
-		// Obtenir les informations sur la fenêtre
-		RECT rc;
-		GetClientRect(hWnd, &rc);
-		largeur = rc.right - rc.left;
-		hauteur = rc.bottom - rc.top;
-
 	}
 
 	DispositifD3D11::~DispositifD3D11()
@@ -140,22 +142,6 @@ namespace PM3D
 		DXRelacher(mSolidCullBackRS);
 	}
 
-	void DispositifD3D11::Relacher()
-	{
-		/*if (pImmediateContext)
-		{
-			pImmediateContext->ClearState();
-		}*/
-		//DXRelacher(pRenderTargetView);
-		//DXRelacher(pImmediateContext);
-		//DXRelacher(pSwapChain);
-		//DXRelacher(pD3DDevice);
-
-		//DXRelacher(pDepthStencilView);
-		//DXRelacher(pDepthTexture);
-		//DXRelacher(mSolidCullBackRS);
-	}
-
 	void DispositifD3D11::PresentSpecific() {
 		pSwapChain->Present(1, 0);
 	}
@@ -164,8 +150,8 @@ namespace PM3D
 	{
 		D3D11_TEXTURE2D_DESC depthTextureDesc;
 		ZeroMemory(&depthTextureDesc, sizeof(depthTextureDesc));
-		depthTextureDesc.Width = largeurEcran;
-		depthTextureDesc.Height = hauteurEcran;
+		depthTextureDesc.Width = widthWindow;
+		depthTextureDesc.Height = heightWindow;
 		depthTextureDesc.MipLevels = 1;
 		depthTextureDesc.ArraySize = 1;
 		depthTextureDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
@@ -199,4 +185,70 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
 	}
 
+	void DispositifD3D11::WindowResize(int width, int height) {
+
+
+		D3D11_TEXTURE2D_DESC depthTextureDesc;
+		ZeroMemory(&depthTextureDesc, sizeof(depthTextureDesc));
+		depthTextureDesc.Width = width;
+		depthTextureDesc.Height = height;
+		depthTextureDesc.MipLevels = 1;
+		depthTextureDesc.ArraySize = 1;
+		depthTextureDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
+		depthTextureDesc.SampleDesc.Count = 1;
+		depthTextureDesc.SampleDesc.Quality = 0;
+		depthTextureDesc.Usage = D3D11_USAGE_DEFAULT;
+		depthTextureDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;
+		depthTextureDesc.CPUAccessFlags = 0;
+		depthTextureDesc.MiscFlags = 0;
+		DXEssayer(pD3DDevice->CreateTexture2D(&depthTextureDesc,
+			NULL, &pDepthTexture),
+			0); //remplacer 0 par DXE_ERREURCREATIONTEXTURE
+		// Création de la vue du tampon de profondeur (ou de stencil)
+		D3D11_DEPTH_STENCIL_VIEW_DESC descDSView;
+		ZeroMemory(&descDSView, sizeof(descDSView));
+		descDSView.Format = depthTextureDesc.Format;
+		descDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
+		descDSView.Texture2D.MipSlice = 0;
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pDepthTexture,
+			&descDSView,
+			&pDepthStencilView),
+			0); //remplacer 0 par DXE_ERREURCREATIONDEPTHSTENCILTARGET
+
+
+		DXGI_MODE_DESC* modeDesc = new DXGI_MODE_DESC();
+		modeDesc->Width = width;
+		modeDesc->Height = height;
+		modeDesc->RefreshRate.Numerator = 60;
+		modeDesc->RefreshRate.Denominator = 1;
+		modeDesc->Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+		///pMonMoteur->GetDispositif()->Relacher();
+		//pMonMoteur->GetDispositif()->GetSwapChain()->ResizeTarget(modeDesc);
+
+		pImmediateContext->OMSetRenderTargets(0, 0, 0);
+		pRenderTargetView->Release();
+
+		//HRESULT hr2 = pMonMoteur->GetDispositif()->GetSwapChain()->ResizeTarget(modeDesc);
+
+		HRESULT hr = pSwapChain->ResizeBuffers(1, 0, 0, DXGI_FORMAT_UNKNOWN, 0);
+
+
+	   // Get buffer and create a render-target-view.
+		ID3D11Texture2D* pBuffer;
+		pSwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)&pBuffer);
+		GetD3DDevice()->CreateRenderTargetView(pBuffer, NULL, &pRenderTargetView);
+		pBuffer->Release();
+
+		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
+
+		// Set up the viewport.
+		D3D11_VIEWPORT vp;
+		vp.Width = width;
+		vp.Height = height;
+		vp.MinDepth = 0.0f;
+		vp.MaxDepth = 1.0f;
+		vp.TopLeftX = 0;
+		vp.TopLeftY = 0;
+		pImmediateContext->RSSetViewports(1, &vp);
+	}
 }
