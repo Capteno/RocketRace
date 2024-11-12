@@ -88,6 +88,12 @@
     <Filter Include="Autres\serialization">
       <UniqueIdentifier>{d962dec5-857b-4f49-bbed-7ef1470ac2b3}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\ImGui">
+      <UniqueIdentifier>{df9c6c14-0b28-430b-aea1-f43ee445aee5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\ImGui">
+      <UniqueIdentifier>{1a2b8c7d-1083-4550-8ff2-831b9e7c97f4}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -206,6 +212,27 @@
     </ClCompile>
     <ClCompile Include="ObjetMesh.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_demo.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_draw.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_impl_win32.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_tables.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGui\imgui_widgets.cpp">
+      <Filter>Fichiers sources\ImGui</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -350,6 +377,30 @@
     <ClInclude Include="PlanetFilterShader.h">
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
+    <ClInclude Include="ImGui\imstb_truetype.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_textedit.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imstb_rectpack.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_internal.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_win32.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui_impl_dx11.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imgui.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGui\imconfig.h">
+      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">
@@ -359,12 +410,6 @@
       <Filter>Fichiers de ressources</Filter>
     </None>
     <None Include="ReadMe.txt" />
-    <None Include="PSMiniPhong.hlsl">
-      <Filter>Fichiers sources\Render\Shaders</Filter>
-    </None>
-    <None Include="VS1.vhl">
-      <Filter>Fichiers sources\Render\Shaders</Filter>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PetitMoteur3D.rc">
@@ -372,12 +417,9 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="MiniPhong2.fx" />
-    <FxCompile Include="MiniPhong.fx" />
-    <FxCompile Include="VSMiniPhong.hlsl">
-      <Filter>Fichiers sources\Render\Shaders</Filter>
-    </FxCompile>
-    <FxCompile Include="MiniPhongSkybox.fx" />
-    <FxCompile Include="MiniPhongOBJ.fx" />
+    <FxCompile Include="Shaders\MiniPhong.fx" />
+    <FxCompile Include="Shaders\MiniPhong2.fx" />
+    <FxCompile Include="Shaders\MiniPhongOBJ.fx" />
+    <FxCompile Include="Shaders\MiniPhongSkybox.fx" />
   </ItemGroup>
 </Project>

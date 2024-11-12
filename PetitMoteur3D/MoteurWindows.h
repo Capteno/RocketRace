@@ -13,6 +13,7 @@ namespace PM3D
 	{
 	public:
 		void SetWindowsAppInstance(HINSTANCE hInstance);
+		HWND GetHWND() {return hMainWnd; }
 
 	private:
 		bool InitAppInstance();

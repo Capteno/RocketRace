@@ -26,6 +26,10 @@
 #include "PhysXManager.h"
 #include "RenderManager.h"
 
+#include "ImGui/imgui.h"
+#include "ImGui/imgui_impl_dx11.h"
+#include "ImGui/imgui_impl_win32.h"
+
 #include "Constantes.h"
 
 #include <iostream>
@@ -60,7 +64,7 @@ protected:
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
-	GestionnaireDeTextures texturesManager;			// Le gestionnaire de texture 
+	GestionnaireDeTextures texturesManager;				// Le gestionnaire de texture 
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
 
 private:
@@ -76,6 +80,16 @@ public:
 			if (bBoucle) {
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
+
+				// Début du frame ImGui
+				ImGui_ImplDX11_NewFrame();
+				ImGui_ImplWin32_NewFrame();
+				ImGui::NewFrame();
+
+				//ImGui::ShowDemoWindow();
+
+				ImGui::Render();
+				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
@@ -117,6 +131,14 @@ public:
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
+
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGuiIO& io = ImGui::GetIO();
+		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
+		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
+		ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
+
 		return 0;
 	}
 
@@ -306,6 +328,11 @@ protected:
 	}
 
 	virtual void Cleanup() {
+
+		// Nettoyage ImGui
+		ImGui_ImplDX11_Shutdown();
+		ImGui_ImplWin32_Shutdown();
+		ImGui::DestroyContext();
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;
