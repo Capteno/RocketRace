@@ -25,7 +25,8 @@ void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 	else if (inputManager.ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
 		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 			currentTypeCamera = FIRST_PERSON;
-			pCurrentCamera = pFirstPersonCamera;
+			pCurrentCamera = pThirdPersonCamera;
+			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 			PhysXManager::GetInstance().GetScene()->addActor(*pFirstPersonCamera->GetRigidDynamic());
 		}
 		else { // Passage de 3ème à 1ère OU 1ère à 3ème
