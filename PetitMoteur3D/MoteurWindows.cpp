@@ -217,6 +217,35 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 
 			CameraManager::GetInstance().ChangeSize(width, height);
 			
+
+
+			//DXGI_MODE_DESC* modeDesc = new DXGI_MODE_DESC();
+			//modeDesc->Width = width;
+			//modeDesc->Height = height;
+			//modeDesc->RefreshRate.Numerator = 60;
+			//modeDesc->RefreshRate.Denominator = 1;
+			//modeDesc->Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+
+			//pMonMoteur->GetDispositif()->Relacher();
+			////pMonMoteur->GetDispositif()->GetSwapChain()->ResizeTarget(modeDesc);
+			////pMonMoteur->GetDispositif()->GetSwapChain()->ResizeBuffers(2, width, height, DXGI_FORMAT_R8G8B8A8_UNORM, 0);
+
+			///*sd.BufferCount = 1;
+			//sd.BufferDesc.Width = largeurEcran;
+			//sd.BufferDesc.Height = hauteurEcran;
+			//sd.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+			//sd.BufferDesc.RefreshRate.Numerator = 60;
+			//sd.BufferDesc.RefreshRate.Denominator = 1;
+			//sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
+			//sd.OutputWindow = hWnd;
+			//sd.SampleDesc.Count = 1;
+			//sd.SampleDesc.Quality = 0;*/
+
+
+
+
+			
+			
 			return 0;
 					}
 		return DefWindowProc(hWnd, message, wParam, lParam);

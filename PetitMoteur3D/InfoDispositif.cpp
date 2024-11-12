@@ -33,6 +33,7 @@ namespace PM3D
 		largeur = outDesc.DesktopCoordinates.right - outDesc.DesktopCoordinates.left;
 		hauteur = outDesc.DesktopCoordinates.bottom - outDesc.DesktopCoordinates.top;
 		valide = true;
+
 		DXGI_ADAPTER_DESC Desc;
 		pAdapter->GetDesc(&Desc);
 		// Mémoire dédiée (en megabytes).
