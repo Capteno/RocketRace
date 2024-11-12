@@ -37,9 +37,10 @@
 #include <vector>
 #include <memory>
 
+
+
 namespace PM3D
 {
-
 //
 //   TEMPLATE : Moteur
 //
@@ -69,6 +70,7 @@ protected:
 
 private:
 	// ... //
+	float test = 100.0f;
 
 public:
 	virtual void Run() {
@@ -85,6 +87,9 @@ public:
 				ImGui_ImplDX11_NewFrame();
 				ImGui_ImplWin32_NewFrame();
 				ImGui::NewFrame();
+
+				ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
+				ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
 
 				//ImGui::ShowDemoWindow();
 
@@ -129,6 +134,7 @@ public:
 		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
+
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
 
