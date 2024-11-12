@@ -101,10 +101,6 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer),
 			DXE_CREATIONINDEXBUFFER);
 		InitEffet();
-
-		matWorld = XMMatrixIdentity();
-		rotation = 0.0f;
-
 	}
 	void Terrain::InitEffet()
 	{
@@ -180,9 +176,7 @@ namespace PM3D
 		float const scaleIJ = 0.01;
 		float const scaleXYZ = 2.5;
 
-		//rotation = rotation + ((XM_PI * 0.5f) / 3.0f * tempsEcoule);
-
-		matWorld = XMMatrixRotationY(rotation);
+		matWorld = XMMatrixIdentity();
 		matWorld = XMMatrixMultiply(XMMatrixTranslation(-maxIJ*scaleIJ*scaleXYZ/2, -3.0, -maxIJ * scaleIJ * scaleXYZ / 2), matWorld);
 		matWorld = XMMatrixMultiply(XMMatrixScaling(100, 250, 100), matWorld);
 		

@@ -29,8 +29,6 @@ namespace PM3D
 		TransfertObjet(chargeur);
 		// Initialisation de l'effet
 		InitEffet();
-		matWorld = XMMatrixIdentity();
-		rotation = 0.0f;
 	}
 
 	ObjetMesh::~ObjetMesh()

@@ -83,18 +83,18 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				// Début du frame ImGui
-				ImGui_ImplDX11_NewFrame();
-				ImGui_ImplWin32_NewFrame();
-				ImGui::NewFrame();
+				//// Début du frame ImGui
+				//ImGui_ImplDX11_NewFrame();
+				//ImGui_ImplWin32_NewFrame();
+				//ImGui::NewFrame();
 
-				ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
-				ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
+				//ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
+				//ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
 
-				//ImGui::ShowDemoWindow();
+				////ImGui::ShowDemoWindow();
 
-				ImGui::Render();
-				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+				//ImGui::Render();
+				//ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
@@ -138,12 +138,12 @@ public:
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
 
-		IMGUI_CHECKVERSION();
-		ImGui::CreateContext();
-		ImGuiIO& io = ImGui::GetIO();
-		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
-		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
-		ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
+		//IMGUI_CHECKVERSION();
+		//ImGui::CreateContext();
+		//ImGuiIO& io = ImGui::GetIO();
+		//ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
+		//ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
+		//ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
 
 		return 0;
 	}
@@ -223,7 +223,7 @@ protected:
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
-		//pMeshCentreGravite->Move(transformCentreGravite.p.x, transformCentreGravite.p.y, transformCentreGravite.p.z);
+	
 		// Création de l'objet physx
 		PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_PLANET);
 		if (pPhysXGravityCenter) {
@@ -246,7 +246,7 @@ protected:
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
 		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", pDispositif));
-		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
+
 		// Création de l'objet physx
 		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
 		PxShape* pShapeMur = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysXManager::GetInstance().GetMaterial());
@@ -257,45 +257,37 @@ protected:
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
+
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
 		// ================================================================== Planet ================================================================================ //
 
-		PxRigidStatic* pPlanet = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_PLANET);
+		PxRigidStatic* pPlanetPX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_PLANET);
 		PxShape* pShapePlanet = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_PLANET), * PhysXManager::GetInstance().GetMaterial());
 		if (pShapePlanet) {
 			PxFilterData planetFilterData;
 			planetFilterData.word0 = STypeObject::ePlanet;
 			pShapePlanet->setSimulationFilterData(planetFilterData);
-			pPlanet->attachShape(*pShapePlanet);
+			pPlanetPX->attachShape(*pShapePlanet);
 			pShapePlanet->release();
 		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPlanet);
+		PhysXManager::GetInstance().GetScene()->addActor(*pPlanetPX);
 
 		ChargeurOBJ chargeurPlanet;
 		chargeurPlanet.Chargement(ParametresChargement{ "planet.obj", ".\\modeles\\" });
 
-		//CObjetMesh* pMesh = new CObjetMesh()
 		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet, pDispositif);
-		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET-2, RADIUS_PLANET-2, RADIUS_PLANET-2));
-		
+		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
-		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pPlanetDX), pPlanet);
+		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
 
 		// ================================================================ VEHICULE ============================================================================== //
-
-		std::unique_ptr<Bloc> pMeshVehicule = std::make_unique<Bloc>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
-		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"Textures/water2.dds", pDispositif));
-		pMeshVehicule->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
-
-
 		ChargeurOBJ chargeurCar;
 		chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
 
 		std::unique_ptr<ObjetMesh> pCar = std::make_unique<ObjetMesh>(chargeurCar, pDispositif);
-		pCar->UpdateMatScaling(XMMatrixScaling(1.0f, 1.0f, 1.0f));
+		pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
 		pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 
 		Vehicle* pVehicle = new Vehicle(std::move(pCar));

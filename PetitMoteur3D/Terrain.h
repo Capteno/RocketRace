@@ -41,7 +41,6 @@ namespace PM3D
 		ID3D11ShaderResourceView* pTextureD3D_2;
 		ID3D11ShaderResourceView* pTextureD3D_3;
 		ID3D11SamplerState* pSampleState;
-		float rotation;	
 
 		int M;
 		int nSommets;

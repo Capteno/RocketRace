@@ -40,7 +40,6 @@ namespace PM3D
 		DispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
-		rotation = 0.0f;
 		pTextureD3D = 0;
 		pSampleState = 0;
 

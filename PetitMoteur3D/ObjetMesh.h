@@ -82,8 +82,6 @@ namespace PM3D
 		void TransfertObjet(const IChargeur& chargeur);
 
 		// **** Données membres
-		XMMATRIX matWorld; // Matrice de transformation dans le monde
-		float rotation;
 		// Pour le dessin
 		DispositifD3D11* pDispositif; // On prend en note le dispositif
 		ID3D11Buffer* pVertexBuffer;

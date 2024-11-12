@@ -27,10 +27,6 @@ namespace PM3D
 			matWorld = matScaling * matRotation * matTranslation;
 		}
 
-		void UpdateMatWorld(XMMATRIX newMatWorld) {
-			matWorld = newMatWorld;
-		}
-
 
 		void UpdateMatScaling(XMMATRIX newMatScaling) {
 			matScaling = newMatScaling;

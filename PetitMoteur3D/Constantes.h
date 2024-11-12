@@ -96,8 +96,8 @@ constexpr float			SIZE_Y_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 						PxVec3(	INIT_X_POS_PLANET,							//
-								INIT_Y_POS_PLANET + RADIUS_PLANET + 0.0f,	// 
-								INIT_Z_POS_PLANET), PxQuat(PxIdentity));	//
+								INIT_Y_POS_PLANET + RADIUS_PLANET,			// 
+								INIT_Z_POS_PLANET));						//
 																			//
 // ========================================================================	// 
 
