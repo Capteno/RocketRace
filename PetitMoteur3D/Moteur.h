@@ -65,6 +65,7 @@ protected:
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
 	GestionnaireDeTextures texturesManager;				// Le gestionnaire de texture 
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
+	bool is_paused;
 
 private:
 	// ... //
@@ -83,6 +84,7 @@ public:
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
+				UpdateInputs();
 				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
 					if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
 						pVehicle->SetPressKeyAccel(true);
@@ -108,6 +110,11 @@ public:
 					else {
 						pVehicle->SetPressKeyRight(false);
 					}
+					if (inputManager.ToucheRelachee(DIK_ESCAPE)) {
+						is_paused = !is_paused;
+						if (is_paused) Chronometer::GetInstance().Pause();
+						else Chronometer::GetInstance().Resume();
+					}
 				}
 				bBoucle = Animation();
 				CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
@@ -119,7 +126,7 @@ public:
 		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
-
+		is_paused = false;
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
 
@@ -154,29 +161,31 @@ public:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 		 
 		if (TempsEcoule > ECART_TEMPS) {	// Est-il temps de rendre l’image ?
-			PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
 			pDispositif->Present();	// Affichage optimisé 
-			AnimeScene(TempsEcoule); // On prépare la prochaine image 
-			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
-			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
-
+			if (!is_paused) {
+				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
+				AnimeScene(TempsEcoule); // On prépare la prochaine image 
+			}
+				RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+				TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 			////ImGui::ShowDemoWindow();
 
-			ImGui_ImplDX11_NewFrame();
-			ImGui_ImplWin32_NewFrame();
-			ImGui::NewFrame();
-			ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
-			ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
-			ImGui::SetNextWindowSize(ImVec2(1000,1000));
+				ImGui_ImplDX11_NewFrame();
+				ImGui_ImplWin32_NewFrame();
+				ImGui::NewFrame();
+				ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
+				ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
+				ImGui::SetNextWindowSize(ImVec2(1000, 1000));
 
-			ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
-			ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
-			ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
+				ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+				ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
+				ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
 
-			// Fin de la fenêtre
-			ImGui::End();
-			ImGui::Render();
-			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+				// Fin de la fenêtre
+				ImGui::End();
+				ImGui::Render();
+				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+
 		}
 		return true;
 	}
@@ -318,10 +327,13 @@ protected:
 		EndRenderSceneSpecific();
 		return true;
 	}
-
-	bool AnimeScene(float tempsEcoule) {
+	bool UpdateInputs() {
 		inputManager.StatutClavier();
 		inputManager.SaisirEtatSouris();
+		return true;
+	}
+
+	bool AnimeScene(float tempsEcoule) {
 
 		PhysXManager::GetInstance().AnimeScene(tempsEcoule);
 		RenderManager::GetInstance().AnimeScene(tempsEcoule);
