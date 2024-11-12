@@ -276,11 +276,6 @@ namespace PM3D
 
 	void ObjetMesh::Anime(float tempsEcoule)
 	{
-		rotation = rotation + ((XM_PI * 2.0f) / 10.0f * tempsEcoule);
-
-		// modifier la matrice de l’objet bloc
-		matWorld = XMMatrixIdentity();
-		matWorld = XMMatrixMultiply(matWorld, XMMatrixScaling(RADIUS_PLANET - 2.0f, RADIUS_PLANET - 2.0f, RADIUS_PLANET - 2.0f));
 	}
 
 }

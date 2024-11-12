@@ -10,9 +10,22 @@ namespace PM3D
 	public:
 		ParametresChargement()
 		{
-			bInverserCulling = false;
+			bInverserCulling = true;
 			bMainGauche = false;
 		}
+
+		ParametresChargement(std::string _NomFichier, std::string _NomChemin)
+			: NomFichier(_NomFichier), NomChemin(_NomChemin)
+		{
+			bInverserCulling = true;
+			bMainGauche = false;
+		}
+
+		ParametresChargement(std::string _NomFichier, std::string _NomChemin, bool _bInverserCulling, bool _bMainGauche)
+			: NomFichier(_NomFichier), NomChemin(_NomChemin), bInverserCulling(_bInverserCulling), bMainGauche(_bMainGauche)
+		{
+		}
+
 		std::string NomFichier;
 		std::string NomChemin;
 		bool bInverserCulling;

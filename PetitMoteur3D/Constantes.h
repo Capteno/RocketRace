@@ -105,9 +105,9 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 
 // =============================== LUMIERE ================================ //
 																			//
-constexpr float INIT_X_POS_SUNLIGHT		= -1000.0f;							//
+constexpr float INIT_X_POS_SUNLIGHT		= 100.0f;							//
 constexpr float INIT_Y_POS_SUNLIGHT		= 1000.0f;							//
-constexpr float INIT_Z_POS_SUNLIGHT		= -1500.0f;							//
+constexpr float INIT_Z_POS_SUNLIGHT		= 0.0f;								//
 constexpr float INIT_W_POS_SUNLIGHT		= 1.0f;								//
 																			//
 constexpr float INIT_X_POS_CAM			= 0.0f;								//

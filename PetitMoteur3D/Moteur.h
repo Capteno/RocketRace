@@ -183,16 +183,7 @@ protected:
 		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, pDispositif);
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
 		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
-
-		//listeScene.push_back(std::move(pBloc));
 		
-		// =============== Terrain ===============
-
-		/*std::unique_ptr<CTerrain> pTerrain = std::make_unique<CTerrain>(pDispositif);
-		pTerrain->SetTexture(texturesManager.GetNewTexture(L"grass.dds", pDispositif),
-			texturesManager.GetNewTexture(L"snow.dds", pDispositif),
-			texturesManager.GetNewTexture(L"water2.dds", pDispositif));
-		listeScene.push_back(std::move(pTerrain));*/
 
 		// ============== PhysX =================
 		const PxTransform transformMur(PxVec3(0.0f, -540.0f, 50.0f));
@@ -227,7 +218,7 @@ protected:
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
 		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/grass.dds", pDispositif));
-		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
+
 		// Création de l'objet physx
 		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
 		PxShape* pShapeMur = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysXManager::GetInstance().GetMaterial());
@@ -255,32 +246,31 @@ protected:
 		}
 		PhysXManager::GetInstance().GetScene()->addActor(*pPlanet);
 
-		ParametresChargement param = ParametresChargement{};
-		//param.NomFichier = ".\\modeles\\jin\\jin.obj";
-		param.NomFichier = "boule.obj";
-		//param.NomFichier = ".\\modeles\\PoliceCar\\Police car.obj";
-		param.NomChemin = ".\\modeles\\";
-		param.bInverserCulling = true;
-		param.bMainGauche = false;
-
-
-		// Constructeur avec format binaire
-		ChargeurOBJ chargeur;
-		chargeur.Chargement(param);
+		ChargeurOBJ chargeurPlanet;
+		chargeurPlanet.Chargement(ParametresChargement{ "planet.obj", ".\\modeles\\" });
 
 		//CObjetMesh* pMesh = new CObjetMesh()
-		std::unique_ptr<ObjetMesh> pVoit = std::make_unique<ObjetMesh>(chargeur, pDispositif);
+		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet, pDispositif);
+		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET-2, RADIUS_PLANET-2, RADIUS_PLANET-2));
 		
 
-		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pVoit), pPlanet);
+		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pPlanetDX), pPlanet);
 
 		// ================================================================ VEHICULE ============================================================================== //
 
 		std::unique_ptr<Bloc> pMeshVehicule = std::make_unique<Bloc>(SIZE_X_VEHICLE, SIZE_Y_VEHICLE, SIZE_Z_VEHICLE, pDispositif);
 		pMeshVehicule->SetTexture(texturesManager.GetNewTexture(L"Textures/water2.dds", pDispositif));
-		pMeshVehicule->Move(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z);
+		pMeshVehicule->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 
-		Vehicle* pVehicle = new Vehicle(std::move(pMeshVehicule));
+
+		ChargeurOBJ chargeurCar;
+		chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
+
+		std::unique_ptr<ObjetMesh> pCar = std::make_unique<ObjetMesh>(chargeurCar, pDispositif);
+		pCar->UpdateMatScaling(XMMatrixScaling(1.0f, 1.0f, 1.0f));
+		pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
+
+		Vehicle* pVehicle = new Vehicle(std::move(pCar));
 
 		return true;
 	}

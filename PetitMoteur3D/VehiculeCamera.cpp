@@ -44,18 +44,14 @@ void VehiculeCamera::InitPhysXCamera() {
 void VehiculeCamera::Update() {
 	if (vehicule != nullptr) {
 
+		// ==================== PhysX ====================
 		const PxTransform transformCamera = GetTransformCamera();
-
 		rigidDynamic->setGlobalPose(transformCamera);
 
+		// ==================== DirectX ====================
 		position = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
 		up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
 		direction = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector2().x, rigidDynamic->getGlobalPose().q.getBasisVector2().y, rigidDynamic->getGlobalPose().q.getBasisVector2().z, 1.0f);
-		
-		/*if		(CameraManager::GetInstance().GetCurrentCameraType() == FIRST_PERSON)	{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_FIRST, 0.0f, 0.0f); }
-		else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON)	{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_THIRD, 0.0f, 0.0f); }
-		else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK)			{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_BACK, 0.0f, 0.0f); }
-		else if (CameraManager::GetInstance().GetCurrentCameraType() == LEVEL)			{ xmVecDirVehicule += XMVectorSet(0.0f, ORIENTATION_LEVEL, 0.0f, 0.0f); }*/
 
 		pMatView = XMMatrixLookAtLH(position, position + direction, up);
 		pMatViewProj = (pMatView) * (pMatProj);
@@ -63,14 +59,12 @@ void VehiculeCamera::Update() {
 }
 
 PxTransform VehiculeCamera::GetTransformCamera() {
-	PxVec3 b0 = vehicule->getGlobalPose().q.getBasisVector0();
-	PxVec3 b1 = vehicule->getGlobalPose().q.getBasisVector1();
-	PxVec3 b2 = vehicule->getGlobalPose().q.getBasisVector2();
+	const PxVec3 b0 = vehicule->getGlobalPose().q.getBasisVector0();
+	const PxVec3 b1 = vehicule->getGlobalPose().q.getBasisVector1();
+	const PxVec3 b2 = vehicule->getGlobalPose().q.getBasisVector2();
 
 	PxMat33 mat;
-
 	PxQuat rotationX;
-
 	PxVec3 vecPos;
 
 	if (vehicule != nullptr) {
@@ -78,7 +72,6 @@ PxTransform VehiculeCamera::GetTransformCamera() {
 		case FIRST_PERSON:
 			vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
 			mat = PxMat33(b0, b1, b2);
-			
 			break;
 
 		case THIRD_PERSON:

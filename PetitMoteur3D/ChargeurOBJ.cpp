@@ -265,16 +265,16 @@ namespace PM3D
 			break;
 
 			// Groupe  (Subset)
-		case 'o':
-		case 'g':	// g - definir un groupe
-			leCar = iss.get();
+		//case 'o':
+		//case 'g':	// g - definir un groupe
+		//	leCar = iss.get();
 
-			// On ne prend pas en note le nom du groupe (il est optionnel)
-			// ... Mais ça pourrait être intéressant pour des animations spécifiques.
-			SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
-			NombreSubset++;
-			materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
-			break;
+		//	// On ne prend pas en note le nom du groupe (il est optionnel)
+		//	// ... Mais ça pourrait être intéressant pour des animations spécifiques.
+		//	SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+		//	NombreSubset++;
+		//	materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
+		//	break;
 
 			// Les sommets et index des polygones (Faces)
 		case 'f':	// f - pour face (en réalité un triangle - presque toujours!!!)
@@ -321,6 +321,7 @@ namespace PM3D
 				}
 
 				size_t pos = sPoly.find(' ');
+
 				sPoly = sPoly.substr(pos + 1);
 
 				//int index = TrouverVertex(faceVertex);
@@ -374,6 +375,10 @@ namespace PM3D
 
 		case 'u':	//usemtl - which material to use
 		{
+			SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+			NombreSubset++;
+			materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
+
 			std::string str;
 			iss >> str;
 			if (str == "semtl")
@@ -381,6 +386,8 @@ namespace PM3D
 				iss >> str;
 				materialName[NombreSubset - 1] = str;
 			};
+
+			
 		}
 
 		break;

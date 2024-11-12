@@ -160,11 +160,6 @@ namespace PM3D
 
 	void Bloc::Anime(float tempsEcoule)
 	{
-		//rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
-
-		//// modifier la matrice de l’objet bloc 
-		////matWorld = XMMatrixRotationX(rotation);
-		//matWorld = XMMatrixMultiply(XMMatrixTranslation(-3.0, -3.0, -0.0), matWorld);
 
 	}
 
@@ -302,10 +297,5 @@ namespace PM3D
 	void Bloc::SetTexture(Texture* pTexture) 
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
-	}
-
-	void Bloc::Move(float x, float y, float z)
-	{
-		matWorld = XMMatrixMultiply(XMMatrixTranslation(x, y, z), matWorld);
 	}
 }

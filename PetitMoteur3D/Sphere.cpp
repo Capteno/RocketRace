@@ -157,17 +157,10 @@ namespace PM3D
 
 		InitEffet();
 		matWorld = XMMatrixIdentity();
-		matWorld = XMMatrixMultiply(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET), matWorld);
 	}
 
 	void Sphere::Anime(float tempsEcoule)
 	{
-		rotation = rotation + ((XM_PI * 2.0f) / 3.0f * tempsEcoule);
-
-
-		// modifier la matrice de l’objet bloc 
-		//matWorld = XMMatrixRotationX(rotation);
-		//matWorld = XMMatrixMultiply(XMMatrixScaling(10.0, 10.0, 10.0), matWorld);
 	}
 
 	void Sphere::Draw()

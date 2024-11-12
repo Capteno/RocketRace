@@ -40,8 +40,6 @@ namespace PM3D
 
 		virtual void Anime(float tempsEcoule);
 		
-		void Move(float x, float y, float z);
-		
 		void Draw();
 
 		void SetTexture(Texture* pTexture);

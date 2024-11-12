@@ -15,15 +15,8 @@ using namespace PM3D;
 using namespace physx;
 
 class GameObject {
-protected:
-	PxTransform transform;
-	XMMATRIX scale;
 
 public:
 	virtual void Update() {};
-	PxTransform getTransform() { return transform; };
-	void ComputeScale(float x, float y, float z) {
-		scale = XMMatrixScaling(x,y,z);
-	}
 };
 

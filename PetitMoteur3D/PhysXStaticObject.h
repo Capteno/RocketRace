@@ -12,6 +12,6 @@ public:
 	PhysXStaticObject& operator=(const PhysXStaticObject&) = default;
 	PhysXStaticObject(PxRigidStatic* _rigidStatic);
 
-	PxRigidStatic* GetRigidDynamic() { return rigidStatic; }
-	void SetRigidDynamic(PxRigidStatic* _rigidStatic) { rigidStatic = _rigidStatic; }
+	PxRigidStatic* GetRigidStatic() { return rigidStatic; }
+	void SetRigidStatic(PxRigidStatic* _rigidStatic) { rigidStatic = _rigidStatic; }
 };

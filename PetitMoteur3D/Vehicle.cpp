@@ -158,16 +158,11 @@ void Vehicle::stepPhysics(float timestep)
 }
 
 void Vehicle::Update() {
-	transform = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose();
+	PxTransform transform = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose();
 
 	XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 	XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Conversion main droite à main gauche
 
-
-	XMMATRIX scale = XMMatrixScaling(0.2f, 0.2f, 0.2f);
-
-	XMMATRIX newMatWorld = XMMatrixMultiply(XMMatrixMultiply(scale, matRotation), matTrans);
-
-
-	mesh->UpdateMatWorld(scale * matRotation * matTrans);
+	mesh->UpdateMatTranslation(matTrans);
+	mesh->UpdateMatRotation(matRotation);
 }

@@ -6,24 +6,21 @@
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
 DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
-    RenderManager::GetInstance().AddMeshObject(this);
-    PhysXManager::GetInstance().AddDynamicObject(this);
-
-    transform.p = _rigidDynamic->getGlobalPose().p;
-    transform.q = _rigidDynamic->getGlobalPose().q;
     rigidDynamic = _rigidDynamic;
     mesh = std::move(_mesh);
-    ComputeScale(1.0f, 1.0f, 1.0f);
+
     Update();
+
+    RenderManager::GetInstance().AddMeshObject(this);
+    PhysXManager::GetInstance().AddDynamicObject(this);
 }
 
 void DynamicMeshObject::Update() {
-    transform = rigidDynamic->getGlobalPose();
+    PxTransform transform = rigidDynamic->getGlobalPose();
 
     XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
     XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, transform.q.w)); // Idem
 
-    XMMATRIX newMatWorld = XMMatrixMultiply(XMMatrixMultiply(scale, matRotation), matTrans);
-
-    mesh->UpdateMatWorld(scale * matRotation * matTrans);
+	mesh->UpdateMatTranslation(matTrans);
+	mesh->UpdateMatRotation(matRotation);
 }
