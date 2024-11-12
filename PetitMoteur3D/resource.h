@@ -28,6 +28,7 @@
 #define ERREUR_CREATION_DIRECTINPUT     119
 #define ERREUR_CREATION_CLAVIER         120
 #define ERREUR_CREATION_FORMAT_CLAVIER  121
+#define DXE_ERREURCREATION_BLENDSTATE   122
 #define IDR_MAINFRAME                   128
 #define IDC_STATIC                      -1
 

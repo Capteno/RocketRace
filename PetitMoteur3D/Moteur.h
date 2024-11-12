@@ -6,6 +6,8 @@
 #include "Skybox.h"
 #include "Sphere.h"
 #include "Terrain.h"
+#include "AfficheurSprite.h"
+#include "AfficheurTexte.h"
 
 #include "GestionnaireDeTextures.h" 
 #include "Camera.h" 
@@ -25,6 +27,7 @@
 
 #include "PhysXManager.h"
 #include "RenderManager.h"
+#include "UIManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -66,6 +69,10 @@ protected:
 	GestionnaireDeTextures texturesManager;				// Le gestionnaire de texture 
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
 	bool is_paused;
+	// Pour le texte
+	std::unique_ptr<AfficheurTexte> pTexte1;
+	std::wstring str;
+	std::unique_ptr<Gdiplus::Font> pPolice;
 
 private:
 	// ... //
@@ -168,61 +175,68 @@ public:
 			}
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
+
+
+			UIManager::GetInstance().GetUIObject("speed")->Ecrire(L""+std::to_wstring(abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
+			UIManager::GetInstance().GetUIObject("chrono")->Ecrire(L"Elapsed Time : "+std::to_wstring(Chronometer::GetInstance().Elapsed())+ L" sec");
+
+
+
 		////ImGui::ShowDemoWindow();
 
-			const float width = static_cast<float>(pDispositif->GetLargeurClient());
-			const float height = static_cast<float>(pDispositif->GetHauteurClient());
-			if (!is_paused) {
-				ImGui_ImplDX11_NewFrame();
-				ImGui_ImplWin32_NewFrame();
-				ImGui::NewFrame();
-				ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
-				ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
-				ImGui::SetNextWindowSize(ImVec2(1000, 1000));
-				ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+			
+			//if (!is_paused) {
+			//	ImGui_ImplDX11_NewFrame();
+			//	ImGui_ImplWin32_NewFrame();
+			//	ImGui::NewFrame();
+			//	ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
+			//	ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
+			//	ImGui::SetNextWindowSize(ImVec2(1000, 1000));
+			//	ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
 
-				//ImGui::SetWindowFontScale(2); 
-				ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
-				ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
+			//	//ImGui::SetWindowFontScale(2); 
+			//	ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
+			//	ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
 
-				// Fin de la fenêtre
-				ImGui::End();
-				ImGui::Render();
-			}
-			else {
-				ImGui_ImplDX11_NewFrame();
-				ImGui_ImplWin32_NewFrame();
-				ImGui::NewFrame();
-				ImGui::SetNextWindowBgAlpha(128.0f); // Rendre l'arrière-plan de la fenêtre transparent
-				ImVec2 center = ImGui::GetMainViewport()->GetCenter();
-				ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-				ImGui::SetNextWindowSize(ImVec2(0, 0));
-				ImGui::Begin("Pause Menu", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+			//	// Fin de la fenêtre
+			//	ImGui::End();
+			//	ImGui::Render();
+			//}
+			//else {
+			//	ImGui_ImplDX11_NewFrame();
+			//	ImGui_ImplWin32_NewFrame();
+			//	ImGui::NewFrame();
+			//	ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+			//	ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+			//	ImGui::SetNextWindowSize(ImVec2(, 0));
+			//	ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.7, 0.7, 0.7, 0.5));
+			//	ImGui::Begin("Pause Menu", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse);
 
-				ImGui::SetWindowFontScale(3);
-				//ImGuiStyle& style = ImGui::GetStyle();
+			//	ImGui::PopStyleColor();
+			//	ImGui::SetWindowFontScale(3);
+			//	//ImGuiStyle& style = ImGui::GetStyle();
 
-				//float size = ImGui::CalcTextSize("MENU PAUSE").x + style.FramePadding.x * 2.0f;
-				//float avail = ImGui::GetContentRegionAvail().x;
-				//float off = (avail - size) * 0.5; //0.5 pour centrer
-				//if (off > 0.0f)
-				//	ImGui::SetCursorPosX(ImGui::GetCursorPosX() + off);
+			//	//float size = ImGui::CalcTextSize("MENU PAUSE").x + style.FramePadding.x * 2.0f;
+			//	//float avail = ImGui::GetContentRegionAvail().x;
+			//	//float off = (avail - size) * 0.5; //0.5 pour centrer
+			//	//if (off > 0.0f)
+			//	//	ImGui::SetCursorPosX(ImGui::GetCursorPosX() + off);
 
-				ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(0, 0, 0, 255));
-				ImGui::Text("MENU PAUSE");
-				ImGui::PopStyleColor();
-				if (ImGui::Button("Resume")) {
-					is_paused = false;
-					Chronometer::GetInstance().Resume();
-				}
-				if (ImGui::Button("Restart")) {
-					PhysXManager::GetInstance().RespawnVehicle();
-					is_paused = false;
-				}
-				ImGui::End();
-				ImGui::Render();
-			}
-			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+			//	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(0, 0, 0, 255));
+			//	ImGui::Text("MENU PAUSE");
+			//	ImGui::PopStyleColor();
+			//	if (ImGui::Button("RESUME")) {
+			//		is_paused = false;
+			//		Chronometer::GetInstance().Resume();
+			//	}
+			//	if (ImGui::Button("RESTART")) {
+			//		PhysXManager::GetInstance().RespawnVehicle();
+			//		is_paused = false;
+			//	}
+			//	ImGui::End();
+			//	ImGui::Render();
+			//}
+			//ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 		}
 		return true;
@@ -258,7 +272,29 @@ protected:
 		return 0;
 	}
 
-	bool InitObjets() {
+	bool InitObjets() {// Création d’un objet sprite
+		// Création de l’afficheur de sprites et ajout des sprites
+		std::unique_ptr<AfficheurSprite> pAfficheurSprite =
+			std::make_unique<AfficheurSprite>(pDispositif);
+		/*pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 200, 400);
+		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
+		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
+		AfficheurTexte::Init();
+		const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
+		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
+			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
+		auto pTexte2 = new AfficheurTexte(pDispositif, 300, 100,
+			pPolice.get()); 
+		pTexte2->Ecrire(L"Test de texte");
+		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
+		pTexte2->Ecrire(L"yolo");
+		auto pTexte3 = new AfficheurTexte(pDispositif, 300, 100,
+			pPolice.get());
+		pTexte3->Ecrire(L"Test de texte2");
+		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
+		UIManager::GetInstance().AddUIObject("chrono", pTexte2);
+		UIManager::GetInstance().AddUIObject("speed", pTexte3);
+		new DirectXMeshObject(std::move(pAfficheurSprite));
 		// =============== Skybox ===============
 		// Création du mesh
 		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, pDispositif);

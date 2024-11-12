@@ -141,6 +141,7 @@ BEGIN
     ERREUR_CREATION_DIRECTINPUT "Erreur de création du DirectInput"
     ERREUR_CREATION_CLAVIER "Erreur de création du clavier"
     ERREUR_CREATION_FORMAT_CLAVIER "Erreur dans le format du clavier"
+    DXE_ERREURCREATION_BLENDSTATE "Erreur de création du BlendState"
 END
 
 #endif    // Français (Canada) resources
