@@ -1,4 +1,4 @@
-#include "StdAfx.h" 
+#include "stdafx.h" 
 #include "Sommet.h" 
 
 namespace PM3D 

@@ -1,4 +1,4 @@
-﻿#include "StdAfx.h"
+﻿#include "stdafx.h"
 #include <string>
 #include "ObjetMesh.h"
 #include "moteurWindows.h"

@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "fstream"
 
 #include "Vehicle.h"
 
@@ -98,7 +99,7 @@ bool Vehicle::initVehicle()
 	gVehicle.mEngineDriveState.gearboxState.targetGear = gVehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
 
 	//Set the vehicle to use the automatic gearbox.
-	gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
+		gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
 
 	//Set up the simulation context.
 	//The snippet is set up with
@@ -113,7 +114,8 @@ bool Vehicle::initVehicle()
 	gVehicleSimulationContext.scale.scale = 1.0f;
 	gVehicleSimulationContext.gravity = PxVec3(0.0f, 0.0f, 0.0f);
 	gVehicleSimulationContext.physxScene = gScene;
-	gVehicleSimulationContext.physxActorUpdateMode = PxVehiclePhysXActorUpdateMode::eAPPLY_ACCELERATION;
+	gVehicleSimulationContext.physxActorUpdateMode = PxVehiclePhysXActorUpdateMode::eAPPLY_VELOCITY;
+
 	return true;
 }
 
@@ -151,6 +153,10 @@ void Vehicle::stepPhysics(float timestep)
 	const PxU8 nbSubsteps = (forwardSpeed < 5.0f ? 3 : 1);
 	gVehicle.mComponentSequence.setSubsteps(gVehicle.mComponentSequenceSubstepGroupHandle, nbSubsteps);
 	gVehicle.step(timestep, gVehicleSimulationContext);
+
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "Gear : " << gVehicle.mEngineDriveState.gearboxState.currentGear << '\n';
+	logFile.close();
 
 	//Forward integrate the phsyx scene by a single timestep.
 	gScene->simulate(timestep);

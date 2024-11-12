@@ -4,5 +4,5 @@
 // stdafx.obj contient les informations de type précompilées
 
 
-// TODO : faites référence aux en-têtes supplémentaires nécessaires dans STDAFX.H
+// TODO : faites référence aux en-têtes supplémentaires nécessaires dans stdafx.h
 // absents de ce fichier

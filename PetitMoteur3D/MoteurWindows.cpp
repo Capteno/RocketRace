@@ -3,6 +3,9 @@
 #include "MoteurWindows.h"
 #include "CameraManager.h"
 
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);                // Use ImGui::GetCurrentContext()
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandlerEx(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam, ImGuiIO& io); // Doesn't use ImGui::GetCurrentContext()
+
 namespace PM3D
 {
 
@@ -110,6 +113,10 @@ bool MoteurWindows::RunSpecific()
 	// Y-a-t'il un message Windows à traiter?
 	if (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 	{
+		if (msg.message == WM_SIZE) {
+			ImGui_ImplDX11_InvalidateDeviceObjects();
+		}
+
 		// Est-ce un message de fermeture ?
 		if (msg.message == WM_QUIT)
 		{
@@ -152,6 +159,10 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 	int wmId, wmEvent;
 	PAINTSTRUCT ps;
 	HDC hdc;
+
+	if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam)) {
+		return true;
+	}
 
 	switch (message)
 	{

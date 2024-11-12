@@ -26,6 +26,10 @@
 #include "PhysXManager.h"
 #include "RenderManager.h"
 
+#include "ImGui/imgui.h"
+#include "ImGui/imgui_impl_dx11.h"
+#include "ImGui/imgui_impl_win32.h"
+
 #include "Constantes.h"
 
 #include <iostream>
@@ -33,9 +37,10 @@
 #include <vector>
 #include <memory>
 
+
+
 namespace PM3D
 {
-
 //
 //   TEMPLATE : Moteur
 //
@@ -60,11 +65,12 @@ protected:
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
-	GestionnaireDeTextures texturesManager;			// Le gestionnaire de texture 
+	GestionnaireDeTextures texturesManager;				// Le gestionnaire de texture 
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
 
 private:
 	// ... //
+	float test = 100.0f;
 
 public:
 	virtual void Run() {
@@ -76,6 +82,19 @@ public:
 			if (bBoucle) {
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
+
+				// Début du frame ImGui
+				ImGui_ImplDX11_NewFrame();
+				ImGui_ImplWin32_NewFrame();
+				ImGui::NewFrame();
+
+				ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
+				ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
+
+				//ImGui::ShowDemoWindow();
+
+				ImGui::Render();
+				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
@@ -115,8 +134,17 @@ public:
 		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
+
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
+
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGuiIO& io = ImGui::GetIO();
+		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
+		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
+		ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
+
 		return 0;
 	}
 
@@ -186,10 +214,10 @@ protected:
 		
 
 		// ============== PhysX =================
-		const PxTransform transformMur(PxVec3(0.0f, -540.0f, 50.0f));
-		const float xMur = 25.0f;
-		const float yMur = 50.0f;
-		const float zMur = 5.0f;
+		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
+		const float xMur = 15.0f;
+		const float yMur = 25.0f;
+		const float zMur = 3.0f;
 
 		// =========================================================== Centre de gravité ========================================================================= //
 
@@ -217,8 +245,8 @@ protected:
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
-		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/grass.dds", pDispositif));
-
+		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", pDispositif));
+		//pMeshMur->Move(transformMur.p.x, transformMur.p.y, transformMur.p.z);
 		// Création de l'objet physx
 		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
 		PxShape* pShapeMur = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysXManager::GetInstance().GetMaterial());
@@ -296,6 +324,11 @@ protected:
 	}
 
 	virtual void Cleanup() {
+
+		// Nettoyage ImGui
+		ImGui_ImplDX11_Shutdown();
+		ImGui_ImplWin32_Shutdown();
+		ImGui::DestroyContext();
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;
