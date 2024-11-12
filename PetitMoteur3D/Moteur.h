@@ -13,8 +13,8 @@
 #include "CameraManager.h"
 
 #include "DIManipulateur.h" 
-
 #include "ChargeurOBJ.h" 
+#include "Chronometer.h" 
 
 #include "TypeObject.h"
 #include "ObjetMesh.h"
@@ -36,7 +36,6 @@
 #include <fstream>
 #include <vector>
 #include <memory>
-#include <chrono>
 
 namespace PM3D
 {
@@ -57,8 +56,6 @@ template <class T, class TClasseDispositif> class Moteur : public CSingleton<T>
 {
 public:
 	// ... //
-	std::chrono::high_resolution_clock::time_point start_time;
-	bool running = false;
 
 protected: 
 	int64_t TempsSuivant = 0;							//
@@ -73,31 +70,6 @@ private:
 	// ... //
 
 public:
-
-	void startChrono() {
-		start_time = std::chrono::high_resolution_clock::now();
-		running = true;
-	}
-
-	double stop() {
-		if (running) {
-			auto end_time = std::chrono::high_resolution_clock::now();
-			std::chrono::duration<double> duration = end_time - start_time;
-			running = false;
-			return duration.count();
-		}
-		return 0.0;  // Si le chrono n'a pas été démarré, retourner 0
-	}
-
-	double elapsed() {
-		if (running) {
-
-			auto current_time = std::chrono::high_resolution_clock::now();
-			std::chrono::duration<double> duration = current_time - start_time;
-			return duration.count();
-		}
-		return 0.0;
-	}
 
 	virtual void Run() {
 		bool bBoucle = true;
@@ -154,11 +126,11 @@ public:
 		IMGUI_CHECKVERSION();
 		ImGui::CreateContext();
 		ImGuiIO& io = ImGui::GetIO();
-		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
+		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND());
 		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
-		ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
+		ImGui::StyleColorsDark();
 
-		startChrono();
+		Chronometer::GetInstance().Start();
 
 		return 0;
 	}
@@ -190,8 +162,6 @@ public:
 
 			////ImGui::ShowDemoWindow();
 
-			Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
-
 			ImGui_ImplDX11_NewFrame();
 			ImGui_ImplWin32_NewFrame();
 			ImGui::NewFrame();
@@ -200,10 +170,8 @@ public:
 			ImGui::SetNextWindowSize(ImVec2(1000,1000));
 
 			ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
-			ImGui::Text("%.1f km/h", abs(pVehicle->GetCurrentSpeed()));
-
-			double elapsedTime = elapsed(); // Récupérer le temps écoulé
-			ImGui::Text("Elapsed Time : %.1f sec", elapsedTime);
+			ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
+			ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
 
 			// Fin de la fenêtre
 			ImGui::End();

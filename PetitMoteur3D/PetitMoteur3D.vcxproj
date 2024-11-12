@@ -118,6 +118,7 @@
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="Bloc.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="Chronometer.cpp" />
     <ClCompile Include="DIManipulateur.cpp" />
     <ClCompile Include="ChargeurOBJ.cpp" />
     <ClCompile Include="ImGui\imgui.cpp">
@@ -190,6 +191,7 @@
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="Bloc.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Chronometer.h" />
     <ClInclude Include="DIManipulateur.h" />
     <ClInclude Include="Chargeur.h" />
     <ClInclude Include="ChargeurOBJ.h" />
