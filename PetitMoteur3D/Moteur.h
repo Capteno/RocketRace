@@ -170,6 +170,8 @@ public:
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 		////ImGui::ShowDemoWindow();
 
+			const float width = static_cast<float>(pDispositif->GetLargeurClient());
+			const float height = static_cast<float>(pDispositif->GetHauteurClient());
 			if (!is_paused) {
 				ImGui_ImplDX11_NewFrame();
 				ImGui_ImplWin32_NewFrame();
@@ -191,9 +193,10 @@ public:
 				ImGui_ImplDX11_NewFrame();
 				ImGui_ImplWin32_NewFrame();
 				ImGui::NewFrame();
-				ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
-				ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
-				ImGui::SetNextWindowSize(ImVec2(1000, 1000));
+				ImGui::SetNextWindowBgAlpha(128.0f); // Rendre l'arrière-plan de la fenêtre transparent
+				ImVec2 center = ImGui::GetMainViewport()->GetCenter();
+				ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+				ImGui::SetNextWindowSize(ImVec2(0, 0));
 				ImGui::Begin("Pause Menu", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
 
 				ImGui::SetWindowFontScale(3);
