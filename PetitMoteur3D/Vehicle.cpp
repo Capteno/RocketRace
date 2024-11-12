@@ -87,9 +87,8 @@ bool Vehicle::initVehicle()
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
 		shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
 		shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
-		shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);
 		shape->setSimulationFilterData(vehiculeFilterData);
-		shape->release();
 	}
 
 	gVehicle.setUpActor(*gScene, INIT_TRANSFORM_VEHICLE, gVehicleName);
@@ -161,6 +160,12 @@ void Vehicle::stepPhysics(float timestep)
 	//Forward integrate the phsyx scene by a single timestep.
 	gScene->simulate(timestep);
 	gScene->fetchResults(true);
+}
+
+float Vehicle::GetCurrentSpeed() {
+	const PxVec3 linVel = gVehicle.mPhysXState.physxActor.rigidBody->getLinearVelocity();
+	const PxVec3 forwardDir = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose().q.getBasisVector2();
+	return linVel.dot(forwardDir);
 }
 
 void Vehicle::Update() {

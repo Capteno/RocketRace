@@ -4,6 +4,7 @@
 #include "Constantes.h"
 #include "Vehicle.h"
 #include "PlanetFilterShader.h"
+#include "Chronometer.h"
 
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
@@ -123,6 +124,10 @@ void PhysXManager::RespawnVehicle() {
 	pVehicleObject->initVehicle();
 	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
 	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
+
+	Chronometer::GetInstance().Stop();
+	Chronometer::GetInstance().Start();
+
 	needRespawn = false;
 }
 
