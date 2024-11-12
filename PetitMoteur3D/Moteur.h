@@ -83,18 +83,18 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				//// Début du frame ImGui
-				//ImGui_ImplDX11_NewFrame();
-				//ImGui_ImplWin32_NewFrame();
-				//ImGui::NewFrame();
+				// Début du frame ImGui
+				ImGui_ImplDX11_NewFrame();
+				ImGui_ImplWin32_NewFrame();
+				ImGui::NewFrame();
 
-				//ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
-				//ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
+				ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
+				ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
 
-				////ImGui::ShowDemoWindow();
+				//ImGui::ShowDemoWindow();
 
-				//ImGui::Render();
-				//ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+				ImGui::Render();
+				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
@@ -138,12 +138,12 @@ public:
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
 
-		//IMGUI_CHECKVERSION();
-		//ImGui::CreateContext();
-		//ImGuiIO& io = ImGui::GetIO();
-		//ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
-		//ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
-		//ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
+		IMGUI_CHECKVERSION();
+		ImGui::CreateContext();
+		ImGuiIO& io = ImGui::GetIO();
+		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND()); // Utilisation de la fenêtre du moteur
+		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
+		ImGui::StyleColorsDark(); // Changer le style pour un thème sombre
 
 		return 0;
 	}
@@ -208,19 +208,15 @@ protected:
 
 	bool InitObjets() {
 		// =============== Skybox ===============
+		// Création du mesh
 		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // true sert à rien c'est pour differencier les constructeur
-		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
-		
+		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // RENOMMER GETNEWTEXTURE2
 
-		// ============== PhysX =================
-		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
-		const float xMur = 15.0f;
-		const float yMur = 25.0f;
-		const float zMur = 3.0f;
+		// Création de l'objet DirectXMeshObject
+		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
+
 
 		// =========================================================== Centre de gravité ========================================================================= //
-
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
 	
@@ -241,7 +237,13 @@ protected:
 		// Création du DynamicMeshObject
 		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);		PhysXManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
 
+
 		// ================================================================== Mur ================================================================================ //
+		// Constantes pour le mur
+		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
+		const float xMur = 15.0f;
+		const float yMur = 25.0f;
+		const float zMur = 3.0f;
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
@@ -257,12 +259,14 @@ protected:
 			pPhysXMur->attachShape(*pShapeMur);
 			pShapeMur->release();
 		}
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
 
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
-		// ================================================================== Planet ================================================================================ //
 
+		// ================================================================== Planet ================================================================================ //
+		// Création de l'objet physx
 		PxRigidStatic* pPlanetPX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_PLANET);
 		PxShape* pShapePlanet = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_PLANET), * PhysXManager::GetInstance().GetMaterial());
 		if (pShapePlanet) {
@@ -274,15 +278,19 @@ protected:
 		}
 		PhysXManager::GetInstance().GetScene()->addActor(*pPlanetPX);
 
+		// Création du mesh
 		ChargeurOBJ chargeurPlanet;
 		chargeurPlanet.Chargement(ParametresChargement{ "planet.obj", ".\\modeles\\" });
 
 		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet, pDispositif);
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
+		// Création du StaticMeshObject
 		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
 
+
 		// ================================================================ VEHICULE ============================================================================== //
+		// Création du mesh
 		ChargeurOBJ chargeurCar;
 		chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
 
@@ -290,6 +298,7 @@ protected:
 		pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
 		pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 
+		// Création du Vehicle
 		Vehicle* pVehicle = new Vehicle(std::move(pCar));
 
 		return true;
