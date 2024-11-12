@@ -26,8 +26,9 @@ void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 			currentTypeCamera = FIRST_PERSON;
 			pCurrentCamera = pThirdPersonCamera;
-			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-			PhysXManager::GetInstance().GetScene()->addActor(*pFirstPersonCamera->GetRigidDynamic());
+			if (pCameraToRemove != nullptr)
+				PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+			PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
 		}
 		else { // Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {

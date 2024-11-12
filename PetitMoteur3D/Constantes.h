@@ -23,9 +23,9 @@ constexpr float SPEED			= 0.25f;									//
 constexpr float SENSIBILITY_X	= 0.0001f;									//	
 constexpr float SENSIBILITY_Y	= 0.0001f;									//
 																			//
-constexpr float X_PHYSX_CAMERA	= 1.0f;										//
-constexpr float Y_PHYSX_CAMERA	= 1.0f;										//
-constexpr float Z_PHYSX_CAMERA	= 2.0f;										//
+constexpr float X_PHYSX_CAMERA	= 0.25f;									//
+constexpr float Y_PHYSX_CAMERA	= 0.25f;									//
+constexpr float Z_PHYSX_CAMERA	= 0.5f;										//
 																			//
 // =============================== FREE CAM =============================== //
 																			//
@@ -56,7 +56,7 @@ constexpr float ORIENTATION_LEVEL	= 0.0f * XM_PI/2;						//
 // =========================== FIRST PERSON CAM =========================== //
 																			//
 constexpr float Y_DIFF_FIRST		= 0.0f;									//
-constexpr float Z_DIFF_FIRST		= 15.0f;								//
+constexpr float Z_DIFF_FIRST		= 5.0f;									//
 constexpr float ORIENTATION_FIRST	= 0.0f * XM_PI / 2;						//
 																			//
 // =========================== THIRD PERSON CAM =========================== //

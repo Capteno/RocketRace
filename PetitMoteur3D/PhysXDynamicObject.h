@@ -11,7 +11,7 @@ public:
 	PhysXDynamicObject(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject(PxRigidBody* rigidDynamic);
-	~PhysXDynamicObject();
+	virtual ~PhysXDynamicObject();
 
 	PxRigidBody* GetRigidDynamic() { return rigidDynamic; }
 	void SetRigidDynamic(PxRigidBody* _rigidDynamic) { rigidDynamic = _rigidDynamic; }
