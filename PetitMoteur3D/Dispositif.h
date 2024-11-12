@@ -25,18 +25,14 @@ namespace PM3D
 		};
 		virtual void PresentSpecific() = 0;
 
-		uint32_t GetLargeur() const { return largeurEcran; }
-		uint32_t GetHauteur() const { return hauteurEcran; }
-
-		uint32_t GetLargeurClient() const { return largeur; }
-		uint32_t GetHauteurClient() const { return hauteur; }
+		uint32_t GetLargeur() const { return widthWindow; }
+		uint32_t GetHauteur() const { return heightWindow; }
 
 	protected:
-		uint32_t largeurEcran;
-		uint32_t hauteurEcran;
+		uint32_t widthScreen;
+		uint32_t heightScreen;
 
-		uint32_t largeur;
-		uint32_t hauteur;
-
+		uint32_t widthWindow;
+		uint32_t heightWindow;
 	};
 } // namespace PM3D
