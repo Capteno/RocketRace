@@ -166,25 +166,60 @@ public:
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
 				AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			}
-				RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
-				TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
-			////ImGui::ShowDemoWindow();
+			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
+		////ImGui::ShowDemoWindow();
 
+			if (!is_paused) {
 				ImGui_ImplDX11_NewFrame();
 				ImGui_ImplWin32_NewFrame();
 				ImGui::NewFrame();
 				ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
 				ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
 				ImGui::SetNextWindowSize(ImVec2(1000, 1000));
-
 				ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+
+				//ImGui::SetWindowFontScale(2); 
 				ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
 				ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
 
 				// Fin de la fenêtre
 				ImGui::End();
 				ImGui::Render();
-				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+			}
+			else {
+				ImGui_ImplDX11_NewFrame();
+				ImGui_ImplWin32_NewFrame();
+				ImGui::NewFrame();
+				ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
+				ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
+				ImGui::SetNextWindowSize(ImVec2(1000, 1000));
+				ImGui::Begin("Pause Menu", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+
+				ImGui::SetWindowFontScale(3);
+				//ImGuiStyle& style = ImGui::GetStyle();
+
+				//float size = ImGui::CalcTextSize("MENU PAUSE").x + style.FramePadding.x * 2.0f;
+				//float avail = ImGui::GetContentRegionAvail().x;
+				//float off = (avail - size) * 0.5; //0.5 pour centrer
+				//if (off > 0.0f)
+				//	ImGui::SetCursorPosX(ImGui::GetCursorPosX() + off);
+
+				ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(0, 0, 0, 255));
+				ImGui::Text("MENU PAUSE");
+				ImGui::PopStyleColor();
+				if (ImGui::Button("Resume")) {
+					is_paused = false;
+					Chronometer::GetInstance().Resume();
+				}
+				if (ImGui::Button("Restart")) {
+					PhysXManager::GetInstance().RespawnVehicle();
+					is_paused = false;
+				}
+				ImGui::End();
+				ImGui::Render();
+			}
+			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 
 		}
 		return true;
