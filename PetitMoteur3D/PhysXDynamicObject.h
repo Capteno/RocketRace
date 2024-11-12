@@ -7,10 +7,11 @@ protected:
 	PxRigidBody* rigidDynamic;
 
 public:
-	PhysXDynamicObject() { rigidDynamic = nullptr; }
+	PhysXDynamicObject();
 	PhysXDynamicObject(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject(PxRigidBody* rigidDynamic);
+	~PhysXDynamicObject();
 
 	PxRigidBody* GetRigidDynamic() { return rigidDynamic; }
 	void SetRigidDynamic(PxRigidBody* _rigidDynamic) { rigidDynamic = _rigidDynamic; }

@@ -113,10 +113,6 @@ bool MoteurWindows::RunSpecific()
 	// Y-a-t'il un message Windows à traiter?
 	if (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 	{
-		if (msg.message == WM_SIZE) {
-			ImGui_ImplDX11_InvalidateDeviceObjects();
-		}
-
 		// Est-ce un message de fermeture ?
 		if (msg.message == WM_QUIT)
 		{

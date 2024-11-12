@@ -83,19 +83,6 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				// Début du frame ImGui
-				ImGui_ImplDX11_NewFrame();
-				ImGui_ImplWin32_NewFrame();
-				ImGui::NewFrame();
-
-				ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
-				ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
-
-				//ImGui::ShowDemoWindow();
-
-				ImGui::Render();
-				ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
-
 				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
 				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
 				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
@@ -172,6 +159,19 @@ public:
 			AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
+
+			// Début du frame ImGui
+			ImGui_ImplDX11_NewFrame();
+			ImGui_ImplWin32_NewFrame();
+			ImGui::NewFrame();
+
+			//ImGui::SliderFloat("X Vehicule", &test, 5.0f, 200.0f);
+			//ImGui::Text("X Vehicule : %.2f", SIZE_X_VEHICLE);
+
+			ImGui::ShowDemoWindow();
+
+			ImGui::Render();
+			ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 		}
 		return true;
 	}
