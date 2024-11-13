@@ -20,9 +20,13 @@ namespace PM3D
 		ID3D11Texture2D* pDepthTexture;
 		ID3D11DepthStencilView* pDepthStencilView;
 		ID3D11DepthStencilState* pDepthStencilState;
+		ID3D11DepthStencilState* pDepthStencilStateDisabled;
 
 		ID3D11RasterizerState* mSolidCullBackRS;
-
+		// Pour le mélange alpha (transparence)
+		ID3D11BlendState* alphaBlendEnable;
+		ID3D11BlendState* alphaBlendDisable;
+		void InitBlendStates();
 	public:
 		DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd);
 		~DispositifD3D11();
@@ -46,6 +50,8 @@ namespace PM3D
 
 		void SetViewPort(int width, int height);
 		
+		void ActiverMelangeAlpha();
+		void DesactiverMelangeAlpha();
 	};
 }
 

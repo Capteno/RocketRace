@@ -5,7 +5,6 @@
 
 #include <fstream>
 #include <iostream>
-using namespace std;
 namespace PM3D
 {
 	struct ShadersParams
@@ -23,10 +22,10 @@ namespace PM3D
 	};
 
 	void Terrain::ReadMesh() {
-		ifstream file("reunion.bin", ios::binary);
+		std::ifstream file("reunion.bin", std::ios::binary);
 
 		if (!file) {
-			cerr << "Erreur lors de l'ouverture du fichier." << endl;
+			std::cerr << "Erreur lors de l'ouverture du fichier." << std::endl;
 			return;
 		}
 

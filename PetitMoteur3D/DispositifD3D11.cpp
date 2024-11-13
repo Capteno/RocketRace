@@ -6,6 +6,35 @@
 #include "Util.h" 
 namespace PM3D
 {
+	void DispositifD3D11::InitBlendStates()
+	{
+		D3D11_BLEND_DESC blendDesc;
+
+		// Effacer la description
+		ZeroMemory(&blendDesc, sizeof(D3D11_BLEND_DESC));
+		// On initialise la description pour un mélange alpha classique
+		blendDesc.RenderTarget[0].BlendEnable = TRUE;
+		blendDesc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
+		blendDesc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
+		blendDesc.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
+		blendDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
+		blendDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
+		blendDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
+		blendDesc.RenderTarget[0].RenderTargetWriteMask =
+			D3D11_COLOR_WRITE_ENABLE_ALL;
+		// On créé l’état alphaBlendEnable
+		DXEssayer(pD3DDevice->CreateBlendState(&blendDesc, &alphaBlendEnable),
+			DXE_ERREURCREATION_BLENDSTATE);
+		// Seul le booleen BlendEnable nécessite d’être modifié
+		blendDesc.RenderTarget[0].BlendEnable = FALSE;
+		// On créé l’état alphaBlendDisable
+		DXEssayer(pD3DDevice->CreateBlendState(&blendDesc, &alphaBlendDisable),
+			DXE_ERREURCREATION_BLENDSTATE);
+		
+		// Activer le mélange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
+			0xffffffff);
+	}
 	// FONCTION : DispositifD3D11, constructeur paramètré 
 	// BUT : Constructeur de notre classe spécifique de dispositif 
 	// PARAMÈTRES: 
@@ -94,7 +123,8 @@ namespace PM3D
 		CreateRenderTarget();
 
 		InitDepthBuffer();
-
+		// Initialiser les états de mélange (blending states)
+		InitBlendStates();
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
@@ -142,6 +172,8 @@ namespace PM3D
 		depthStencilDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 
 		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
+		depthStencilDesc.DepthEnable = FALSE;
+		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilStateDisabled), 0);
 	}
 
 	void DispositifD3D11::WindowResize(int width, int height) {
@@ -212,5 +244,19 @@ namespace PM3D
 		vp.TopLeftX = 0;
 		vp.TopLeftY = 0;
 		pImmediateContext->RSSetViewports(1, &vp);
+	}
+	void DispositifD3D11::ActiverMelangeAlpha()
+	{
+		// Activer le mélange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
+			0xffffffff);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled,1);
+	}
+	void DispositifD3D11::DesactiverMelangeAlpha()
+	{
+		// Désactiver le mélange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendDisable, nullptr,
+			0xffffffff);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 	}
 }

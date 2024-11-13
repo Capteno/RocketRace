@@ -4,7 +4,6 @@
 #include "d3dx11effect.h"
 #include "chargeur.h"
 #include <vector>
-using namespace std;
 namespace PM3D
 {
 
@@ -20,8 +19,8 @@ namespace PM3D
 		void Anime(float tempsEcoule);
 
 	private:
-		vector<int> SubsetIndex;
-		vector<int> SubsetMaterialIndex;
+		std::vector<int> SubsetIndex;
+		std::vector<int> SubsetMaterialIndex;
 
 
 		ObjetMesh();
@@ -42,8 +41,8 @@ namespace PM3D
 		class CMaterial
 		{
 		public:
-			string NomFichierTexture;
-			string NomMateriau;
+			std::string NomFichierTexture;
+			std::string NomMateriau;
 			ID3D11ShaderResourceView* pTextureD3D;
 			XMFLOAT4 Ambient;
 			XMFLOAT4 Diffuse;
@@ -88,9 +87,9 @@ namespace PM3D
 		ID3D11Buffer* pIndexBuffer;
 		// Les sous-objets
 		int NombreSubmesh; // Nombre de sous-objets dans le mesh
-		vector<int> SubmeshMaterialIndex; // Index des matériaux
-		vector<int> SubmeshIndex; // Index des sous-objets
-		vector<CMaterial> Material; // Vecteur des matériaux
+		std::vector<int> SubmeshMaterialIndex; // Index des matériaux
+		std::vector<int> SubmeshIndex; // Index des sous-objets
+		std::vector<CMaterial> Material; // Vecteur des matériaux
 		// Pour les effets et shaders
 		ID3D11SamplerState* pSampleState;
 		ID3D11Buffer* pConstantBuffer;
