@@ -3,6 +3,7 @@
 #include <string.h>
 #include "DispositifD3D11.h"
 #include <gdiplus.h>
+#include "Texture.h"
 
 
 #include <string>
@@ -14,7 +15,7 @@ namespace PM3D
 	{
 	public:
 		AfficheurTexte(DispositifD3D11* pDispositif, int largeur, int hauteur,
-			Gdiplus::Font* pPolice);
+			Gdiplus::Font* pPolice, std::string NomTexture);
 		~AfficheurTexte();
 		void Ecrire(const std::wstring& s);
 		ID3D11ShaderResourceView* GetTextureView() { return pTextureView; }

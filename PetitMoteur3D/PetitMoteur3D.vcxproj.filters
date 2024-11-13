@@ -94,6 +94,12 @@
     <Filter Include="Fichiers d%27en-tête\ImGui">
       <UniqueIdentifier>{1a2b8c7d-1083-4550-8ff2-831b9e7c97f4}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\UI">
+      <UniqueIdentifier>{8419a3eb-4805-4bed-a71d-244ba97a7e1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\UI">
+      <UniqueIdentifier>{d18f026f-cb78-4adb-a59a-4df5b12a9d6c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -237,14 +243,14 @@
     <ClCompile Include="Chronometer.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="UIManager.cpp">
+      <Filter>Fichiers sources\UI</Filter>
+    </ClCompile>
     <ClCompile Include="AfficheurTexte.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
     <ClCompile Include="AfficheurSprite.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="UIManager.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -416,14 +422,14 @@
     <ClInclude Include="Chronometer.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
-    <ClInclude Include="AfficheurTexte.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="AfficheurSprite.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="AfficheurTexte.h">
+      <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
     <ClInclude Include="UIManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
