@@ -19,7 +19,7 @@ namespace PM3D
 		Gdiplus::GdiplusShutdown(token);
 	}
 	AfficheurTexte::AfficheurTexte(DispositifD3D11* pDispositif, int largeur,
-		int hauteur, Gdiplus::Font* pPolice, std::string NomTexture)
+		int hauteur, Gdiplus::Font* pPolice, XMINT4 brushColor, XMINT4 backgroundColor)
 		: pDispo(pDispositif)
 		, TexWidth(largeur)
 		, TexHeight(hauteur)
@@ -32,10 +32,6 @@ namespace PM3D
 		, pBlackBrush(nullptr)
 	{
 
-		GestionnaireDeTextures& TexturesManager =
-			MoteurWindows::GetInstance().GetTextureManager();
-		std::wstring ws(NomTexture.begin(), NomTexture.end());
-		auto background= TexturesManager.GetNewTexture(ws.c_str(), pDispositif)->GetD3DTexture();
 		// Créer le bitmap et un objet GRAPHICS (un dessinateur)
 		pCharBitmap = std::make_unique<Gdiplus::Bitmap>(TexWidth, TexHeight,
 			PixelFormat32bppARGB);
@@ -52,11 +48,13 @@ namespace PM3D
 		pCharGraphics->SetTextRenderingHint(hint);
 		// Un brosse noire pour le remplissage
 		// Notez que la brosse aurait pu être passée
-		// en paramètre pour plus de flexibilité
-		pBlackBrush = std::make_unique<Gdiplus::SolidBrush>(Gdiplus::Color(255,
-			0, 0, 0));
+		// en paramètre pour plus de flexibilité (note de joris : c'est fait)
+		pBlackBrush = std::make_unique<Gdiplus::SolidBrush>(Gdiplus::Color(brushColor.x,
+			brushColor.y, brushColor.z, brushColor.w));
+		pBackgroundColor = std::make_unique<Gdiplus::Color>(brushColor.x,
+			brushColor.y, brushColor.z, brushColor.w);
 		// On efface le bitmap (notez le NOIR TRANSPARENT...)
-		pCharGraphics->Clear(Gdiplus::Color(0, 0, 0, 0));
+		pCharGraphics->Clear(*pBackgroundColor);
 		// Nous pourrions ici écrire une valeur initiale sur le bitmap
 		// std ::wstring s=L"Valeur initiale";
 		// pCharGraphics->DrawString( s.c_str(), s.size(), pFont, PointF( 0.0f, 0.0f ), pBlackBrush.get() );
@@ -102,7 +100,7 @@ namespace PM3D
 	void AfficheurTexte::Ecrire(const std::wstring& s)
 	{
 		// Effacer
-		pCharGraphics->Clear(Gdiplus::Color(0, 0, 0, 0));
+		pCharGraphics->Clear(*pBackgroundColor);
 		// Écrire le nouveau texte
 		pCharGraphics->DrawString(s.c_str(), static_cast<int>(s.size()), pFont,
 			Gdiplus::PointF(0.0f, 0.0f), pBlackBrush.get());
@@ -114,4 +112,8 @@ namespace PM3D
 			bmData.Scan0, TexWidth * 4, 0);
 		pCharBitmap->UnlockBits(&bmData);
 	}
+
+	void AfficheurTexte::ChangeBrush(XMINT4 color) { pBlackBrush->SetColor(Gdiplus::Color(color.x, color.y, color.z, color.w)); }
+	void AfficheurTexte::ChangeBackground(XMINT4 color) { pBackgroundColor = std::make_unique<Gdiplus::Color>(color.x, color.y, color.z, color.w); }
+
 }

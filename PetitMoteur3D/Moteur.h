@@ -122,6 +122,13 @@ public:
 						if (is_paused) Chronometer::GetInstance().Pause();
 						else Chronometer::GetInstance().Resume();
 					}
+					if (inputManager.is_leftbutton_released()) {
+						auto etatSouris = inputManager.EtatSouris();
+						UIManager::GetInstance().DetectClickOnButton(etatSouris.lX, etatSouris.lY, etatSouris.lZ);
+						is_paused = !is_paused;
+						if (is_paused) Chronometer::GetInstance().Pause();
+						else Chronometer::GetInstance().Resume();
+					}
 				}
 				bBoucle = Animation();
 				CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
@@ -177,8 +184,8 @@ public:
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 
 
-			UIManager::GetInstance().GetUIObject("speed")->Ecrire(L""+std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
-			UIManager::GetInstance().GetUIObject("chrono")->Ecrire(L"Elapsed Time : "+std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
+			UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
+			UIManager::GetInstance().UpdateUIObject("chrono", L"Elapsed Time : "+std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
 
 
@@ -378,16 +385,15 @@ protected:
 		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
 			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
 		auto pTexte2 = new AfficheurTexte(pDispositif, 300, 100,
-			pPolice.get(), "Textures/uneTexture.dds");
-		pTexte2->Ecrire(L"Test de texte");
+			pPolice.get(), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
+		pTexte2->Ecrire(L"chrono");
 		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
-		pTexte2->Ecrire(L"yolo");
 		auto pTexte3 = new AfficheurTexte(pDispositif, 300, 100,
-			pPolice.get(), "Textures/uneTexture.dds");
-		pTexte3->Ecrire(L"Test de texte2");
+			pPolice.get(), XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0));
+		pTexte3->Ecrire(L"speed");
 		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
-		UIManager::GetInstance().AddUIObject("chrono", pTexte2);
-		UIManager::GetInstance().AddUIObject("speed", pTexte3);
+		UIManager::GetInstance().AddUIObject("chrono", &UIElement(pTexte2, XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0)));
+		UIManager::GetInstance().AddUIObject("speed", &UIElement(pTexte3, XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0)));
 		new DirectXMeshObject(std::move(pAfficheurSprite));
 		return true;
 	}

@@ -4,6 +4,8 @@
 #include "DispositifD3D11.h"
 #include <gdiplus.h>
 #include "Texture.h"
+#include "d3dx11effect.h"
+#include "Objet3D.h"
 
 
 #include <string>
@@ -15,9 +17,11 @@ namespace PM3D
 	{
 	public:
 		AfficheurTexte(DispositifD3D11* pDispositif, int largeur, int hauteur,
-			Gdiplus::Font* pPolice, std::string NomTexture);
+			Gdiplus::Font* pPolice, XMINT4 brushColor, XMINT4 backgroundColor);
 		~AfficheurTexte();
 		void Ecrire(const std::wstring& s);
+		void ChangeBrush(XMINT4);
+		void ChangeBackground(XMINT4);
 		ID3D11ShaderResourceView* GetTextureView() { return pTextureView; }
 		static void Init();
 		static void Close();
@@ -32,6 +36,7 @@ namespace PM3D
 		std::unique_ptr<Gdiplus::Bitmap> pCharBitmap;
 		std::unique_ptr<Gdiplus::Graphics> pCharGraphics;
 		std::unique_ptr<Gdiplus::SolidBrush> pBlackBrush;
+		std::unique_ptr<Gdiplus::Color> pBackgroundColor;
 		// Variables statiques pour GDI+
 		static ULONG_PTR token;
 	};

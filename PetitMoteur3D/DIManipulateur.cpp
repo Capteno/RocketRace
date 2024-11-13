@@ -96,6 +96,7 @@ bool DIManipulateur::ToucheRelachee(UINT touche) noexcept
 
 void DIManipulateur::SaisirEtatSouris() noexcept
 {
+	previousMouseState = mouseState;
 	pSouris->GetDeviceState(sizeof(mouseState), (void*)&mouseState);
 }
 

@@ -178,6 +178,7 @@
     </ClCompile>
     <ClCompile Include="Terrain.cpp" />
     <ClCompile Include="Texture.cpp" />
+    <ClCompile Include="UIElement.cpp" />
     <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="Vehicle.cpp" />
     <ClCompile Include="VehiculeCamera.cpp" />
@@ -238,6 +239,7 @@
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />
     <ClInclude Include="TypeObject.h" />
+    <ClInclude Include="UIElement.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="util.h" />
     <ClInclude Include="Vehicle.h" />
