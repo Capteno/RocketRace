@@ -98,4 +98,5 @@ PxTransform VehiculeCamera::GetTransformCamera() {
 		
 		return PxTransform(vecPos, PxQuat(mat));
 	}
+	return PxTransform(vecPos, PxQuat(mat));
 }

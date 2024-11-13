@@ -36,8 +36,8 @@ bool MoteurWindows::InitAppInstance()
 	// Initialise les chaînes globales
 	LoadString(hAppInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
 	LoadString(hAppInstance, IDC_PETITMOTEUR3D, szWindowClass, MAX_LOADSTRING);
-	MyRegisterClass(hAppInstance);
 
+	MyRegisterClass(hAppInstance);
 	hMainWnd = CreateWindow(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
 		CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hAppInstance, NULL);
 
@@ -81,10 +81,9 @@ ATOM MoteurWindows::MyRegisterClass(HINSTANCE hInstance)
 	wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_PETITMOTEUR3D));
 	wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
 	wcex.hbrBackground = 0;
-	wcex.lpszMenuName = MAKEINTRESOURCE(IDC_PETITMOTEUR3D);
+	wcex.lpszMenuName = 0;      //MAKEINTRESOURCE(IDC_PETITMOTEUR3D);    CREER DES PROBLEMES EN FULLSCREEN AVEC IMGUI
 	wcex.lpszClassName = szWindowClass;
 	wcex.hIconSm = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
-
 	return RegisterClassEx(&wcex);
 }
 
@@ -211,17 +210,22 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 	{
 		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && pMonMoteur->GetDispositif()) {
-			
-			int width = LOWORD(lParam);
-			int height = HIWORD(lParam);
+			if (wParam == SIZE_MINIMIZED)
+				return 0;
 
-			CameraManager::GetInstance().ChangeSize(width, height);
+			int width = (UINT)LOWORD(lParam);
+			int height = (UINT)HIWORD(lParam);
+
+			if (width == 0) width = 1;
+			if (height == 0) height = 1;
 
 			pMonMoteur->GetDispositif()->WindowResize(width, height);
+
+			CameraManager::GetInstance().ChangeSize(width, height);
 		
 			return 0;
 		}
-		return DefWindowProc(hWnd, message, wParam, lParam);
+		return 0;
 	}
 	default:
 		return DefWindowProc(hWnd, message, wParam, lParam);

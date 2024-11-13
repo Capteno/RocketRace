@@ -395,6 +395,42 @@ protected:
 		UIManager::GetInstance().AddUIObject("chrono", &UIElement(pTexte2, XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0)));
 		UIManager::GetInstance().AddUIObject("speed", &UIElement(pTexte3, XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0)));
 		new DirectXMeshObject(std::move(pAfficheurSprite));
+
+		// ================================================================== Tunnel ================================================================================ //
+		// Constantes pour le tunnel
+		const PxTransform transformTunnel(PxVec3(0.0f, 0.0f, RADIUS_PLANET));
+		const float xTunnel = 38.0f;
+		const float yTunnel = 280.0f;
+		const float zTunnel = 130.0f;
+
+		// Load le .obj du tunnel
+		ChargeurOBJ chargeurTunnel;
+		chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false});
+
+		//Create the PhysX rigid static object with mesh geometry
+		PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformTunnel);
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity));
+		PxTriangleMesh* triangleMesh = cookMeshToShape(chargeurTunnel);
+		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
+		PxShape* pShapeTunnel = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+		
+		if (pShapeTunnel) {
+			PxFilterData tunnelFilterData;
+			tunnelFilterData.word0 = STypeObject::eHardObject; 
+			pShapeTunnel->setSimulationFilterData(tunnelFilterData);
+			pPhysXTunnel->attachShape(*pShapeTunnel);
+			pShapeTunnel->release();
+		}
+
+		// Add the PhysX actor to the scene
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
+
+		std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, pDispositif);
+		pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pObjectTunnel = new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel);
+
 		return true;
 	}
 
@@ -442,6 +478,52 @@ protected:
 	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
+
+
+
+	PxTriangleMesh* Moteur::cookMeshToShape(ChargeurOBJ chargeur) {
+		// Préparer les sommets et les indices
+		std::vector<PxVec3> vertices;
+		vertices.reserve(chargeur.GetNombreSommets());
+		for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
+			XMFLOAT3 pos = chargeur.GetPosition(i);
+			vertices.emplace_back(PxVec3(pos.x, pos.y, pos.z));
+		}
+
+		const int* indices = static_cast<const int*>(chargeur.GetIndexData());
+		size_t indexCount = chargeur.GetNombreIndex();
+
+		// Décrire le mesh pour PhysX
+
+		PxTriangleMeshDesc meshDesc;
+		meshDesc.points.count = static_cast<uint32_t>(vertices.size());
+		meshDesc.points.stride = sizeof(PxVec3);
+		meshDesc.points.data = vertices.data();
+
+		meshDesc.triangles.count = static_cast<uint32_t>(indexCount / 3);
+		meshDesc.triangles.stride = 3 * sizeof(int);
+		meshDesc.triangles.data = indices;
+
+		PxTolerancesScale scaleCooking;
+		PxCookingParams params(scaleCooking);
+
+		PxDefaultMemoryOutputStream writeBuffer;
+		//PxTriangleMeshCookingResult::Enum result = PxTriangleMeshCookingResult::eSUCCESS;
+		bool status = PxCookTriangleMesh(params, meshDesc, writeBuffer);
+		if (!status)
+			return NULL;
+
+		PxDefaultMemoryInputData readBuffer(writeBuffer.getData(), writeBuffer.getSize());
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(readBuffer);
+
+		if (!triangleMesh)
+		{
+			std::cerr << "Erreur lors de la création du triangle mesh." << std::endl;
+			return false;
+		}
+
+		return triangleMesh;
+	}
 
 };
 } // namespace PM3D

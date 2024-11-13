@@ -68,7 +68,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories);C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -79,7 +79,7 @@
       </DataExecutionPrevention>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
       <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;$(ProjectDir)\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
       <ShaderType>Effect</ShaderType>
@@ -93,6 +93,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>;C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -103,7 +104,7 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;effects11d.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;$(ProjectDir)\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
