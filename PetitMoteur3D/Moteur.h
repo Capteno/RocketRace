@@ -177,8 +177,8 @@ public:
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 
 
-			UIManager::GetInstance().GetUIObject("speed")->Ecrire(L""+std::to_wstring(abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
-			UIManager::GetInstance().GetUIObject("chrono")->Ecrire(L"Elapsed Time : "+std::to_wstring(Chronometer::GetInstance().Elapsed())+ L" sec");
+			UIManager::GetInstance().GetUIObject("speed")->Ecrire(L""+std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
+			UIManager::GetInstance().GetUIObject("chrono")->Ecrire(L"Elapsed Time : "+std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
 
 
@@ -272,29 +272,7 @@ protected:
 		return 0;
 	}
 
-	bool InitObjets() {// Création d’un objet sprite
-		// Création de l’afficheur de sprites et ajout des sprites
-		std::unique_ptr<AfficheurSprite> pAfficheurSprite =
-			std::make_unique<AfficheurSprite>(pDispositif);
-		/*pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 200, 400);
-		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
-		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
-		AfficheurTexte::Init();
-		const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
-		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
-			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
-		auto pTexte2 = new AfficheurTexte(pDispositif, 300, 100,
-			pPolice.get()); 
-		pTexte2->Ecrire(L"Test de texte");
-		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
-		pTexte2->Ecrire(L"yolo");
-		auto pTexte3 = new AfficheurTexte(pDispositif, 300, 100,
-			pPolice.get());
-		pTexte3->Ecrire(L"Test de texte2");
-		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
-		UIManager::GetInstance().AddUIObject("chrono", pTexte2);
-		UIManager::GetInstance().AddUIObject("speed", pTexte3);
-		new DirectXMeshObject(std::move(pAfficheurSprite));
+	bool InitObjets() {
 		// =============== Skybox ===============
 		// Création du mesh
 		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, pDispositif);
@@ -388,7 +366,29 @@ protected:
 
 		// Création du Vehicle
 		Vehicle* pVehicle = new Vehicle(std::move(pCar));
-
+		// Création d’un objet sprite
+		// Création de l’afficheur de sprites et ajout des sprites
+		std::unique_ptr<AfficheurSprite> pAfficheurSprite =
+			std::make_unique<AfficheurSprite>(pDispositif);
+		/*pAfficheurSprite->AjouterSprite("Textures/Transparent.dds", 200, 400);
+		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
+		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
+		AfficheurTexte::Init();
+		const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
+		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
+			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
+		auto pTexte2 = new AfficheurTexte(pDispositif, 300, 100,
+			pPolice.get(), "Textures/uneTexture.dds");
+		pTexte2->Ecrire(L"Test de texte");
+		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
+		pTexte2->Ecrire(L"yolo");
+		auto pTexte3 = new AfficheurTexte(pDispositif, 300, 100,
+			pPolice.get(), "Textures/uneTexture.dds");
+		pTexte3->Ecrire(L"Test de texte2");
+		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
+		UIManager::GetInstance().AddUIObject("chrono", pTexte2);
+		UIManager::GetInstance().AddUIObject("speed", pTexte3);
+		new DirectXMeshObject(std::move(pAfficheurSprite));
 		return true;
 	}
 

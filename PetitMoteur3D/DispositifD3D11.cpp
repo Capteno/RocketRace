@@ -9,6 +9,7 @@ namespace PM3D
 	void DispositifD3D11::InitBlendStates()
 	{
 		D3D11_BLEND_DESC blendDesc;
+
 		// Effacer la description
 		ZeroMemory(&blendDesc, sizeof(D3D11_BLEND_DESC));
 		// On initialise la description pour un mélange alpha classique
@@ -29,6 +30,10 @@ namespace PM3D
 		// On créé l’état alphaBlendDisable
 		DXEssayer(pD3DDevice->CreateBlendState(&blendDesc, &alphaBlendDisable),
 			DXE_ERREURCREATION_BLENDSTATE);
+		
+		// Activer le mélange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
+			0xffffffff);
 	}
 	// FONCTION : DispositifD3D11, constructeur paramètré 
 	// BUT : Constructeur de notre classe spécifique de dispositif 
@@ -199,7 +204,6 @@ namespace PM3D
 			&descDSView,
 			&pDepthStencilView),
 			0); //remplacer 0 par DXE_ERREURCREATIONDEPTHSTENCILTARGET
-
 		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
 		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
@@ -208,6 +212,8 @@ namespace PM3D
 		depthStencilDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 
 		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
+		depthStencilDesc.DepthEnable = FALSE;
+		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilStateDisabled), 0);
 	}
 
 	void DispositifD3D11::WindowResize(int width, int height) {
@@ -281,11 +287,13 @@ namespace PM3D
 		// Activer le mélange - alpha blending.
 		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
 			0xffffffff);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled,1);
 	}
 	void DispositifD3D11::DesactiverMelangeAlpha()
 	{
 		// Désactiver le mélange - alpha blending.
 		pImmediateContext->OMSetBlendState(alphaBlendDisable, nullptr,
 			0xffffffff);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 	}
 }

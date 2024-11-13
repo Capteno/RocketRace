@@ -20,6 +20,7 @@ namespace PM3D
 		ID3D11Texture2D* pDepthTexture;
 		ID3D11DepthStencilView* pDepthStencilView;
 		ID3D11DepthStencilState* pDepthStencilState;
+		ID3D11DepthStencilState* pDepthStencilStateDisabled;
 
 		ID3D11RasterizerState* mSolidCullBackRS;
 		// Pour le mélange alpha (transparence)

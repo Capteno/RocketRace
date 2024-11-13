@@ -1,5 +1,8 @@
 #include "stdafx.h"
 #include "AfficheurTexte.h"
+#include "resource.h"
+#include "MoteurWindows.h"
+#include "util.h"
 
 namespace PM3D
 {
@@ -16,7 +19,7 @@ namespace PM3D
 		Gdiplus::GdiplusShutdown(token);
 	}
 	AfficheurTexte::AfficheurTexte(DispositifD3D11* pDispositif, int largeur,
-		int hauteur, Gdiplus::Font* pPolice)
+		int hauteur, Gdiplus::Font* pPolice, std::string NomTexture)
 		: pDispo(pDispositif)
 		, TexWidth(largeur)
 		, TexHeight(hauteur)
@@ -28,6 +31,11 @@ namespace PM3D
 		, pCharGraphics(nullptr)
 		, pBlackBrush(nullptr)
 	{
+
+		GestionnaireDeTextures& TexturesManager =
+			MoteurWindows::GetInstance().GetTextureManager();
+		std::wstring ws(NomTexture.begin(), NomTexture.end());
+		auto background= TexturesManager.GetNewTexture(ws.c_str(), pDispositif)->GetD3DTexture();
 		// Créer le bitmap et un objet GRAPHICS (un dessinateur)
 		pCharBitmap = std::make_unique<Gdiplus::Bitmap>(TexWidth, TexHeight,
 			PixelFormat32bppARGB);
@@ -85,6 +93,7 @@ namespace PM3D
 		DXEssayer(pDispositif->GetD3DDevice()->CreateShaderResourceView(pTexture,
 			&srvDesc, &pTextureView));
 		pCharBitmap->UnlockBits(&bmData);
+
 	}
 	AfficheurTexte::~AfficheurTexte()
 	{
