@@ -39,6 +39,12 @@ namespace PM3D
 		void InitDepthBuffer();
 
 		void WindowResize(int width, int height);
+
+		void CreateRenderTarget();
+
+		void CreateDepthStencil(int width, int height);
+
+		void SetViewPort(int width, int height);
 		
 	};
 }

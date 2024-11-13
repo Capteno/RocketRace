@@ -168,7 +168,6 @@ public:
 			}
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
-		////ImGui::ShowDemoWindow();
 
 			if (!is_paused) {
 				ImGui_ImplDX11_NewFrame();

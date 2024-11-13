@@ -22,6 +22,7 @@ namespace PM3D
 			createDeviceFlags |= D3D11_CREATE_DEVICE_DEBUG;
 		#endif 
 
+		D3D_FEATURE_LEVEL featureLevel;
 		const D3D_FEATURE_LEVEL featureLevels[] =
 		{
 			D3D_FEATURE_LEVEL_11_1,
@@ -62,59 +63,42 @@ namespace PM3D
 			break;
 		}
 
-
 		sd.BufferCount = 1;
 		sd.BufferDesc.Width = widthWindow;						// On peut aussi mettre 0 (il s'adaptera à la taille de la fenêtre)
 		sd.BufferDesc.Height = heightWindow;					// On peut aussi mettre 0 (il s'adaptera à la taille de la fenêtre)
 		sd.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 		sd.BufferDesc.RefreshRate.Numerator = 60;
 		sd.BufferDesc.RefreshRate.Denominator = 1;
+		sd.BufferDesc.Scaling = DXGI_MODE_SCALING_UNSPECIFIED;
 		sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
 		sd.OutputWindow = hWnd;
 		sd.SampleDesc.Count = 1;
 		sd.SampleDesc.Quality = 0;
+		//sd.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
+		sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 
 		// Création dispositif, chaine d'échange et contexte 
 		DXEssayer(D3D11CreateDeviceAndSwapChain(0,
 				D3D_DRIVER_TYPE_HARDWARE,
-				NULL,
+				nullptr,
 				createDeviceFlags,
 				featureLevels, numFeatureLevels,
 				D3D11_SDK_VERSION,
 				&sd,
 				&pSwapChain,
 				&pD3DDevice,
-				NULL,
+				&featureLevel,
 				&pImmediateContext),
 			DXE_ERREURCREATIONDEVICE);
 
-		// Création d'un « render target view » 
-		ID3D11Texture2D* pBackBuffer;
-		DXEssayer(pSwapChain->GetBuffer(0,
-				__uuidof(ID3D11Texture2D),
-				(LPVOID*)&pBackBuffer),
-			DXE_ERREUROBTENTIONBUFFER);
-
-		DXEssayer(pD3DDevice->CreateRenderTargetView(
-				pBackBuffer,
-				NULL,
-				&pRenderTargetView),
-				DXE_ERREURCREATIONRENDERTARGET);
-		pBackBuffer->Release();
+		CreateRenderTarget();
 
 		InitDepthBuffer();
 
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
-		D3D11_VIEWPORT vp;
-		vp.Width = (FLOAT)widthWindow;
-		vp.Height = (FLOAT)heightWindow;
-		vp.MinDepth = 0.0f;
-		vp.MaxDepth = 1.0f;
-		vp.TopLeftX = 0;
-		vp.TopLeftY = 0;
-		pImmediateContext->RSSetViewports(1, &vp);
+		SetViewPort(widthWindow, heightWindow);
 
 		D3D11_RASTERIZER_DESC rsDesc;
 		ZeroMemory(&rsDesc, sizeof(D3D11_RASTERIZER_DESC));
@@ -148,32 +132,7 @@ namespace PM3D
 
 	void DispositifD3D11::InitDepthBuffer()
 	{
-		D3D11_TEXTURE2D_DESC depthTextureDesc;
-		ZeroMemory(&depthTextureDesc, sizeof(depthTextureDesc));
-		depthTextureDesc.Width = widthWindow;
-		depthTextureDesc.Height = heightWindow;
-		depthTextureDesc.MipLevels = 1;
-		depthTextureDesc.ArraySize = 1;
-		depthTextureDesc.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
-		depthTextureDesc.SampleDesc.Count = 1;
-		depthTextureDesc.SampleDesc.Quality = 0;
-		depthTextureDesc.Usage = D3D11_USAGE_DEFAULT;
-		depthTextureDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;
-		depthTextureDesc.CPUAccessFlags = 0;
-		depthTextureDesc.MiscFlags = 0;
-		DXEssayer(pD3DDevice->CreateTexture2D(&depthTextureDesc,
-			NULL, &pDepthTexture),
-			0); //remplacer 0 par DXE_ERREURCREATIONTEXTURE
-		// Création de la vue du tampon de profondeur (ou de stencil)
-		D3D11_DEPTH_STENCIL_VIEW_DESC descDSView;
-		ZeroMemory(&descDSView, sizeof(descDSView));
-		descDSView.Format = depthTextureDesc.Format;
-		descDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
-		descDSView.Texture2D.MipSlice = 0;
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pDepthTexture,
-			&descDSView,
-			&pDepthStencilView),
-			0); //remplacer 0 par DXE_ERREURCREATIONDEPTHSTENCILTARGET
+		CreateDepthStencil(widthWindow, heightWindow);
 
 		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
@@ -186,8 +145,35 @@ namespace PM3D
 	}
 
 	void DispositifD3D11::WindowResize(int width, int height) {
+		HRESULT hr, hr2, hr3, hr4, hr5;
 
+		widthWindow = width;
+		heightWindow = height;
 
+		DXRelacher(pRenderTargetView);
+		DXRelacher(pDepthTexture);
+		DXRelacher(pDepthStencilView);
+
+		pSwapChain->ResizeBuffers(1, width, height, DXGI_FORMAT_UNKNOWN, 0);
+
+		CreateRenderTarget();
+		CreateDepthStencil(width, height);
+
+		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
+
+		SetViewPort(width, height);
+	}
+
+	void DispositifD3D11::CreateRenderTarget() {
+
+		// Création d'un « render target view » 
+		ID3D11Texture2D* pBackBuffer;
+		DXEssayer(pSwapChain->GetBuffer(0, IID_PPV_ARGS(&pBackBuffer)), DXE_ERREUROBTENTIONBUFFER);
+		DXEssayer(pD3DDevice->CreateRenderTargetView(pBackBuffer, nullptr, &pRenderTargetView), DXE_ERREURCREATIONRENDERTARGET);
+		pBackBuffer->Release();
+	}
+
+	void DispositifD3D11::CreateDepthStencil(int width, int height) {
 		D3D11_TEXTURE2D_DESC depthTextureDesc;
 		ZeroMemory(&depthTextureDesc, sizeof(depthTextureDesc));
 		depthTextureDesc.Width = width;
@@ -202,8 +188,9 @@ namespace PM3D
 		depthTextureDesc.CPUAccessFlags = 0;
 		depthTextureDesc.MiscFlags = 0;
 		DXEssayer(pD3DDevice->CreateTexture2D(&depthTextureDesc,
-			NULL, &pDepthTexture),
-			0); //remplacer 0 par DXE_ERREURCREATIONTEXTURE
+			nullptr, &pDepthTexture),
+			DXE_ERREURCREATIONTEXTURE);
+
 		// Création de la vue du tampon de profondeur (ou de stencil)
 		D3D11_DEPTH_STENCIL_VIEW_DESC descDSView;
 		ZeroMemory(&descDSView, sizeof(descDSView));
@@ -213,38 +200,13 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateDepthStencilView(pDepthTexture,
 			&descDSView,
 			&pDepthStencilView),
-			0); //remplacer 0 par DXE_ERREURCREATIONDEPTHSTENCILTARGET
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+	}
 
-
-		DXGI_MODE_DESC* modeDesc = new DXGI_MODE_DESC();
-		modeDesc->Width = width;
-		modeDesc->Height = height;
-		modeDesc->RefreshRate.Numerator = 60;
-		modeDesc->RefreshRate.Denominator = 1;
-		modeDesc->Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		///pMonMoteur->GetDispositif()->Relacher();
-		//pMonMoteur->GetDispositif()->GetSwapChain()->ResizeTarget(modeDesc);
-
-		pImmediateContext->OMSetRenderTargets(0, 0, 0);
-		pRenderTargetView->Release();
-
-		//HRESULT hr2 = pMonMoteur->GetDispositif()->GetSwapChain()->ResizeTarget(modeDesc);
-
-		HRESULT hr = pSwapChain->ResizeBuffers(1, 0, 0, DXGI_FORMAT_UNKNOWN, 0);
-
-
-	   // Get buffer and create a render-target-view.
-		ID3D11Texture2D* pBuffer;
-		pSwapChain->GetBuffer(0, __uuidof(ID3D11Texture2D), (void**)&pBuffer);
-		GetD3DDevice()->CreateRenderTargetView(pBuffer, NULL, &pRenderTargetView);
-		pBuffer->Release();
-
-		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
-
-		// Set up the viewport.
+	void DispositifD3D11::SetViewPort(int width, int height) {
 		D3D11_VIEWPORT vp;
-		vp.Width = width;
-		vp.Height = height;
+		vp.Width = (FLOAT)width;
+		vp.Height = (FLOAT)height;
 		vp.MinDepth = 0.0f;
 		vp.MaxDepth = 1.0f;
 		vp.TopLeftX = 0;
