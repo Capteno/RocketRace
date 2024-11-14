@@ -1,8 +1,8 @@
 #include "stdafx.h"
 #include "UIElement.h"
 
-UIElement::UIElement(std::unique_ptr<AfficheurTexte> _afficheurTexte, XMINT2 _position, XMINT2 _size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f)
-	: afficheurTexte(std::move(_afficheurTexte)), position(_position), size(_size), brushColor(_brushColor), backgroundColor(_backgroundColor), isDisplayed(true), f(_f) {}
+UIElement::UIElement(std::unique_ptr<AfficheurTexte> _afficheurTexte, XMFLOAT2 _position, XMFLOAT2 _size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f)
+	: afficheurTexte(std::move(_afficheurTexte)), positionRatio(_position), sizeRatio(_size), brushColor(_brushColor), backgroundColor(_backgroundColor), isDisplayed(true), f(_f) {}
 
 void UIElement::Update(const std::wstring& str) {
 	text = str;
@@ -19,6 +19,6 @@ void UIElement::Show() {
 	isDisplayed = true;
 }
 
-bool UIElement::IsPressed(int x, int y) {
-	return isDisplayed && (x >= position.x) && (x <= position.x + size.x) && (y >= position.y - size.y) && (y <= position.y);
+bool UIElement::IsPressed(float x, float y) {
+	return isDisplayed && (x >= positionRatio.x) && (x <= positionRatio.x + sizeRatio.x) && (y >= positionRatio.y - sizeRatio.y) && (y <= positionRatio.y);
 }

@@ -345,12 +345,13 @@ protected:
 		std::function<void()> f_restart = [&]() {
 			PhysXManager::GetInstance().RespawnVehicle();
 			is_paused = false; };
+		const float width = static_cast<float>(pDispositif->GetLargeur());
+		const float height = static_cast<float>(pDispositif->GetHauteur());
+		UIManager::GetInstance().ChangeSize(width, height);
 		UIManager::GetInstance().AddUIObject("chrono", XMINT2(0, 200), XMINT2(300, 100), 
 			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), f_void);
 		UIManager::GetInstance().AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
 			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_void);
-		const float width = static_cast<float>(pDispositif->GetLargeur());
-		const float height = static_cast<float>(pDispositif->GetHauteur());
 		UIManager::GetInstance().AddUIObject("pauseButton", XMINT2(width-20, 20), XMINT2(20, 20),
 			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_pause);
 		UIManager::GetInstance().UpdateUIObject("pauseButton", std::wstring(L"| |"));

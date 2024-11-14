@@ -223,6 +223,8 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 			pMonMoteur->GetDispositif()->WindowResize(width, height);
 
 			CameraManager::GetInstance().ChangeSize(width, height);
+			UIManager::GetInstance().ChangeSize(width, height);
+
 		
 			return 0;
 		}
