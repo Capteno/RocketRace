@@ -6,16 +6,16 @@
 class Planet
 {
 private :
-	StaticMeshObject* pTunnelAB;
-	StaticMeshObject* pTunnelBA;
-	StaticMeshObject* pSphere;
-	DynamicMeshObject* pGravityCenter;
+	StaticMeshObject* pTunnelAB = nullptr;
+	StaticMeshObject* pTunnelBA = nullptr;
+	StaticMeshObject* pSphere = nullptr;
+	DynamicMeshObject* pGravityCenter = nullptr;
 	//Biome* pBiomeWarm; // Biome A
 	//Biome* pBiomeCold; // Biome B
 
 public:
-	Planet();
-	~Planet();
+	Planet() = default;
+	~Planet() = default;
 
 	// Getters
 	StaticMeshObject* GetTunnelAB() { return pTunnelAB; }
@@ -26,11 +26,13 @@ public:
 	// Biome* GetBiomeCold() { return pBiomeCold; }
 
 	// Setters
-	void SetTunnelAB(StaticMeshObject* _pTunnel) { pTunnelAB = _pTunnel; }
-	void SetTunnelBA(StaticMeshObject* _pTunnel) { pTunnelBA = _pTunnel; }
-	void SetSphere(StaticMeshObject* _pSphere) { pSphere = _pSphere; }
-	void SetGravityCenter(DynamicMeshObject* _pGravityCenter) { pGravityCenter = _pGravityCenter; }
+	void SetTunnelAB(StaticMeshObject* _pTunnel) { if(_pTunnel != nullptr) pTunnelAB = _pTunnel; }
+	void SetTunnelBA(StaticMeshObject* _pTunnel) { if (_pTunnel != nullptr) pTunnelBA = _pTunnel; }
+	void SetSphere(StaticMeshObject* _pSphere) { if (_pSphere != nullptr) pSphere = _pSphere; }
+	void SetGravityCenter(DynamicMeshObject* _pGravityCenter) { if (_pGravityCenter != nullptr) pGravityCenter = _pGravityCenter; }
 	//void SetBiomeWarm(Biome* _pBiome) { pBiomeWarm = _pBiome; }
 	//void SetBiomeCold(Biome* _pBiome) { pBiomeCold = _pBiome; }
+
+	void InitPlanet();
 };
 

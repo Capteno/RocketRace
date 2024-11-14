@@ -99,8 +99,14 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 								INIT_Y_POS_PLANET + RADIUS_PLANET,			// 
 								INIT_Z_POS_PLANET));						//
 																			//
-// ========================================================================	// 
-
+// ================================ TUNNEL ================================	// 
+																			//
+const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
+						PxVec3(	0.0f, 0.0f, RADIUS_PLANET));				//
+constexpr float			X_TUNNEL = 38.0f;									//
+constexpr float			Y_TUNNEL = 280.0f;									//
+constexpr float			Z_TUNNEL = 130.0f;									//
+																			//
 // ==================================================================== DIRECTX11 ===================================================================== //
 
 // =============================== LUMIERE ================================ //

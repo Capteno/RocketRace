@@ -75,7 +75,7 @@ protected:
 	std::wstring str;
 	std::unique_ptr<Gdiplus::Font> pPolice;
 
-	Planet* pPlanet;
+	Planet* pPlanet = new Planet();
 
 private:
 	// ... //
@@ -136,7 +136,7 @@ public:
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
 		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
-		pPlanet = new Planet();
+		pPlanet->InitPlanet();
 		is_paused = false;
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
@@ -286,28 +286,6 @@ protected:
 		// Création de l'objet DirectXMeshObject
 		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
 
-
-		// =========================================================== Centre de gravité ========================================================================= //
-		//// Création du mesh
-		//std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
-		//// Création de l'objet physx
-		//PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_PLANET);
-		//if (pPhysXGravityCenter) {
-		//	pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
-		//	PxShape* pShapeCentreGravite = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER)), *PhysXManager::GetInstance().GetMaterial());
-		//	if (pShapeCentreGravite) {
-		//		PxFilterData gravityCenterFilterData;
-		//		gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
-		//		pShapeCentreGravite->setSimulationFilterData(gravityCenterFilterData);
-		//		pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
-		//		pShapeCentreGravite->release();
-		//	}
-		//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
-		//}
-		//// Création du DynamicMeshObject
-		//DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);		
-		//PhysXManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
-
 		// ================================================================== Mur ================================================================================ //
 		// Constantes pour le mur
 		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
@@ -334,32 +312,7 @@ protected:
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
 
-
-		// ================================================================== Planet ================================================================================ //
-		// Création de l'objet physx
-		PxRigidStatic* pPlanetPX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_PLANET);
-		PxShape* pShapePlanet = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_PLANET), * PhysXManager::GetInstance().GetMaterial());
-		if (pShapePlanet) {
-			PxFilterData planetFilterData;
-			planetFilterData.word0 = STypeObject::ePlanet;
-			pShapePlanet->setSimulationFilterData(planetFilterData);
-			pPlanetPX->attachShape(*pShapePlanet);
-			pShapePlanet->release();
-		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPlanetPX);
-
-		// Création du mesh
-		ChargeurOBJ chargeurPlanet;
-		chargeurPlanet.Chargement(ParametresChargement{ "planet.obj", ".\\modeles\\" });
-
-		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet, pDispositif);
-		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
-
-
-		// ================================================================ VEHICULE ============================================================================== //
+		// ================================================================ VEHICULE MANAGER ============================================================================== //
 		// Création du mesh
 		ChargeurOBJ chargeurCar;
 		chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
@@ -371,43 +324,6 @@ protected:
 		// Création du Vehicle
 		Vehicle* pVehicle = new Vehicle(std::move(pCar));
 		
-
-		// ================================================================== Tunnel ================================================================================ //
-		// Constantes pour le tunnel
-		const PxTransform transformTunnel(PxVec3(0.0f, 0.0f, RADIUS_PLANET));
-		const float xTunnel = 38.0f;
-		const float yTunnel = 280.0f;
-		const float zTunnel = 130.0f;
-
-		// Load le .obj du tunnel
-		ChargeurOBJ chargeurTunnel;
-		chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false});
-
-		//Create the PhysX rigid static object with mesh geometry
-		PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformTunnel);
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity));
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
-		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
-		PxShape* pShapeTunnel = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
-		
-		if (pShapeTunnel) {
-			PxFilterData tunnelFilterData;
-			tunnelFilterData.word0 = STypeObject::eHardObject; 
-			pShapeTunnel->setSimulationFilterData(tunnelFilterData);
-			pPhysXTunnel->attachShape(*pShapeTunnel);
-			pShapeTunnel->release();
-		}
-
-		// Add the PhysX actor to the scene
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
-
-		std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, pDispositif);
-		pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectTunnel = new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel);
-
-
 		//======================================================================= UI ==========================================================================
 		// Création d’un objet sprite
 		// Création de l’afficheur de sprites et ajout des sprites
@@ -432,7 +348,6 @@ protected:
 		UIManager::GetInstance().AddUIObject("chrono", pTexte2);
 		UIManager::GetInstance().AddUIObject("speed", pTexte3);
 		new DirectXMeshObject(std::move(pAfficheurSprite));
-
 
 		return true;
 	}

@@ -100,6 +100,12 @@
     <Filter Include="Fichiers sources\UI">
       <UniqueIdentifier>{d18f026f-cb78-4adb-a59a-4df5b12a9d6c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Planet">
+      <UniqueIdentifier>{f70e9a76-25af-4a52-924b-216da450ca39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Planet">
+      <UniqueIdentifier>{2aea6723-0d71-4dd2-9706-c6dd2a3c5d93}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -249,11 +255,14 @@
     <ClCompile Include="AfficheurSprite.cpp">
       <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Planet.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Chronometer.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
+    <ClCompile Include="Planet.cpp">
+      <Filter>Fichiers sources\Planet</Filter>
+    </ClCompile>
+    <ClCompile Include="PlanetManager.cpp">
+      <Filter>Fichiers sources\Planet</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -431,11 +440,14 @@
     <ClInclude Include="UIManager.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Planet.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="Chronometer.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="Planet.h">
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
+    </ClInclude>
+    <ClInclude Include="PlanetManager.h">
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

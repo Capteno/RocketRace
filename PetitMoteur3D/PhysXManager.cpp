@@ -46,12 +46,8 @@ void PhysXManager::InitPhysics(bool interactive) {
 void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SimulateGravity();
-	pVehicleObject->stepPhysics(1.0f / 60.0f);
-	if (needRespawn) { RespawnVehicle(); 
-	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-	logFile << "RESET \n";
-	logFile.close();
-	}
+	pVehicle->stepPhysics(1.0f / 60.0f);
+	if (needRespawn) { RespawnVehicle(); }
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -66,7 +62,7 @@ void PhysXManager::AnimeScene(float tempsEcoule) {
 		meshObject->Update();
 	}
 
-	pVehicleObject->Update();
+	pVehicle->Update();
 }
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
@@ -126,10 +122,10 @@ void PhysXManager::SimulateGravity() {
 }
 
 void PhysXManager::RespawnVehicle() {
-	pVehicleObject->GetVehicle()->destroy();
-	pVehicleObject->initVehicle();
-	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
-	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
+	pVehicle->GetVehicle()->destroy();
+	pVehicle->initVehicle();
+	pVehicle->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
+	pVehicle->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
 
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();

@@ -42,7 +42,7 @@ private:
     std::vector<PhysXDynamicObject*>	    dynamicObjects;
     std::vector<PhysXStaticObject*>	        staticObjects;
 
-	Vehicle* pVehicleObject; // --- A CHANGER DE CLASSE PEUT ETRE
+	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 
     bool needRespawn = false;
 
@@ -82,8 +82,8 @@ public:
     void NeedRespawn() { needRespawn = true; }
 
     // Getters & Setters a potentiellement changer de classe
-    Vehicle* GetVehicleObject() { return pVehicleObject; }
-    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicleObject = _pVehicleObject; }
+    Vehicle* GetVehicleObject() { return pVehicle; }
+    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
     static PxTriangleMesh* CookMeshToShape(PM3D::ChargeurOBJ chargeur);
 };
