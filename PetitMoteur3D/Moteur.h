@@ -338,11 +338,14 @@ protected:
 		std::function<void()> f_test = []() {UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring(0));	};
 		UIManager::GetInstance().AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
 			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_test);
-		UIManager::GetInstance().AddUIObject("pause", XMINT2(500, 400), XMINT2(200, 60),
+		const float width = static_cast<float>(pDispositif->GetLargeur());
+		const float height = static_cast<float>(pDispositif->GetHauteur());
+		UIManager::GetInstance().AddUIObject("pause", XMINT2(width/2-100, height/2+30), XMINT2(200, 60),
 			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_test);
 		UIManager::GetInstance().UpdateUIObject("pause", std::wstring(L"Pause\nResume : [ESC]\nRestart : [BACK]"));
+		UIManager::GetInstance().HideUIObject("pause");
 		//new DirectXMeshObject(std::move(pAfficheurSprite), true);
-
+		
 		return true;
 	}
 
