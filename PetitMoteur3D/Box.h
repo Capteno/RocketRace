@@ -8,9 +8,9 @@
 
 namespace PM3D
 {
-	// Classe : CBloc 
+	// Classe : Box
 	// BUT : Classe de bloc 
-	class Bloc : public Objet3D {
+	class Box : public Objet3D {
 	private:
 		void InitEffet();
 		DispositifD3D11* pDispositif = nullptr;
@@ -33,8 +33,8 @@ namespace PM3D
 		uint16_t* index_bloc;
 
 	public:
-		Bloc(const float dx, const float dy, const float dz, DispositifD3D11* pDispositif_);
-		virtual ~Bloc();
+		Box(const float dx, const float dy, const float dz, DispositifD3D11* pDispositif_);
+		virtual ~Box();
 
 		virtual void Anime(float tempsEcoule);
 		

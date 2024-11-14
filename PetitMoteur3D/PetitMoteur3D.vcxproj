@@ -119,7 +119,7 @@
     <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
     <ClCompile Include="CameraManager.cpp" />
-    <ClCompile Include="Bloc.cpp" />
+    <ClCompile Include="Box.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
     <ClCompile Include="DIManipulateur.cpp" />
@@ -197,7 +197,7 @@
     <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\SerializationCommon.h" />
     <ClInclude Include="CameraManager.h" />
-    <ClInclude Include="Bloc.h" />
+    <ClInclude Include="Box.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Chronometer.h" />
     <ClInclude Include="DIManipulateur.h" />

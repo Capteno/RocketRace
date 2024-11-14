@@ -6,6 +6,7 @@
 #include "PhysXStaticObject.h"
 #include "Vehicle.h"
 #include "ChargeurOBJ.h" 
+#include "TypeObject.h" 
 
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
@@ -85,5 +86,12 @@ public:
     Vehicle* GetVehicleObject() { return pVehicle; }
     void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
-    static PxTriangleMesh* CookMeshToShape(PM3D::ChargeurOBJ chargeur);
+    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject);
+
+    PxTriangleMesh* CookMeshToShape(PM3D::ChargeurOBJ chargeur);
 };

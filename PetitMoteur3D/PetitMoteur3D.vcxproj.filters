@@ -126,7 +126,7 @@
     <ClCompile Include="InfoDispositif.cpp">
       <Filter>Fichiers sources\Dispositif</Filter>
     </ClCompile>
-    <ClCompile Include="Bloc.cpp">
+    <ClCompile Include="Box.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
     <ClCompile Include="Sommet.cpp">
@@ -287,7 +287,7 @@
     <ClInclude Include="InfoDispositif.h">
       <Filter>Fichiers d%27en-tête\Dispositif</Filter>
     </ClInclude>
-    <ClInclude Include="Bloc.h">
+    <ClInclude Include="Box.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Objet3D.h">

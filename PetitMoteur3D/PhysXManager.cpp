@@ -151,6 +151,110 @@ PxRigidActor* PhysXManager::GetCameraToRemove() {
 	return nullptr;
 }
 
+PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+	PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	if (pBoxRigidDynamic) {
+		PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeBoxRigidDynamic) {
+			PxFilterData boxRigidDynamicFilterData;
+			boxRigidDynamicFilterData.word0 = typeObject;
+			pShapeBoxRigidDynamic->setSimulationFilterData(boxRigidDynamicFilterData);
+			pBoxRigidDynamic->attachShape(*pShapeBoxRigidDynamic);
+			pShapeBoxRigidDynamic->release();
+		}
+	}
+	return pBoxRigidDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pBoxRigidStatic) {
+		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeBoxRigidStatic) {
+			PxFilterData boxRigidStaticFilterData;
+			boxRigidStaticFilterData.word0 = typeObject;
+			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
+			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
+			pShapeBoxRigidStatic->release();
+		}
+	}
+	return pBoxRigidStatic;
+}
+
+PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
+	PxRigidDynamic* pSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	if (pSphereRigidDynamic) {
+		PxShape* pShapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeSphereRigidDynamic) {
+			PxFilterData sphereRigidDynamicFilterData;
+			sphereRigidDynamicFilterData.word0 = typeObject;
+			pShapeSphereRigidDynamic->setSimulationFilterData(sphereRigidDynamicFilterData);
+			pSphereRigidDynamic->attachShape(*pShapeSphereRigidDynamic);
+			pShapeSphereRigidDynamic->release();
+		}
+	}
+	return pSphereRigidDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
+	PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pSphereRigidStatic) {
+		PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeSphereRigidStatic) {
+			PxFilterData sphereRigidStaticFilterData;
+			sphereRigidStaticFilterData.word0 = typeObject;
+			pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
+			pSphereRigidStatic->attachShape(*pShapeSphereRigidStatic);
+			pShapeSphereRigidStatic->release();
+		}
+	}
+	return pSphereRigidStatic;
+}
+
+PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject) {
+	ChargeurOBJ chargeurTunnel;
+	chargeurTunnel.Chargement(ParametresChargement{ nomFichier, nomChemin, false, false });
+	PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_TUNNEL);
+
+	if (pRigidCookedDynamic != nullptr) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
+		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
+		PxShape* pShapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+
+		if (pShapeRigidCookedDynamic) {
+			PxFilterData rigidDynamicFilterData;
+			rigidDynamicFilterData.word0 = typeObject;
+			pShapeRigidCookedDynamic->setSimulationFilterData(rigidDynamicFilterData);
+			pRigidCookedDynamic->attachShape(*pShapeRigidCookedDynamic);
+			pShapeRigidCookedDynamic->release();
+		}
+	}
+	return pRigidCookedDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject) {
+	ChargeurOBJ chargeurTunnel;
+	chargeurTunnel.Chargement(ParametresChargement{ nomFichier, nomChemin, false, false });
+	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_TUNNEL);
+
+	if (pRigidCookedStatic != nullptr) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
+		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
+		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+
+		if (pShapeRigidCookedStatic) {
+			PxFilterData rigidStaticFilterData;
+			rigidStaticFilterData.word0 = typeObject;
+			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
+			pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
+			pShapeRigidCookedStatic->release();
+		}
+	}
+	return pRigidCookedStatic;
+}
+
 PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
 	// Préparer les sommets et les indices
 	std::vector<PxVec3> vertices;

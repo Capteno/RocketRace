@@ -2,7 +2,7 @@
 #include "Singleton.h"
 #include "Dispositif.h"
 
-#include "Bloc.h"
+#include "Box.h"
 #include "Skybox.h"
 #include "Sphere.h"
 #include "Terrain.h"
@@ -294,7 +294,7 @@ protected:
 		const float zMur = 3.0f;
 
 		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, pDispositif);
 		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", pDispositif));
 
 		// Création de l'objet physx
