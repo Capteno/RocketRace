@@ -41,7 +41,6 @@ private:
     std::vector<PhysXStaticObject*>	        staticObjects;
 
 	Vehicle* pVehicleObject; // --- A CHANGER DE CLASSE PEUT ETRE
-    DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
 
     bool needRespawn = false;
 
@@ -81,8 +80,6 @@ public:
     void NeedRespawn() { needRespawn = true; }
 
     // Getters & Setters a potentiellement changer de classe
-    DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
     Vehicle* GetVehicleObject() { return pVehicleObject; }
-    void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
     void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicleObject = _pVehicleObject; }
 };

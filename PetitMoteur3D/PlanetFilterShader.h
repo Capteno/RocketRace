@@ -19,7 +19,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_RespawnColl	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eRespawnCollader) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eRespawnCollader);
 
-	bool isVehicle_HardObject =	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
+	bool isVehicle_HardObject	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHardObject);
 
 	if (isPlanet_GravityCenter || isPlanet_Vehicle) {

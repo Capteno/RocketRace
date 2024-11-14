@@ -5,6 +5,7 @@
 #include "Vehicle.h"
 #include "PlanetFilterShader.h"
 #include "Chronometer.h"
+#include "MoteurWindows.h"
 
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
@@ -102,19 +103,23 @@ void PhysXManager::AddStaticObject(PhysXStaticObject* _staticObjects) {
 }
 
 void PhysXManager::SimulateGravity() {
-	const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
-	PxActor** buffer = new PxActor * [nbActors];
-	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
-	float massCenter = gravityCenter->GetRigidDynamic()->getMass();
+	if (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter() != nullptr) {
 
-	for (auto& dynamicObject : dynamicObjects) {
-		PxVec3 vecOriginToObject = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
-		float distance = vecOriginToObject.magnitudeSquared();
+		const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
+		PxActor** buffer = new PxActor * [nbActors];
 
-		if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
-			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
-			auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
-			dynamicObject->GetRigidDynamic()->addForce(gravityForce);
+		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
+		float massCenter = MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
+
+		for (auto& dynamicObject : dynamicObjects) {
+			PxVec3 vecOriginToObject = (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
+			float distance = vecOriginToObject.magnitudeSquared();
+
+			if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
+				float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
+				auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
+				dynamicObject->GetRigidDynamic()->addForce(gravityForce);
+			}
 		}
 	}
 }

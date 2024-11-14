@@ -240,9 +240,6 @@
     <ClCompile Include="ImGui\imgui_widgets.cpp">
       <Filter>Fichiers sources\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="Chronometer.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="UIManager.cpp">
       <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
@@ -251,6 +248,12 @@
     </ClCompile>
     <ClCompile Include="AfficheurSprite.cpp">
       <Filter>Fichiers sources\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Planet.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Chronometer.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -419,9 +422,6 @@
     <ClInclude Include="ImGui\imconfig.h">
       <Filter>Fichiers d%27en-tête\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="Chronometer.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="AfficheurSprite.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
@@ -430,6 +430,12 @@
     </ClInclude>
     <ClInclude Include="UIManager.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Planet.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Chronometer.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

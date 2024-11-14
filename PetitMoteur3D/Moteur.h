@@ -24,6 +24,7 @@
 #include "StaticMeshObject.h"
 #include "DirectXMeshObject.h"
 #include "Vehicle.h"
+#include "Planet.h"
 
 #include "PhysXManager.h"
 #include "RenderManager.h"
@@ -73,6 +74,8 @@ protected:
 	std::unique_ptr<AfficheurTexte> pTexte1;
 	std::wstring str;
 	std::unique_ptr<Gdiplus::Font> pPolice;
+
+	Planet* pPlanet;
 
 private:
 	// ... //
@@ -130,9 +133,10 @@ public:
 	}
 
 	virtual int Initialisations() {
-		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
+		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
+		pPlanet = new Planet();
 		is_paused = false;
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
@@ -246,6 +250,7 @@ public:
 	GestionnaireDeTextures& GetTextureManager() { return texturesManager; }
 	DIManipulateur& GetinputManager() { return inputManager; }
 	TClasseDispositif* GetDispositif() { return pDispositif; }
+	Planet* GetPlanet() { return pPlanet; }
 
 protected:
 	virtual ~Moteur() {
@@ -283,26 +288,25 @@ protected:
 
 
 		// =========================================================== Centre de gravité ========================================================================= //
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
-	
-		// Création de l'objet physx
-		PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_PLANET);
-		if (pPhysXGravityCenter) {
-			pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
-			PxShape* pShapeCentreGravite = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER)), *PhysXManager::GetInstance().GetMaterial());
-			if (pShapeCentreGravite) {
-				PxFilterData gravityCenterFilterData;
-				gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
-				pShapeCentreGravite->setSimulationFilterData(gravityCenterFilterData);
-				pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
-				pShapeCentreGravite->release();
-			}
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
-		}
-		// Création du DynamicMeshObject
-		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);		PhysXManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
-
+		//// Création du mesh
+		//std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
+		//// Création de l'objet physx
+		//PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_PLANET);
+		//if (pPhysXGravityCenter) {
+		//	pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
+		//	PxShape* pShapeCentreGravite = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER)), *PhysXManager::GetInstance().GetMaterial());
+		//	if (pShapeCentreGravite) {
+		//		PxFilterData gravityCenterFilterData;
+		//		gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
+		//		pShapeCentreGravite->setSimulationFilterData(gravityCenterFilterData);
+		//		pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
+		//		pShapeCentreGravite->release();
+		//	}
+		//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
+		//}
+		//// Création du DynamicMeshObject
+		//DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);		
+		//PhysXManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
 
 		// ================================================================== Mur ================================================================================ //
 		// Constantes pour le mur

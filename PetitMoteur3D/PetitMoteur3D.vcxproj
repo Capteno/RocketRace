@@ -168,6 +168,7 @@
     <ClCompile Include="PhysXDynamicObject.cpp" />
     <ClCompile Include="PhysXObject.cpp" />
     <ClCompile Include="PhysXStaticObject.cpp" />
+    <ClCompile Include="Planet.cpp" />
     <ClCompile Include="RenderManager.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="Sommet.cpp" />
@@ -228,6 +229,7 @@
     <ClInclude Include="PhysXDynamicObject.h" />
     <ClInclude Include="PhysXObject.h" />
     <ClInclude Include="PhysXStaticObject.h" />
+    <ClInclude Include="Planet.h" />
     <ClInclude Include="PlanetFilterShader.h" />
     <ClInclude Include="RenderManager.h" />
     <ClInclude Include="Resource.h" />
