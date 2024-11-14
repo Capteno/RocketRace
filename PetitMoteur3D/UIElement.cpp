@@ -1,18 +1,20 @@
 #include "stdafx.h"
 #include "UIElement.h"
 
-UIElement::UIElement(AfficheurTexte* _afficheurTexte, XMINT4 _brushColor, XMINT4 _backgroundColor)
-	: afficheurTexte(_afficheurTexte),  brushColor(_brushColor), backgroundColor(_backgroundColor), isDisplayed(true) {}
+UIElement::UIElement(std::unique_ptr<AfficheurTexte> _afficheurTexte, XMINT4 _brushColor, XMINT4 _backgroundColor)
+	: afficheurTexte(std::move(_afficheurTexte)), brushColor(_brushColor), backgroundColor(_backgroundColor), isDisplayed(true) {
+	int n = 0;
+}
 
 void UIElement::Update(const std::wstring& str) {
 	text = str;
 	afficheurTexte->Ecrire(str);
 }
 void UIElement::Hide() {
-	afficheurTexte->ChangeBackground(XMINT4(0,0,0,0));
-	afficheurTexte->Ecrire(L"");
+	afficheurTexte.get()->ChangeBackground(XMINT4(0,0,0,0));
+	afficheurTexte.get()->Ecrire(L"");
 }
 void UIElement::Show() {
-	afficheurTexte->ChangeBackground(backgroundColor);
-	afficheurTexte->Ecrire(text);
+	afficheurTexte.get()->ChangeBackground(backgroundColor);
+	afficheurTexte.get()->Ecrire(text);
 }

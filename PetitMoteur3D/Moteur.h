@@ -317,15 +317,16 @@ protected:
 		const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
 		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
 			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
-		auto pTexte2 = new AfficheurTexte(pDispositif, 300, 100,
+		auto pTexte2 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
 			pPolice.get(), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
+		pTexte2->Ecrire(L"test");
 		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
-		auto pTexte3 = new AfficheurTexte(pDispositif, 300, 100,
+		auto pTexte3 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
 			pPolice.get(), XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0));
 		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
-		UIManager::GetInstance().AddUIObject("chrono", &UIElement(pTexte2, XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0)));
-		UIManager::GetInstance().AddUIObject("speed", &UIElement(pTexte3, XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0)));
-		new DirectXMeshObject(std::move(pAfficheurSprite), false);
+		UIManager::GetInstance().AddUIObject("chrono", new UIElement(std::move(pTexte2), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0)));
+		UIManager::GetInstance().AddUIObject("speed", new UIElement(std::move(pTexte3), XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0)));
+		new DirectXMeshObject(std::move(pAfficheurSprite), true);
 
 		return true;
 	}
