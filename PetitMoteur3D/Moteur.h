@@ -180,7 +180,6 @@ public:
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 
-
 			UIManager::GetInstance().GetUIObject("speed")->Ecrire(L""+std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
 			UIManager::GetInstance().GetUIObject("chrono")->Ecrire(L"Elapsed Time : "+std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
@@ -284,33 +283,7 @@ protected:
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // RENOMMER GETNEWTEXTURE2
 
 		// Création de l'objet DirectXMeshObject
-		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
-
-		// ================================================================== Mur ================================================================================ //
-		// Constantes pour le mur
-		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
-		const float xMur = 15.0f;
-		const float yMur = 25.0f;
-		const float zMur = 3.0f;
-
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, pDispositif);
-		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", pDispositif));
-
-		// Création de l'objet physx
-		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
-		PxShape* pShapeMur = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeMur) {
-			PxFilterData planetFilterData;
-			planetFilterData.word0 = STypeObject::eRespawnCollader;
-			pShapeMur->setSimulationFilterData(planetFilterData);
-			pPhysXMur->attachShape(*pShapeMur);
-			pShapeMur->release();
-		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
+		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), true);
 
 		// ================================================================ VEHICULE MANAGER ============================================================================== //
 		// Création du mesh
@@ -347,7 +320,7 @@ protected:
 		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
 		UIManager::GetInstance().AddUIObject("chrono", pTexte2);
 		UIManager::GetInstance().AddUIObject("speed", pTexte3);
-		new DirectXMeshObject(std::move(pAfficheurSprite));
+		new DirectXMeshObject(std::move(pAfficheurSprite), true);
 
 		return true;
 	}

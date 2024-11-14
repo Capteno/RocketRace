@@ -13,8 +13,9 @@ PhysXDynamicObject::~PhysXDynamicObject() {
 	}
 }
 
-PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic) {
+PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic, bool isInBiomeA) {
 	rigidDynamic = _rigidDynamic;
-
-	PhysXManager::GetInstance().AddDynamicObject(this);
+	if (isInBiomeA) {
+		PhysXManager::GetInstance().AddDynamicObject(this);
+	}
 }

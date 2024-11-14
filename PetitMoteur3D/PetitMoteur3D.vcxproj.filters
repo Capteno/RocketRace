@@ -264,6 +264,9 @@
     <ClCompile Include="PlanetManager.cpp">
       <Filter>Fichiers sources\Planet</Filter>
     </ClCompile>
+    <ClCompile Include="Biome.cpp">
+      <Filter>Fichiers sources\Planet</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -447,6 +450,9 @@
       <Filter>Fichiers d%27en-tête\Planet</Filter>
     </ClInclude>
     <ClInclude Include="PlanetManager.h">
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
+    </ClInclude>
+    <ClInclude Include="Biome.h">
       <Filter>Fichiers d%27en-tête\Planet</Filter>
     </ClInclude>
   </ItemGroup>

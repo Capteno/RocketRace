@@ -118,6 +118,7 @@
     <ClCompile Include="Autres\serialization\DirectDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
+    <ClCompile Include="Biome.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="Camera.cpp" />
@@ -196,6 +197,7 @@
     <ClInclude Include="Autres\serialization\DirectDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\SerializationCommon.h" />
+    <ClInclude Include="Biome.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="Camera.h" />

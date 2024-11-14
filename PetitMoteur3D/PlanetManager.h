@@ -20,8 +20,10 @@ public:
     void InitTunnelAB();
     void InitTunnelBA();
     void InitTunnels();
-    //void InitBiomeA();
-    //void InitBiomeB();
-    //void InitBiomes();
+    void InitBiomeA();
+    void InitBiomeB();
+    void InitBiomes();
+
+    void ReloadObjects(bool isAtoB);
 };
 

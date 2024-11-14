@@ -70,8 +70,8 @@ public:
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
     // Getters des GameObject PhysX
-    std::vector<PhysXDynamicObject*>    GetDynamicObjects() { return dynamicObjects; }
-    std::vector<PhysXStaticObject*>     GetStaticObjects()  { return staticObjects; }
+    std::vector<PhysXDynamicObject*>    GetDynamicObjects() { return dynamicObjects; } 
+    std::vector<PhysXStaticObject*>     GetStaticObjects()  { return staticObjects; } // Pas utile 
 
     void AddDynamicObject(PhysXDynamicObject* _dynamicObjects);
     void AddStaticObject(PhysXStaticObject* _staticObjects);

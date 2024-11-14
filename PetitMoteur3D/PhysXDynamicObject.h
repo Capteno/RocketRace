@@ -10,7 +10,7 @@ public:
 	PhysXDynamicObject();
 	PhysXDynamicObject(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
-	PhysXDynamicObject(PxRigidBody* rigidDynamic);
+	PhysXDynamicObject(PxRigidBody* rigidDynamic, bool isInBiomeA);
 	virtual ~PhysXDynamicObject();
 
 	PxRigidBody* GetRigidDynamic() { return rigidDynamic; }
