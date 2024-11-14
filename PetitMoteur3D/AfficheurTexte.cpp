@@ -51,10 +51,10 @@ namespace PM3D
 		// en paramètre pour plus de flexibilité (note de joris : c'est fait)
 		pBlackBrush = std::make_unique<Gdiplus::SolidBrush>(Gdiplus::Color(brushColor.x,
 			brushColor.y, brushColor.z, brushColor.w));
-		pBackgroundColor = std::make_unique<Gdiplus::Color>(brushColor.x,
-			brushColor.y, brushColor.z, brushColor.w);
+		pBackgroundColor = Gdiplus::Color(backgroundColor.x,
+			backgroundColor.y, backgroundColor.z, backgroundColor.w);
 		// On efface le bitmap (notez le NOIR TRANSPARENT...)
-		pCharGraphics->Clear(*pBackgroundColor);
+		pCharGraphics->Clear(pBackgroundColor);
 		// Nous pourrions ici écrire une valeur initiale sur le bitmap
 		// std ::wstring s=L"Valeur initiale";
 		// pCharGraphics->DrawString( s.c_str(), s.size(), pFont, PointF( 0.0f, 0.0f ), pBlackBrush.get() );
@@ -100,20 +100,21 @@ namespace PM3D
 	void AfficheurTexte::Ecrire(const std::wstring& s)
 	{
 		// Effacer
-		pCharGraphics->Clear(*pBackgroundColor);
+		pCharGraphics->Clear(pBackgroundColor);
 		// Écrire le nouveau texte
 		pCharGraphics->DrawString(s.c_str(), static_cast<int>(s.size()), pFont,
 			Gdiplus::PointF(0.0f, 0.0f), pBlackBrush.get());
 		// Transférer
-		Gdiplus::BitmapData bmData;
+		Gdiplus::BitmapData bmData; 
 		pCharBitmap->LockBits(&Gdiplus::Rect(0, 0, TexWidth, TexHeight),
 			Gdiplus::ImageLockModeRead, PixelFormat32bppARGB, &bmData);
+
 		pDispo->GetImmediateContext()->UpdateSubresource(pTexture, 0, 0,
 			bmData.Scan0, TexWidth * 4, 0);
 		pCharBitmap->UnlockBits(&bmData);
 	}
 
 	void AfficheurTexte::ChangeBrush(XMINT4 color) { pBlackBrush->SetColor(Gdiplus::Color(color.x, color.y, color.z, color.w)); }
-	void AfficheurTexte::ChangeBackground(XMINT4 color) { pBackgroundColor = std::make_unique<Gdiplus::Color>(color.x, color.y, color.z, color.w); }
+	void AfficheurTexte::ChangeBackground(XMINT4 color) { pBackgroundColor = Gdiplus::Color(color.x, color.y, color.z, color.w); }
 
 }

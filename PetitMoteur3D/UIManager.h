@@ -25,9 +25,9 @@ public:
 
     //std::map<std::string, AfficheurTexte*> GetUIObjects() { return uiObjects; }
     //AfficheurTexte* GetUIObject(std::string id) { if(uiObjects.find(id)!=uiObjects.end()) return uiObjects[id]; }
-    void UpdateUIObject(std::string id, std::wstring text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
-    void HideUIObject(std::string id, std::wstring text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Hide(); }
-    void ShowUIObject(std::string id, std::wstring text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Show(); }
+    void UpdateUIObject(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
+    void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Hide(); }
+    void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Show(); }
     void AddUIObject(std::string id, UIElement* _uiObject) {
         uiObjects.insert(std::pair{ id, _uiObject });
     };

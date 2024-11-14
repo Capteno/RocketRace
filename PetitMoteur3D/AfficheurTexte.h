@@ -36,7 +36,7 @@ namespace PM3D
 		std::unique_ptr<Gdiplus::Bitmap> pCharBitmap;
 		std::unique_ptr<Gdiplus::Graphics> pCharGraphics;
 		std::unique_ptr<Gdiplus::SolidBrush> pBlackBrush;
-		std::unique_ptr<Gdiplus::Color> pBackgroundColor;
+		Gdiplus::Color pBackgroundColor;
 		// Variables statiques pour GDI+
 		static ULONG_PTR token;
 	};
