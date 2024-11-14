@@ -5,6 +5,7 @@
 #include "PhysXDynamicObject.h"
 #include "PhysXStaticObject.h"
 #include "Vehicle.h"
+#include "ChargeurOBJ.h" 
 
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
@@ -18,6 +19,7 @@
 using namespace physx;
 using namespace physx::vehicle2;
 using namespace snippetvehicle2;
+
 
 class PhysXManager {
 private:
@@ -82,4 +84,6 @@ public:
     // Getters & Setters a potentiellement changer de classe
     Vehicle* GetVehicleObject() { return pVehicleObject; }
     void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicleObject = _pVehicleObject; }
+
+    static PxTriangleMesh* CookMeshToShape(PM3D::ChargeurOBJ chargeur);
 };
