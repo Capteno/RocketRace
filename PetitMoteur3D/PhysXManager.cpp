@@ -5,6 +5,7 @@
 #include "Vehicle.h"
 #include "PlanetFilterShader.h"
 #include "Chronometer.h"
+#include "ChargeurOBJ.h" 
 
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
@@ -147,4 +148,48 @@ PxRigidActor* PhysXManager::GetCameraToRemove() {
 		}
 	}
 	return nullptr;
+}
+
+PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
+	// Préparer les sommets et les indices
+	std::vector<PxVec3> vertices;
+	vertices.reserve(chargeur.GetNombreSommets());
+	for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
+		XMFLOAT3 pos = chargeur.GetPosition(i);
+		vertices.emplace_back(PxVec3(pos.x, pos.y, pos.z));
+	}
+
+	const int* indices = static_cast<const int*>(chargeur.GetIndexData());
+	size_t indexCount = chargeur.GetNombreIndex();
+
+	// Décrire le mesh pour PhysX
+
+	PxTriangleMeshDesc meshDesc;
+	meshDesc.points.count = static_cast<uint32_t>(vertices.size());
+	meshDesc.points.stride = sizeof(PxVec3);
+	meshDesc.points.data = vertices.data();
+
+	meshDesc.triangles.count = static_cast<uint32_t>(indexCount / 3);
+	meshDesc.triangles.stride = 3 * sizeof(int);
+	meshDesc.triangles.data = indices;
+
+	PxTolerancesScale scaleCooking;
+	PxCookingParams params(scaleCooking);
+
+	PxDefaultMemoryOutputStream writeBuffer;
+	//PxTriangleMeshCookingResult::Enum result = PxTriangleMeshCookingResult::eSUCCESS;
+	bool status = PxCookTriangleMesh(params, meshDesc, writeBuffer);
+	if (!status)
+		return NULL;
+
+	PxDefaultMemoryInputData readBuffer(writeBuffer.getData(), writeBuffer.getSize());
+	PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(readBuffer);
+
+	if (!triangleMesh)
+	{
+		std::cerr << "Erreur lors de la création du triangle mesh." << std::endl;
+		return false;
+	}
+
+	return triangleMesh;
 }
