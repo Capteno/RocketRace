@@ -2,10 +2,13 @@
 
 #include <map>
 #include <string>
+#include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
 #include "UIElement.h"
+#include "DirectXMeshObject.h"
+#include "RenderManager.h"
 using namespace PM3D;
-class UIManager
+class UIManager : public DirectXMeshObject
 {
 private:
     UIManager() = default;
@@ -16,20 +19,30 @@ private:
 
     // Stockage des objets mesh
     std::map<std::string, UIElement*> uiObjects;
+    //std::unique_ptr<AfficheurSprite> mesh;
+    std::unique_ptr<Gdiplus::Font> font;
 
 public:
     static UIManager& GetInstance() {
         static UIManager instance;
         return instance;
     }
-
+    void SetMesh(std::unique_ptr<AfficheurSprite> _mesh){
+        mesh = std::move(_mesh);
+        RenderManager::GetInstance().AddMeshObject(this);
+    }
+    void SetFont(std::unique_ptr<Gdiplus::Font> _font) {
+        font = std::move(_font);
+    }
     //std::map<std::string, AfficheurTexte*> GetUIObjects() { return uiObjects; }
     //AfficheurTexte* GetUIObject(std::string id) { if(uiObjects.find(id)!=uiObjects.end()) return uiObjects[id]; }
     void UpdateUIObject(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
     void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Hide(); }
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Show(); }
-    void AddUIObject(std::string id, UIElement* _uiObject) {
-        uiObjects.insert(std::pair{ id, _uiObject });
+    void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()> _f= {});
+    void DetectClickOnButton(long x, long y, long z) {
+        for (auto& pair : uiObjects) {
+            if (pair.second->IsPressed(x, y)) pair.second->f();
+        }
     };
-    void DetectClickOnButton(long x, long y, long z) {};
 };

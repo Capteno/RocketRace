@@ -31,8 +31,8 @@ namespace PM3D
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw();
 		void SetPosDim(int _x, int _y, int _dx = 0, int _dy = 0);
-		void AjouterSprite(std::string NomTexture, int _x, int _y, int _dx = 0, int _dy = 0);
-		void AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y);
+		void AjouterSprite(std::string NomTexture, int _x, int _y, int _dx = 0, int _dy = 0) ;
+		void AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y)override;
 	private:
 		class CSprite
 		{

@@ -23,6 +23,7 @@ public:
 	bool ToucheAppuyee(UINT touche) noexcept;
 	bool ToucheRelachee(UINT touche) noexcept;
 	const DIMOUSESTATE& EtatSouris() { return mouseState; }
+	const DIMOUSESTATE& AncienEtatSouris() { return previousMouseState; }
 	bool is_leftbutton_pressed() { if (mouseState.rgbButtons[0]) return true;   return false; }
 	bool is_rightbutton_pressed() { if (mouseState.rgbButtons[1]) return true;   return false; }
 	bool is_middlebutton_pressed() { if (mouseState.rgbButtons[2]) return true;   return false; }

@@ -40,6 +40,7 @@
 #include <fstream>
 #include <vector>
 #include <memory>
+#include <functional>
 
 namespace PM3D
 {
@@ -125,12 +126,13 @@ public:
 						if (is_paused) Chronometer::GetInstance().Pause();
 						else Chronometer::GetInstance().Resume();
 					}
+					if (inputManager.ToucheRelachee(DIK_BACK) && is_paused) {
+						PhysXManager::GetInstance().RespawnVehicle();
+						is_paused = false;
+					}
 					if (inputManager.is_leftbutton_released()) {
-						auto etatSouris = inputManager.EtatSouris();
+						auto& etatSouris = inputManager.AncienEtatSouris();
 						UIManager::GetInstance().DetectClickOnButton(etatSouris.lX, etatSouris.lY, etatSouris.lZ);
-						is_paused = !is_paused;
-						if (is_paused) Chronometer::GetInstance().Pause();
-						else Chronometer::GetInstance().Resume();
 					}
 				}
 				bBoucle = Animation();
@@ -183,13 +185,18 @@ public:
 			if (!is_paused) {
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
 				AnimeScene(TempsEcoule); // On prépare la prochaine image 
+				UIManager::GetInstance().HideUIObject("pause");
 			}
+			else {
+
+				UIManager::GetInstance().ShowUIObject("pause");
+			}
+			UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
+			UIManager::GetInstance().UpdateUIObject("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
+
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 
-
-			UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
-			UIManager::GetInstance().UpdateUIObject("chrono", L"Elapsed Time : "+std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
 
 
@@ -317,16 +324,24 @@ protected:
 		const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
 		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
 			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
-		auto pTexte2 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
+		/*auto pTexte2 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
 			pPolice.get(), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
 		pTexte2->Ecrire(L"test");
 		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
 		auto pTexte3 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
 			pPolice.get(), XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0));
-		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
-		UIManager::GetInstance().AddUIObject("chrono", new UIElement(std::move(pTexte2), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0)));
-		UIManager::GetInstance().AddUIObject("speed", new UIElement(std::move(pTexte3), XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0)));
-		new DirectXMeshObject(std::move(pAfficheurSprite), true);
+		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);*/
+		UIManager::GetInstance().SetMesh(std::move(pAfficheurSprite));
+		UIManager::GetInstance().SetFont(std::move(pPolice));
+		UIManager::GetInstance().AddUIObject("chrono", XMINT2(0, 200), XMINT2(300, 100), 
+			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
+		std::function<void()> f_test = []() {UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring(0));	};
+		UIManager::GetInstance().AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
+			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_test);
+		UIManager::GetInstance().AddUIObject("pause", XMINT2(500, 400), XMINT2(200, 60),
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_test);
+		UIManager::GetInstance().UpdateUIObject("pause", std::wstring(L"Pause\nResume : [ESC]\nRestart : [BACK]"));
+		//new DirectXMeshObject(std::move(pAfficheurSprite), true);
 
 		return true;
 	}

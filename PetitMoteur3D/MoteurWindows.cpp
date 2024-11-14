@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "resource.h"
+#include "Moteur.h"
 #include "MoteurWindows.h"
 #include "CameraManager.h"
 

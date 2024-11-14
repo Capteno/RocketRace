@@ -42,5 +42,7 @@ namespace PM3D
 			matTranslation = newMatTranslation;
 			UpdateMatWorld();
 		}
+
+		virtual void AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y){}
 	};
 } // namespace PM3D
