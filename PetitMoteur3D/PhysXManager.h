@@ -5,6 +5,8 @@
 #include "PhysXDynamicObject.h"
 #include "PhysXStaticObject.h"
 #include "Vehicle.h"
+#include "ChargeurOBJ.h" 
+#include "TypeObject.h" 
 
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"
@@ -18,6 +20,7 @@
 using namespace physx;
 using namespace physx::vehicle2;
 using namespace snippetvehicle2;
+
 
 class PhysXManager {
 private:
@@ -40,8 +43,7 @@ private:
     std::vector<PhysXDynamicObject*>	    dynamicObjects;
     std::vector<PhysXStaticObject*>	        staticObjects;
 
-	Vehicle* pVehicleObject; // --- A CHANGER DE CLASSE PEUT ETRE
-    DynamicMeshObject* gravityCenter;   // Le GameObject qui applique la gravité --- A METTRE AILLEURS
+	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 
     bool needRespawn = false;
 
@@ -68,8 +70,8 @@ public:
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
     // Getters des GameObject PhysX
-    std::vector<PhysXDynamicObject*>    GetDynamicObjects() { return dynamicObjects; }
-    std::vector<PhysXStaticObject*>     GetStaticObjects()  { return staticObjects; }
+    std::vector<PhysXDynamicObject*>    GetDynamicObjects() { return dynamicObjects; } 
+    std::vector<PhysXStaticObject*>     GetStaticObjects()  { return staticObjects; } // Pas utile 
 
     void AddDynamicObject(PhysXDynamicObject* _dynamicObjects);
     void AddStaticObject(PhysXStaticObject* _staticObjects);
@@ -81,8 +83,15 @@ public:
     void NeedRespawn() { needRespawn = true; }
 
     // Getters & Setters a potentiellement changer de classe
-    DynamicMeshObject* GetGravityCenter() { return gravityCenter; }
-    Vehicle* GetVehicleObject() { return pVehicleObject; }
-    void SetGravityCenter(DynamicMeshObject* _gravityCenter) { gravityCenter = _gravityCenter; }
-    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicleObject = _pVehicleObject; }
+    Vehicle* GetVehicleObject() { return pVehicle; }
+    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
+
+    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject);
+
+    PxTriangleMesh* CookMeshToShape(PM3D::ChargeurOBJ chargeur);
 };

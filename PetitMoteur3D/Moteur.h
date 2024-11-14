@@ -2,7 +2,7 @@
 #include "Singleton.h"
 #include "Dispositif.h"
 
-#include "Bloc.h"
+#include "Box.h"
 #include "Skybox.h"
 #include "Sphere.h"
 #include "Terrain.h"
@@ -24,6 +24,7 @@
 #include "StaticMeshObject.h"
 #include "DirectXMeshObject.h"
 #include "Vehicle.h"
+#include "Planet.h"
 
 #include "PhysXManager.h"
 #include "RenderManager.h"
@@ -73,6 +74,8 @@ protected:
 	std::unique_ptr<AfficheurTexte> pTexte1;
 	std::wstring str;
 	std::unique_ptr<Gdiplus::Font> pPolice;
+
+	Planet* pPlanet = new Planet();
 
 private:
 	// ... //
@@ -137,9 +140,10 @@ public:
 	}
 
 	virtual int Initialisations() {
-		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
+		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
+		pPlanet->InitPlanet();
 		is_paused = false;
 		InitScene(); // Initialisation de la scène 
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
@@ -253,6 +257,7 @@ public:
 	GestionnaireDeTextures& GetTextureManager() { return texturesManager; }
 	DIManipulateur& GetinputManager() { return inputManager; }
 	TClasseDispositif* GetDispositif() { return pDispositif; }
+	Planet* GetPlanet() { return pPlanet; }
 
 protected:
 	virtual ~Moteur() {
@@ -286,83 +291,9 @@ protected:
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // RENOMMER GETNEWTEXTURE2
 
 		// Création de l'objet DirectXMeshObject
-		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
+		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), true);
 
-
-		// =========================================================== Centre de gravité ========================================================================= //
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Bloc>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, pDispositif);
-	
-		// Création de l'objet physx
-		PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_PLANET);
-		if (pPhysXGravityCenter) {
-			pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
-			PxShape* pShapeCentreGravite = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER)), *PhysXManager::GetInstance().GetMaterial());
-			if (pShapeCentreGravite) {
-				PxFilterData gravityCenterFilterData;
-				gravityCenterFilterData.word0 = STypeObject::eGravityCenter;
-				pShapeCentreGravite->setSimulationFilterData(gravityCenterFilterData);
-				pPhysXGravityCenter->attachShape(*pShapeCentreGravite);
-				pShapeCentreGravite->release();
-			}
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
-		}
-		// Création du DynamicMeshObject
-		DynamicMeshObject* pObjectCentreGravite = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);		PhysXManager::GetInstance().SetGravityCenter(pObjectCentreGravite);
-
-
-		// ================================================================== Mur ================================================================================ //
-		// Constantes pour le mur
-		const PxTransform transformMur(PxVec3(0.0f, -515.0f, 50.0f));
-		const float xMur = 15.0f;
-		const float yMur = 25.0f;
-		const float zMur = 3.0f;
-
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Bloc>(xMur, yMur, zMur, pDispositif);
-		pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", pDispositif));
-
-		// Création de l'objet physx
-		PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformMur);
-		PxShape* pShapeMur = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xMur, yMur, zMur)), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeMur) {
-			PxFilterData planetFilterData;
-			planetFilterData.word0 = STypeObject::eRespawnCollader;
-			pShapeMur->setSimulationFilterData(planetFilterData);
-			pPhysXMur->attachShape(*pShapeMur);
-			pShapeMur->release();
-		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur);
-
-
-		// ================================================================== Planet ================================================================================ //
-		// Création de l'objet physx
-		PxRigidStatic* pPlanetPX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_PLANET);
-		PxShape* pShapePlanet = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_PLANET), * PhysXManager::GetInstance().GetMaterial());
-		if (pShapePlanet) {
-			PxFilterData planetFilterData;
-			planetFilterData.word0 = STypeObject::ePlanet;
-			pShapePlanet->setSimulationFilterData(planetFilterData);
-			pPlanetPX->attachShape(*pShapePlanet);
-			pShapePlanet->release();
-		}
-		PhysXManager::GetInstance().GetScene()->addActor(*pPlanetPX);
-
-		// Création du mesh
-		ChargeurOBJ chargeurPlanet;
-		chargeurPlanet.Chargement(ParametresChargement{ "planet.obj", ".\\modeles\\" });
-
-		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet, pDispositif);
-		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectPlanet = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
-
-
-		// ================================================================ VEHICULE ============================================================================== //
+		// ================================================================ VEHICULE MANAGER ============================================================================== //
 		// Création du mesh
 		ChargeurOBJ chargeurCar;
 		chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
@@ -373,6 +304,8 @@ protected:
 
 		// Création du Vehicle
 		Vehicle* pVehicle = new Vehicle(std::move(pCar));
+		
+		//======================================================================= UI ==========================================================================
 		// Création d’un objet sprite
 		// Création de l’afficheur de sprites et ajout des sprites
 		std::unique_ptr<AfficheurSprite> pAfficheurSprite =
@@ -392,42 +325,7 @@ protected:
 		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);
 		UIManager::GetInstance().AddUIObject("chrono", &UIElement(pTexte2, XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0)));
 		UIManager::GetInstance().AddUIObject("speed", &UIElement(pTexte3, XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0)));
-		new DirectXMeshObject(std::move(pAfficheurSprite));
-
-		// ================================================================== Tunnel ================================================================================ //
-		// Constantes pour le tunnel
-		const PxTransform transformTunnel(PxVec3(0.0f, 0.0f, RADIUS_PLANET));
-		const float xTunnel = 38.0f;
-		const float yTunnel = 280.0f;
-		const float zTunnel = 130.0f;
-
-		// Load le .obj du tunnel
-		ChargeurOBJ chargeurTunnel;
-		chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false});
-
-		//Create the PhysX rigid static object with mesh geometry
-		PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transformTunnel);
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity));
-		PxTriangleMesh* triangleMesh = cookMeshToShape(chargeurTunnel);
-		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
-		PxShape* pShapeTunnel = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
-		
-		if (pShapeTunnel) {
-			PxFilterData tunnelFilterData;
-			tunnelFilterData.word0 = STypeObject::eHardObject; 
-			pShapeTunnel->setSimulationFilterData(tunnelFilterData);
-			pPhysXTunnel->attachShape(*pShapeTunnel);
-			pShapeTunnel->release();
-		}
-
-		// Add the PhysX actor to the scene
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
-
-		std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, pDispositif);
-		pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectTunnel = new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel);
+		new DirectXMeshObject(std::move(pAfficheurSprite), false);
 
 		return true;
 	}
@@ -476,52 +374,6 @@ protected:
 	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
-
-
-
-	PxTriangleMesh* Moteur::cookMeshToShape(ChargeurOBJ chargeur) {
-		// Préparer les sommets et les indices
-		std::vector<PxVec3> vertices;
-		vertices.reserve(chargeur.GetNombreSommets());
-		for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
-			XMFLOAT3 pos = chargeur.GetPosition(i);
-			vertices.emplace_back(PxVec3(pos.x, pos.y, pos.z));
-		}
-
-		const int* indices = static_cast<const int*>(chargeur.GetIndexData());
-		size_t indexCount = chargeur.GetNombreIndex();
-
-		// Décrire le mesh pour PhysX
-
-		PxTriangleMeshDesc meshDesc;
-		meshDesc.points.count = static_cast<uint32_t>(vertices.size());
-		meshDesc.points.stride = sizeof(PxVec3);
-		meshDesc.points.data = vertices.data();
-
-		meshDesc.triangles.count = static_cast<uint32_t>(indexCount / 3);
-		meshDesc.triangles.stride = 3 * sizeof(int);
-		meshDesc.triangles.data = indices;
-
-		PxTolerancesScale scaleCooking;
-		PxCookingParams params(scaleCooking);
-
-		PxDefaultMemoryOutputStream writeBuffer;
-		//PxTriangleMeshCookingResult::Enum result = PxTriangleMeshCookingResult::eSUCCESS;
-		bool status = PxCookTriangleMesh(params, meshDesc, writeBuffer);
-		if (!status)
-			return NULL;
-
-		PxDefaultMemoryInputData readBuffer(writeBuffer.getData(), writeBuffer.getSize());
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(readBuffer);
-
-		if (!triangleMesh)
-		{
-			std::cerr << "Erreur lors de la création du triangle mesh." << std::endl;
-			return false;
-		}
-
-		return triangleMesh;
-	}
 
 };
 } // namespace PM3D

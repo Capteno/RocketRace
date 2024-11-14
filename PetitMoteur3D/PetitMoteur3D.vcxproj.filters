@@ -100,6 +100,12 @@
     <Filter Include="Fichiers sources\UI">
       <UniqueIdentifier>{d18f026f-cb78-4adb-a59a-4df5b12a9d6c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Planet">
+      <UniqueIdentifier>{f70e9a76-25af-4a52-924b-216da450ca39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Planet">
+      <UniqueIdentifier>{2aea6723-0d71-4dd2-9706-c6dd2a3c5d93}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -120,7 +126,7 @@
     <ClCompile Include="InfoDispositif.cpp">
       <Filter>Fichiers sources\Dispositif</Filter>
     </ClCompile>
-    <ClCompile Include="Bloc.cpp">
+    <ClCompile Include="Box.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
     <ClCompile Include="Sommet.cpp">
@@ -240,9 +246,6 @@
     <ClCompile Include="ImGui\imgui_widgets.cpp">
       <Filter>Fichiers sources\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="Chronometer.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="UIManager.cpp">
       <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
@@ -251,6 +254,18 @@
     </ClCompile>
     <ClCompile Include="AfficheurSprite.cpp">
       <Filter>Fichiers sources\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Chronometer.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
+    <ClCompile Include="Planet.cpp">
+      <Filter>Fichiers sources\Planet</Filter>
+    </ClCompile>
+    <ClCompile Include="PlanetManager.cpp">
+      <Filter>Fichiers sources\Planet</Filter>
+    </ClCompile>
+    <ClCompile Include="Biome.cpp">
+      <Filter>Fichiers sources\Planet</Filter>
     </ClCompile>
     <ClCompile Include="UIElement.cpp">
       <Filter>Fichiers sources\UI</Filter>
@@ -278,7 +293,7 @@
     <ClInclude Include="InfoDispositif.h">
       <Filter>Fichiers d%27en-tête\Dispositif</Filter>
     </ClInclude>
-    <ClInclude Include="Bloc.h">
+    <ClInclude Include="Box.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Objet3D.h">
@@ -422,9 +437,6 @@
     <ClInclude Include="ImGui\imconfig.h">
       <Filter>Fichiers d%27en-tête\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="Chronometer.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="AfficheurSprite.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
@@ -433,6 +445,18 @@
     </ClInclude>
     <ClInclude Include="UIManager.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Chronometer.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="Planet.h">
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
+    </ClInclude>
+    <ClInclude Include="PlanetManager.h">
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
+    </ClInclude>
+    <ClInclude Include="Biome.h">
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
     </ClInclude>
     <ClInclude Include="UIElement.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>

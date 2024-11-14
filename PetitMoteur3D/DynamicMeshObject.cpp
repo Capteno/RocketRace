@@ -5,14 +5,16 @@
 
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
-DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic) {
+DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic, bool isInBiomeA) {
     rigidDynamic = _rigidDynamic;
     mesh = std::move(_mesh);
 
     Update();
 
-    RenderManager::GetInstance().AddMeshObject(this);
-    PhysXManager::GetInstance().AddDynamicObject(this);
+    if (isInBiomeA) {
+        RenderManager::GetInstance().AddMeshObject(this);
+        PhysXManager::GetInstance().AddDynamicObject(this);
+    }
 }
 
 void DynamicMeshObject::Update() {

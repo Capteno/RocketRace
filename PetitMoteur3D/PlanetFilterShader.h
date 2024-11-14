@@ -4,6 +4,7 @@
 #include "iostream"
 
 #include "PhysXManager.h"
+#include "PlanetManager.h"
 #include "TypeObject.h"
 
 PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterData filterData0,
@@ -19,10 +20,19 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_RespawnColl	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eRespawnCollader) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eRespawnCollader);
 
-	bool isVehicle_HardObject =	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
+	bool isVehicle_HardObject	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHardObject);
 
-	if (isPlanet_GravityCenter || isPlanet_Vehicle) {
+	bool isVehicle_Camera		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eCamera) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eCamera);
+
+	bool isVehicle_AtoBTrigg	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggBiomeAtoB) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggBiomeAtoB);
+
+	bool isVehicle_BtoATrigg	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggBiomeBtoA) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggBiomeBtoA);
+
+	if (isPlanet_GravityCenter || isPlanet_Vehicle || isVehicle_Camera) {
 		return PxFilterFlag::eKILL; }
 
 	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
@@ -32,6 +42,9 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	logFile.close();
 
 	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().NeedRespawn(); }
+
+	if (isVehicle_AtoBTrigg) { PlanetManager::GetInstance().ReloadObjects(true); }	// True pour A->B
+	if (isVehicle_BtoATrigg) { PlanetManager::GetInstance().ReloadObjects(false); } // False pour B->A
 
 	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 	return PxFilterFlag::eDEFAULT;

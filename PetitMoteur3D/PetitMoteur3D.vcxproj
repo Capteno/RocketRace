@@ -118,8 +118,9 @@
     <ClCompile Include="Autres\serialization\DirectDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
+    <ClCompile Include="Biome.cpp" />
     <ClCompile Include="CameraManager.cpp" />
-    <ClCompile Include="Bloc.cpp" />
+    <ClCompile Include="Box.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
     <ClCompile Include="DIManipulateur.cpp" />
@@ -168,6 +169,8 @@
     <ClCompile Include="PhysXDynamicObject.cpp" />
     <ClCompile Include="PhysXObject.cpp" />
     <ClCompile Include="PhysXStaticObject.cpp" />
+    <ClCompile Include="Planet.cpp" />
+    <ClCompile Include="PlanetManager.cpp" />
     <ClCompile Include="RenderManager.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="Sommet.cpp" />
@@ -195,8 +198,9 @@
     <ClInclude Include="Autres\serialization\DirectDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\SerializationCommon.h" />
+    <ClInclude Include="Biome.h" />
     <ClInclude Include="CameraManager.h" />
-    <ClInclude Include="Bloc.h" />
+    <ClInclude Include="Box.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Chronometer.h" />
     <ClInclude Include="DIManipulateur.h" />
@@ -229,7 +233,9 @@
     <ClInclude Include="PhysXDynamicObject.h" />
     <ClInclude Include="PhysXObject.h" />
     <ClInclude Include="PhysXStaticObject.h" />
+    <ClInclude Include="Planet.h" />
     <ClInclude Include="PlanetFilterShader.h" />
+    <ClInclude Include="PlanetManager.h" />
     <ClInclude Include="RenderManager.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="Skybox.h" />

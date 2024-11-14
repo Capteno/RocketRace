@@ -10,7 +10,7 @@ public:
 	PhysXStaticObject();
 	PhysXStaticObject(const PhysXStaticObject&) = default;
 	PhysXStaticObject& operator=(const PhysXStaticObject&) = default;
-	PhysXStaticObject(PxRigidStatic* _rigidStatic);
+	PhysXStaticObject(PxRigidStatic* _rigidStatic, bool isInBiomeA);
 	virtual ~PhysXStaticObject();
 
 	PxRigidStatic* GetRigidStatic() { return rigidStatic; }

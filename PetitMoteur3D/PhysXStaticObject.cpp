@@ -13,8 +13,10 @@ PhysXStaticObject::~PhysXStaticObject() {
 	}
 }
 
-PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic) {
+PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic, bool isInBiomeA) {
 	rigidStatic = _rigidStatic;
 
-	PhysXManager::GetInstance().AddStaticObject(this);
+	if (isInBiomeA) {
+		PhysXManager::GetInstance().AddStaticObject(this);
+	}
 }

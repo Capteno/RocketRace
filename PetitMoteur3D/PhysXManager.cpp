@@ -5,6 +5,8 @@
 #include "Vehicle.h"
 #include "PlanetFilterShader.h"
 #include "Chronometer.h"
+#include "MoteurWindows.h"
+#include "ChargeurOBJ.h" 
 
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
@@ -44,12 +46,8 @@ void PhysXManager::InitPhysics(bool interactive) {
 void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SimulateGravity();
-	pVehicleObject->stepPhysics(1.0f / 60.0f);
-	if (needRespawn) { RespawnVehicle(); 
-	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-	logFile << "RESET \n";
-	logFile.close();
-	}
+	pVehicle->stepPhysics(1.0f / 60.0f);
+	if (needRespawn) { RespawnVehicle(); }
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -64,7 +62,7 @@ void PhysXManager::AnimeScene(float tempsEcoule) {
 		meshObject->Update();
 	}
 
-	pVehicleObject->Update();
+	pVehicle->Update();
 }
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
@@ -102,28 +100,32 @@ void PhysXManager::AddStaticObject(PhysXStaticObject* _staticObjects) {
 }
 
 void PhysXManager::SimulateGravity() {
-	const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
-	PxActor** buffer = new PxActor * [nbActors];
-	pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
-	float massCenter = gravityCenter->GetRigidDynamic()->getMass();
+	if (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter() != nullptr) {
 
-	for (auto& dynamicObject : dynamicObjects) {
-		PxVec3 vecOriginToObject = (gravityCenter->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
-		float distance = vecOriginToObject.magnitudeSquared();
+		const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
+		PxActor** buffer = new PxActor * [nbActors];
 
-		if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
-			float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
-			auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
-			dynamicObject->GetRigidDynamic()->addForce(gravityForce);
+		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
+		float massCenter = MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
+
+		for (auto& dynamicObject : dynamicObjects) {
+			PxVec3 vecOriginToObject = (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
+			float distance = vecOriginToObject.magnitudeSquared();
+
+			if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
+				float norm = massCenter * dynamicObject->GetRigidDynamic()->getMass() * GRAVITY_VALUE;
+				auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
+				dynamicObject->GetRigidDynamic()->addForce(gravityForce);
+			}
 		}
 	}
 }
 
 void PhysXManager::RespawnVehicle() {
-	pVehicleObject->GetVehicle()->destroy();
-	pVehicleObject->initVehicle();
-	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
-	pVehicleObject->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
+	pVehicle->GetVehicle()->destroy();
+	pVehicle->initVehicle();
+	pVehicle->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
+	pVehicle->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
 
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
@@ -147,4 +149,152 @@ PxRigidActor* PhysXManager::GetCameraToRemove() {
 		}
 	}
 	return nullptr;
+}
+
+PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+	PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	if (pBoxRigidDynamic) {
+		PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeBoxRigidDynamic) {
+			PxFilterData boxRigidDynamicFilterData;
+			boxRigidDynamicFilterData.word0 = typeObject;
+			pShapeBoxRigidDynamic->setSimulationFilterData(boxRigidDynamicFilterData);
+			pBoxRigidDynamic->attachShape(*pShapeBoxRigidDynamic);
+			pShapeBoxRigidDynamic->release();
+		}
+	}
+	return pBoxRigidDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pBoxRigidStatic) {
+		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeBoxRigidStatic) {
+			PxFilterData boxRigidStaticFilterData;
+			boxRigidStaticFilterData.word0 = typeObject;
+			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
+			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
+			pShapeBoxRigidStatic->release();
+		}
+	}
+	return pBoxRigidStatic;
+}
+
+PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
+	PxRigidDynamic* pSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	if (pSphereRigidDynamic) {
+		PxShape* pShapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeSphereRigidDynamic) {
+			PxFilterData sphereRigidDynamicFilterData;
+			sphereRigidDynamicFilterData.word0 = typeObject;
+			pShapeSphereRigidDynamic->setSimulationFilterData(sphereRigidDynamicFilterData);
+			pSphereRigidDynamic->attachShape(*pShapeSphereRigidDynamic);
+			pShapeSphereRigidDynamic->release();
+		}
+	}
+	return pSphereRigidDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
+	PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pSphereRigidStatic) {
+		PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeSphereRigidStatic) {
+			PxFilterData sphereRigidStaticFilterData;
+			sphereRigidStaticFilterData.word0 = typeObject;
+			pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
+			pSphereRigidStatic->attachShape(*pShapeSphereRigidStatic);
+			pShapeSphereRigidStatic->release();
+		}
+	}
+	return pSphereRigidStatic;
+}
+
+PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject) {
+	ChargeurOBJ chargeurTunnel;
+	chargeurTunnel.Chargement(ParametresChargement{ nomFichier, nomChemin, false, false });
+	PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_TUNNEL);
+
+	if (pRigidCookedDynamic != nullptr) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
+		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
+		PxShape* pShapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+
+		if (pShapeRigidCookedDynamic) {
+			PxFilterData rigidDynamicFilterData;
+			rigidDynamicFilterData.word0 = typeObject;
+			pShapeRigidCookedDynamic->setSimulationFilterData(rigidDynamicFilterData);
+			pRigidCookedDynamic->attachShape(*pShapeRigidCookedDynamic);
+			pShapeRigidCookedDynamic->release();
+		}
+	}
+	return pRigidCookedDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject) {
+	ChargeurOBJ chargeurTunnel;
+	chargeurTunnel.Chargement(ParametresChargement{ nomFichier, nomChemin, false, false });
+	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_TUNNEL);
+
+	if (pRigidCookedStatic != nullptr) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
+		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
+		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+
+		if (pShapeRigidCookedStatic) {
+			PxFilterData rigidStaticFilterData;
+			rigidStaticFilterData.word0 = typeObject;
+			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
+			pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
+			pShapeRigidCookedStatic->release();
+		}
+	}
+	return pRigidCookedStatic;
+}
+
+PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
+	// Préparer les sommets et les indices
+	std::vector<PxVec3> vertices;
+	vertices.reserve(chargeur.GetNombreSommets());
+	for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
+		XMFLOAT3 pos = chargeur.GetPosition(i);
+		vertices.emplace_back(PxVec3(pos.x, pos.y, pos.z));
+	}
+
+	const int* indices = static_cast<const int*>(chargeur.GetIndexData());
+	size_t indexCount = chargeur.GetNombreIndex();
+
+	// Décrire le mesh pour PhysX
+
+	PxTriangleMeshDesc meshDesc;
+	meshDesc.points.count = static_cast<uint32_t>(vertices.size());
+	meshDesc.points.stride = sizeof(PxVec3);
+	meshDesc.points.data = vertices.data();
+
+	meshDesc.triangles.count = static_cast<uint32_t>(indexCount / 3);
+	meshDesc.triangles.stride = 3 * sizeof(int);
+	meshDesc.triangles.data = indices;
+
+	PxTolerancesScale scaleCooking;
+	PxCookingParams params(scaleCooking);
+
+	PxDefaultMemoryOutputStream writeBuffer;
+	//PxTriangleMeshCookingResult::Enum result = PxTriangleMeshCookingResult::eSUCCESS;
+	bool status = PxCookTriangleMesh(params, meshDesc, writeBuffer);
+	if (!status)
+		return NULL;
+
+	PxDefaultMemoryInputData readBuffer(writeBuffer.getData(), writeBuffer.getSize());
+	PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(readBuffer);
+
+	if (!triangleMesh)
+	{
+		std::cerr << "Erreur lors de la création du triangle mesh." << std::endl;
+		return false;
+	}
+
+	return triangleMesh;
 }

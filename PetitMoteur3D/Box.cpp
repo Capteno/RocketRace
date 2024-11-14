@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "Bloc.h"
+#include "Box.h"
 
 #include "stdafx.h" 
 #include "Sommet.h" 
@@ -21,7 +21,7 @@ namespace PM3D
 		XMVECTOR vDMat; // la valeur diffuse du matériau 
 	};
 
-	Bloc::~Bloc()
+	Box::~Box()
 	{
 		DXRelacher(pPixelShader);
 		DXRelacher(pConstantBuffer);
@@ -36,7 +36,7 @@ namespace PM3D
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
 	// pDispositif: pointeur sur notre objet dispositif 
-	Bloc::Bloc(const float dx, const float dy, const float dz,
+	Box::Box(const float dx, const float dy, const float dz,
 		DispositifD3D11* pDispositif_)
 		: pDispositif(pDispositif_) // Prendre en note le dispositif 
 	{
@@ -157,12 +157,12 @@ namespace PM3D
 		matWorld = XMMatrixIdentity();
 	}
 
-	void Bloc::Anime(float tempsEcoule)
+	void Box::Anime(float tempsEcoule)
 	{
 
 	}
 
-	void Bloc::Draw()
+	void Box::Draw()
 	{
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -228,7 +228,7 @@ namespace PM3D
 		pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
-	void Bloc::InitEffet()
+	void Box::InitEffet()
 	{
 		// Compilation et chargement du vertex shader 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -293,7 +293,7 @@ namespace PM3D
 		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void Bloc::SetTexture(Texture* pTexture) 
+	void Box::SetTexture(Texture* pTexture) 
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
 	}
