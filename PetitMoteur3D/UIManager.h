@@ -39,10 +39,11 @@ public:
     void UpdateUIObject(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
     void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Hide(); }
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Show(); }
-    void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()> _f= {});
+    void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f);
     void DetectClickOnButton(long x, long y, long z) {
         for (auto& pair : uiObjects) {
-            if (pair.second->IsPressed(x, y)) pair.second->f();
+            if (pair.second->IsPressed(x, y)) 
+                pair.second->f();
         }
     };
 };

@@ -93,48 +93,7 @@ public:
 				const int64_t tempsCompteurCourant = GetTimeSpecific();
 				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-				// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
-				Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
-				UpdateInputs();
-				if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
-					if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
-						pVehicle->SetPressKeyAccel(true);
-					}
-					else {
-						pVehicle->SetPressKeyAccel(false);
-					}
-					if (inputManager.ToucheAppuyee(DIK_S)) {
-						pVehicle->SetPressKeyBrake(true);
-					}
-					else {
-						pVehicle->SetPressKeyBrake(false);
-					}
-					if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
-						pVehicle->SetPressKeyLeft(true);
-					}
-					else {
-						pVehicle->SetPressKeyLeft(false);
-					}
-					if (inputManager.ToucheAppuyee(DIK_D)) {
-						pVehicle->SetPressKeyRight(true);
-					}
-					else {
-						pVehicle->SetPressKeyRight(false);
-					}
-					if (inputManager.ToucheRelachee(DIK_ESCAPE)) {
-						is_paused = !is_paused;
-						if (is_paused) Chronometer::GetInstance().Pause();
-						else Chronometer::GetInstance().Resume();
-					}
-					if (inputManager.ToucheRelachee(DIK_BACK) && is_paused) {
-						PhysXManager::GetInstance().RespawnVehicle();
-						is_paused = false;
-					}
-					if (inputManager.is_leftbutton_released()) {
-						auto& etatSouris = inputManager.AncienEtatSouris();
-						UIManager::GetInstance().DetectClickOnButton(etatSouris.lX, etatSouris.lY, etatSouris.lZ);
-					}
-				}
+				//UpdateInputs();
 				bBoucle = Animation();
 				CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
 			}
@@ -179,17 +138,59 @@ public:
 	virtual bool Animation() {
 		const int64_t TempsCompteurCourant = GetTimeSpecific();	// Méthode pour lire l’heure et calculer le temps écoulé
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
-		 
-		if (TempsEcoule > ECART_TEMPS) {	// Est-il temps de rendre l’image ?
+
+		// ===================================================== TEST DEPLACEMENT VEHICULE =================================== //
+		Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
+		if (TempsEcoule > ECART_TEMPS) {
+			if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
+				if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
+					pVehicle->SetPressKeyAccel(true);
+				}
+				else {
+					pVehicle->SetPressKeyAccel(false);
+				}
+				if (inputManager.ToucheAppuyee(DIK_S)) {
+					pVehicle->SetPressKeyBrake(true);
+				}
+				else {
+					pVehicle->SetPressKeyBrake(false);
+				}
+				if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
+					pVehicle->SetPressKeyLeft(true);
+				}
+				else {
+					pVehicle->SetPressKeyLeft(false);
+				}
+				if (inputManager.ToucheAppuyee(DIK_D)) {
+					pVehicle->SetPressKeyRight(true);
+				}
+				else {
+					pVehicle->SetPressKeyRight(false);
+				}
+				if (inputManager.ToucheRelachee(DIK_ESCAPE)) {
+					is_paused = !is_paused;
+					if (is_paused) Chronometer::GetInstance().Pause();
+					else Chronometer::GetInstance().Resume();
+				}
+				if (inputManager.ToucheRelachee(DIK_BACK) && is_paused) {
+					PhysXManager::GetInstance().RespawnVehicle();
+					is_paused = false;
+				}
+				if (inputManager.is_leftbutton_released()) {
+					auto& etatSouris = inputManager.AncienEtatSouris();
+					UIManager::GetInstance().DetectClickOnButton(inputManager.mouseX, inputManager.mouseY, 0);
+				}
+			}	// Est-il temps de rendre l’image ?
 			pDispositif->Present();	// Affichage optimisé 
+			UpdateInputs();
 			if (!is_paused) {
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
 				AnimeScene(TempsEcoule); // On prépare la prochaine image 
-				UIManager::GetInstance().HideUIObject("pause");
+				UIManager::GetInstance().HideUIObject("pauseMenu");
 			}
 			else {
 
-				UIManager::GetInstance().ShowUIObject("pause");
+				UIManager::GetInstance().ShowUIObject("pauseMenu");
 			}
 			UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
 			UIManager::GetInstance().UpdateUIObject("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
@@ -333,17 +334,24 @@ protected:
 		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);*/
 		UIManager::GetInstance().SetMesh(std::move(pAfficheurSprite));
 		UIManager::GetInstance().SetFont(std::move(pPolice));
+		std::function<void()> f_void = []() {};
 		UIManager::GetInstance().AddUIObject("chrono", XMINT2(0, 200), XMINT2(300, 100), 
-			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
-		std::function<void()> f_test = []() {UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring(0));	};
+			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), f_void);
+		std::function<void()> f_test = [&]() {
+			is_paused = !is_paused;
+			if (is_paused) Chronometer::GetInstance().Pause();
+			else Chronometer::GetInstance().Resume();	};
 		UIManager::GetInstance().AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_test);
+			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_void);
 		const float width = static_cast<float>(pDispositif->GetLargeur());
 		const float height = static_cast<float>(pDispositif->GetHauteur());
-		UIManager::GetInstance().AddUIObject("pause", XMINT2(width/2-100, height/2+30), XMINT2(200, 60),
+		UIManager::GetInstance().AddUIObject("pauseButton", XMINT2(width-20, 20), XMINT2(20, 20),
 			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_test);
-		UIManager::GetInstance().UpdateUIObject("pause", std::wstring(L"Pause\nResume : [ESC]\nRestart : [BACK]"));
-		UIManager::GetInstance().HideUIObject("pause");
+		UIManager::GetInstance().UpdateUIObject("pauseButton", std::wstring(L"| |"));
+		UIManager::GetInstance().AddUIObject("pauseMenu", XMINT2(width/2-100, height/2+30), XMINT2(200, 60),
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_void);
+		UIManager::GetInstance().UpdateUIObject("pauseMenu", std::wstring(L"Pause\nResume : [ESC]\nRestart : [BACK]"));
+		UIManager::GetInstance().HideUIObject("pauseMenu");
 		//new DirectXMeshObject(std::move(pAfficheurSprite), true);
 		
 		return true;

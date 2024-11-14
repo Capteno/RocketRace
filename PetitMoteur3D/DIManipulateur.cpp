@@ -2,7 +2,6 @@
 #include "DIManipulateur.h"
 #include "util.h" 
 #include "resource.h" 
-
 bool DIManipulateur::bDejaInit = false;
 
 DIManipulateur::DIManipulateur() {
@@ -96,8 +95,21 @@ bool DIManipulateur::ToucheRelachee(UINT touche) noexcept
 
 void DIManipulateur::SaisirEtatSouris() noexcept
 {
+	HWND hWnd = GetActiveWindow();
+	RECT rect;
 	previousMouseState = mouseState;
 	pSouris->GetDeviceState(sizeof(mouseState), (void*)&mouseState);
+	POINT cursorPos;
+	if (GetCursorPos(&cursorPos))
+	{
+		if (ScreenToClient(hWnd, &cursorPos))
+		{
+			if (GetWindowRect(hWnd, &rect)) {
+				mouseX = cursorPos.x;
+				mouseY = cursorPos.y;
+			}
+		}
+	}
 }
 
 void DIManipulateur::Acquire() noexcept

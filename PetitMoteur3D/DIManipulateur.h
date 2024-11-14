@@ -14,6 +14,8 @@ class DIManipulateur
 	char ancienTamponClavier[256];
 
 public:
+	int mouseX;
+	int mouseY;
 	DIManipulateur();
 	bool Init(HINSTANCE hInstance, HWND hWnd);
 	~DIManipulateur();

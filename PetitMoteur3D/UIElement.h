@@ -15,7 +15,7 @@ private:
 public:
 	std::function<void()> f;
 	bool isDisplayed;
-	UIElement(std::unique_ptr<AfficheurTexte>, XMINT2, XMINT2, XMINT4, XMINT4, std::function<void()> _f={});
+	UIElement(std::unique_ptr<AfficheurTexte>, XMINT2, XMINT2, XMINT4, XMINT4, std::function<void()>& _f);
 	void Update(const std::wstring& str);
 	void Hide();
 	void Show();
