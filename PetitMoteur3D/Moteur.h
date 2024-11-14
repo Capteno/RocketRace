@@ -167,19 +167,19 @@ public:
 				else {
 					pVehicle->SetPressKeyRight(false);
 				}
-				if (inputManager.ToucheRelachee(DIK_ESCAPE)) {
-					is_paused = !is_paused;
-					if (is_paused) Chronometer::GetInstance().Pause();
-					else Chronometer::GetInstance().Resume();
-				}
-				if (inputManager.ToucheRelachee(DIK_BACK) && is_paused) {
-					PhysXManager::GetInstance().RespawnVehicle();
-					is_paused = false;
-				}
-				if (inputManager.is_leftbutton_released()) {
-					auto& etatSouris = inputManager.AncienEtatSouris();
-					UIManager::GetInstance().DetectClickOnButton(inputManager.mouseX, inputManager.mouseY, 0);
-				}
+			}
+			if (inputManager.ToucheRelachee(DIK_ESCAPE)) {
+				is_paused = !is_paused;
+				if (is_paused) Chronometer::GetInstance().Pause();
+				else Chronometer::GetInstance().Resume();
+			}
+			if (inputManager.ToucheRelachee(DIK_BACK) && is_paused) {
+				PhysXManager::GetInstance().RespawnVehicle();
+				is_paused = false;
+			}
+			if (inputManager.is_leftbutton_released()) {
+				auto& etatSouris = inputManager.AncienEtatSouris();
+				UIManager::GetInstance().DetectClickOnButton(inputManager.mouseX, inputManager.mouseY, 0);
 			}	// Est-il temps de rendre l’image ?
 			pDispositif->Present();	// Affichage optimisé 
 			UpdateInputs();
