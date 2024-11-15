@@ -9,12 +9,12 @@
 #include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
 
-#include "GestionnaireDeTextures.h" 
+#include "TextureManager.h" 
 #include "Camera.h" 
 #include "VehiculeCamera.h" 
 #include "CameraManager.h"
 
-#include "DIManipulateur.h" 
+#include "InputManager.h" 
 #include "ChargeurOBJ.h" 
 #include "Chronometer.h" 
 
@@ -69,8 +69,8 @@ protected:
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
-	GestionnaireDeTextures texturesManager;				// Le gestionnaire de texture 
-	DIManipulateur inputManager;						// Le gestionnaire de saisie
+	TextureManager texturesManager;				// Le gestionnaire de texture 
+	InputManager inputManager;						// Le gestionnaire de saisie
 
 	bool is_paused = false;
 
@@ -150,43 +150,44 @@ public:
 		Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
 		if (TempsEcoule > ECART_TEMPS) {
 			if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
-				if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
+				if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {
+					auto i = InputManager::GetInstance();
 					pVehicle->SetPressKeyAccel(true);
 				}
 				else {
 					pVehicle->SetPressKeyAccel(false);
 				}
-				if (inputManager.ToucheAppuyee(DIK_S)) {
+				if (InputManager::GetInstance()->ToucheAppuyee(DIK_S)) {
 					pVehicle->SetPressKeyBrake(true);
 				}
 				else {
 					pVehicle->SetPressKeyBrake(false);
 				}
-				if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
+				if (InputManager::GetInstance()->ToucheAppuyee(DIK_A) || InputManager::GetInstance()->ToucheAppuyee(DIK_Q)) {
 					pVehicle->SetPressKeyLeft(true);
 				}
 				else {
 					pVehicle->SetPressKeyLeft(false);
 				}
-				if (inputManager.ToucheAppuyee(DIK_D)) {
+				if (InputManager::GetInstance()->ToucheAppuyee(DIK_D)) {
 					pVehicle->SetPressKeyRight(true);
 				}
 				else {
 					pVehicle->SetPressKeyRight(false);
 				}
 			}
-			if (inputManager.ToucheRelachee(DIK_ESCAPE)) {
+			if (InputManager::GetInstance()->ToucheRelachee(DIK_ESCAPE)) {
 				is_paused = !is_paused;
 				if (is_paused) Chronometer::GetInstance().Pause();
 				else Chronometer::GetInstance().Resume();
 			}
-			if (inputManager.ToucheRelachee(DIK_BACK) && is_paused) {
+			if (InputManager::GetInstance()->ToucheRelachee(DIK_BACK) && is_paused) {
 				PhysXManager::GetInstance().RespawnVehicle();
 				is_paused = false;
 			}
-			if (inputManager.is_leftbutton_released()) {
-				auto& etatSouris = inputManager.AncienEtatSouris();
-				UIManager::GetInstance().DetectClickOnButton(inputManager.mouseX, inputManager.mouseY, 0);
+			if (InputManager::GetInstance()->is_leftbutton_released()) {
+				auto& etatSouris = InputManager::GetInstance()->AncienEtatSouris();
+				UIManager::GetInstance().DetectClickOnButton(InputManager::GetInstance()->mouseX, InputManager::GetInstance()->mouseY, 0);
 			}	// Est-il temps de rendre l’image ?
 			
 			UpdateInputs();
@@ -217,8 +218,8 @@ public:
 	}
 
 	// Getters
-	GestionnaireDeTextures& GetTextureManager() { return texturesManager; }
-	DIManipulateur& GetinputManager() { return inputManager; }
+	TextureManager& GetTextureManager() { return TextureManager::GetInstance(); }
+	InputManager& GetinputManager() { return inputManager; }
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 	Planet* GetPlanet() { return pPlanet; }
 
@@ -333,8 +334,8 @@ protected:
 		return true;
 	}
 	bool UpdateInputs() {
-		inputManager.StatutClavier();
-		inputManager.SaisirEtatSouris();
+		InputManager::GetInstance()->StatutClavier();
+		InputManager::GetInstance()->SaisirEtatSouris();
 		return true;
 	}
 

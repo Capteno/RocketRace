@@ -28,7 +28,6 @@ PhysXManager::~PhysXManager() {
 }
 
 void PhysXManager::InitPhysics(bool interactive) {
-
 	pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 	pxPvd = PxCreatePvd(*pxFoundation);
 	PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate(PVD_HOST, 5425, 10);

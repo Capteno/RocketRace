@@ -130,15 +130,14 @@ namespace PM3D
 			SubsetMaterialIndex.push_back(index);
 		}
 		// 4d) Chargement des textures
-		GestionnaireDeTextures& TexturesManager =
-			MoteurWindows::GetInstance().GetTextureManager();
+		
 		for (uint32_t i = 0; i < Material.size(); ++i)
 		{
 			if (Material[i].NomFichierTexture.length() > 0)
 			{
 				const std::wstring ws(Material[i].NomFichierTexture.begin(),
 					Material[i].NomFichierTexture.end());
-				Material[i].pTextureD3D = TexturesManager.GetNewTexture(ws.c_str(),
+				Material[i].pTextureD3D = TextureManager::GetInstance().GetNewTexture(ws.c_str(),
 					pDispositif)->GetD3DTexture();
 			}
 		}

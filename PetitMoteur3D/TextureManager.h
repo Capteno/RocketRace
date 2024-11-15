@@ -5,9 +5,13 @@
 namespace PM3D
 {
 	class DispositifD3D11;
-	class GestionnaireDeTextures
+	class TextureManager
 	{
 	public:
+		static TextureManager& GetInstance() {
+			static TextureManager instance;
+			return instance;
+		}
 		Texture* const GetNewTexture(const std::wstring& filename,
 			DispositifD3D11* pDispositif);
 		Texture* const GetNewTexture2(const std::wstring& filename,

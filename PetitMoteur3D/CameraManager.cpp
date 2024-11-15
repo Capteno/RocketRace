@@ -2,7 +2,7 @@
 #include "CameraManager.h"
 #include "GameObject/TypeObject.h"
 
-void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
+void CameraManager::HandleChangementCamera(InputManager& inputManager) {
 
 	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
 
@@ -74,7 +74,7 @@ void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 	}
 }
 
-void CameraManager::HandleDeplacementFreeCamera(DIManipulateur& inputManager, const double TempsEcoule) {
+void CameraManager::HandleDeplacementFreeCamera(InputManager& inputManager, const double TempsEcoule) {
 
 	XMVECTOR position = pFreeCamera->GetPosition();
 	XMVECTOR direction = pFreeCamera->GetDirection();
@@ -106,7 +106,7 @@ void CameraManager::HandleDeplacementFreeCamera(DIManipulateur& inputManager, co
 	pFreeCamera->SetPosition(position);
 }
 
-void CameraManager::HandleRotationKeyboardFreeCamera(DIManipulateur& inputManager, const double TempsEcoule) {
+void CameraManager::HandleRotationKeyboardFreeCamera(InputManager& inputManager, const double TempsEcoule) {
 
 	const float yawSpeed = SPEED * TempsEcoule;
 	const float pitchSpeed = SPEED * TempsEcoule;
@@ -126,7 +126,7 @@ void CameraManager::HandleRotationKeyboardFreeCamera(DIManipulateur& inputManage
 	}
 }
 
-void CameraManager::HandleRotationMouseFreeCamera(DIManipulateur& inputManager) {
+void CameraManager::HandleRotationMouseFreeCamera(InputManager& inputManager) {
 
 	if ((inputManager.EtatSouris().rgbButtons[0] & 0x80)) {
 		float dx = static_cast<float>(inputManager.EtatSouris().lX) * SENSIBILITY_X;
@@ -168,7 +168,7 @@ void CameraManager::InitCameras(float width, float height, PxRigidBody* pPhysXVe
 	pBackCamera->Init(width, height, BACK, pPhysXVehicule);
 }
 
-void CameraManager::HandleCameras(DIManipulateur& inputManager, double tempsEcoule) {
+void CameraManager::HandleCameras(InputManager& inputManager, double tempsEcoule) {
 	HandleChangementCamera(inputManager);
 
 	if (currentTypeCamera == FREE) {

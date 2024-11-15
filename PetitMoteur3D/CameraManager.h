@@ -1,6 +1,6 @@
 #pragma once
 
-#include "DIManipulateur.h"
+#include "InputManager.h"
 #include "Camera.h"
 #include "VehiculeCamera.h"
 #include "Constantes.h"
@@ -48,14 +48,14 @@ public:
     float GetHeight() { return height; }
 
     // Gestion des caméras
-    void HandleChangementCamera(DIManipulateur& inputManager);
-    void HandleDeplacementFreeCamera(DIManipulateur& inputManager, const double TempsEcoule);
-    void HandleRotationKeyboardFreeCamera(DIManipulateur& inputManager, const double TempsEcoule);
-    void HandleRotationMouseFreeCamera(DIManipulateur& inputManager);
+    void HandleChangementCamera(InputManager& inputManager);
+    void HandleDeplacementFreeCamera(InputManager& inputManager, const double TempsEcoule);
+    void HandleRotationKeyboardFreeCamera(InputManager& inputManager, const double TempsEcoule);
+    void HandleRotationMouseFreeCamera(InputManager& inputManager);
 
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
-    void HandleCameras(DIManipulateur& inputManager, double tempsEcoule);
+    void HandleCameras(InputManager& inputManager, double tempsEcoule);
 
     void UpdateSize();
 	void UpdateSize(float width, float height);

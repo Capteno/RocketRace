@@ -3,23 +3,29 @@
 using namespace DirectX;
 
 
-class DIManipulateur
+class InputManager
 {
 	IDirectInput8* pDirectInput;
 	IDirectInputDevice8* pClavier;
 	IDirectInputDevice8* pSouris;
 	IDirectInputDevice8* pJoystick;
-	static bool bDejaInit;
 	char tamponClavier[256];
 	char ancienTamponClavier[256];
-
+	static InputManager* singleton;
 public:
+	static bool bDejaInit;
 	int mouseX;
 	int mouseY;
-	DIManipulateur();
+	InputManager();
 	bool Init(HINSTANCE hInstance, HWND hWnd);
-	~DIManipulateur();
+	~InputManager();
 
+	// Accès à l'instance Singleton
+	static InputManager* GetInstance() {
+		if (!singleton)
+			singleton = new InputManager() ;  // Instanciation paresseuse (lors du premier appel)
+		return singleton;
+	}
 	void StatutClavier() noexcept;
 	void SaisirEtatSouris() noexcept;
 	bool ToucheAppuyee(UINT touche) noexcept;
