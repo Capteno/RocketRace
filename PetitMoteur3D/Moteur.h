@@ -29,6 +29,7 @@
 #include "PhysXManager.h"
 #include "RenderManager.h"
 #include "UIManager.h"
+#include "ImGuiManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -70,7 +71,9 @@ protected:
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu 
 	GestionnaireDeTextures texturesManager;				// Le gestionnaire de texture 
 	DIManipulateur inputManager;						// Le gestionnaire de saisie
-	bool is_paused;
+
+	bool is_paused = false;
+
 	// Pour le texte
 	std::unique_ptr<AfficheurTexte> pTexte1;
 	std::wstring str;
@@ -90,31 +93,35 @@ public:
 			bBoucle = RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
 			if (bBoucle) {
-				const int64_t tempsCompteurCourant = GetTimeSpecific();
-				const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
-
-				//UpdateInputs();
-				bBoucle = Animation();
-				CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
+				bBoucle = UpdateFrame();
 			}
 		}
+	}
+
+	bool UpdateFrame() {
+		const int64_t tempsCompteurCourant = GetTimeSpecific();
+		const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
+
+		CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
+
+		//UpdateInputs();
+		bool bBoucle = Animation();
+		
+
+		return bBoucle;
 	}
 
 	virtual int Initialisations() {
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
 		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
+		
 		pPlanet->InitPlanet();
-		is_paused = false;
 		InitScene(); // Initialisation de la scène 
+
 		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
 
-		IMGUI_CHECKVERSION();
-		ImGui::CreateContext();
-		ImGuiIO& io = ImGui::GetIO();
-		ImGui_ImplWin32_Init(MoteurWindows::GetInstance().GetHWND());
-		ImGui_ImplDX11_Init(GetDispositif()->GetD3DDevice(), GetDispositif()->GetImmediateContext());
-		ImGui::StyleColorsDark();
+		ImGuiManager::GetInstance().Init();
 
 		Chronometer::GetInstance().Start();
 
@@ -181,7 +188,7 @@ public:
 				auto& etatSouris = inputManager.AncienEtatSouris();
 				UIManager::GetInstance().DetectClickOnButton(inputManager.mouseX, inputManager.mouseY, 0);
 			}	// Est-il temps de rendre l’image ?
-			pDispositif->Present();	// Affichage optimisé 
+			
 			UpdateInputs();
 			if (!is_paused) {
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
@@ -199,66 +206,11 @@ public:
 			UIManager::GetInstance().UpdateUIObject("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			ImGuiManager::GetInstance().Draw();
+
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 
-
-
-
-		////ImGui::ShowDemoWindow();
-
-			
-			//if (!is_paused) {
-			//	ImGui_ImplDX11_NewFrame();
-			//	ImGui_ImplWin32_NewFrame();
-			//	ImGui::NewFrame();
-			//	ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
-			//	ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
-			//	ImGui::SetNextWindowSize(ImVec2(1000, 1000));
-			//	ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
-
-			//	//ImGui::SetWindowFontScale(2); 
-			//	ImGui::Text("%.1f km/h", abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed()));
-			//	ImGui::Text("Elapsed Time : %.1f sec", Chronometer::GetInstance().Elapsed());
-
-			//	// Fin de la fenêtre
-			//	ImGui::End();
-			//	ImGui::Render();
-			//}
-			//else {
-			//	ImGui_ImplDX11_NewFrame();
-			//	ImGui_ImplWin32_NewFrame();
-			//	ImGui::NewFrame();
-			//	ImVec2 center = ImGui::GetMainViewport()->GetCenter();
-			//	ImGui::SetNextWindowPos(center, ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-			//	ImGui::SetNextWindowSize(ImVec2(, 0));
-			//	ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.7, 0.7, 0.7, 0.5));
-			//	ImGui::Begin("Pause Menu", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse);
-
-			//	ImGui::PopStyleColor();
-			//	ImGui::SetWindowFontScale(3);
-			//	//ImGuiStyle& style = ImGui::GetStyle();
-
-			//	//float size = ImGui::CalcTextSize("MENU PAUSE").x + style.FramePadding.x * 2.0f;
-			//	//float avail = ImGui::GetContentRegionAvail().x;
-			//	//float off = (avail - size) * 0.5; //0.5 pour centrer
-			//	//if (off > 0.0f)
-			//	//	ImGui::SetCursorPosX(ImGui::GetCursorPosX() + off);
-
-			//	ImGui::PushStyleColor(ImGuiCol_Text, IM_COL32(0, 0, 0, 255));
-			//	ImGui::Text("MENU PAUSE");
-			//	ImGui::PopStyleColor();
-			//	if (ImGui::Button("RESUME")) {
-			//		is_paused = false;
-			//		Chronometer::GetInstance().Resume();
-			//	}
-			//	if (ImGui::Button("RESTART")) {
-			//		PhysXManager::GetInstance().RespawnVehicle();
-			//		is_paused = false;
-			//	}
-			//	ImGui::End();
-			//	ImGui::Render();
-			//}
-			//ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+			pDispositif->Present();	// DOIT RESTER A LA FIN
 
 		}
 		return true;
@@ -347,7 +299,7 @@ protected:
 			is_paused = false; };
 		const float width = static_cast<float>(pDispositif->GetLargeur());
 		const float height = static_cast<float>(pDispositif->GetHauteur());
-		UIManager::GetInstance().ChangeSize(width, height);
+		UIManager::GetInstance().UpdateSize(width, height);
 		UIManager::GetInstance().AddUIObject("chrono", XMINT2(0, 200), XMINT2(300, 100), 
 			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), f_void);
 		UIManager::GetInstance().AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
@@ -396,17 +348,14 @@ protected:
 
 	virtual void Cleanup() {
 
-		// Nettoyage ImGui
-		ImGui_ImplDX11_Shutdown();
-		ImGui_ImplWin32_Shutdown();
-		ImGui::DestroyContext();
+		ImGuiManager::GetInstance().Cleanup();
+
+		PhysXManager::GetInstance().CleanupPhysics(true);
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;
 			pDispositif = nullptr;
 		}
-
-		PhysXManager::GetInstance().CleanupPhysics(true);
 	}
 
 	virtual bool RunSpecific() = 0; // Spécifiques - Doivent être implantés

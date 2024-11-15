@@ -182,16 +182,16 @@ void CameraManager::HandleCameras(DIManipulateur& inputManager, double tempsEcou
 	}
 }
 
-void CameraManager::ChangeSize() {
-	pFreeCamera->ChangeSize(width, height);
-	pLevelCamera->ChangeSize(width, height);
-	pFirstPersonCamera->ChangeSize(width, height);
-	pThirdPersonCamera->ChangeSize(width, height);
-	pBackCamera->ChangeSize(width, height);
+void CameraManager::UpdateSize() {
+	pFreeCamera->UpdateSize(width, height);
+	pLevelCamera->UpdateSize(width, height);
+	pFirstPersonCamera->UpdateSize(width, height);
+	pThirdPersonCamera->UpdateSize(width, height);
+	pBackCamera->UpdateSize(width, height);
 }
 
-void CameraManager::ChangeSize(float _width, float _height) {
+void CameraManager::UpdateSize(float _width, float _height) {
 	width = _width;
 	height = _height;
-	ChangeSize();
+	UpdateSize();
 }

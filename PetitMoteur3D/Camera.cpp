@@ -14,7 +14,7 @@ void Camera::Init(	const XMVECTOR& position_in,
 	// Définir les matrices de vue et de projection
 	pMatView = XMMatrixLookAtLH(position_in, direction_in, up_in);
 
-	ChangeSize(largeur, hauteur);
+	UpdateSize(largeur, hauteur);
 
 }
 
@@ -41,7 +41,7 @@ void Camera::Rotate(float deltaTime, float yaw, float pitch) {
 
 }
 
-void Camera::ChangeSize(float width, float height) {
+void Camera::UpdateSize(float width, float height) {
 	if (!XMScalarNearEqual(height, 0.0f, 0.00001f * 2.0f)) {
 		champDeVision = XM_PI / 4 * height / 1080;
 

@@ -4,6 +4,9 @@
 #include "MoteurWindows.h"
 #include "CameraManager.h"
 
+#define TIMER 1
+#define TIMERSYS 2
+
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);                // Use ImGui::GetCurrentContext()
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandlerEx(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam, ImGuiIO& io); // Doesn't use ImGui::GetCurrentContext()
 
@@ -162,22 +165,6 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 
 	switch (message)
 	{
-	case WM_COMMAND:
-		wmId = LOWORD(wParam);
-		wmEvent = HIWORD(wParam);
-		// Analyse les sélections de menu :
-		switch (wmId)
-		{
-		case IDM_ABOUT:
-			DialogBox(hAppInstance, (LPCTSTR)IDD_ABOUTBOX, hWnd, (DLGPROC)About);
-			break;
-		case IDM_EXIT:
-			DestroyWindow(hWnd);
-			break;
-		default:
-			return DefWindowProc(hWnd, message, wParam, lParam);
-		}
-		break;
 	case WM_PAINT:
 		hdc = BeginPaint(hWnd, &ps);
 		// Évitez d'ajouter du code ici...
@@ -207,28 +194,60 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 		}
 		break;
 	}
-	case WM_SIZE:
+	case WM_ENTERSIZEMOVE:
+	{
+		SetTimer(hWnd, TIMER, ECART_TEMPS*1000, NULL);
+		break;
+	}
+	case WM_EXITSIZEMOVE:
+	{
+		KillTimer(hWnd, TIMER);
+		break;
+	}
+	case WM_TIMER:
 	{
 		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && pMonMoteur->GetDispositif()) {
-			if (wParam == SIZE_MINIMIZED)
-				return 0;
+			if (wParam == TIMER || wParam == TIMERSYS) {
+				ImGuiManager::GetInstance().nTimer++ ;
+				RECT rc;
+				GetClientRect(hWnd, &rc);
+				int width = rc.right - rc.left;
+				int height = rc.bottom - rc.top;
+				
+				if (width == 0) width = 1;
+				if (height == 0) height = 1;
 
-			int width = (UINT)LOWORD(lParam);
-			int height = (UINT)HIWORD(lParam);
+				pMonMoteur->GetDispositif()->UpdateSize(width, height);
 
-			if (width == 0) width = 1;
-			if (height == 0) height = 1;
+				CameraManager::GetInstance().UpdateSize(width, height);
+				UIManager::GetInstance().UpdateSize(width, height);
 
-			pMonMoteur->GetDispositif()->WindowResize(width, height);
+				pMonMoteur->UpdateFrame();
 
-			CameraManager::GetInstance().ChangeSize(width, height);
-			UIManager::GetInstance().ChangeSize(width, height);
-
-		
-			return 0;
+				if (wParam == TIMERSYS) {
+					KillTimer(hWnd, TIMERSYS);
+				}
+				
+			}
+		}
+		break;
+	}
+	case WM_SIZE:
+	{
+		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
+		if (pMonMoteur && wParam != SIZE_MINIMIZED) {
+			//if (pMonMoteur && pMonMoteur->GetDispositif() && wParam == SIZE_MAXIMIZED) { // A UTILISER POUR EVITER DE TROP RESIZE / A FAIRE QUAND ON UTILISERA UNE TOUCHE POUR FULLSCREEN
+			SendMessage(hWnd, WM_TIMER, TIMER, 0);
 		}
 		return 0;
+	}
+	case WM_SYSCOMMAND:
+	{
+		if (wParam == SC_RESTORE) {
+			SetTimer(hWnd, TIMERSYS, 1, NULL); // 1ms pour éviter les problèmes de delay
+		}
+		return DefWindowProc(hWnd, message, wParam, lParam);
 	}
 	default:
 		return DefWindowProc(hWnd, message, wParam, lParam);
@@ -298,6 +317,8 @@ void MoteurWindows::BeginRenderSceneSpecific()
 	ID3D11DepthStencilView* pDepthStencilView = pDispositif -> GetDepthStencilView();
 	pImmediateContext->ClearDepthStencilView(pDepthStencilView,
 	D3D11_CLEAR_DEPTH, 1.0f, 0);
+
+	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
 }
 

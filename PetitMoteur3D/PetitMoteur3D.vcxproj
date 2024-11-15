@@ -125,6 +125,7 @@
     <ClCompile Include="Chronometer.cpp" />
     <ClCompile Include="DIManipulateur.cpp" />
     <ClCompile Include="ChargeurOBJ.cpp" />
+    <ClCompile Include="ImGuiManager.cpp" />
     <ClCompile Include="ImGui\imgui.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -206,6 +207,7 @@
     <ClInclude Include="DIManipulateur.h" />
     <ClInclude Include="Chargeur.h" />
     <ClInclude Include="ChargeurOBJ.h" />
+    <ClInclude Include="ImGuiManager.h" />
     <ClInclude Include="ImGui\imconfig.h" />
     <ClInclude Include="ImGui\imgui.h" />
     <ClInclude Include="ImGui\imgui_impl_dx11.h" />

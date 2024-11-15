@@ -51,7 +51,7 @@ public :
 	ECameraType GetType() { return camType; }
 
 	virtual void Update();
-	void ChangeSize(float width, float height);
+	void UpdateSize(float width, float height);
 
 
 };

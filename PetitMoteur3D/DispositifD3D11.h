@@ -42,7 +42,7 @@ namespace PM3D
 
 		void InitDepthBuffer();
 
-		void WindowResize(int width, int height);
+		void UpdateSize(int width, int height);
 
 		void CreateRenderTarget();
 

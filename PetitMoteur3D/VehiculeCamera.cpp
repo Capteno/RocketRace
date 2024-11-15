@@ -16,7 +16,7 @@ void VehiculeCamera::Init(float largeur, float hauteur, ECameraType _camType, Px
 
 		Update();
 
-		ChangeSize(largeur, hauteur);
+		UpdateSize(largeur, hauteur);
 	}
 }
 

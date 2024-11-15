@@ -57,6 +57,6 @@ public:
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
     void HandleCameras(DIManipulateur& inputManager, double tempsEcoule);
 
-    void ChangeSize();
-	void ChangeSize(float width, float height);
+    void UpdateSize();
+	void UpdateSize(float width, float height);
 };

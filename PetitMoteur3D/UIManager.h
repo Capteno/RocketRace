@@ -36,7 +36,7 @@ public:
     void SetFont(std::unique_ptr<Gdiplus::Font> _font) {
         font = std::move(_font);
     }
-    void ChangeSize(int w, int h) {
+    void UpdateSize(int w, int h) {
         width = w;
         height = h;
     }

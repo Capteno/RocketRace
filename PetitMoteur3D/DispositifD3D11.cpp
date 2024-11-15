@@ -176,9 +176,7 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilStateDisabled), 0);
 	}
 
-	void DispositifD3D11::WindowResize(int width, int height) {
-		HRESULT hr, hr2, hr3, hr4, hr5;
-
+	void DispositifD3D11::UpdateSize(int width, int height) {
 		widthWindow = width;
 		heightWindow = height;
 
@@ -190,8 +188,6 @@ namespace PM3D
 
 		CreateRenderTarget();
 		CreateDepthStencil(width, height);
-
-		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
 		SetViewPort(width, height);
 	}
