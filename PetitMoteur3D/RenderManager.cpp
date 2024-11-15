@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "RenderManager.h"
+#include <fstream>
 
 void RenderManager::AddMeshAlwaysRendered(DirectXMeshObject* _meshObject) {
     if (_meshObject != nullptr)
@@ -12,15 +13,23 @@ void RenderManager::AddMeshCurrentBiome(DirectXMeshObject* _meshObject) {
 }
 
 void RenderManager::RenderScene() {
-    meshAlwaysRendered.insert(meshAlwaysRendered.end(), meshCurrentBiome.begin(), meshCurrentBiome.end()); // On ajoute les meshs du biome actuelles à rendre
-    for (auto& meshObject : meshAlwaysRendered) {
+
+    std::vector<DirectXMeshObject*> allMeshToRender;
+    allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
+    allMeshToRender.insert(allMeshToRender.end(), meshCurrentBiome.begin(), meshCurrentBiome.end());
+
+    for (auto& meshObject : allMeshToRender) {
         meshObject->GetMesh()->Draw();
     }
 }
 
 void RenderManager::AnimeScene(float tempsEcoule) {
-    meshAlwaysRendered.insert(meshAlwaysRendered.end(), meshCurrentBiome.begin(), meshCurrentBiome.end()); // On ajoute les meshs du biome actuelles à rendre
-    for (auto& meshObject : meshAlwaysRendered) {
+
+    std::vector<DirectXMeshObject*> allMeshToRender;
+    allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
+    allMeshToRender.insert(allMeshToRender.end(), meshCurrentBiome.begin(), meshCurrentBiome.end());
+
+    for (auto& meshObject : allMeshToRender) {
         meshObject->GetMesh()->Anime(tempsEcoule);
     }
 }
