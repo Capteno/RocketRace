@@ -154,10 +154,6 @@ void Vehicle::stepPhysics(float timestep)
 	gVehicle.mComponentSequence.setSubsteps(gVehicle.mComponentSequenceSubstepGroupHandle, nbSubsteps);
 	gVehicle.step(timestep, gVehicleSimulationContext);
 
-	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-	logFile << "Gear : " << gVehicle.mEngineDriveState.gearboxState.currentGear << '\n';
-	logFile.close();
-
 	//Forward integrate the phsyx scene by a single timestep.
 	gScene->simulate(timestep);
 	gScene->fetchResults(true);

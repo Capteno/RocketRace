@@ -46,9 +46,13 @@ private:
     std::vector<PhysXStaticObject*>	        staticAlwaysSimulated;
     std::vector<PhysXStaticObject*>	        staticCurrentBiome;
 
+    std::vector<PxRigidActor*>              actorsToRemove;
+    std::vector<PxRigidActor*>              actorsToAdd;
+
 	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 
     bool needRespawn = false;
+    bool isChangingBiome = false;
 
 public:
     static PhysXManager& GetInstance() {
@@ -73,11 +77,15 @@ public:
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
     // Getters des GameObject PhysX
-    std::vector<PhysXDynamicObject*>    GetDynamicAlwaysSimulated()& { return dynamicAlwaysSimulated; }
-    std::vector<PhysXDynamicObject*>    GetDynamicCurrentBiome()&    { return dynamicCurrentBiome; }
+    std::vector<PhysXDynamicObject*>&    GetDynamicAlwaysSimulated() { return dynamicAlwaysSimulated; }
+    std::vector<PhysXDynamicObject*>&    GetDynamicCurrentBiome()    { return dynamicCurrentBiome; }
 
-    std::vector<PhysXStaticObject*>     GetStaticAlwaysSimulated()&  { return staticAlwaysSimulated; } 
-    std::vector<PhysXStaticObject*>     GetStaticCurrentBiome()&     { return staticCurrentBiome; }
+    std::vector<PhysXStaticObject*>&     GetStaticAlwaysSimulated()  { return staticAlwaysSimulated; } 
+    std::vector<PhysXStaticObject*>&     GetStaticCurrentBiome()     { return staticCurrentBiome; }
+
+    // Getters & Setters a potentiellement changer de classe
+    Vehicle* GetVehicleObject() { return pVehicle; }
+    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
     void AddDynamicAlwaysSimulated(PhysXDynamicObject* _dynamicObject);
     void AddStaticAlwaysSimulated(PhysXStaticObject*   _staticObject);
@@ -89,11 +97,13 @@ public:
     void RespawnVehicle();
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
+    
     void NeedRespawn() { needRespawn = true; }
-
-    // Getters & Setters a potentiellement changer de classe
-    Vehicle* GetVehicleObject() { return pVehicle; }
-    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
+    void ChangingBiome(std::vector<PxRigidActor*> _actorsToRemove, std::vector<PxRigidActor*> _actorsToAdd) {
+        actorsToRemove = _actorsToRemove; 
+        actorsToAdd = _actorsToAdd;
+        isChangingBiome = true; 
+    }
 
     PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);

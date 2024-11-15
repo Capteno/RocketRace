@@ -61,20 +61,45 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 	SimulateGravity();
 	pVehicle->stepPhysics(1.0f / 60.0f);
 	if (needRespawn) { RespawnVehicle(); }
+	if (isChangingBiome) {
+
+		for (int i = 0; i < actorsToRemove.size() ; ++i) {
+			if (actorsToRemove[i] != nullptr) {
+				PhysXManager::GetInstance().GetScene()->removeActor(*actorsToRemove[i]);
+			}
+		}
+
+		for (int i = 0; i < actorsToAdd.size(); ++i) {
+			if (actorsToRemove[i] != nullptr) {
+				PhysXManager::GetInstance().GetScene()->addActor(*actorsToAdd[i]);
+			}
+		}
+
+		isChangingBiome = false;
+		actorsToRemove.clear();
+		actorsToAdd.clear();
+	}
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
 }
 
 void PhysXManager::AnimeScene(float tempsEcoule) {
-	dynamicAlwaysSimulated.insert(dynamicAlwaysSimulated.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
-	for (auto& meshObject : dynamicAlwaysSimulated) {
-		meshObject->Update();
+
+	std::vector<PhysXDynamicObject*> allDynToSimul;
+	allDynToSimul.insert(allDynToSimul.end(), dynamicAlwaysSimulated.begin(), dynamicAlwaysSimulated.end());
+	allDynToSimul.insert(allDynToSimul.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
+
+	for (auto& dynamicObject : allDynToSimul) {
+		dynamicObject->Update();
 	}
 
-	staticAlwaysSimulated.insert(staticAlwaysSimulated.end(), staticCurrentBiome.begin(), staticCurrentBiome.end());
-	for (auto& meshObject : staticAlwaysSimulated) { // Utile ?
-		meshObject->Update();
+	std::vector<PhysXStaticObject*> allStatToSimul;
+	allStatToSimul.insert(allStatToSimul.end(), staticAlwaysSimulated.begin(), staticAlwaysSimulated.end());
+	allStatToSimul.insert(allStatToSimul.end(), staticCurrentBiome.begin(), staticCurrentBiome.end());
+
+	for (auto& staticObject : allStatToSimul) { // Utile ?
+		staticObject->Update();
 	}
 
 	pVehicle->Update();

@@ -25,9 +25,9 @@ public:
     void RenderScene();
     void AnimeScene(float tempsEcoule);
 
-    std::vector<DirectXMeshObject*> GetMeshAlwaysRendered()&    { return meshAlwaysRendered; }
+    std::vector<DirectXMeshObject*>& GetMeshAlwaysRendered()    { return meshAlwaysRendered; }
     void AddMeshAlwaysRendered(DirectXMeshObject* _meshObject);
 
-    std::vector<DirectXMeshObject*> GetMeshCurrentBiome()&      { return meshCurrentBiome; }
+    std::vector<DirectXMeshObject*>& GetMeshCurrentBiome()      { return meshCurrentBiome; }
     void AddMeshCurrentBiome(DirectXMeshObject* _meshObject);
 };

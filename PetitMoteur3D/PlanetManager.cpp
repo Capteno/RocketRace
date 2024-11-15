@@ -4,6 +4,7 @@
 #include "Dispositif/DispositifD3D11.h"
 #include "MoteurWindows.h"
 #include "WhenRendSimul.h"
+#include <fstream>
 
 #include <memory>
 
@@ -115,7 +116,7 @@ void PlanetManager::InitBiomeA() {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysTrigg);
 
 		// Création du StaticMeshObject
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, SWhenRendSimul::eRendSimulBiomeA);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, SWhenRendSimul::eRendSimulBiomeA); // A Mettre en always
 		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddInvTrigger(pObjectMur);
 	}
 }
@@ -134,7 +135,6 @@ void PlanetManager::InitBiomeB() {
 	PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMur, xMur, yMur, zMur, STypeObject::eHardObject);
 
 	if (pPhysXMur != nullptr) {
-		//PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, MoteurWindows::GetInstance().GetDispositif());
@@ -142,7 +142,7 @@ void PlanetManager::InitBiomeB() {
 
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, SWhenRendSimul::eRendSimulBiomeB);
-		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddCollider(pObjectMur);
+		MoteurWindows::GetInstance().GetPlanet()->GetBiomeCold()->AddCollider(pObjectMur);
 	}
 
 	// ============================================================================================================================================== TRIGGER B TO A 
@@ -153,11 +153,10 @@ void PlanetManager::InitBiomeB() {
 	PxRigidStatic* pPhysTrigg = PhysXManager::GetInstance().CreateBoxRigidStatic(transformTrigger, xMur, yMur - 25.0f, zMur, STypeObject::eTriggBiomeBtoA);
 
 	if (pPhysTrigg != nullptr) {
-		//PhysXManager::GetInstance().GetScene()->addActor(*pPhysTrigg);
 
 		// Création du StaticMeshObject
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, SWhenRendSimul::eRendSimulBiomeB);
-		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddInvTrigger(pObjectMur);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, SWhenRendSimul::eRendSimulBiomeB);  // A Mettre en always
+		MoteurWindows::GetInstance().GetPlanet()->GetBiomeCold()->AddInvTrigger(pObjectMur);
 	}
 }
 
@@ -168,49 +167,155 @@ void PlanetManager::InitBiomes() {
 
 void PlanetManager::ReloadObjects(bool isAtoB) {
 
+	// ===
 	// Clear scene PhysX
+	// ===
+
 	PxU32 nbActors = PhysXManager::GetInstance().GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
 	PhysXManager::GetInstance().GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
 
+	std::vector<PxRigidActor*> actorToRemove;
+
 	for (int i = 0; i < nbActors; ++i) {
+
 		PxShape* shapes[10];
 		int nbShapes = actors[i]->getShapes(shapes, 10);
 		for (int j = 0; j < nbShapes; ++j) {
 			PxFilterData filterData = shapes[j]->getSimulationFilterData();
-			if (filterData.word0 != STypeObject::eGravityCenter &&
-				filterData.word0 != STypeObject::ePlanet &&
-				filterData.word0 != STypeObject::eVehicule &&
-				filterData.word0 != STypeObject::eCamera) {
-				PhysXManager::GetInstance().GetScene()->removeActor(*actors[i]);
-				PxScene* scene2 = PhysXManager::GetInstance().GetScene();
-				PxU32 actorCount2 = scene2->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
-				actorCount2 =+ 0;
+			if (filterData.word0 != STypeObject::eCamera) { // On veut pas suppr la caméra
+
+
+				PxRigidDynamic* dynamicActor = actors[i]->is<PxRigidDynamic>();
+				if (dynamicActor != nullptr) {
+
+					bool isActorInDynAlwaysSimul = false;
+
+					for (auto& dynamicObject : PhysXManager::GetInstance().GetDynamicAlwaysSimulated()) {
+						if (dynamicObject->GetRigidDynamic() == dynamicActor) {
+							isActorInDynAlwaysSimul = true;
+							break;
+						}
+					}
+
+					if (!isActorInDynAlwaysSimul) {
+						actorToRemove.push_back(dynamicActor);
+					}
+				}
+
+				PxRigidStatic* staticActor = actors[i]->is<PxRigidStatic>();
+				if (staticActor != nullptr) {
+
+					bool isActorInStatAlwaysSimul = false;
+
+					for (auto& staticObject : PhysXManager::GetInstance().GetStaticAlwaysSimulated()) {
+						if (staticObject->GetRigidStatic() == staticActor) {
+							isActorInStatAlwaysSimul = true;
+							break;
+						}
+					}
+
+					if (!isActorInStatAlwaysSimul) {
+						actorToRemove.push_back(staticActor);
+					}
+				}
 			}
 		}
 	}
 
-
-
 	// ===
-	// Clear les objets dynamiques du PhysXManager 
+	// Clear les actors dynamiques & physique du PhysXManager 
 	// ===
+
+	PhysXManager::GetInstance().GetDynamicCurrentBiome().clear();
+	PhysXManager::GetInstance().GetStaticCurrentBiome().clear();
 
 	// ===
 	// Clear les objets du RenderManager 
 	// ===
 
+	RenderManager::GetInstance().GetMeshCurrentBiome().clear();
+
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "\n ==================================================================================" << "\n"
+			<< " ============================= SUPPR ================================================"
+			<< "\n ==================================================================================" << "\n";
+	logFile.close();
+
+	logFile << "Taille mesh current biome : " << RenderManager::GetInstance().GetMeshCurrentBiome().size() << "\n";
+	logFile.close();
+
 	const Biome* biomeToLoadObjects = ( isAtoB == true ? MoteurWindows::GetInstance().GetPlanet()->GetBiomeCold() : MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm());
 
 	// ===
-	// Ajouter les objets à la scène physx 
+	// Ajouter les actors à la scène physx 
 	// ===
 
+	std::vector<PxRigidActor*> actorToAdd;
+
+	for (auto& invTrigger : biomeToLoadObjects->GetInvTriggers()) {
+		actorToAdd.push_back(invTrigger->GetRigidStatic());
+	}
+
+	for (auto& visTrigger : biomeToLoadObjects->GetVisTriggers()) {
+		actorToAdd.push_back(visTrigger->GetRigidStatic());
+	}
+
+	//for (auto& animal : biomeToLoadObjects->GetAnimals()) {
+	//		actorToAdd.push_back(visTrigger->GetRigidDynamic());
+	//}
+
+	for (auto& collider : biomeToLoadObjects->GetColliders()) {
+		actorToAdd.push_back(collider->GetRigidStatic());
+	}
+
+	PhysXManager::GetInstance().ChangingBiome(actorToRemove, actorToAdd);
+
 	// ===
-	// Ajouter les objets dynamiques au PhysXManager 
+	// Ajouter les objets dynamiques & physique au PhysXManager 
 	// ===
+
+	for (auto& invTrigger : biomeToLoadObjects->GetInvTriggers()) {
+		PhysXManager::GetInstance().AddStaticCurrentBiome(invTrigger);
+	}
+
+	for (auto& visTrigger : biomeToLoadObjects->GetVisTriggers()) {
+		PhysXManager::GetInstance().AddStaticCurrentBiome(visTrigger);
+	}
+
+	//for (auto& animal : biomeToLoadObjects->GetAnimals()) {
+	//PhysXManager::GetInstance().AddDynamicCurrentBiome(animal);
+	//}
+
+	for (auto& collider : biomeToLoadObjects->GetColliders()) {
+		PhysXManager::GetInstance().AddStaticCurrentBiome(collider);
+	}
 
 	// ===
 	// Ajouter les objets au RenderManager 
 	// ===
+
+	for (auto& visTrigger : biomeToLoadObjects->GetVisTriggers()) {
+		RenderManager::GetInstance().AddMeshCurrentBiome(visTrigger);
+	}
+
+	//for (auto& animal : biomeToLoadObjects->GetAnimals()) {
+	//	RenderManager::GetInstance().AddMeshCurrentBiome(animal);
+	//}
+
+	for (auto& collider : biomeToLoadObjects->GetColliders()) {
+		RenderManager::GetInstance().AddMeshCurrentBiome(collider);
+	}
+
+	for (auto& backSet : biomeToLoadObjects->GetBackSets()) {
+		RenderManager::GetInstance().AddMeshCurrentBiome(backSet);
+	}
+
+	logFile << "\n ==================================================================================" << "\n"
+			<< " ============================= ADD ================================================"
+			<< "\n ==================================================================================" << "\n";
+	logFile.close();
+
+	logFile << "Taille mesh current biome : " << RenderManager::GetInstance().GetMeshCurrentBiome().size() << "\n";
+	logFile.close();
 }
