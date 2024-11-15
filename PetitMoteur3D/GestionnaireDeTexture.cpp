@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "dispositifD3D11.h"
+#include "Dispositif/dispositifD3D11.h"
 #include "GestionnaireDeTextures.h"
 #include <string>
 namespace PM3D

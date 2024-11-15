@@ -1,7 +1,6 @@
 #pragma once
-
-#include "PhysXStaticObject.h"
-#include "StaticMeshObject.h"
+#include "GameObject/PhysXStaticObject.h"
+#include "GameObject/StaticMeshObject.h"
 
 class Biome
 {

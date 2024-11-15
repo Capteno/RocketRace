@@ -1,12 +1,12 @@
 #pragma once
 
 #include <vector>
-#include "DynamicMeshObject.h"
-#include "PhysXDynamicObject.h"
-#include "PhysXStaticObject.h"
-#include "Vehicle.h"
+#include "GameObject/DynamicMeshObject.h"
+#include "GameObject/PhysXDynamicObject.h"
+#include "GameObject/PhysXStaticObject.h"
+#include "GameObject/Vehicle.h"
 #include "ChargeurOBJ.h" 
-#include "TypeObject.h" 
+#include "GameObject/TypeObject.h" 
 
 #include "PxPhysicsAPI.h"
 #include "../physx/snippets/snippetcommon/SnippetPrint.h"

@@ -1,9 +1,9 @@
 #include "stdafx.h" 
-#include "resource.h" 
+#include "../resource.h" 
 #include "DispositifD3D11.h" 
 #include "InfoDispositif.h"
-#include "CameraManager.h"
-#include "Util.h" 
+#include "../CameraManager.h"
+#include "../Util.h" 
 namespace PM3D
 {
 	void DispositifD3D11::InitBlendStates()

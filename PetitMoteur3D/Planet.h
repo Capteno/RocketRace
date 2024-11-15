@@ -1,7 +1,7 @@
 #pragma once
 
-#include "StaticMeshObject.h"
-#include "DynamicMeshObject.h"
+#include "GameObject/StaticMeshObject.h"
+#include "GameObject/DynamicMeshObject.h"
 #include "Biome.h"
 
 class Planet

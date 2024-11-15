@@ -1,7 +1,7 @@
 #pragma once
 
 #include <vector>
-#include "DirectXMeshObject.h"
+#include "GameObject/DirectXMeshObject.h"
 
 class RenderManager
 {

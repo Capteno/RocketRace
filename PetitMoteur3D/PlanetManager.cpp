@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "PlanetManager.h"
 
-#include "DispositifD3D11.h"
+#include "Dispositif/DispositifD3D11.h"
 #include "MoteurWindows.h"
 
 #include <memory>

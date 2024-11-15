@@ -5,7 +5,7 @@
 #include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
 #include "UIElement.h"
-#include "DirectXMeshObject.h"
+#include "GameObject/DirectXMeshObject.h"
 #include "RenderManager.h"
 using namespace PM3D;
 class UIManager : public DirectXMeshObject

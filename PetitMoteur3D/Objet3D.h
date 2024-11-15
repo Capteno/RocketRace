@@ -1,6 +1,6 @@
 #pragma once 
 #include "stdafx.h" 
-#include "dispositif.h" 
+#include "./dispositif/Dispositif.h"
 
 using namespace DirectX;
 namespace PM3D

@@ -1,7 +1,7 @@
 #pragma once
 #include "Objet3D.h"
 #include "Sommet.h"
-#include "DispositifD3D11.h"
+#include "./Dispositif/DispositifD3D11.h"
 #include "d3dx11effect.h"
 #include "resource.h"
 #include "Texture.h" 

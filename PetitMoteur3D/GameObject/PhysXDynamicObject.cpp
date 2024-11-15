@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "PhysXDynamicObject.h"
-#include "PhysXManager.h"
+#include "../PhysXManager.h"
 
 PhysXDynamicObject::PhysXDynamicObject(){ 
 	rigidDynamic = nullptr; 

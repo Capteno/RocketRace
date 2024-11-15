@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "StaticMeshObject.h"
-#include "RenderManager.h"
-#include "PhysXManager.h"
+#include "../RenderManager.h"
+#include "../PhysXManager.h"
 
 StaticMeshObject::StaticMeshObject() { rigidStatic = nullptr; mesh = nullptr; }
 

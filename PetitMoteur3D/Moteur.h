@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "Singleton.h"
-#include "Dispositif.h"
+#include "Dispositif/Dispositif.h"
 
 #include "Box.h"
 #include "Skybox.h"
@@ -18,12 +18,12 @@
 #include "ChargeurOBJ.h" 
 #include "Chronometer.h" 
 
-#include "TypeObject.h"
+#include "GameObject/TypeObject.h"
 #include "ObjetMesh.h"
-#include "DynamicMeshObject.h"
-#include "StaticMeshObject.h"
-#include "DirectXMeshObject.h"
-#include "Vehicle.h"
+#include "GameObject/DynamicMeshObject.h"
+#include "GameObject/StaticMeshObject.h"
+#include "GameObject/DirectXMeshObject.h"
+#include "GameObject/Vehicle.h"
 #include "Planet.h"
 
 #include "PhysXManager.h"

@@ -1,7 +1,7 @@
 #pragma once
 #include "stdafx.h" 
 #include <string.h>
-#include "DispositifD3D11.h"
+#include "./Dispositif/DispositifD3D11.h"
 #include <gdiplus.h>
 #include "Texture.h"
 #include "d3dx11effect.h"

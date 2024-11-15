@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "VehiculeCamera.h"
 #include "CameraManager.h"
-#include "TypeObject.h"
+#include "GameObject/TypeObject.h"
 
 VehiculeCamera::VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
 	if (_vehicule != nullptr) { Init(largeur, hauteur, camType, _vehicule); }

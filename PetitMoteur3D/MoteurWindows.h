@@ -2,7 +2,7 @@
 
 #include "Moteur.h"
 #include "Horloge.h"
-#include "DispositifD3D11.h"
+#include "./Dispositif/DispositifD3D11.h"
 
 
 namespace PM3D

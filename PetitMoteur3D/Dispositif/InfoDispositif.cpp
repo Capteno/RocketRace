@@ -1,6 +1,6 @@
 ﻿#include "stdafx.h"
 #include "InfoDispositif.h"
-#include "util.h"
+#include "../util.h"
 #include <vector>
 #include <dxgi.h>
 

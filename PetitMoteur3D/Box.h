@@ -1,6 +1,6 @@
 #pragma once 
 #include "Objet3D.h" 
-#include "DispositifD3D11.h" 
+#include "./Dispositif/DispositifD3D11.h"
 #include "d3dx11effect.h" 
 #include "Texture.h" 
 #include "Sommet.h" 

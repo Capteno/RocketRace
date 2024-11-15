@@ -4,7 +4,7 @@
 #include <memory>
 #include "d3dx11effect.h"
 #include "Objet3D.h"
-#include "DispositifD3D11.h"
+#include "./Dispositif/DispositifD3D11.h"
 #include "Texture.h"
 namespace PM3D
 {

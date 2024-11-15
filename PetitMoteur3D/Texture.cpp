@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "strsafe.h"
-#include "dispositifd3d11.h"
+#include "Dispositif/dispositifd3d11.h"
 #include "Texture.h"
 #include "resource.h"
 #include "util.h"

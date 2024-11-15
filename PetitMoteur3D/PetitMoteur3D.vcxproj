@@ -125,6 +125,16 @@
     <ClCompile Include="Chronometer.cpp" />
     <ClCompile Include="DIManipulateur.cpp" />
     <ClCompile Include="ChargeurOBJ.cpp" />
+    <ClCompile Include="Dispositif\DispositifD3D11.cpp" />
+    <ClCompile Include="Dispositif\InfoDispositif.cpp" />
+    <ClCompile Include="GameObject\DirectXMeshObject.cpp" />
+    <ClCompile Include="GameObject\DynamicMeshObject.cpp" />
+    <ClCompile Include="GameObject\GameObject.cpp" />
+    <ClCompile Include="GameObject\PhysXDynamicObject.cpp" />
+    <ClCompile Include="GameObject\PhysXObject.cpp" />
+    <ClCompile Include="GameObject\PhysXStaticObject.cpp" />
+    <ClCompile Include="GameObject\StaticMeshObject.cpp" />
+    <ClCompile Include="GameObject\Vehicle.cpp" />
     <ClCompile Include="ImGuiManager.cpp" />
     <ClCompile Include="ImGui\imgui.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -155,28 +165,19 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="ObjetMesh.cpp" />
-    <ClCompile Include="DirectXMeshObject.cpp" />
-    <ClCompile Include="DynamicMeshObject.cpp" />
     <ClCompile Include="DDSTextureLoader11.cpp" />
-    <ClCompile Include="DispositifD3D11.cpp" />
-    <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GestionnaireDeTexture.cpp" />
     <ClCompile Include="Horloge.cpp" />
-    <ClCompile Include="InfoDispositif.cpp" />
     <ClCompile Include="Moteur.cpp" />
     <ClCompile Include="MoteurWindows.cpp" />
     <ClCompile Include="PetitMoteur3D.cpp" />
     <ClCompile Include="PhysXManager.cpp" />
-    <ClCompile Include="PhysXDynamicObject.cpp" />
-    <ClCompile Include="PhysXObject.cpp" />
-    <ClCompile Include="PhysXStaticObject.cpp" />
     <ClCompile Include="Planet.cpp" />
     <ClCompile Include="PlanetManager.cpp" />
     <ClCompile Include="RenderManager.cpp" />
     <ClCompile Include="Skybox.cpp" />
     <ClCompile Include="Sommet.cpp" />
     <ClCompile Include="Sphere.cpp" />
-    <ClCompile Include="StaticMeshObject.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
@@ -185,7 +186,6 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="UIElement.cpp" />
     <ClCompile Include="UIManager.cpp" />
-    <ClCompile Include="Vehicle.cpp" />
     <ClCompile Include="VehiculeCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -207,6 +207,18 @@
     <ClInclude Include="DIManipulateur.h" />
     <ClInclude Include="Chargeur.h" />
     <ClInclude Include="ChargeurOBJ.h" />
+    <ClInclude Include="Dispositif\Dispositif.h" />
+    <ClInclude Include="Dispositif\DispositifD3D11.h" />
+    <ClInclude Include="Dispositif\InfoDispositif.h" />
+    <ClInclude Include="GameObject\DirectXMeshObject.h" />
+    <ClInclude Include="GameObject\DynamicMeshObject.h" />
+    <ClInclude Include="GameObject\GameObject.h" />
+    <ClInclude Include="GameObject\PhysXDynamicObject.h" />
+    <ClInclude Include="GameObject\PhysXObject.h" />
+    <ClInclude Include="GameObject\PhysXStaticObject.h" />
+    <ClInclude Include="GameObject\StaticMeshObject.h" />
+    <ClInclude Include="GameObject\TypeObject.h" />
+    <ClInclude Include="GameObject\Vehicle.h" />
     <ClInclude Include="ImGuiManager.h" />
     <ClInclude Include="ImGui\imconfig.h" />
     <ClInclude Include="ImGui\imgui.h" />
@@ -218,23 +230,14 @@
     <ClInclude Include="ImGui\imstb_truetype.h" />
     <ClInclude Include="ObjetMesh.h" />
     <ClInclude Include="Constantes.h" />
-    <ClInclude Include="DirectXMeshObject.h" />
-    <ClInclude Include="DynamicMeshObject.h" />
     <ClInclude Include="DDSTextureLoader11.h" />
-    <ClInclude Include="Dispositif.h" />
-    <ClInclude Include="DispositifD3D11.h" />
-    <ClInclude Include="GameObject.h" />
     <ClInclude Include="GestionnaireDeTextures.h" />
     <ClInclude Include="Horloge.h" />
-    <ClInclude Include="InfoDispositif.h" />
     <ClInclude Include="Moteur.h" />
     <ClInclude Include="MoteurWindows.h" />
     <ClInclude Include="Objet3D.h" />
     <ClInclude Include="PetitMoteur3D.h" />
     <ClInclude Include="PhysXManager.h" />
-    <ClInclude Include="PhysXDynamicObject.h" />
-    <ClInclude Include="PhysXObject.h" />
-    <ClInclude Include="PhysXStaticObject.h" />
     <ClInclude Include="Planet.h" />
     <ClInclude Include="PlanetFilterShader.h" />
     <ClInclude Include="PlanetManager.h" />
@@ -243,15 +246,12 @@
     <ClInclude Include="Skybox.h" />
     <ClInclude Include="Sommet.h" />
     <ClInclude Include="Sphere.h" />
-    <ClInclude Include="StaticMeshObject.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="Terrain.h" />
     <ClInclude Include="Texture.h" />
-    <ClInclude Include="TypeObject.h" />
     <ClInclude Include="UIElement.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="util.h" />
-    <ClInclude Include="Vehicle.h" />
     <ClInclude Include="VehiculeCamera.h" />
   </ItemGroup>
   <ItemGroup>

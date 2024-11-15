@@ -3,12 +3,12 @@
 
 #include "Vehicle.h"
 
-#include "PhysXManager.h"
-#include "RenderManager.h"
+#include "../PhysXManager.h"
+#include "../RenderManager.h"
 #include "TypeObject.h"
-#include "Constantes.h"
+#include "../Constantes.h"
 
-#include "../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
+#include "../../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
 
 using namespace physx;
 using namespace physx::vehicle2;

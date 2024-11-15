@@ -5,7 +5,7 @@
 
 #include "PhysXManager.h"
 #include "PlanetManager.h"
-#include "TypeObject.h"
+#include "GameObject/TypeObject.h"
 
 PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterData filterData0,
 	PxFilterObjectAttributes attributes1, PxFilterData filterData1,

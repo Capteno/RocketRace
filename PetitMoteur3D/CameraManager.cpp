@@ -1,6 +1,6 @@
 #include "stdafx.h"
 #include "CameraManager.h"
-#include "TypeObject.h"
+#include "GameObject/TypeObject.h"
 
 void CameraManager::HandleChangementCamera(DIManipulateur& inputManager) {
 

@@ -2,8 +2,8 @@
 
 #include "DynamicMeshObject.h"
 
-#include "../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
-#include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDriveTrain.h"
+#include "../../physx/snippets/snippetvehicle2common/physxintegration/PhysXIntegration.h"
+#include "../../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDriveTrain.h"
 
 using namespace physx;
 using namespace physx::vehicle2;

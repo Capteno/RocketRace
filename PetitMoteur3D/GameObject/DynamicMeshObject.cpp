@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "DynamicMeshObject.h"
-#include "RenderManager.h"
-#include "PhysXManager.h"
+#include "../RenderManager.h"
+#include "../PhysXManager.h"
 
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
