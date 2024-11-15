@@ -40,16 +40,14 @@ public:
         width = w;
         height = h;
     }
-    //std::map<std::string, AfficheurTexte*> GetUIObjects() { return uiObjects; }
-    //AfficheurTexte* GetUIObject(std::string id) { if(uiObjects.find(id)!=uiObjects.end()) return uiObjects[id]; }
     void UpdateUIObject(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
     void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Hide(); }
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Show(); }
+
+
+    void InitUI();
     void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f);
-    void DetectClickOnButton(long x, long y, long z) {
-        for (auto& pair : uiObjects) {
-            if (pair.second->IsPressed(static_cast<float>(x)/width, static_cast<float>(y)/height))
-                pair.second->f();
-        }
-    };
+    void HandleInputs();
+    void UpdateUI();
+    void DetectClickOnButton(long x, long y, long z);
 };

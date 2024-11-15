@@ -72,7 +72,6 @@ protected:
 	TextureManager texturesManager;				// Le gestionnaire de texture 
 	InputManager inputManager;						// Le gestionnaire de saisie
 
-	bool is_paused = false;
 
 	// Pour le texte
 	std::unique_ptr<AfficheurTexte> pTexte1;
@@ -85,6 +84,7 @@ private:
 	// ... //
 
 public:
+	bool is_paused = false;
 
 	virtual void Run() {
 		bool bBoucle = true;
@@ -111,7 +111,7 @@ public:
 		return bBoucle;
 	}
 
-	virtual int Initialisations() {
+	virtual bool Initialisations() {
 		InitialisationsSpecific(); // Propre à la plateforme
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
 		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
@@ -125,7 +125,7 @@ public:
 
 		Chronometer::GetInstance().Start();
 
-		return 0;
+		return true;
 	}
 
 	// 
@@ -176,36 +176,14 @@ public:
 					pVehicle->SetPressKeyRight(false);
 				}
 			}
-			if (InputManager::GetInstance()->ToucheRelachee(DIK_ESCAPE)) {
-				is_paused = !is_paused;
-				if (is_paused) Chronometer::GetInstance().Pause();
-				else Chronometer::GetInstance().Resume();
-			}
-			if (InputManager::GetInstance()->ToucheRelachee(DIK_BACK) && is_paused) {
-				PhysXManager::GetInstance().RespawnVehicle();
-				is_paused = false;
-			}
-			if (InputManager::GetInstance()->is_leftbutton_released()) {
-				auto& etatSouris = InputManager::GetInstance()->AncienEtatSouris();
-				UIManager::GetInstance().DetectClickOnButton(InputManager::GetInstance()->mouseX, InputManager::GetInstance()->mouseY, 0);
-			}	// Est-il temps de rendre l’image ?
+			UIManager::GetInstance().HandleInputs();
 			
 			UpdateInputs();
 			if (!is_paused) {
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
 				AnimeScene(TempsEcoule); // On prépare la prochaine image 
-				UIManager::GetInstance().HideUIObject("pauseMenu");
-				UIManager::GetInstance().HideUIObject("resumeButton");
-				UIManager::GetInstance().HideUIObject("restartButton");
 			}
-			else {
-				UIManager::GetInstance().ShowUIObject("pauseMenu");
-				UIManager::GetInstance().ShowUIObject("resumeButton");
-				UIManager::GetInstance().ShowUIObject("restartButton");
-			}
-			UIManager::GetInstance().UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
-			UIManager::GetInstance().UpdateUIObject("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
-
+			UIManager::GetInstance().UpdateUI();
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			ImGuiManager::GetInstance().Draw();
 
@@ -228,14 +206,14 @@ protected:
 		Cleanup();
 	};
 
-	virtual int InitAnimation() {	
+	virtual bool InitAnimation() {
 		TempsSuivant = GetTimeSpecific();
 		TempsCompteurPrecedent = TempsSuivant;
 		RenderScene(); // première Image
 		return true;
 	}
 
-	virtual int InitScene() {
+	virtual bool InitScene() {
 		if (!InitObjets()) return 1;
 
 		// Ajustement du ratio par rapport à la taille de la fenêtre
@@ -245,7 +223,7 @@ protected:
 		Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
 		CameraManager::GetInstance().InitCameras(width, height, pVehicle->GetVehicle()->mPhysXState.physxActor.rigidBody);
 
-		return 0;
+		return true;
 	}
 
 	bool InitObjets() {
@@ -269,58 +247,9 @@ protected:
 		// Création du Vehicle
 		Vehicle* pVehicle = new Vehicle(std::move(pCar));
 		
-		//======================================================================= UI ==========================================================================
-		// Création d’un objet sprite
-		// Création de l’afficheur de sprites et ajout des sprites
-		std::unique_ptr<AfficheurSprite> pAfficheurSprite =
-			std::make_unique<AfficheurSprite>(pDispositif);
-		/*pAfficheurSprite->AjouterSprite("Textures/Transparent.dds", 200, 400);
-		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
-		pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
-		AfficheurTexte::Init();
-		const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
-		pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
-			Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
-		/*auto pTexte2 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
-			pPolice.get(), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
-		pTexte2->Ecrire(L"test");
-		pAfficheurSprite->AjouterSpriteTexte(pTexte2->GetTextureView(), 0, 200);
-		auto pTexte3 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
-			pPolice.get(), XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0));
-		pAfficheurSprite->AjouterSpriteTexte(pTexte3->GetTextureView(), 0, 100);*/
-		UIManager::GetInstance().SetMesh(std::move(pAfficheurSprite));
-		UIManager::GetInstance().SetFont(std::move(pPolice));
-		std::function<void()> f_void = []() {};
-		std::function<void()> f_pause = [&]() {
-			is_paused = !is_paused;
-			if (is_paused) Chronometer::GetInstance().Pause();
-			else Chronometer::GetInstance().Resume();	};
-		std::function<void()> f_restart = [&]() {
-			PhysXManager::GetInstance().RespawnVehicle();
-			is_paused = false; };
-		const float width = static_cast<float>(pDispositif->GetLargeur());
-		const float height = static_cast<float>(pDispositif->GetHauteur());
-		UIManager::GetInstance().UpdateSize(width, height);
-		UIManager::GetInstance().AddUIObject("chrono", XMINT2(0, 200), XMINT2(300, 100), 
-			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), f_void);
-		UIManager::GetInstance().AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_void);
-		UIManager::GetInstance().AddUIObject("pauseButton", XMINT2(width-20, 20), XMINT2(20, 20),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_pause);
-		UIManager::GetInstance().UpdateUIObject("pauseButton", std::wstring(L"| |"));
-		UIManager::GetInstance().AddUIObject("pauseMenu", XMINT2(width/2- 50, height/2), XMINT2(100, 20),
-			XMINT4(255, 0, 0, 0), XMINT4(64, 0, 0, 0), f_void);
-		UIManager::GetInstance().UpdateUIObject("pauseMenu", std::wstring(L"Pause"));
-		UIManager::GetInstance().HideUIObject("pauseMenu");
-		UIManager::GetInstance().AddUIObject("resumeButton", XMINT2(width / 2 - 150, height / 2 + 50), XMINT2(100, 30),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_pause);
-		UIManager::GetInstance().UpdateUIObject("resumeButton", std::wstring(L"Resume"));
-		UIManager::GetInstance().HideUIObject("resumeButton");
-		UIManager::GetInstance().AddUIObject("restartButton", XMINT2(width / 2 + 50, height / 2 + 50), XMINT2(100, 30),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_restart);
-		UIManager::GetInstance().UpdateUIObject("restartButton", std::wstring(L"Restart"));
-		UIManager::GetInstance().HideUIObject("restartButton");
-		
+
+		//Création de l'UI
+		UIManager::GetInstance().InitUI();
 		return true;
 	}
 
