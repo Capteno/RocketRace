@@ -25,7 +25,7 @@ using namespace snippetvehicle2;
 class PhysXManager {
 private:
     PhysXManager() = default;
-    ~PhysXManager() = default;
+    ~PhysXManager();
 
     PhysXManager(const PhysXManager&) = delete;
     PhysXManager& operator=(const PhysXManager&) = delete;
@@ -40,8 +40,11 @@ private:
     inline static PxMaterial*               pxMaterial = NULL;
     inline static PxPvd*                    pxPvd = NULL;
 
-    std::vector<PhysXDynamicObject*>	    dynamicObjects;
-    std::vector<PhysXStaticObject*>	        staticObjects;
+    std::vector<PhysXDynamicObject*>	    dynamicAlwaysSimulated;
+    std::vector<PhysXDynamicObject*>	    dynamicCurrentBiome;
+
+    std::vector<PhysXStaticObject*>	        staticAlwaysSimulated;
+    std::vector<PhysXStaticObject*>	        staticCurrentBiome;
 
 	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 
@@ -70,11 +73,17 @@ public:
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
     // Getters des GameObject PhysX
-    std::vector<PhysXDynamicObject*>    GetDynamicObjects() { return dynamicObjects; } 
-    std::vector<PhysXStaticObject*>     GetStaticObjects()  { return staticObjects; } // Pas utile 
+    std::vector<PhysXDynamicObject*>    GetDynamicAlwaysSimulated()& { return dynamicAlwaysSimulated; }
+    std::vector<PhysXDynamicObject*>    GetDynamicCurrentBiome()&    { return dynamicCurrentBiome; }
 
-    void AddDynamicObject(PhysXDynamicObject* _dynamicObjects);
-    void AddStaticObject(PhysXStaticObject* _staticObjects);
+    std::vector<PhysXStaticObject*>     GetStaticAlwaysSimulated()&  { return staticAlwaysSimulated; } 
+    std::vector<PhysXStaticObject*>     GetStaticCurrentBiome()&     { return staticCurrentBiome; }
+
+    void AddDynamicAlwaysSimulated(PhysXDynamicObject* _dynamicObject);
+    void AddStaticAlwaysSimulated(PhysXStaticObject*   _staticObject);
+
+    void AddDynamicCurrentBiome(PhysXDynamicObject* _dynamicObject);
+    void AddStaticCurrentBiome(PhysXStaticObject*   _staticObject);
 
     void SimulateGravity();
     void RespawnVehicle();

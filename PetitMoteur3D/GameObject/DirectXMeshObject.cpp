@@ -2,10 +2,13 @@
 #include "DirectXMeshObject.h"
 #include "../RenderManager.h"
 
-DirectXMeshObject::DirectXMeshObject(std::unique_ptr<Objet3D> _mesh, bool isInBiomeA) {
+DirectXMeshObject::DirectXMeshObject(std::unique_ptr<Objet3D> _mesh, SWhenRendSimul::Enum whenRendSimul) {
 	mesh = std::move(_mesh);
 
-	if (isInBiomeA) {
-		RenderManager::GetInstance().AddMeshObject(this);
+	if (whenRendSimul == SWhenRendSimul::eAlwaysRendSimul) {
+		RenderManager::GetInstance().AddMeshAlwaysRendered(this);
+	}
+	else if (whenRendSimul == SWhenRendSimul::eRendSimulBiomeA) {
+		RenderManager::GetInstance().AddMeshCurrentBiome(this);
 	}
 }

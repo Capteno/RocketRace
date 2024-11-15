@@ -5,15 +5,19 @@
 
 DynamicMeshObject::DynamicMeshObject() { rigidDynamic = nullptr; mesh = nullptr; }
 
-DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic, bool isInBiomeA) {
+DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic, SWhenRendSimul::Enum whenRenderSimul) {
     rigidDynamic = _rigidDynamic;
     mesh = std::move(_mesh);
 
     Update();
 
-    if (isInBiomeA) {
-        RenderManager::GetInstance().AddMeshObject(this);
-        PhysXManager::GetInstance().AddDynamicObject(this);
+    if (whenRenderSimul == SWhenRendSimul::eAlwaysRendSimul) {
+        RenderManager::GetInstance().AddMeshAlwaysRendered(this);
+        PhysXManager::GetInstance().AddDynamicAlwaysSimulated(this);
+    }
+    else if (whenRenderSimul == SWhenRendSimul::eRendSimulBiomeA) {
+        RenderManager::GetInstance().AddMeshCurrentBiome(this);
+        PhysXManager::GetInstance().AddDynamicCurrentBiome(this);
     }
 }
 

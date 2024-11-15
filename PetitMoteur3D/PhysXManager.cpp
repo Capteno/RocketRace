@@ -13,6 +13,20 @@
 #include "../physx/snippets/snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
 #include "../physx/snippets/snippetvehicle2common/SnippetVehicleHelpers.h"
 
+PhysXManager::~PhysXManager() {
+	//for (auto& dynamicObject : dynamicAlwaysSimulated) {
+	//	if (dynamicObject->GetRigidDynamic() != nullptr)
+	//		dynamicObject->GetRigidDynamic()->release();
+	//}
+
+	//for (auto& staticObject : staticAlwaysSimulated) {
+	//	if(staticObject->GetRigidStatic() != nullptr)
+	//		staticObject->GetRigidStatic()->release();
+	//}
+	//dynamicAlwaysSimulated.clear();
+	//staticAlwaysSimulated.clear();
+}
+
 void PhysXManager::InitPhysics(bool interactive) {
 
 	pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
@@ -54,11 +68,13 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 }
 
 void PhysXManager::AnimeScene(float tempsEcoule) {
-	for (auto& meshObject : dynamicObjects) {
+	dynamicAlwaysSimulated.insert(dynamicAlwaysSimulated.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
+	for (auto& meshObject : dynamicAlwaysSimulated) {
 		meshObject->Update();
 	}
 
-	for (auto& meshObject : staticObjects) {
+	staticAlwaysSimulated.insert(staticAlwaysSimulated.end(), staticCurrentBiome.begin(), staticCurrentBiome.end());
+	for (auto& meshObject : staticAlwaysSimulated) { // Utile ?
 		meshObject->Update();
 	}
 
@@ -67,8 +83,8 @@ void PhysXManager::AnimeScene(float tempsEcoule) {
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 
-	staticObjects.clear();
-	dynamicObjects.clear();
+	staticAlwaysSimulated.clear();
+	dynamicAlwaysSimulated.clear();
 
 	PxCloseVehicleExtension();
 
@@ -87,15 +103,27 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	printf("RocketRace done.\n");
 }
 
-void PhysXManager::AddDynamicObject(PhysXDynamicObject* _dynamicObjects) {
-	if (_dynamicObjects != nullptr) {
-		dynamicObjects.push_back(_dynamicObjects);
+void PhysXManager::AddDynamicAlwaysSimulated(PhysXDynamicObject* _dynamicObject) {
+	if (_dynamicObject != nullptr) {
+		dynamicAlwaysSimulated.push_back(_dynamicObject);
 	}
 }
 
-void PhysXManager::AddStaticObject(PhysXStaticObject* _staticObjects) {
-	if (_staticObjects != nullptr) {
-		staticObjects.push_back(_staticObjects);
+void PhysXManager::AddStaticAlwaysSimulated(PhysXStaticObject* _staticObject) {
+	if (_staticObject != nullptr) {
+		staticAlwaysSimulated.push_back(_staticObject);
+	}
+}
+
+void PhysXManager::AddDynamicCurrentBiome(PhysXDynamicObject* _dynamicObject) {
+	if (_dynamicObject != nullptr) {
+		dynamicCurrentBiome.push_back(_dynamicObject);
+	}
+}
+
+void PhysXManager::AddStaticCurrentBiome(PhysXStaticObject* _staticObject) {
+	if (_staticObject != nullptr) {
+		staticCurrentBiome.push_back(_staticObject);
 	}
 }
 
@@ -107,8 +135,9 @@ void PhysXManager::SimulateGravity() {
 
 		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
 		float massCenter = MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
+		dynamicAlwaysSimulated.insert(dynamicAlwaysSimulated.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
 
-		for (auto& dynamicObject : dynamicObjects) {
+		for (auto& dynamicObject : dynamicAlwaysSimulated) {
 			PxVec3 vecOriginToObject = (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
 			float distance = vecOriginToObject.magnitudeSquared();
 

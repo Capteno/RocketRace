@@ -31,7 +31,7 @@ public:
     }
     void SetMesh(std::unique_ptr<AfficheurSprite> _mesh){
         mesh = std::move(_mesh);
-        RenderManager::GetInstance().AddMeshObject(this);
+        RenderManager::GetInstance().AddMeshAlwaysRendered(this);
     }
     void SetFont(std::unique_ptr<Gdiplus::Font> _font) {
         font = std::move(_font);

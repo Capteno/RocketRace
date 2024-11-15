@@ -13,10 +13,13 @@ PhysXStaticObject::~PhysXStaticObject() {
 	}
 }
 
-PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic, bool isInBiomeA) {
+PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic, SWhenRendSimul::Enum whenRenderSimul) {
 	rigidStatic = _rigidStatic;
 
-	if (isInBiomeA) {
-		PhysXManager::GetInstance().AddStaticObject(this);
+	if (whenRenderSimul == SWhenRendSimul::eAlwaysRendSimul) {
+		PhysXManager::GetInstance().AddStaticAlwaysSimulated(this);
+	}
+	else if (whenRenderSimul == SWhenRendSimul::eRendSimulBiomeA) {
+		PhysXManager::GetInstance().AddStaticCurrentBiome(this);
 	}
 }
