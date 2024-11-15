@@ -1,6 +1,7 @@
 #pragma once
 
 #include "PhysXObject.h"
+#include "../WhenRendSimul.h"
 
 class PhysXDynamicObject : public PhysXObject {
 protected:
@@ -10,7 +11,7 @@ public:
 	PhysXDynamicObject();
 	PhysXDynamicObject(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
-	PhysXDynamicObject(PxRigidBody* rigidDynamic, bool isInBiomeA);
+	PhysXDynamicObject(PxRigidBody* rigidDynamic, SWhenRendSimul::Enum whenRenderSimul);
 	virtual ~PhysXDynamicObject();
 
 	PxRigidBody* GetRigidDynamic() { return rigidDynamic; }

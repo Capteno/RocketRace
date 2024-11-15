@@ -3,6 +3,7 @@
 
 #include "Dispositif/DispositifD3D11.h"
 #include "MoteurWindows.h"
+#include "WhenRendSimul.h"
 
 #include <memory>
 
@@ -25,7 +26,7 @@ void PlanetManager::InitCenterGravity() {
 		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Box>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, MoteurWindows::GetInstance().GetDispositif());
 
 		// Création du GameObject
-		DynamicMeshObject* pGravityCenterObject = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter, true);
+		DynamicMeshObject* pGravityCenterObject = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter, SWhenRendSimul::eAlwaysRendSimul);
 		MoteurWindows::GetInstance().GetPlanet()->SetGravityCenter(pGravityCenterObject);
 	}
 }
@@ -45,7 +46,7 @@ void PlanetManager::InitSphere() {
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		MoteurWindows::GetInstance().GetPlanet()->SetSphere(new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, true));
+		MoteurWindows::GetInstance().GetPlanet()->SetSphere(new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul));
 	}
 }
 
@@ -65,7 +66,7 @@ void PlanetManager::InitTunnelAB() {
 		pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, true));
+		MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
 	}
 }
 
@@ -99,7 +100,7 @@ void PlanetManager::InitBiomeA() {
 		//pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 
 		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, true);
+		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, SWhenRendSimul::eRendSimulBiomeA);
 		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddCollider(pObjectMur);
 	}
 
@@ -114,7 +115,7 @@ void PlanetManager::InitBiomeA() {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysTrigg);
 
 		// Création du StaticMeshObject
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, true);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, SWhenRendSimul::eRendSimulBiomeA);
 		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddInvTrigger(pObjectMur);
 	}
 }
@@ -140,7 +141,7 @@ void PlanetManager::InitBiomeB() {
 		//pMeshMur->SetTexture(texturesManager.GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 
 		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, false);
+		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, SWhenRendSimul::eRendSimulBiomeB);
 		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddCollider(pObjectMur);
 	}
 
@@ -155,7 +156,7 @@ void PlanetManager::InitBiomeB() {
 		//PhysXManager::GetInstance().GetScene()->addActor(*pPhysTrigg);
 
 		// Création du StaticMeshObject
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, false);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysTrigg, SWhenRendSimul::eRendSimulBiomeB);
 		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddInvTrigger(pObjectMur);
 	}
 }

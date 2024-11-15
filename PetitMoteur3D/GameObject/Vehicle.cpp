@@ -32,9 +32,9 @@ Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 	initVehicle();
 
 	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
-	PhysXManager::GetInstance().AddDynamicObject(this);
+	PhysXManager::GetInstance().AddDynamicAlwaysSimulated(this);
 	PhysXManager::GetInstance().SetVehicleObject(this);
-	RenderManager::GetInstance().AddMeshObject(this);
+	RenderManager::GetInstance().AddMeshAlwaysRendered(this);
 }
 
 Vehicle::~Vehicle()

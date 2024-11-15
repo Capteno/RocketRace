@@ -254,7 +254,7 @@ protected:
 		pSkybox->SetTexture(texturesManager.GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // RENOMMER GETNEWTEXTURE2
 
 		// Création de l'objet DirectXMeshObject
-		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), true);
+		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), SWhenRendSimul::eAlwaysRendSimul);
 
 		// ================================================================ VEHICULE MANAGER ============================================================================== //
 		// Création du mesh

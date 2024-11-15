@@ -5,7 +5,7 @@
 
 StaticMeshObject::StaticMeshObject() { rigidStatic = nullptr; mesh = nullptr; }
 
-StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic, bool isInBiomeA) {
+StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic, SWhenRendSimul::Enum whenRenderSimul) {
 
     rigidStatic = _rigidStatic;
     mesh = std::move(_mesh);
@@ -17,8 +17,12 @@ StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic
     mesh->UpdateMatTranslation(matTrans);
     mesh->UpdateMatRotation(matRotation);
 
-    if (isInBiomeA) {
-        RenderManager::GetInstance().AddMeshObject(this);
-        PhysXManager::GetInstance().AddStaticObject(this);
+    if (whenRenderSimul == SWhenRendSimul::eAlwaysRendSimul) {
+        RenderManager::GetInstance().AddMeshAlwaysRendered(this);
+        PhysXManager::GetInstance().AddStaticAlwaysSimulated(this);
+    }
+    else if (whenRenderSimul == SWhenRendSimul::eRendSimulBiomeA) {
+        RenderManager::GetInstance().AddMeshCurrentBiome(this);
+        PhysXManager::GetInstance().AddStaticCurrentBiome(this);
     }
 }

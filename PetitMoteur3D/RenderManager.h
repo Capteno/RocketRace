@@ -13,7 +13,8 @@ private:
     RenderManager& operator=(const RenderManager&) = delete;
 
     // Stockage des objets mesh
-    std::vector<DirectXMeshObject*> meshObjects;
+    std::vector<DirectXMeshObject*> meshAlwaysRendered;
+    std::vector<DirectXMeshObject*> meshCurrentBiome;
 
 public:
     static RenderManager& GetInstance() {
@@ -24,6 +25,9 @@ public:
     void RenderScene();
     void AnimeScene(float tempsEcoule);
 
-    std::vector<DirectXMeshObject*> GetMeshObjects() { return meshObjects; }
-    void AddMeshObject(DirectXMeshObject* _meshObject);
+    std::vector<DirectXMeshObject*> GetMeshAlwaysRendered()&    { return meshAlwaysRendered; }
+    void AddMeshAlwaysRendered(DirectXMeshObject* _meshObject);
+
+    std::vector<DirectXMeshObject*> GetMeshCurrentBiome()&      { return meshCurrentBiome; }
+    void AddMeshCurrentBiome(DirectXMeshObject* _meshObject);
 };
