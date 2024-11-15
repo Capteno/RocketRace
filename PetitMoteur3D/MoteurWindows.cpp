@@ -140,7 +140,7 @@ int MoteurWindows::InitialisationsSpecific()
 	Show();
 
 	// Initialisation de DirectInput 
-	inputManager.Init(hAppInstance, hMainWnd);
+	InputManager::GetInstance()->Init(hAppInstance, hMainWnd);
 	return 0;
 }
 
@@ -180,7 +180,7 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 	{
 		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && !pMonMoteur->HasFocus()) {
-			pMonMoteur->inputManager.Acquire();
+			InputManager::GetInstance()->Acquire();
 			pMonMoteur->SetFocus(true);
 		}
 

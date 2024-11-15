@@ -1,10 +1,10 @@
 #include "stdafx.h"
 #include "Dispositif/dispositifD3D11.h"
-#include "GestionnaireDeTextures.h"
+#include "TextureManager.h"
 #include <string>
 namespace PM3D
 {
-	Texture* const GestionnaireDeTextures::GetNewTexture(const std::wstring&
+	Texture* const TextureManager::GetNewTexture(const std::wstring&
 		filename, DispositifD3D11* pDispositif)
 	{
 		// On vérifie si la texture est déjà dans notre liste
@@ -21,7 +21,7 @@ namespace PM3D
 		return pTexture;
 	}
 
-	Texture* const GestionnaireDeTextures::GetNewTexture2(const std::wstring&
+	Texture* const TextureManager::GetNewTexture2(const std::wstring&
 		filename, DispositifD3D11* pDispositif)
 	{
 		// On vérifie si la texture est déjà dans notre liste
@@ -38,7 +38,7 @@ namespace PM3D
 		return pTexture;
 	}
 
-	Texture* const GestionnaireDeTextures::GetTexture(const std::wstring&
+	Texture* const TextureManager::GetTexture(const std::wstring&
 		filename)
 	{
 		Texture* pTexture = nullptr;

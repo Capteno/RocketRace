@@ -131,7 +131,7 @@
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
-    <ClCompile Include="DIManipulateur.cpp" />
+    <ClCompile Include="InputManager.cpp" />
     <ClCompile Include="ChargeurOBJ.cpp" />
     <ClCompile Include="Dispositif\DispositifD3D11.cpp" />
     <ClCompile Include="Dispositif\InfoDispositif.cpp" />
@@ -181,7 +181,7 @@
     </ClCompile>
     <ClCompile Include="ObjetMesh.cpp" />
     <ClCompile Include="DDSTextureLoader11.cpp" />
-    <ClCompile Include="GestionnaireDeTexture.cpp" />
+    <ClCompile Include="TextureManager.cpp" />
     <ClCompile Include="Horloge.cpp" />
     <ClCompile Include="Moteur.cpp" />
     <ClCompile Include="MoteurWindows.cpp" />
@@ -219,7 +219,7 @@
     <ClInclude Include="Box.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Chronometer.h" />
-    <ClInclude Include="DIManipulateur.h" />
+    <ClInclude Include="InputManager.h" />
     <ClInclude Include="Chargeur.h" />
     <ClInclude Include="ChargeurOBJ.h" />
     <ClInclude Include="Dispositif\Dispositif.h" />
@@ -246,7 +246,7 @@
     <ClInclude Include="ObjetMesh.h" />
     <ClInclude Include="Constantes.h" />
     <ClInclude Include="DDSTextureLoader11.h" />
-    <ClInclude Include="GestionnaireDeTextures.h" />
+    <ClInclude Include="TextureManager.h" />
     <ClInclude Include="Horloge.h" />
     <ClInclude Include="Moteur.h" />
     <ClInclude Include="MoteurWindows.h" />
