@@ -120,12 +120,6 @@
     <ClCompile Include="Camera.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="DispositifD3D11.cpp">
-      <Filter>Fichiers sources\Dispositif</Filter>
-    </ClCompile>
-    <ClCompile Include="InfoDispositif.cpp">
-      <Filter>Fichiers sources\Dispositif</Filter>
-    </ClCompile>
     <ClCompile Include="Box.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
@@ -168,32 +162,8 @@
     <ClCompile Include="Skybox.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="PhysXObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="PhysXDynamicObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="PhysXStaticObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="DirectXMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="DynamicMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="StaticMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="GameObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
-    </ClCompile>
     <ClCompile Include="RenderManager.cpp">
       <Filter>Fichiers sources\Render</Filter>
-    </ClCompile>
-    <ClCompile Include="Vehicle.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="Autres\base\Base.cpp">
       <Filter>Autres\base</Filter>
@@ -270,6 +240,39 @@
     <ClCompile Include="UIElement.cpp">
       <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
+    <ClCompile Include="Dispositif\DispositifD3D11.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Dispositif\InfoDispositif.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\DirectXMeshObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\DynamicMeshObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\GameObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\PhysXDynamicObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\PhysXObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\PhysXStaticObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\StaticMeshObject.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="GameObject\Vehicle.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="ImGuiManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -283,15 +286,6 @@
     </ClInclude>
     <ClInclude Include="Camera.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
-    </ClInclude>
-    <ClInclude Include="Dispositif.h">
-      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
-    </ClInclude>
-    <ClInclude Include="DispositifD3D11.h">
-      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
-    </ClInclude>
-    <ClInclude Include="InfoDispositif.h">
-      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
     </ClInclude>
     <ClInclude Include="Box.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
@@ -347,35 +341,8 @@
     <ClInclude Include="Skybox.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="PhysXObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="PhysXDynamicObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="PhysXStaticObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="DirectXMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="DynamicMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="StaticMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="GameObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="TypeObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
-    </ClInclude>
     <ClInclude Include="RenderManager.h">
       <Filter>Fichiers d%27en-tête\Render</Filter>
-    </ClInclude>
-    <ClInclude Include="Vehicle.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Autres\base\Base.h">
       <Filter>Autres\base</Filter>
@@ -460,6 +427,45 @@
     </ClInclude>
     <ClInclude Include="UIElement.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispositif\Dispositif.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispositif\DispositifD3D11.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Dispositif\InfoDispositif.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\DirectXMeshObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\DynamicMeshObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\GameObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\PhysXDynamicObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\PhysXObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\PhysXStaticObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\StaticMeshObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\TypeObject.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="GameObject\Vehicle.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ImGuiManager.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
