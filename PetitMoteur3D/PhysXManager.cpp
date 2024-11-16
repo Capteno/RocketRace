@@ -36,11 +36,10 @@ void PhysXManager::InitPhysics(bool interactive) {
 
 	PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
 	sceneDesc.gravity = PxVec3(0.0f, 0.0f, 0.0f);
-	//sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);          // ============================================================ POUR TESTER LE VEHICULE
 
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
-	sceneDesc.filterShader = PlanetFilterShader;//PxDefaultSimulationFilterShader; 
+	sceneDesc.filterShader = PlanetFilterShader;
 	sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);

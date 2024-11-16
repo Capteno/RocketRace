@@ -85,7 +85,7 @@ void PlanetManager::InitBiomeA() {
 
 	// Constantes pour le mur
 	const PxTransform transformMur(PxVec3(0.0f, -515.0f, 0.0f));
-	const PxTransform transformMurTest(PxVec3(0.0f, 515.0f, -100.0f));
+	const PxTransform transformMurTest(PxVec3(0.0f, 515.0f, -125.0f));
 	const float xMur = 100.0f;
 	const float yMur = 50.0f;
 	const float zMur = 10.0f;
@@ -108,13 +108,13 @@ void PlanetManager::InitBiomeA() {
 	// ============================================================================================================================================== MUR TEST ( NE RESTERA PAS )
 
 	// Création de l'objet physx
-	PxRigidStatic* pPhysXMurTest = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMurTest, xMur + 50.0f, yMur, zMur, STypeObject::eHardObject);
+	PxRigidStatic* pPhysXMurTest = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMurTest, xMur + 50.0f, yMur, zMur +50.0f, STypeObject::eHardObject);
 
 	if (pPhysXMurTest != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMurTest);
 
 		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
 		pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 
 		// Création du StaticMeshObject

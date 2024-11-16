@@ -94,13 +94,13 @@ const	  PxTransform	INIT_TRANSFORM_PLANET(								//
 constexpr float			SIZE_X_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Y_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
-const PxQuat	INIT_ROT_VEHICLE = PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));	//
-																			//
+const     PxQuat		INIT_ROT_VEHICLE =									//
+						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
-	PxVec3(INIT_X_POS_PLANET,												//
-		INIT_Y_POS_PLANET + RADIUS_PLANET,									// 
-		INIT_Z_POS_PLANET),													//
-		INIT_ROT_VEHICLE);													//
+						PxVec3(INIT_X_POS_PLANET,							//
+						INIT_Y_POS_PLANET + RADIUS_PLANET,					// 
+						INIT_Z_POS_PLANET),									//
+						INIT_ROT_VEHICLE);									//
 																			//
 // ================================ TUNNEL ================================	// 
 																			//
