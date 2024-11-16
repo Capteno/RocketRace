@@ -5,13 +5,13 @@
 
 std::function<void()> f_void = []() {};
 std::function<void()> f_pause = [&]() {
-	MoteurWindows::GetInstance().is_paused = !MoteurWindows::GetInstance().is_paused;
-	if (MoteurWindows::GetInstance().is_paused) Chronometer::GetInstance().Pause();
+	MoteurWindows::GetInstance().SetGameState(!MoteurWindows::GetInstance().IsGamePaused());
+	if (MoteurWindows::GetInstance().IsGamePaused()) Chronometer::GetInstance().Pause();
 	else Chronometer::GetInstance().Resume();	};
 std::function<void()> f_restart = [&]() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
 	PhysXManager::GetInstance().RespawnVehicle();
-	MoteurWindows::GetInstance().is_paused = false; };
+	MoteurWindows::GetInstance().SetGameState(false); };
 
 void UIManager::AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f) {
 
@@ -77,7 +77,7 @@ void UIManager::HandleInputs() {
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_ESCAPE)) {
 		f_pause();
 	}
-	if (InputManager::GetInstance()->ToucheRelachee(DIK_BACK) && MoteurWindows::GetInstance().is_paused) {
+	if (InputManager::GetInstance()->ToucheRelachee(DIK_BACK) && MoteurWindows::GetInstance().IsGamePaused()) {
 		f_restart();
 	}
 	if (InputManager::GetInstance()->is_leftbutton_released()) {
@@ -87,7 +87,7 @@ void UIManager::HandleInputs() {
 }
 
 void UIManager::UpdateUI() {
-	if (!MoteurWindows::GetInstance().is_paused) {
+	if (!MoteurWindows::GetInstance().IsGamePaused()) {
 		HideUIObject("pauseMenu");
 		HideUIObject("resumeButton");
 		HideUIObject("restartButton");

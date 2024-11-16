@@ -5,6 +5,7 @@
 #include "Texture.h" 
 #include "Sommet.h" 
 
+#include <memory>
 
 namespace PM3D
 {
@@ -38,5 +39,4 @@ namespace PM3D
 
 		void SetTexture(Texture* pTexture);
 	};
-
 }

@@ -1,0 +1,22 @@
+#pragma once
+
+#include "GameObject/Vehicle.h"
+
+class VehicleManager
+{
+private:
+    VehicleManager() = default;
+    ~VehicleManager() = default;
+
+    VehicleManager(const VehicleManager&) = delete;
+    VehicleManager& operator=(const VehicleManager&) = delete;
+
+public:
+    static VehicleManager& GetInstance() {
+        static VehicleManager instance;
+        return instance;
+    }
+
+    void Init();
+    void HandleInput();
+};
