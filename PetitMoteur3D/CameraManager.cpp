@@ -6,7 +6,7 @@ void CameraManager::HandleChangementCamera(InputManager& inputManager) {
 
 	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
 
-	if (inputManager.ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
 		currentTypeCamera = LEVEL;
 		pCurrentCamera = pLevelCamera;
 
@@ -15,14 +15,14 @@ void CameraManager::HandleChangementCamera(InputManager& inputManager) {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pLevelCamera->GetRigidDynamic());
 	}
-	else if (inputManager.ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
+	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
 		currentTypeCamera = FREE;
 		pCurrentCamera = pFreeCamera;
 
 		if (pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
-	else if (inputManager.ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
+	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
 		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 			currentTypeCamera = FIRST_PERSON;
 			pCurrentCamera = pThirdPersonCamera;
@@ -53,7 +53,7 @@ void CameraManager::HandleChangementCamera(InputManager& inputManager) {
 		isVKeyPreviouslyPressed = false;
 	}
 
-	if (inputManager.ToucheAppuyee(DIK_B) && (currentTypeCamera == FIRST_PERSON || currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_B) && (currentTypeCamera == FIRST_PERSON || currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
 		lastCamera = currentTypeCamera;
 		currentTypeCamera = BACK;
 		pLastCamera = pCurrentCamera;
@@ -64,7 +64,7 @@ void CameraManager::HandleChangementCamera(InputManager& inputManager) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pBackCamera->GetRigidDynamic());
 	}
 
-	if (inputManager.ToucheRelachee(DIK_B) && currentTypeCamera == BACK) {
+	if (InputManager::GetInstance()->ToucheRelachee(DIK_B) && currentTypeCamera == BACK) {
 		currentTypeCamera = lastCamera;
 		pCurrentCamera = pLastCamera;
 
@@ -81,25 +81,25 @@ void CameraManager::HandleDeplacementFreeCamera(InputManager& inputManager, cons
 	float speed = SPEED * TempsEcoule;
 
 	// Déplacements de la caméra en fonction des touches directionnelles
-	if ((inputManager.ToucheAppuyee(DIK_W) || inputManager.ToucheAppuyee(DIK_Z))) {
+	if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {
 		position += XMVector3Normalize(direction) * speed; // Avancer
 	}
-	if (inputManager.ToucheAppuyee(DIK_S)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_S)) {
 		position -= XMVector3Normalize(direction) * speed; // Reculer
 	}
-	if (inputManager.ToucheAppuyee(DIK_A) || inputManager.ToucheAppuyee(DIK_Q)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_A) || InputManager::GetInstance()->ToucheAppuyee(DIK_Q)) {
 		XMVECTOR left = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 		position += XMVector3Normalize(left) * speed; // Gauche
 	}
-	if (inputManager.ToucheAppuyee(DIK_D)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_D)) {
 		XMVECTOR right = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 		position -= XMVector3Normalize(right) * speed; // Droite
 	}
 	// Déplacement vertical
-	if (inputManager.ToucheAppuyee(DIK_LSHIFT)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_LSHIFT)) {
 		position += XMVectorSet(0.0f, speed, 0.0f, 0.0f); // Vers le haut
 	}
-	if (inputManager.ToucheAppuyee(DIK_LCONTROL)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_LCONTROL)) {
 		position -= XMVectorSet(0.0f, speed, 0.0f, 0.0f); // Vers le bas
 	}
 
@@ -112,25 +112,25 @@ void CameraManager::HandleRotationKeyboardFreeCamera(InputManager& inputManager,
 	const float pitchSpeed = SPEED * TempsEcoule;
 
 	// Rotation de la caméra avec les touches de direction
-	if (inputManager.ToucheAppuyee(DIK_LEFT)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_LEFT)) {
 		pFreeCamera->Rotate(TempsEcoule, -yawSpeed, 0.0f); // Rotation gauche
 	}
-	if (inputManager.ToucheAppuyee(DIK_RIGHT)) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_RIGHT)) {
 		pFreeCamera->Rotate(TempsEcoule, yawSpeed, 0.0f); // Rotation droite
 	}
-	if (inputManager.ToucheAppuyee(DIK_UP) && XMVectorGetY(pFreeCamera->GetDirection()) < DIR_Y_MAX_FREE) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_UP) && XMVectorGetY(pFreeCamera->GetDirection()) < DIR_Y_MAX_FREE) {
 		pFreeCamera->Rotate(TempsEcoule, 0.0f, -pitchSpeed); // Rotation haut
 	}
-	if (inputManager.ToucheAppuyee(DIK_DOWN) && XMVectorGetY(pFreeCamera->GetDirection()) > DIR_Y_MIN_FREE) {
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_DOWN) && XMVectorGetY(pFreeCamera->GetDirection()) > DIR_Y_MIN_FREE) {
 		pFreeCamera->Rotate(TempsEcoule, 0.0f, pitchSpeed); // Rotation bas
 	}
 }
 
 void CameraManager::HandleRotationMouseFreeCamera(InputManager& inputManager) {
 
-	if ((inputManager.EtatSouris().rgbButtons[0] & 0x80)) {
-		float dx = static_cast<float>(inputManager.EtatSouris().lX) * SENSIBILITY_X;
-		float dy = static_cast<float>(inputManager.EtatSouris().lY) * SENSIBILITY_Y;
+	if ((InputManager::GetInstance()->EtatSouris().rgbButtons[0] & 0x80)) {
+		float dx = static_cast<float>(InputManager::GetInstance()->EtatSouris().lX) * SENSIBILITY_X;
+		float dy = static_cast<float>(InputManager::GetInstance()->EtatSouris().lY) * SENSIBILITY_Y;
 
 		const float sensitivity = XM_PI * 0.5f / 180.0f;
 

@@ -207,6 +207,7 @@ protected:
 	};
 
 	virtual bool InitAnimation() {
+		UpdateInputs();
 		TempsSuivant = GetTimeSpecific();
 		TempsCompteurPrecedent = TempsSuivant;
 		RenderScene(); // première Image
