@@ -79,7 +79,7 @@ bool Vehicle::initVehicle()
 		return false;
 	}
 
-	for (PxU32 i = 0; i < gVehicle.mPhysXState.physxActor.rigidBody->getNbShapes(); i++)
+	for (PxU32 i = 0; i < 1; i++)
 	{
 		PxFilterData vehiculeFilterData;
 		vehiculeFilterData.word0 = STypeObject::eVehicule;

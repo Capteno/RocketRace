@@ -35,7 +35,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eHardObject) ||
 									(filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eHardObject);
 
-	if (isPlanet_GravityCenter || isPlanet_Vehicle || isVehicle_Camera) {
+	if (isPlanet_GravityCenter || isVehicle_Camera) {
 		return PxFilterFlag::eKILL; }
 
 	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
