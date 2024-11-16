@@ -48,26 +48,46 @@ void PlanetManager::InitSphere() {
 		// Création du StaticMeshObject
 		MoteurWindows::GetInstance().GetPlanet()->SetSphere(new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul));
 	}
+
+
+	//==================Montagnes=======================
+	// Load le .obj 
+	ChargeurOBJ chargeurMontagnes;
+	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" , false, false });
+
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, chargeurMontagnes, STypeObject::eHardObject);
+
+	if (pMontagnesPX != nullptr) {
+
+		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes, MoteurWindows::GetInstance().GetDispositif());
+		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX, SWhenRendSimul::eAlwaysRendSimul));
+	}
 }
 
 void PlanetManager::InitTunnelAB() {
-	//Create the PhysX rigid static object with mesh geometry
-	PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_TUNNEL, "tunnel.obj", ".\\modeles\\", STypeObject::eHardObject);
+	////Create the PhysX rigid static object with mesh geometry
+	//PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_TUNNEL, "tunnel.obj", ".\\modeles\\", STypeObject::eHardObject);
 
-	if (pPhysXTunnel != nullptr) {
-		// Load le .obj du tunnel
-		ChargeurOBJ chargeurTunnel;
-		chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false });
+	//if (pPhysXTunnel != nullptr) {
+	//	// Load le .obj du tunnel
+	//	ChargeurOBJ chargeurTunnel;
+	//	chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false });
 
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
+	//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
 
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, MoteurWindows::GetInstance().GetDispositif());
-		pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+	//	// Création du mesh
+	//	std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, MoteurWindows::GetInstance().GetDispositif());
+	//	pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
-		// Création du StaticMeshObject
-		MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
-	}
+	//	// Création du StaticMeshObject
+	//	MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
+	//}
 }
 
 void PlanetManager::InitTunnelBA() {
