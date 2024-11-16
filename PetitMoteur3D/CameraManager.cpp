@@ -195,3 +195,20 @@ void CameraManager::UpdateSize(float _width, float _height) {
 	height = _height;
 	UpdateSize();
 }
+
+void CameraManager::ResetToThirdPersonCamera() {
+	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
+	if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
+		currentTypeCamera = THIRD_PERSON;
+		pCurrentCamera = pThirdPersonCamera;
+		if (pCameraToRemove != nullptr)
+			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+		PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
+	}
+	else { // Passage de 3ème à 1ère OU 1ère à 3ème
+
+		currentTypeCamera = THIRD_PERSON;
+		pCurrentCamera = pThirdPersonCamera;
+		PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
+	}
+}
