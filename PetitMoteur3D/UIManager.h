@@ -45,7 +45,7 @@ public:
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Show(); }
 
 
-    void InitUI();
+    void Init();
     void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f);
     void HandleInputs();
     void UpdateUI();

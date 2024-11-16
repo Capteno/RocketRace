@@ -23,7 +23,7 @@ void UIManager::AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4
         XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), _brushColor, _backgroundColor, _f) });
 }
 
-void UIManager::InitUI() {
+void UIManager::Init() {
 
 	//======================================================================= UI ==========================================================================
 	// Création d’un objet sprite

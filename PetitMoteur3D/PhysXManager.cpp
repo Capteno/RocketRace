@@ -135,17 +135,17 @@ void PhysXManager::AddStaticCurrentBiome(PhysXStaticObject* _staticObject) {
 }
 
 void PhysXManager::SimulateGravity() {
-	if (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter() != nullptr) {
+	if (PlanetManager::GetInstance().GetPlanet()->GetGravityCenter() != nullptr) {
 
 		const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 		PxActor** buffer = new PxActor * [nbActors];
 
 		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
-		float massCenter = MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
+		float massCenter = PlanetManager::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
 		dynamicAlwaysSimulated.insert(dynamicAlwaysSimulated.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
 
 		for (auto& dynamicObject : dynamicAlwaysSimulated) {
-			PxVec3 vecOriginToObject = (MoteurWindows::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
+			PxVec3 vecOriginToObject = (PlanetManager::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
 			float distance = vecOriginToObject.magnitudeSquared();
 
 			if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
@@ -158,10 +158,10 @@ void PhysXManager::SimulateGravity() {
 }
 
 void PhysXManager::RespawnVehicle() {
-	pVehicle->GetVehicle()->destroy();
+	pVehicle->GetVehiclePX()->destroy();
 	pVehicle->initVehicle();
-	pVehicle->GetVehicle()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
-	pVehicle->GetVehicle()->mEngineDriveState.gearboxState.targetGear = 1;
+	pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
+	pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear = 1;
 
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();

@@ -111,7 +111,6 @@ int MoteurWindows::Show()
 bool MoteurWindows::RunSpecific()
 {
 	MSG msg;
-	bool bBoucle = true;
 
 	// Y-a-t'il un message Windows à traiter?
 	if (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
@@ -141,6 +140,7 @@ int MoteurWindows::InitialisationsSpecific()
 
 	// Initialisation de DirectInput 
 	InputManager::GetInstance()->Init(hAppInstance, hMainWnd);
+
 	return 0;
 }
 

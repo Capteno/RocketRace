@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "CameraManager.h"
+#include "MoteurWindows.h"
 #include "GameObject/TypeObject.h"
 
 void CameraManager::HandleChangementCamera() {
@@ -156,7 +157,13 @@ void CameraManager::HandleRotationMouseFreeCamera() {
 	}
 }
 
-void CameraManager::InitCameras(float width, float height, PxRigidBody* pPhysXVehicule) {
+void CameraManager::Init() {
+
+	// Ajustement du ratio par rapport à la taille de la fenêtre
+	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
+	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
+
+	PxRigidBody* pPhysXVehicule = PhysXManager::GetInstance().GetVehicleObject()->GetVehiclePX()->mPhysXState.physxActor.rigidBody;
 	
 	pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 						XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),

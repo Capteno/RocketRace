@@ -13,11 +13,15 @@ private:
     PlanetManager(const PlanetManager&) = delete;
     PlanetManager& operator=(const PlanetManager&) = delete;
 
+    Planet* pPlanet = new Planet();
+
 public:
     static PlanetManager& GetInstance() {
         static PlanetManager instance;
         return instance;
     }
+
+    Planet* GetPlanet() { return pPlanet; }
 
     void InitAllObjects();
     void InitCenterGravity();

@@ -72,6 +72,10 @@ bool InputManager::Init(HINSTANCE hInstance, HWND hWnd)
 		// Objet Joystick 
 		bDejaInit = true;
 	}
+
+	StatutClavier();
+	SaisirEtatSouris();
+
 	return true;
 }
 

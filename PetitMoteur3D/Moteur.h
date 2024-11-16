@@ -31,6 +31,7 @@
 #include "UIManager.h"
 #include "ImGuiManager.h"
 #include "VehicleManager.h"
+#include "SpaceManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -49,121 +50,102 @@ namespace PM3D
 //
 //   TEMPLATE : Moteur
 //
-//   BUT : Template servant à construire un objet Moteur qui implantera les
-//         aspects "génériques" du moteur de jeu
-//
-//   COMMENTAIRES :
-//
-//        Comme plusieurs de nos objets représenteront des éléments uniques 
-//        du système (ex: le moteur lui-même, le lien vers 
-//        le dispositif Direct3D), l'utilisation d'un singleton 
-//        nous simplifiera plusieurs aspects.
-//
 template <class T, class TClasseDispositif> class Moteur : public CSingleton<T>
 {
 public:
-	// ... //
+
+	// Getters
+	TClasseDispositif* GetDispositif() { return pDispositif; }
+
+	bool IsGamePaused() { return is_paused; }
+	void SetGameState(bool _gameState) { is_paused = _gameState; }
 
 protected: 
 	int64_t TempsSuivant = 0;							//
 	int64_t TempsCompteurPrecedent = 0;					//	Variables pour le temps de l’animation 
 	virtual int64_t GetTimeSpecific() const = 0;		//
 
+	virtual bool RunSpecific() = 0; // Spécifiques - Doivent être implantés
+	virtual int InitialisationsSpecific() = 0;
+	virtual double GetTimeIntervalsInSec(int64_t start, int64_t stop) const = 0;
+	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
+	virtual void BeginRenderSceneSpecific() = 0;
+	virtual void EndRenderSceneSpecific() = 0;
+
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
-	Planet* pPlanet = new Planet();
 	bool is_paused = false;
-
-private:
-	// ... //
-
+	bool bBoucle = true;
 public:
-	virtual void Run() {
-		bool bBoucle = true;
-
-		while (bBoucle) {
-			bBoucle = RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
-
-			if (bBoucle) {
-				bBoucle = UpdateFrame();
-			}
-		}
-	}
-
-	bool UpdateFrame() {
-		const int64_t tempsCompteurCourant = GetTimeSpecific();
-		const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
-
-		CameraManager::GetInstance().HandleCameras(tempsEcoule);
 
 
-		//PxRigidActor* hitActor;
+// ==================================================================================================================================================== //
+// ================================================================== INITIALISATION ================================================================== //
+// ==================================================================================================================================================== //
 
-		//PxRigidBody* actorA = PhysXManager::GetInstance().GetVehicleObject()->GetRigidDynamic();
-		//PxRigidBody* actorB = CameraManager::GetInstance().GetThirdPersonCamera()->GetRigidDynamic();
+	bool Initialisations() {
+		InitialisationsSpecific();									// Initialisations propre à la plateforme
 
-		//PxTransform transformA = actorA->getGlobalPose();
-		//PxTransform transformB = actorB->getGlobalPose();
+		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
 
-		//PxVec3 origin = transformA.p;
-		//PxVec3 direction = (transformB.p - transformA.p).getNormalized();
-		//float distance = 100.0f;
-
-		//// Configuration de la requête de rayon
-		//PxRaycastBuffer hit;
-
-		//// Lancer le rayon
-		//if (PhysXManager::GetInstance().GetScene()->raycast(origin, direction, distance, hit))
-		//{
-		//	if (hit.block.actor != actorA && hit.block.actor != actorB)
-		//	{
-		//		std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-		//		logFile << "RAYCAST : "
-		//			<< "( " << hit.block.position.x << ", " << hit.block.position.y << ", " << hit.block.position.z << " )" << "\n";
-		//		logFile.close();
-		//	}
-		//}
-
-
-
-
-
-		//UpdateInputs();
-		bool bBoucle = Animation();
+		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		
-		return bBoucle;
-	}
-
-	virtual bool Initialisations() {
-		InitialisationsSpecific(); // Propre à la plateforme
-		pDispositif = CreationDispositifSpecific(CDS_FENETRE); // Initialisation du dispositif de rendu
-		PhysXManager::GetInstance().InitPhysics(true);	// Initialisation de tout les paramètres de PhysX
+		VehicleManager::GetInstance().Init();						// Initialisation du véhicule
+		SpaceManager::GetInstance().Init();							// Initialisation de l'ensemble de l'espace (la scene)
 		
-		pPlanet->InitPlanet();
-		InitScene(); // Initialisation de la scène 
-		InitAnimation(); // Initialisation des paramètres de l'animation et préparation de la première image
+		CameraManager::GetInstance().Init();						// Initialisation de la caméra
+		
+		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
+		Chronometer::GetInstance().Start();							// Démarrage du chronomètre	
+		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique	
 
-		ImGuiManager::GetInstance().Init();
-		Chronometer::GetInstance().Start();
+		InitAnimation();											// Initialisation des paramètres de l'animation et préparation de la première image
 
 		return true;
 	}
 
+private:
+
+	bool InitAnimation() {
+		TempsSuivant = GetTimeSpecific();
+		TempsCompteurPrecedent = TempsSuivant;
+		RenderScene(); // première Image
+		return true;
+	}
+
+
+// ==================================================================================================================================================== //
+// ====================================================================== RUNNING ===================================================================== //
+// ==================================================================================================================================================== //
+
+
+public:
+	void Run() {
+		while (bBoucle) {
+			UpdateFrame();
+		}
+	}
+
+protected:
+
+	void UpdateFrame() {
+		RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
+
+		if (bBoucle) {
+			const int64_t tempsCompteurCourant = GetTimeSpecific();
+			const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
+
+			CameraManager::GetInstance().HandleCameras(tempsEcoule);
+
+			Animation();
+		}
+	}
+
+private:
 	// 
 	// FONCTION : Animation 
 	// 
-	// BUT : Fonction responsable de l’animation générale 
-	// de la scène 
-	// 
-	// NOTES : 
-	// D’autres animations (autres que 3D) pourront aussi 
-	// être appelées ici 
-	// 
-	// L’animation est optimisée pour les systèmes moins rapides 
-	// c.-à-d. qu’elle effectue la présentation dès le début puis 
-	// Construis la prochaine image. 
-	// 
-	virtual bool Animation() {
+	void Animation() {
 		const int64_t TempsCompteurCourant = GetTimeSpecific();	// Méthode pour lire l’heure et calculer le temps écoulé
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
@@ -185,58 +167,12 @@ public:
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 			pDispositif->Present();	// DOIT RESTER A LA FIN
 		}
-		return true;
 	}
-
-	// Getters
-	TextureManager& GetTextureManager() { return TextureManager::GetInstance(); }
-	InputManager& GetinputManager() { return inputManager; }
-	TClasseDispositif* GetDispositif() { return pDispositif; }
-	Planet* GetPlanet() { return pPlanet; }
-	bool IsGamePaused() { return is_paused; }
-	void SetGameState(bool _gameState) { is_paused = _gameState; }
 
 protected:
-	virtual ~Moteur() {
-		Cleanup();
-	};
-
-	virtual bool InitAnimation() {
-		UpdateInputs();
-		TempsSuivant = GetTimeSpecific();
-		TempsCompteurPrecedent = TempsSuivant;
-		RenderScene(); // première Image
-		return true;
-	}
-
-	virtual bool InitScene() {
-		if (!InitObjets()) return 1;
-
-		// Ajustement du ratio par rapport à la taille de la fenêtre
-		const float width = static_cast<float>(pDispositif->GetLargeur());
-		const float height = static_cast<float>(pDispositif->GetHauteur());
-
-		Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
-		CameraManager::GetInstance().InitCameras(width, height, pVehicle->GetVehicle()->mPhysXState.physxActor.rigidBody);
-
-		return true;
-	}
-
-	bool InitObjets() {
-		// Création du mesh
-		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, pDispositif);
-		pSkybox->SetTexture(TextureManager::GetInstance().GetNewTexture2(L"Textures/skymap2.dds", pDispositif)); // RENOMMER GETNEWTEXTURE2
-		// Création de l'objet DirectXMeshObject
-		DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), SWhenRendSimul::eAlwaysRendSimul);
-
-		VehicleManager::GetInstance().Init();
-		UIManager::GetInstance().InitUI();
-
-		return true;
-	}
-
+	
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
-	virtual bool RenderScene() {
+	bool RenderScene() {
 		BeginRenderSceneSpecific();
 
 		RenderManager::GetInstance().RenderScene();
@@ -256,7 +192,16 @@ protected:
 		return true;
 	}
 
-	virtual void Cleanup() {
+// ==================================================================================================================================================== //
+// ====================================================================== CLEANUP ===================================================================== //
+// ==================================================================================================================================================== //
+public:
+	virtual ~Moteur() {
+		Cleanup();
+	};
+
+private:
+	void Cleanup() {
 
 		ImGuiManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
@@ -266,13 +211,5 @@ protected:
 			pDispositif = nullptr;
 		}
 	}
-
-	virtual bool RunSpecific() = 0; // Spécifiques - Doivent être implantés
-	virtual int InitialisationsSpecific() = 0;
-	virtual double GetTimeIntervalsInSec(int64_t start, int64_t stop) const = 0;
-	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
-	virtual void BeginRenderSceneSpecific() = 0;
-	virtual void EndRenderSceneSpecific() = 0;
-
 };
 } // namespace PM3D

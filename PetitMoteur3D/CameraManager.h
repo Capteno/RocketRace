@@ -23,7 +23,7 @@ private:
     VehiculeCamera* pBackCamera = new VehiculeCamera();         // Camera regardant derrière le véhicule
 
     ECameraType     currentTypeCamera = THIRD_PERSON;
-    ECameraType lastCamera = THIRD_PERSON;
+    ECameraType     lastCamera = THIRD_PERSON;
 	Camera*         pCurrentCamera = pThirdPersonCamera;
 	Camera*         pLastCamera = pThirdPersonCamera;
 
@@ -64,7 +64,7 @@ public:
     void HandleRotationMouseFreeCamera();
 
     // Initialisation des caméras
-    void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
+    void Init();
     void HandleCameras(double tempsEcoule);
     void ResetToThirdPersonCamera();
     void UpdateSize();

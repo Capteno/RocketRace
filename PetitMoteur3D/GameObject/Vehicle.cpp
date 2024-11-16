@@ -79,7 +79,7 @@ bool Vehicle::initVehicle()
 		return false;
 	}
 
-	for (PxU32 i = 0; i < 1; i++)
+	for (PxU32 i = 0; i < 1; i++) // il faut laisser 1 pour le vehicule
 	{
 		PxFilterData vehiculeFilterData;
 		vehiculeFilterData.word0 = STypeObject::eVehicule;

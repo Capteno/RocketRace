@@ -26,7 +26,7 @@ public:
 
 	void stepPhysics(float timestep);
 
-	EngineDriveVehicle* GetVehicle() { return &gVehicle; }
+	EngineDriveVehicle* GetVehiclePX() { return &gVehicle; }
 
 	bool GetPressKeyAccel() { return pressKeyAccel; }
 	bool GetPressKeyBrake() { return pressKeyBrake; }

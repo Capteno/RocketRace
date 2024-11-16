@@ -27,7 +27,7 @@ void PlanetManager::InitCenterGravity() {
 
 		// Création du GameObject
 		DynamicMeshObject* pGravityCenterObject = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter, SWhenRendSimul::eAlwaysRendSimul);
-		MoteurWindows::GetInstance().GetPlanet()->SetGravityCenter(pGravityCenterObject);
+		pPlanet->SetGravityCenter(pGravityCenterObject);
 	}
 }
 
@@ -46,7 +46,7 @@ void PlanetManager::InitSphere() {
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		MoteurWindows::GetInstance().GetPlanet()->SetSphere(new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul));
+		pPlanet->SetSphere(new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul));
 	}
 }
 
@@ -66,7 +66,7 @@ void PlanetManager::InitTunnelAB() {
 		pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
+		pPlanet->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
 	}
 }
 
@@ -102,7 +102,7 @@ void PlanetManager::InitBiomeA() {
 
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, SWhenRendSimul::eRendSimulBiomeA);
-		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddCollider(pObjectMur);
+		pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
 	}
 
 	// ============================================================================================================================================== MUR TEST ( NE RESTERA PAS )
@@ -119,7 +119,7 @@ void PlanetManager::InitBiomeA() {
 
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMurTest, SWhenRendSimul::eRendSimulBiomeA);
-		MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm()->AddCollider(pObjectMur);
+		pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
 	}
 }
 
@@ -142,8 +142,8 @@ void PlanetManager::ReloadObjects(bool isAtoB) {
 	RenderManager::GetInstance().GetMeshCurrentBiome().clear();				// On clear les meshs du biome actuel car on ne veut plus les rendre
 
 	const Biome* biomeToLoadObjects = ( isAtoB == true													// Est-ce que l'on passe du biome A au biome B ?
-										? MoteurWindows::GetInstance().GetPlanet()->GetBiomeCold()		// Oui alors on va charger les objets du biome B
-										: MoteurWindows::GetInstance().GetPlanet()->GetBiomeWarm());	// Non alors on va charger les objets du biome A
+										? pPlanet->GetBiomeCold()		// Oui alors on va charger les objets du biome B
+										: pPlanet->GetBiomeWarm());	// Non alors on va charger les objets du biome A
 	
 	std::vector<PxRigidActor*> actorsToAdd = GetPhysXActorsTAdd(biomeToLoadObjects);	// On récupère les actors à ajouter à la scène PhysX
 
