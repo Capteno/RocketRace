@@ -291,6 +291,9 @@
     <ClCompile Include="InputManager.cpp">
       <Filter>Fichiers sources\Input</Filter>
     </ClCompile>
+    <ClCompile Include="HandleContact.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -490,6 +493,9 @@
     </ClInclude>
     <ClInclude Include="InputManager.h">
       <Filter>Fichiers d%27en-tête\Input</Filter>
+    </ClInclude>
+    <ClInclude Include="HandleContact.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

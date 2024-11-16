@@ -131,6 +131,7 @@
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
+    <ClCompile Include="HandleContact.cpp" />
     <ClCompile Include="InputManager.cpp" />
     <ClCompile Include="ChargeurOBJ.cpp" />
     <ClCompile Include="Dispositif\DispositifD3D11.cpp" />
@@ -220,6 +221,7 @@
     <ClInclude Include="Box.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Chronometer.h" />
+    <ClInclude Include="HandleContact.h" />
     <ClInclude Include="InputManager.h" />
     <ClInclude Include="Chargeur.h" />
     <ClInclude Include="ChargeurOBJ.h" />

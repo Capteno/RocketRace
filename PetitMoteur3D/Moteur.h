@@ -96,6 +96,38 @@ public:
 
 		CameraManager::GetInstance().HandleCameras(tempsEcoule);
 
+
+		//PxRigidActor* hitActor;
+
+		//PxRigidBody* actorA = PhysXManager::GetInstance().GetVehicleObject()->GetRigidDynamic();
+		//PxRigidBody* actorB = CameraManager::GetInstance().GetThirdPersonCamera()->GetRigidDynamic();
+
+		//PxTransform transformA = actorA->getGlobalPose();
+		//PxTransform transformB = actorB->getGlobalPose();
+
+		//PxVec3 origin = transformA.p;
+		//PxVec3 direction = (transformB.p - transformA.p).getNormalized();
+		//float distance = 100.0f;
+
+		//// Configuration de la requête de rayon
+		//PxRaycastBuffer hit;
+
+		//// Lancer le rayon
+		//if (PhysXManager::GetInstance().GetScene()->raycast(origin, direction, distance, hit))
+		//{
+		//	if (hit.block.actor != actorA && hit.block.actor != actorB)
+		//	{
+		//		std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+		//		logFile << "RAYCAST : "
+		//			<< "( " << hit.block.position.x << ", " << hit.block.position.y << ", " << hit.block.position.z << " )" << "\n";
+		//		logFile.close();
+		//	}
+		//}
+
+
+
+
+
 		//UpdateInputs();
 		bool bBoucle = Animation();
 		

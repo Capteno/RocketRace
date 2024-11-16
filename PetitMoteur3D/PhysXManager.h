@@ -6,6 +6,7 @@
 #include "GameObject/PhysXStaticObject.h"
 #include "GameObject/Vehicle.h"
 #include "ChargeurOBJ.h" 
+#include "handleContact.h" 
 #include "GameObject/TypeObject.h" 
 
 #include "PxPhysicsAPI.h"
@@ -48,6 +49,8 @@ private:
 
     std::vector<PxRigidActor*>              actorsToRemove;
     std::vector<PxRigidActor*>              actorsToAdd;
+
+    HandleContact* myCallback = new HandleContact();
 
 	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 

@@ -41,7 +41,7 @@ void PhysXManager::InitPhysics(bool interactive) {
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
 	sceneDesc.filterShader = PlanetFilterShader;//PxDefaultSimulationFilterShader; 
-	//sceneDesc.simulationEventCallback = myCallback;
+	sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
 	PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();

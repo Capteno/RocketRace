@@ -22,11 +22,15 @@ private:
     VehiculeCamera* pThirdPersonCamera = new VehiculeCamera();  // Third Person Camera
     VehiculeCamera* pBackCamera = new VehiculeCamera();         // Camera regardant derrière le véhicule
 
-    bool isVKeyPreviouslyPressed = false;
     ECameraType     currentTypeCamera = THIRD_PERSON;
     ECameraType lastCamera = THIRD_PERSON;
 	Camera*         pCurrentCamera = pThirdPersonCamera;
 	Camera*         pLastCamera = pThirdPersonCamera;
+
+    bool isVKeyPreviouslyPressed = false;
+    bool hasThirdCameraContact = false;
+
+    PxVec3 updatedThirdCamPose = { 0.0f, 0.0f, 0.0f };
 
 public:
     // Accès à l'instance Singleton
@@ -43,6 +47,12 @@ public:
     VehiculeCamera* GetBackCamera() { return pBackCamera; }
     ECameraType GetCurrentCameraType() { return currentTypeCamera; }
 	Camera* GetCurrentCamera() { return pCurrentCamera; }
+
+    bool IsContactThirdCam() { return hasThirdCameraContact; }
+    void SetStateContactThirdCam(bool _boolean) { hasThirdCameraContact = _boolean; }
+
+    PxVec3 GetUpdatedThirdCamPose() { return updatedThirdCamPose; }
+    void SetUpdatedThirdCamPose(PxVec3 pose) { updatedThirdCamPose = pose; }
 
     float GetWidth() { return width; }
     float GetHeight() { return height; }

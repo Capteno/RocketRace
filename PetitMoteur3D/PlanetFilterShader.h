@@ -11,11 +11,11 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	PxFilterObjectAttributes attributes1, PxFilterData filterData1,
 	PxPairFlags& pairFlags, const void* constantBlock, PxU32 constantBlockSize) {
 
-	bool isPlanet_GravityCenter =	(filterData0.word0 == STypeObject::ePlanet && filterData1.word0 == STypeObject::eGravityCenter) ||
-									(filterData1.word0 == STypeObject::ePlanet && filterData0.word0 == STypeObject::eGravityCenter);
+	bool isPlanet_GravityCenter =	(filterData0.word0 == STypeObject::ePlanet   && filterData1.word0 == STypeObject::eGravityCenter) ||
+									(filterData1.word0 == STypeObject::ePlanet   && filterData0.word0 == STypeObject::eGravityCenter);
 
-	bool isPlanet_Vehicle		=	(filterData0.word0 == STypeObject::ePlanet && filterData1.word0 == STypeObject::eVehicule) ||
-									(filterData1.word0 == STypeObject::ePlanet && filterData0.word0 == STypeObject::eVehicule);
+	bool isPlanet_Vehicle		=	(filterData0.word0 == STypeObject::ePlanet   && filterData1.word0 == STypeObject::eVehicule) ||
+									(filterData1.word0 == STypeObject::ePlanet	 && filterData0.word0 == STypeObject::eVehicule);
 
 	bool isVehicle_RespawnColl	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eRespawnCollader) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eRespawnCollader);
@@ -32,6 +32,9 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_BtoATrigg	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggBiomeBtoA) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggBiomeBtoA);
 
+	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eHardObject) ||
+									(filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eHardObject);
+
 	if (isPlanet_GravityCenter || isPlanet_Vehicle || isVehicle_Camera) {
 		return PxFilterFlag::eKILL; }
 
@@ -41,11 +44,14 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		<< "filterData1.word0 = " << filterData1.word0 << "\n";
 	logFile.close();
 
+	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
+
 	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().NeedRespawn(); }
 
 	if (isVehicle_AtoBTrigg) { PlanetManager::GetInstance().ReloadObjects(true); }	// True pour A->B
 	if (isVehicle_BtoATrigg) { PlanetManager::GetInstance().ReloadObjects(false); } // False pour B->A
 
-	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
+	if (isCamera_HardObject) { pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS; }
+
 	return PxFilterFlag::eDEFAULT;
 }

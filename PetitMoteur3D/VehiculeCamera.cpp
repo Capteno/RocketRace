@@ -49,7 +49,16 @@ void VehiculeCamera::Update() {
 		rigidDynamic->setGlobalPose(transformCamera);
 
 		// ==================== DirectX ====================
-		position = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
+
+		if (CameraManager::GetInstance().IsContactThirdCam()) {
+			position = XMVectorSet(-rigidDynamic->getGlobalPose().p.x + CameraManager::GetInstance().GetUpdatedThirdCamPose().x, 
+									rigidDynamic->getGlobalPose().p.y + CameraManager::GetInstance().GetUpdatedThirdCamPose().y, 
+									rigidDynamic->getGlobalPose().p.z + CameraManager::GetInstance().GetUpdatedThirdCamPose().z, 1.0f);
+		}
+		else{
+			position = XMVectorSet(-rigidDynamic->getGlobalPose().p.x, rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z, 1.0f);
+		}
+
 		up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
 		direction = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector2().x, rigidDynamic->getGlobalPose().q.getBasisVector2().y, rigidDynamic->getGlobalPose().q.getBasisVector2().z, 1.0f);
 
