@@ -2,7 +2,7 @@
 #include "CameraManager.h"
 #include "GameObject/TypeObject.h"
 
-void CameraManager::HandleChangementCamera(InputManager& inputManager) {
+void CameraManager::HandleChangementCamera() {
 
 	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
 
@@ -74,7 +74,7 @@ void CameraManager::HandleChangementCamera(InputManager& inputManager) {
 	}
 }
 
-void CameraManager::HandleDeplacementFreeCamera(InputManager& inputManager, const double TempsEcoule) {
+void CameraManager::HandleDeplacementFreeCamera(const double TempsEcoule) {
 
 	XMVECTOR position = pFreeCamera->GetPosition();
 	XMVECTOR direction = pFreeCamera->GetDirection();
@@ -106,7 +106,7 @@ void CameraManager::HandleDeplacementFreeCamera(InputManager& inputManager, cons
 	pFreeCamera->SetPosition(position);
 }
 
-void CameraManager::HandleRotationKeyboardFreeCamera(InputManager& inputManager, const double TempsEcoule) {
+void CameraManager::HandleRotationKeyboardFreeCamera(const double TempsEcoule) {
 
 	const float yawSpeed = SPEED * TempsEcoule;
 	const float pitchSpeed = SPEED * TempsEcoule;
@@ -126,7 +126,7 @@ void CameraManager::HandleRotationKeyboardFreeCamera(InputManager& inputManager,
 	}
 }
 
-void CameraManager::HandleRotationMouseFreeCamera(InputManager& inputManager) {
+void CameraManager::HandleRotationMouseFreeCamera() {
 
 	if ((InputManager::GetInstance()->EtatSouris().rgbButtons[0] & 0x80)) {
 		float dx = static_cast<float>(InputManager::GetInstance()->EtatSouris().lX) * SENSIBILITY_X;
@@ -168,13 +168,13 @@ void CameraManager::InitCameras(float width, float height, PxRigidBody* pPhysXVe
 	pBackCamera->Init(width, height, BACK, pPhysXVehicule);
 }
 
-void CameraManager::HandleCameras(InputManager& inputManager, double tempsEcoule) {
-	HandleChangementCamera(inputManager);
+void CameraManager::HandleCameras(double tempsEcoule) {
+	HandleChangementCamera();
 
 	if (currentTypeCamera == FREE) {
-		HandleDeplacementFreeCamera(inputManager, tempsEcoule);
-		HandleRotationKeyboardFreeCamera(inputManager, tempsEcoule);
-		HandleRotationMouseFreeCamera(inputManager);
+		HandleDeplacementFreeCamera(tempsEcoule);
+		HandleRotationKeyboardFreeCamera(tempsEcoule);
+		HandleRotationMouseFreeCamera();
 		pFreeCamera->Update();
 	}
 	else {

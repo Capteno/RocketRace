@@ -102,7 +102,7 @@ public:
 		const int64_t tempsCompteurCourant = GetTimeSpecific();
 		const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
 
-		CameraManager::GetInstance().HandleCameras(inputManager, tempsEcoule);
+		CameraManager::GetInstance().HandleCameras(tempsEcoule);
 
 		//UpdateInputs();
 		bool bBoucle = Animation();

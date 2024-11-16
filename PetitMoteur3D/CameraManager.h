@@ -48,14 +48,14 @@ public:
     float GetHeight() { return height; }
 
     // Gestion des caméras
-    void HandleChangementCamera(InputManager& inputManager);
-    void HandleDeplacementFreeCamera(InputManager& inputManager, const double TempsEcoule);
-    void HandleRotationKeyboardFreeCamera(InputManager& inputManager, const double TempsEcoule);
-    void HandleRotationMouseFreeCamera(InputManager& inputManager);
+    void HandleChangementCamera();
+    void HandleDeplacementFreeCamera(const double TempsEcoule);
+    void HandleRotationKeyboardFreeCamera(const double TempsEcoule);
+    void HandleRotationMouseFreeCamera();
 
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
-    void HandleCameras(InputManager& inputManager, double tempsEcoule);
+    void HandleCameras(double tempsEcoule);
 
     void UpdateSize();
 	void UpdateSize(float width, float height);
