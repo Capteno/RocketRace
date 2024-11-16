@@ -61,24 +61,7 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 	SimulateGravity();
 	pVehicle->stepPhysics(1.0f / 60.0f);
 	if (needRespawn) { RespawnVehicle(); }
-	if (isChangingBiome) {
-
-		for (int i = 0; i < actorsToRemove.size() ; ++i) {
-			if (actorsToRemove[i] != nullptr) {
-				PhysXManager::GetInstance().GetScene()->removeActor(*actorsToRemove[i]);
-			}
-		}
-
-		for (int i = 0; i < actorsToAdd.size(); ++i) {
-			if (actorsToRemove[i] != nullptr) {
-				PhysXManager::GetInstance().GetScene()->addActor(*actorsToAdd[i]);
-			}
-		}
-
-		isChangingBiome = false;
-		actorsToRemove.clear();
-		actorsToAdd.clear();
-	}
+	if (isChangingBiome) { UpdateActors(); }
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -186,6 +169,24 @@ void PhysXManager::RespawnVehicle() {
 	needRespawn = false;
 }
 
+void PhysXManager::UpdateActors() {
+	for (int i = 0; i < actorsToRemove.size(); ++i) {
+		if (actorsToRemove[i] != nullptr) {
+			PhysXManager::GetInstance().GetScene()->removeActor(*actorsToRemove[i]);
+		}
+	}
+
+	for (int i = 0; i < actorsToAdd.size(); ++i) {
+		if (actorsToRemove[i] != nullptr) {
+			PhysXManager::GetInstance().GetScene()->addActor(*actorsToAdd[i]);
+		}
+	}
+
+	actorsToRemove.clear();
+	actorsToAdd.clear();
+	isChangingBiome = false;
+}
+
 PxRigidActor* PhysXManager::GetCameraToRemove() {
 	PxU32 nbActors = PhysXManager::GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
@@ -202,6 +203,16 @@ PxRigidActor* PhysXManager::GetCameraToRemove() {
 		}
 	}
 	return nullptr;
+}
+
+void PhysXManager::NeedRespawn() {
+	needRespawn = true; 
+}
+
+void PhysXManager::ChangingBiome(std::vector<PxRigidActor*> _actorsToRemove, std::vector<PxRigidActor*> _actorsToAdd) {
+	actorsToRemove = _actorsToRemove;
+	actorsToAdd = _actorsToAdd;
+	isChangingBiome = true;
 }
 
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {

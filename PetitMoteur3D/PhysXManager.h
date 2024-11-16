@@ -95,15 +95,12 @@ public:
 
     void SimulateGravity();
     void RespawnVehicle();
+    void UpdateActors();
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
     
-    void NeedRespawn() { needRespawn = true; }
-    void ChangingBiome(std::vector<PxRigidActor*> _actorsToRemove, std::vector<PxRigidActor*> _actorsToAdd) {
-        actorsToRemove = _actorsToRemove; 
-        actorsToAdd = _actorsToAdd;
-        isChangingBiome = true; 
-    }
+    void NeedRespawn();
+    void ChangingBiome(std::vector<PxRigidActor*> _actorsToRemove, std::vector<PxRigidActor*> _actorsToAdd);
 
     PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);

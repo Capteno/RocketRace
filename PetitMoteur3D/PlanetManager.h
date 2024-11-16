@@ -1,4 +1,9 @@
 #pragma once
+
+#include "MoteurWindows.h"
+
+#include <vector>
+
 class PlanetManager
 {
 private:
@@ -25,5 +30,13 @@ public:
     void InitBiomes();
 
     void ReloadObjects(bool isAtoB);
+
+    std::vector<PxRigidActor*> GetPhysXActorsToRemove();
+    void CheckIfRemovingDynamic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove);
+    void CheckIfRemovingStatic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove);
+
+    std::vector<PxRigidActor*> GetPhysXActorsTAdd(const Biome* biomeToLoadObjects);
+    void AddPhysXObjectToManager(const Biome* biomeToLoadObjects);
+    void AddMeshObjectToManager(const Biome* biomeToLoadObjects);
 };
 
