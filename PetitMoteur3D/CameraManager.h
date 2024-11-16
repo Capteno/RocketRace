@@ -56,7 +56,7 @@ public:
     // Initialisation des caméras
     void InitCameras(float width, float height, PxRigidBody* pPhysXVehicule);
     void HandleCameras(double tempsEcoule);
-
+    void ResetToThirdPersonCamera();
     void UpdateSize();
 	void UpdateSize(float width, float height);
 };

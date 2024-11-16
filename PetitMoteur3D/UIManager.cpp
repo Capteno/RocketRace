@@ -9,6 +9,7 @@ std::function<void()> f_pause = [&]() {
 	if (MoteurWindows::GetInstance().is_paused) Chronometer::GetInstance().Pause();
 	else Chronometer::GetInstance().Resume();	};
 std::function<void()> f_restart = [&]() {
+	CameraManager::GetInstance().ResetToThirdPersonCamera();
 	PhysXManager::GetInstance().RespawnVehicle();
 	MoteurWindows::GetInstance().is_paused = false; };
 
