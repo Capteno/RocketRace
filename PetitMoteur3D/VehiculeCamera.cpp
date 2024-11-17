@@ -56,6 +56,11 @@ void VehiculeCamera::Update() {
 			yPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().y;
 			zPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().z;
 		}
+		else if (CameraManager::GetInstance().IsContactBackCam()) {
+			xPos = -CameraManager::GetInstance().GetUpdatedBackCamPose().x;
+			yPos = CameraManager::GetInstance().GetUpdatedBackCamPose().y;
+			zPos = CameraManager::GetInstance().GetUpdatedBackCamPose().z;
+		}
 
 		position = XMVectorSet(xPos, yPos, zPos, 1.0f);
 		up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
