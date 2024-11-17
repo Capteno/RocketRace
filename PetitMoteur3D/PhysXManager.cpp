@@ -336,7 +336,7 @@ PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
 	vertices.reserve(chargeur.GetNombreSommets());
 	for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
 		XMFLOAT3 pos = chargeur.GetPosition(i);
-		vertices.emplace_back(PxVec3(pos.x, pos.y, pos.z));
+		vertices.emplace_back(PxVec3(-pos.x, pos.y, pos.z));
 	}
 
 	const int* indices = static_cast<const int*>(chargeur.GetIndexData());

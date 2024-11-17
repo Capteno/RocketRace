@@ -10,7 +10,7 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
 };
 
 void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs) {
-    const PxVec3 vehiclePosition = PhysXManager::GetInstance().GetVehicleObject()->GetRigidDynamic()->getGlobalPose().p;
+    const PxVec3 vehiclePosition = PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
     for (PxU32 indicePair = 0; indicePair < nbPairs; ++indicePair) {
         const PxContactPair& cp = pairs[indicePair];
