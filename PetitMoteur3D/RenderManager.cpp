@@ -15,8 +15,8 @@ void RenderManager::AddMeshCurrentBiome(DirectXMeshObject* _meshObject) {
 void RenderManager::RenderScene() {
 
     std::vector<DirectXMeshObject*> allMeshToRender;
-    allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
     allMeshToRender.insert(allMeshToRender.end(), meshCurrentBiome.begin(), meshCurrentBiome.end());
+    allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
 
     for (auto& meshObject : allMeshToRender) {
         meshObject->GetMesh()->Draw();
