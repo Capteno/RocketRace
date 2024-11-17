@@ -5,11 +5,12 @@
 #include "util.h"
 #include "resource.h"
 #include "Constantes.h"
+#include "Sommet.h"
 
 namespace PM3D
 {
 	// Definir l’organisation de notre sommet
-	D3D11_INPUT_ELEMENT_DESC ObjetMesh::CSommetMesh::layout[] =
+	/*D3D11_INPUT_ELEMENT_DESC Sommet::layout[] =
 	{
 	 { "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,
 	D3D11_INPUT_PER_VERTEX_DATA, 0 },
@@ -19,7 +20,7 @@ namespace PM3D
 	D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
 
-	UINT ObjetMesh::CSommetMesh::numElements;
+	UINT Sommet::numElements;*/
 
 
 	ObjetMesh::ObjetMesh(const IChargeur& chargeur, DispositifD3D11* _pDispositif)
@@ -50,22 +51,22 @@ namespace PM3D
 		// 1. SOMMETS a) Créations des sommets dans un tableau temporaire
 		{
 			const size_t nombreSommets = chargeur.GetNombreSommets();
-			std::unique_ptr<CSommetMesh[]> ts(new CSommetMesh[nombreSommets]);
+			std::unique_ptr<Sommet[]> ts(new Sommet[nombreSommets]);
 			for (uint32_t i = 0; i < nombreSommets; ++i)
 			{
-				ts[i].position = chargeur.GetPosition(i);
-				ts[i].normal = chargeur.GetNormale(i);
-				ts[i].coordTex = chargeur.GetCoordTex(i);
+				ts[i].SetPosition(chargeur.GetPosition(i));
+				ts[i].SetNormal(chargeur.GetNormale(i));
+				ts[i].SetCoordTex(chargeur.GetCoordTex(i));
 			}
 
-			CSommetMesh cs1 = ts[0];
-			CSommetMesh cs2 = ts[1];
-			CSommetMesh cs3 = ts[2];
+			Sommet cs1 = ts[0];
+			Sommet cs2 = ts[1];
+			Sommet cs3 = ts[2];
 			// 1. SOMMETS b) Création du vertex buffer et copie des sommets
 			D3D11_BUFFER_DESC bd;
 			ZeroMemory(&bd, sizeof(bd));
 			bd.Usage = D3D11_USAGE_IMMUTABLE;
-			bd.ByteWidth = static_cast<uint32_t>(sizeof(CSommetMesh) *
+			bd.ByteWidth = static_cast<uint32_t>(sizeof(Sommet) *
 				nombreSommets);
 			bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 			bd.CPUAccessFlags = 0;
@@ -75,6 +76,10 @@ namespace PM3D
 			pVertexBuffer = nullptr;
 			DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),
 				DXE_CREATIONVERTEXBUFFER);
+
+			vertices = std::move(ts);
+			InitBoundingBox(nombreSommets);
+			
 		}
 		// 2. INDEX - Création de l’index buffer et copie des indices
 		// Les indices étant habituellement des entiers, j’ai
@@ -177,9 +182,9 @@ namespace PM3D
 			const void* vsCodePtr = effectVSDesc2.pBytecode;
 			const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
 			pVertexLayout = nullptr;
-			CSommetMesh::numElements = ARRAYSIZE(CSommetMesh::layout);
-			DXEssayer(pD3DDevice->CreateInputLayout(CSommetMesh::layout,
-				CSommetMesh::numElements,
+			//Sommet::numElements = ARRAYSIZE(Sommet::layout);
+			DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+				Sommet::numElements,
 				vsCodePtr,
 				vsCodeLen,
 				&pVertexLayout),
@@ -215,7 +220,7 @@ namespace PM3D
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
 
 		// Vertex buffer
-		UINT stride = sizeof(CSommetMesh);
+		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
@@ -269,7 +274,7 @@ namespace PM3D
 				pCB->SetConstantBuffer(pConstantBuffer);
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
+				if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) { pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); } // si c'est pas dans le frustrum, on draw pas
 			}
 		}
 	}

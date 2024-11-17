@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "RenderManager.h"
+#include "CameraManager.h"
 #include <fstream>
 
 void RenderManager::AddMeshAlwaysRendered(DirectXMeshObject* _meshObject) {
@@ -18,6 +19,7 @@ void RenderManager::RenderScene() {
     allMeshToRender.insert(allMeshToRender.end(), meshCurrentBiome.begin(), meshCurrentBiome.end());
     allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
 
+    CameraManager::GetInstance().ExtractFrustumPlanes(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj()); // update frustrum plane
     for (auto& meshObject : allMeshToRender) {
         meshObject->GetMesh()->Draw();
     }

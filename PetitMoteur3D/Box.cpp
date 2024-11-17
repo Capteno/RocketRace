@@ -79,8 +79,7 @@ namespace PM3D
 		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
 		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
 
-		Sommet sommets[24] =
-		{
+		std::unique_ptr<Sommet[]> sommets(new Sommet[24]{
 			// Le devant du bloc 
 			Sommet(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
 			Sommet(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
@@ -111,7 +110,40 @@ namespace PM3D
 			Sommet(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
 			Sommet(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
 			Sommet(point[2], n5, XMFLOAT2(0.0f, 1.0f))
-		};
+			});
+		//Sommet sommets[24] =
+		//{
+		//	// Le devant du bloc 
+		//	Sommet(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
+		//	Sommet(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
+		//	Sommet(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
+		//	Sommet(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
+		//	// L’arrière du bloc 
+		//	Sommet(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
+		//	Sommet(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
+		//	Sommet(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
+		//	Sommet(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
+		//	// Le dessous du bloc 
+		//	Sommet(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
+		//	Sommet(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
+		//	Sommet(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
+		//	Sommet(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
+		//	// Le dessus du bloc 
+		//	Sommet(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
+		//	Sommet(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
+		//	Sommet(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
+		//	Sommet(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
+		//	// La face gauche 
+		//	Sommet(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
+		//	Sommet(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
+		//	Sommet(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
+		//	Sommet(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
+		//	// La face droite 
+		//	Sommet(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
+		//	Sommet(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
+		//	Sommet(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
+		//	Sommet(point[2], n5, XMFLOAT2(0.0f, 1.0f))
+		//};
 
 		uint16_t index_bloc[36] =
 		{
@@ -135,13 +167,13 @@ namespace PM3D
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = sizeof(sommets);
+		bd.ByteWidth = static_cast<uint32_t>(sizeof(Sommet) * 24);
 		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bd.CPUAccessFlags = 0;
 
 		D3D11_SUBRESOURCE_DATA InitData;
 		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = sommets;
+		InitData.pSysMem = sommets.get();
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),
 			0);
 
@@ -158,6 +190,9 @@ namespace PM3D
 
 		InitEffet();
 		matWorld = XMMatrixIdentity();
+
+		vertices = std::move(sommets);
+		InitBoundingBox(24);
 	}
 
 	void Box::Anime(float tempsEcoule)
@@ -228,7 +263,8 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(36, 0, 0);
+		if(CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+			pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
 	void Box::InitEffet()

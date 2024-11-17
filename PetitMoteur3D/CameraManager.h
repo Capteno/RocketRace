@@ -34,6 +34,8 @@ private:
     PxVec3 updatedThirdCamPose = { 0.0f, 0.0f, 0.0f };
     PxVec3 updatedBackCamPose = { 0.0f, 0.0f, 0.0f };
 
+    std::vector<XMFLOAT4> planes;
+
 public:
     // Accès à l'instance Singleton
     static CameraManager& GetInstance() {
@@ -103,4 +105,8 @@ public:
 			pBackCamera = nullptr;
 		}
 	}
+
+    //frustrum
+    void ExtractFrustumPlanes(XMMATRIX viewProjMatrix);
+    bool IsObjectInFrustrum(BoundingBox* boundingBox);
 };
