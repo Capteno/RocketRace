@@ -36,7 +36,7 @@ void PlanetManager::InitSphere() {
 
 		// Création du mesh
 		ChargeurOBJ chargeurPlanet;
-		chargeurPlanet.Chargement(ParametresChargement{ "planet.obj", ".\\modeles\\" });
+		chargeurPlanet.Chargement(ParametresChargement{ "planetTextured.obj", ".\\modeles\\" });
 
 		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet, MoteurWindows::GetInstance().GetDispositif());
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
@@ -49,7 +49,7 @@ void PlanetManager::InitSphere() {
 	//==================Montagnes=======================
 	// Load le .obj 
 	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" , true, false });
+	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesImproved.obj", ".\\modeles\\" , true, false});
 
 	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, chargeurMontagnes, STypeObject::eHardObject);
 
