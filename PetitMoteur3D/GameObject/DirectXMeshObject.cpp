@@ -11,4 +11,5 @@ DirectXMeshObject::DirectXMeshObject(std::unique_ptr<Objet3D> _mesh, SWhenRendSi
 	else if (whenRendSimul == SWhenRendSimul::eRendSimulBiomeA) {
 		RenderManager::GetInstance().AddMeshCurrentBiome(this);
 	}
+
 }

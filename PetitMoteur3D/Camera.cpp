@@ -15,7 +15,6 @@ void Camera::Init(	const XMVECTOR& position_in,
 	pMatView = XMMatrixLookAtLH(position_in, direction_in, up_in);
 
 	UpdateSize(largeur, hauteur);
-
 }
 
 
