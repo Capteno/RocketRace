@@ -49,11 +49,14 @@ void PlanetManager::InitSphere() {
 	//==================Montagnes=======================
 	// Load le .obj 
 	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesImproved.obj", ".\\modeles\\" , true, false});
+	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesImproved.obj", ".\\modeles\\" });
 
-	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, chargeurMontagnes, STypeObject::eHardObject);
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesImproved.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pMontagnesPX != nullptr) {
+		// Load le .obj 
+		ChargeurOBJ chargeurMontagnes;
+		chargeurMontagnes.Chargement(ParametresChargement{ "montagnesImproved.obj", ".\\modeles\\" });
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
 
