@@ -18,6 +18,7 @@ namespace PM3D
 		XMMATRIX matTranslation = XMMatrixIdentity();
 	public:
 		virtual ~Objet3D() = default;
+
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw() {};
 		virtual void SetTexture(Texture* pTexture) {};

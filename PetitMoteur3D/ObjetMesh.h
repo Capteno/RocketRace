@@ -61,8 +61,7 @@ namespace PM3D
 			}
 			~CMaterial()
 			{
-				if (pTextureD3D)
-					pTextureD3D->Release();
+				//DXRelacher(pTextureD3D);
 			}
 		};
 

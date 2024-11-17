@@ -144,6 +144,8 @@ namespace PM3D
 
 	DispositifD3D11::~DispositifD3D11()
 	{
+
+
 		if (pImmediateContext)
 		{
 			pImmediateContext->ClearState();
@@ -209,7 +211,7 @@ namespace PM3D
 		ID3D11Texture2D* pBackBuffer;
 		DXEssayer(pSwapChain->GetBuffer(0, IID_PPV_ARGS(&pBackBuffer)), DXE_ERREUROBTENTIONBUFFER);
 		DXEssayer(pD3DDevice->CreateRenderTargetView(pBackBuffer, nullptr, &pRenderTargetView), DXE_ERREURCREATIONRENDERTARGET);
-		pBackBuffer->Release();
+		DXRelacher(pBackBuffer);
 	}
 
 	void DispositifD3D11::CreateDepthStencil(int width, int height) {

@@ -19,6 +19,9 @@ namespace PM3D
 		Texture* const GetTexture(const std::wstring& filename);
 
 		void Cleanup() {
+			for (auto& pTexture : ListeTextures)
+				pTexture.release();
+
 			ListeTextures.clear();
 		}
 	private:

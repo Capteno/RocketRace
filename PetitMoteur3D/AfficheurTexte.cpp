@@ -96,6 +96,8 @@ namespace PM3D
 	AfficheurTexte::~AfficheurTexte()
 	{
 		DXRelacher(pTexture);
+		DXRelacher(pTextureView);
+		DXRelacher(pSurface);
 	}
 	void AfficheurTexte::Ecrire(const std::wstring& s)
 	{

@@ -24,11 +24,14 @@ namespace PM3D
 	Box::~Box()
 	{
 		DXRelacher(pPixelShader);
+		DXRelacher(pVertexShader);
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pVertexLayout);
 		DXRelacher(pVertexShader);
 		DXRelacher(pIndexBuffer);
 		DXRelacher(pVertexBuffer);
+		DXRelacher(pSampleState);
+		DXRelacher(pEffet);
 	}
 
 	// FONCTION : Bloc, constructeur paramétré 

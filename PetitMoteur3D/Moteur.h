@@ -191,13 +191,14 @@ public:
 
 private:
 	void Cleanup() {
-
+		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
 		RenderManager::GetInstance().Cleanup();
 		CameraManager::GetInstance().Cleanup();
 		TextureManager::GetInstance().Cleanup();
 		ImGuiManager::GetInstance().Cleanup();
-		SpaceManager::GetInstance().Cleanup();
+		//VehicleManager::GetInstance().Cleanup();
+		
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;

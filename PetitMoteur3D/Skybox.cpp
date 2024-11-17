@@ -16,16 +16,15 @@ namespace PM3D
 
 	Skybox::~Skybox()
 	{
-		pConstantBuffer->Release();
-		pVertexLayout->Release();
-		pIndexBuffer->Release();
-		pVertexBuffer->Release();
-		pEffet->Release();
-		pSampleState->Release();
-		pTextureD3D->Release();
-		pTechnique->Release();
-		pPasse->Release();
-
+		DXRelacher(pConstantBuffer);
+		DXRelacher(pVertexLayout);
+		DXRelacher(pIndexBuffer);
+		DXRelacher(pVertexBuffer);
+		DXRelacher(pEffet);
+		DXRelacher(pSampleState);
+		DXRelacher(pTextureD3D);
+		DXRelacher(pTechnique);
+		DXRelacher(pPasse);
 	}
 
 	// FONCTION : CBloc, constructeur paramétré 

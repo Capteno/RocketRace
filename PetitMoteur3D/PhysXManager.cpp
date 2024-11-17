@@ -103,6 +103,11 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 		}
 	}
 
+	if (pVehicle != nullptr) {
+		delete pVehicle;
+		pVehicle = nullptr;
+	}
+
 	staticAlwaysSimulated.clear();
 	dynamicAlwaysSimulated.clear();
 

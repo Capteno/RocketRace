@@ -37,9 +37,7 @@ Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 	RenderManager::GetInstance().AddMeshAlwaysRendered(this);
 }
 
-Vehicle::~Vehicle()
-{
-}
+Vehicle::~Vehicle() = default;
 
 void Vehicle::Update(float deltaTime)
 {
