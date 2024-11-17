@@ -314,13 +314,17 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, Ch
 	return pRigidCookedDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, ChargeurOBJ chargeur, STypeObject::Enum typeObject) {
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+
+	// Load le .obj 
+	ChargeurOBJ chargeurMontagnes;
+	chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false });
 
 	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 
 	if (pRigidCookedStatic != nullptr) {
 		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeur);
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurMontagnes);
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
