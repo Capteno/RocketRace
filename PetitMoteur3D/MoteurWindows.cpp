@@ -223,7 +223,7 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 				CameraManager::GetInstance().UpdateSize(width, height);
 				UIManager::GetInstance().UpdateSize(width, height);
 
-				pMonMoteur->UpdateFrame();
+				pMonMoteur->UpdateFrame(false);
 
 				if (wParam == TIMERSYS) {
 					KillTimer(hWnd, TIMERSYS);

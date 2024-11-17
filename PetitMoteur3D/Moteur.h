@@ -121,7 +121,7 @@ public:
 
 protected:
 
-	void UpdateFrame() {
+	void UpdateFrame(bool earlyPresent = true) {
 		RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
 		if (bBoucle) {
@@ -130,18 +130,21 @@ protected:
 
 			CameraManager::GetInstance().HandleCameras(TempsEcoule);
 
-			Animation();
+			Animation(earlyPresent);
 		}
 	}
 
 private:
-	void Animation() {
+	void Animation(bool earlyPresent = true) {
 		const int64_t TempsCompteurCourant = GetTimeSpecific();	// Méthode pour lire l’heure et calculer le temps écoulé
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
 		if (TempsEcoule > ECART_TEMPS) {
 
 			UpdateInputs();
+
+			if (earlyPresent)
+				pDispositif->Present();
 			
 			VehicleManager::GetInstance().HandleInput();
 			UIManager::GetInstance().HandleInputs();
@@ -155,8 +158,11 @@ private:
 			UIManager::GetInstance().UpdateUI();
 			ImGuiManager::GetInstance().Draw();
 
+			if (!earlyPresent)
+				pDispositif->Present();
+
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
-			pDispositif->Present();	// DOIT RESTER A LA FIN
+			
 		}
 	}
 	
