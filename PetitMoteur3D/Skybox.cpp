@@ -22,9 +22,6 @@ namespace PM3D
 		DXRelacher(pVertexBuffer);
 		DXRelacher(pEffet);
 		DXRelacher(pSampleState);
-		DXRelacher(pTextureD3D);
-		DXRelacher(pTechnique);
-		DXRelacher(pPasse);
 	}
 
 	// FONCTION : CBloc, constructeur paramétré 

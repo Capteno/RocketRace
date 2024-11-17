@@ -45,11 +45,6 @@ namespace PM3D
 				, pTextureD3D(nullptr)
 			{
 			}
-
-			~CSprite() {
-				DXRelacher(pTextureD3D);
-			}
-
 		};
 		static CSommetSprite sommets[6];
 		ID3D11Buffer* pVertexBuffer;

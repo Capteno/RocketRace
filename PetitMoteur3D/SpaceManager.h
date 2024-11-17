@@ -2,13 +2,14 @@
 
 class SpaceManager
 {
-public:
 private:
     SpaceManager() = default;
     ~SpaceManager() = default;
 
     SpaceManager(const SpaceManager&) = delete;
     SpaceManager& operator=(const SpaceManager&) = delete;
+
+	DirectXMeshObject* pObjectSkybox = nullptr;
 
 public:
     static SpaceManager& GetInstance() {

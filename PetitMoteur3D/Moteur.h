@@ -159,7 +159,7 @@ private:
 			ImGuiManager::GetInstance().Draw();
 
 			if (!earlyPresent)
-				pDispositif->Present();
+				pDispositif->Present(); // Utile pendant les resize de fenêtre
 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 			
@@ -197,13 +197,14 @@ public:
 
 private:
 	void Cleanup() {
+		//UIManager::GetInstance().Cleanup();
 		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
 		RenderManager::GetInstance().Cleanup();
 		CameraManager::GetInstance().Cleanup();
 		TextureManager::GetInstance().Cleanup();
 		ImGuiManager::GetInstance().Cleanup();
-		//VehicleManager::GetInstance().Cleanup();
+		
 		
 
 		if (pDispositif) { // Détruire le dispositif 
