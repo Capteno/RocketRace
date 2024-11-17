@@ -16,8 +16,8 @@ void RenderManager::AddMeshCurrentBiome(DirectXMeshObject* _meshObject) {
 void RenderManager::RenderScene() {
 
     std::vector<DirectXMeshObject*> allMeshToRender;
-    allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
     allMeshToRender.insert(allMeshToRender.end(), meshCurrentBiome.begin(), meshCurrentBiome.end());
+    allMeshToRender.insert(allMeshToRender.end(), meshAlwaysRendered.begin(), meshAlwaysRendered.end());
 
     CameraManager::GetInstance().ExtractFrustumPlanes(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj()); // update frustrum plane
     for (auto& meshObject : allMeshToRender) {

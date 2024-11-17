@@ -294,6 +294,9 @@
     <ClCompile Include="HandleContact.cpp">
       <Filter>Fichiers sources\PhysX</Filter>
     </ClCompile>
+    <ClCompile Include="SpaceManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -496,6 +499,9 @@
     </ClInclude>
     <ClInclude Include="HandleContact.h">
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    </ClInclude>
+    <ClInclude Include="SpaceManager.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
