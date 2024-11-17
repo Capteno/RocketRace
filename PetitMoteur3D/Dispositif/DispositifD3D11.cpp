@@ -163,10 +163,10 @@ namespace PM3D
 		DXRelacher(alphaBlendEnable);
 		DXRelacher(alphaBlendDisable);
 		
-
-		HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
-
-		DXRelacher(debug);
+		if (debug) {
+			HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
+			DXRelacher(debug);
+		}
 	}
 
 	void DispositifD3D11::PresentSpecific() {
