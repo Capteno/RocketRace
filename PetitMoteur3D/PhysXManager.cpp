@@ -36,11 +36,10 @@ void PhysXManager::InitPhysics(bool interactive) {
 
 	PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
 	sceneDesc.gravity = PxVec3(0.0f, 0.0f, 0.0f);
-	//sceneDesc.gravity = PxVec3(0.0f, -9.81f, 0.0f);          // ============================================================ POUR TESTER LE VEHICULE
 
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
-	sceneDesc.filterShader = PlanetFilterShader;//PxDefaultSimulationFilterShader; 
+	sceneDesc.filterShader = PlanetFilterShader;
 	sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
@@ -275,14 +274,13 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 	return pSphereRigidStatic;
 }
 
-PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject) {
-	ChargeurOBJ chargeurTunnel;
-	chargeurTunnel.Chargement(ParametresChargement{ nomFichier, nomChemin, false, false });
-	PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(INIT_TRANSFORM_TUNNEL);
+PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, ChargeurOBJ chargeur, STypeObject::Enum typeObject) {
+
+	PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
 
 	if (pRigidCookedDynamic != nullptr) {
 		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeur);
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
@@ -297,14 +295,13 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 	return pRigidCookedDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string nomFichier, std::string nomChemin, STypeObject::Enum typeObject) {
-	ChargeurOBJ chargeurTunnel;
-	chargeurTunnel.Chargement(ParametresChargement{ nomFichier, nomChemin, false, false });
-	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_TUNNEL);
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, ChargeurOBJ chargeur, STypeObject::Enum typeObject) {
+
+	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 
 	if (pRigidCookedStatic != nullptr) {
 		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurTunnel);
+		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeur);
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 

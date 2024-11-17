@@ -51,7 +51,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	if (isVehicle_AtoBTrigg) { PlanetManager::GetInstance().ReloadObjects(true); }	// True pour A->B
 	if (isVehicle_BtoATrigg) { PlanetManager::GetInstance().ReloadObjects(false); } // False pour B->A
 
-	if (isCamera_HardObject) { pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS; }
+	if (isCamera_HardObject) { pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS; }
 
 	return PxFilterFlag::eDEFAULT;
 }

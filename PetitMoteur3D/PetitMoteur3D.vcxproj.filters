@@ -292,7 +292,7 @@
       <Filter>Fichiers sources\Input</Filter>
     </ClCompile>
     <ClCompile Include="HandleContact.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\PhysX</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -495,7 +495,7 @@
       <Filter>Fichiers d%27en-tête\Input</Filter>
     </ClInclude>
     <ClInclude Include="HandleContact.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
