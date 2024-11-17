@@ -30,4 +30,19 @@ public:
 
     std::vector<DirectXMeshObject*>& GetMeshCurrentBiome()      { return meshCurrentBiome; }
     void AddMeshCurrentBiome(DirectXMeshObject* _meshObject);
+
+	void Cleanup() {
+        for (auto& mesh : meshAlwaysRendered) {
+			delete mesh;
+			mesh = nullptr;
+        }
+
+		for (auto& mesh : meshCurrentBiome) {
+			delete mesh;
+			mesh = nullptr;
+		}
+
+		meshAlwaysRendered.clear();
+		meshCurrentBiome.clear();
+	}
 };

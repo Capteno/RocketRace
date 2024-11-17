@@ -87,7 +87,7 @@ public:
     std::vector<PhysXStaticObject*>&     GetStaticCurrentBiome()     { return staticCurrentBiome; }
 
     // Getters & Setters a potentiellement changer de classe
-    Vehicle* GetVehicleObject() { return pVehicle; }
+    Vehicle* GetVehicle() { return pVehicle; }
     void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
     void AddDynamicAlwaysSimulated(PhysXDynamicObject* _dynamicObject);

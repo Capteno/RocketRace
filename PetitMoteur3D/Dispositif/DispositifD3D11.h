@@ -26,6 +26,9 @@ namespace PM3D
 		// Pour le mélange alpha (transparence)
 		ID3D11BlendState* alphaBlendEnable;
 		ID3D11BlendState* alphaBlendDisable;
+
+		ID3D11Debug* debug;
+
 		void InitBlendStates();
 	public:
 		DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd);

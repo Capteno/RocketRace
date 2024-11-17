@@ -99,17 +99,10 @@ public:
 		Chronometer::GetInstance().Start();							// Démarrage du chronomètre	
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique	
 
-		InitAnimation();											// Initialisation des paramètres de l'animation et préparation de la première image
+		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
+		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
+		RenderScene();												// Preparation de la première image								
 
-		return true;
-	}
-
-private:
-
-	bool InitAnimation() {
-		TempsSuivant = GetTimeSpecific();
-		TempsCompteurPrecedent = TempsSuivant;
-		RenderScene(); // première Image
 		return true;
 	}
 
@@ -132,44 +125,40 @@ protected:
 		RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
 		if (bBoucle) {
-			const int64_t tempsCompteurCourant = GetTimeSpecific();
-			const double tempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, tempsCompteurCourant);
+			const int64_t TempsCompteurCourant = GetTimeSpecific();
+			const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
-			CameraManager::GetInstance().HandleCameras(tempsEcoule);
+			CameraManager::GetInstance().HandleCameras(TempsEcoule);
 
 			Animation();
 		}
 	}
 
 private:
-	// 
-	// FONCTION : Animation 
-	// 
 	void Animation() {
 		const int64_t TempsCompteurCourant = GetTimeSpecific();	// Méthode pour lire l’heure et calculer le temps écoulé
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
 		if (TempsEcoule > ECART_TEMPS) {
 
+			UpdateInputs();
+			
 			VehicleManager::GetInstance().HandleInput();
 			UIManager::GetInstance().HandleInputs();
-			UpdateInputs();
 
 			if (!is_paused) {
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
 				AnimeScene(TempsEcoule); // On prépare la prochaine image 
 			}
-
-			UIManager::GetInstance().UpdateUI();
+			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			UIManager::GetInstance().UpdateUI();
 			ImGuiManager::GetInstance().Draw();
 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 			pDispositif->Present();	// DOIT RESTER A LA FIN
 		}
 	}
-
-protected:
 	
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
 	bool RenderScene() {
@@ -203,8 +192,12 @@ public:
 private:
 	void Cleanup() {
 
-		ImGuiManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
+		RenderManager::GetInstance().Cleanup();
+		CameraManager::GetInstance().Cleanup();
+		TextureManager::GetInstance().Cleanup();
+		ImGuiManager::GetInstance().Cleanup();
+		SpaceManager::GetInstance().Cleanup();
 
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;

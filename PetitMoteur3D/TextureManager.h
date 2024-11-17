@@ -14,9 +14,13 @@ namespace PM3D
 		}
 		Texture* const GetNewTexture(const std::wstring& filename,
 			DispositifD3D11* pDispositif);
-		Texture* const GetNewTexture2(const std::wstring& filename,
+		Texture* const GetNewTextureCubeMap(const std::wstring& filename,
 			DispositifD3D11* pDispositif);
 		Texture* const GetTexture(const std::wstring& filename);
+
+		void Cleanup() {
+			ListeTextures.clear();
+		}
 	private:
 		// Le tableau de textures
 		std::vector<std::unique_ptr<Texture>> ListeTextures;

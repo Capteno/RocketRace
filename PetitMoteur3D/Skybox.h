@@ -31,7 +31,7 @@ namespace PM3D
 
 	public:
 		Skybox(const float dx, const float dy, const float dz, DispositifD3D11* pDispositif_);
-		virtual ~Skybox();
+		virtual ~Skybox() override;
 
 		virtual void Anime(float tempsEcoule);
 

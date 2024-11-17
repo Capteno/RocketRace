@@ -1,10 +1,6 @@
 #include "stdafx.h"
 #include "PlanetManager.h"
 
-#include "Dispositif/DispositifD3D11.h"
-#include "WhenRendSimul.h"
-#include "TextureManager.h"
-
 #include <memory>
 
 void PlanetManager::InitAllObjects() {
@@ -53,7 +49,7 @@ void PlanetManager::InitSphere() {
 	//==================Montagnes=======================
 	// Load le .obj 
 	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" , false, false });
+	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" , true, false });
 
 	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, chargeurMontagnes, STypeObject::eHardObject);
 
@@ -66,7 +62,7 @@ void PlanetManager::InitSphere() {
 		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX, SWhenRendSimul::eAlwaysRendSimul));
+		PlanetManager::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX, SWhenRendSimul::eAlwaysRendSimul));
 	}
 }
 

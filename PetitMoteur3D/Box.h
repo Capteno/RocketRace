@@ -34,7 +34,7 @@ namespace PM3D
 
 	public:
 		Box(const float dx, const float dy, const float dz, DispositifD3D11* pDispositif_);
-		virtual ~Box();
+		virtual ~Box() override;
 
 		virtual void Anime(float tempsEcoule);
 		

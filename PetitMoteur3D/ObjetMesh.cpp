@@ -39,6 +39,8 @@ namespace PM3D
 		DXRelacher(pVertexLayout);
 		DXRelacher(pIndexBuffer);
 		DXRelacher(pVertexBuffer);
+		DXRelacher(pTechnique);
+		DXRelacher(pPasse);
 	}
 
 	void ObjetMesh::TransfertObjet(const IChargeur& chargeur)

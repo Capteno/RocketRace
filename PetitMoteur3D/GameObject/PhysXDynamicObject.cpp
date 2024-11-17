@@ -8,7 +8,6 @@ PhysXDynamicObject::PhysXDynamicObject(){
 
 PhysXDynamicObject::~PhysXDynamicObject() {
 	if (rigidDynamic) {
-		rigidDynamic->release();
 		rigidDynamic = nullptr;
 	}
 }

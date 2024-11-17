@@ -138,6 +138,8 @@ namespace PM3D
 		rsDesc.DepthClipEnable = true;
 		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
 		pImmediateContext->RSSetState(mSolidCullBackRS);
+
+		pD3DDevice->QueryInterface(__uuidof(ID3D11Debug), reinterpret_cast<void**>(&debug));
 	}
 
 	DispositifD3D11::~DispositifD3D11()
@@ -146,14 +148,23 @@ namespace PM3D
 		{
 			pImmediateContext->ClearState();
 		}
+
 		DXRelacher(pRenderTargetView);
 		DXRelacher(pImmediateContext);
 		DXRelacher(pSwapChain);
 		DXRelacher(pD3DDevice);
-
 		DXRelacher(pDepthStencilView);
 		DXRelacher(pDepthTexture);
 		DXRelacher(mSolidCullBackRS);
+		DXRelacher(pDepthStencilState);
+		DXRelacher(pDepthStencilStateDisabled);
+		DXRelacher(alphaBlendEnable);
+		DXRelacher(alphaBlendDisable);
+		
+
+		HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
+
+		DXRelacher(debug);
 	}
 
 	void DispositifD3D11::PresentSpecific() {

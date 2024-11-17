@@ -42,5 +42,11 @@ public:
     std::vector<PxRigidActor*> GetPhysXActorsTAdd(const Biome* biomeToLoadObjects);
     void AddPhysXObjectToManager(const Biome* biomeToLoadObjects);
     void AddMeshObjectToManager(const Biome* biomeToLoadObjects);
+
+	void Cleanup() {
+		pPlanet->Cleanup();
+		delete pPlanet;
+		pPlanet = nullptr;
+	}
 };
 

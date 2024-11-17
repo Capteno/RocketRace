@@ -69,4 +69,32 @@ public:
     void ResetToThirdPersonCamera();
     void UpdateSize();
 	void UpdateSize(float width, float height);
+
+	void Cleanup() {
+
+		if (pFreeCamera) {
+			delete pFreeCamera;
+			pFreeCamera = nullptr;
+		}
+
+		if (pLevelCamera) {
+			delete pLevelCamera;
+			pLevelCamera = nullptr;
+		}
+
+		if (pFirstPersonCamera) {
+			delete pFirstPersonCamera;
+			pFirstPersonCamera = nullptr;
+		}
+
+		if (pThirdPersonCamera) {
+			delete pThirdPersonCamera;
+			pThirdPersonCamera = nullptr;
+		}
+
+		if (pBackCamera) {
+			delete pBackCamera;
+			pBackCamera = nullptr;
+		}
+	}
 };

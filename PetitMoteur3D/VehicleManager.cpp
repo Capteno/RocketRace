@@ -20,7 +20,7 @@ void VehicleManager::Init() {
 }
 
 void VehicleManager::HandleInput() {
-	Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicleObject();
+	Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicle();
 
 	if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
 		if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {

@@ -89,6 +89,20 @@ void PhysXManager::AnimeScene(float tempsEcoule) {
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 
+	for (auto& dynamicObject : dynamicAlwaysSimulated) {
+		if (dynamicObject != nullptr) {
+			delete dynamicObject;
+			dynamicObject = nullptr;
+		}	
+	}
+
+	for (auto& staticObject : staticAlwaysSimulated) {
+		if (staticObject != nullptr) {
+			delete staticObject;
+			staticObject = nullptr;
+		}
+	}
+
 	staticAlwaysSimulated.clear();
 	dynamicAlwaysSimulated.clear();
 

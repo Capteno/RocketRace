@@ -12,7 +12,7 @@ namespace PM3D
 	{
 	public:
 		ObjetMesh(const IChargeur& chargeur, DispositifD3D11* pDispositif);
-		virtual ~ObjetMesh(void);
+		~ObjetMesh() override;
 
 		void Draw();
 		void InitEffet();
@@ -58,6 +58,11 @@ namespace PM3D
 				Puissance = 4;
 				pTextureD3D = NULL;
 				NomFichierTexture = "";
+			}
+			~CMaterial()
+			{
+				if (pTextureD3D)
+					pTextureD3D->Release();
 			}
 		};
 

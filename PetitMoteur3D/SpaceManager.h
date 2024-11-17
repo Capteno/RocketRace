@@ -19,4 +19,7 @@ public:
     void Init();
 
 	void InitSkybox();
+
+	void Cleanup();
+
 };

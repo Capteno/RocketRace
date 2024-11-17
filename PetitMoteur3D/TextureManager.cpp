@@ -21,7 +21,7 @@ namespace PM3D
 		return pTexture;
 	}
 
-	Texture* const TextureManager::GetNewTexture2(const std::wstring&
+	Texture* const TextureManager::GetNewTextureCubeMap(const std::wstring&
 		filename, DispositifD3D11* pDispositif)
 	{
 		// On vérifie si la texture est déjà dans notre liste

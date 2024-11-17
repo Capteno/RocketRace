@@ -28,4 +28,36 @@ public:
     // void AddAnimal(Animal* animal);
     void AddCollider(StaticMeshObject* _collider);
     void AddBackSet(DirectXMeshObject* _backSet);
+
+	void Cleanup() {
+		for (auto& trigger : invTriggers) {
+			delete trigger;
+			trigger = nullptr;
+		}
+		invTriggers.clear();
+
+		for (auto& trigger : visTriggers) {
+			delete trigger;
+			trigger = nullptr;
+		}
+		visTriggers.clear();
+
+		// for (auto& animal : animals) {
+		//     delete animal;
+		//	   animal = nullptr;
+		// }
+		// animals.clear();
+
+		for (auto& collider : colliders) {
+			delete collider;
+			collider = nullptr;
+		}
+		colliders.clear();
+
+		for (auto& backSet : backSets) {
+			delete backSet;
+			backSet = nullptr;
+		}
+		backSets.clear();
+	}
 };

@@ -50,4 +50,5 @@ public:
     void HandleInputs();
     void UpdateUI();
     void DetectClickOnButton(long x, long y, long z);
+
 };

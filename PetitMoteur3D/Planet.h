@@ -33,5 +33,34 @@ public:
 	void SetGravityCenter(DynamicMeshObject* _pGravityCenter) { if (_pGravityCenter != nullptr) pGravityCenter = _pGravityCenter; }
 	void SetBiomeWarm(Biome* _pBiome) { pBiomeWarm = _pBiome; }
 	void SetBiomeCold(Biome* _pBiome) { pBiomeCold = _pBiome; }
+
+	void Cleanup() {
+		if (pTunnelAB) {
+			delete pTunnelAB;
+			pTunnelAB = nullptr;
+		}
+		if (pTunnelBA) {
+			delete pTunnelBA;
+			pTunnelBA = nullptr;
+		}
+		if (pSphere) {
+			delete pSphere;
+			pSphere = nullptr;
+		}
+		if (pGravityCenter) {
+			delete pGravityCenter;
+			pGravityCenter = nullptr;
+		}
+		if (pBiomeWarm) {
+			pBiomeWarm->Cleanup();
+			delete pBiomeWarm;
+			pBiomeWarm = nullptr;
+		}
+		if (pBiomeCold) {
+			pBiomeCold->Cleanup();
+			delete pBiomeCold;
+			pBiomeCold = nullptr;
+		}
+	}
 };
 

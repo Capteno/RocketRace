@@ -97,7 +97,7 @@ void UIManager::UpdateUI() {
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
 	}
-	UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicleObject()->GetCurrentSpeed())) + L" km/h");
+	UpdateUIObject("speed", std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
 	UpdateUIObject("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
 }
