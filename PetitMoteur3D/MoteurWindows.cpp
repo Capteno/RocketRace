@@ -218,7 +218,7 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 				if (width == 0) width = 1;
 				if (height == 0) height = 1;
 
-				//pMonMoteur->GetDispositif()->UpdateSize(width, height);
+				pMonMoteur->GetDispositif()->UpdateSize(width, height);
 
 				CameraManager::GetInstance().UpdateSize(width, height);
 				UIManager::GetInstance().UpdateSize(width, height);
