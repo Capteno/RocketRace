@@ -34,9 +34,9 @@ void UIManager::Init() {
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
 	AfficheurTexte::Init();
-	const Gdiplus::FontFamily oFamily(L"Arial", nullptr);
-	auto pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 16.0f,
-		Gdiplus::FontStyleBold, Gdiplus::UnitPixel);
+	const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
+	auto pPolice = std::make_unique<Gdiplus::Font>(&oFamily, 26.0f,
+		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 	/*auto pTexte2 = std::make_unique<AfficheurTexte>(pDispositif, 300, 100,
 		pPolice.get(), XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0));
 	pTexte2->Ecrire(L"test");
@@ -54,10 +54,10 @@ void UIManager::Init() {
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), f_void);
 	AddUIObject("speed", XMINT2(0, 100), XMINT2(300, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), f_void);
-	AddUIObject("pauseButton", XMINT2(width - 20, 20), XMINT2(20, 20),
+	AddUIObject("pauseButton", XMINT2(width - 35, 35), XMINT2(35, 35),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_pause);
-	UpdateUIObject("pauseButton", std::wstring(L"| |"));
-	AddUIObject("pauseMenu", XMINT2(width / 2 - 50, height / 2), XMINT2(100, 20),
+	UpdateUIObject("pauseButton", std::wstring(L"||"));
+	AddUIObject("pauseMenu", XMINT2(width / 2 - 50, height / 2), XMINT2(100, 30),
 		XMINT4(255, 0, 0, 0), XMINT4(64, 255, 255, 255), f_void);
 	UpdateUIObject("pauseMenu", std::wstring(L"Pause"));
 	HideUIObject("pauseMenu");
