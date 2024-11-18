@@ -156,7 +156,7 @@ private:
 			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			UIManager::GetInstance().UpdateUI();
-			ImGuiManager::GetInstance().Draw();
+			// ImGuiManager::GetInstance().Draw();
 
 			if (!earlyPresent)
 				pDispositif->Present(); // Utile pendant les resize de fenêtre

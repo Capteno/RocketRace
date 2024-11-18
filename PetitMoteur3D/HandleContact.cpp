@@ -24,14 +24,23 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
                 if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { cameraPosition = CameraManager::GetInstance().GetThirdPersonCamera()->GetRigidDynamic()->getGlobalPose().p; }
                 else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { cameraPosition = CameraManager::GetInstance().GetBackCamera()->GetRigidDynamic()->getGlobalPose().p; }
 
-                PxVec3 contactCenter = PxVec3(0.0f);
-                for (int indiceContact = 0; indiceContact < contactCount; ++indiceContact) { contactCenter += contactPoints[indiceContact].position / static_cast<float>(contactCount); } // Calcul du centre des points de contacts
+                PxVec3 contactCenter = PxVec3(0.0f), normalMean = PxVec3(0.0f);
+                for (int indiceContact = 0; indiceContact < contactCount; ++indiceContact) { // Calcul du centre des points de contacts et 
+                    contactCenter += contactPoints[indiceContact].position / static_cast<float>(contactCount); 
+                    normalMean += contactPoints[indiceContact].normal / static_cast<float>(contactCount);
+                } 
 
-                const float  distContactCenterVehicule = (contactCenter - vehiclePosition).magnitude() - 0.25f; // Calcul de la distance entre le centre de contact et le véhicule avec une petite marge
-                const PxVec3 vehiculeToCameraNormalized = (cameraPosition - vehiclePosition).getNormalized();   // Calcul du vecteur directeur entre le véhicule et la caméra
+                contactCenter = contactCenter + normalMean.getNormalized() * 0.1f;
 
-                if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetUpdatedThirdCamPose(vehiclePosition + distContactCenterVehicule * vehiculeToCameraNormalized); } // Si le joueur est sur la 3ème personne cam
-                else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetUpdatedBackCamPose(vehiclePosition + distContactCenterVehicule * vehiculeToCameraNormalized); }    // Si le joueur est sur la back cam
+                if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetUpdatedThirdCamPose(contactCenter); } // Si le joueur est sur la 3ème personne cam
+                else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetUpdatedBackCamPose(contactCenter); }     // Si le joueur est sur la back cam
+
+                // === AUTRE METHODE QUI MARCHE BIEN MAIS AVEC BACK CULLING === //
+                // 
+                // const float  distContactCenterVehicule = (contactCenter - vehiclePosition).magnitude() - 0.25f; // Calcul de la distance entre le centre de contact et le véhicule avec une petite marge
+                // 
+                //if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetUpdatedThirdCamPose(vehiclePosition + distContactCenterVehicule * vehiculeToCameraNormalized); } // Si le joueur est sur la 3ème personne cam
+                //else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetUpdatedBackCamPose(vehiclePosition + distContactCenterVehicule * vehiculeToCameraNormalized); }     // Si le joueur est sur la back cam
             }
             if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetStateContactThirdCam(true); }    // Si le joueur est sur la 3ème personne cam
             else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {CameraManager::GetInstance().SetStateContactBackCam(true); }         // Si le joueur est sur la back cam
