@@ -189,7 +189,6 @@
     <ClCompile Include="MoteurWindows.cpp" />
     <ClCompile Include="PetitMoteur3D.cpp" />
     <ClCompile Include="PhysXManager.cpp" />
-    <ClCompile Include="Planet.cpp" />
     <ClCompile Include="PlanetManager.cpp" />
     <ClCompile Include="RenderManager.cpp" />
     <ClCompile Include="Skybox.cpp" />
@@ -260,7 +259,6 @@
     <ClInclude Include="Objet3D.h" />
     <ClInclude Include="PetitMoteur3D.h" />
     <ClInclude Include="PhysXManager.h" />
-    <ClInclude Include="Planet.h" />
     <ClInclude Include="PlanetFilterShader.h" />
     <ClInclude Include="PlanetManager.h" />
     <ClInclude Include="RenderManager.h" />

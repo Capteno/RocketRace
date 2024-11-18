@@ -153,17 +153,17 @@ void PhysXManager::AddStaticCurrentBiome(PhysXStaticObject* _staticObject) {
 }
 
 void PhysXManager::SimulateGravity() {
-	if (PlanetManager::GetInstance().GetPlanet()->GetGravityCenter() != nullptr) {
+	if (PlanetManager::GetInstance().GetGravityCenter() != nullptr) {
 
 		const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 		PxActor** buffer = new PxActor * [nbActors];
 
 		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
-		float massCenter = PlanetManager::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
+		float massCenter = PlanetManager::GetInstance().GetGravityCenter()->GetRigidDynamic()->getMass();
 		dynamicAlwaysSimulated.insert(dynamicAlwaysSimulated.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
 
 		for (auto& dynamicObject : dynamicAlwaysSimulated) {
-			PxVec3 vecOriginToObject = (PlanetManager::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
+			PxVec3 vecOriginToObject = (PlanetManager::GetInstance().GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
 			float distance = vecOriginToObject.magnitudeSquared();
 
 			if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même

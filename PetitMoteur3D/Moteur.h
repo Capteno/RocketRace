@@ -24,7 +24,6 @@
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/Vehicle.h"
-#include "Planet.h"
 
 #include "PhysXManager.h"
 #include "RenderManager.h"
