@@ -14,12 +14,12 @@ namespace PM3D
 	public:
 		void SetWindowsAppInstance(HINSTANCE hInstance);
 		HWND GetHWND() {return hMainWnd; }
+		void Quit() { bBoucle = false; }
 
 	private:
 		bool InitAppInstance();
 		ATOM MyRegisterClass(HINSTANCE hInstance);
 		int Show();
-
 		// Les fonctions spécifiques
 		virtual int InitialisationsSpecific() override;
 		virtual bool RunSpecific() override;
