@@ -17,6 +17,9 @@ std::function<void()> f_restart = []() {
 std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();
 	};
+std::function<void()> f_fullscreen = []() {
+	MoteurWindows::GetInstance().ChangeFullScreen();
+	};
 void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 
     auto pTexte = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), size.x, size.y,
@@ -107,10 +110,13 @@ void UIManager::Init() {
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("restartButton", std::wstring(L"Restart"));
 	HideUIObject("restartButton");
-	AddUIText("quitButton", XMINT2(width / 2 - 75, height / 2 + 150), XMINT2(150, 30),
+	AddUIText("quitButton", XMINT2(width / 2 - 175, height / 2 + 150), XMINT2(150, 30),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_quit);
 	UpdateUIText("quitButton", std::wstring(L"Quit Game"));
-	HideUIObject("quitButton");
+	AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 150), XMINT2(150, 30),
+		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
+	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
+	HideUIObject("fullscreenButton");
 	AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
 }
 
@@ -134,12 +140,14 @@ void UIManager::UpdateUI() {
 		HideUIObject("resumeButton");
 		HideUIObject("restartButton");
 		HideUIObject("quitButton");
+		HideUIObject("fullscreenButton");
 	}
 	else {
 		ShowUIObject("pauseMenu");
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
 		ShowUIObject("quitButton");
+		ShowUIObject("fullscreenButton");
 	}
 	UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
 	UpdateUIText("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
