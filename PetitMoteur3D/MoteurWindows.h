@@ -15,8 +15,13 @@ namespace PM3D
 		void SetWindowsAppInstance(HINSTANCE hInstance);
 		HWND GetHWND() {return hMainWnd; }
 		void Quit() { bBoucle = false; }
+		void ChangeFullScreen() {
+			pDispositif->GetSwapChain()->SetFullscreenState(!fullscreen, nullptr);
+			fullscreen = !fullscreen;
+		}
 
 	private:
+		bool fullscreen=true;
 		bool InitAppInstance();
 		ATOM MyRegisterClass(HINSTANCE hInstance);
 		int Show();
@@ -46,7 +51,7 @@ namespace PM3D
 		bool windowHasFocus = true;
 
 	public:
-		bool HasFocus() const { return windowHasFocus; }
+		bool HasFocus() const { return windowHasFocus;}
 		void SetFocus(bool focus) { windowHasFocus = focus; }
 
 	};
