@@ -5,7 +5,7 @@ Touche A (ou Q sur clavier AZERTY) : Reculer.
 Touche D : Tourner à droite.
 Touche S : Tourner à gauche.
 Touche Echap (ou bouton pause en haut à droite) : Mettre le jeu en pause.
-
+Touche ALT+ENTER : Activer/désactiver le mode plein écran
 
 Commandes de déplacement et de rotation de la caméra (QWERTY ou AZERTY).
 
