@@ -157,7 +157,7 @@ void PlanetManager::InitBiomeA() {
 		pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMurTest, SWhenRendSimul::eRendSimulBiomeA);
-		pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
+		GetBiomeWarm()->AddCollider(pObjectMur);
 	}
 }
 
