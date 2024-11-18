@@ -1,1 +1,9 @@
 .vs/
+
+PetitMoteur3D/x64/Debug/*
+!PetitMoteur3D/x64/Debug/*.dll
+!PetitMoteur3D/x64/Debug/*.lib
+
+PetitMoteur3D/x64/Release/*
+!PetitMoteur3D/x64/Release/*.dll
+!PetitMoteur3D/x64/Release/*.lib
