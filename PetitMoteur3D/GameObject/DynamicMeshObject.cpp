@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "DynamicMeshObject.h"
+#include "../PlanetManager.h"
 #include "../RenderManager.h"
 #include "../PhysXManager.h"
 
@@ -10,15 +11,6 @@ DynamicMeshObject::DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDyna
     mesh = std::move(_mesh);
 
     Update();
-
-    if (whenRenderSimul == SWhenRendSimul::eAlwaysRendSimul) {
-        RenderManager::GetInstance().AddMeshAlwaysRendered(this);
-        PhysXManager::GetInstance().AddDynamicAlwaysSimulated(this);
-    }
-    else if (whenRenderSimul == SWhenRendSimul::eRendSimulBiomeA) {
-        RenderManager::GetInstance().AddMeshCurrentBiome(this);
-        PhysXManager::GetInstance().AddDynamicCurrentBiome(this);
-    }
 }
 
 void DynamicMeshObject::Update() {
@@ -29,4 +21,20 @@ void DynamicMeshObject::Update() {
 
 	mesh->UpdateMatTranslation(matTrans);
 	mesh->UpdateMatRotation(matRotation);
+}
+
+void DynamicMeshObject::SimulateGravity() {
+	if (PlanetManager::GetInstance().GetGravityCenter() != nullptr) {
+		PxRigidBody* gravityCenterBody = PlanetManager::GetInstance().GetGravityCenter()->GetRigidDynamic();
+		float massCenter = gravityCenterBody->getMass();
+
+		PxVec3 vecOriginToObject = (gravityCenterBody->getGlobalPose().p - rigidDynamic->getGlobalPose().p);
+		float distance = vecOriginToObject.magnitudeSquared();
+
+		if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
+			float norm = massCenter * rigidDynamic->getMass() * GRAVITY_VALUE;
+			auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
+			rigidDynamic->addForce(gravityForce);
+		}
+	}
 }

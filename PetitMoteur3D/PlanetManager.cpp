@@ -3,11 +3,19 @@
 
 #include <memory>
 
+// ==================================================================================================================================================== //
+// ================================================================== INITIALISATION ================================================================== //
+// ==================================================================================================================================================== //
+
 void PlanetManager::InitAllObjects() {
 	InitCenterGravity();
 	InitSphere();
-	InitTunnels();
-	InitBiomes();
+
+	InitTunnelAB();
+	InitTunnelBA();
+
+	pBiomeCold->InitBiomeCold();
+	pBiomeWarm->InitBiomeWarm();
 }
 
 void PlanetManager::InitCenterGravity() {
@@ -93,184 +101,69 @@ void PlanetManager::InitTunnelBA() {
 
 }
 
-void PlanetManager::InitTunnels() {
-	InitTunnelAB();
-	InitTunnelBA();
+
+
+// ==================================================================================================================================================== //
+// ====================================================================== RUNNING ===================================================================== //
+// ==================================================================================================================================================== //
+
+void PlanetManager::SimulateGravity() {
+	pBiomeWarm->SimulateGravity();
+	pBiomeCold->SimulateGravity();
 }
 
-void PlanetManager::InitBiomeA() {
+void PlanetManager::Update() {
+	pBiomeWarm->Update();
+	pBiomeCold->Update();
+}
 
-	// ============================================================================================================================================== MUR FIN DE COURSE ( NE RESTERA PAS )
+void PlanetManager::Anime(float tempsEcoule) {
+	pBiomeWarm->Anime(tempsEcoule);
+	pBiomeCold->Anime(tempsEcoule);
+}
 
-	// Constantes pour le mur
-	const PxTransform transformMur(PxVec3(0.0f, -515.0f, 0.0f));
-	const PxTransform transformMurTest(PxVec3(0.0f, 515.0f, -125.0f));
-	const float xMur = 100.0f;
-	const float yMur = 50.0f;
-	const float zMur = 10.0f;
+void PlanetManager::Draw() {
+	pTunnelAB->GetMesh()->Draw();
+	//pTunnelBA->GetMesh()->Draw();
 
-	// Création de l'objet physx
-	PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMur, xMur, yMur, zMur, STypeObject::eRespawnCollader);
+	pSphere->GetMesh()->Draw();
 
-	if (pPhysXMur != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
+	pGravityCenter->GetMesh()->Draw();
 
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, MoteurWindows::GetInstance().GetDispositif());
-		pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
+	pBiomeWarm->Draw();
+	pBiomeCold->Draw();
+}
 
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, SWhenRendSimul::eRendSimulBiomeA);
-		pBiomeWarm->AddCollider(pObjectMur);
+
+// ==================================================================================================================================================== //
+// ====================================================================== CLEANUP ===================================================================== //
+// ==================================================================================================================================================== //
+
+void PlanetManager::Cleanup() {
+	if (pTunnelAB) {
+		delete pTunnelAB;
+		pTunnelAB = nullptr;
 	}
-
-	// ============================================================================================================================================== MUR TEST ( NE RESTERA PAS )
-
-	//// Création de l'objet physx
-	//PxRigidStatic* pPhysXMurTest = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMurTest, xMur + 50.0f, yMur, zMur +50.0f, STypeObject::eHardObject);
-
-	//if (pPhysXMurTest != nullptr) {
-	//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMurTest);
-
-	//	// Création du mesh
-	//	std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
-	//	pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
-
-	//	// Création du StaticMeshObject
-	//	StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMurTest, SWhenRendSimul::eRendSimulBiomeA);
-	//	pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
-	//}
-}
-
-void PlanetManager::InitBiomeB() {
-
-}
-
-void PlanetManager::InitBiomes() {
-	InitBiomeA();
-	InitBiomeB();
-}
-
-void PlanetManager::ReloadObjects(bool isAtoB) {
-
-	std::vector<PxRigidActor*> actorsToRemove = GetPhysXActorsToRemove();	// On récupère les actors à remove de la scène PhysX
-
-	PhysXManager::GetInstance().GetDynamicCurrentBiome().clear();			// On clear les objets dynamiques du biome actuel car on ne veut plus les simuler
-	PhysXManager::GetInstance().GetStaticCurrentBiome().clear();			// On clear les objets statiques du biome actuel car on ne veut plus les simuler
-
-	RenderManager::GetInstance().GetMeshCurrentBiome().clear();				// On clear les meshs du biome actuel car on ne veut plus les rendre
-
-	const Biome* biomeToLoadObjects = ( isAtoB == true													// Est-ce que l'on passe du biome A au biome B ?
-										? pBiomeCold				// Oui alors on va charger les objets du biome B
-										: pBiomeWarm);				// Non alors on va charger les objets du biome A
-	
-	std::vector<PxRigidActor*> actorsToAdd = GetPhysXActorsTAdd(biomeToLoadObjects);	// On récupère les actors à ajouter à la scène PhysX
-
-	PhysXManager::GetInstance().ChangingBiome(actorsToRemove, actorsToAdd);	// On avertie le PhysXManager qu'on a changé de biome pour qu'il modifie les actors de PhysX
-
-	AddPhysXObjectToManager(biomeToLoadObjects);							// On ajoute les objets PhysX au manager
-	AddMeshObjectToManager(biomeToLoadObjects);								// On ajoute les objets Mesh au manager
-}
-
-std::vector<PxRigidActor*> PlanetManager::GetPhysXActorsToRemove() {
-	PxU32 nbActors = PhysXManager::GetInstance().GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
-	std::vector<PxRigidActor*> actors(nbActors);
-	PhysXManager::GetInstance().GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
-
-	std::vector<PxRigidActor*> actorToRemove;
-
-	for (int i = 0; i < nbActors; ++i) {
-		if (actors[i] != PhysXManager::GetInstance().GetCameraToRemove()) { // On ne veut pas supprimer la physx de la caméra actuelle
-			CheckIfRemovingDynamic(actors[i], actorToRemove);
-			CheckIfRemovingStatic(actors[i], actorToRemove);
-		}
+	if (pTunnelBA) {
+		delete pTunnelBA;
+		pTunnelBA = nullptr;
 	}
-	return actorToRemove;
-}
-
-void PlanetManager::CheckIfRemovingDynamic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove) {
-
-	PxRigidDynamic* dynamicActor = actor->is<PxRigidDynamic>();
-
-	if (dynamicActor != nullptr) {
-		bool isActorInDynAlwaysSimul = false;
-
-		for (auto& dynamicObject : PhysXManager::GetInstance().GetDynamicAlwaysSimulated()) {
-			if (dynamicObject->GetRigidDynamic() == dynamicActor) {
-				isActorInDynAlwaysSimul = true;
-				break;
-			}
-		}
-
-		if (!isActorInDynAlwaysSimul) { // Si l'actor n'est pas un actor qu'on doit tout le temps simulé on veut le remove
-			actorToRemove.push_back(dynamicActor);
-		}
+	if (pSphere) {
+		delete pSphere;
+		pSphere = nullptr;
 	}
-}
-
-void PlanetManager::CheckIfRemovingStatic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove) {
-
-	PxRigidStatic* staticActor = actor->is<PxRigidStatic>();
-
-	if (staticActor != nullptr) {
-		bool isActorInStatAlwaysSimul = false;
-
-		for (auto& staticObject : PhysXManager::GetInstance().GetStaticAlwaysSimulated()) {
-			if (staticObject->GetRigidStatic() == staticActor) {
-				isActorInStatAlwaysSimul = true;
-				break;
-			}
-		}
-
-		if (!isActorInStatAlwaysSimul) { // Si l'actor n'est pas un actor qu'on doit tout le temps simulé on veut le remove
-			actorToRemove.push_back(staticActor);
-		}
+	if (pGravityCenter) {
+		delete pGravityCenter;
+		pGravityCenter = nullptr;
 	}
-}
-
-std::vector<PxRigidActor*> PlanetManager::GetPhysXActorsTAdd(const Biome* biomeToLoadObjects) {
-	std::vector<PxRigidActor*> actorsToAdd;
-
-	for (auto& invTrigger : biomeToLoadObjects->GetInvTriggers()) { actorsToAdd.push_back(invTrigger->GetRigidStatic()); }
-	for (auto& visTrigger : biomeToLoadObjects->GetVisTriggers()) { actorsToAdd.push_back(visTrigger->GetRigidStatic()); }
-	//for (auto& animal : biomeToLoadObjects->GetAnimals()) { actorToAdd.push_back(visTrigger->GetRigidDynamic()); }
-	for (auto& collider : biomeToLoadObjects->GetColliders()) { actorsToAdd.push_back(collider->GetRigidStatic()); }
-
-	return actorsToAdd;
-}
-
-void PlanetManager::AddPhysXObjectToManager(const Biome* biomeToLoadObjects) {
-	for (auto& invTrigger : biomeToLoadObjects->GetInvTriggers()) {
-		PhysXManager::GetInstance().AddStaticCurrentBiome(invTrigger);
+	if (pBiomeWarm) {
+		pBiomeWarm->Cleanup();
+		delete pBiomeWarm;
+		pBiomeWarm = nullptr;
 	}
-
-	for (auto& visTrigger : biomeToLoadObjects->GetVisTriggers()) {
-		PhysXManager::GetInstance().AddStaticCurrentBiome(visTrigger);
-	}
-
-	//for (auto& animal : biomeToLoadObjects->GetAnimals()) {
-	//PhysXManager::GetInstance().AddDynamicCurrentBiome(animal);
-	//}
-
-	for (auto& collider : biomeToLoadObjects->GetColliders()) {
-		PhysXManager::GetInstance().AddStaticCurrentBiome(collider);
-	}
-}
-
-void PlanetManager::AddMeshObjectToManager(const Biome* biomeToLoadObjects) {
-	for (auto& visTrigger : biomeToLoadObjects->GetVisTriggers()) {
-		RenderManager::GetInstance().AddMeshCurrentBiome(visTrigger);
-	}
-
-	//for (auto& animal : biomeToLoadObjects->GetAnimals()) {
-	//	RenderManager::GetInstance().AddMeshCurrentBiome(animal);
-	//}
-
-	for (auto& collider : biomeToLoadObjects->GetColliders()) {
-		RenderManager::GetInstance().AddMeshCurrentBiome(collider);
-	}
-
-	for (auto& backSet : biomeToLoadObjects->GetBackSets()) {
-		RenderManager::GetInstance().AddMeshCurrentBiome(backSet);
+	if (pBiomeCold) {
+		pBiomeCold->Cleanup();
+		delete pBiomeCold;
+		pBiomeCold = nullptr;
 	}
 }

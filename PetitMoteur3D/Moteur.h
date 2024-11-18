@@ -150,12 +150,13 @@ private:
 
 			if (!is_paused) {
 				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
-				AnimeScene(TempsEcoule); // On prépare la prochaine image 
+				SpaceManager::GetInstance().Update(); // On met à jour la scène
+				SpaceManager::GetInstance().Anime(TempsEcoule); // On anime la scène
+				CameraManager::GetInstance().ExtractFrustumPlanes(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj()); // update frustrum plane
 			}
+			UIManager::GetInstance().UpdateUI();
 			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
-			UIManager::GetInstance().UpdateUI();
-			ImGuiManager::GetInstance().Draw();
 
 			if (!earlyPresent)
 				pDispositif->Present(); // Utile pendant les resize de fenêtre
@@ -169,7 +170,10 @@ private:
 	bool RenderScene() {
 		BeginRenderSceneSpecific();
 
-		RenderManager::GetInstance().RenderScene();
+		SpaceManager::GetInstance().Draw(); // On dessine la scène
+		UIManager::GetInstance().GetMesh()->Draw(); // On dessine l'interface utilisateur
+		ImGuiManager::GetInstance().Draw();
+		//RenderManager::GetInstance().RenderScene();
 
 		EndRenderSceneSpecific();
 		return true;

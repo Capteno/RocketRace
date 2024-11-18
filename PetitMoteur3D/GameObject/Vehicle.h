@@ -17,7 +17,6 @@ public:
 	~Vehicle();
 
 	void Update(float deltaTime);
-	void Draw();
 
 	void initMaterialFrictionTable();
 	bool initVehicle();

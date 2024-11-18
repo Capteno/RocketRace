@@ -16,13 +16,4 @@ StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic
 
     mesh->UpdateMatTranslation(matTrans);
     mesh->UpdateMatRotation(matRotation);
-
-    if (whenRenderSimul == SWhenRendSimul::eAlwaysRendSimul) {
-        RenderManager::GetInstance().AddMeshAlwaysRendered(this);
-        PhysXManager::GetInstance().AddStaticAlwaysSimulated(this);
-    }
-    else if (whenRenderSimul == SWhenRendSimul::eRendSimulBiomeA) {
-        RenderManager::GetInstance().AddMeshCurrentBiome(this);
-        PhysXManager::GetInstance().AddStaticCurrentBiome(this);
-    }
 }

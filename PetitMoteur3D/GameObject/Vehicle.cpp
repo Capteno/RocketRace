@@ -32,18 +32,13 @@ Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 	initVehicle();
 
 	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
-	PhysXManager::GetInstance().AddDynamicAlwaysSimulated(this);
+
 	PhysXManager::GetInstance().SetVehicleObject(this);
-	RenderManager::GetInstance().AddMeshAlwaysRendered(this);
 }
 
 Vehicle::~Vehicle() = default;
 
 void Vehicle::Update(float deltaTime)
-{
-}
-
-void Vehicle::Draw()
 {
 }
 

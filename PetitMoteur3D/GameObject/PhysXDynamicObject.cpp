@@ -14,11 +14,4 @@ PhysXDynamicObject::~PhysXDynamicObject() {
 
 PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic, SWhenRendSimul::Enum whenRenderSimul) {
 	rigidDynamic = _rigidDynamic;
-
-	if (whenRenderSimul == SWhenRendSimul::eAlwaysRendSimul) {
-		PhysXManager::GetInstance().AddDynamicAlwaysSimulated(this);
-	}
-	else if (whenRenderSimul == SWhenRendSimul::eRendSimulBiomeA) {
-		PhysXManager::GetInstance().AddDynamicCurrentBiome(this);
-	}
 }
