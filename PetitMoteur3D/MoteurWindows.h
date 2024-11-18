@@ -12,6 +12,11 @@ namespace PM3D
 	class MoteurWindows final : public Moteur<MoteurWindows, DispositifD3D11>
 	{
 	public:
+		bool GetFullScreenState() {
+			BOOL b;
+			pDispositif->GetSwapChain()->GetFullscreenState(&b, nullptr);
+			return b;
+		}
 		void SetWindowsAppInstance(HINSTANCE hInstance);
 		HWND GetHWND() {return hMainWnd; }
 		void Quit() { bBoucle = false; }
