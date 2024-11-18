@@ -27,12 +27,37 @@ void ImGuiManager::Draw()
 	ImGui_ImplDX11_NewFrame();
 	ImGui_ImplWin32_NewFrame();
 	ImGui::NewFrame();
-	ImGui::SetNextWindowBgAlpha(0.0f); // Rendre l'arrière-plan de la fenêtre transparent
-	ImGui::SetNextWindowPos(ImVec2(10, 10)); // Positionner la fenêtre (par exemple, en haut à gauche)
-	ImGui::SetNextWindowSize(ImVec2(1000, 1000));
-	ImGui::Begin("HUD", nullptr, ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBackground);
+	ImGui::SetNextWindowBgAlpha(0.2f); // Rendre l'arrière-plan de la fenêtre transparent
+	ImGui::Begin("HUD", nullptr, 0);
 	//ImGui::SetWindowFontScale(2); 
 	ImGui::Text("Appels WM_TIMER : %i ", nTimer);
+
+
+	// Vehicle
+	Vehicle* pVehicle = VehicleManager::GetInstance().GetVehicle();
+	PxTransform transform = pVehicle->GetRigidDynamic()->getGlobalPose();
+
+	ImGui::Text("Position : %.2f %.2f %.2f", transform.p.x, transform.p.y, transform.p.z);
+	ImGui::Text("Rotation : %.2f %.2f %.2f %.2f", transform.q.x, transform.q.y, transform.q.z, transform.q.w);
+
+	PxBounds3 bounds = pVehicle->GetRigidDynamic()->getWorldBounds();
+
+	ImGui::Text("Bounds : %.2f %.2f %.2f %.2f %.2f %.2f", bounds.minimum.x, bounds.minimum.y, bounds.minimum.z, bounds.maximum.x, bounds.maximum.y, bounds.maximum.z);
+
+	PxVec3 velo = pVehicle->GetRigidDynamic()->getGlobalPose().q.getBasisVector2();
+	velo = velo.getNormalized();
+
+	ImGui::Text("Linear Velocity : %.2f %.2f %.2f", velo.x, velo.y, velo.z);
+
+	for (int i = 0; i < pVehicle->GetRigidDynamic()->getNbShapes(); i++) {
+		PxShape* shape;
+		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
+		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector2();
+		dirWheel = dirWheel.getNormalized();
+		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, dirWheel.x, dirWheel.y, dirWheel.z);
+		else ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, dirWheel.x, dirWheel.y, dirWheel.z);
+	}
+
 	// Fin de la fenêtre
 	ImGui::End();
 	ImGui::Render();

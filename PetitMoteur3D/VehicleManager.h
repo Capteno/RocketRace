@@ -11,6 +11,8 @@ private:
     VehicleManager(const VehicleManager&) = delete;
     VehicleManager& operator=(const VehicleManager&) = delete;
 
+	Vehicle* pVehicle;
+
 public:
     static VehicleManager& GetInstance() {
         static VehicleManager instance;
@@ -19,4 +21,6 @@ public:
 
     void Init();
     void HandleInput();
+
+	Vehicle* GetVehicle() { return pVehicle; }
 };
