@@ -21,6 +21,7 @@ private:
     std::map<std::string, UIElement*> uiObjects;
     //std::unique_ptr<AfficheurSprite> mesh;
     std::unique_ptr<Gdiplus::Font> font;
+    std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
     int width;
     int height;
 
@@ -35,6 +36,9 @@ public:
     }
     void SetFont(std::unique_ptr<Gdiplus::Font> _font) {
         font = std::move(_font);
+    }
+    void AddFont(std::string id, std::unique_ptr<Gdiplus::Font> _font) {
+        fonts.insert(std::pair{ id, std::move(_font) });
     }
     void UpdateSize(int w, int h) {
         width = w;
