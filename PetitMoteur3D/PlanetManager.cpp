@@ -49,14 +49,14 @@ void PlanetManager::InitSphere() {
 	//==================Montagnes=======================
 	// Load le .obj 
 	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesImproved.obj", ".\\modeles\\" });
+	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" });
 
-	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesImproved.obj", ".\\modeles\\", STypeObject::eHardObject);
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pMontagnesPX != nullptr) {
 		// Load le .obj 
 		ChargeurOBJ chargeurMontagnes;
-		chargeurMontagnes.Chargement(ParametresChargement{ "montagnesImproved.obj", ".\\modeles\\" });
+		chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" });
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
 
@@ -126,20 +126,20 @@ void PlanetManager::InitBiomeA() {
 
 	// ============================================================================================================================================== MUR TEST ( NE RESTERA PAS )
 
-	// Création de l'objet physx
-	PxRigidStatic* pPhysXMurTest = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMurTest, xMur + 50.0f, yMur, zMur +50.0f, STypeObject::eHardObject);
+	//// Création de l'objet physx
+	//PxRigidStatic* pPhysXMurTest = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMurTest, xMur + 50.0f, yMur, zMur +50.0f, STypeObject::eHardObject);
 
-	if (pPhysXMurTest != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMurTest);
+	//if (pPhysXMurTest != nullptr) {
+	//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMurTest);
 
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
-		pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
+	//	// Création du mesh
+	//	std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
+	//	pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 
-		// Création du StaticMeshObject
-		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMurTest, SWhenRendSimul::eRendSimulBiomeA);
-		pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
-	}
+	//	// Création du StaticMeshObject
+	//	StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMurTest, SWhenRendSimul::eRendSimulBiomeA);
+	//	pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
+	//}
 }
 
 void PlanetManager::InitBiomeB() {

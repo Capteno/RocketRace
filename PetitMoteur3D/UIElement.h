@@ -20,5 +20,9 @@ public:
 	void Hide();
 	void Show();
 	bool IsPressed(float x, float y);
+
+	~UIElement() {
+		afficheurTexte.reset();
+	}
 };
 

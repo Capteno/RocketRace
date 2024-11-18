@@ -1,7 +1,8 @@
 #include "stdafx.h"
-#include "SpaceManager.h"
+
 #include "PlanetManager.h"
 #include "MoteurWindows.h"
+#include "SpaceManager.h"
 
 
 void SpaceManager::Init() {
@@ -16,9 +17,14 @@ void SpaceManager::InitSkybox() {
 	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap2.dds", MoteurWindows::GetInstance().GetDispositif())); // RENOMMER GetNewTextureCubeMap
 
 	// Création de l'objet DirectXMeshObject
-	DirectXMeshObject* pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), SWhenRendSimul::eAlwaysRendSimul);
+	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), SWhenRendSimul::eAlwaysRendSimul);
 }
 
 void SpaceManager::Cleanup() {
 	PlanetManager::GetInstance().Cleanup();
+	
+	if (pObjectSkybox) {
+		delete pObjectSkybox;
+		pObjectSkybox = nullptr;
+	}
 }

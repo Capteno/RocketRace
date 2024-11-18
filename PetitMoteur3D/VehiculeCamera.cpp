@@ -50,21 +50,30 @@ void VehiculeCamera::Update() {
 
 		// ==================== DirectX ====================
 		float xPos = -rigidDynamic->getGlobalPose().p.x, yPos = rigidDynamic->getGlobalPose().p.y, zPos = rigidDynamic->getGlobalPose().p.z;
+		float xDir = -rigidDynamic->getGlobalPose().q.getBasisVector2().x, yDir = rigidDynamic->getGlobalPose().q.getBasisVector2().y, zDir = rigidDynamic->getGlobalPose().q.getBasisVector2().z;
 
 		if (CameraManager::GetInstance().IsContactThirdCam()) {
 			xPos = -CameraManager::GetInstance().GetUpdatedThirdCamPose().x;
 			yPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().y;
 			zPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().z;
+
+			xDir = (-PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
+			yDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
+			zDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
 		}
 		else if (CameraManager::GetInstance().IsContactBackCam()) {
 			xPos = -CameraManager::GetInstance().GetUpdatedBackCamPose().x;
 			yPos = CameraManager::GetInstance().GetUpdatedBackCamPose().y;
 			zPos = CameraManager::GetInstance().GetUpdatedBackCamPose().z;
+		
+			xDir = (-PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
+			yDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
+			zDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
 		}
 
 		position = XMVectorSet(xPos, yPos, zPos, 1.0f);
 		up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
-		direction = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector2().x, rigidDynamic->getGlobalPose().q.getBasisVector2().y, rigidDynamic->getGlobalPose().q.getBasisVector2().z, 1.0f);
+		direction = XMVectorSet(xDir, yDir, zDir, 1.0f);
 
 		pMatView = XMMatrixLookAtLH(position, position + direction, up);
 		pMatViewProj = (pMatView) * (pMatProj);

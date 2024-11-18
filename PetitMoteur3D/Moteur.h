@@ -86,7 +86,7 @@ public:
 	bool Initialisations() {
 		InitialisationsSpecific();									// Initialisations propre à la plateforme
 
-		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
+		pDispositif = CreationDispositifSpecific(CDS_PLEIN_ECRAN);		// Initialisation du dispositif de rendu
 
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		
@@ -156,10 +156,10 @@ private:
 			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			UIManager::GetInstance().UpdateUI();
-			ImGuiManager::GetInstance().Draw();
+			// ImGuiManager::GetInstance().Draw();
 
 			if (!earlyPresent)
-				pDispositif->Present();
+				pDispositif->Present(); // Utile pendant les resize de fenêtre
 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
 			
@@ -197,13 +197,14 @@ public:
 
 private:
 	void Cleanup() {
+		//UIManager::GetInstance().Cleanup();
 		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
 		RenderManager::GetInstance().Cleanup();
 		CameraManager::GetInstance().Cleanup();
 		TextureManager::GetInstance().Cleanup();
 		ImGuiManager::GetInstance().Cleanup();
-		//VehicleManager::GetInstance().Cleanup();
+		
 		
 
 		if (pDispositif) { // Détruire le dispositif 

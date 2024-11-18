@@ -12,7 +12,15 @@ class UIManager : public DirectXMeshObject
 {
 private:
     UIManager() = default;
-    ~UIManager() = default;
+    ~UIManager() {
+        for (auto& ui : uiObjects) {
+            if (ui.second != nullptr) {
+                delete ui.second;
+                ui.second = nullptr;
+            }
+        }
+        uiObjects.clear();
+    }
 
     UIManager(const UIManager&) = delete;
     UIManager& operator=(const UIManager&) = delete;
@@ -54,5 +62,4 @@ public:
     void HandleInputs();
     void UpdateUI();
     void DetectClickOnButton(long x, long y, long z);
-
 };
