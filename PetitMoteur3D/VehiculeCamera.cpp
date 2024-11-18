@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "VehiculeCamera.h"
 #include "CameraManager.h"
+#include "VehicleManager.h"
 #include "GameObject/TypeObject.h"
 
 VehiculeCamera::VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
@@ -57,18 +58,18 @@ void VehiculeCamera::Update() {
 			yPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().y;
 			zPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().z;
 
-			xDir = (-PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
-			yDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
-			zDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
+			xDir = (-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
+			yDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
+			zDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
 		}
 		else if (CameraManager::GetInstance().IsContactBackCam()) {
 			xPos = -CameraManager::GetInstance().GetUpdatedBackCamPose().x;
 			yPos = CameraManager::GetInstance().GetUpdatedBackCamPose().y;
 			zPos = CameraManager::GetInstance().GetUpdatedBackCamPose().z;
 		
-			xDir = (-PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
-			yDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
-			zDir = (PhysXManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
+			xDir = (-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
+			yDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
+			zDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
 		}
 
 		position = XMVectorSet(xPos, yPos, zPos, 1.0f);

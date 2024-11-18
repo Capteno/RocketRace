@@ -147,22 +147,24 @@ namespace PM3D
 		// Faire le rendu de tous nos sprites
 		for (int i = 0; i < tabSprites.size(); ++i)
 		{
-			// Initialiser et sélectionner les « constantes » de l’effet
-			ShadersParams sp;
-			sp.matWVP = XMMatrixTranspose(tabSprites[i]->matPosDim);
-			pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr,
-				&sp, 0, 0);
-			pCB->SetConstantBuffer(pConstantBuffer);
-			// Activation de la texture
-			variableTexture->SetResource(tabSprites[i]->pTextureD3D);
-			pPasse->Apply(0, pImmediateContext);
-			// **** Rendu de l’objet
-			pImmediateContext->Draw(6, 0);
+			if (tabSprites[i].second) {//On regarde si le sprite doit être affiché
+				// Initialiser et sélectionner les « constantes » de l’effet
+				ShadersParams sp;
+				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim);
+				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr,
+					&sp, 0, 0);
+				pCB->SetConstantBuffer(pConstantBuffer);
+				// Activation de la texture
+				variableTexture->SetResource(tabSprites[i].first->pTextureD3D);
+				pPasse->Apply(0, pImmediateContext);
+				// **** Rendu de l’objet
+				pImmediateContext->Draw(6, 0);
+			}
 		}
 		pDispositif->DesactiverMelangeAlpha();
 	}
 
-	void AfficheurSprite::AjouterSprite(std::string NomTexture,
+	int AfficheurSprite::AjouterSprite(std::string NomTexture,
 		int _x, int _y,
 		int _dx, int _dy)
 	{
@@ -205,9 +207,11 @@ namespace PM3D
 		pSprite->matPosDim = XMMatrixScaling(facteurX, facteurY, 1.0f) *
 			XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
-		tabSprites.push_back(std::move(pSprite));
+		int n = tabSprites.size();
+		tabSprites.push_back(std::pair{ std::move(pSprite), true });
+		return n;
 	}
-	void AfficheurSprite::AjouterSpriteTexte(
+	int AfficheurSprite::AjouterSpriteTexte(
 		ID3D11ShaderResourceView* pTexture, int _x, int _y)
 	{
 		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();
@@ -234,7 +238,9 @@ namespace PM3D
 		pSprite->matPosDim = XMMatrixScaling(facteurX, facteurY, 1.0f) *
 			XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
-		tabSprites.push_back(std::move(pSprite));
+		int n = tabSprites.size();
+		tabSprites.push_back(std::pair{ std::move(pSprite), true });
+		return n;
 	}
 
 }

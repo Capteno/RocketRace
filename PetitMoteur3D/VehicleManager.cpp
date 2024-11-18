@@ -16,11 +16,11 @@ void VehicleManager::Init() {
 	pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 
 	// Création du Vehicle
-	Vehicle* pVehicle = new Vehicle(std::move(pCar));
+	pVehicle = new Vehicle(std::move(pCar));
 }
 
 void VehicleManager::HandleInput() {
-	Vehicle* pVehicle = PhysXManager::GetInstance().GetVehicle();
+	Vehicle* pVehicle = VehicleManager::GetInstance().GetVehicle();
 
 	if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
 		if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {

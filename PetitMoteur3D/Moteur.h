@@ -86,7 +86,7 @@ public:
 	bool Initialisations() {
 		InitialisationsSpecific();									// Initialisations propre à la plateforme
 
-		pDispositif = CreationDispositifSpecific(CDS_PLEIN_ECRAN);		// Initialisation du dispositif de rendu
+		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
 
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		
@@ -156,7 +156,7 @@ private:
 			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
 			UIManager::GetInstance().UpdateUI();
-			// ImGuiManager::GetInstance().Draw();
+			ImGuiManager::GetInstance().Draw();
 
 			if (!earlyPresent)
 				pDispositif->Present(); // Utile pendant les resize de fenêtre

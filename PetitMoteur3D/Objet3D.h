@@ -6,6 +6,7 @@
 #include <limits>
 #include <vector>
 #include <memory>
+#include <string>
 
 using namespace DirectX;
 namespace PM3D
@@ -95,6 +96,9 @@ namespace PM3D
 			UpdateMatWorld();
 		}
 
-		virtual void AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y){}
+		virtual int AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y) { return 0; }
+		virtual int AjouterSprite(std::string NomTexture, int _x, int _y, int _dx = 0, int _dy = 0) { return 0; }
+		virtual void Hide(int key) {}
+		virtual void Show(int key) {}
 	};
 } // namespace PM3D
