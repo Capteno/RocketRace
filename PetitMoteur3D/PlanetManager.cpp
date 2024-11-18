@@ -70,6 +70,28 @@ void PlanetManager::InitSphere() {
 }
 
 void PlanetManager::InitTunnelAB() {
+	//================== Mur test colision camera cook =======================
+	// Load le .obj 
+	ChargeurOBJ chargeurMur;
+	chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
+
+	PxRigidStatic* pMurPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "cubeTestCook.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMurPX != nullptr) {
+		// Load le .obj 
+		ChargeurOBJ chargeurMur;
+		chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
+
+		PhysXManager::GetInstance().GetScene()->addActor(*pMurPX);
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMurDX = std::make_unique<ObjetMesh>(chargeurMur, MoteurWindows::GetInstance().GetDispositif());
+		pMurDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		pTunnelAB = new StaticMeshObject(std::move(pMurDX), pMurPX, SWhenRendSimul::eAlwaysRendSimul);
+	}
+
 	////Create the PhysX rigid static object with mesh geometry
 	//PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_TUNNEL, "tunnel.obj", ".\\modeles\\", STypeObject::eHardObject);
 
