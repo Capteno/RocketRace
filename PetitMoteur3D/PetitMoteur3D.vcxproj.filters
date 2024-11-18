@@ -295,7 +295,7 @@
       <Filter>Fichiers sources\PhysX</Filter>
     </ClCompile>
     <ClCompile Include="SpaceManager.cpp">
-      <Filter>Fichiers sources</Filter>
+      <Filter>Fichiers sources\Planet</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -501,7 +501,7 @@
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
     <ClInclude Include="SpaceManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\Planet</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
