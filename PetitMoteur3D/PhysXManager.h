@@ -109,8 +109,9 @@ public:
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
     PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
-    PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, ChargeurOBJ chargeur, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
+    PxRigidStatic* CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
 
-    PxTriangleMesh* CookMeshToShape(PM3D::ChargeurOBJ chargeur);
+    PxTriangleMesh* CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath);
+    PxTriangleMesh* LoadCookedMesh(std::string& savePath);
 };

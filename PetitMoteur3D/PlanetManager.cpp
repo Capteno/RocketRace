@@ -22,8 +22,8 @@ void PlanetManager::InitCenterGravity() {
 		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Box>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, MoteurWindows::GetInstance().GetDispositif());
 
 		// Création du GameObject
-		DynamicMeshObject* pGravityCenterObject = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter, SWhenRendSimul::eAlwaysRendSimul);
-		pPlanet->SetGravityCenter(pGravityCenterObject);
+		pGravityCenter = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter, SWhenRendSimul::eAlwaysRendSimul);
+
 	}
 }
 
@@ -42,7 +42,7 @@ void PlanetManager::InitSphere() {
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		pPlanet->SetSphere(new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul));
+		pSphere = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul);
 	}
 
 
@@ -65,11 +65,33 @@ void PlanetManager::InitSphere() {
 		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		PlanetManager::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX, SWhenRendSimul::eAlwaysRendSimul));
+		pTunnelAB = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX, SWhenRendSimul::eAlwaysRendSimul);
 	}
 }
 
 void PlanetManager::InitTunnelAB() {
+	//================== Mur test colision camera cook =======================
+	// Load le .obj 
+	ChargeurOBJ chargeurMur;
+	chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
+
+	PxRigidStatic* pMurPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "cubeTestCook.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMurPX != nullptr) {
+		// Load le .obj 
+		ChargeurOBJ chargeurMur;
+		chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
+
+		PhysXManager::GetInstance().GetScene()->addActor(*pMurPX);
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMurDX = std::make_unique<ObjetMesh>(chargeurMur, MoteurWindows::GetInstance().GetDispositif());
+		pMurDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		pTunnelAB = new StaticMeshObject(std::move(pMurDX), pMurPX, SWhenRendSimul::eAlwaysRendSimul);
+	}
+
 	////Create the PhysX rigid static object with mesh geometry
 	//PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_TUNNEL, "tunnel.obj", ".\\modeles\\", STypeObject::eHardObject);
 
@@ -121,7 +143,7 @@ void PlanetManager::InitBiomeA() {
 
 		// Création du StaticMeshObject
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshMur), pPhysXMur, SWhenRendSimul::eRendSimulBiomeA);
-		pPlanet->GetBiomeWarm()->AddCollider(pObjectMur);
+		pBiomeWarm->AddCollider(pObjectMur);
 	}
 
 	// ============================================================================================================================================== MUR TEST ( NE RESTERA PAS )
@@ -158,8 +180,8 @@ void PlanetManager::ReloadObjects(bool isAtoB) {
 	RenderManager::GetInstance().GetMeshCurrentBiome().clear();				// On clear les meshs du biome actuel car on ne veut plus les rendre
 
 	const Biome* biomeToLoadObjects = ( isAtoB == true													// Est-ce que l'on passe du biome A au biome B ?
-										? pPlanet->GetBiomeCold()		// Oui alors on va charger les objets du biome B
-										: pPlanet->GetBiomeWarm());	// Non alors on va charger les objets du biome A
+										? pBiomeCold				// Oui alors on va charger les objets du biome B
+										: pBiomeWarm);				// Non alors on va charger les objets du biome A
 	
 	std::vector<PxRigidActor*> actorsToAdd = GetPhysXActorsTAdd(biomeToLoadObjects);	// On récupère les actors à ajouter à la scène PhysX
 

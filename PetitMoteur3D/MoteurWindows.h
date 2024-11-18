@@ -16,12 +16,12 @@ namespace PM3D
 		HWND GetHWND() {return hMainWnd; }
 		void Quit() { bBoucle = false; }
 		void ChangeFullScreen() {
-			pDispositif->GetSwapChain()->SetFullscreenState(!fullscreen, nullptr);
-			fullscreen = !fullscreen;
+			BOOL b;
+			pDispositif->GetSwapChain()->GetFullscreenState(&b, nullptr);
+			pDispositif->GetSwapChain()->SetFullscreenState(!b, nullptr);
 		}
 
 	private:
-		bool fullscreen=true;
 		bool InitAppInstance();
 		ATOM MyRegisterClass(HINSTANCE hInstance);
 		int Show();

@@ -15,6 +15,7 @@ void VehicleManager::Init() {
 	pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
 	pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 
+
 	// Création du Vehicle
 	pVehicle = new Vehicle(std::move(pCar));
 }

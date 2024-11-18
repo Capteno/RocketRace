@@ -153,17 +153,17 @@ void PhysXManager::AddStaticCurrentBiome(PhysXStaticObject* _staticObject) {
 }
 
 void PhysXManager::SimulateGravity() {
-	if (PlanetManager::GetInstance().GetPlanet()->GetGravityCenter() != nullptr) {
+	if (PlanetManager::GetInstance().GetGravityCenter() != nullptr) {
 
 		const int nbActors = pxScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC);
 		PxActor** buffer = new PxActor * [nbActors];
 
 		pxScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC, buffer, nbActors);
-		float massCenter = PlanetManager::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getMass();
+		float massCenter = PlanetManager::GetInstance().GetGravityCenter()->GetRigidDynamic()->getMass();
 		dynamicAlwaysSimulated.insert(dynamicAlwaysSimulated.end(), dynamicCurrentBiome.begin(), dynamicCurrentBiome.end());
 
 		for (auto& dynamicObject : dynamicAlwaysSimulated) {
-			PxVec3 vecOriginToObject = (PlanetManager::GetInstance().GetPlanet()->GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
+			PxVec3 vecOriginToObject = (PlanetManager::GetInstance().GetGravityCenter()->GetRigidDynamic()->getGlobalPose().p - dynamicObject->GetRigidDynamic()->getGlobalPose().p);
 			float distance = vecOriginToObject.magnitudeSquared();
 
 			if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
@@ -293,20 +293,44 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 	return pSphereRigidStatic;
 }
 
-PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, ChargeurOBJ chargeur, STypeObject::Enum typeObject) {
 
+PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+
+	// Define the path to the cached cooked mesh file
+	std::string savePath = filePath + fileName + ".bin";
+
+	PxTriangleMesh* triangleMesh = nullptr;
+
+	// Check if the cooked mesh file exists
+	std::ifstream file(savePath, std::ios::binary);
+	if (file.good()) {
+		// Load the cooked mesh
+		triangleMesh = LoadCookedMesh(savePath);
+	}
+	else {
+		// Cook and save the mesh
+		ChargeurOBJ chargeurMontagnes;
+		chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		triangleMesh = CookMeshToShape(chargeurMontagnes, savePath);
+		triangleMesh = LoadCookedMesh(savePath);
+	}
+
+	if (!triangleMesh) {
+		std::cerr << "Failed to create or load triangle mesh." << std::endl;
+		return nullptr;
+	}
+
+	// Create a static actor with the triangle mesh
 	PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
-
-	if (pRigidCookedDynamic != nullptr) {
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeur);
+	if (pRigidCookedDynamic) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // scaling
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
 		if (pShapeRigidCookedDynamic) {
-			PxFilterData rigidDynamicFilterData;
-			rigidDynamicFilterData.word0 = typeObject;
-			pShapeRigidCookedDynamic->setSimulationFilterData(rigidDynamicFilterData);
+			PxFilterData rigidStaticFilterData;
+			rigidStaticFilterData.word0 = typeObject;
+			pShapeRigidCookedDynamic->setSimulationFilterData(rigidStaticFilterData);
 			pRigidCookedDynamic->attachShape(*pShapeRigidCookedDynamic);
 			pShapeRigidCookedDynamic->release();
 		}
@@ -315,16 +339,35 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, Ch
 }
 
 PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+	// Define the path to the cached cooked mesh file
+	std::string savePath = filePath + fileName + ".bin";
 
-	// Load le .obj 
-	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false });
+	PxTriangleMesh* triangleMesh = nullptr;
 
+	// Check if the cooked mesh file exists
+	std::ifstream file(savePath, std::ios::binary);
+	if (file.good()) {
+		// Load the cooked mesh
+
+		triangleMesh = LoadCookedMesh(savePath);
+	}
+	else {
+		// Cook and save the mesh
+		ChargeurOBJ chargeurMontagnes;
+		chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		triangleMesh = CookMeshToShape(chargeurMontagnes, savePath);
+		triangleMesh = LoadCookedMesh(savePath);
+	}
+
+	if (!triangleMesh) {
+		std::cerr << "Failed to create or load triangle mesh." << std::endl;
+		return nullptr;
+	}
+
+	// Create a static actor with the triangle mesh
 	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-
-	if (pRigidCookedStatic != nullptr) {
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // Peut etre à mettre en argument ?
-		PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().CookMeshToShape(chargeurMontagnes);
+	if (pRigidCookedStatic) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // scaling
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
@@ -339,8 +382,8 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	return pRigidCookedStatic;
 }
 
-PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
-	// Préparer les sommets et les indices
+PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath) {
+	// Prepare vertices and indices
 	std::vector<PxVec3> vertices;
 	vertices.reserve(chargeur.GetNombreSommets());
 	for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
@@ -351,8 +394,7 @@ PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
 	const int* indices = static_cast<const int*>(chargeur.GetIndexData());
 	size_t indexCount = chargeur.GetNombreIndex();
 
-	// Décrire le mesh pour PhysX
-
+	// Describe the mesh
 	PxTriangleMeshDesc meshDesc;
 	meshDesc.points.count = static_cast<uint32_t>(vertices.size());
 	meshDesc.points.stride = sizeof(PxVec3);
@@ -365,19 +407,45 @@ PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur) {
 	PxTolerancesScale scaleCooking;
 	PxCookingParams params(scaleCooking);
 
-	PxDefaultMemoryOutputStream writeBuffer;
-	//PxTriangleMeshCookingResult::Enum result = PxTriangleMeshCookingResult::eSUCCESS;
-	bool status = PxCookTriangleMesh(params, meshDesc, writeBuffer);
-	if (!status)
-		return NULL;
+	// Cook the mesh and save it to a file
+	PxDefaultFileOutputStream outputStream(savePath.c_str());
+	if (!outputStream.isValid()) {
+		std::cerr << "Failed to open file for writing: " << savePath << std::endl;
+		return nullptr;
+	}
 
-	PxDefaultMemoryInputData readBuffer(writeBuffer.getData(), writeBuffer.getSize());
-	PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(readBuffer);
+	if (!PxCookTriangleMesh(params, meshDesc, outputStream)) {
+		std::cerr << "Failed to cook triangle mesh." << std::endl;
+		return nullptr;
+	}
 
-	if (!triangleMesh)
-	{
-		std::cerr << "Erreur lors de la création du triangle mesh." << std::endl;
-		return false;
+	// Optionally, load the mesh back into memory for immediate use
+	PxDefaultFileInputData inputStream(savePath.c_str());
+	if (!inputStream.isValid()) {
+		std::cerr << "Failed to open cooked mesh file for reading: " << savePath << std::endl;
+		return nullptr;
+	}
+
+	PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(inputStream);
+	if (!triangleMesh) {
+		std::cerr << "Failed to create triangle mesh from cooked file: " << savePath << std::endl;
+	}
+
+	return triangleMesh;
+}
+
+PxTriangleMesh* PhysXManager::LoadCookedMesh(std::string& savePath) {
+	PxDefaultFileInputData inputStream(savePath.c_str());
+	if (!inputStream.isValid()) {
+		std::cerr << "Failed to open file for reading: " << savePath << std::endl;
+		return nullptr;
+	}
+
+	PxTriangleMesh* triangleMesh = PhysXManager::GetInstance().GetPhysics()->createTriangleMesh(inputStream);
+
+	if (!triangleMesh) {
+		std::cerr << "Failed to load triangle mesh from file: " << savePath << std::endl;
+		return nullptr;
 	}
 
 	return triangleMesh;
