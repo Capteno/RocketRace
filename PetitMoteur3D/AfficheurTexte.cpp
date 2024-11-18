@@ -31,7 +31,7 @@ namespace PM3D
 		, pCharGraphics(nullptr)
 		, pBlackBrush(nullptr)
 	{
-
+		stringFormat = new Gdiplus::StringFormat(/*Gdiplus::StringFormatFlags::StringFormatFlagsDirectionRightToLeft*/);
 		// Créer le bitmap et un objet GRAPHICS (un dessinateur)
 		pCharBitmap = std::make_unique<Gdiplus::Bitmap>(TexWidth, TexHeight,
 			PixelFormat32bppARGB);
@@ -105,7 +105,7 @@ namespace PM3D
 		pCharGraphics->Clear(pBackgroundColor);
 		// Écrire le nouveau texte
 		pCharGraphics->DrawString(s.c_str(), static_cast<int>(s.size()), pFont,
-			Gdiplus::PointF(0.0f, 0.0f), pBlackBrush.get());
+			Gdiplus::RectF(0, 0, TexWidth, TexHeight), stringFormat, pBlackBrush.get());
 		// Transférer
 		Gdiplus::BitmapData bmData; 
 		pCharBitmap->LockBits(&Gdiplus::Rect(0, 0, TexWidth, TexHeight),
@@ -119,4 +119,22 @@ namespace PM3D
 	void AfficheurTexte::ChangeBrush(XMINT4 color) { pBlackBrush->SetColor(Gdiplus::Color(color.x, color.y, color.z, color.w)); }
 	void AfficheurTexte::ChangeBackground(XMINT4 color) { pBackgroundColor = Gdiplus::Color(color.x, color.y, color.z, color.w); }
 
+	void AfficheurTexte::AlignTop() {
+		stringFormat->SetLineAlignment(Gdiplus::StringAlignmentNear);
+	}
+	void AfficheurTexte::AlignBot() {
+		stringFormat->SetLineAlignment(Gdiplus::StringAlignmentFar);
+	}
+	void AfficheurTexte::AlignCenterLine() {
+		stringFormat->SetLineAlignment(Gdiplus::StringAlignmentCenter);
+	}
+	void AfficheurTexte::AlignCenterCol() {
+		stringFormat->SetAlignment(Gdiplus::StringAlignmentCenter);
+	}
+	void AfficheurTexte::AlignRight() {
+		stringFormat->SetAlignment(Gdiplus::StringAlignmentFar);
+	}
+	void AfficheurTexte::AlignLeft() {
+		stringFormat->SetAlignment(Gdiplus::StringAlignmentNear);
+	}
 }

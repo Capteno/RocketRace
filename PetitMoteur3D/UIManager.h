@@ -8,6 +8,8 @@
 #include "GameObject/DirectXMeshObject.h"
 #include "RenderManager.h"
 using namespace PM3D;
+enum AlignmentLine { TOP, BOT, CENTERLINE };
+enum AlignmentCol { LEFT, RIGHT, CENTERCOL };
 class UIManager : public DirectXMeshObject
 {
 private:
@@ -58,7 +60,7 @@ public:
 
 
     void Init();
-    void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::function<void()>& _f);
+    void AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, std::function<void()>& _f);
     void HandleInputs();
     void UpdateUI();
     void DetectClickOnButton(long x, long y, long z);

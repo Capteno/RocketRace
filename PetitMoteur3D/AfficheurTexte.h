@@ -22,6 +22,12 @@ namespace PM3D
 		void Ecrire(const std::wstring& s);
 		void ChangeBrush(XMINT4);
 		void ChangeBackground(XMINT4);
+		void AlignTop();
+		void AlignBot();
+		void AlignCenterLine();
+		void AlignCenterCol();
+		void AlignRight();
+		void AlignLeft();
 		ID3D11ShaderResourceView* GetTextureView() { return pTextureView; }
 		static void Init();
 		static void Close();
@@ -39,6 +45,7 @@ namespace PM3D
 		Gdiplus::Color pBackgroundColor;
 		// Variables statiques pour GDI+
 		static ULONG_PTR token;
+		Gdiplus::StringFormat* stringFormat;
 	};
 } // namespace PM3D
 
