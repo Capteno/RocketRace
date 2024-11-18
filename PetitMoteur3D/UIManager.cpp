@@ -20,6 +20,11 @@ std::function<void()> f_quit = []() {
 std::function<void()> f_fullscreen = []() {
 	MoteurWindows::GetInstance().ChangeFullScreen();
 	};
+std::function<void()> f_play = []() {
+	MoteurWindows::GetInstance().SetGameState(false);
+	Chronometer::GetInstance().Resume();
+	MoteurWindows::GetInstance().SkipTitleScreen();
+	};
 void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 
     auto pTexte = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), size.x, size.y,
@@ -80,13 +85,16 @@ void UIManager::Init() {
 	AfficheurTexte::Init();
 	SetMesh(std::move(pAfficheurSprite));
 	const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
-	const Gdiplus::FontFamily oFamily2(L"Arial", nullptr);
+	const Gdiplus::FontFamily oFamily2(L"Bauhaus 93", nullptr);
 	auto pPolice1 = std::make_unique<Gdiplus::Font>(&oFamily, 26.0f,
 		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 	AddFont("regular", std::move(pPolice1));
 	auto pPolice2 = std::make_unique<Gdiplus::Font>(&oFamily2, 40.0f,
 		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 	AddFont("big", std::move(pPolice2));
+	auto pPolice3 = std::make_unique<Gdiplus::Font>(&oFamily2, 60.0f,
+		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+	AddFont("verybig", std::move(pPolice3));
 	
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
@@ -119,8 +127,12 @@ void UIManager::Init() {
 	AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 170), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
-	HideUIObject("fullscreenButton");
+	HideUIObject("fullscreenButton"); 
 	AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
+	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/titleScreen.dds", f_void);
+	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 175), XMINT2(150, 100),
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
+	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
 }
 
 void UIManager::HandleInputs() {
@@ -138,6 +150,14 @@ void UIManager::HandleInputs() {
 }
 
 void UIManager::UpdateUI() {
+	if (MoteurWindows::GetInstance().IsTitleScreen()) {
+		ShowUIObject("titlescreen");
+		ShowUIObject("titlescreenButton");
+	}
+	else {
+		HideUIObject("titlescreen");
+		HideUIObject("titlescreenButton");
+	}
 	if (!MoteurWindows::GetInstance().IsGamePaused()) {
 		HideUIObject("pauseMenu");
 		HideUIObject("resumeButton");
