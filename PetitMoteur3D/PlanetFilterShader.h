@@ -40,7 +40,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 
 	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 
-	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().NeedRespawn(); }
+	if (isVehicle_RespawnColl) { MoteurWindows::GetInstance().SetGameState(ENDSCREEN);/*PhysXManager::GetInstance().NeedRespawn();*/ }
 
 	if (isVehicle_AtoBTrigg) { /* A REMPLIR*/ }	// True pour A->B
 	if (isVehicle_BtoATrigg) { /* A REMPLIR*/ } // False pour B->A

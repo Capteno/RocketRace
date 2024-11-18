@@ -142,6 +142,10 @@ void UIManager::Init() {
 	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 175), XMINT2(150, 100),
 		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
+	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/VictoryScreen.dds", f_void);
+	AddUIText("victoryscreenButton", XMINT2(width / 2 - 175, height / 2 + 175), XMINT2(350, 100),
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
+	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY AGAIN"));
 }
 
 void UIManager::HandleInputs() {
@@ -191,6 +195,11 @@ void UIManager::UpdateUI() {
 		else {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
+		break;
+	case ENDSCREEN:
+		ShowUIObject("victoryscreen");
+		ShowUIObject("victoryscreenButton");
+		break;
 	default:
 		break;
 	}
