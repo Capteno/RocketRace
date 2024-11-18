@@ -57,7 +57,9 @@ public:
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 
 	bool IsGamePaused() { return is_paused; }
+	bool IsTitleScreen() { return is_titleScreen; }
 	void SetGameState(bool _gameState) { is_paused = _gameState; }
+	void SkipTitleScreen() { is_titleScreen = false; }
 
 protected: 
 	int64_t TempsSuivant = 0;							//
@@ -73,7 +75,8 @@ protected:
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
-	bool is_paused = false;
+	bool is_titleScreen = true;
+	bool is_paused = true;
 	bool bBoucle = true;
 public:
 
