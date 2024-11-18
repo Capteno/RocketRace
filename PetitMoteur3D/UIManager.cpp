@@ -2,6 +2,8 @@
 #include "UIManager.h"
 #include "MoteurWindows.h"
 
+#include "UITexte.h"
+#include "UIImage.h"
 
 std::function<void()> f_void = []() {};
 std::function<void()> f_pause = [&]() {
@@ -13,7 +15,7 @@ std::function<void()> f_restart = [&]() {
 	PhysXManager::GetInstance().RespawnVehicle();
 	MoteurWindows::GetInstance().SetGameState(false); };
 
-void UIManager::AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
+void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 
     auto pTexte = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), size.x, size.y,
         fonts[fontId].get(), _brushColor, _backgroundColor); 
@@ -45,11 +47,19 @@ void UIManager::AddUIObject(std::string id, XMINT2 position, XMINT2 size, XMINT4
 	default:
 		break;
 	}
-    mesh->AjouterSpriteTexte(pTexte->GetTextureView(), position.x, position.y);
+    int key = mesh->AjouterSpriteTexte(pTexte->GetTextureView(), position.x, position.y);
 	
-    uiObjects.insert(std::pair{ id, new UIElement(std::move(pTexte), 
+    uiObjects.insert(std::pair{ id, new UITexte(std::move(pTexte), 
         XMFLOAT2(static_cast<float>(position.x)/width, static_cast<float>(position.y)/height), 
-        XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), _brushColor, _backgroundColor, _f) });
+        XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), _brushColor, _backgroundColor, key, _f) });
+}
+
+void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f) {
+	int key = mesh->AjouterSprite(texture, position.x, position.y, size.x, size.y);
+
+	uiObjects.insert(std::pair{ id, new UIImage(
+		XMFLOAT2(static_cast<float>(position.x) / width, static_cast<float>(position.y) / height),
+		XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), key, _f) });
 }
 
 void UIManager::Init() {
@@ -76,26 +86,26 @@ void UIManager::Init() {
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	UpdateSize(width, height);
-	AddUIObject("chrono", XMINT2(0, 100), XMINT2(300, 50),
+	AddUIText("chrono", XMINT2(0, 100), XMINT2(300, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
-	AddUIObject("speed", XMINT2(0, 50), XMINT2(300, 50),
+	AddUIText("speed", XMINT2(0, 50), XMINT2(300, 50),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
-	AddUIObject("pauseButton", XMINT2(width - 50, 50), XMINT2(50, 50),
+	/*AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
-	UpdateUIObject("pauseButton", std::wstring(L"||"));
-	AddUIObject("pauseMenu", XMINT2(width / 2 - 75, height / 2-25), XMINT2(150, 50),
+	UpdateUIText("pauseButton", std::wstring(L"||"));*/
+	AddUIText("pauseMenu", XMINT2(width / 2 - 75, height / 2-25), XMINT2(150, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
-	UpdateUIObject("pauseMenu", std::wstring(L"Pause"));
+	UpdateUIText("pauseMenu", std::wstring(L"Pause"));
 	HideUIObject("pauseMenu");
-	AddUIObject("resumeButton", XMINT2(width / 2 - 150, height / 2 + 50), XMINT2(100, 30),
+	AddUIText("resumeButton", XMINT2(width / 2 - 150, height / 2 + 50), XMINT2(100, 30),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
-	UpdateUIObject("resumeButton", std::wstring(L"Resume"));
+	UpdateUIText("resumeButton", std::wstring(L"Resume"));
 	HideUIObject("resumeButton");
-	AddUIObject("restartButton", XMINT2(width / 2 + 50, height / 2 + 50), XMINT2(100, 30),
+	AddUIText("restartButton", XMINT2(width / 2 + 50, height / 2 + 50), XMINT2(100, 30),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
-	UpdateUIObject("restartButton", std::wstring(L"Restart"));
+	UpdateUIText("restartButton", std::wstring(L"Restart"));
 	HideUIObject("restartButton");
-
+	AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
 }
 
 void UIManager::HandleInputs() {
@@ -123,8 +133,8 @@ void UIManager::UpdateUI() {
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
 	}
-	UpdateUIObject("speed",std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
-	UpdateUIObject("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
+	UpdateUIText("speed",std::to_wstring((int)abs(PhysXManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
+	UpdateUIText("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
 
 }
 
