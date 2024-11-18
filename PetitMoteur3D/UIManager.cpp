@@ -58,7 +58,7 @@ void UIManager::Init() {
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), f_pause);
 	UpdateUIObject("pauseButton", std::wstring(L"| |"));
 	AddUIObject("pauseMenu", XMINT2(width / 2 - 50, height / 2), XMINT2(100, 20),
-		XMINT4(255, 0, 0, 0), XMINT4(64, 0, 0, 0), f_void);
+		XMINT4(255, 0, 0, 0), XMINT4(64, 255, 255, 255), f_void);
 	UpdateUIObject("pauseMenu", std::wstring(L"Pause"));
 	HideUIObject("pauseMenu");
 	AddUIObject("resumeButton", XMINT2(width / 2 - 150, height / 2 + 50), XMINT2(100, 30),

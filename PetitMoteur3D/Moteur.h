@@ -86,7 +86,7 @@ public:
 	bool Initialisations() {
 		InitialisationsSpecific();									// Initialisations propre à la plateforme
 
-		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
+		pDispositif = CreationDispositifSpecific(CDS_PLEIN_ECRAN);		// Initialisation du dispositif de rendu
 
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		
