@@ -57,8 +57,8 @@ public:
         height = h;
     }
     void UpdateUIText(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
-    void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) mesh->Hide(uiObjects[id]->GetKey()); }
-    void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) mesh->Show(uiObjects[id]->GetKey()); }
+    void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
+    void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) mesh->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; }
 
 
     void Init();

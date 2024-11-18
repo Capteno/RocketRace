@@ -38,12 +38,6 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	if (isPlanet_GravityCenter || isVehicle_Camera) {
 		return PxFilterFlag::eKILL; }
 
-	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-	logFile << "Collisions detected : "
-		<< "filterData0.word0 = " << filterData0.word0 << " | "
-		<< "filterData1.word0 = " << filterData1.word0 << "\n";
-	logFile.close();
-
 	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 
 	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().NeedRespawn(); }
@@ -51,7 +45,14 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	if (isVehicle_AtoBTrigg) { /* A REMPLIR*/ }	// True pour A->B
 	if (isVehicle_BtoATrigg) { /* A REMPLIR*/ } // False pour B->A
 
-	if (isCamera_HardObject) { pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS; }
+	if (isCamera_HardObject) { 
+		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
+		std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+		logFile << "Collisions detected : "
+			<< "filterData0.word0 = " << filterData0.word0 << " | "
+			<< "filterData1.word0 = " << filterData1.word0 << "\n";
+		logFile.close();
+	}
 
 	return PxFilterFlag::eDEFAULT;
 }
