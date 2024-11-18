@@ -5,8 +5,14 @@
 #include "SpaceManager.h"
 
 
+// ==================================================================================================================================================== //
+// ================================================================== INITIALISATION ================================================================== //
+// ==================================================================================================================================================== //
+
+
 void SpaceManager::Init() {
 	InitSkybox();
+	pVehicle = VehicleManager::GetInstance().GetVehicle();
 	PlanetManager::GetInstance().InitAllObjects();
 }
 
@@ -19,6 +25,39 @@ void SpaceManager::InitSkybox() {
 	// Création de l'objet DirectXMeshObject
 	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), SWhenRendSimul::eAlwaysRendSimul);
 }
+
+
+// ==================================================================================================================================================== //
+// ====================================================================== RUNNING ===================================================================== //
+// ==================================================================================================================================================== //
+
+void SpaceManager::SimulateGravity() {
+	pVehicle->SimulateGravity();
+	PlanetManager::GetInstance().SimulateGravity();
+}
+
+void SpaceManager::Update() {
+	pVehicle->Update();
+	PlanetManager::GetInstance().Update();
+}
+
+void SpaceManager::Anime(float tempsEcoule) {
+	PlanetManager::GetInstance().Anime(tempsEcoule);
+}
+
+void SpaceManager::Draw() {
+	
+	pObjectSkybox->GetMesh()->Draw();
+	PlanetManager::GetInstance().Draw();
+	pVehicle->GetMesh()->Draw();
+}
+
+
+// ==================================================================================================================================================== //
+// ====================================================================== CLEANUP ===================================================================== //
+// ==================================================================================================================================================== //
+
+
 
 void SpaceManager::Cleanup() {
 	PlanetManager::GetInstance().Cleanup();

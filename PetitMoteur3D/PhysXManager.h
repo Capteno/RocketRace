@@ -41,21 +41,11 @@ private:
     inline static PxMaterial*               pxMaterial = NULL;
     inline static PxPvd*                    pxPvd = NULL;
 
-    std::vector<PhysXDynamicObject*>	    dynamicAlwaysSimulated;
-    std::vector<PhysXDynamicObject*>	    dynamicCurrentBiome;
-
-    std::vector<PhysXStaticObject*>	        staticAlwaysSimulated;
-    std::vector<PhysXStaticObject*>	        staticCurrentBiome;
-
-    std::vector<PxRigidActor*>              actorsToRemove;
-    std::vector<PxRigidActor*>              actorsToAdd;
-
     HandleContact* myCallback = new HandleContact();
 
 	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 
     bool needRespawn = false;
-    bool isChangingBiome = false;
 
 public:
     static PhysXManager& GetInstance() {
@@ -66,7 +56,6 @@ public:
     // Méthodes de gestion de la physique
     void InitPhysics(bool interactive);
     void StepPhysics(bool interactive);
-    void AnimeScene(float tempsEcoule);
     void CleanupPhysics(bool interactive);
 
     // Getters objets PhysX
@@ -79,31 +68,15 @@ public:
     PxMaterial*             GetMaterial()               { return pxMaterial; }
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
-    // Getters des GameObject PhysX
-    std::vector<PhysXDynamicObject*>&    GetDynamicAlwaysSimulated() { return dynamicAlwaysSimulated; }
-    std::vector<PhysXDynamicObject*>&    GetDynamicCurrentBiome()    { return dynamicCurrentBiome; }
-
-    std::vector<PhysXStaticObject*>&     GetStaticAlwaysSimulated()  { return staticAlwaysSimulated; } 
-    std::vector<PhysXStaticObject*>&     GetStaticCurrentBiome()     { return staticCurrentBiome; }
-
     // Getters & Setters a potentiellement changer de classe
     Vehicle* GetVehicle() { return pVehicle; }
     void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
-    void AddDynamicAlwaysSimulated(PhysXDynamicObject* _dynamicObject);
-    void AddStaticAlwaysSimulated(PhysXStaticObject*   _staticObject);
-
-    void AddDynamicCurrentBiome(PhysXDynamicObject* _dynamicObject);
-    void AddStaticCurrentBiome(PhysXStaticObject*   _staticObject);
-
-    void SimulateGravity();
     void RespawnVehicle();
-    void UpdateActors();
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
     
     void NeedRespawn();
-    void ChangingBiome(std::vector<PxRigidActor*> _actorsToRemove, std::vector<PxRigidActor*> _actorsToAdd);
 
     PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);

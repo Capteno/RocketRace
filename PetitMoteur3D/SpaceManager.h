@@ -9,7 +9,9 @@ private:
     SpaceManager(const SpaceManager&) = delete;
     SpaceManager& operator=(const SpaceManager&) = delete;
 
-	DirectXMeshObject* pObjectSkybox = nullptr;
+    DirectXMeshObject* pObjectSkybox = nullptr;
+
+	Vehicle* pVehicle = nullptr;
 
 public:
     static SpaceManager& GetInstance() {
@@ -20,6 +22,16 @@ public:
     void Init();
 
 	void InitSkybox();
+
+	void SimulateGravity();
+
+    void Update();
+
+	void Anime(float tempsEcoule);
+
+	void Draw();
+
+
 
 	void Cleanup();
 

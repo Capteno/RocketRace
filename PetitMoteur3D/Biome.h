@@ -22,12 +22,16 @@ public:
     const std::vector<StaticMeshObject*>&   GetColliders() const { return colliders; }
     const std::vector<DirectXMeshObject*>&  GetBackSets() const { return backSets; }
 
-    // Adders
-    void AddInvTrigger(PhysXStaticObject* _trigger);
-    void AddVisTrigger(StaticMeshObject* _trigger);
-    // void AddAnimal(Animal* animal);
-    void AddCollider(StaticMeshObject* _collider);
-    void AddBackSet(DirectXMeshObject* _backSet);
+	void InitBiomeCold();
+	void InitBiomeWarm();
+
+	void SimulateGravity();
+
+	void Update();
+
+	void Anime(float tempsEcoule);
+
+	void Draw();
 
 	void Cleanup() {
 		for (auto& trigger : invTriggers) {
