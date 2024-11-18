@@ -75,7 +75,7 @@ void PlanetManager::InitTunnelAB() {
 	ChargeurOBJ chargeurMur;
 	chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
 
-	PxRigidStatic* pMurPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "cubeTestCook.obj", ".\\modeles\\", STypeObject::eHardObject);
+	PxRigidStatic* pMurPX = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "cubeTestCook.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pMurPX != nullptr) {
 		// Load le .obj 

@@ -450,3 +450,112 @@ PxTriangleMesh* PhysXManager::LoadCookedMesh(std::string& savePath) {
 
 	return triangleMesh;
 }
+
+PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+		// Define the path to the cached cooked mesh file
+	std::string savePath = filePath + fileName + ".bin";
+
+	PxConvexMesh* convexMesh = nullptr;
+
+	// Check if the cooked mesh file exists
+	std::ifstream file(savePath, std::ios::binary);
+	if (file.good()) {
+		// Load the cooked mesh
+
+		convexMesh = LoadCookedHull(savePath);
+	}
+	else {
+		// Cook and save the mesh
+		ChargeurOBJ chargeur;
+		chargeur.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		convexMesh = CookHullToShape(chargeur, savePath);
+		convexMesh = LoadCookedHull(savePath);
+	}
+
+	if (!convexMesh) {
+		std::cerr << "Failed to create or load triangle mesh." << std::endl;
+		return nullptr;
+	}
+
+	// Create a static actor with the triangle mesh
+	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pRigidCookedStatic) {
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // scaling
+		PxConvexMeshGeometry geom(convexMesh, scaleObjPhysX);
+		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+
+		if (pShapeRigidCookedStatic) {
+			PxFilterData rigidStaticFilterData;
+			rigidStaticFilterData.word0 = typeObject;
+			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
+			pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
+			pShapeRigidCookedStatic->release();
+		}
+	}
+	return pRigidCookedStatic;
+
+}
+
+PxConvexMesh* PhysXManager::CookHullToShape(ChargeurOBJ chargeur, const std::string& savePath) {
+	// Prepare vertices
+	std::vector<PxVec3> vertices;
+	vertices.reserve(chargeur.GetNombreSommets());
+	for (size_t i = 0; i < chargeur.GetNombreSommets(); ++i) {
+		XMFLOAT3 pos = chargeur.GetPosition(i);
+		vertices.emplace_back(PxVec3(-pos.x, pos.y, pos.z));
+	}
+
+	// Describe the convex hull
+	PxConvexMeshDesc convexDesc;
+	convexDesc.points.count = static_cast<uint32_t>(vertices.size());
+	convexDesc.points.stride = sizeof(PxVec3);
+	convexDesc.points.data = vertices.data();
+	convexDesc.flags = PxConvexFlag::eCOMPUTE_CONVEX;
+
+	PxTolerancesScale scaleCooking;
+	PxCookingParams params(scaleCooking);
+	params.convexMeshCookingType = PxConvexMeshCookingType::eQUICKHULL; // Use QuickHull for performance
+
+	// Cook the convex hull and save it to a file
+	PxDefaultFileOutputStream outputStream(savePath.c_str());
+	if (!outputStream.isValid()) {
+		std::cerr << "Failed to open file for writing: " << savePath << std::endl;
+		return nullptr;
+	}
+
+	if (!PxCookConvexMesh(params, convexDesc, outputStream)) {
+		std::cerr << "Failed to cook convex hull." << std::endl;
+		return nullptr;
+	}
+
+	// Optionally, load the convex hull back into memory for immediate use
+	PxDefaultFileInputData inputStream(savePath.c_str());
+	if (!inputStream.isValid()) {
+		std::cerr << "Failed to open cooked convex hull file for reading: " << savePath << std::endl;
+		return nullptr;
+	}
+
+	PxConvexMesh* convexMesh = PhysXManager::GetInstance().GetPhysics()->createConvexMesh(inputStream);
+	if (!convexMesh) {
+		std::cerr << "Failed to create convex hull from cooked file: " << savePath << std::endl;
+	}
+
+	return convexMesh;
+}
+
+PxConvexMesh* PhysXManager::LoadCookedHull(std::string& savePath) {
+	PxDefaultFileInputData inputStream(savePath.c_str());
+	if (!inputStream.isValid()) {
+		std::cerr << "Failed to open file for reading: " << savePath << std::endl;
+		return nullptr;
+	}
+
+	PxConvexMesh* convexMesh = PhysXManager::GetInstance().GetPhysics()->createConvexMesh(inputStream);
+
+	if (!convexMesh) {
+		std::cerr << "Failed to load convex hull from file: " << savePath << std::endl;
+		return nullptr;
+	}
+
+	return convexMesh;
+}
