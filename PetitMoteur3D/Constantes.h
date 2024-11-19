@@ -97,18 +97,45 @@ constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
 const     PxQuat		INIT_ROT_VEHICLE =									//
 						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
-						PxVec3(INIT_X_POS_PLANET,							//
-						INIT_Y_POS_PLANET + RADIUS_PLANET,					// 
-						INIT_Z_POS_PLANET),									//
-						INIT_ROT_VEHICLE);									//
+						PxVec3(	INIT_X_POS_PLANET,							//
+								INIT_Y_POS_PLANET + RADIUS_PLANET,			// 
+								INIT_Z_POS_PLANET),							//
+								INIT_ROT_VEHICLE);							//
 																			//
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
 						PxVec3(	0.0f, 0.0f, RADIUS_PLANET));				//
-constexpr float			X_TUNNEL = 38.0f;									//
-constexpr float			Y_TUNNEL = 280.0f;									//
-constexpr float			Z_TUNNEL = 130.0f;									//
+constexpr float			X_TUNNEL			= 38.0f;						//
+constexpr float			Y_TUNNEL			= 280.0f;						//
+constexpr float			Z_TUNNEL			= 130.0f;						//
+																			//
+constexpr float			X_TRIGGER			= 30.0f;						//
+constexpr float			Y_TRIGGER			= 30.0f;						//
+constexpr float			Z_TRIGGER			= 0.1f;							//
+																			//
+constexpr float			X_POS_TRIGGER_AB	= 0.0f;							//
+constexpr float			Y_POS_TRIGGER_AB	= 175.0f;						//
+constexpr float			Z_POS_TRIGGER_AB	= 467.0f;						//
+																			//
+constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
+constexpr float			Y_POS_TRIGGER_BA	= -138.0f;						//
+constexpr float			Z_POS_TRIGGER_BA	= -480.0f;						//
+																			//
+const     PxQuat		ROT_TRIGGER			=								//
+						PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0));				//
+																			//
+const	  PxTransform	TRANSFORM_TRIGGER_AB(								//
+						PxVec3(	X_POS_TRIGGER_AB,							//
+								Y_POS_TRIGGER_AB,							// 
+								Z_POS_TRIGGER_AB),							//
+								ROT_TRIGGER);								//
+																			//
+const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
+						PxVec3(	X_POS_TRIGGER_BA,							//
+								Y_POS_TRIGGER_BA,							// 
+								Z_POS_TRIGGER_BA),							//
+								ROT_TRIGGER);								//
 																			//
 // ==================================================================== DIRECTX11 ===================================================================== //
 																			//

@@ -7,8 +7,9 @@
 
 // Constantes pour le mur ( à enlever plus tard)
 const PxTransform transformMur(PxVec3(0.0f, -515.0f, 0.0f));
-const PxTransform transformTriggAtoB(PxVec3(0.0f, 515.0f, -125.0f));
-const PxTransform transformTriggBtoA(PxVec3(0.0f, 515.0f, 125.0f));
+const PxTransform transformTriggAtoB(PxVec3(0.0f, 175.0f, 467.0f),	 PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0)));
+const PxTransform transformTriggBtoA(PxVec3(0.0f, -138.0f, -480.0f), PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0)));
+
 const float xMur = 100.0f;
 const float yMur = 50.0f;
 const float zMur = 0.1f;
@@ -17,15 +18,15 @@ void Biome::InitBiomeWarm() {
 
 	// ============================================================================================================================================== TRIGGER CHANGEMENT DE BIOME VERS BIOME CHAUD
 
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(transformTriggAtoB, xMur, yMur, zMur, STypeObject::eTriggerChangingBiome);
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
 	if (pPhysXtriggChangBiome != nullptr) {
 
-		// ========= A METTRE DANS UNE METHODE ========= //
+	//	// ========= A METTRE DANS UNE METHODE ========= //
 		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
 		PxShape* shape[1];
 		pPhysXtriggChangBiome->getShapes(shape, shapeCount);
-		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true /*false*/);
-		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false /*true*/);
+		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
 		// ============================================= //
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
@@ -39,15 +40,15 @@ void Biome::InitBiomeCold() {
 
 	// ============================================================================================================================================== TRIGGER CHANGEMENT DE BIOME VERS BIOME CHAUD
 
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(transformTriggBtoA, xMur, yMur, zMur, STypeObject::eTriggerChangingBiome);
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
 	if (pPhysXtriggChangBiome != nullptr) {
 
 		// ========= A METTRE DANS UNE METHODE ========= //
 		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
 		PxShape* shape[1];
 		pPhysXtriggChangBiome->getShapes(shape, shapeCount);
-		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true /*false*/);
-		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false /*true*/);
+		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
 		// ============================================= //
 
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
@@ -61,7 +62,6 @@ void Biome::InitBiomeCold() {
 	PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMur, xMur, yMur, zMur, STypeObject::eRespawnCollader);
 
 	if (pPhysXMur != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXMur);
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, MoteurWindows::GetInstance().GetDispositif());

@@ -32,21 +32,19 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera	 && filterData1.word0 == STypeObject::eHardObject) ||
 									(filterData1.word0 == STypeObject::eCamera   && filterData0.word0 == STypeObject::eHardObject);
 
-	bool isCamera_TriggChgBio =		(filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
-									(filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eTriggerChangingBiome);
+	if (PxFilterObjectIsTrigger(attributes0) || PxFilterObjectIsTrigger(attributes1)) {
+		pairFlags = PxPairFlag::eTRIGGER_DEFAULT | PxPairFlag::eNOTIFY_TOUCH_FOUND;
+		return PxFilterFlag::eDEFAULT;
+	}
 
-	if (isPlanet_GravityCenter || isVehicle_Camera || isCamera_TriggChgBio) {
+	if (isPlanet_GravityCenter || isVehicle_Camera) {
 		return PxFilterFlag::eKILL; }
-
-	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 
 	if (isVehicle_RespawnColl) {
 		MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
 		Chronometer::GetInstance().Pause();
-		if (isVehicle_RespawnColl) { PhysXManager::GetInstance().SetTrueBoolNeedRespawn(); }
+		//if (isVehicle_RespawnColl) { PhysXManager::GetInstance().SetTrueBoolNeedRespawn(); }
 	}
-
-	if (isVehicle_TriggChgBio) { PlanetManager::GetInstance().SetIsChangingBiome(true); }
 
 	if (isCamera_HardObject) { 
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
