@@ -237,9 +237,6 @@
     <ClCompile Include="Chronometer.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="Planet.cpp">
-      <Filter>Fichiers sources\Planet</Filter>
-    </ClCompile>
     <ClCompile Include="PlanetManager.cpp">
       <Filter>Fichiers sources\Planet</Filter>
     </ClCompile>
@@ -302,6 +299,9 @@
     </ClCompile>
     <ClCompile Include="UIImage.cpp">
       <Filter>Fichiers sources\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="VehicleMesh.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -440,9 +440,6 @@
     <ClInclude Include="Chronometer.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="Planet.h">
-      <Filter>Fichiers d%27en-tête\Planet</Filter>
-    </ClInclude>
     <ClInclude Include="PlanetManager.h">
       <Filter>Fichiers d%27en-tête\Planet</Filter>
     </ClInclude>
@@ -514,6 +511,9 @@
     </ClInclude>
     <ClInclude Include="UIImage.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="VehicleMesh.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

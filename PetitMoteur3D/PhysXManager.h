@@ -43,8 +43,6 @@ private:
 
     HandleContact* myCallback = new HandleContact();
 
-	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
-
     bool isNeededRespawn = false;
 
 public:
@@ -67,10 +65,6 @@ public:
     PxScene*                GetScene()                  { return pxScene; }
     PxMaterial*             GetMaterial()               { return pxMaterial; }
     PxPvd*                  GetPvd()                    { return pxPvd; }
-
-    // Getters & Setters a potentiellement changer de classe
-    Vehicle* GetVehicle() { return pVehicle; }
-    void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
     void SetTrueBoolNeedRespawn() { isNeededRespawn = true; }
 

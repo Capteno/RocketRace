@@ -11,8 +11,6 @@ private:
 
     DirectXMeshObject* pObjectSkybox = nullptr;
 
-	Vehicle* pVehicle = nullptr;
-
 public:
     static SpaceManager& GetInstance() {
         static SpaceManager instance;

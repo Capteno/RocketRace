@@ -12,7 +12,6 @@
 
 void SpaceManager::Init() {
 	InitSkybox();
-	pVehicle = VehicleManager::GetInstance().GetVehicle();
 	PlanetManager::GetInstance().InitAllObjects();
 }
 
@@ -31,12 +30,12 @@ void SpaceManager::InitSkybox() {
 // ==================================================================================================================================================== //
 
 void SpaceManager::SimulateGravity() {
-	pVehicle->SimulateGravity();
+	VehicleManager::GetInstance().GetVehicle()->SimulateGravity();
 	PlanetManager::GetInstance().SimulateGravity();
 }
 
 void SpaceManager::Update() {
-	pVehicle->Update();
+	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
 }
 
@@ -51,7 +50,7 @@ void SpaceManager::Anime(float tempsEcoule) {
 void SpaceManager::Draw() {
 	pObjectSkybox->GetMesh()->Draw();
 	PlanetManager::GetInstance().Draw();
-	pVehicle->GetMesh()->Draw();
+	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
 }
 
 // ==================================================================================================================================================== //

@@ -104,3 +104,10 @@ XMMATRIX VehicleManager::GetBackRightWheelRotation() {
 
 	return matRotation;
 }
+
+void VehicleManager::CleanUp() {
+	if (pVehicle != nullptr) {
+		delete pVehicle;
+		pVehicle = nullptr;
+	}
+}

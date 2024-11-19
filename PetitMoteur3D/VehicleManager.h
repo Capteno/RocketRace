@@ -28,4 +28,6 @@ public:
 	XMMATRIX VehicleManager::GetFrontRightWheelRotation();
 	XMMATRIX VehicleManager::GetBackLeftWheelRotation();
 	XMMATRIX VehicleManager::GetBackRightWheelRotation();
+
+    void CleanUp();
 };

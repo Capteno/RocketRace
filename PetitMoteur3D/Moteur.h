@@ -206,6 +206,7 @@ private:
 		//UIManager::GetInstance().Cleanup();
 		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
+		VehicleManager::GetInstance().CleanUp();
 		RenderManager::GetInstance().Cleanup();
 		CameraManager::GetInstance().Cleanup();
 		TextureManager::GetInstance().Cleanup();

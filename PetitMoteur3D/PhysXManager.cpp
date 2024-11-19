@@ -46,7 +46,7 @@ void PhysXManager::InitPhysics(bool interactive) {
 void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SpaceManager::GetInstance().SimulateGravity();
-	pVehicle->stepPhysics(1.0f / 60.0f);
+	VehicleManager::GetInstance().GetVehicle()->stepPhysics(1.0f / 60.0f);
 
 	if (isNeededRespawn) { RespawnVehicle(); }
 
@@ -55,11 +55,6 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 }
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
-
-	if (pVehicle != nullptr) {
-		delete pVehicle;
-		pVehicle = nullptr;
-	}
 
 	PxCloseVehicleExtension();
 
@@ -79,10 +74,10 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 }
 
 void PhysXManager::RespawnVehicle() {
-	pVehicle->GetVehiclePX()->destroy();
-	pVehicle->initVehicle();
-	pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear = 1; 	// On repart en vitesse 1
-	pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear = 1;
+	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->destroy();
+	VehicleManager::GetInstance().GetVehicle()->initVehicle();
+	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
+	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
 
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
