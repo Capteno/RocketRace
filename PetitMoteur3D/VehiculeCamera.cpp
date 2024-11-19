@@ -98,7 +98,7 @@ PxTransform VehiculeCamera::GetTransformCamera() {
 			break;
 
 		case THIRD_PERSON:
-			vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_THIRD, Z_DIFF_THIRD));
+			vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(X_DIFF_THIRD, Y_DIFF_THIRD, Z_DIFF_THIRD));
 			mat = PxMat33(b0, b1, b2);
 			rotationX = PxQuat(ORIENTATION_THIRD, PxVec3(-1.0f, 0.0f, 0.0f));
 			mat = mat * PxMat33(rotationX);

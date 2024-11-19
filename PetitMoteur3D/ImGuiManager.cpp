@@ -49,13 +49,35 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Linear Velocity : %.2f %.2f %.2f", velo.x, velo.y, velo.z);
 
-	for (int i = 0; i < pVehicle->GetRigidDynamic()->getNbShapes(); i++) {
+	
+
+
+	for (int i = 1; i < 5; i++) {
+		PxShape* shape;
+		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
+		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector0();
+		PxVec3 posWheel = shape->getLocalPose().p;
+		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
+		else {
+			ImGui::Text("WheelPos %i : %.2f %.2f %.2f", i, -posWheel.x, posWheel.y, posWheel.z);
+			ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
+		}
+	}
+
+	for (int i = 1; i < 3; i++) {
+		PxShape* shape;
+		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
+		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector1();
+		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
+		else ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
+	}
+
+	for (int i = 1; i < 3; i++) {
 		PxShape* shape;
 		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
 		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector2();
-		dirWheel = dirWheel.getNormalized();
-		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, dirWheel.x, dirWheel.y, dirWheel.z);
-		else ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, dirWheel.x, dirWheel.y, dirWheel.z);
+		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
+		else ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
 	}
 
 	// Fin de la fenêtre

@@ -2,6 +2,7 @@
 #include "VehicleManager.h"
 
 #include "MoteurWindows.h"
+#include "VehicleMesh.h"
 
 #include <memory>
 
@@ -11,10 +12,9 @@ void VehicleManager::Init() {
 	ChargeurOBJ chargeurCar;
 	chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
 
-	std::unique_ptr<ObjetMesh> pCar = std::make_unique<ObjetMesh>(chargeurCar, MoteurWindows::GetInstance().GetDispositif());
+	std::unique_ptr<VehicleMesh> pCar = std::make_unique<VehicleMesh>(chargeurCar, MoteurWindows::GetInstance().GetDispositif());
 	pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
 	pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
-
 
 	// Création du Vehicle
 	pVehicle = new Vehicle(std::move(pCar));
@@ -50,4 +50,57 @@ void VehicleManager::HandleInput() {
 			pVehicle->SetPressKeyRight(false);
 		}
 	}
+}
+
+
+XMMATRIX VehicleManager::GetFrontLeftWheelRotation() {
+	PxShape* shape;
+	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 2);
+
+	PxQuat wheelQuat = shape->getLocalPose().q;
+
+	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
+
+	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
+
+	return matRotation;
+}
+
+XMMATRIX VehicleManager::GetFrontRightWheelRotation() {
+	PxShape* shape;
+	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 1);
+
+	PxQuat wheelQuat = shape->getLocalPose().q;
+
+	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
+
+	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
+
+	return matRotation;
+}
+
+XMMATRIX VehicleManager::GetBackLeftWheelRotation() {
+	PxShape* shape;
+	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 4);
+
+	PxQuat wheelQuat = shape->getLocalPose().q;
+
+	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
+
+	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
+
+	return matRotation;
+}
+
+XMMATRIX VehicleManager::GetBackRightWheelRotation() {
+	PxShape* shape;
+	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 3);
+
+	PxQuat wheelQuat = shape->getLocalPose().q;
+
+	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
+
+	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
+
+	return matRotation;
 }

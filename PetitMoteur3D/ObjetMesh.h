@@ -11,6 +11,7 @@ namespace PM3D
 	class ObjetMesh : public Objet3D
 	{
 	public:
+		ObjetMesh() = default;
 		ObjetMesh(const IChargeur& chargeur, DispositifD3D11* pDispositif);
 		~ObjetMesh() override;
 
@@ -18,12 +19,12 @@ namespace PM3D
 		void InitEffet();
 		void Anime(float tempsEcoule);
 
-	private:
+	protected:
 		std::vector<int> SubsetIndex;
 		std::vector<int> SubsetMaterialIndex;
 
 
-		ObjetMesh();
+		
 		class CMaterial
 		{
 		public:
@@ -87,10 +88,5 @@ namespace PM3D
 		ID3DX11EffectTechnique* pTechnique;
 		ID3DX11EffectPass* pPasse;
 		ID3D11InputLayout* pVertexLayout;
-
-	private:
-		
-
-
 	};
 }

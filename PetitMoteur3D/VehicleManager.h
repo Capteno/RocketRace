@@ -23,4 +23,9 @@ public:
     void HandleInput();
 
 	Vehicle* GetVehicle() { return pVehicle; }
+
+	XMMATRIX VehicleManager::GetFrontLeftWheelRotation();
+	XMMATRIX VehicleManager::GetFrontRightWheelRotation();
+	XMMATRIX VehicleManager::GetBackLeftWheelRotation();
+	XMMATRIX VehicleManager::GetBackRightWheelRotation();
 };
