@@ -78,8 +78,8 @@ protected:
 	bool is_titleScreen = true;
 	bool is_paused = true;
 	bool bBoucle = true;
-public:
 
+public:
 
 // ==================================================================================================================================================== //
 // ================================================================== INITIALISATION ================================================================== //
@@ -99,7 +99,7 @@ public:
 		
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
 		Chronometer::GetInstance().Start();							// Démarrage du chronomètre	
-		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique	
+		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique pour débug
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
@@ -108,13 +108,10 @@ public:
 		return true;
 	}
 
-
 // ==================================================================================================================================================== //
 // ====================================================================== RUNNING ===================================================================== //
 // ==================================================================================================================================================== //
 
-
-public:
 	void Run() {
 		while (bBoucle) {
 			UpdateFrame();
@@ -122,7 +119,6 @@ public:
 	}
 
 protected:
-
 	void UpdateFrame(bool earlyPresent = true) {
 		RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
@@ -152,9 +148,10 @@ private:
 			UIManager::GetInstance().HandleInputs();
 
 			if (!is_paused) {
-				PhysXManager::GetInstance().StepPhysics(true); // On simule la physique
-				SpaceManager::GetInstance().Update(); // On met à jour la scène
-				SpaceManager::GetInstance().Anime(TempsEcoule); // On anime la scène
+				SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
+				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
+				SpaceManager::GetInstance().Update();				// On met à jour la scène
+				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 				CameraManager::GetInstance().ExtractFrustumPlanes(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj()); // update frustrum plane
 			}
 			UIManager::GetInstance().UpdateUI();
@@ -181,6 +178,7 @@ private:
 		EndRenderSceneSpecific();
 		return true;
 	}
+
 	bool UpdateInputs() {
 		InputManager::GetInstance()->StatutClavier();
 		InputManager::GetInstance()->SaisirEtatSouris();
@@ -196,6 +194,7 @@ private:
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //
 // ==================================================================================================================================================== //
+
 public:
 	virtual ~Moteur() {
 		Cleanup();
@@ -211,8 +210,6 @@ private:
 		TextureManager::GetInstance().Cleanup();
 		ImGuiManager::GetInstance().Cleanup();
 		
-		
-
 		if (pDispositif) { // Détruire le dispositif 
 			delete pDispositif;
 			pDispositif = nullptr;

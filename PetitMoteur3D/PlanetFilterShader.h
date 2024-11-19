@@ -26,24 +26,20 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_Camera		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eCamera) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eCamera);
 
-	bool isVehicle_AtoBTrigg	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggBiomeAtoB) ||
-									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggBiomeAtoB);
+	bool isVehicle_TriggChgBio	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
-	bool isVehicle_BtoATrigg	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggBiomeBtoA) ||
-									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggBiomeBtoA);
+	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera	 && filterData1.word0 == STypeObject::eHardObject) ||
+									(filterData1.word0 == STypeObject::eCamera   && filterData0.word0 == STypeObject::eHardObject);
 
-	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eHardObject) ||
-									(filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eHardObject);
+	bool isCamera_TriggChgBio =		(filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+									(filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
-	if (isPlanet_GravityCenter || isVehicle_Camera) {
+	if (isPlanet_GravityCenter || isVehicle_Camera || isCamera_TriggChgBio) {
 		return PxFilterFlag::eKILL; }
 
-	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
-
-	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().NeedRespawn(); }
-
-	if (isVehicle_AtoBTrigg) { /* A REMPLIR*/ }	// True pour A->B
-	if (isVehicle_BtoATrigg) { /* A REMPLIR*/ } // False pour B->A
+	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().SetTrueBoolNeedRespawn(); }
+	if (isVehicle_TriggChgBio) { PlanetManager::GetInstance().SetIsChangingBiome(true);}
 
 	if (isCamera_HardObject) { 
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
@@ -54,5 +50,6 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		logFile.close();
 	}
 
+	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 	return PxFilterFlag::eDEFAULT;
 }

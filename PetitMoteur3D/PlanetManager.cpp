@@ -30,8 +30,7 @@ void PlanetManager::InitCenterGravity() {
 		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Box>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, MoteurWindows::GetInstance().GetDispositif());
 
 		// Création du GameObject
-		pGravityCenter = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter, SWhenRendSimul::eAlwaysRendSimul);
-
+		pGravityCenter = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
 	}
 }
 
@@ -50,7 +49,7 @@ void PlanetManager::InitSphere() {
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		pSphere = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX, SWhenRendSimul::eAlwaysRendSimul);
+		pSphere = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
 	}
 
 
@@ -73,47 +72,21 @@ void PlanetManager::InitSphere() {
 		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		pTunnelAB = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX, SWhenRendSimul::eAlwaysRendSimul);
+		pTunnelAB = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX);
 	}
 }
 
 void PlanetManager::InitTunnelAB() {
-	//================== Mur test colision camera cook =======================
-	// Load le .obj 
-	ChargeurOBJ chargeurMur;
-	chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
-
-	PxRigidStatic* pMurPX = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "cubeTestCook.obj", ".\\modeles\\", STypeObject::eHardObject);
-
-	if (pMurPX != nullptr) {
-		// Load le .obj 
-		ChargeurOBJ chargeurMur;
-		chargeurMur.Chargement(ParametresChargement{ "cubeTestCook.obj", ".\\modeles\\" });
-
-		PhysXManager::GetInstance().GetScene()->addActor(*pMurPX);
-
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pMurDX = std::make_unique<ObjetMesh>(chargeurMur, MoteurWindows::GetInstance().GetDispositif());
-		pMurDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		pTunnelAB = new StaticMeshObject(std::move(pMurDX), pMurPX, SWhenRendSimul::eAlwaysRendSimul);
-	}
-
 	////Create the PhysX rigid static object with mesh geometry
 	//PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_TUNNEL, "tunnel.obj", ".\\modeles\\", STypeObject::eHardObject);
-
 	//if (pPhysXTunnel != nullptr) {
 	//	// Load le .obj du tunnel
 	//	ChargeurOBJ chargeurTunnel;
 	//	chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false });
-
 	//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
-
 	//	// Création du mesh
 	//	std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, MoteurWindows::GetInstance().GetDispositif());
 	//	pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
 	//	// Création du StaticMeshObject
 	//	MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
 	//}
@@ -123,25 +96,39 @@ void PlanetManager::InitTunnelBA() {
 
 }
 
-
-
 // ==================================================================================================================================================== //
 // ====================================================================== RUNNING ===================================================================== //
 // ==================================================================================================================================================== //
 
 void PlanetManager::SimulateGravity() {
-	pBiomeWarm->SimulateGravity();
-	pBiomeCold->SimulateGravity();
+	pCurrentBiome->SimulateGravity();
+}
+
+void PlanetManager::UpdateCurrentBiome() {
+	Biome* temp = pCurrentBiome;
+	pCurrentBiome = pOtherBiome;
+	pOtherBiome = temp;
+}
+
+void PlanetManager::UpdateActorsPhysX() {
+	if (isChangingBiome) { // On est en train de changer de biome
+		UpdateCurrentBiome();
+		pOtherBiome->RemoveAllActorsFromPhysXScene();
+		pCurrentBiome->AddDynamicsActorsToPhysXScene();
+		pCurrentBiome->AddStaticActorsToPhysXScene();
+		SetIsChangingBiome(false);
+	}
+	else {
+		pCurrentBiome->UpdateStaticActorsFromPhysXScene();
+	}
 }
 
 void PlanetManager::Update() {
-	pBiomeWarm->Update();
-	pBiomeCold->Update();
+	pCurrentBiome->Update();
 }
 
 void PlanetManager::Anime(float tempsEcoule) {
-	pBiomeWarm->Anime(tempsEcoule);
-	pBiomeCold->Anime(tempsEcoule);
+	pCurrentBiome->Anime(tempsEcoule);
 }
 
 void PlanetManager::Draw() {
@@ -152,10 +139,8 @@ void PlanetManager::Draw() {
 
 	pGravityCenter->GetMesh()->Draw();
 
-	pBiomeWarm->Draw();
-	pBiomeCold->Draw();
+	pCurrentBiome->Draw();
 }
-
 
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //

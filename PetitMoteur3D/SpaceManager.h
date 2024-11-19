@@ -27,6 +27,8 @@ public:
 
     void Update();
 
+    void UpdateActorsPhysX();
+
 	void Anime(float tempsEcoule);
 
 	void Draw();
@@ -34,5 +36,4 @@ public:
 
 
 	void Cleanup();
-
 };

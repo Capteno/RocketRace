@@ -47,7 +47,8 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SpaceManager::GetInstance().SimulateGravity();
 	pVehicle->stepPhysics(1.0f / 60.0f);
-	if (needRespawn) { RespawnVehicle(); }
+
+	if (isNeededRespawn) { RespawnVehicle(); }
 
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
@@ -86,7 +87,23 @@ void PhysXManager::RespawnVehicle() {
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
 
-	needRespawn = false;
+	isNeededRespawn = false;
+}
+
+bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
+	PxVec3 vehiculePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
+	PxBounds3 bounds = actor->getWorldBounds(); // On récupère la bounding box de l'actor
+
+	PxVec3 closestPoint( // On cherche le point le plus proche de la bounding box à partir de la sphère
+		PxClamp(vehiculePosition.x, bounds.minimum.x, bounds.maximum.x),
+		PxClamp(vehiculePosition.y, bounds.minimum.y, bounds.maximum.y),
+		PxClamp(vehiculePosition.z, bounds.minimum.z, bounds.maximum.z)
+	);
+
+	float distanceSquared = (vehiculePosition - closestPoint).magnitudeSquared();
+
+	if (distanceSquared <= (Z_DIFF_THIRD - 3) * (Z_DIFF_THIRD - 3)) { return true; }
+	return false;
 }
 
 PxRigidActor* PhysXManager::GetCameraToRemove() {
@@ -105,10 +122,6 @@ PxRigidActor* PhysXManager::GetCameraToRemove() {
 		}
 	}
 	return nullptr;
-}
-
-void PhysXManager::NeedRespawn() {
-	needRespawn = true; 
 }
 
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
@@ -170,7 +183,6 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 	}
 	return pSphereRigidStatic;
 }
-
 
 PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
 

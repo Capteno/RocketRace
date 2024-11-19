@@ -11,7 +11,7 @@ public:
 	PhysXDynamicObject();
 	PhysXDynamicObject(const PhysXDynamicObject&) = default;
 	PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
-	PhysXDynamicObject(PxRigidBody* rigidDynamic, SWhenRendSimul::Enum whenRenderSimul);
+	PhysXDynamicObject(PxRigidBody* rigidDynamic);
 	virtual ~PhysXDynamicObject();
 
 	PxRigidBody* GetRigidDynamic() { return rigidDynamic; }

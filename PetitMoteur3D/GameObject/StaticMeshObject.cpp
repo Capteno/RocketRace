@@ -5,7 +5,7 @@
 
 StaticMeshObject::StaticMeshObject() { rigidStatic = nullptr; mesh = nullptr; }
 
-StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic, SWhenRendSimul::Enum whenRenderSimul) {
+StaticMeshObject::StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic) {
 
     rigidStatic = _rigidStatic;
     mesh = std::move(_mesh);

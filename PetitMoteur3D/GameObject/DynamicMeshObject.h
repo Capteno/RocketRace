@@ -10,7 +10,7 @@ public:
 	DynamicMeshObject();
 	DynamicMeshObject(const DynamicMeshObject&) = default;
 	DynamicMeshObject& operator=(const DynamicMeshObject&) = default;
-	DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic, SWhenRendSimul::Enum whenRenderSimul);
+	DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic);
 
 	void Update();
 

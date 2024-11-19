@@ -23,9 +23,8 @@ void SpaceManager::InitSkybox() {
 	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap2.dds", MoteurWindows::GetInstance().GetDispositif())); // RENOMMER GetNewTextureCubeMap
 
 	// Création de l'objet DirectXMeshObject
-	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox), SWhenRendSimul::eAlwaysRendSimul);
+	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
 }
-
 
 // ==================================================================================================================================================== //
 // ====================================================================== RUNNING ===================================================================== //
@@ -41,23 +40,23 @@ void SpaceManager::Update() {
 	PlanetManager::GetInstance().Update();
 }
 
+void SpaceManager::UpdateActorsPhysX() {
+	PlanetManager::GetInstance().UpdateActorsPhysX();
+}
+
 void SpaceManager::Anime(float tempsEcoule) {
 	PlanetManager::GetInstance().Anime(tempsEcoule);
 }
 
 void SpaceManager::Draw() {
-	
 	pObjectSkybox->GetMesh()->Draw();
 	PlanetManager::GetInstance().Draw();
 	pVehicle->GetMesh()->Draw();
 }
 
-
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //
 // ==================================================================================================================================================== //
-
-
 
 void SpaceManager::Cleanup() {
 	PlanetManager::GetInstance().Cleanup();

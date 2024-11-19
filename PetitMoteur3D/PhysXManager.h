@@ -45,7 +45,7 @@ private:
 
 	Vehicle* pVehicle; // --- A CHANGER DE CLASSE PEUT ETRE
 
-    bool needRespawn = false;
+    bool isNeededRespawn = false;
 
 public:
     static PhysXManager& GetInstance() {
@@ -72,11 +72,13 @@ public:
     Vehicle* GetVehicle() { return pVehicle; }
     void SetVehicleObject(Vehicle* _pVehicleObject) { pVehicle = _pVehicleObject; }
 
+    void SetTrueBoolNeedRespawn() { isNeededRespawn = true; }
+
     void RespawnVehicle();
 
+    bool isActorInAreaVehicule(PxRigidActor* actor);
+
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
-    
-    void NeedRespawn();
 
     PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);

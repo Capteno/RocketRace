@@ -12,6 +12,6 @@ PhysXDynamicObject::~PhysXDynamicObject() {
 	}
 }
 
-PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic, SWhenRendSimul::Enum whenRenderSimul) {
+PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic) {
 	rigidDynamic = _rigidDynamic;
 }

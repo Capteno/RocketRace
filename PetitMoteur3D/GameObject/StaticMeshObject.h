@@ -9,6 +9,6 @@ public:
 	StaticMeshObject();
 	StaticMeshObject(const StaticMeshObject&) = default;
 	StaticMeshObject& operator=(const StaticMeshObject&) = default;
-	StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic, SWhenRendSimul::Enum whenRenderSimul);
+	StaticMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidStatic* _rigidStatic);
 };
 

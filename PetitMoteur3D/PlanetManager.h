@@ -19,15 +19,16 @@ private:
     PlanetManager(const PlanetManager&) = delete;
     PlanetManager& operator=(const PlanetManager&) = delete;
 
-    //Planet* pPlanet = new Planet();
-
     StaticMeshObject* pTunnelAB = nullptr;
     StaticMeshObject* pTunnelBA = nullptr;
     StaticMeshObject* pSphere = nullptr;
     DynamicMeshObject* pGravityCenter = nullptr;
-    Biome* pBiomeWarm = new Biome(); // Biome A
-    Biome* pBiomeCold = new Biome(); // Biome B
+    Biome* pBiomeWarm = new Biome();    // Biome A
+    Biome* pBiomeCold = new Biome();    // Biome B
+    Biome* pCurrentBiome = pBiomeWarm;  // On commence dans le Biome A
+    Biome* pOtherBiome = pBiomeCold;    
 
+    bool isChangingBiome;
 
 public:
     static PlanetManager& GetInstance() {
@@ -43,6 +44,8 @@ public:
     Biome* GetBiomeWarm() { return pBiomeWarm; }
     Biome* GetBiomeCold() { return pBiomeCold; }
 
+    void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
+
     void InitAllObjects();
     void InitCenterGravity();
     void InitSphere();
@@ -52,6 +55,8 @@ public:
 
 	void SimulateGravity();
 
+    void UpdateCurrentBiome();
+    void UpdateActorsPhysX();
 	void Update();
 
     void Anime(float tempsEcoule);
@@ -65,6 +70,7 @@ public:
     std::vector<PxRigidActor*> GetPhysXActorsTAdd(const Biome* biomeToLoadObjects);
     void AddPhysXObjectToManager(const Biome* biomeToLoadObjects);
 
+
+
     void Cleanup();
 };
-

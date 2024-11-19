@@ -13,7 +13,7 @@ protected:
 
 public:
 	DirectXMeshObject() { mesh = nullptr; }
-	DirectXMeshObject(std::unique_ptr<Objet3D> _mesh, SWhenRendSimul::Enum whenRendSimul);
+	DirectXMeshObject(std::unique_ptr<Objet3D> _mesh);
 
 	Objet3D* GetMesh() { return mesh.get(); }
 	void SetMesh(std::unique_ptr<Objet3D> _mesh) { mesh = std::move(_mesh); }

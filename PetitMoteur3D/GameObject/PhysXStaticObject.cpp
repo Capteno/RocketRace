@@ -13,6 +13,6 @@ PhysXStaticObject::~PhysXStaticObject() {
 	}
 }
 
-PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic, SWhenRendSimul::Enum whenRenderSimul) {
+PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic) {
 	rigidStatic = _rigidStatic;
 }

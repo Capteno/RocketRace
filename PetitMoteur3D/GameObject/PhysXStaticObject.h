@@ -11,7 +11,7 @@ public:
 	PhysXStaticObject();
 	PhysXStaticObject(const PhysXStaticObject&) = default;
 	PhysXStaticObject& operator=(const PhysXStaticObject&) = default;
-	PhysXStaticObject(PxRigidStatic* _rigidStatic, SWhenRendSimul::Enum whenRenderSimul);
+	PhysXStaticObject(PxRigidStatic* _rigidStatic);
 	virtual ~PhysXStaticObject();
 
 	PxRigidStatic* GetRigidStatic() { return rigidStatic; }
