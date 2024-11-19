@@ -1,19 +1,30 @@
 ﻿#include "stdafx.h"
 #include "UIManager.h"
 #include "MoteurWindows.h"
-
+#include <iomanip>
+#include <sstream>
 #include "UITexte.h"
 #include "UIImage.h"
 
 std::function<void()> f_void = []() {};
 std::function<void()> f_pause = []() {
-	MoteurWindows::GetInstance().SetGameState(!MoteurWindows::GetInstance().IsGamePaused());
-	if (MoteurWindows::GetInstance().IsGamePaused()) Chronometer::GetInstance().Pause();
-	else Chronometer::GetInstance().Resume();	};
+	switch (MoteurWindows::GetInstance().GetGameState()) {
+	case GAME:
+		MoteurWindows::GetInstance().SetGameState(PAUSE);
+		Chronometer::GetInstance().Pause();
+		break;
+	case PAUSE:
+		MoteurWindows::GetInstance().SetGameState(GAME);
+		Chronometer::GetInstance().Resume();
+		break;
+	default:
+		break;
+	}
+	};
 std::function<void()> f_restart = []() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
 	PhysXManager::GetInstance().RespawnVehicle();
-	MoteurWindows::GetInstance().SetGameState(false); };
+	MoteurWindows::GetInstance().SetGameState(GAME); };
 std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();
 	};
@@ -21,9 +32,8 @@ std::function<void()> f_fullscreen = []() {
 	MoteurWindows::GetInstance().ChangeFullScreen();
 	};
 std::function<void()> f_play = []() {
-	MoteurWindows::GetInstance().SetGameState(false);
-	Chronometer::GetInstance().Resume();
-	MoteurWindows::GetInstance().SkipTitleScreen();
+	MoteurWindows::GetInstance().SetGameState(GAME);
+	Chronometer::GetInstance().Start();
 	};
 void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 
@@ -99,40 +109,42 @@ void UIManager::Init() {
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	UpdateSize(width, height);
-	AddUIText("chrono", XMINT2(0, 100), XMINT2(300, 50),
+	AddUIText("chrono", XMINT2(0, 100), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
-	AddUIText("speed", XMINT2(0, 50), XMINT2(300, 50),
+	AddUIText("speed", XMINT2(0, 50), XMINT2(400, 50),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
-	/*AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
+	AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
-	UpdateUIText("pauseButton", std::wstring(L"||"));*/
+	UpdateUIText("pauseButton", std::wstring(L"||"));
 	AddUIText("backgroundPause", XMINT2(0, height), XMINT2(width, height),
 		XMINT4(0, 255, 255, 255), XMINT4(64, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
-	HideUIObject("backgroundPause");
 	AddUIText("pauseMenu", XMINT2(width / 2 - 75, height / 2-100), XMINT2(150, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
 	UpdateUIText("pauseMenu", std::wstring(L"Pause"));
-	HideUIObject("pauseMenu");
 	AddUIText("resumeButton", XMINT2(width / 2 - 175, height / 2 + 50), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
 	UpdateUIText("resumeButton", std::wstring(L"Resume"));
-	HideUIObject("resumeButton");
 	AddUIText("restartButton", XMINT2(width / 2 + 25, height / 2 + 50), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("restartButton", std::wstring(L"Restart"));
-	HideUIObject("restartButton");
 	AddUIText("quitButton", XMINT2(width / 2 - 175, height / 2 + 170), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_quit);
 	UpdateUIText("quitButton", std::wstring(L"Quit Game"));
 	AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 170), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
-	HideUIObject("fullscreenButton"); 
-	AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
+	//AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
 	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/titleScreen.dds", f_void);
 	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 175), XMINT2(150, 100),
 		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
+	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/VictoryScreen.dds", f_void);
+	AddUIText("victoryscreenButton", XMINT2(width / 2 - 175, height / 2 + 175), XMINT2(350, 100),
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
+	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY AGAIN"));
+	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
+	UpdateUI();
 }
 
 void UIManager::HandleInputs() {
@@ -140,7 +152,7 @@ void UIManager::HandleInputs() {
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_ESCAPE)) {
 		f_pause();
 	}
-	if (InputManager::GetInstance()->ToucheRelachee(DIK_BACK) && MoteurWindows::GetInstance().IsGamePaused()) {
+	if (InputManager::GetInstance()->ToucheRelachee(DIK_BACK) && MoteurWindows::GetInstance().GetGameState()==PAUSE) {
 		f_restart();
 	}
 	if (InputManager::GetInstance()->is_leftbutton_released()) {
@@ -150,23 +162,30 @@ void UIManager::HandleInputs() {
 }
 
 void UIManager::UpdateUI() {
-	if (MoteurWindows::GetInstance().IsTitleScreen()) {
+	for (auto& pair : uiObjects) {
+		HideUIObject(pair.first);
+	}
+	std::stringstream stream;
+	stream << std::fixed << std::setprecision(3) << Chronometer::GetInstance().Elapsed();
+	std::string s = stream.str();
+	switch (MoteurWindows::GetInstance().GetGameState())
+	{
+	case TITLESCREEN:
 		ShowUIObject("titlescreen");
 		ShowUIObject("titlescreenButton");
-	}
-	else {
-		HideUIObject("titlescreen");
-		HideUIObject("titlescreenButton");
-	}
-	if (!MoteurWindows::GetInstance().IsGamePaused()) {
-		HideUIObject("pauseMenu");
-		HideUIObject("resumeButton");
-		HideUIObject("restartButton");
-		HideUIObject("quitButton");
-		HideUIObject("fullscreenButton");
-		HideUIObject("backgroundPause");
-	}
-	else {
+		break;
+	case GAME:
+		ShowUIObject("pauseButton");
+		ShowUIObject("speed");
+		ShowUIObject("chrono");
+		UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
+
+		UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+		break;
+	case PAUSE:
+		ShowUIObject("pauseButton");
+		ShowUIObject("speed");
+		ShowUIObject("chrono");
 		ShowUIObject("pauseMenu");
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
@@ -179,10 +198,17 @@ void UIManager::UpdateUI() {
 		else {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
+		break;
+	case ENDSCREEN:
+		ShowUIObject("victoryscreen");
+		ShowUIObject("victoryscreenButton");
+		ShowUIObject("victoryscreenTimer");
+		UpdateUIText("victoryscreenTimer", L"Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+		break;
+	default:
+		break;
 	}
-	UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
-	UpdateUIText("chrono", L"Elapsed Time : " + std::to_wstring((int)Chronometer::GetInstance().Elapsed()) + L" sec");
-
+	
 }
 
 void UIManager::DetectClickOnButton(long x, long y, long z) {

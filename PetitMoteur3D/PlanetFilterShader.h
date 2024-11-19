@@ -38,8 +38,15 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	if (isPlanet_GravityCenter || isVehicle_Camera || isCamera_TriggChgBio) {
 		return PxFilterFlag::eKILL; }
 
-	if (isVehicle_RespawnColl) { PhysXManager::GetInstance().SetTrueBoolNeedRespawn(); }
-	if (isVehicle_TriggChgBio) { PlanetManager::GetInstance().SetIsChangingBiome(true);}
+	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
+
+	if (isVehicle_RespawnColl) {
+		MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+		Chronometer::GetInstance().Pause();
+		if (isVehicle_RespawnColl) { PhysXManager::GetInstance().SetTrueBoolNeedRespawn(); }
+	}
+
+	if (isVehicle_TriggChgBio) { PlanetManager::GetInstance().SetIsChangingBiome(true); }
 
 	if (isCamera_HardObject) { 
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;

@@ -46,6 +46,7 @@
 
 namespace PM3D
 {
+	enum GameState { TITLESCREEN, GAME, PAUSE, ENDSCREEN };
 //
 //   TEMPLATE : Moteur
 //
@@ -56,10 +57,10 @@ public:
 	// Getters
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 
-	bool IsGamePaused() { return is_paused; }
-	bool IsTitleScreen() { return is_titleScreen; }
-	void SetGameState(bool _gameState) { is_paused = _gameState; }
-	void SkipTitleScreen() { is_titleScreen = false; }
+	GameState GetGameState() { return gameState; }
+	void SetGameState(GameState _gameState) { 
+		gameState = _gameState; 
+	}
 
 protected: 
 	int64_t TempsSuivant = 0;							//
@@ -75,8 +76,7 @@ protected:
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
-	bool is_titleScreen = true;
-	bool is_paused = true;
+	GameState gameState = TITLESCREEN;
 	bool bBoucle = true;
 
 public:
@@ -98,8 +98,9 @@ public:
 		CameraManager::GetInstance().Init();						// Initialisation de la caméra
 		
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
-		Chronometer::GetInstance().Start();							// Démarrage du chronomètre	
-		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique pour débug
+		//Deplacé dans l'uiManager pour que le chrono ne demarre pas au menu principal
+		//Chronometer::GetInstance().Start();						// Démarrage du chronomètre	
+		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique	
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
@@ -147,7 +148,7 @@ private:
 			VehicleManager::GetInstance().HandleInput();
 			UIManager::GetInstance().HandleInputs();
 
-			if (!is_paused) {
+			if (gameState == GAME) {
 				SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
 				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
