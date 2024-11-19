@@ -1,4 +1,5 @@
 .vs/
+PetitMoteur3D/imgui.ini
 
 PetitMoteur3D/x64/Debug/*
 !PetitMoteur3D/x64/Debug/*.dll
