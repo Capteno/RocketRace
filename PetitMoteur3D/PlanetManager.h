@@ -19,10 +19,9 @@ private:
     PlanetManager(const PlanetManager&) = delete;
     PlanetManager& operator=(const PlanetManager&) = delete;
 
-    StaticMeshObject* pTunnelAB = nullptr;
-    StaticMeshObject* pTunnelBA = nullptr;
+    StaticMeshObject* pMountains = nullptr;
     StaticMeshObject* pSphere = nullptr;
-    DynamicMeshObject* pGravityCenter = nullptr;
+
     Biome* pBiomeWarm = new Biome();    // Biome A
     Biome* pBiomeCold = new Biome();    // Biome B
     Biome* pCurrentBiome = pBiomeWarm;  // On commence dans le Biome A
@@ -37,21 +36,17 @@ public:
     }
 
 	// Getters
-    StaticMeshObject* GetTunnelAB() { return pTunnelAB; }
-    StaticMeshObject* GetTunnelBA() { return pTunnelBA; }
+    StaticMeshObject* GetMountains() { return pMountains; }
     StaticMeshObject* GetSphere() { return pSphere; }
-    DynamicMeshObject* GetGravityCenter() { return pGravityCenter; }
     Biome* GetBiomeWarm() { return pBiomeWarm; }
     Biome* GetBiomeCold() { return pBiomeCold; }
 
     void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
 
     void InitAllObjects();
-    void InitCenterGravity();
     void InitSphere();
 
-    void InitTunnelAB();
-    void InitTunnelBA();
+    void InitMountains();
 
 	void SimulateGravity();
 

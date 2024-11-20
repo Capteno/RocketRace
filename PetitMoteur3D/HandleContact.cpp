@@ -21,7 +21,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
         if(pair.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) { // On ne veut activer le trigger qu'une seule fois
 
-            bool isVehicle_TriggChgBio =    (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+            bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
                                             (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
             if (isVehicle_TriggChgBio) {

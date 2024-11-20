@@ -21,27 +21,7 @@ void Biome::InitBiomeWarm() {
 	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
 	if (pPhysXtriggChangBiome != nullptr) {
 
-	//	// ========= A METTRE DANS UNE METHODE ========= //
-		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
-		PxShape* shape[1];
-		pPhysXtriggChangBiome->getShapes(shape, shapeCount);
-		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
-		// ============================================= //
-
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
-		invTriggers.push_back(pObjectMur);
-	}
-}
-
-void Biome::InitBiomeCold() {
-
-	// ============================================================================================================================================== TRIGGER CHANGEMENT DE BIOME VERS BIOME CHAUD
-
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
-	if (pPhysXtriggChangBiome != nullptr) {
 
 		// ========= A METTRE DANS UNE METHODE ========= //
 		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
@@ -55,20 +35,28 @@ void Biome::InitBiomeCold() {
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
+}
 
-	// ============================================================================================================================================== MUR FIN DE COURSE ( NE RESTERA PAS )
+void Biome::InitBiomeCold() {
 
-	// Création de l'objet physx
-	PxRigidStatic* pPhysXMur = PhysXManager::GetInstance().CreateBoxRigidStatic(transformMur, xMur, yMur, zMur, STypeObject::eRespawnCollader);
+	// ============================================================================================================================================== TRIGGER CHANGEMENT DE BIOME VERS BIOME CHAUD
 
-	if (pPhysXMur != nullptr) {
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
+	if (pPhysXtriggChangBiome != nullptr) {
 
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur, yMur, zMur, MoteurWindows::GetInstance().GetDispositif());
-		pMeshMur->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		// Création du StaticMeshObject
-		colliders.push_back(new StaticMeshObject(std::move(pMeshMur), pPhysXMur));
+		// ========= A METTRE DANS UNE METHODE ========= //
+		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
+		PxShape* shape[1];
+		pPhysXtriggChangBiome->getShapes(shape, shapeCount);
+		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		// ============================================= //
+
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
+		invTriggers.push_back(pObjectMur);
 	}
 }
 
@@ -87,9 +75,9 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 	for (auto& actor : actors) {
 		if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
 			actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
-			actor != PlanetManager::GetInstance().GetTunnelAB()->GetRigidStatic()	&&	// Pas sur de lui
-			/*actor != PlanetManager::GetInstance().GetTunnelBA()->GetRigidStatic() &&*/	
-			actor != PhysXManager::GetInstance().GetCameraToRemove()				){	//	FAIRE UNE METHODE POUR AVOIR LE BOOLEEN
+			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&	
+			actor != PhysXManager::GetInstance().GetCameraToRemove()				&& 
+			actor != SpaceManager::GetInstance().GetStorm()->GetRigidDynamic())		{
 			pScene->removeActor(*actor);
 		}
 	}
@@ -114,34 +102,35 @@ void Biome::RemoveStaticActorsFromPhysXScene() {
 
 	for (auto& actor : actors) {
 		if (actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&
-			actor != PlanetManager::GetInstance().GetTunnelAB()->GetRigidStatic()	/*&&
-			actor != PlanetManager::GetInstance().GetTunnelBA()->GetRigidStatic()*/) {	//	FAIRE UNE METHODE POUR AVOIR LE BOOLEEN
+			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&
+			actor != SpaceManager::GetInstance().GetStorm()->GetRigidDynamic())		{
 			pScene->removeActor(*actor);
 		}
 	}
 }
 
 void Biome::AddStaticActorsToPhysXScene() {
-	for (auto& invTrigger : invTriggers) {
+	std::for_each(invTriggers.begin(), invTriggers.end(), [](auto& invTrigger) {
 		if (PhysXManager::GetInstance().isActorInAreaVehicule(invTrigger->GetRigidStatic())) {
 			PhysXManager::GetInstance().GetScene()->addActor(*invTrigger->GetRigidStatic());
 		}
-	}
+		});
 
-	for (auto& visTrigger : visTriggers) {
+	std::for_each(visTriggers.begin(), visTriggers.end(), [](auto& visTrigger) {
 		if (PhysXManager::GetInstance().isActorInAreaVehicule(visTrigger->GetRigidStatic())) {
 			PhysXManager::GetInstance().GetScene()->addActor(*visTrigger->GetRigidStatic());
 		}
-	}
+	});
 
-	for (auto& collider : colliders) {
+	std::for_each(colliders.begin(), colliders.end(), [](auto& collider) {
 		if (PhysXManager::GetInstance().isActorInAreaVehicule(collider->GetRigidStatic())) {
 			PhysXManager::GetInstance().GetScene()->addActor(*collider->GetRigidStatic());
 		}
-	}
+	});
 }
 
 void Biome::Update() {
+	// Update des animaux
 }
 
 void Biome::Anime(float tempsEcoule) {

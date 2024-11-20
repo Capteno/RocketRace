@@ -8,7 +8,7 @@ struct STypeObject
 		ePlanet = 1,
 		eVehicule = 2,
 		eCamera = 3,
-		eRespawnCollader = 4,
+		eStorm = 4,
 		eHardObject = 5,
 		eTriggerChangingBiome = 6
 	};

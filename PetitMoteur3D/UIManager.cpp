@@ -23,7 +23,8 @@ std::function<void()> f_pause = []() {
 	};
 std::function<void()> f_restart = []() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
-	PhysXManager::GetInstance().RespawnVehicle();
+	PhysXManager::GetInstance().RestartGame();
+	SpaceManager::GetInstance().RestartLevel();
 	MoteurWindows::GetInstance().SetGameState(GAME); };
 std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();

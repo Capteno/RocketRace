@@ -4,7 +4,6 @@
 #include "MoteurWindows.h"
 #include "SpaceManager.h"
 
-
 // ==================================================================================================================================================== //
 // ================================================================== INITIALISATION ================================================================== //
 // ==================================================================================================================================================== //
@@ -12,6 +11,7 @@
 
 void SpaceManager::Init() {
 	InitSkybox();
+	InitStorm();
 	PlanetManager::GetInstance().InitAllObjects();
 }
 
@@ -19,10 +19,25 @@ void SpaceManager::InitSkybox() {
 
 	// Création du mesh
 	auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, MoteurWindows::GetInstance().GetDispositif());
-	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap2.dds", MoteurWindows::GetInstance().GetDispositif())); // RENOMMER GetNewTextureCubeMap
+	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap2.dds", MoteurWindows::GetInstance().GetDispositif()));
 
 	// Création de l'objet DirectXMeshObject
 	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
+}
+
+void SpaceManager::InitStorm() {
+	PxRigidDynamic* pPhysXStorm = PhysXManager::GetInstance().CreateBoxRigidDynamic(INIT_TRANSFORM_STORM, SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, STypeObject::eStorm);
+	if (pPhysXStorm != nullptr) {
+
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);
+
+		// Création du mesh
+		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<Box>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, MoteurWindows::GetInstance().GetDispositif());
+		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
+
+		DynamicMeshObject* pObjectMur = new DynamicMeshObject(std::move(pMeshStorm), pPhysXStorm);
+		pStorm = pObjectMur;
+	}
 }
 
 // ==================================================================================================================================================== //
@@ -37,10 +52,58 @@ void SpaceManager::SimulateGravity() {
 void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
+	pStorm->Update();
+	MoveStorm();
 }
 
 void SpaceManager::UpdateActorsPhysX() {
 	PlanetManager::GetInstance().UpdateActorsPhysX();
+}
+
+void SpaceManager::MoveStorm() {
+	float angle = PxPi / 1800 * level/4;													// < === A AJUSTER PLUS TARD
+	PxQuat rotation(angle, PxVec3(1, 0, 0));
+
+	PxTransform currentTransform = pStorm->GetRigidDynamic()->getGlobalPose();
+	PxVec3 newPosition = rotation.rotate(currentTransform.p);
+	PxQuat newRotation = currentTransform.q * rotation;
+
+	pStorm->GetRigidDynamic()->setGlobalPose(PxTransform(newPosition, newRotation));
+
+	// Actualisation de la vitesse de rotation
+	if (isStormHemisphereTop) {
+		if (newPosition.y < 0) {
+			level++;
+			isStormHemisphereTop = false;
+		}
+	}
+	else {
+		if (newPosition.y > 0) {
+			level++;
+			isStormHemisphereTop = true;
+		}
+	}
+
+	// =============== NECESSAIRE CAR LE CONTACT DANS LE FILTER EST BUG ET TROUVÉ TROP LOIN =========================== //
+	PxVec3 posVehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
+	PxVec3 vecDirStorm = SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->getGlobalPose().p.getNormalized();
+
+	PxVec3 vecStormOnPlanet = vecDirStorm * RADIUS_PLANET;
+
+	if (SpaceManager::GetInstance().GetIsStormHemisphereTop()) {
+
+		if (posVehicule.z < vecStormOnPlanet.z) {
+			MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+			Chronometer::GetInstance().Pause();
+		}
+	}
+	else {
+
+		if (posVehicule.z > vecStormOnPlanet.z) {
+			MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+			Chronometer::GetInstance().Pause();
+		}
+	}
 }
 
 void SpaceManager::Anime(float tempsEcoule) {
@@ -49,6 +112,7 @@ void SpaceManager::Anime(float tempsEcoule) {
 
 void SpaceManager::Draw() {
 	pObjectSkybox->GetMesh()->Draw();
+	pStorm->GetMesh()->Draw();
 	PlanetManager::GetInstance().Draw();
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
 }
@@ -63,5 +127,9 @@ void SpaceManager::Cleanup() {
 	if (pObjectSkybox) {
 		delete pObjectSkybox;
 		pObjectSkybox = nullptr;
+	}
+	if (pStorm) {
+		delete pStorm;
+		pStorm = nullptr;
 	}
 }
