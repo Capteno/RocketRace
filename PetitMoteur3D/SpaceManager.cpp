@@ -32,7 +32,7 @@ void SpaceManager::InitStorm() {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);
 
 		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<Box>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, MoteurWindows::GetInstance().GetDispositif());
 		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 
 		DynamicMeshObject* pObjectMur = new DynamicMeshObject(std::move(pMeshStorm), pPhysXStorm);
@@ -61,7 +61,7 @@ void SpaceManager::UpdateActorsPhysX() {
 }
 
 void SpaceManager::MoveStorm() {
-	float angle = PxPi / 1800 * level/4;													// < === A AJUSTER PLUS TARD
+	float angle = PxPi / 1800 * level/3;													// < === A AJUSTER PLUS TARD
 	PxQuat rotation(angle, PxVec3(1, 0, 0));
 
 	PxTransform currentTransform = pStorm->GetRigidDynamic()->getGlobalPose();
@@ -71,17 +71,13 @@ void SpaceManager::MoveStorm() {
 	pStorm->GetRigidDynamic()->setGlobalPose(PxTransform(newPosition, newRotation));
 
 	// Actualisation de la vitesse de rotation
-	if (isStormHemisphereTop) {
-		if (newPosition.y < 0) {
-			level++;
-			isStormHemisphereTop = false;
-		}
+	if (isStormHemisphereTop && newPosition.y < 0) {
+		level++;
+		isStormHemisphereTop = false;
 	}
-	else {
-		if (newPosition.y > 0) {
-			level++;
-			isStormHemisphereTop = true;
-		}
+	else if(!isStormHemisphereTop && newPosition.y > 0){
+		level++;
+		isStormHemisphereTop = true;
 	}
 
 	// =============== NECESSAIRE CAR LE CONTACT DANS LE FILTER EST BUG ET TROUVÉ TROP LOIN =========================== //
@@ -90,15 +86,14 @@ void SpaceManager::MoveStorm() {
 
 	PxVec3 vecStormOnPlanet = vecDirStorm * RADIUS_PLANET;
 
-	if (SpaceManager::GetInstance().GetIsStormHemisphereTop()) {
-
+	if (isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) ) {
 		if (posVehicule.z < vecStormOnPlanet.z) {
 			MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
 			Chronometer::GetInstance().Pause();
 		}
 	}
-	else {
 
+	else if(!isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) ){
 		if (posVehicule.z > vecStormOnPlanet.z) {
 			MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
 			Chronometer::GetInstance().Pause();

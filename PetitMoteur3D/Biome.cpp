@@ -31,7 +31,7 @@ void Biome::InitBiomeWarm() {
 		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
 		// ============================================= //
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -54,7 +54,7 @@ void Biome::InitBiomeCold() {
 		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
 		// ============================================= //
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<Box>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}

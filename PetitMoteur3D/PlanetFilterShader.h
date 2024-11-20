@@ -28,6 +28,10 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		return PxFilterFlag::eDEFAULT;
 	}
 
+	if (isVehicle_Storm) {
+		return PxFilterFlag::eKILL;
+	}
+
 	//if (isVehicle_Storm) {
 	//	MoteurWindows::GetInstance().SetGameState(ENDSCREEN);				// = > Quand contact grosse distance entre véhicule et storm jsp pourquoi, j'ai cook un truc dans MoveStorm
 	//	Chronometer::GetInstance().Pause();

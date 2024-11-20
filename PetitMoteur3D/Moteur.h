@@ -2,7 +2,7 @@
 #include "Singleton.h"
 #include "Dispositif/Dispositif.h"
 
-#include "Box.h"
+#include "StormMesh.h"
 #include "Skybox.h"
 #include "Sphere.h"
 #include "Terrain.h"

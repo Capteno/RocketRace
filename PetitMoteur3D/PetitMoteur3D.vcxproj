@@ -127,8 +127,9 @@
     <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
     <ClCompile Include="Biome.cpp" />
-    <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="Box.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="StormMesh.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
     <ClCompile Include="HandleContact.cpp" />
@@ -220,8 +221,9 @@
     <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\SerializationCommon.h" />
     <ClInclude Include="Biome.h" />
-    <ClInclude Include="CameraManager.h" />
     <ClInclude Include="Box.h" />
+    <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="StormMesh.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Chronometer.h" />
     <ClInclude Include="HandleContact.h" />

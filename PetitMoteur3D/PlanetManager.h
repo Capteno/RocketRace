@@ -40,6 +40,7 @@ public:
     StaticMeshObject* GetSphere() { return pSphere; }
     Biome* GetBiomeWarm() { return pBiomeWarm; }
     Biome* GetBiomeCold() { return pBiomeCold; }
+    Biome* GetCurrentBiome() { return pCurrentBiome; }
 
     void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
 
