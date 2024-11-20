@@ -79,7 +79,7 @@ constexpr float ORIENTATION_BACK	= -0.15f * XM_PI / 2;					//
 																			//
 constexpr int			MASS_GRAVITY_CENTER = 50000;						//
 constexpr float			RADIUS_PLANET		= 500.0f;						//
-constexpr float			GRAVITY_VALUE		= 60.0f;						//
+constexpr float			GRAVITY_VALUE		= 90.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 constexpr float			INIT_X_POS_PLANET	= 0.0f;							//
 constexpr float			INIT_Y_POS_PLANET	= 0.0f;							//

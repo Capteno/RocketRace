@@ -10,6 +10,7 @@ struct STypeObject
 		eCamera = 3,
 		eStorm = 4,
 		eHardObject = 5,
-		eTriggerChangingBiome = 6
+		eTriggerChangingBiome = 6,
+		eTriggerBoost = 7
 	};
 };

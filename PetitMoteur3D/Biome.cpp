@@ -37,7 +37,29 @@ void Biome::InitBiomeWarm() {
 	}
 
 	// ============================ Lightning Bolt Boost
+	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, 502.0f, 0.0f), 1.5f, 1.0f, 0.5f, STypeObject::eTriggerBoost);
 
+	if (pBoostPX != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX);
+
+		const PxU32 shapeCount = pBoostPX->getNbShapes();
+		PxShape* shape[1];
+		pBoostPX->getShapes(shape, shapeCount);
+		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+
+		// Load le .obj 
+		ChargeurOBJ chargeurBoost;
+		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });	
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost, MoteurWindows::GetInstance().GetDispositif());
+		pBoostDX->UpdateMatScaling(XMMatrixScaling( 0.5f, 0.5f, 0.5f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
+		visTriggers.push_back(pBoost);
+	}
 
 
 }
@@ -186,3 +208,20 @@ void Biome::Cleanup() {
 	}
 	backSets.clear();
 }
+
+void Biome::RemoveInvTrigger(PxActor* object) {
+	//auto it = std::find(invTriggers.begin(), invTriggers.end(), object);
+	//if (it != invTriggers.end()) 
+	//	invTriggers.erase(it);
+}
+
+void Biome::RemoveVisTrigger(PxActor* object) {
+	auto it = std::find_if(visTriggers.begin(), visTriggers.end(), [object] (StaticMeshObject* visTrigger) {
+				return static_cast<PxActor*>(visTrigger->GetRigidStatic()) == object;
+				});
+
+	if (it != visTriggers.end())
+		visTriggers.erase(it);
+}
+
+//void RemoveAnimal() {}

@@ -5,6 +5,7 @@
 #include "PlanetManager.h"
 #include "InputManager.h"
 #include "MoteurWindows.h"
+#include "VehicleManager.h"
 
 void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs) {
 
@@ -24,8 +25,14 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
             bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
                                             (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
+            bool isVehicule_Boost = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
+
             if (isVehicle_TriggChgBio) {
                 PlanetManager::GetInstance().SetIsChangingBiome(true);
+            }
+            else if (isVehicule_Boost) {
+                HandleVehiculeBoostContact(pairs, indicePair);
             }
         }
     }
@@ -47,6 +54,7 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         if (isCamera_HardObject) {
             HandleCameraHardObjectContact(pairs, indicePair);
         }
+
     }
 }
 
@@ -90,5 +98,17 @@ void HandleContact::HandleCameraHardObjectContact(const PxContactPair* pairs, Px
 
     if (InputManager::GetInstance()->ToucheAppuyee(DIK_B)) {    // Si on passe en caméra première personne
         if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetStateContactThirdCam(false); }                   // Si le joueur est sur la 3ème personne cam
+    }
+}
+
+void HandleContact::HandleVehiculeBoostContact(const PxTriggerPair* pairs, PxU32 indicePair) {
+    const PxTriggerPair& cp = pairs[indicePair];
+    if (cp.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) { // On ne veut activer le trigger qu'une seule fois
+        PxActor* vechicleActor = pairs->triggerActor;
+        PxActor* boostActor = pairs->otherActor;
+        
+        VehicleManager::GetInstance().SetIsTakingBoost(true);
+       
+        //PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(boostActor);
     }
 }

@@ -41,4 +41,7 @@ public:
 	void Draw();
 
     void Cleanup();
+
+    void RemoveInvTrigger(PxActor* object);
+    void RemoveVisTrigger(PxActor* object);
 };

@@ -77,6 +77,8 @@ void PhysXManager::RestartGame() {
 
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
+
+	PlanetManager::GetInstance().RestartBiomes();
 }
 
 bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
@@ -133,6 +135,10 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float x
 	if (pBoxRigidStatic) {
 		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeBoxRigidStatic) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
+
 			PxFilterData boxRigidStaticFilterData;
 			boxRigidStaticFilterData.word0 = typeObject;
 			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
@@ -163,6 +169,10 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 	if (pSphereRigidStatic) {
 		PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeSphereRigidStatic) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			//wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
+
 			PxFilterData sphereRigidStaticFilterData;
 			sphereRigidStaticFilterData.word0 = typeObject;
 			pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
