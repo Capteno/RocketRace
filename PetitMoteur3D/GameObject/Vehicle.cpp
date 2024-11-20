@@ -18,7 +18,12 @@ Vehicle::Vehicle()
 {
 	gPhysics = PhysXManager::GetInstance().GetPhysics();
 	gScene = PhysXManager::GetInstance().GetScene();
+	
+	//PxMaterial* vehicleMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); //décommenter pour encore plus de rebond!
+	//vehicleMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+	//gMaterial = vehicleMaterial;
 	gMaterial = PhysXManager::GetInstance().GetMaterial();
+	
 	gFoundation = PhysXManager::GetInstance().GetFoundation();
 	
 }
@@ -28,7 +33,12 @@ Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 
 	gPhysics = PhysXManager::GetInstance().GetPhysics();
 	gScene = PhysXManager::GetInstance().GetScene();
+	
+	//PxMaterial* vehicleMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); //décommenter pour encore plus de rebond!
+	//vehicleMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+	//gMaterial = vehicleMaterial;
 	gMaterial = PhysXManager::GetInstance().GetMaterial();
+	
 	gFoundation = PhysXManager::GetInstance().GetFoundation();
 
 	initVehicle();
@@ -85,6 +95,7 @@ bool Vehicle::initVehicle()
 		//vehiculeFilterData.word1 = STypeObject::eHardObject;
 		PxShape* shape = NULL;
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
+
 		shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
 		shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 		shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);

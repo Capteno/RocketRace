@@ -251,10 +251,16 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
 		if (pShapeRigidCookedStatic) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+			
 			PxFilterData rigidStaticFilterData;
 			rigidStaticFilterData.word0 = typeObject;
 			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
 			pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
+
+
 			pShapeRigidCookedStatic->release();
 		}
 	}

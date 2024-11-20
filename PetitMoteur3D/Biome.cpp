@@ -35,6 +35,11 @@ void Biome::InitBiomeWarm() {
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
+
+	// ============================ Lightning Bolt Boost
+
+
+
 }
 
 void Biome::InitBiomeCold() {
