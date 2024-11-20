@@ -43,8 +43,6 @@ private:
 
     HandleContact* myCallback = new HandleContact();
 
-    bool isNeededRespawn = false;
-
 public:
     static PhysXManager& GetInstance() {
         static PhysXManager instance;
@@ -66,9 +64,7 @@ public:
     PxMaterial*             GetMaterial()               { return pxMaterial; }
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
-    void SetTrueBoolNeedRespawn() { isNeededRespawn = true; }
-
-    void RespawnVehicle();
+    void RestartGame();
 
     bool isActorInAreaVehicule(PxRigidActor* actor);
 

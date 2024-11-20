@@ -24,17 +24,13 @@ void DynamicMeshObject::Update() {
 }
 
 void DynamicMeshObject::SimulateGravity() {
-	if (PlanetManager::GetInstance().GetGravityCenter() != nullptr) {
-		PxRigidBody* gravityCenterBody = PlanetManager::GetInstance().GetGravityCenter()->GetRigidDynamic();
-		float massCenter = gravityCenterBody->getMass();
+	if (this != SpaceManager::GetInstance().GetStorm()) {	// On ne veut pas appliquer la gravité à la tempête
 
-		PxVec3 vecOriginToObject = (gravityCenterBody->getGlobalPose().p - rigidDynamic->getGlobalPose().p);
+		PxVec3 vecOriginToObject = (INIT_TRANSFORM_PLANET.p - rigidDynamic->getGlobalPose().p);
 		float distance = vecOriginToObject.magnitudeSquared();
 
-		if (distance > 0) { // On ne veut pas que al force s'applique au centre de gravité lui-même
-			float norm = massCenter * rigidDynamic->getMass() * GRAVITY_VALUE;
-			auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
-			rigidDynamic->addForce(gravityForce);
-		}
+		float norm = MASS_GRAVITY_CENTER * rigidDynamic->getMass() * GRAVITY_VALUE;
+		auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
+		rigidDynamic->addForce(gravityForce);
 	}
 }

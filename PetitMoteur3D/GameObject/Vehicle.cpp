@@ -82,7 +82,7 @@ bool Vehicle::initVehicle()
 	{
 		PxFilterData vehiculeFilterData;
 		vehiculeFilterData.word0 = STypeObject::eVehicule;
-		vehiculeFilterData.word1 = STypeObject::eHardObject;
+		//vehiculeFilterData.word1 = STypeObject::eHardObject;
 		PxShape* shape = NULL;
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
 		shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);

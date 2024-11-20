@@ -46,8 +46,6 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 	SpaceManager::GetInstance().SimulateGravity();
 	VehicleManager::GetInstance().GetVehicle()->stepPhysics(1.0f / 60.0f);
 
-	if (isNeededRespawn) { RespawnVehicle(); }
-
 	pxScene->simulate(1.0f / 60.0f); // 60 FPS
 	pxScene->fetchResults(true);
 }
@@ -75,10 +73,10 @@ void PhysXManager::RespawnVehicle() {
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
 
+	SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->setGlobalPose(INIT_TRANSFORM_STORM);
+
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
-
-	isNeededRespawn = false;
 }
 
 bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {

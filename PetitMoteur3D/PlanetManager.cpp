@@ -8,30 +8,11 @@
 // ==================================================================================================================================================== //
 
 void PlanetManager::InitAllObjects() {
-	InitCenterGravity();
 	InitSphere();
-
-	InitTunnelAB();
-	InitTunnelBA();
+	InitMountains();
 
 	pBiomeCold->InitBiomeCold();
 	pBiomeWarm->InitBiomeWarm();
-}
-
-void PlanetManager::InitCenterGravity() {
-	// Création de l'objet PhysX
-	PxRigidDynamic* pPhysXGravityCenter = PhysXManager::GetInstance().CreateBoxRigidDynamic(INIT_TRANSFORM_PLANET, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, STypeObject::eGravityCenter);
-
-	if (pPhysXGravityCenter != nullptr) {
-		pPhysXGravityCenter->setMass(MASS_GRAVITY_CENTER);
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXGravityCenter);
-
-		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshCentreGravite = std::make_unique<Box>(SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, SIZE_GRAVITY_CENTER, MoteurWindows::GetInstance().GetDispositif());
-
-		// Création du GameObject
-		pGravityCenter = new DynamicMeshObject(std::move(pMeshCentreGravite), pPhysXGravityCenter);
-	}
 }
 
 void PlanetManager::InitSphere() {
@@ -51,9 +32,9 @@ void PlanetManager::InitSphere() {
 		// Création du StaticMeshObject
 		pSphere = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
 	}
+}
 
-
-	//==================Montagnes=======================
+void PlanetManager::InitMountains() {
 	// Load le .obj 
 	ChargeurOBJ chargeurMontagnes;
 	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" });
@@ -72,28 +53,8 @@ void PlanetManager::InitSphere() {
 		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
-		pTunnelAB = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX);
+		pMountains = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX);
 	}
-}
-
-void PlanetManager::InitTunnelAB() {
-	////Create the PhysX rigid static object with mesh geometry
-	//PxRigidStatic* pPhysXTunnel = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_TUNNEL, "tunnel.obj", ".\\modeles\\", STypeObject::eHardObject);
-	//if (pPhysXTunnel != nullptr) {
-	//	// Load le .obj du tunnel
-	//	ChargeurOBJ chargeurTunnel;
-	//	chargeurTunnel.Chargement(ParametresChargement{ "tunnel.obj", ".\\modeles\\" , false, false });
-	//	PhysXManager::GetInstance().GetScene()->addActor(*pPhysXTunnel);
-	//	// Création du mesh
-	//	std::unique_ptr<ObjetMesh> pTunnelDX = std::make_unique<ObjetMesh>(chargeurTunnel, MoteurWindows::GetInstance().GetDispositif());
-	//	pTunnelDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-	//	// Création du StaticMeshObject
-	//	MoteurWindows::GetInstance().GetPlanet()->SetTunnelAB(new StaticMeshObject(std::move(pTunnelDX), pPhysXTunnel, SWhenRendSimul::eAlwaysRendSimul));
-	//}
-}
-
-void PlanetManager::InitTunnelBA() {
-
 }
 
 // ==================================================================================================================================================== //
@@ -132,12 +93,9 @@ void PlanetManager::Anime(float tempsEcoule) {
 }
 
 void PlanetManager::Draw() {
-	pTunnelAB->GetMesh()->Draw();
-	//pTunnelBA->GetMesh()->Draw();
+	pMountains->GetMesh()->Draw();
 
 	pSphere->GetMesh()->Draw();
-
-	pGravityCenter->GetMesh()->Draw();
 
 	pCurrentBiome->Draw();
 }
@@ -147,21 +105,13 @@ void PlanetManager::Draw() {
 // ==================================================================================================================================================== //
 
 void PlanetManager::Cleanup() {
-	if (pTunnelAB) {
-		delete pTunnelAB;
-		pTunnelAB = nullptr;
-	}
-	if (pTunnelBA) {
-		delete pTunnelBA;
-		pTunnelBA = nullptr;
+	if (pMountains) {
+		delete pMountains;
+		pMountains = nullptr;
 	}
 	if (pSphere) {
 		delete pSphere;
 		pSphere = nullptr;
-	}
-	if (pGravityCenter) {
-		delete pGravityCenter;
-		pGravityCenter = nullptr;
 	}
 	if (pBiomeWarm) {
 		pBiomeWarm->Cleanup();

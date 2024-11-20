@@ -132,7 +132,7 @@
     <ClCompile Include="Camera.cpp">
       <Filter>Fichiers sources\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="Box.cpp">
+    <ClCompile Include="StormMesh.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
     <ClCompile Include="Sommet.cpp">
@@ -303,6 +303,9 @@
     <ClCompile Include="VehicleMesh.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
+    <ClCompile Include="Box.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -314,7 +317,7 @@
     <ClInclude Include="Camera.h">
       <Filter>Fichiers d%27en-tête\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Box.h">
+    <ClInclude Include="StormMesh.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Objet3D.h">
@@ -513,6 +516,9 @@
       <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
     <ClInclude Include="VehicleMesh.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Box.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
   </ItemGroup>

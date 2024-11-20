@@ -15,7 +15,7 @@ constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
 // ================================ GLOBAL ================================ //
 																			//
 constexpr float PLAN_RAPPROCHE	= 0.1;										//
-constexpr float PLAN_ELOIGNE	= 2000.0; // A changer						//
+constexpr float PLAN_ELOIGNE	= 20000.0; // A changer						//
 constexpr float RATIO_WIDTH		= 20.0f;									//
 constexpr float RATIO_HEIGHT	= 20.0f;									//
 constexpr float SPEED			= 0.25f;									//
@@ -89,17 +89,34 @@ const	  PxTransform	INIT_TRANSFORM_PLANET(								//
 								INIT_Y_POS_PLANET,							//
 								INIT_Z_POS_PLANET));						//
 																			//
+// ================================= STORM ================================ //
+																			//
+constexpr float			SIZE_X_STORM = RADIUS_PLANET + 100.0f;				//
+constexpr float			SIZE_Y_STORM = 0.1f;								//
+constexpr float			SIZE_Z_STORM = RADIUS_PLANET/2 + 100.0f;			//
+																			//
+constexpr float			INIT_X_POS_STORM = 0.0f;							//
+constexpr float			INIT_Y_POS_STORM = 0.0f;							//
+constexpr float			INIT_Z_POS_STORM = -SIZE_Z_STORM;					//
+const     PxQuat		INIT_ROT_STORM =									//
+						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//
+const	  PxTransform	INIT_TRANSFORM_STORM(								//
+						PxVec3(	INIT_X_POS_STORM,							//
+								INIT_Y_POS_STORM,							//
+								INIT_Z_POS_STORM),							//
+								INIT_ROT_STORM);							//
+																			//
 // =============================== VEHICULE =============================== //
 																			//
 constexpr float			SIZE_X_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Y_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
 const     PxQuat		INIT_ROT_VEHICLE =									//
-						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//
+						PxQuat(-45 * PxPi / 2, PxVec3(1, 0, 0));			//	A AJUSTER
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
-						PxVec3(	INIT_X_POS_PLANET,							//
-								INIT_Y_POS_PLANET + RADIUS_PLANET,			// 
-								INIT_Z_POS_PLANET),							//
+						PxVec3(	0.0f,										//
+								200.0f,										// 
+								-458.3f),									//
 								INIT_ROT_VEHICLE);							//
 																			//
 // ================================ TUNNEL ================================	// 
@@ -115,12 +132,12 @@ constexpr float			Y_TRIGGER			= 30.0f;						//
 constexpr float			Z_TRIGGER			= 0.1f;							//
 																			//
 constexpr float			X_POS_TRIGGER_AB	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_AB	= 175.0f;						//
-constexpr float			Z_POS_TRIGGER_AB	= 467.0f;						//
+constexpr float			Y_POS_TRIGGER_AB	= 15.0f;						//
+constexpr float			Z_POS_TRIGGER_AB	= 500.0f;						//
 																			//
 constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_BA	= -138.0f;						//
-constexpr float			Z_POS_TRIGGER_BA	= -480.0f;						//
+constexpr float			Y_POS_TRIGGER_BA	= -15.0f;						//
+constexpr float			Z_POS_TRIGGER_BA	= -500.0f;						//
 																			//
 const     PxQuat		ROT_TRIGGER			=								//
 						PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0));				//

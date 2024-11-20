@@ -37,7 +37,7 @@ namespace PM3D
 		virtual ~Box() override;
 
 		virtual void Anime(float tempsEcoule);
-		
+
 		void Draw();
 
 		void SetTexture(Texture* pTexture);

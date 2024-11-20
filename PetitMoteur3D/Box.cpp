@@ -253,7 +253,7 @@ namespace PM3D
 
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture = pEffet->GetVariableByName("textureEntree") -> AsShaderResource();
+		variableTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variableTexture->SetResource(pTextureD3D);
 
 		// Le sampler state 
@@ -263,7 +263,7 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
-		if(CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
 			pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
@@ -280,8 +280,8 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		pD3DDevice->CreateBuffer(&bd, NULL, &pConstantBuffer);
 
-			// Pour l’effet 
-			ID3DBlob * pFXBlob = NULL;
+		// Pour l’effet 
+		ID3DBlob* pFXBlob = NULL;
 
 		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhong.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
@@ -332,7 +332,7 @@ namespace PM3D
 		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
 	}
 
-	void Box::SetTexture(Texture* pTexture) 
+	void Box::SetTexture(Texture* pTexture)
 	{
 		pTextureD3D = pTexture->GetD3DTexture();
 	}
