@@ -67,7 +67,7 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	printf("RocketRace done.\n");
 }
 
-void PhysXManager::RespawnVehicle() {
+void PhysXManager::RestartGame() {
 	VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
 	VehicleManager::GetInstance().GetVehicle()->initVehicle();
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
