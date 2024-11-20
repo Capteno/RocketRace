@@ -39,8 +39,6 @@ void PhysXManager::InitPhysics(bool interactive) {
 		pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 	}
 	pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
-
-	PxInitVehicleExtension(*pxFoundation);
 }
 
 void PhysXManager::StepPhysics(bool /*interactive*/) {
@@ -55,8 +53,6 @@ void PhysXManager::StepPhysics(bool /*interactive*/) {
 }
 
 void PhysXManager::CleanupPhysics(bool /*interactive*/) {
-
-	PxCloseVehicleExtension();
 
 	PX_RELEASE(pxMaterial);
 	PX_RELEASE(pxScene);
@@ -74,7 +70,7 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 }
 
 void PhysXManager::RespawnVehicle() {
-	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->destroy();
+	VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
 	VehicleManager::GetInstance().GetVehicle()->initVehicle();
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;

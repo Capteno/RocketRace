@@ -46,7 +46,17 @@ void VehiculeCamera::Update() {
 	if (vehicule != nullptr) {
 
 		// ==================== PhysX ====================
-		const PxTransform transformCamera = GetTransformCamera();
+		PxTransform transformCamera;
+
+		const PxReal AngularVeloM = vehicule->getAngularVelocity().magnitude();
+
+		if (AngularVeloM < 2.2f) {
+			transformCamera = GetTransformCamera();
+		}
+		else {
+			transformCamera = GetTransformCameraBrusque();
+		}
+
 		rigidDynamic->setGlobalPose(transformCamera);
 
 		// ==================== DirectX ====================
@@ -66,7 +76,7 @@ void VehiculeCamera::Update() {
 			xPos = -CameraManager::GetInstance().GetUpdatedBackCamPose().x;
 			yPos = CameraManager::GetInstance().GetUpdatedBackCamPose().y;
 			zPos = CameraManager::GetInstance().GetUpdatedBackCamPose().z;
-		
+
 			xDir = (-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
 			yDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
 			zDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
@@ -122,4 +132,25 @@ PxTransform VehiculeCamera::GetTransformCamera() {
 		return PxTransform(vecPos, PxQuat(mat));
 	}
 	return PxTransform(vecPos, PxQuat(mat));
+}
+
+PxTransform VehiculeCamera::GetTransformCameraBrusque() {
+	if (!rigidDynamic || !vehicule) {
+		return PxTransform(PxVec3(0, 0, 0), PxQuat(PxIdentity));
+	}
+
+	PxVec3 cameraPosition = rigidDynamic->getGlobalPose().p;
+	PxVec3 vehiclePosition = vehicule->getGlobalPose().p;
+	PxVec3 directionToVehicle = (vehiclePosition - cameraPosition).getNormalized();
+
+	PxVec3 upVector = cameraPosition - PxVec3(0, 0, 0);
+	upVector.normalize();
+
+	PxVec3 rightVector = directionToVehicle.cross(upVector).getNormalized();
+	PxVec3 adjustedUpVector = rightVector.cross(directionToVehicle).getNormalized();
+
+	PxMat33 rotationMatrix(-rightVector, adjustedUpVector, directionToVehicle);
+	PxQuat orientation(rotationMatrix);
+
+	return PxTransform(cameraPosition, orientation);
 }

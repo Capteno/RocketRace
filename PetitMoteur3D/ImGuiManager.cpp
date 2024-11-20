@@ -49,36 +49,30 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Linear Velocity : %.2f %.2f %.2f", velo.x, velo.y, velo.z);
 
-	
 
 
-	for (int i = 1; i < 5; i++) {
-		PxShape* shape;
-		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
-		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector0();
-		PxVec3 posWheel = shape->getLocalPose().p;
-		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
-		else {
-			ImGui::Text("WheelPos %i : %.2f %.2f %.2f", i, -posWheel.x, posWheel.y, posWheel.z);
-			ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
-		}
-	}
+	PxVec3 veloAngleA = pVehicle->GetRigidDynamic()->getAngularAcceleration();
+	ImGui::Text("Angular Acceleration : %.2f %.2f %.2f", veloAngleA.x, veloAngleA.y, veloAngleA.z);
 
-	for (int i = 1; i < 3; i++) {
-		PxShape* shape;
-		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
-		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector1();
-		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
-		else ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
-	}
+	PxReal veloAngleAM = pVehicle->GetRigidDynamic()->getAngularAcceleration().magnitude();
+	ImGui::Text("Angular Acceleration Magnitude : %.2f", veloAngleAM);
 
-	for (int i = 1; i < 3; i++) {
-		PxShape* shape;
-		pVehicle->GetRigidDynamic()->getShapes(&shape, 1, i);
-		PxVec3 dirWheel = shape->getLocalPose().q.getBasisVector2();
-		if (i == 0) ImGui::Text("Body : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
-		else ImGui::Text("Wheel %i : %.2f %.2f %.2f", i, -dirWheel.x, dirWheel.y, dirWheel.z);
-	}
+	PxReal veloAngleD = pVehicle->GetRigidDynamic()->getAngularDamping();
+	ImGui::Text("Angular Damping : %.2f", veloAngleD);
+
+	PxVec3 veloAngleV = pVehicle->GetRigidDynamic()->getAngularVelocity();
+	ImGui::Text("Angular Velocity : %.2f %.2f %.2f", veloAngleV.x, veloAngleV.y, veloAngleV.z);
+
+	PxReal veloAngleVM = pVehicle->GetRigidDynamic()->getAngularVelocity().magnitude();
+	ImGui::Text("Angular Velocity Magnitude : %.2f", veloAngleVM);
+
+	int gear = pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear;
+	ImGui::Text("Gear : %i", gear);
+
+	pVehicle->GetVehiclePX()->mEngineDriveParams.autoboxParams.downRatios;
+
+
+
 
 	// Fin de la fenêtre
 	ImGui::End();

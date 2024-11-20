@@ -34,4 +34,5 @@ public:
 	void Update();
 
 	PxTransform GetTransformCamera();
+	PxTransform GetTransformCameraBrusque();
 };

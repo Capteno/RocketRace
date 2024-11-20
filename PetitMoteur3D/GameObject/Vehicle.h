@@ -47,6 +47,7 @@ private:
 	PxPhysics* gPhysics;
 	PxScene* gScene;
 	PxMaterial* gMaterial;
+	PxFoundation* gFoundation;
 
 	//The vehicle with engine drivetrain
 	EngineDriveVehicle gVehicle;

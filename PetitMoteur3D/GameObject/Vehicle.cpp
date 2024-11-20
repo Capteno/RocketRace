@@ -19,6 +19,8 @@ Vehicle::Vehicle()
 	gPhysics = PhysXManager::GetInstance().GetPhysics();
 	gScene = PhysXManager::GetInstance().GetScene();
 	gMaterial = PhysXManager::GetInstance().GetMaterial();
+	gFoundation = PhysXManager::GetInstance().GetFoundation();
+	
 }
 
 Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
@@ -27,8 +29,8 @@ Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 	gPhysics = PhysXManager::GetInstance().GetPhysics();
 	gScene = PhysXManager::GetInstance().GetScene();
 	gMaterial = PhysXManager::GetInstance().GetMaterial();
+	gFoundation = PhysXManager::GetInstance().GetFoundation();
 
-	initMaterialFrictionTable();
 	initVehicle();
 
 	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
@@ -54,6 +56,12 @@ void Vehicle::initMaterialFrictionTable()
 
 bool Vehicle::initVehicle()
 {
+	gVehicle = EngineDriveVehicle();
+
+	PxInitVehicleExtension(*gFoundation);
+
+	initMaterialFrictionTable();
+
 	//Load the params from json or set directly.
 	if (!readBaseParamsFromJsonFile(gVehicleDataPath, "Base.json", gVehicle.mBaseParams))
 		return false;
@@ -90,7 +98,7 @@ bool Vehicle::initVehicle()
 	gVehicle.mEngineDriveState.gearboxState.targetGear = gVehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
 
 	//Set the vehicle to use the automatic gearbox.
-		gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
+	gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
 
 	//Set up the simulation context.
 	//The snippet is set up with
@@ -113,6 +121,8 @@ bool Vehicle::initVehicle()
 void Vehicle::cleanupVehicle()
 {
 	gVehicle.destroy();
+
+	PxCloseVehicleExtension();
 }
 
 void Vehicle::stepPhysics(float timestep)
