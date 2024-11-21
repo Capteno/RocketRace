@@ -52,6 +52,8 @@ public:
     ECameraType GetCurrentCameraType() { return currentTypeCamera; }
 	Camera* GetCurrentCamera() { return pCurrentCamera; }
 
+    PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
+
     bool IsContactThirdCam() { return hasThirdCameraContact; }
     void SetStateContactThirdCam(bool _boolean) { hasThirdCameraContact = _boolean; }
     bool IsContactBackCam() { return hasBackCameraContact; }

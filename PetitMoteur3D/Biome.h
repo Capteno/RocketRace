@@ -25,6 +25,14 @@ public:
 	void InitBiomeCold();
 	void InitBiomeWarm();
 
+    void InitTriggBiomeAtoB();
+    void InitTriggBiomeBtoA();
+
+    void InitBoostsBiomeA();
+    void InitBoostsBiomeB();
+
+    void CreateBoost(PxTransform transform, bool isInBiomeA);
+
 	void SimulateGravity();
 
     void RemoveAllActorsFromPhysXScene();
@@ -42,6 +50,10 @@ public:
 
     void Cleanup();
 
+
+
+
+    // =>
     void RemoveInvTrigger(PxActor* object);
     void RemoveVisTrigger(PxActor* object);
 };

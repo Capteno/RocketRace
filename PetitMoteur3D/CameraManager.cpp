@@ -1,11 +1,12 @@
 #include "stdafx.h"
 #include "CameraManager.h"
+#include "PhysXManager.h"
 #include "MoteurWindows.h"
 #include "GameObject/TypeObject.h"
 
 void CameraManager::HandleChangementCamera() {
 
-	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
+	PxRigidActor* pCameraToRemove = GetCameraToRemove();
 
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
 		currentTypeCamera = LEVEL;
@@ -157,6 +158,25 @@ void CameraManager::HandleRotationMouseFreeCamera() {
 	}
 }
 
+
+PxRigidActor* CameraManager::GetCameraToRemove() {
+	PxU32 nbActors = PhysXManager::GetInstance().GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
+	std::vector<PxRigidActor*> actors(nbActors);
+	PhysXManager::GetInstance().GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
+
+	for (int i = 0; i < nbActors; ++i) {
+		PxShape* shapes[10];
+		int nbShapes = actors[i]->getShapes(shapes, 10);
+		for (int j = 0; j < nbShapes; ++j) {
+			PxFilterData filterData = shapes[j]->getSimulationFilterData();
+			if (filterData.word0 == STypeObject::eCamera) {
+				return actors[i];
+			}
+		}
+	}
+	return nullptr;
+}
+
 void CameraManager::Init() {
 
 	// Ajustement du ratio par rapport à la taille de la fenêtre
@@ -206,7 +226,7 @@ void CameraManager::UpdateSize(float _width, float _height) {
 }
 
 void CameraManager::ResetToThirdPersonCamera() {
-	PxRigidActor* pCameraToRemove = PhysXManager::GetInstance().GetCameraToRemove();
+	PxRigidActor* pCameraToRemove =GetCameraToRemove();
 	if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 		currentTypeCamera = THIRD_PERSON;
 		pCurrentCamera = pThirdPersonCamera;

@@ -89,6 +89,12 @@ const	  PxTransform	INIT_TRANSFORM_PLANET(								//
 								INIT_Y_POS_PLANET,							//
 								INIT_Z_POS_PLANET));						//
 																			//
+// =============================== TRIGGER ================================ //
+																			//
+constexpr float			X_BOX_TRIGGER		= 1.0f;							//
+constexpr float			Y_BOX_TRIGGER		= 1.0f;							//
+constexpr float			Z_BOX_TRIGGER		= 1.0f;							//
+																			// 
 // ================================= STORM ================================ //
 																			//
 constexpr float			SIZE_X_STORM = RADIUS_PLANET + 100.0f;				//

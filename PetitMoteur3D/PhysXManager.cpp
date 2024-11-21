@@ -84,24 +84,6 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	return false;
 }
 
-PxRigidActor* PhysXManager::GetCameraToRemove() {
-	PxU32 nbActors = PhysXManager::GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
-	std::vector<PxRigidActor*> actors(nbActors);
-	PhysXManager::GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
-
-	for (int i = 0; i < nbActors; ++i) {
-		PxShape* shapes[10];
-		int nbShapes = actors[i]->getShapes(shapes, 10);
-		for (int j = 0; j < nbShapes; ++j) {
-			PxFilterData filterData = shapes[j]->getSimulationFilterData();
-			if (filterData.word0 == STypeObject::eCamera) {
-				return actors[i];
-			}
-		}
-	}
-	return nullptr;
-}
-
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
 	PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
 	if (pBoxRigidDynamic) {
@@ -117,35 +99,6 @@ PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float
 	return pBoxRigidDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
-	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-	if (pBoxRigidStatic) {
-		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeBoxRigidStatic) {
-			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
-			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-			pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
-
-			PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
-
-			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
-
-			// Ajouter des flags (par exemple, désactiver la simulation)
-			flags |= PxShapeFlag::eTRIGGER_SHAPE;    // Exemple: définir comme trigger
-
-			// Appliquer les nouveaux flags
-			pShapeBoxRigidStatic->setFlags(flags);
-
-			PxFilterData boxRigidStaticFilterData;
-			boxRigidStaticFilterData.word0 = typeObject;
-			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
-			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
-			pShapeBoxRigidStatic->release();
-		}
-	}
-	return pBoxRigidStatic;
-}
-
 PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
 	PxRigidDynamic* pSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
 	if (pSphereRigidDynamic) {
@@ -159,6 +112,46 @@ PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, fl
 		}
 	}
 	return pSphereRigidDynamic;
+}
+
+PxRigidStatic* PhysXManager::CreateBoxRigidStaticContact(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pBoxRigidStatic) {
+		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeBoxRigidStatic) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
+
+			PxFilterData boxRigidStaticFilterData;
+			boxRigidStaticFilterData.word0 = typeObject;
+			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
+			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
+			pShapeBoxRigidStatic->release();
+		}
+	}
+	return pBoxRigidStatic;
+}
+
+PxRigidStatic* PhysXManager::CreateBoxRigidStaticTrigger(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pBoxRigidStatic) {
+		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeBoxRigidStatic) {
+
+			PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
+			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+			flags |= PxShapeFlag::eTRIGGER_SHAPE;
+			pShapeBoxRigidStatic->setFlags(flags);
+
+			PxFilterData boxRigidStaticFilterData;
+			boxRigidStaticFilterData.word0 = typeObject;
+			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
+			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
+			pShapeBoxRigidStatic->release();
+		}
+	}
+	return pBoxRigidStatic;
 }
 
 PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject) {

@@ -5,55 +5,60 @@
 #include "TextureManager.h"
 #include "MoteurWindows.h"
 
-// Constantes pour le mur ( à enlever plus tard)
-const PxTransform transformMur(PxVec3(0.0f, -515.0f, 0.0f));
-const PxTransform transformTriggAtoB(PxVec3(0.0f, 175.0f, 467.0f),	 PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0)));
-const PxTransform transformTriggBtoA(PxVec3(0.0f, -138.0f, -480.0f), PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0)));
-
-const float xMur = 100.0f;
-const float yMur = 50.0f;
-const float zMur = 0.1f;
+// ==================================================================================================================================================== //
+// ================================================================== INITIALISATION ================================================================== //
+// ==================================================================================================================================================== //
 
 void Biome::InitBiomeWarm() {
+	InitTriggBiomeAtoB();
+	InitBoostsBiomeA();
+}
 
-	// ============================================================================================================================================== TRIGGER CHANGEMENT DE BIOME VERS BIOME CHAUD
+void Biome::InitBiomeCold() {
+	InitTriggBiomeBtoA();
+}
 
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
+void Biome::InitTriggBiomeAtoB() {
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(TRANSFORM_TRIGGER_AB, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
 	if (pPhysXtriggChangBiome != nullptr) {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		// ========= A METTRE DANS UNE METHODE ========= //
-		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
-		std::vector<PxShape*> shapes(shapeCount);
-		pPhysXtriggChangBiome->getShapes(shapes.data(), shapeCount);
-		for (auto& shape : shapes) {
-			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
-		}
-		// ============================================= //
-
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER, MoteurWindows::GetInstance().GetDispositif());
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
+}
 
+void Biome::InitTriggBiomeBtoA() {
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(TRANSFORM_TRIGGER_BA, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
+	if (pPhysXtriggChangBiome != nullptr) {
 
-	// ============================ Lightning Bolt Boost
-	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, RADIUS_PLANET + 2.0f, 10.0f), 1.0f, 1.0f, 1.0f, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
+
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER, MoteurWindows::GetInstance().GetDispositif());
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
+		invTriggers.push_back(pObjectMur);
+	}
+}
+
+void Biome::InitBoostsBiomeA() {
+	CreateBoost(PxTransform(0.0f, RADIUS_PLANET + 2.0f, 10.0f), true);
+}
+
+void Biome::InitBoostsBiomeB() {
+
+}
+
+// ==================================================================================================================================================== //
+// ====================================================================== CREATION ==================================================================== //
+// ==================================================================================================================================================== //
+
+void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
+	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(transform, X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
 
 	if (pBoostPX != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX);
-
-		// ========= A METTRE DANS UNE METHODE ========= //
-		const PxU32 shapeCount = pBoostPX->getNbShapes();
-		std::vector<PxShape*> shapes(shapeCount);
-		pBoostPX->getShapes(shapes.data(), shapeCount);
-		for (auto& shape : shapes) {
-			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
-		}
-		// ============================================= //
+		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }
 
 		// Load le .obj 
 		ChargeurOBJ chargeurBoost;
@@ -69,30 +74,9 @@ void Biome::InitBiomeWarm() {
 	}
 }
 
-void Biome::InitBiomeCold() {
-
-	// ============================================================================================================================================== TRIGGER CHANGEMENT DE BIOME VERS BIOME CHAUD
-
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
-	if (pPhysXtriggChangBiome != nullptr) {
-
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
-
-		// ========= A METTRE DANS UNE METHODE ========= //
-		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
-		std::vector<PxShape*> shapes(shapeCount);
-		pPhysXtriggChangBiome->getShapes(shapes.data(), shapeCount);
-		for (auto& shape : shapes) {
-			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
-		}
-		// ============================================= //
-
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
-		invTriggers.push_back(pObjectMur);
-	}
-}
+// ==================================================================================================================================================== //
+// ====================================================================== RUNNING ===================================================================== //
+// ==================================================================================================================================================== //
 
 void Biome::SimulateGravity() {
 	// Simuler la gravité pour les game objects dynamiques
@@ -110,7 +94,7 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 		if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
 			actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
 			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&	
-			actor != PhysXManager::GetInstance().GetCameraToRemove()				&& 
+			actor != CameraManager::GetInstance().GetCameraToRemove()				&& 
 			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
 		}
@@ -184,6 +168,10 @@ void Biome::Draw() {
 	}
 }
 
+// ==================================================================================================================================================== //
+// ====================================================================== CLEANUP ===================================================================== //
+// ==================================================================================================================================================== //
+
 void Biome::Cleanup() {
 	for (auto& trigger : invTriggers) {
 		delete trigger;
@@ -215,6 +203,14 @@ void Biome::Cleanup() {
 	}
 	backSets.clear();
 }
+
+
+
+
+
+
+
+
 
 void Biome::RemoveInvTrigger(PxActor* object) {
 	//auto it = std::find(invTriggers.begin(), invTriggers.end(), object);

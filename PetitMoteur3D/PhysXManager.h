@@ -66,10 +66,10 @@ public:
 
     bool isActorInAreaVehicule(PxRigidActor* actor);
 
-    PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
-
     PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateBoxRigidStaticContact(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateBoxRigidStaticTrigger(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+
     PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
     
