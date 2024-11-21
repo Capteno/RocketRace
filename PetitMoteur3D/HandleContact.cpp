@@ -22,11 +22,20 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
         const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
+        std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+        logFile << "TRIGGER detected : "
+            << "filterData0.word0 = " << filterData0.word0 << " | "
+            << "filterData1.word0 = " << filterData1.word0 << "\n";
+        logFile.close();
+
         bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
         bool isVehicule_Boost       =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
+
+        //bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eStorm) ||
+        //                                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eStorm);
 
         if (isVehicle_TriggChgBio) {
             PlanetManager::GetInstance().SetIsChangingBiome(true);
@@ -34,6 +43,10 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
         }
+        //if (isVehicle_Storm) {
+        //    MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+        //    Chronometer::GetInstance().Pause();
+        //}
     }
 }
 

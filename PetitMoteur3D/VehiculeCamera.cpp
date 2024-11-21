@@ -33,6 +33,10 @@ void VehiculeCamera::InitPhysXCamera() {
 				PxFilterData cameraFilterData;
 				cameraFilterData.word0 = STypeObject::eCamera;
 				pShapeCamera->setSimulationFilterData(cameraFilterData);
+
+				pShapeCamera->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
+				pShapeCamera->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);
+
 				rigidDynamic->attachShape(*pShapeCamera);
 				pShapeCamera->release();
 			}

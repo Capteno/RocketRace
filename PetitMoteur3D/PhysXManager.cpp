@@ -28,6 +28,7 @@ void PhysXManager::InitPhysics(bool interactive) {
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
 	sceneDesc.filterShader = PlanetFilterShader;
+	//sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 	sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
@@ -124,6 +125,14 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float x
 			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
 			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 			pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
+
+			PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
+
+			// Ajouter des flags (par exemple, désactiver la simulation)
+			flags |= PxShapeFlag::eTRIGGER_SHAPE;    // Exemple: définir comme trigger
+
+			// Appliquer les nouveaux flags
+			pShapeBoxRigidStatic->setFlags(flags);
 
 			PxFilterData boxRigidStaticFilterData;
 			boxRigidStaticFilterData.word0 = typeObject;

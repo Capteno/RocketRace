@@ -228,8 +228,8 @@ namespace PM3D
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 
-		DynamicMeshObject* pStorm = SpaceManager::GetInstance().GetStorm();
-		PxQuat quat = pStorm->GetRigidDynamic()->getGlobalPose().q;
+		StaticMeshObject* pStorm = SpaceManager::GetInstance().GetStorm();
+		PxQuat quat = pStorm->GetRigidStatic()->getGlobalPose().q;
 
 		XMVECTOR stormRotationQuaternion = XMVectorSet(quat.x, quat.y, quat.z, quat.w);
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(stormRotationQuaternion);

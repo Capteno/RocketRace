@@ -26,16 +26,26 @@ void SpaceManager::InitSkybox() {
 }
 
 void SpaceManager::InitStorm() {
-	PxRigidDynamic* pPhysXStorm = PhysXManager::GetInstance().CreateBoxRigidDynamic(INIT_TRANSFORM_STORM, SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, STypeObject::eStorm);
+	PxRigidStatic* pPhysXStorm = PhysXManager::GetInstance().CreateBoxRigidStatic(INIT_TRANSFORM_STORM, SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, STypeObject::eTriggerStorm);
 	if (pPhysXStorm != nullptr) {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);
+
+		// ========= A METTRE DANS UNE METHODE ========= //
+		const PxU32 shapeCount = pPhysXStorm->getNbShapes();
+		std::vector<PxShape*> shapes(shapeCount);
+		pPhysXStorm->getShapes(shapes.data(), shapeCount);
+		for (auto& shape : shapes) {
+			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		}
+		// ============================================= //
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, MoteurWindows::GetInstance().GetDispositif());
 		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
 
-		DynamicMeshObject* pObjectMur = new DynamicMeshObject(std::move(pMeshStorm), pPhysXStorm);
+		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshStorm), pPhysXStorm);
 		pStorm = pObjectMur;
 	}
 }
@@ -52,7 +62,7 @@ void SpaceManager::SimulateGravity() {
 void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
-	pStorm->Update();
+	//pStorm->Update();
 	MoveStorm();
 }
 
@@ -61,14 +71,15 @@ void SpaceManager::UpdateActorsPhysX() {
 }
 
 void SpaceManager::MoveStorm() {
+
 	float angle = PxPi / 1800 * level/3;													// < === A AJUSTER PLUS TARD
 	PxQuat rotation(angle, PxVec3(1, 0, 0));
 
-	PxTransform currentTransform = pStorm->GetRigidDynamic()->getGlobalPose();
+	PxTransform currentTransform = pStorm->GetRigidStatic()->getGlobalPose();
 	PxVec3 newPosition = rotation.rotate(currentTransform.p);
 	PxQuat newRotation = currentTransform.q * rotation;
 
-	pStorm->GetRigidDynamic()->setGlobalPose(PxTransform(newPosition, newRotation));
+	pStorm->GetRigidStatic()->setGlobalPose(PxTransform(newPosition, newRotation));
 
 	// Actualisation de la vitesse de rotation
 	if (isStormHemisphereTop && newPosition.y < 0) {
@@ -81,24 +92,24 @@ void SpaceManager::MoveStorm() {
 	}
 
 	// =============== NECESSAIRE CAR LE CONTACT DANS LE FILTER EST BUG ET TROUVÉ TROP LOIN =========================== //
-	PxVec3 posVehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
-	PxVec3 vecDirStorm = SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->getGlobalPose().p.getNormalized();
+	//PxVec3 posVehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
+	//PxVec3 vecDirStorm = SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->getGlobalPose().p.getNormalized();
 
-	PxVec3 vecStormOnPlanet = vecDirStorm * RADIUS_PLANET;
+	//PxVec3 vecStormOnPlanet = vecDirStorm * RADIUS_PLANET;
 
-	if (isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) ) {
-		if (posVehicule.z < vecStormOnPlanet.z) {
-			MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-			Chronometer::GetInstance().Pause();
-		}
-	}
+	//if (isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) ) {
+	//	if (posVehicule.z < vecStormOnPlanet.z) {
+	//		MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+	//		Chronometer::GetInstance().Pause();
+	//	}
+	//}
 
-	else if(!isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) ){
-		if (posVehicule.z > vecStormOnPlanet.z) {
-			MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-			Chronometer::GetInstance().Pause();
-		}
-	}
+	//else if(!isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) ){
+	//	if (posVehicule.z > vecStormOnPlanet.z) {
+	//		MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+	//		Chronometer::GetInstance().Pause();
+	//	}
+	//}
 }
 
 void SpaceManager::Anime(float tempsEcoule) {
@@ -118,7 +129,7 @@ void SpaceManager::RestartGame() {
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
 
-	pStorm->GetRigidDynamic()->setGlobalPose(INIT_TRANSFORM_STORM);
+	pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
 
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();

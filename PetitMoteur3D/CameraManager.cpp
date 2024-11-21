@@ -167,7 +167,7 @@ void CameraManager::Init() {
 	
 	pFreeCamera->Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 						XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
-						XMVectorSet(INIT_UP_X_FREE, INIT_UP_Y_FREE, INIT_UP_Z_FREE, INIT_UP_W_FREE), width, height, FREE);
+						XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, FREE);
 
 	pLevelCamera->Init(width, height, LEVEL, pPhysXVehicule);
 	pFirstPersonCamera->Init(width, height, FIRST_PERSON, pPhysXVehicule);
