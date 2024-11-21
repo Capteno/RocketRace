@@ -129,6 +129,7 @@
     <ClCompile Include="Biome.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="LightManager.cpp" />
     <ClCompile Include="StormMesh.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
@@ -223,6 +224,7 @@
     <ClInclude Include="Biome.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="LightManager.h" />
     <ClInclude Include="StormMesh.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="Chronometer.h" />
@@ -294,7 +296,10 @@
     <FxCompile Include="Shaders\MiniPhong.fx" />
     <FxCompile Include="Shaders\MiniPhong2.fx" />
     <FxCompile Include="Shaders\MiniPhongOBJ.fx" />
+    <FxCompile Include="Shaders\MiniPhongOBJTempoSM.fx" />
+    <FxCompile Include="Shaders\MiniPhongOBJTempoSMPCF.fx" />
     <FxCompile Include="Shaders\MiniPhongSkybox.fx" />
+    <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Sprite1.fx" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

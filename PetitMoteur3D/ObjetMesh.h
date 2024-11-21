@@ -16,7 +16,11 @@ namespace PM3D
 		~ObjetMesh() override;
 
 		void Draw();
+		void DrawShadowMap();
+
 		void InitEffet();
+		void InitEffetShadowMap();
+
 		void Anime(float tempsEcoule);
 
 	protected:
@@ -55,6 +59,7 @@ namespace PM3D
 		struct ShadersParams // toujours un multiple de 16 pour les constantes
 		{
 			XMMATRIX matWorldViewProj; // la matrice totale
+			XMMATRIX matLightWorldViewProj; // la matrice totale
 			XMMATRIX matWorld; // matrice de transformation dans le monde
 			XMVECTOR vLumiere; // la position de la source d’éclairage (Point)
 			XMVECTOR vCamera; // la position de la caméra
@@ -69,6 +74,11 @@ namespace PM3D
 			XMFLOAT2 remplissage;
 		};
 
+		struct ShadowMapShadersParams // toujours un multiple de 16 pour les constantes
+		{
+			XMMATRIX matWorldViewProj; // la matrice totale
+		};
+
 		void TransfertObjet(const IChargeur& chargeur);
 
 		// **** Données membres
@@ -81,6 +91,8 @@ namespace PM3D
 		std::vector<int> SubmeshMaterialIndex; // Index des matériaux
 		std::vector<int> SubmeshIndex; // Index des sous-objets
 		std::vector<CMaterial> Material; // Vecteur des matériaux
+
+
 		// Pour les effets et shaders
 		ID3D11SamplerState* pSampleState;
 		ID3D11Buffer* pConstantBuffer;
@@ -88,5 +100,11 @@ namespace PM3D
 		ID3DX11EffectTechnique* pTechnique;
 		ID3DX11EffectPass* pPasse;
 		ID3D11InputLayout* pVertexLayout;
+
+		ID3D11Buffer* pConstantBufferSM;
+		ID3DX11Effect* pEffetSM;
+		ID3DX11EffectTechnique* pTechniqueSM;
+		ID3DX11EffectPass* pPasseSM;
+		ID3D11InputLayout* pVertexLayoutSM;
 	};
 }

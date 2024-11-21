@@ -44,6 +44,8 @@ public:
 
 	void Draw();
 
+	void DrawShadowMap();
+
 
 
 	void Cleanup();

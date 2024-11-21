@@ -22,6 +22,10 @@ namespace PM3D
 		ID3D11DepthStencilState* pDepthStencilState;
 		ID3D11DepthStencilState* pDepthStencilStateDisabled;
 
+		ID3D11Texture2D* pShadowMap;
+		ID3D11DepthStencilView* pShadowMapDSV;
+		ID3D11ShaderResourceView* pShadowMapSRV;
+
 		ID3D11RasterizerState* mSolidCullBackRS;
 		// Pour le mélange alpha (transparence)
 		ID3D11BlendState* alphaBlendEnable;
@@ -41,6 +45,12 @@ namespace PM3D
 		ID3D11DepthStencilView* GetDepthStencilView() { return pDepthStencilView; }
 		ID3D11DepthStencilState* GetDepthStencilState() { return pDepthStencilState; }
 
+		ID3D11Texture2D* GetShadowMap() { return pShadowMap; }
+		ID3D11DepthStencilView* GetShadowMapDSV() { return pShadowMapDSV; }
+		ID3D11ShaderResourceView* GetShadowMapSRV() { return pShadowMapSRV; }
+
+
+
 		virtual void PresentSpecific() override;
 
 		void InitDepthBuffer();
@@ -50,6 +60,8 @@ namespace PM3D
 		void CreateRenderTarget();
 
 		void CreateDepthStencil(int width, int height);
+
+		void CreateShadowMap(int width, int height);
 
 		void SetViewPort(int width, int height);
 		

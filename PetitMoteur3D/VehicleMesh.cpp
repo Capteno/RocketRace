@@ -3,6 +3,7 @@
 #include "CameraManager.h"
 #include "VehicleManager.h"
 #include "TextureManager.h"
+#include "LightManager.h"
 #include "Resource.h"
 
 namespace PM3D
@@ -16,6 +17,7 @@ namespace PM3D
 		TransfertObjet(chargeur);
 		// Initialisation de l'effet
 		InitEffet();
+		InitEffetShadowMap();
 	}
 
 
@@ -153,8 +155,10 @@ namespace PM3D
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj();
 
 		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
+		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 		sp.matWorld = XMMatrixTranspose(matWorld);
 
 		sp.vLumiere = XMVectorSet(INIT_X_POS_SUNLIGHT, INIT_Y_POS_SUNLIGHT, INIT_Z_POS_SUNLIGHT, INIT_W_POS_SUNLIGHT);
@@ -167,6 +171,10 @@ namespace PM3D
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
+
+		ID3DX11EffectShaderResourceVariable* variableTextureM;
+		variableTextureM = pEffet->GetVariableByName("ShadowMap")->AsShaderResource();
+		variableTextureM->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
 
 		// Dessiner les sous-objets non-transparents
 		for (int i = 0; i < NombreSubmesh; ++i)

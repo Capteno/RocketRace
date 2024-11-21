@@ -58,6 +58,7 @@ public:
     void Anime(float tempsEcoule);
 
 	void Draw();
+	void DrawShadowMap();
 
     std::vector<PxRigidActor*> GetPhysXActorsToRemove();
     void CheckIfRemovingDynamic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove);

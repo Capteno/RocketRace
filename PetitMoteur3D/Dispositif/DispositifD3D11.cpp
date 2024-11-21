@@ -65,6 +65,11 @@ namespace PM3D
 		pSwapChain = nullptr;
 		pRenderTargetView = nullptr;
 		mSolidCullBackRS = nullptr;
+		pDepthStencilState = nullptr;
+		pDepthStencilStateDisabled = nullptr;
+		alphaBlendEnable = nullptr;
+		alphaBlendDisable = nullptr;
+		debug = nullptr;
 
 		DXGI_SWAP_CHAIN_DESC sd;
 		ZeroMemory(&sd, sizeof(sd));
@@ -121,10 +126,16 @@ namespace PM3D
 			DXE_ERREURCREATIONDEVICE);
 
 		CreateRenderTarget();
+		
+		CreateShadowMap(widthWindow, heightWindow);
+
 
 		InitDepthBuffer();
+
+		
 		// Initialiser les états de mélange (blending states)
 		InitBlendStates();
+
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
@@ -133,7 +144,7 @@ namespace PM3D
 		D3D11_RASTERIZER_DESC rsDesc;
 		ZeroMemory(&rsDesc, sizeof(D3D11_RASTERIZER_DESC));
 		rsDesc.FillMode = D3D11_FILL_SOLID;
-		rsDesc.CullMode = D3D11_CULL_BACK;
+		rsDesc.CullMode = D3D11_CULL_NONE;
 		rsDesc.FrontCounterClockwise = false;
 		rsDesc.DepthClipEnable = true;
 		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
@@ -201,6 +212,7 @@ namespace PM3D
 
 		CreateRenderTarget();
 		CreateDepthStencil(width, height);
+		CreateShadowMap(width, height);
 
 		SetViewPort(width, height);
 	}
@@ -242,6 +254,48 @@ namespace PM3D
 			&descDSView,
 			&pDepthStencilView),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+	}
+
+	void DispositifD3D11::CreateShadowMap(int width, int height)
+	{
+		D3D11_TEXTURE2D_DESC shadowMapDesc;
+		ZeroMemory(&shadowMapDesc, sizeof(shadowMapDesc));
+		shadowMapDesc.Width = width;
+		shadowMapDesc.Height = height;
+		shadowMapDesc.MipLevels = 1;
+		shadowMapDesc.ArraySize = 1;
+		shadowMapDesc.Format = DXGI_FORMAT_R32_TYPELESS;
+		shadowMapDesc.SampleDesc.Count = 1;
+		shadowMapDesc.SampleDesc.Quality = 0;
+		shadowMapDesc.Usage = D3D11_USAGE_DEFAULT;
+		shadowMapDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL | D3D11_BIND_SHADER_RESOURCE;
+		shadowMapDesc.CPUAccessFlags = 0;
+		shadowMapDesc.MiscFlags = 0;
+		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
+			nullptr, &pShadowMap),
+			DXE_ERREURCREATIONTEXTURE);
+
+
+		D3D11_DEPTH_STENCIL_VIEW_DESC descShadowMapDSView;
+		ZeroMemory(&descShadowMapDSView, sizeof(descShadowMapDSView));
+		descShadowMapDSView.Format = DXGI_FORMAT_D32_FLOAT;
+		descShadowMapDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
+		descShadowMapDSView.Texture2D.MipSlice = 0;
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMap,
+			&descShadowMapDSView,
+			&pShadowMapDSV),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
+		ZeroMemory(&srvDesc, sizeof(srvDesc));
+		srvDesc.Format = DXGI_FORMAT_R32_FLOAT;
+		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
+		srvDesc.Texture2D.MipLevels = 1;
+		srvDesc.Texture2D.MostDetailedMip = 0;
+		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMap,
+			&srvDesc,
+			&pShadowMapSRV),
+			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 	}
 
 	void DispositifD3D11::SetViewPort(int width, int height) {

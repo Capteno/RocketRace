@@ -37,6 +37,7 @@ namespace PM3D
 
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw() {};
+		virtual void DrawShadowMap() {};
 		virtual void SetTexture(Texture* pTexture) {};
 
 		BoundingBox* GetBoundingBox() { return AABB.get(); }

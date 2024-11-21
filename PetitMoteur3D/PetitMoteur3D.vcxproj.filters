@@ -306,6 +306,9 @@
     <ClCompile Include="Box.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
+    <ClCompile Include="LightManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -521,6 +524,9 @@
     <ClInclude Include="Box.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
+    <ClInclude Include="LightManager.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">
@@ -542,5 +548,8 @@
     <FxCompile Include="Shaders\MiniPhongOBJ.fx" />
     <FxCompile Include="Shaders\MiniPhongSkybox.fx" />
     <FxCompile Include="Sprite1.fx" />
+    <FxCompile Include="Shaders\ShadowMap.fx" />
+    <FxCompile Include="Shaders\MiniPhongOBJTempoSM.fx" />
+    <FxCompile Include="Shaders\MiniPhongOBJTempoSMPCF.fx" />
   </ItemGroup>
 </Project>

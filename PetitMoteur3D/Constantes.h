@@ -15,7 +15,7 @@ constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
 // ================================ GLOBAL ================================ //
 																			//
 constexpr float PLAN_RAPPROCHE	= 0.1;										//
-constexpr float PLAN_ELOIGNE	= 20000.0; // A changer						//
+constexpr float PLAN_ELOIGNE	= 2000.0; // A changer						//
 constexpr float RATIO_WIDTH		= 20.0f;									//
 constexpr float RATIO_HEIGHT	= 20.0f;									//
 constexpr float SPEED			= 0.25f;									//
@@ -112,11 +112,11 @@ constexpr float			SIZE_X_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Y_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
 const     PxQuat		INIT_ROT_VEHICLE =									//
-						PxQuat(-45 * PxPi / 2, PxVec3(1, 0, 0));			//	A AJUSTER
+						PxQuat(-0 * PxPi / 2, PxVec3(1, 0, 0));			//	A AJUSTER
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 						PxVec3(	0.0f,										//
-								200.0f,										// 
-								-458.3f),									//
+								501.0f,										// 
+								0.0f),									//
 								INIT_ROT_VEHICLE);							//
 																			//
 // ================================ TUNNEL ================================	// 
@@ -158,7 +158,7 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 																			//
 // =============================== LUMIERE ================================ //
 																			//
-constexpr float INIT_X_POS_SUNLIGHT		= 100.0f;							//
+constexpr float INIT_X_POS_SUNLIGHT		= 0.0f;								//
 constexpr float INIT_Y_POS_SUNLIGHT		= 1000.0f;							//
 constexpr float INIT_Z_POS_SUNLIGHT		= 0.0f;								//
 constexpr float INIT_W_POS_SUNLIGHT		= 1.0f;								//

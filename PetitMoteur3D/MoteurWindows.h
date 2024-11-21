@@ -52,6 +52,9 @@ namespace PM3D
 		virtual void BeginRenderSceneSpecific() override;
 		virtual void EndRenderSceneSpecific() override;
 
+		virtual void BeginRenderShadowMap() override;
+		virtual void EndRenderShadowMap() override;
+
 	private:
 		bool windowHasFocus = true;
 

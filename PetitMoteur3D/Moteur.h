@@ -72,8 +72,12 @@ protected:
 	virtual int InitialisationsSpecific() = 0;
 	virtual double GetTimeIntervalsInSec(int64_t start, int64_t stop) const = 0;
 	virtual TClasseDispositif* CreationDispositifSpecific(const CDS_MODE cdsMode) = 0;
+
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
+
+	virtual void BeginRenderShadowMap() = 0;
+	virtual void EndRenderShadowMap() = 0;
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
@@ -170,6 +174,15 @@ private:
 	
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
 	bool RenderScene() {
+		BeginRenderShadowMap();
+
+		SpaceManager::GetInstance().DrawShadowMap(); // On dessine la scène
+
+		EndRenderShadowMap();
+
+
+
+
 		BeginRenderSceneSpecific();
 
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
