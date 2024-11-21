@@ -106,7 +106,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
     vs.LightPos.xyz /= vs.LightPos.w;
     
-    if (vs.LightPos.x < -1.0f || vs.LightPos.x > 1.0f || vs.LightPos.y < -1.0f || vs.LightPos.y > 1.0f || vs.LightPos.z < 0.0f || vs.LightPos.z > 1.0f)
+    if (vs.LightPos.x < -1.0f || vs.LightPos.x > 1.0f || vs.LightPos.y < -1.0f || vs.LightPos.y > 1.0f /*|| vs.LightPos.z < 0.0f || vs.LightPos.z > 1.0f*/) //Fonctionne car lumière verticale
     {
         return float4(couleur, 1.0f);
     }
@@ -114,7 +114,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     vs.LightPos.x = vs.LightPos.x * 0.5f + 0.5f;
     vs.LightPos.y = -vs.LightPos.y * 0.5f + 0.5f;
     
-    vs.LightPos.z -= 0.0001f;
+    vs.LightPos.z -= 0.001f;
     
     //PCF sampling for shadow map
     float sum = 0;
