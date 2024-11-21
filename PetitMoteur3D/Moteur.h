@@ -13,6 +13,7 @@
 #include "Camera.h" 
 #include "VehiculeCamera.h" 
 #include "CameraManager.h"
+#include "ChargeurOBJManager.h"
 
 #include "InputManager.h" 
 #include "ChargeurOBJ.h" 
@@ -94,6 +95,8 @@ public:
 		InitialisationsSpecific();									// Initialisations propre à la plateforme
 
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
+
+		ChargeurOBJManager::GetInstance().InitChargeurs();			// Initialisation de tous les chargeurs OBJ redondant
 
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		

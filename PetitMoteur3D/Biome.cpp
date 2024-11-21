@@ -3,6 +3,7 @@
 #include "PhysXManager.h"
 #include "PlanetManager.h"
 #include "TextureManager.h"
+#include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
 // ==================================================================================================================================================== //
@@ -60,12 +61,8 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 	if (pBoostPX != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }
 
-		// Load le .obj 
-		ChargeurOBJ chargeurBoost;
-		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });
-
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(), MoteurWindows::GetInstance().GetDispositif());
 		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
 		// Création du StaticMeshObject
