@@ -12,6 +12,7 @@
 void SpaceManager::Init() {
 	InitSkybox();
 	InitStorm();
+
 	PlanetManager::GetInstance().InitAllObjects();
 }
 
@@ -35,11 +36,6 @@ void SpaceManager::InitStorm() {
 		const PxU32 shapeCount = pPhysXStorm->getNbShapes();
 		std::vector<PxShape*> shapes(shapeCount);
 		pPhysXStorm->getShapes(shapes.data(), shapeCount);
-		for (auto& shape : shapes) {
-			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
-		}
-		// ============================================= //
 
 		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, MoteurWindows::GetInstance().GetDispositif());
@@ -55,8 +51,21 @@ void SpaceManager::InitStorm() {
 // ==================================================================================================================================================== //
 
 void SpaceManager::SimulateGravity() {
+
+	PxShape* pShape = nullptr;
+	pStorm->GetRigidStatic()->getShapes(&pShape, 1);
+	if (pShape->getFlags().isSet(PxShapeFlag::eTRIGGER_SHAPE)) {
+		int a = 0;
+	}
+
 	VehicleManager::GetInstance().GetVehicle()->SimulateGravity();
 	PlanetManager::GetInstance().SimulateGravity();
+
+	pShape = nullptr;
+	pStorm->GetRigidStatic()->getShapes(&pShape, 1);
+	if (pShape->getFlags().isSet(PxShapeFlag::eTRIGGER_SHAPE)) {
+		int a = 0;
+	}
 }
 
 void SpaceManager::Update() {

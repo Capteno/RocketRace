@@ -128,6 +128,8 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float x
 
 			PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
 
+			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+
 			// Ajouter des flags (par exemple, désactiver la simulation)
 			flags |= PxShapeFlag::eTRIGGER_SHAPE;    // Exemple: définir comme trigger
 

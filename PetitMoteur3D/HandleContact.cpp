@@ -34,8 +34,8 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicule_Boost       =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
-        //bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eStorm) ||
-        //                                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eStorm);
+        bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
 
         if (isVehicle_TriggChgBio) {
             PlanetManager::GetInstance().SetIsChangingBiome(true);
@@ -43,10 +43,10 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
         }
-        //if (isVehicle_Storm) {
-        //    MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-        //    Chronometer::GetInstance().Pause();
-        //}
+        if (isVehicle_Storm) {
+            MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+            Chronometer::GetInstance().Pause();
+        }
     }
 }
 
