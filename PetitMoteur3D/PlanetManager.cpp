@@ -22,6 +22,16 @@ void PlanetManager::InitSphere() {
 	if (pPlanetPX != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPlanetPX);
 
+		// ========= A METTRE DANS UNE METHODE ========= //
+		const PxU32 shapeCount = pPlanetPX->getNbShapes();
+		std::vector<PxShape*> shapes(shapeCount);
+		pPlanetPX->getShapes(shapes.data(), shapeCount);
+		for (auto& shape : shapes) {
+			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
+			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);
+		}
+		// ============================================= //
+
 		// Création du mesh
 		ChargeurOBJ chargeurPlanet;
 		chargeurPlanet.Chargement(ParametresChargement{ "planetTextured.obj", ".\\modeles\\" });

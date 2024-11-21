@@ -5,6 +5,7 @@
 
 #include "../PhysXManager.h"
 #include "../RenderManager.h"
+#include "../VehicleManager.h"
 #include "TypeObject.h"
 #include "../Constantes.h"
 
@@ -138,6 +139,15 @@ void Vehicle::cleanupVehicle()
 
 void Vehicle::stepPhysics(float timestep)
 {
+	if (VehicleManager::GetInstance().IsTakingBoost()) {
+		PxVec3 forward = rigidDynamic->getGlobalPose().q.getBasisVector2().getNormalized();
+		float speed = rigidDynamic->getLinearVelocity().magnitude();
+		
+		rigidDynamic->addForce(forward * (32000+(55- speed) / 55 *32000), PxForceMode::eIMPULSE, true);
+
+		VehicleManager::GetInstance().SetIsTakingBoost(false);
+	}
+
 	//Apply the brake, throttle and steer to the command state of the vehicle.
 	if (GetPressKeyAccel()) {
 		gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;

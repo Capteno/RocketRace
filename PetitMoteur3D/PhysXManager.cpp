@@ -28,6 +28,7 @@ void PhysXManager::InitPhysics(bool interactive) {
 	pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 	sceneDesc.cpuDispatcher = pxDispatcher;
 	sceneDesc.filterShader = PlanetFilterShader;
+	//sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 	sceneDesc.simulationEventCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
@@ -65,18 +66,6 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	PX_RELEASE(pxFoundation);
 
 	printf("RocketRace done.\n");
-}
-
-void PhysXManager::RestartGame() {
-	VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
-	VehicleManager::GetInstance().GetVehicle()->initVehicle();
-	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
-	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
-
-	SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->setGlobalPose(INIT_TRANSFORM_STORM);
-
-	Chronometer::GetInstance().Stop();
-	Chronometer::GetInstance().Start();
 }
 
 bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
@@ -133,6 +122,18 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, float x
 	if (pBoxRigidStatic) {
 		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeBoxRigidStatic) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
+
+			PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
+
+			// Ajouter des flags (par exemple, désactiver la simulation)
+			flags |= PxShapeFlag::eTRIGGER_SHAPE;    // Exemple: définir comme trigger
+
+			// Appliquer les nouveaux flags
+			pShapeBoxRigidStatic->setFlags(flags);
+
 			PxFilterData boxRigidStaticFilterData;
 			boxRigidStaticFilterData.word0 = typeObject;
 			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
@@ -163,6 +164,10 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 	if (pSphereRigidStatic) {
 		PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeSphereRigidStatic) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			//wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
+
 			PxFilterData sphereRigidStaticFilterData;
 			sphereRigidStaticFilterData.word0 = typeObject;
 			pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);

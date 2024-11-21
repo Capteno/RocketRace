@@ -25,10 +25,12 @@ void Biome::InitBiomeWarm() {
 
 		// ========= A METTRE DANS UNE METHODE ========= //
 		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
-		PxShape* shape[1];
-		pPhysXtriggChangBiome->getShapes(shape, shapeCount);
-		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		std::vector<PxShape*> shapes(shapeCount);
+		pPhysXtriggChangBiome->getShapes(shapes.data(), shapeCount);
+		for (auto& shape : shapes) {
+			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		}
 		// ============================================= //
 
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
@@ -36,10 +38,35 @@ void Biome::InitBiomeWarm() {
 		invTriggers.push_back(pObjectMur);
 	}
 
+
 	// ============================ Lightning Bolt Boost
+	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, RADIUS_PLANET + 2.0f, 10.0f), 1.0f, 1.0f, 1.0f, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug
 
+	if (pBoostPX != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX);
 
+		// ========= A METTRE DANS UNE METHODE ========= //
+		const PxU32 shapeCount = pBoostPX->getNbShapes();
+		std::vector<PxShape*> shapes(shapeCount);
+		pBoostPX->getShapes(shapes.data(), shapeCount);
+		for (auto& shape : shapes) {
+			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		}
+		// ============================================= //
 
+		// Load le .obj 
+		ChargeurOBJ chargeurBoost;
+		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost, MoteurWindows::GetInstance().GetDispositif());
+		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
+		visTriggers.push_back(pBoost);
+	}
 }
 
 void Biome::InitBiomeCold() {
@@ -53,10 +80,12 @@ void Biome::InitBiomeCold() {
 
 		// ========= A METTRE DANS UNE METHODE ========= //
 		const PxU32 shapeCount = pPhysXtriggChangBiome->getNbShapes();
-		PxShape* shape[1];
-		pPhysXtriggChangBiome->getShapes(shape, shapeCount);
-		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		std::vector<PxShape*> shapes(shapeCount);
+		pPhysXtriggChangBiome->getShapes(shapes.data(), shapeCount);
+		for (auto& shape : shapes) {
+			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+			shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+		}
 		// ============================================= //
 
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
@@ -82,7 +111,7 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 			actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
 			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&	
 			actor != PhysXManager::GetInstance().GetCameraToRemove()				&& 
-			actor != SpaceManager::GetInstance().GetStorm()->GetRigidDynamic())		{
+			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
 		}
 	}
@@ -108,7 +137,7 @@ void Biome::RemoveStaticActorsFromPhysXScene() {
 	for (auto& actor : actors) {
 		if (actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&
 			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&
-			actor != SpaceManager::GetInstance().GetStorm()->GetRigidDynamic())		{
+			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
 		}
 	}
@@ -186,3 +215,20 @@ void Biome::Cleanup() {
 	}
 	backSets.clear();
 }
+
+void Biome::RemoveInvTrigger(PxActor* object) {
+	//auto it = std::find(invTriggers.begin(), invTriggers.end(), object);
+	//if (it != invTriggers.end()) 
+	//	invTriggers.erase(it);
+}
+
+void Biome::RemoveVisTrigger(PxActor* object) {
+	auto it = std::find_if(visTriggers.begin(), visTriggers.end(), [object] (StaticMeshObject* visTrigger) {
+				return static_cast<PxActor*>(visTrigger->GetRigidStatic()) == object;
+				});
+
+	if (it != visTriggers.end())
+		visTriggers.erase(it);
+}
+
+//void RemoveAnimal() {}

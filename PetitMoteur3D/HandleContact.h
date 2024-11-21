@@ -19,4 +19,5 @@ public:
 	void onConstraintBreak(PxConstraintInfo* constraints, PxU32 count) override {}
 
 	void HandleCameraHardObjectContact(const PxContactPair* pairs, PxU32 indicePair);
+	void HandleVehiculeBoostContact(const PxTriggerPair* pairs, PxU32 indicePair);
 };

@@ -10,7 +10,7 @@ private:
     SpaceManager& operator=(const SpaceManager&) = delete;
 
     DirectXMeshObject* pObjectSkybox = nullptr;
-    DynamicMeshObject* pStorm = nullptr;
+    StaticMeshObject* pStorm = nullptr;
 
     unsigned int level = 1;
     bool isStormHemisphereTop = true;
@@ -21,10 +21,11 @@ public:
         return instance;
     }
 
-    DynamicMeshObject* GetStorm() { return pStorm; }
+    StaticMeshObject* GetStorm() { return pStorm; }
     bool GetIsStormHemisphereTop() { return isStormHemisphereTop; }
 
     void RestartLevel() { level = 1; }
+    void RestartGame();
 
     void Init();
 
