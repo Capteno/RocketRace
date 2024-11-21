@@ -112,6 +112,21 @@ void SpaceManager::Draw() {
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
 }
 
+void SpaceManager::RestartGame() {
+	VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
+	VehicleManager::GetInstance().GetVehicle()->initVehicle();
+	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
+	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
+
+	pStorm->GetRigidDynamic()->setGlobalPose(INIT_TRANSFORM_STORM);
+
+	Chronometer::GetInstance().Stop();
+	Chronometer::GetInstance().Start();
+
+	PlanetManager::GetInstance().RestartBiomes();
+	RestartLevel();
+}
+
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //
 // ==================================================================================================================================================== //

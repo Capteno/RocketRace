@@ -140,12 +140,10 @@ void Vehicle::cleanupVehicle()
 void Vehicle::stepPhysics(float timestep)
 {
 	if (VehicleManager::GetInstance().IsTakingBoost()) {
-		PxVec3 vec = rigidDynamic->getGlobalPose().q.getBasisVector2().getNormalized();
-		//PxVec3 vec2 = rigidDynamic->getGlobalPose().p.getNormalized();
-		float vitesse = rigidDynamic->getLinearVelocity().magnitude();
-		//rigidDynamic->addForce(-vec2 * 10000, PxForceMode::eIMPULSE, true);
+		PxVec3 forward = rigidDynamic->getGlobalPose().q.getBasisVector2().getNormalized();
+		float speed = rigidDynamic->getLinearVelocity().magnitude();
 		
-		rigidDynamic->addForce(vec * (4000+(55-vitesse) / 55 *4000), PxForceMode::eIMPULSE, true);
+		rigidDynamic->addForce(forward * (32000+(55- speed) / 55 *32000), PxForceMode::eIMPULSE, true);
 
 		VehicleManager::GetInstance().SetIsTakingBoost(false);
 	}

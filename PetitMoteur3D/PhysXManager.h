@@ -64,8 +64,6 @@ public:
     PxMaterial*             GetMaterial()               { return pxMaterial; }
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
-    void RestartGame();
-
     bool isActorInAreaVehicule(PxRigidActor* actor);
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX

@@ -36,7 +36,7 @@ void Biome::InitBiomeWarm() {
 		invTriggers.push_back(pObjectMur);
 	}
 
-	
+
 
 
 }
@@ -64,7 +64,7 @@ void Biome::InitBiomeCold() {
 	}
 
 	// ============================ Lightning Bolt Boost
-	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, -RADIUS_PLANET - 2.0f, 0.0f), 5.0f, 5.0f, 5.0f, STypeObject::eTriggerBoost);
+	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, -RADIUS_PLANET - 2.0f, 10.0f), 1.0f, 1.0f, 1.0f, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug
 
 	if (pBoostPX != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX);

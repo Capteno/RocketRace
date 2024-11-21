@@ -78,8 +78,8 @@ constexpr float ORIENTATION_BACK	= -0.15f * XM_PI / 2;					//
 // ================================ PLANET ================================ //
 																			//
 constexpr int			MASS_GRAVITY_CENTER = 50000;						//
-constexpr float			RADIUS_PLANET		= 500.0f;						//
-constexpr float			GRAVITY_VALUE		= 90.0f;						//
+constexpr float			RADIUS_PLANET		= 600.0f;						//
+constexpr float			GRAVITY_VALUE		= 110.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 constexpr float			INIT_X_POS_PLANET	= 0.0f;							//
 constexpr float			INIT_Y_POS_PLANET	= 0.0f;							//
@@ -112,11 +112,11 @@ constexpr float			SIZE_X_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Y_VEHICLE = 10.0f;								//
 constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
 const     PxQuat		INIT_ROT_VEHICLE =									//
-						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));			//	A AJUSTER
+						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//	A AJUSTER
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 						PxVec3(	0.0f,										//
-								RADIUS_PLANET+1,										// 
-								0.0f),									//
+								RADIUS_PLANET+1,							// 
+								0.0f),										//
 								INIT_ROT_VEHICLE);							//
 																			//
 // ================================ TUNNEL ================================	// 
@@ -133,11 +133,11 @@ constexpr float			Z_TRIGGER			= 0.1f;							//
 																			//
 constexpr float			X_POS_TRIGGER_AB	= 0.0f;							//
 constexpr float			Y_POS_TRIGGER_AB	= 15.0f;						//
-constexpr float			Z_POS_TRIGGER_AB	= 500.0f;						//
+constexpr float			Z_POS_TRIGGER_AB	= RADIUS_PLANET;				//
 																			//
 constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
 constexpr float			Y_POS_TRIGGER_BA	= -15.0f;						//
-constexpr float			Z_POS_TRIGGER_BA	= -500.0f;						//
+constexpr float			Z_POS_TRIGGER_BA	= -RADIUS_PLANET;				//
 																			//
 const     PxQuat		ROT_TRIGGER			=								//
 						PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0));				//

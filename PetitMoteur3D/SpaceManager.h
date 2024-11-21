@@ -25,6 +25,7 @@ public:
     bool GetIsStormHemisphereTop() { return isStormHemisphereTop; }
 
     void RestartLevel() { level = 1; }
+    void RestartGame();
 
     void Init();
 

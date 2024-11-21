@@ -67,20 +67,6 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	printf("RocketRace done.\n");
 }
 
-void PhysXManager::RestartGame() {
-	VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
-	VehicleManager::GetInstance().GetVehicle()->initVehicle();
-	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
-	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
-
-	SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->setGlobalPose(INIT_TRANSFORM_STORM);
-
-	Chronometer::GetInstance().Stop();
-	Chronometer::GetInstance().Start();
-
-	PlanetManager::GetInstance().RestartBiomes();
-}
-
 bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	PxVec3 vehiculePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 	PxBounds3 bounds = actor->getWorldBounds(); // On récupère la bounding box de l'actor

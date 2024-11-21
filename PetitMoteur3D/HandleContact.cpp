@@ -12,28 +12,27 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
 };
 
 void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
-    for (PxU32 indicePair = 0; indicePair < count; ++indicePair) {
-        const PxTriggerPair& pair = pairs[indicePair];
-        PxShape* triggerShape = pair.triggerShape;
-        PxShape* otherShape = pair.otherShape;
+
+    const PxTriggerPair& current = *pairs++;
+    if (current.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) {
+
+        PxShape* triggerShape = current.triggerShape;
+        PxShape* otherShape = current.otherShape;
 
         const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
         const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
-        if(pair.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) { // On ne veut activer le trigger qu'une seule fois
+        bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
-            bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
-                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
+        bool isVehicule_Boost       =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
-            bool isVehicule_Boost = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
-
-            if (isVehicle_TriggChgBio) {
-                PlanetManager::GetInstance().SetIsChangingBiome(true);
-            }
-            if (isVehicule_Boost) {
-                HandleVehiculeBoostContact(pairs, indicePair);
-            }
+        if (isVehicle_TriggChgBio) {
+            PlanetManager::GetInstance().SetIsChangingBiome(true);
+        }
+        if (isVehicule_Boost) {
+            VehicleManager::GetInstance().SetIsTakingBoost(true);
         }
     }
 }
@@ -54,7 +53,6 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         if (isCamera_HardObject) {
             HandleCameraHardObjectContact(pairs, indicePair);
         }
-
     }
 }
 
@@ -99,15 +97,4 @@ void HandleContact::HandleCameraHardObjectContact(const PxContactPair* pairs, Px
     if (InputManager::GetInstance()->ToucheAppuyee(DIK_B)) {    // Si on passe en caméra première personne
         if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetStateContactThirdCam(false); }                   // Si le joueur est sur la 3ème personne cam
     }
-}
-
-void HandleContact::HandleVehiculeBoostContact(const PxTriggerPair* pairs, PxU32 indicePair) {
-    const PxTriggerPair& cp = pairs[indicePair];
-   
-    PxActor* vechicleActor = pairs->triggerActor;
-    PxActor* boostActor = pairs->otherActor;
-        
-    VehicleManager::GetInstance().SetIsTakingBoost(true);
-       
-    //PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(boostActor);
 }
