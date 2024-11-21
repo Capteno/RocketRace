@@ -26,12 +26,12 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
                                             (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
             bool isVehicule_Boost = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
-                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
+                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
             if (isVehicle_TriggChgBio) {
                 PlanetManager::GetInstance().SetIsChangingBiome(true);
             }
-            else if (isVehicule_Boost) {
+            if (isVehicule_Boost) {
                 HandleVehiculeBoostContact(pairs, indicePair);
             }
         }
@@ -103,12 +103,11 @@ void HandleContact::HandleCameraHardObjectContact(const PxContactPair* pairs, Px
 
 void HandleContact::HandleVehiculeBoostContact(const PxTriggerPair* pairs, PxU32 indicePair) {
     const PxTriggerPair& cp = pairs[indicePair];
-    if (cp.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) { // On ne veut activer le trigger qu'une seule fois
-        PxActor* vechicleActor = pairs->triggerActor;
-        PxActor* boostActor = pairs->otherActor;
+   
+    PxActor* vechicleActor = pairs->triggerActor;
+    PxActor* boostActor = pairs->otherActor;
         
-        VehicleManager::GetInstance().SetIsTakingBoost(true);
+    VehicleManager::GetInstance().SetIsTakingBoost(true);
        
-        //PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(boostActor);
-    }
+    //PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(boostActor);
 }

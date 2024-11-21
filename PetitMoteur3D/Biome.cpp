@@ -36,30 +36,7 @@ void Biome::InitBiomeWarm() {
 		invTriggers.push_back(pObjectMur);
 	}
 
-	// ============================ Lightning Bolt Boost
-	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, 502.0f, 0.0f), 1.5f, 1.0f, 0.5f, STypeObject::eTriggerBoost);
-
-	if (pBoostPX != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX);
-
-		const PxU32 shapeCount = pBoostPX->getNbShapes();
-		PxShape* shape[1];
-		pBoostPX->getShapes(shape, shapeCount);
-		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
-		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
-
-		// Load le .obj 
-		ChargeurOBJ chargeurBoost;
-		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });	
-
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost, MoteurWindows::GetInstance().GetDispositif());
-		pBoostDX->UpdateMatScaling(XMMatrixScaling( 0.5f, 0.5f, 0.5f));
-
-		// Création du StaticMeshObject
-		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
-		visTriggers.push_back(pBoost);
-	}
+	
 
 
 }
@@ -84,6 +61,31 @@ void Biome::InitBiomeCold() {
 		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(xMur + 50.0f, yMur, zMur + 50.0f, MoteurWindows::GetInstance().GetDispositif());
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
+	}
+
+	// ============================ Lightning Bolt Boost
+	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(0.0f, -RADIUS_PLANET - 2.0f, 0.0f), 5.0f, 5.0f, 5.0f, STypeObject::eTriggerBoost);
+
+	if (pBoostPX != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX);
+
+		const PxU32 shapeCount = pBoostPX->getNbShapes();
+		PxShape* shape[1];
+		pBoostPX->getShapes(shape, shapeCount);
+		shape[0]->setFlag(PxShapeFlag::eSIMULATION_SHAPE, false);
+		shape[0]->setFlag(PxShapeFlag::eTRIGGER_SHAPE, true);
+
+		// Load le .obj 
+		ChargeurOBJ chargeurBoost;
+		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost, MoteurWindows::GetInstance().GetDispositif());
+		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
+		visTriggers.push_back(pBoost);
 	}
 }
 

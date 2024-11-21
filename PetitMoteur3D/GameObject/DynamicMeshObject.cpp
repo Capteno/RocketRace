@@ -30,7 +30,7 @@ void DynamicMeshObject::SimulateGravity() {
 		float distance = vecOriginToObject.magnitudeSquared();
 
 		float norm = MASS_GRAVITY_CENTER * rigidDynamic->getMass() * GRAVITY_VALUE;
-		auto gravityForce = vecOriginToObject.getNormalized() * norm / distance;
+		auto gravityForce = vecOriginToObject.getNormalized() * norm / (RADIUS_PLANET* RADIUS_PLANET);
 		rigidDynamic->addForce(gravityForce);
 	}
 }
