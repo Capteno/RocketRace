@@ -29,7 +29,7 @@ private:
 
     // Stockage des objets mesh
     std::map<std::string, UIElement*> uiObjects;
-    //std::unique_ptr<AfficheurSprite> mesh;
+
     std::unique_ptr<Gdiplus::Font> font;
     std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
     int width;

@@ -141,9 +141,6 @@
     <ClCompile Include="Sphere.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Terrain.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
-    </ClCompile>
     <ClCompile Include="Horloge.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
@@ -333,9 +330,6 @@
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Sphere.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Terrain.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">

@@ -10,6 +10,7 @@ private:
     SpaceManager& operator=(const SpaceManager&) = delete;
 
     DirectXMeshObject* pObjectSkybox = nullptr;
+	DirectXMeshObject* pObjectBox = nullptr;
     StaticMeshObject* pStorm = nullptr;
 
     unsigned int level = 1;
@@ -30,7 +31,7 @@ public:
     void Init();
 
 	void InitSkybox();
-
+    void InitBox();
     void InitStorm();
 
 	void SimulateGravity();

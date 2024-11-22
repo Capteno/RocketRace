@@ -315,8 +315,7 @@ void MoteurWindows::BeginRenderSceneSpecific()
 
 	// On réinitialise le tampon de profondeur
 	ID3D11DepthStencilView* pDepthStencilView = pDispositif -> GetDepthStencilView();
-	pImmediateContext->ClearDepthStencilView(pDepthStencilView,
-	D3D11_CLEAR_DEPTH, 1.0f, 0);
+	pImmediateContext->ClearDepthStencilView(pDepthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 
 	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
@@ -325,8 +324,8 @@ void MoteurWindows::BeginRenderSceneSpecific()
 void MoteurWindows::BeginRenderShadowMap() {
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV();
-	pImmediateContext->ClearDepthStencilView(pShadowMapDSV,
-		D3D11_CLEAR_DEPTH, 1.0f, 0);
+
+	pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
 	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
 }
 

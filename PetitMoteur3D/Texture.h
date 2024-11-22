@@ -7,8 +7,8 @@ namespace PM3D
 	{
 	public:
 		Texture();
-		Texture(const std::wstring& filename, DispositifD3D11* pDispositif, bool autre);
-		Texture(const std::wstring& filename, DispositifD3D11* pDispositif);
+		Texture(const std::wstring& filename, bool autre);
+		Texture(const std::wstring& filename);
 		~Texture();
 
 		const std::wstring& GetFilename() const { return m_Filename; }

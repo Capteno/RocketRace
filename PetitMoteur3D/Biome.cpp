@@ -25,7 +25,7 @@ void Biome::InitBiomeWarm() {
 		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
 
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes);
 		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
@@ -45,7 +45,7 @@ void Biome::InitBiomeCold() {
 		chargeurMontagnesFroid.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\" });
 
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pMontagnesFroidDX = std::make_unique<ObjetMesh>(chargeurMontagnesFroid, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<ObjetMesh> pMontagnesFroidDX = std::make_unique<ObjetMesh>(chargeurMontagnesFroid);
 		pMontagnesFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
@@ -53,7 +53,18 @@ void Biome::InitBiomeCold() {
 		colliders.push_back(pMountains);
 	}
 
+	// =========================Sapin Froid
+	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
 
+	if (pSapinFroidPX != nullptr) {
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJSapinFroid());
+		pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
+		colliders.push_back(pSapin);
+	}
 
 }
 
@@ -63,7 +74,7 @@ void Biome::InitTriggBiomeAtoB() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -75,7 +86,7 @@ void Biome::InitTriggBiomeBtoA() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -100,7 +111,7 @@ void Biome::InitMountaignsBiomeA() {
 		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
 
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes);
 		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		// Création du StaticMeshObject
@@ -119,7 +130,7 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }
 
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(), MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost());
 		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
 		// Création du StaticMeshObject
@@ -219,6 +230,21 @@ void Biome::Draw() {
 
 	for (auto& pVisTrigger : visTriggers) {
 		pVisTrigger->GetMesh()->Draw();
+	}
+}
+
+void Biome::DrawShadowMap()
+{
+	for (auto& pCollider : colliders) {
+		pCollider->GetMesh()->DrawShadowMap();
+	}
+
+	for (auto& pBackSet : backSets) {
+		pBackSet->GetMesh()->DrawShadowMap();
+	}
+
+	for (auto& pVisTrigger : visTriggers) {
+		pVisTrigger->GetMesh()->DrawShadowMap();
 	}
 }
 

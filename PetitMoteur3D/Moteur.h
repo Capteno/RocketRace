@@ -4,8 +4,6 @@
 
 #include "StormMesh.h"
 #include "Skybox.h"
-#include "Sphere.h"
-#include "Terrain.h"
 #include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
 
@@ -157,7 +155,7 @@ private:
 			UIManager::GetInstance().HandleInputs();
 
 			if (gameState == GAME) {
-				//SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
+				SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
 				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène

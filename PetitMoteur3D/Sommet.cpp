@@ -16,6 +16,7 @@ namespace PM3D
 	};
 
 	UINT Sommet::numElements = ARRAYSIZE(Sommet::layout);
+
 	Sommet::Sommet(XMFLOAT3& _position, XMFLOAT3& _normal, const XMFLOAT2& coordTex /*= XMFLOAT2(0.0f, 0.0f)*/)
 	{
 		m_Position = _position;

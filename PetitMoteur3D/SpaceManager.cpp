@@ -3,6 +3,7 @@
 #include "PlanetManager.h"
 #include "MoteurWindows.h"
 #include "SpaceManager.h"
+#include "Box.h"
 
 // ==================================================================================================================================================== //
 // ================================================================== INITIALISATION ================================================================== //
@@ -11,6 +12,7 @@
 
 void SpaceManager::Init() {
 	InitSkybox();
+	InitBox();
 	InitStorm();
 
 	PlanetManager::GetInstance().InitAllObjects();
@@ -19,11 +21,20 @@ void SpaceManager::Init() {
 void SpaceManager::InitSkybox() {
 
 	// Création du mesh
-	auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f, MoteurWindows::GetInstance().GetDispositif());
-	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap2.dds", MoteurWindows::GetInstance().GetDispositif()));
+	auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f);
+	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap2.dds"));
 
 	// Création de l'objet DirectXMeshObject
 	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
+}
+
+void SpaceManager::InitBox() {
+	// Création du mesh
+	auto pBox = std::make_unique<Box>(5.0f, 5.0f, 5.0f);
+	pBox.get()->UpdateMatTranslation(XMMatrixTranslation(0, 580, 200));
+
+	// Création de l'objet DirectXMeshObject
+	pObjectBox = new DirectXMeshObject(std::move(pBox));
 }
 
 void SpaceManager::InitStorm() {
@@ -38,8 +49,8 @@ void SpaceManager::InitStorm() {
 		pPhysXStorm->getShapes(shapes.data(), shapeCount);
 
 		// Création du mesh
-		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, MoteurWindows::GetInstance().GetDispositif());
-		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds", MoteurWindows::GetInstance().GetDispositif()));
+		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
+		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds"));
 
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshStorm), pPhysXStorm);
 		pStorm = pObjectMur;
@@ -99,26 +110,6 @@ void SpaceManager::MoveStorm() {
 		level++;
 		isStormHemisphereTop = true;
 	}
-
-	// =============== NECESSAIRE CAR LE CONTACT DANS LE FILTER EST BUG ET TROUVÉ TROP LOIN =========================== //
-	//PxVec3 posVehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
-	//PxVec3 vecDirStorm = SpaceManager::GetInstance().GetStorm()->GetRigidDynamic()->getGlobalPose().p.getNormalized();
-
-	//PxVec3 vecStormOnPlanet = vecDirStorm * RADIUS_PLANET;
-
-	//if (isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) ) {
-	//	if (posVehicule.z < vecStormOnPlanet.z) {
-	//		MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-	//		Chronometer::GetInstance().Pause();
-	//	}
-	//}
-
-	//else if(!isStormHemisphereTop && (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) ){
-	//	if (posVehicule.z > vecStormOnPlanet.z) {
-	//		MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-	//		Chronometer::GetInstance().Pause();
-	//	}
-	//}
 }
 
 void SpaceManager::Anime(float tempsEcoule) {
@@ -128,8 +119,15 @@ void SpaceManager::Anime(float tempsEcoule) {
 void SpaceManager::Draw() {
 	pObjectSkybox->GetMesh()->Draw();
 	pStorm->GetMesh()->Draw();
+	pObjectBox->GetMesh()->Draw();
 	PlanetManager::GetInstance().Draw();
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
+}
+
+void SpaceManager::DrawShadowMap() {
+	pObjectBox->GetMesh()->DrawShadowMap();
+	VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap();
+	PlanetManager::GetInstance().DrawShadowMap();
 }
 
 void SpaceManager::RestartGame() {
@@ -145,11 +143,6 @@ void SpaceManager::RestartGame() {
 
 	PlanetManager::GetInstance().RestartBiomes();
 	RestartLevel();
-}
-
-void SpaceManager::DrawShadowMap() {
-	VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap();
-	PlanetManager::GetInstance().DrawShadowMap();
 }
 
 // ==================================================================================================================================================== //

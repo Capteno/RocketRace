@@ -1,6 +1,8 @@
 #pragma once
 
 #include "PxPhysicsAPI.h"
+#include <DirectXMath.h>
+
 using namespace physx;
 using namespace DirectX;
 
@@ -60,9 +62,9 @@ constexpr float Z_DIFF_FIRST		= 1.5f;									//
 constexpr float ORIENTATION_FIRST	= 0.0f * XM_PI / 2;						//
 																			//
 // =========================== THIRD PERSON CAM =========================== //
-constexpr float X_DIFF_THIRD		= 0.0f;// 0.0f;							//
-constexpr float Y_DIFF_THIRD		= 10.0f;// 10.0f;						//
-constexpr float Z_DIFF_THIRD		= -35.0f;// -35.0f;						//
+constexpr float X_DIFF_THIRD		= 0.0f;									//
+constexpr float Y_DIFF_THIRD		= 10.0f;								//
+constexpr float Z_DIFF_THIRD		= -35.0f;								//
 constexpr float ORIENTATION_THIRD	= -0.15f * XM_PI / 2;					//
 																			//
 // ============================ BACK PERSON CAM =========================== //
@@ -163,30 +165,11 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 // ==================================================================== DIRECTX11 ===================================================================== //
 																			//
 // =============================== LUMIERE ================================ //
+																			//		
+constexpr XMVECTOR INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
-constexpr float INIT_X_POS_SUNLIGHT		= 0.0f;								//
-constexpr float INIT_Y_POS_SUNLIGHT		= 1000.0f;							//
-constexpr float INIT_Z_POS_SUNLIGHT		= 0.0f;								//
-constexpr float INIT_W_POS_SUNLIGHT		= 1.0f;								//
-																			//
-constexpr float INIT_X_POS_CAM			= 0.0f;								//
-constexpr float INIT_Y_POS_CAM			= 3.0f;								//
-constexpr float INIT_Z_POS_CAM			= -5.0f;							//
-constexpr float INIT_W_POS_CAM			= 1.0f;								//
-																			//
-constexpr float INIT_X_VALUE_AMBIENT	= 0.2f;								//
-constexpr float INIT_Y_VALUE_AMBIENT	= 0.2f;								//
-constexpr float INIT_Z_VALUE_AMBIENT	= 0.2f;								//
-constexpr float INIT_W_VALUE_AMBIENT	= 1.0f;								//
-																			//
-constexpr float INIT_X_VALUE_DIFFUSE	= 1.0f;								//
-constexpr float INIT_Y_VALUE_DIFFUSE	= 1.0f;								//
-constexpr float INIT_Z_VALUE_DIFFUSE	= 1.0f;								//
-constexpr float INIT_W_VALUE_DIFFUSE	= 1.0f;								//
-																			//
-constexpr float INIT_X_VALUE_SPECULAR	= 0.6f;								//
-constexpr float INIT_Y_VALUE_SPECULAR	= 0.6f;								//
-constexpr float INIT_Z_VALUE_SPECULAR	= 0.6f;								//
-constexpr float INIT_W_VALUE_SPECULAR	= 1.0f;								//
+constexpr XMVECTOR INIT_VALUE_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR INIT_VALUE_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
+constexpr XMVECTOR INIT_VALUE_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
 // ========================================================================	// 
