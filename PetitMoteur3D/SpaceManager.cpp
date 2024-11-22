@@ -72,7 +72,7 @@ void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
 	//pStorm->Update();
-	MoveStorm();
+	//MoveStorm();
 }
 
 void SpaceManager::UpdateActorsPhysX() {
