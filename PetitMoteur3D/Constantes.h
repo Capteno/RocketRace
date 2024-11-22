@@ -122,7 +122,7 @@ constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
 const     PxQuat		INIT_ROT_VEHICLE =									//
 						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//	A AJUSTER
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
-						PxVec3(	0.0f,										//
+						PxVec3(	20.0f,										//
 								RADIUS_PLANET+1,							// 
 								0.0f),										//
 								INIT_ROT_VEHICLE);							//

@@ -1,6 +1,7 @@
 #pragma once
 #include "GameObject/PhysXStaticObject.h"
 #include "GameObject/StaticMeshObject.h"
+#include "GameObject/TypeObject.h"
 
 class Biome
 {
@@ -33,6 +34,7 @@ public:
 
     void InitMountaignsBiomeA();
 
+    void CreatePrePlacedBlenderOBJ(std::string fileName, std::string filePath, STypeObject::Enum typeObject);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
 
 	void SimulateGravity();

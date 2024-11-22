@@ -15,7 +15,6 @@ void Biome::InitBiomeWarm() {
 	InitMountaignsBiomeA();
 	InitBoostsBiomeA();
 
-	// Load le .obj 
 	ChargeurOBJ chargeurMontagnes;
 	chargeurMontagnes.Chargement(ParametresChargement{ "arbreTest.obj", ".\\modeles\\" });
 
@@ -36,7 +35,7 @@ void Biome::InitBiomeWarm() {
 void Biome::InitBiomeCold() {
 	InitTriggBiomeBtoA();
 
-	// =========================Montagnes Froid
+	// ========================= Montagnes Froid
 	PxRigidStatic* pMontagnesFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pMontagnesFroidPX != nullptr) {
@@ -53,7 +52,7 @@ void Biome::InitBiomeCold() {
 		colliders.push_back(pMountains);
 	}
 
-	// =========================Sapin Froid
+	// ========================= Sapin Froid
 	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pSapinFroidPX != nullptr) {
@@ -101,27 +100,30 @@ void Biome::InitBoostsBiomeB() {
 }
 
 void Biome::InitMountaignsBiomeA() {
-	// Load le .obj 
-	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ "BiomeA_Montagnes.obj", ".\\modeles\\" });
-
-	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeA_Montagnes.obj", ".\\modeles\\", STypeObject::eHardObject);
-
-	if (pMontagnesPX != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
-
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes);
-		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		colliders.push_back(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX));
-	}
+	CreatePrePlacedBlenderOBJ("BiomeChaud_Montagne1.obj", ".\\modeles\\", STypeObject::eHardObject);
+	CreatePrePlacedBlenderOBJ("BiomeChaud_Montagne2.obj", ".\\modeles\\", STypeObject::eHardObject);
+	CreatePrePlacedBlenderOBJ("BiomeChaud_Montagne3.obj", ".\\modeles\\", STypeObject::eHardObject);
 }
 
 // ==================================================================================================================================================== //
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
+
+void Biome::CreatePrePlacedBlenderOBJ(std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+	ChargeurOBJ chargeur;
+	chargeur.Chargement(ParametresChargement{ fileName, filePath });
+
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, typeObject);
+
+	if (pPhysXOBJ != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ);
+
+		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
+		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		colliders.push_back(new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ));
+	}
+}
 
 void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(transform, X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
