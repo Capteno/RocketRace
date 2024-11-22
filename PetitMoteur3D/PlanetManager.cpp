@@ -112,7 +112,7 @@ void PlanetManager::DrawShadowMap() {
 
 	pSphere->GetMesh()->DrawShadowMap();
 
-	pCurrentBiome->Draw();
+	pCurrentBiome->DrawShadowMap();
 }
 
 // ==================================================================================================================================================== //
