@@ -11,6 +11,7 @@
 #include "Camera.h" 
 #include "VehiculeCamera.h" 
 #include "CameraManager.h"
+#include "ChargeurOBJManager.h"
 
 #include "InputManager.h" 
 #include "ChargeurOBJ.h" 
@@ -93,6 +94,8 @@ public:
 
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
 
+		ChargeurOBJManager::GetInstance().InitChargeurs();			// Initialisation de tous les chargeurs OBJ redondant
+
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		
 		VehicleManager::GetInstance().Init();						// Initialisation du véhicule
@@ -152,7 +155,7 @@ private:
 			UIManager::GetInstance().HandleInputs();
 
 			if (gameState == GAME) {
-				SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
+				//SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
 				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène

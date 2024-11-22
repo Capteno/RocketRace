@@ -129,6 +129,7 @@
     <ClCompile Include="Biome.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="ChargeurOBJManager.cpp" />
     <ClCompile Include="LightManager.cpp" />
     <ClCompile Include="Objet3D.cpp" />
     <ClCompile Include="StormMesh.cpp" />
@@ -223,6 +224,7 @@
     <ClInclude Include="Biome.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="ChargeurOBJManager.h" />
     <ClInclude Include="LightManager.h" />
     <ClInclude Include="StormMesh.h" />
     <ClInclude Include="Camera.h" />

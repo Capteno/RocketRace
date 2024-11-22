@@ -3,6 +3,7 @@
 #include "PhysXManager.h"
 #include "PlanetManager.h"
 #include "TextureManager.h"
+#include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
 // ==================================================================================================================================================== //
@@ -11,11 +12,60 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeAtoB();
+	InitMountaignsBiomeA();
 	InitBoostsBiomeA();
+
+	// Load le .obj 
+	ChargeurOBJ chargeurMontagnes;
+	chargeurMontagnes.Chargement(ParametresChargement{ "arbreTest.obj", ".\\modeles\\" });
+
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "arbreTest.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMontagnesPX != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes, MoteurWindows::GetInstance().GetDispositif());
+		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		colliders.push_back(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX));
+	}
 }
 
 void Biome::InitBiomeCold() {
 	InitTriggBiomeBtoA();
+
+	// =========================Montagnes Froid
+	PxRigidStatic* pMontagnesFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMontagnesFroidPX != nullptr) {
+		// Load le .obj 
+		ChargeurOBJ chargeurMontagnesFroid;
+		chargeurMontagnesFroid.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\" });
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMontagnesFroidDX = std::make_unique<ObjetMesh>(chargeurMontagnesFroid, MoteurWindows::GetInstance().GetDispositif());
+		pMontagnesFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pMountains = new StaticMeshObject(std::move(pMontagnesFroidDX), pMontagnesFroidPX);
+		colliders.push_back(pMountains);
+	}
+
+	// =========================Sapin Froid
+	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pSapinFroidPX != nullptr) {
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJSapinFroid(), MoteurWindows::GetInstance().GetDispositif());
+		pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
+		colliders.push_back(pSapin);
+	}
+
 }
 
 void Biome::InitTriggBiomeAtoB() {
@@ -50,6 +100,25 @@ void Biome::InitBoostsBiomeB() {
 
 }
 
+void Biome::InitMountaignsBiomeA() {
+	// Load le .obj 
+	ChargeurOBJ chargeurMontagnes;
+	chargeurMontagnes.Chargement(ParametresChargement{ "BiomeA_Montagnes.obj", ".\\modeles\\" });
+
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeA_Montagnes.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMontagnesPX != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes, MoteurWindows::GetInstance().GetDispositif());
+		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		colliders.push_back(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX));
+	}
+}
+
 // ==================================================================================================================================================== //
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
@@ -60,12 +129,8 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 	if (pBoostPX != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }
 
-		// Load le .obj 
-		ChargeurOBJ chargeurBoost;
-		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });
-
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost);
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(), MoteurWindows::GetInstance().GetDispositif());
 		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
 		// Création du StaticMeshObject

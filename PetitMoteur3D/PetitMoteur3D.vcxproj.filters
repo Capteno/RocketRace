@@ -306,6 +306,9 @@
     <ClCompile Include="LightManager.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="ChargeurOBJManager.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -520,6 +523,9 @@
     </ClInclude>
     <ClInclude Include="LightManager.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ChargeurOBJManager.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
