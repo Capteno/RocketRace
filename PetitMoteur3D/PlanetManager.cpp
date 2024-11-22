@@ -45,9 +45,6 @@ void PlanetManager::InitSphere() {
 }
 
 void PlanetManager::InitMountains() {
-	// Load le .obj 
-	ChargeurOBJ chargeurMontagnes;
-	chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\" });
 
 	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\", STypeObject::eHardObject);
 

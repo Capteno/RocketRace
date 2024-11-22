@@ -35,6 +35,26 @@ void Biome::InitBiomeWarm() {
 
 void Biome::InitBiomeCold() {
 	InitTriggBiomeBtoA();
+
+	// =========================Montagnes Froid
+	PxRigidStatic* pMontagnesFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMontagnesFroidPX != nullptr) {
+		// Load le .obj 
+		ChargeurOBJ chargeurMontagnesFroid;
+		chargeurMontagnesFroid.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\" });
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMontagnesFroidDX = std::make_unique<ObjetMesh>(chargeurMontagnesFroid, MoteurWindows::GetInstance().GetDispositif());
+		pMontagnesFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pMountains = new StaticMeshObject(std::move(pMontagnesFroidDX), pMontagnesFroidPX);
+		colliders.push_back(pMountains);
+	}
+
+
+
 }
 
 void Biome::InitTriggBiomeAtoB() {
