@@ -36,7 +36,18 @@ void Biome::InitBiomeCold() {
 		colliders.push_back(pMountains);
 	}
 
+	// =========================Sapin Froid
+	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
 
+	if (pSapinFroidPX != nullptr) {
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJSapinFroid(), MoteurWindows::GetInstance().GetDispositif());
+		pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
+		colliders.push_back(pSapin);
+	}
 
 }
 
