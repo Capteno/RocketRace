@@ -12,22 +12,17 @@ namespace PM3D
 	{
 	public:
 		ObjetMesh() = default;
-		ObjetMesh(const IChargeur& chargeur, DispositifD3D11* pDispositif);
+		ObjetMesh(const IChargeur& chargeur);
 		~ObjetMesh() override;
 
 		void Draw();
 		void DrawShadowMap();
 
 		void InitEffet();
-		void InitEffetShadowMap();
 
 		void Anime(float tempsEcoule);
 
 	protected:
-		std::vector<int> SubsetIndex;
-		std::vector<int> SubsetMaterialIndex;
-
-
 		
 		class CMaterial
 		{
@@ -71,40 +66,21 @@ namespace PM3D
 			XMVECTOR vSMat; // la valeur spéculaire du matériau
 			float puissance; // la puissance de spécularité
 			int bTex; // Texture ou materiau
-			XMFLOAT2 remplissage;
+			XMFLOAT2 remplissage; // Ne sert à rien, garanti le multiple de 16
 		};
 
 		struct ShadowMapShadersParams // toujours un multiple de 16 pour les constantes
 		{
-			XMMATRIX matWorldViewProj; // la matrice totale
+			XMMATRIX matLightWorldViewProj; // la matrice totale
 		};
 
 		void TransfertObjet(const IChargeur& chargeur);
 
 		// **** Données membres
-		// Pour le dessin
-		DispositifD3D11* pDispositif; // On prend en note le dispositif
-		ID3D11Buffer* pVertexBuffer;
-		ID3D11Buffer* pIndexBuffer;
 		// Les sous-objets
 		int NombreSubmesh; // Nombre de sous-objets dans le mesh
-		std::vector<int> SubmeshMaterialIndex; // Index des matériaux
-		std::vector<int> SubmeshIndex; // Index des sous-objets
+		std::vector<int> SubsetIndex; // Index des sous-objets
+		std::vector<int> SubsetMaterialIndex; // Index des matériaux
 		std::vector<CMaterial> Material; // Vecteur des matériaux
-
-
-		// Pour les effets et shaders
-		ID3D11SamplerState* pSampleState;
-		ID3D11Buffer* pConstantBuffer;
-		ID3DX11Effect* pEffet;
-		ID3DX11EffectTechnique* pTechnique;
-		ID3DX11EffectPass* pPasse;
-		ID3D11InputLayout* pVertexLayout;
-
-		ID3D11Buffer* pConstantBufferSM;
-		ID3DX11Effect* pEffetSM;
-		ID3DX11EffectTechnique* pTechniqueSM;
-		ID3DX11EffectPass* pPasseSM;
-		ID3D11InputLayout* pVertexLayoutSM;
 	};
 }

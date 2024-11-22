@@ -4,8 +4,6 @@
 
 #include "StormMesh.h"
 #include "Skybox.h"
-#include "Sphere.h"
-#include "Terrain.h"
 #include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
 

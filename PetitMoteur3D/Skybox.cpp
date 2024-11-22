@@ -16,12 +16,6 @@ namespace PM3D
 
 	Skybox::~Skybox()
 	{
-		DXRelacher(pConstantBuffer);
-		DXRelacher(pVertexLayout);
-		DXRelacher(pIndexBuffer);
-		DXRelacher(pVertexBuffer);
-		DXRelacher(pEffet);
-		DXRelacher(pSampleState);
 	}
 
 	// FONCTION : CBloc, constructeur paramétré 
@@ -29,11 +23,8 @@ namespace PM3D
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
 	// pDispositif: pointeur sur notre objet dispositif 
-	Skybox::Skybox(const float dx, const float dy, const float dz,
-		DispositifD3D11* pDispositif_)
-		: pDispositif(pDispositif_) // Prendre en note le dispositif 
+	Skybox::Skybox(const float dx, const float dy, const float dz)
 	{
-
 		// Les points 
 		XMFLOAT3 point[8] =
 		{
@@ -202,7 +193,7 @@ namespace PM3D
 		// Pour l’effet 
 		ID3DBlob* pFXBlob = NULL;
 
-		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongSkybox.fx", 0, 0, 0,
+		DXEssayer(D3DCompileFromFile(L"Shaders/Skybox.fx", 0, 0, 0,
 			"fx_5_0", 0, 0,
 			&pFXBlob, 0),
 			0);
@@ -232,23 +223,7 @@ namespace PM3D
 			&pVertexLayout),
 			DXE_CREATIONLAYOUT);
 
-		// Initialisation des paramètres de sampling de la texture 
-		D3D11_SAMPLER_DESC samplerDesc;
-		samplerDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
-		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.MipLODBias = 0.0f;
-		samplerDesc.MaxAnisotropy = 1;
-		samplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
-		samplerDesc.BorderColor[0] = 0;
-		samplerDesc.BorderColor[1] = 0;
-		samplerDesc.BorderColor[2] = 0;
-		samplerDesc.BorderColor[3] = 0;
-		samplerDesc.MinLOD = 0;
-		samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
-		// Création de l’état de sampling 
-		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
+		CreateSamplerState();
 	}
 
 	void Skybox::SetTexture(Texture* pTexture)

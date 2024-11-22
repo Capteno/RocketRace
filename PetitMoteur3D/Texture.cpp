@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "MoteurWindows.h"
 #include "strsafe.h"
 #include "Dispositif/dispositifd3d11.h"
 #include "Texture.h"
@@ -21,21 +22,19 @@ namespace PM3D
 	}
 
 
-	Texture::Texture(const std::wstring& filename, DispositifD3D11*
-		pDispositif)
+	Texture::Texture(const std::wstring& filename)
 		: m_Filename(filename)
 		, m_Texture(nullptr)
 	{
-		ID3D11Device* pDevice = pDispositif->GetD3DDevice();
+		ID3D11Device* pDevice = MoteurWindows::GetInstance().GetDispositif()->GetD3DDevice();
 		// Charger la texture en ressource
 		DXEssayer(CreateDDSTextureFromFile(pDevice,
 			m_Filename.c_str(),
 			nullptr,
-			&m_Texture), 0);//DXE_FICHIERTEXTUREINTROUVABLE
+			&m_Texture), DXE_FICHIERTEXTUREINTROUVABLE);
 	}
 
-	Texture::Texture(const std::wstring& filename, DispositifD3D11*
-		pDispositif, bool autre)
+	Texture::Texture(const std::wstring& filename, bool autre)
 		: m_Filename(filename)
 		, m_Texture(nullptr)
 	{
@@ -46,7 +45,7 @@ namespace PM3D
 		unsigned int miscFlags = D3D11_RESOURCE_MISC_TEXTURECUBE;
 		DDS_LOADER_FLAGS loadFlags = DDS_LOADER_DEFAULT;
 
-		ID3D11Device* pDevice = pDispositif->GetD3DDevice();
+		ID3D11Device* pDevice = MoteurWindows::GetInstance().GetDispositif()->GetD3DDevice();
 		// Charger la texture en ressource
 		DXEssayer(CreateDDSTextureFromFileEx(pDevice,
 			m_Filename.c_str(),
@@ -57,6 +56,6 @@ namespace PM3D
 			miscFlags,
 			loadFlags,
 			nullptr,
-			&m_Texture), 0);//DXE_FICHIERTEXTUREINTROUVABLE
+			&m_Texture), DXE_FICHIERTEXTUREINTROUVABLE);
 	}
 }

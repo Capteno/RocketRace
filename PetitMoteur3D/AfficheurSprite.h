@@ -26,7 +26,7 @@ namespace PM3D
 	class AfficheurSprite : public Objet3D
 	{
 	public:
-		AfficheurSprite(DispositifD3D11* pDispositif);
+		AfficheurSprite();
 		virtual ~AfficheurSprite();
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw();
@@ -39,7 +39,7 @@ namespace PM3D
 		class CSprite
 		{
 		public:
-			ID3D11ShaderResourceView* pTextureD3D;
+			ID3D11ShaderResourceView* pTextureD3D = nullptr;
 			XMMATRIX matPosDim;
 			bool bPanneau;
 			CSprite()
@@ -49,15 +49,9 @@ namespace PM3D
 			}
 		};
 		static CSommetSprite sommets[6];
-		ID3D11Buffer* pVertexBuffer;
-		DispositifD3D11* pDispositif;
+
 		virtual void InitEffet();
-		ID3D11Buffer* pConstantBuffer;
-		ID3DX11Effect* pEffet;
-		ID3DX11EffectTechnique* pTechnique;
-		ID3DX11EffectPass* pPasse;
-		ID3D11InputLayout* pVertexLayout;
-		ID3D11SamplerState* pSampleState;
+
 		std::vector<std::pair<std::unique_ptr<CSprite>, bool>> tabSprites;
 
 	};

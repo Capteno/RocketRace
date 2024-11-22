@@ -27,15 +27,7 @@ namespace PM3D
 		CSommetSprite(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
 	};
 
-	AfficheurSprite::AfficheurSprite(DispositifD3D11* _pDispositif)
-		: pDispositif(_pDispositif)
-		, pVertexBuffer(nullptr)
-		, pConstantBuffer(nullptr)
-		, pEffet(nullptr)
-		, pTechnique(nullptr)
-		, pPasse(nullptr)
-		, pVertexLayout(nullptr)
-		, pSampleState(nullptr)
+	AfficheurSprite::AfficheurSprite()
 	{
 		// Création du vertex buffer et copie des sommets
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -91,23 +83,9 @@ namespace PM3D
 			vsCodeLen,
 			&pVertexLayout),
 			DXE_CREATIONLAYOUT);
+
 		// Initialisation des paramètres de sampling de la texture
-		D3D11_SAMPLER_DESC samplerDesc;
-		samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
-		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.MipLODBias = 0.0f;
-		samplerDesc.MaxAnisotropy = 4;
-		samplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
-		samplerDesc.BorderColor[0] = 0;
-		samplerDesc.BorderColor[1] = 0;
-		samplerDesc.BorderColor[2] = 0;
-		samplerDesc.BorderColor[3] = 0;
-		samplerDesc.MinLOD = 0;
-		samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
-		// Création de l’état de sampling
-		pD3DDevice->CreateSamplerState(&samplerDesc, &pSampleState);
+		CreateSamplerState();
 	}
 
 	AfficheurSprite::~AfficheurSprite()
@@ -175,7 +153,7 @@ namespace PM3D
 		std::wstring ws(NomTexture.begin(), NomTexture.end());
 		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();;
 		pSprite->pTextureD3D =
-			TextureManager::GetInstance().GetNewTexture(ws.c_str(), pDispositif)->GetD3DTexture();
+			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
 		// Obtenir les dimensions de la texture si _dx et _dy sont à 0;
 		if (_dx == 0 && _dy == 0)
 		{

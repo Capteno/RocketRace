@@ -5,14 +5,14 @@
 namespace PM3D
 {
 	Texture* const TextureManager::GetNewTexture(const std::wstring&
-		filename, DispositifD3D11* pDispositif)
+		filename)
 	{
 		// On vérifie si la texture est déjà dans notre liste
 		Texture* pTexture = GetTexture(filename);
 		// Si non, on la crée
 		if (!pTexture)
 		{
-			auto texture = std::make_unique<Texture>(filename, pDispositif);
+			auto texture = std::make_unique<Texture>(filename);
 			pTexture = texture.get();
 			// Puis, il est ajouté à la scène
 			ListeTextures.push_back(std::move(texture));
@@ -22,14 +22,14 @@ namespace PM3D
 	}
 
 	Texture* const TextureManager::GetNewTextureCubeMap(const std::wstring&
-		filename, DispositifD3D11* pDispositif)
+		filename)
 	{
 		// On vérifie si la texture est déjà dans notre liste
 		Texture* pTexture = GetTexture(filename);
 		// Si non, on la crée
 		if (!pTexture)
 		{
-			auto texture = std::make_unique<Texture>(filename, pDispositif, true);
+			auto texture = std::make_unique<Texture>(filename, true);
 			pTexture = texture.get();
 			// Puis, il est ajouté à la scène
 			ListeTextures.push_back(std::move(texture));

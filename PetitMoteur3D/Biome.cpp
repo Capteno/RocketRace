@@ -24,7 +24,7 @@ void Biome::InitTriggBiomeAtoB() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -36,7 +36,7 @@ void Biome::InitTriggBiomeBtoA() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -65,7 +65,7 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		chargeurBoost.Chargement(ParametresChargement{ "bolt.obj", ".\\modeles\\" });
 
 		// Création du mesh
-		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost, MoteurWindows::GetInstance().GetDispositif());
+		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(chargeurBoost);
 		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
 		// Création du StaticMeshObject

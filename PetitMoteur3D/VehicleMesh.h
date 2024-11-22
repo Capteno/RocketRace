@@ -19,6 +19,7 @@ namespace PM3D
 		void TransfertObjet(const IChargeur& chargeur);
 
 		void Draw();
+		void DrawShadowMap();
 		
 	};
 }

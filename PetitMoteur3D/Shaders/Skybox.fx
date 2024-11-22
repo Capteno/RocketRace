@@ -9,7 +9,7 @@ struct VS_Sortie
     float4 PosCamera : SV_Position;
 };
 
-VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
+VS_Sortie SkyBoxVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
 {
     VS_Sortie sortie = (VS_Sortie) 0;
     
@@ -27,17 +27,17 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 TextureCube textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+float4 SkyBoxPS(VS_Sortie vs) : SV_Target
 {
     return textureEntree.Sample(SampleState, 
     vs.worldPos);
 }
-technique11 MiniPhong
+technique11 SkyBox
 {
     pass pass0
     {
-        SetVertexShader(CompileShader(vs_5_0, MiniPhongVS()));
-        SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
+        SetVertexShader(CompileShader(vs_5_0, SkyBoxVS()));
+        SetPixelShader(CompileShader(ps_5_0, SkyBoxPS()));
         SetGeometryShader(NULL);
     }
 }
