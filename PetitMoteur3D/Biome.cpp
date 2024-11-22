@@ -12,6 +12,7 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeAtoB();
+	InitMountaignsBiomeA();
 	InitBoostsBiomeA();
 }
 
@@ -49,6 +50,25 @@ void Biome::InitBoostsBiomeA() {
 
 void Biome::InitBoostsBiomeB() {
 
+}
+
+void Biome::InitMountaignsBiomeA() {
+	// Load le .obj 
+	ChargeurOBJ chargeurMontagnes;
+	chargeurMontagnes.Chargement(ParametresChargement{ "BiomeA_Montagnes.obj", ".\\modeles\\" });
+
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeA_Montagnes.obj", ".\\modeles\\", STypeObject::eHardObject);
+
+	if (pMontagnesPX != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
+
+		// Création du mesh
+		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes, MoteurWindows::GetInstance().GetDispositif());
+		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+		// Création du StaticMeshObject
+		colliders.push_back(new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX));
+	}
 }
 
 // ==================================================================================================================================================== //

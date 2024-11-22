@@ -31,6 +31,8 @@ public:
     void InitBoostsBiomeA();
     void InitBoostsBiomeB();
 
+    void InitMountaignsBiomeA();
+
     void CreateBoost(PxTransform transform, bool isInBiomeA);
 
 	void SimulateGravity();
