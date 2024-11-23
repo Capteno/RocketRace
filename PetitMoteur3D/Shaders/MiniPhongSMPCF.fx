@@ -113,8 +113,16 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     vs.LightPos.x = vs.LightPos.x * 0.5f + 0.5f;
     vs.LightPos.y = -vs.LightPos.y * 0.5f + 0.5f;
     
-    float bias = max(0.003 * (1.0 - dot(N, L)), 0.001);
     
+    float orientation = (1.0 - dot(N, L));
+    float bias;
+    
+    if (orientation >= 0.999)
+    {
+        return float4(couleurAmbient, 1.0f);
+    }
+    
+    bias = max(0.003 * orientation, 0.001);
     vs.LightPos.z -= bias;
     
     //PCF sampling for shadow map
