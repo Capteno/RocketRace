@@ -1,8 +1,10 @@
-#include "stdafx.h"
+Ôªø#include "stdafx.h"
 #include "Biome.h"
 
 #include <fstream>
 #include <sstream>
+#include <cstdlib>  
+#include <ctime> 
 
 #include "PhysXManager.h"
 #include "PlanetManager.h"
@@ -29,11 +31,11 @@ void Biome::InitBiomeCold() {
 	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pSapinFroidPX != nullptr) {
-		// CrÈation du mesh
+		// Cr√©ation du mesh
 		std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJSapinFroid());
 		pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
-		// CrÈation du StaticMeshObject
+		// Cr√©ation du StaticMeshObject
 		StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
 		colliders.push_back(pSapin);
 	}
@@ -97,7 +99,7 @@ void Biome::InitMountaignsBiomeCold() {
 
 void Biome::InitTreesBiomeWarm() {
 
-	std::ifstream file("C:/5A/Infographie/Rocket Race/PetitMoteur3D/modeles/Blender data/BiomeChaud_Arbre1.txt");
+	std::ifstream file("modeles\\Blender data\\BiomeChaud_Arbre1.txt");
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -112,6 +114,7 @@ void Biome::InitTreesBiomeWarm() {
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				STypeObject::eHardObject,
+				true,
 				true
 			);
 		}
@@ -148,16 +151,24 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std
 	}
 }
 
-void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
+void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
 	quat.x = -quat.x;
-	float yQuatSave = -quat.y;
-	quat.y = quat.z;										
+	const float yQuatSave = -quat.y;
+	quat.y = quat.z;
 	quat.z = yQuatSave;
 	quat = quat.getNormalized();
 
-	PxVec3 direction = quat.rotate(PxVec3(0, 1, 0));		
+	PxVec3 direction = quat.rotate(PxVec3(0, 1, 0));
 	direction.x = -direction.x;
+
+	if (needRotationRandom) {	// Rotation al√©atoire pour plus de r√©alisme selon certain cas
+		float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
+		const PxQuat randomRotation(randomAngle, direction.getNormalized());
+		quat = randomRotation * quat;
+		//quat = quat.getNormalized();
+	}
+
 	PxTransform transform(direction * (RADIUS_PLANET - 2.0f), quat);
 
 	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
@@ -203,13 +214,13 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 // ==================================================================================================================================================== //
 
 void Biome::SimulateGravity() {
-	// Simuler la gravitÈ pour les game objects dynamiques
+	// Simuler la gravit√© pour les game objects dynamiques
 }
 
 void Biome::RemoveAllActorsFromPhysXScene() {
 	PxScene* pScene = PhysXManager::GetInstance().GetScene();
 
-	// Faire une mÈthode pour avoir tous les acteurs dynamiques et statiques
+	// Faire une m√©thode pour avoir tous les acteurs dynamiques et statiques
 	PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
 	pScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
@@ -237,7 +248,7 @@ void Biome::UpdateStaticActorsFromPhysXScene() {
 void Biome::RemoveStaticActorsFromPhysXScene() {
 	PxScene* pScene = PhysXManager::GetInstance().GetScene();
 
-	// Faire une mÈthode pour avoir tous les acteurs statiques
+	// Faire une m√©thode pour avoir tous les acteurs statiques
 	PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
 	pScene->getActors(PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
