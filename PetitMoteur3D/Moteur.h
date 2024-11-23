@@ -170,14 +170,17 @@ public:
 		//if (FAILED(hr)) {
 		//	return false;
 		//}
+
 		//hr = pXAudio2->CreateMasteringVoice(&pMasterVoice);
 		//if (FAILED(hr)) {
 		//	return false;
 		//}
+
 		//// Charger un fichier WAV
 		//if (!ChargerFichierWAV("Sons\\OST.wav")) {
 		//	return false;
 		//}
+
 		//// Créer une source voice
 		//WAVEFORMATEX waveFormat = {}; // Format audio chargé avec ChargerFichierWAV
 		//waveFormat.wFormatTag = WAVE_FORMAT_PCM;
@@ -186,19 +189,23 @@ public:
 		//waveFormat.wBitsPerSample = 16;
 		//waveFormat.nBlockAlign = (waveFormat.nChannels * waveFormat.wBitsPerSample) / 8;
 		//waveFormat.nAvgBytesPerSec = waveFormat.nSamplesPerSec * waveFormat.nBlockAlign;
+
 		//hr = pXAudio2->CreateSourceVoice(&pSourceVoice, &waveFormat);
 		//if (FAILED(hr)) {
 		//	return false;
 		//}
+
 		//// Préparer un buffer audio
 		//XAUDIO2_BUFFER buffer = {};
 		//buffer.AudioBytes = audioDataSize;
 		//buffer.pAudioData = pAudioData;
 		//buffer.Flags = XAUDIO2_END_OF_STREAM;
+
 		//hr = pSourceVoice->SubmitSourceBuffer(&buffer);
 		//if (FAILED(hr)) {
 		//	return false;
 		//}
+
 		//// Jouer le son
 		//hr = pSourceVoice->Start(0);
 		//if (FAILED(hr)) {

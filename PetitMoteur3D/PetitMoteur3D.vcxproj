@@ -293,9 +293,8 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\MiniPhong.fx" />
-    <FxCompile Include="Shaders\MiniPhongOBJ.fx" />
-    <FxCompile Include="Shaders\MiniPhongOBJTempoSM.fx" />
-    <FxCompile Include="Shaders\MiniPhongOBJTempoSMPCF.fx" />
+    <FxCompile Include="Shaders\MiniPhongSM.fx" />
+    <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Sprite1.fx" />
