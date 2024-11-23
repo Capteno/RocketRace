@@ -145,16 +145,28 @@ PxTransform VehiculeCamera::GetTransformCameraBrusque() {
 
 	PxVec3 cameraPosition = rigidDynamic->getGlobalPose().p;
 	PxVec3 vehiclePosition = vehicule->getGlobalPose().p;
-	PxVec3 directionToVehicle = (vehiclePosition - cameraPosition).getNormalized();
 
 	PxVec3 upVector = cameraPosition - PxVec3(0, 0, 0);
 	upVector.normalize();
+
+	if ((vehiclePosition - cameraPosition).normalize() > 36.0f) {
+		cameraPosition += (vehiclePosition - cameraPosition) * 0.00001f;
+		cameraPosition += upVector * 0.0001f;
+	}
+	
+
+
+	PxVec3 directionToVehicle = (vehiclePosition - cameraPosition).getNormalized();
+
+	
 
 	PxVec3 rightVector = directionToVehicle.cross(upVector).getNormalized();
 	PxVec3 adjustedUpVector = rightVector.cross(directionToVehicle).getNormalized();
 
 	PxMat33 rotationMatrix(-rightVector, adjustedUpVector, directionToVehicle);
 	PxQuat orientation(rotationMatrix);
+
+	
 
 	return PxTransform(cameraPosition, orientation);
 }
