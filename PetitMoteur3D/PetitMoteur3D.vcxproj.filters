@@ -138,9 +138,6 @@
     <ClCompile Include="Sommet.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Sphere.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
-    </ClCompile>
     <ClCompile Include="Horloge.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
@@ -309,6 +306,9 @@
     <ClCompile Include="ChargeurOBJManager.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
+    <ClCompile Include="Objet3D.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -327,9 +327,6 @@
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Sommet.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Sphere.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Resource.h">
@@ -544,12 +541,10 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\MiniPhong.fx" />
-    <FxCompile Include="Shaders\MiniPhong2.fx" />
-    <FxCompile Include="Shaders\MiniPhongOBJ.fx" />
-    <FxCompile Include="Shaders\MiniPhongSkybox.fx" />
     <FxCompile Include="Sprite1.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
-    <FxCompile Include="Shaders\MiniPhongOBJTempoSM.fx" />
-    <FxCompile Include="Shaders\MiniPhongOBJTempoSMPCF.fx" />
+    <FxCompile Include="Shaders\MiniPhongSM.fx" />
+    <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
+    <FxCompile Include="Shaders\Skybox.fx" />
   </ItemGroup>
 </Project>

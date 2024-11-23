@@ -32,7 +32,7 @@ public:
 		XMMATRIX matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 		float halfHeight = 75;
 		float halfWidth = 75;
-		XMMATRIX matProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, 630.0f);
+		XMMATRIX matProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, 620.0f);
 		return matView * matProj;
 	}
 

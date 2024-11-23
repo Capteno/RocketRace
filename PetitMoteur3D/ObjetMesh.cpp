@@ -145,7 +145,7 @@ namespace PM3D
 
 		// ================== MINIPHONG ==================
 		ID3DBlob* pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongOBJTempoSMPCF.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
+		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongSMPCF.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
 		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob -> GetBufferSize(), 0, pD3DDevice, &pEffet);
 		pFXBlob->Release();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
