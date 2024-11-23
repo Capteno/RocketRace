@@ -1,7 +1,7 @@
 # Blender 4.3.0 MTL File: 'masterChaud - Copie - Copie.blend'
 # www.blender.org
 
-newmtl folhas
+newmtl folhas.309
 Ns 354.566162
 Ka 0.011859 0.800482 0.032601
 Kd 0.011859 0.800482 0.032601
@@ -10,9 +10,9 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 2
-map_kd BiomeChaud_Arbre1_TextureFeuille.dds
+map_Kd BiomeChaud_Arbre1_TextureFeuille.dds
 
-newmtl tronco_normal
+newmtl tronco_normal.311
 Ns 163.656662
 Ka 0.174346 0.059773 0.016011
 Kd 0.174346 0.059773 0.016011
@@ -21,4 +21,4 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 2
-map_kd BiomeChaud_Arbre1_TextureTronc.dds
+map_Kd BiomeChaud_Arbre1_TextureTronc.dds

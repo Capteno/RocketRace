@@ -56,10 +56,8 @@ namespace PM3D
 
 	public:
 
-		XMMATRIX GetMatRot() {
-			return matRotation
-				;
-		}
+		XMMATRIX GetMatRot() { return matRotation; }
+		XMMATRIX GetMatWorld() { return matWorld; }
 
 		Objet3D();
 		virtual ~Objet3D() {

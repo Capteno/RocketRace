@@ -31,13 +31,16 @@ public:
     void InitTriggBiomeWarmToCold();
     void InitTriggBiomeColdToWarm();
 
-    void InitBoostsBiomeWarm();
-    void InitBoostsBiomeCold();
-
     void InitMountaignsBiomeWarm();
     void InitMountaignsBiomeCold();
 
-    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject);   // Mettre PxQuat(PxVec3(0.0f)) si l'on veut garder la position de base faite dans Blender.
+    void InitTreesBiomeWarm();
+
+    void InitBoostsBiomeWarm();
+    void InitBoostsBiomeCold();
+
+    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);
+    void CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
 
 	void SimulateGravity();

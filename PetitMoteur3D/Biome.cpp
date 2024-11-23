@@ -12,40 +12,9 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	InitMountaignsBiomeWarm();
+	//InitMountaignsBiomeWarm();
+	InitTreesBiomeWarm();
 	InitBoostsBiomeWarm();
-
-	ChargeurOBJ chargeurArbreTest;
-	chargeurArbreTest.Chargement(ParametresChargement{ "BiomeChaud_Arbre1.obj", ".\\modeles\\BiomeChaud\\Arbres\\" });
-
-	PxRigidStatic* pArbreTestPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeChaud_Arbre1.obj", ".\\modeles\\BiomeChaud\\Arbres\\", STypeObject::eHardObject);
-
-	if (pArbreTestPX != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pArbreTestPX);
-
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pArbreTestDX = std::make_unique<ObjetMesh>(chargeurArbreTest);
-		pArbreTestDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		// Création du StaticMeshObject
-		colliders.push_back(new StaticMeshObject(std::move(pArbreTestDX), pArbreTestPX));
-	}
-
-	PxTransform newTranform = INIT_TRANSFORM_PLANET;
-	newTranform.q *= PxQuat(0.1f, 0.0f, 0.0f, 1.0f);
-
-	PxRigidStatic* pArbreTestPX2 = PhysXManager::GetInstance().CreateStaticWithCooking(newTranform, "BiomeChaud_Arbre1.obj", ".\\modeles\\BiomeChaud\\Arbres\\", STypeObject::eHardObject);
-
-	if (pArbreTestPX2 != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pArbreTestPX2);
-
-		std::unique_ptr<ObjetMesh> pArbreTestDX2 = std::make_unique<ObjetMesh>(chargeurArbreTest);
-		pArbreTestDX2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-		XMMATRIX rot = pArbreTestDX2->GetMatRot();
-
-		colliders.push_back(new StaticMeshObject(std::move(pArbreTestDX2), pArbreTestPX2));
-	}
 }
 
 void Biome::InitBiomeCold() {
@@ -98,23 +67,60 @@ void Biome::InitTriggBiomeColdToWarm() {
 void Biome::InitMountaignsBiomeWarm() {
 	ChargeurOBJ chargeurMontagne1;
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject);
+	CreateCollidersCookedBlender(chargeurMontagne1, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
 	ChargeurOBJ chargeurMontagne2;
 	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne2, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject);
+	CreateCollidersCookedBlender(chargeurMontagne2, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne3, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject);
+	CreateCollidersCookedBlender(chargeurMontagne3, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeurMontagne4;
+	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne4, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 }
 
 void Biome::InitMountaignsBiomeCold() {
 	ChargeurOBJ chargeurMontagne1;
 	chargeurMontagne1.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
+	CreateCollidersCookedBlender(chargeurMontagne1, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject, false);
 
 	// ... //
+}
+
+// ======================================================================== ARBRES ===================================================================== //
+
+void Biome::InitTreesBiomeWarm() {
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.118, -0.0400f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.135, -0.0400f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.153, -0.0550f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.170, -0.0550f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.153, -0.0400f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.170, -0.0400f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.118, -0.0250f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.128, -0.0200f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.135, -0.0250f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.138, -0.0150f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.145, -0.0200f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.153, -0.0250f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.155, -0.0150f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.163, -0.0200f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.170, -0.0250f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.173, -0.0150f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.180, -0.0200f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.190, -0.0000f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.173, -0.0000f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.155, -0.0000f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.138, -0.0000f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.127, -0.0100f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+	CreateCollidersPhysXBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(), PxVec3(1.1f, 4.0f, 1.1f), PxQuat(0.117, -0.0050f, 0.0f, 1.0f), 0.5f, STypeObject::eHardObject, true);
+
 }
 
 // ======================================================================== BOOST ====================================================================== //
@@ -131,18 +137,58 @@ void Biome::InitBoostsBiomeCold() {
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
 
-void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA) {
 	PxTransform newTranform = INIT_TRANSFORM_PLANET;
 	newTranform.q *= quat;
 	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(newTranform, fileName, filePath, typeObject);
 
 	if (pPhysXOBJ != nullptr) {
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ);
+		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }
 
 		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
 		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
 		colliders.push_back(new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ));
+	}
+}
+
+void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
+	//quat.x = quat.x;										// Main droite - Main gauche comme d'hab
+	//float save = -quat.y;
+	//quat.y = quat.z;										// Main droite - Main gauche comme d'hab
+	//quat.z = save;										// Main droite - Main gauche comme d'hab
+	quat.x = -quat.x;
+	//PxQuat correctionQuat = PxQuat(PxPi / 2, PxVec3(1, 0, 0)); 
+	//quat = correctionQuat * quat;
+	quat = quat.getNormalized();
+	PxVec3 direction = quat.rotate(PxVec3(0, 1, 0));		
+	//direction.x = direction.x;
+	//float save2 = -direction.y;
+	//direction.y = direction.z;
+	//direction.z = save2;
+	PxTransform transform(direction * RADIUS_PLANET, quat);
+
+	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pPhysX) {
+		PxShape* pShapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapePhysX) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, restitution);
+			pShapePhysX->setMaterials(&wallMaterial, 1);
+			PxFilterData sphereRigidStaticFilterData;
+			sphereRigidStaticFilterData.word0 = typeObject;
+			pShapePhysX->setSimulationFilterData(sphereRigidStaticFilterData);
+			pPhysX->attachShape(*pShapePhysX);
+			pShapePhysX->release();
+		}
+	}
+
+	if (pPhysX != nullptr) {
+		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
+
+		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur);
+		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+
+		colliders.push_back(new StaticMeshObject(std::move(pMesh), pPhysX));
 	}
 }
 
@@ -152,11 +198,9 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 	if (pBoostPX != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }
 
-		// Création du mesh
 		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost());
 		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
-		// Création du StaticMeshObject
 		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
 		visTriggers.push_back(pBoost);
 	}
