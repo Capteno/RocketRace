@@ -69,6 +69,9 @@ void ImGuiManager::Draw()
 	int gear = pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear;
 	ImGui::Text("Gear : %i", gear);
 
+	float rpm = pVehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
+	ImGui::Text("RPM : %.2f", rpm);
+
 	pVehicle->GetVehiclePX()->mEngineDriveParams.autoboxParams.downRatios;
 
 
