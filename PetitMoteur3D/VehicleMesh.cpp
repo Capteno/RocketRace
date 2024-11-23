@@ -62,9 +62,9 @@ namespace PM3D
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
 
-		ID3DX11EffectShaderResourceVariable* variableTextureM;
-		variableTextureM = pEffet->GetVariableByName("ShadowMap")->AsShaderResource();
-		variableTextureM->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
+		ID3DX11EffectShaderResourceVariable* variableTextureSM;
+		variableTextureSM = pEffet->GetVariableByName("ShadowMap")->AsShaderResource();
+		variableTextureSM->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
 
 		// Dessiner les sous-objets non-transparents
 		for (int i = 0; i < NombreSubmesh; ++i)
@@ -132,6 +132,9 @@ namespace PM3D
 				if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) { pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); } // si c'est pas dans le frustrum, on draw pas
 			}
 		}
+
+		variableTextureSM->SetResource(nullptr);
+		pPasse->Apply(0, pImmediateContext);
 	}
 
 	void VehicleMesh::DrawShadowMap()

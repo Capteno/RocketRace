@@ -44,7 +44,7 @@ void Biome::InitTriggBiomeWarmToCold() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER);
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER); // INUTILE ?
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -56,7 +56,7 @@ void Biome::InitTriggBiomeColdToWarm() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER);
+		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER); // INUTILE ?
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}

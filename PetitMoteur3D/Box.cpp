@@ -268,6 +268,9 @@ namespace PM3D
 
 		if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
 			pImmediateContext->DrawIndexed(36, 0, 0);
+
+		variableTextureSM->SetResource(nullptr);
+		pPasse->Apply(0, pImmediateContext);
 	}
 
 	void Box::DrawShadowMap()
