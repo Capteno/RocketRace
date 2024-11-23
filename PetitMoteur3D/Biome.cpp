@@ -19,7 +19,7 @@
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
 	InitMountaignsBiomeWarm();
-	InitTreesBiomeWarm();
+	//InitTreesBiomeWarm();
 	InitBoostsBiomeWarm();
 }
 
@@ -153,23 +153,32 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std
 
 void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
+	// Manipulation à cause des différents repère entre Blender et PhysX
 	quat.x = -quat.x;
 	const float yQuatSave = -quat.y;
 	quat.y = quat.z;
 	quat.z = yQuatSave;
-	quat = quat.getNormalized();
 
-	PxVec3 direction = quat.rotate(PxVec3(0, 1, 0));
-	direction.x = -direction.x;
+	PxVec3 centerToPosOBJ = quat.getNormalized().rotate(UP_PHYSX);
+	centerToPosOBJ.x = -centerToPosOBJ.x;
+
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET - 2.0f);
+	
+	PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
+	rotationAxis.normalize();
+
+	const float dotProduct = UP_PHYSX.dot(centerToPosOBJ);	// On calcule l'angle de rotation entre les deux vecteurs
+	const float angle = PxAcos(dotProduct);					// Inverse du cosinus : arccos -> Permet de calculer l'angle lorsque l'on connaît la valeur du cosinus de cet angle
+
+	const PxQuat rotation(angle, rotationAxis);
+
+	PxTransform transform(positionOBJ, rotation);
 
 	if (needRotationRandom) {	// Rotation aléatoire pour plus de réalisme selon certain cas
 		float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
-		const PxQuat randomRotation(randomAngle, direction.getNormalized());
-		quat = randomRotation * quat;
-		//quat = quat.getNormalized();
+		const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
+		transform.q = randomRotation * transform.q;
 	}
-
-	PxTransform transform(direction * (RADIUS_PLANET - 2.0f), quat);
 
 	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pPhysX) {
