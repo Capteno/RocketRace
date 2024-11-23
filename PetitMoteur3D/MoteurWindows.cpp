@@ -327,6 +327,7 @@ void MoteurWindows::BeginRenderShadowMap() {
 
 	pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
 	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
+	pDispositif->SetViewPort(2048, 2048);
 }
 
 void MoteurWindows::EndRenderSceneSpecific()
@@ -336,7 +337,7 @@ void MoteurWindows::EndRenderSceneSpecific()
 
 void MoteurWindows::EndRenderShadowMap()
 {
-
+	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 }
 
 } // namespace PM3D

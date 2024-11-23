@@ -260,8 +260,8 @@ namespace PM3D
 	{
 		D3D11_TEXTURE2D_DESC shadowMapDesc;
 		ZeroMemory(&shadowMapDesc, sizeof(shadowMapDesc));
-		shadowMapDesc.Width = width;
-		shadowMapDesc.Height = height;
+		shadowMapDesc.Width = 2048;
+		shadowMapDesc.Height = 2048;
 		shadowMapDesc.MipLevels = 1;
 		shadowMapDesc.ArraySize = 1;
 		shadowMapDesc.Format = DXGI_FORMAT_R32_TYPELESS;

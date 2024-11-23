@@ -39,7 +39,7 @@ SamplerComparisonState cmpSampler
 
 float2 texOffset(int u, int v)
 {
-    return float2(u * 1.0f / 1920, v * 1.0f / 1080);
+    return float2(u * 1.0f / 2048, v * 1.0f / 2048);
 }
 
 VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
@@ -113,7 +113,9 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     vs.LightPos.x = vs.LightPos.x * 0.5f + 0.5f;
     vs.LightPos.y = -vs.LightPos.y * 0.5f + 0.5f;
     
-    vs.LightPos.z -= 0.001f;
+    float bias = max(0.003 * (1.0 - dot(N, L)), 0.001);
+    
+    vs.LightPos.z -= bias;
     
     //PCF sampling for shadow map
     float sum = 0;

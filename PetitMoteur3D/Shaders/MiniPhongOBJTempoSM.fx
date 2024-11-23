@@ -107,7 +107,9 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     vs.LightPos.x = vs.LightPos.x * 0.5f + 0.5f;
     vs.LightPos.y = -vs.LightPos.y * 0.5f + 0.5f;
     
-    vs.LightPos.z -= 0.001f;
+    float bias = max(0.003 * (1.0 - dot(N, L)), 0.001);
+    
+    vs.LightPos.z -= bias;
     
     float ShadowMapDeph = ShadowMap.SampleCmpLevelZero(cmpSampler, vs.LightPos.xy, vs.LightPos.z);
     
