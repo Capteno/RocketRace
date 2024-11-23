@@ -43,12 +43,6 @@ void SpaceManager::InitStorm() {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);
 
-		// ========= A METTRE DANS UNE METHODE ========= //
-		const PxU32 shapeCount = pPhysXStorm->getNbShapes();
-		std::vector<PxShape*> shapes(shapeCount);
-		pPhysXStorm->getShapes(shapes.data(), shapeCount);
-
-		// Création du mesh
 		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
 		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds"));
 
