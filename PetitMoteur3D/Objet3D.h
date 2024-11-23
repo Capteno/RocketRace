@@ -55,6 +55,12 @@ namespace PM3D
 		ID3DX11EffectPass* pPasseSM = nullptr;
 
 	public:
+
+		XMMATRIX GetMatRot() {
+			return matRotation
+				;
+		}
+
 		Objet3D();
 		virtual ~Objet3D() {
 			DXRelacher(pVertexBuffer);

@@ -3,6 +3,8 @@
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/TypeObject.h"
 
+#include "ChargeurOBJ.h"
+
 class Biome
 {
 private:
@@ -26,15 +28,16 @@ public:
 	void InitBiomeCold();
 	void InitBiomeWarm();
 
-    void InitTriggBiomeAtoB();
-    void InitTriggBiomeBtoA();
+    void InitTriggBiomeWarmToCold();
+    void InitTriggBiomeColdToWarm();
 
-    void InitBoostsBiomeA();
-    void InitBoostsBiomeB();
+    void InitBoostsBiomeWarm();
+    void InitBoostsBiomeCold();
 
-    void InitMountaignsBiomeA();
+    void InitMountaignsBiomeWarm();
+    void InitMountaignsBiomeCold();
 
-    void CreatePrePlacedBlenderOBJ(std::string fileName, std::string filePath, STypeObject::Enum typeObject);
+    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject);   // Mettre PxQuat(PxVec3(0.0f)) si l'on veut garder la position de base faite dans Blender.
     void CreateBoost(PxTransform transform, bool isInBiomeA);
 
 	void SimulateGravity();
