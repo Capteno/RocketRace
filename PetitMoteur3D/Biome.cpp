@@ -1,8 +1,10 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Biome.h"
 
 #include <fstream>
 #include <sstream>
+#include <cstdlib>  
+#include <ctime> 
 
 #include "PhysXManager.h"
 #include "PlanetManager.h"
@@ -17,7 +19,7 @@
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
 	InitMountaignsBiomeWarm();
-	InitTreesBiomeWarm();
+	//InitTreesBiomeWarm();
 	InitBoostsBiomeWarm();
 }
 
@@ -29,11 +31,11 @@ void Biome::InitBiomeCold() {
 	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
 
 	if (pSapinFroidPX != nullptr) {
-		// Cr�ation du mesh
+		// Création du mesh
 		std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJSapinFroid());
 		pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 
-		// Cr�ation du StaticMeshObject
+		// Création du StaticMeshObject
 		StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
 		colliders.push_back(pSapin);
 	}
@@ -97,7 +99,7 @@ void Biome::InitMountaignsBiomeCold() {
 
 void Biome::InitTreesBiomeWarm() {
 
-	std::ifstream file("C:/5A/Infographie/Rocket Race/PetitMoteur3D/modeles/Blender data/BiomeChaud_Arbre1.txt");
+	std::ifstream file("modeles\\Blender data\\BiomeChaud_Arbre1.txt");
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -112,6 +114,7 @@ void Biome::InitTreesBiomeWarm() {
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				STypeObject::eHardObject,
+				true,
 				true
 			);
 		}
@@ -148,17 +151,34 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std
 	}
 }
 
-void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
+void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
+	// Manipulation à cause des différents repère entre Blender et PhysX
 	quat.x = -quat.x;
-	float yQuatSave = -quat.y;
-	quat.y = quat.z;										
+	const float yQuatSave = -quat.y;
+	quat.y = quat.z;
 	quat.z = yQuatSave;
-	quat = quat.getNormalized();
 
-	PxVec3 direction = quat.rotate(PxVec3(0, 1, 0));		
-	direction.x = -direction.x;
-	PxTransform transform(direction * (RADIUS_PLANET - 2.0f), quat);
+	PxVec3 centerToPosOBJ = quat.getNormalized().rotate(UP_PHYSX);
+	centerToPosOBJ.x = -centerToPosOBJ.x;
+
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET - 2.0f);
+	
+	PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
+	rotationAxis.normalize();
+
+	const float dotProduct = UP_PHYSX.dot(centerToPosOBJ);	// On calcule l'angle de rotation entre les deux vecteurs
+	const float angle = PxAcos(dotProduct);					// Inverse du cosinus : arccos -> Permet de calculer l'angle lorsque l'on connaît la valeur du cosinus de cet angle
+
+	const PxQuat rotation(angle, rotationAxis);
+
+	PxTransform transform(positionOBJ, rotation);
+
+	if (needRotationRandom) {	// Rotation aléatoire pour plus de réalisme selon certain cas
+		float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
+		const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
+		transform.q = randomRotation * transform.q;
+	}
 
 	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pPhysX) {
@@ -203,13 +223,13 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 // ==================================================================================================================================================== //
 
 void Biome::SimulateGravity() {
-	// Simuler la gravit� pour les game objects dynamiques
+	// Simuler la gravité pour les game objects dynamiques
 }
 
 void Biome::RemoveAllActorsFromPhysXScene() {
 	PxScene* pScene = PhysXManager::GetInstance().GetScene();
 
-	// Faire une m�thode pour avoir tous les acteurs dynamiques et statiques
+	// Faire une méthode pour avoir tous les acteurs dynamiques et statiques
 	PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
 	pScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
@@ -237,7 +257,7 @@ void Biome::UpdateStaticActorsFromPhysXScene() {
 void Biome::RemoveStaticActorsFromPhysXScene() {
 	PxScene* pScene = PhysXManager::GetInstance().GetScene();
 
-	// Faire une m�thode pour avoir tous les acteurs statiques
+	// Faire une méthode pour avoir tous les acteurs statiques
 	PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
 	pScene->getActors(PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
