@@ -12,7 +12,7 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	//InitMountaignsBiomeWarm();
+	InitMountaignsBiomeWarm();
 	InitTreesBiomeWarm();
 	InitBoostsBiomeWarm();
 }
