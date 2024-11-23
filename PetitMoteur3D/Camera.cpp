@@ -47,11 +47,14 @@ void Camera::UpdateSize(float width, float height) {
 		ratioDAspect = width / height;
 
 		if (camType != LEVEL) {
+
+			const int plan_eloigne = (camType == FREE) ? PLAN_ELOIGNE_FREE : PLAN_ELOIGNE;
+
 			pMatProj = XMMatrixPerspectiveFovLH(
 				champDeVision,
 				ratioDAspect,
 				PLAN_RAPPROCHE,
-				PLAN_ELOIGNE);
+				plan_eloigne);
 		}
 		else {
 			float halfWidth = width / RATIO_WIDTH;

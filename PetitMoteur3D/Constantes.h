@@ -16,38 +16,39 @@ constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
 
 // ================================ GLOBAL ================================ //
 																			//
-constexpr float PLAN_RAPPROCHE	= 0.1;										//
-constexpr float PLAN_ELOIGNE	= 2000.0; // A changer						//
-constexpr float RATIO_WIDTH		= 20.0f;									//
-constexpr float RATIO_HEIGHT	= 20.0f;									//
-constexpr float SPEED			= 0.25f;									//
+constexpr float PLAN_RAPPROCHE		= 0.1;									//
+constexpr float PLAN_ELOIGNE		= 600;									//
+constexpr float PLAN_ELOIGNE_FREE	= 2000.0;								//
+constexpr float RATIO_WIDTH			= 20.0f;								//
+constexpr float RATIO_HEIGHT		= 20.0f;								//
+constexpr float SPEED				= 0.25f;								//
 																			//
-constexpr float SENSIBILITY_X	= 0.0001f;									//	
-constexpr float SENSIBILITY_Y	= 0.0001f;									//
+constexpr float SENSIBILITY_X		= 0.0001f;								//	
+constexpr float SENSIBILITY_Y		= 0.0001f;								//
 																			//
-constexpr float X_PHYSX_CAMERA	= 0.25f;									//
-constexpr float Y_PHYSX_CAMERA	= 0.25f;									//
-constexpr float Z_PHYSX_CAMERA	= 0.5f;										//
+constexpr float X_PHYSX_CAMERA		= 0.25f;								//
+constexpr float Y_PHYSX_CAMERA		= 0.25f;								//
+constexpr float Z_PHYSX_CAMERA		= 0.5f;									//
 																			//
 // =============================== FREE CAM =============================== //
 																			//
-constexpr float INIT_POS_X_FREE = 0.0f;										//
-constexpr float INIT_POS_Y_FREE = 750.0f;									//
-constexpr float INIT_POS_Z_FREE = 0.0f;										//
-constexpr float INIT_POS_W_FREE = 1.0f;										//
+constexpr float INIT_POS_X_FREE		= 0.0f;									//
+constexpr float INIT_POS_Y_FREE		= 750.0f;								//
+constexpr float INIT_POS_Z_FREE		= 0.0f;									//
+constexpr float INIT_POS_W_FREE		= 1.0f;									//
 																			//
-constexpr float INIT_DIR_X_FREE = 0.0f;										//
-constexpr float INIT_DIR_Y_FREE = -0.9f;									//
-constexpr float INIT_DIR_Z_FREE = 0.1f;										//
-constexpr float INIT_DIR_W_FREE = 0.0f;										//
+constexpr float INIT_DIR_X_FREE		= 0.0f;									//
+constexpr float INIT_DIR_Y_FREE		= -0.9f;								//
+constexpr float INIT_DIR_Z_FREE		= 0.1f;									//
+constexpr float INIT_DIR_W_FREE		= 0.0f;									//
 																			//
-constexpr float INIT_UP_X_FREE	= 0.0f;										//
-constexpr float INIT_UP_Y_FREE	= 1.0f;										//
-constexpr float INIT_UP_Z_FREE	= 0.0f;										//
-constexpr float INIT_UP_W_FREE	= 1.0f;										//
+constexpr float INIT_UP_X_FREE		= 0.0f;									//
+constexpr float INIT_UP_Y_FREE		= 1.0f;									//
+constexpr float INIT_UP_Z_FREE		= 0.0f;									//
+constexpr float INIT_UP_W_FREE		= 1.0f;									//
 																			//
-constexpr float DIR_Y_MAX_FREE	= 1.0f;										//
-constexpr float DIR_Y_MIN_FREE	= -1.0f;									//
+constexpr float DIR_Y_MAX_FREE		= 1.0f;									//
+constexpr float DIR_Y_MIN_FREE		= -1.0f;								//
 																			//
 // ============================== LEVEL CAM =============================== //
 																			//
