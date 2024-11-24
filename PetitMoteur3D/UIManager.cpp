@@ -87,8 +87,7 @@ void UIManager::Init() {
 	//======================================================================= UI ==========================================================================
 	// Création d’un objet sprite
 	// Création de l’afficheur de sprites et ajout des sprites
-	std::unique_ptr<AfficheurSprite> pAfficheurSprite =
-		std::make_unique<AfficheurSprite>();
+	std::unique_ptr<AfficheurSprite> pAfficheurSprite = std::make_unique<AfficheurSprite>();
 	/*pAfficheurSprite->AjouterSprite("Textures/Transparent.dds", 200, 400);
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/

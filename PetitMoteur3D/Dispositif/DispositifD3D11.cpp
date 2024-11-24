@@ -129,7 +129,6 @@ namespace PM3D
 		
 		CreateShadowMap(widthWindow, heightWindow);
 
-
 		InitDepthBuffer();
 
 		
@@ -155,8 +154,6 @@ namespace PM3D
 
 	DispositifD3D11::~DispositifD3D11()
 	{
-
-
 		if (pImmediateContext)
 		{
 			pImmediateContext->ClearState();
@@ -173,6 +170,10 @@ namespace PM3D
 		DXRelacher(pDepthStencilStateDisabled);
 		DXRelacher(alphaBlendEnable);
 		DXRelacher(alphaBlendDisable);
+
+		DXRelacher(pShadowMapDSV);
+		DXRelacher(pShadowMapSRV);
+		DXRelacher(pShadowMap);
 		
 		if (debug) {
 			HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);

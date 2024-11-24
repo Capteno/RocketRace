@@ -13,26 +13,29 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandlerEx(HWND hWnd, UINT m
 namespace PM3D
 {
 
+// ==================================================================================================================================================== //
+// ================================================================== INITIALISATION ================================================================== //
+// ==================================================================================================================================================== //
+
 HINSTANCE MoteurWindows::hAppInstance;	// handle Windows de l'instance actuelle de l'application
 
-//   FONCTION : SetWindowsAppInstance(HANDLE, int)
-//
-//   BUT : Prend en note le handle de l'instance
-//
 void MoteurWindows::SetWindowsAppInstance(HINSTANCE hInstance)
 {
 	hAppInstance = hInstance; // Stocke le handle d'instance de l'application, plusieurs fonctions spécifiques en auront besoin
 }
 
-//   FONCTION : InitAppInstance()
-//
-//   BUT :  Effectue des opérations d'initialisation de l'application
-//
-//   COMMENTAIRES :
-//
-//        Dans cette fonction, nous enregistrons le handle de l'instance dans une variable globale, puis
-//        créons et affichons la fenêtre principale du programme.
-//
+int MoteurWindows::InitialisationsSpecific()
+{
+	// Initialisations de l'application;
+	InitAppInstance();
+	Show();
+
+	// Initialisation de DirectInput 
+	InputManager::GetInstance()->Init(hAppInstance, hMainWnd);
+
+	return 0;
+}
+
 bool MoteurWindows::InitAppInstance()
 {
 	TCHAR szTitle[MAX_LOADSTRING];					// Le texte de la barre de titre
@@ -41,35 +44,18 @@ bool MoteurWindows::InitAppInstance()
 	LoadString(hAppInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
 	LoadString(hAppInstance, IDC_PETITMOTEUR3D, szWindowClass, MAX_LOADSTRING);
 
-	MyRegisterClass(hAppInstance);
-	hMainWnd = CreateWindow(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW,
-		CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hAppInstance, NULL);
+	MyRegisterClass(hAppInstance); // Enregistre la classe de fenêtre
+	hMainWnd = CreateWindow(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hAppInstance, NULL); // Crée la fenêtre principale
 
 	if (!hMainWnd)
 	{
 		return false;
 	}
 
-	hAccelTable = LoadAccelerators(hAppInstance, MAKEINTRESOURCE(IDC_PETITMOTEUR3D));
+	hAccelTable = LoadAccelerators(hAppInstance, MAKEINTRESOURCE(IDC_PETITMOTEUR3D)); // Charge les raccourcis clavier
 
 	return true;
 }
-
-//
-//  FONCTION : MyRegisterClass()
-//
-//  BUT : inscrit la classe de fenêtre.
-//
-//  COMMENTAIRES :
-//
-//    Cette fonction et son utilisation sont nécessaires uniquement si vous souhaitez que ce code
-//    soit compatible avec les systèmes Win32 avant la fonction 'RegisterClassEx'
-//    qui a été ajoutée à Windows 95. Il est important d'appeler cette fonction
-//    afin que l'application dispose des petites icônes correctes qui lui sont
-//    associées.
-//
-//	  FJ:  Copie-coller de la fonction MyRegisterClass générée automatiquement
-//
 
 ATOM MoteurWindows::MyRegisterClass(HINSTANCE hInstance)
 {
@@ -99,15 +85,17 @@ int MoteurWindows::Show()
 	return 0;
 }
 
-//
-//	FONCTION : RunSpecific
-//
-//	BUT :	Éléments internes de la boucle de l'application (Boucle message)
-//
-//	NOTES:
-//		Il s'agit d'une version modifiée spécifiquement pour nos besoins des
-//		éléments de la boucle message de Windows
-//
+DispositifD3D11* MoteurWindows::CreationDispositifSpecific(const CDS_MODE
+	cdsMode)
+{
+	return new DispositifD3D11(cdsMode, hMainWnd);
+}
+
+
+// ==================================================================================================================================================== //
+// ====================================================================== RUNNING ===================================================================== //
+// ==================================================================================================================================================== //
+
 bool MoteurWindows::RunSpecific()
 {
 	MSG msg;
@@ -128,31 +116,12 @@ bool MoteurWindows::RunSpecific()
 			::DispatchMessage(&msg);
 		}
 	}
-
 	return bBoucle;
 }
 
-int MoteurWindows::InitialisationsSpecific()
-{
-	// Initialisations de l'application;
-	InitAppInstance();
-	Show();
-
-	// Initialisation de DirectInput 
-	InputManager::GetInstance()->Init(hAppInstance, hMainWnd);
-
-	return 0;
-}
-
-//  FONCTION : WndProc(HWND, unsigned, WORD, LONG)
-//
-//  BUT :  traite les messages pour la fenêtre principale.
-//
 //  WM_COMMAND	- traite le menu de l'application
 //  WM_PAINT	- dessine la fenêtre principale
 //  WM_DESTROY	- génère un message d'arrêt et retourne
-//
-//
 LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	int wmId, wmEvent;
@@ -227,8 +196,7 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 
 				if (wParam == TIMERSYS) {
 					KillTimer(hWnd, TIMERSYS);
-				}
-				
+				}	
 			}
 		}
 		break;
@@ -274,36 +242,6 @@ INT_PTR CALLBACK MoteurWindows::About(HWND hDlg, UINT message, WPARAM wParam, LP
 	}
 	return (INT_PTR)FALSE;
 }
-// 
-// FONCTION : GetTimeSpecific 
-// 
-// BUT : Fonction responsable d’obtenir l’heure système en
-// millièmes de seconde 
-// 
-// 
-int64_t MoteurWindows::GetTimeSpecific() const
-{
-	return m_Horloge.GetTimeCount();
-}
-double MoteurWindows::GetTimeIntervalsInSec(int64_t start,
-	int64_t stop) const
-{
-	return m_Horloge.GetTimeBetweenCounts(start, stop);
-}
-
-// FONCTION : CreationDispositifSpecific 
-// 
-// BUT : Fonction responsable de créer le 
-// dispositif selon certains paramètres 
-// NOTES: 
-// CDS_MODE: CDS_FENETRE application fenêtrée 
-// CDS_PLEIN_ECRAN application plein écran 
-// 
-DispositifD3D11* MoteurWindows::CreationDispositifSpecific(const CDS_MODE
-	cdsMode)
-{
-	return new DispositifD3D11(cdsMode, hMainWnd);
-}
 
 void MoteurWindows::BeginRenderSceneSpecific()
 {
@@ -318,6 +256,10 @@ void MoteurWindows::BeginRenderSceneSpecific()
 	pImmediateContext->ClearDepthStencilView(pDepthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 
 	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
+}
+
+void MoteurWindows::EndRenderSceneSpecific()
+{
 
 }
 
@@ -330,14 +272,24 @@ void MoteurWindows::BeginRenderShadowMap() {
 	pDispositif->SetViewPort(2048, 2048);
 }
 
-void MoteurWindows::EndRenderSceneSpecific()
-{
-
-}
-
 void MoteurWindows::EndRenderShadowMap()
 {
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
+}
+
+// ==================================================================================================================================================== //
+// ======================================================================= AUTRES ===================================================================== //
+// ==================================================================================================================================================== //
+
+int64_t MoteurWindows::GetTimeSpecific() const
+{
+	return m_Horloge.GetTimeCount();
+}
+
+double MoteurWindows::GetTimeIntervalsInSec(int64_t start,
+	int64_t stop) const
+{
+	return m_Horloge.GetTimeBetweenCounts(start, stop);
 }
 
 } // namespace PM3D

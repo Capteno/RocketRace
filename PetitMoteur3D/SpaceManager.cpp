@@ -154,4 +154,8 @@ void SpaceManager::Cleanup() {
 		delete pStorm;
 		pStorm = nullptr;
 	}
+	if (pObjectBox) {
+		delete pObjectBox;
+		pObjectBox = nullptr;
+	}
 }
