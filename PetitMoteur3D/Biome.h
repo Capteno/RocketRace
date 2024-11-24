@@ -39,7 +39,7 @@ public:
     void InitBoostsBiomeWarm();
     void InitBoostsBiomeCold();
 
-    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);
+    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);
     void CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
 

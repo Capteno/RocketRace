@@ -9,9 +9,11 @@ struct STypeObject
 		eVehicule = 2,
 		eCamera = 3,
 		eHardObject = 4,
+		eDeadZone = 5,
 
-		eTriggerStorm = 5,
-		eTriggerChangingBiome = 6,
-		eTriggerBoost = 7
+		eTriggerStorm = 6,
+		eTriggerChangingBiome = 7,
+		eTriggerBoost = 8
+
 	};
 };

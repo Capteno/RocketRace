@@ -19,7 +19,7 @@
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
 	InitMountaignsBiomeWarm();
-	//InitTreesBiomeWarm();
+	InitTreesBiomeWarm();
 	InitBoostsBiomeWarm();
 }
 
@@ -72,25 +72,29 @@ void Biome::InitTriggBiomeColdToWarm() {
 void Biome::InitMountaignsBiomeWarm() {
 	ChargeurOBJ chargeurMontagne1;
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
 	ChargeurOBJ chargeurMontagne2;
 	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne2, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne3, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
 	ChargeurOBJ chargeurMontagne4;
 	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne4, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	CreateCollidersCookedBlender(chargeurMontagne4,  "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeurLave;
+	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\" });
+	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eDeadZone, true);
 }
 
 void Biome::InitMountaignsBiomeCold() {
 	ChargeurOBJ chargeurMontagne1;
 	chargeurMontagne1.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, PxQuat(0.0f, 0.0f, 0.0f, 1.0f), "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject, false);
+	CreateCollidersCookedBlender(chargeurMontagne1, "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject, false);
 
 	// ... //
 }
@@ -99,7 +103,7 @@ void Biome::InitMountaignsBiomeCold() {
 
 void Biome::InitTreesBiomeWarm() {
 
-	std::ifstream file("modeles\\Blender data\\BiomeChaud_Arbre1.txt");
+	std::ifstream file("modeles\\Blender data\\BiomeChaud_Arbre.txt");
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -136,10 +140,8 @@ void Biome::InitBoostsBiomeCold() {
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
 
-void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur, PxQuat quat, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA) {
-	PxTransform newTranform = INIT_TRANSFORM_PLANET;
-	newTranform.q *= quat;
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(newTranform, fileName, filePath, typeObject);
+void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA) {
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, typeObject);
 
 	if (pPhysXOBJ != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }

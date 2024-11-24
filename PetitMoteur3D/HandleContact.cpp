@@ -63,13 +63,29 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         bool isCamera_HardObject =  (filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eHardObject) || 
                                     (filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eHardObject);
 
+        bool isVehicle_DeadZone  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eDeadZone) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eDeadZone);
+
         if (isCamera_HardObject) {
             HandleCameraHardObjectContact(pairs, indicePair);
+        }
+        else if (isVehicle_DeadZone) {
+            if (HandleDeadZoneContact(pairs, indicePair)) { break; }
         }
     }
 }
 
 // ======================================================================================================================================================================================================= //
+
+bool HandleContact::HandleDeadZoneContact(const PxContactPair* pairs, PxU32 indicePair) {
+    const PxContactPair& pair = pairs[indicePair];
+    if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
+        MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+        Chronometer::GetInstance().Pause();
+        return true;
+    }
+    return false;
+}
 
 void HandleContact::HandleCameraHardObjectContact(const PxContactPair* pairs, PxU32 indicePair) {
     const PxContactPair& cp = pairs[indicePair];
