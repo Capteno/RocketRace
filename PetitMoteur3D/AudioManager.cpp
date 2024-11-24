@@ -9,6 +9,7 @@ void AudioManager::Init() {
     LoadBank("Sons\\Master.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    AudioManager::GetInstance().PlaySound("Sons\\OST.wav", { 0, 0, 0 }, -3.0f);
 }
 
 void AudioManager::Update() {
