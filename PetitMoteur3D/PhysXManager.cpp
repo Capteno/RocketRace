@@ -232,9 +232,9 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	}
 	else {
 		// Cook and save the mesh
-		ChargeurOBJ chargeurMontagnes;
-		chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false });
-		triangleMesh = CookMeshToShape(chargeurMontagnes, savePath);
+		ChargeurOBJ chargeur;
+		chargeur.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		triangleMesh = CookMeshToShape(chargeur, savePath);
 		triangleMesh = LoadCookedMesh(savePath);
 	}
 
@@ -259,8 +259,6 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 			rigidStaticFilterData.word0 = typeObject;
 			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
 			pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
-
-
 			pShapeRigidCookedStatic->release();
 		}
 	}

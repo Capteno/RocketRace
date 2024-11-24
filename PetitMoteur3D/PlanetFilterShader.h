@@ -23,8 +23,11 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_Camera		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eCamera) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eCamera);
 
+	bool isVehicle_DeadZone		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eDeadZone) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eDeadZone);
+
 	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera	 && filterData1.word0 == STypeObject::eHardObject) ||
-									(filterData1.word0 == STypeObject::eCamera   && filterData0.word0 == STypeObject::eHardObject);
+									(filterData1.word0 == STypeObject::eCamera   && filterData0.word0 == STypeObject::eHardObject); 
 
 	if (isVehicle_Camera || isPlanet_Camera) {
 		return PxFilterFlag::eKILL;
@@ -37,6 +40,10 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 
 	if (isCamera_HardObject) {
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
+	}
+
+	if (isVehicle_DeadZone) {
+		pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_CONTACT_POINTS;
 	}
 
 	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
