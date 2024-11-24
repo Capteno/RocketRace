@@ -34,6 +34,9 @@ public:
     void InitMountaignsBiomeWarm();
     void InitMountaignsBiomeCold();
 
+    void InitLavaBiomeChaud();
+    void InitWaterZonesBiomeChaud();
+
     void InitTreesBiomeWarm();
 
     void InitBarriersBiomeWarm();

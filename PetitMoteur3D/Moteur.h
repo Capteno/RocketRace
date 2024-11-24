@@ -114,7 +114,7 @@ public:
 
 		AudioManager::GetInstance().Init();							// Initialisation du moteur audio
 		
-		AudioManager::GetInstance().PlaySound("Sons\\OST.wav", { 0, 0, 0 }, 0.0f);
+		//AudioManager::GetInstance().PlaySound("Sons\\OST.wav", { 0, 0, 0 }, 0.0f);
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation

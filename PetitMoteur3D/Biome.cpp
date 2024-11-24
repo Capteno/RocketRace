@@ -19,6 +19,8 @@
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
 	InitMountaignsBiomeWarm();
+	InitLavaBiomeChaud();
+	InitWaterZonesBiomeChaud();
 	//InitTreesBiomeWarm();
 	InitBarriersBiomeWarm();
 	InitBoostsBiomeWarm();
@@ -86,14 +88,6 @@ void Biome::InitMountaignsBiomeWarm() {
 	ChargeurOBJ chargeurMontagne4;
 	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
 	CreateCollidersCookedBlender(chargeurMontagne4,  "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeurLave;
-	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\" });
-	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eDeadZone, true);
-
-	ChargeurOBJ chargeurLac1;
-	chargeurLac1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Lacs\\" });
-	CreateCollidersCookedBlender(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Lacs\\", STypeObject::eDeadZone, true);
 }
 
 void Biome::InitMountaignsBiomeCold() {
@@ -102,6 +96,34 @@ void Biome::InitMountaignsBiomeCold() {
 	CreateCollidersCookedBlender(chargeurMontagne1, "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject, false);
 
 	// ... //
+}
+
+// ========================================================================= LAVA ======================================================================= //
+
+void Biome::InitLavaBiomeChaud() {
+	ChargeurOBJ chargeurLave;
+	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\" });
+	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eDeadZone, true);
+}
+
+// ========================================================================= LAKES ====================================================================== //
+
+void Biome::InitWaterZonesBiomeChaud() {
+	ChargeurOBJ chargeurLac1;
+	chargeurLac1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+
+	ChargeurOBJ chargeurLac2;
+	chargeurLac2.Chargement(ParametresChargement{ "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurLac2, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+
+	ChargeurOBJ chargeurRiviere1;
+	chargeurRiviere1.Chargement(ParametresChargement{ "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurRiviere1, "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+
+	ChargeurOBJ chargeurRiviere2;
+	chargeurRiviere2.Chargement(ParametresChargement{ "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurRiviere2, "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 }
 
 // ======================================================================== ARBRES ===================================================================== //
@@ -117,8 +139,13 @@ void Biome::InitTreesBiomeWarm() {
 		float rotX, rotY;
 
 		if (lineStream >> rotX >> rotY) {
+
+			int nbRandom = std::rand() % 2;
+			ChargeurOBJ chargeur;
+			chargeur = (nbRandom == 0 ? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1() : *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre2());	// Génération aléatoire pour le choix de l'obj de l'arbre
+
 			CreateCollidersPhysXBlender(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1(),
+				chargeur,
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
