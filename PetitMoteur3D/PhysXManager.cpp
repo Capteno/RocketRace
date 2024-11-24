@@ -84,10 +84,10 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	return false;
 }
 
-PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject) {
 	PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
 	if (pBoxRigidDynamic) {
-		PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(size.x, size.y, size.z)), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeBoxRigidDynamic) {
 			PxFilterData boxRigidDynamicFilterData;
 			boxRigidDynamicFilterData.word0 = typeObject;
@@ -114,35 +114,23 @@ PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, fl
 	return pSphereRigidDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateBoxRigidStaticContact(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
+PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject) {
 	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pBoxRigidStatic) {
-		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeBoxRigidStatic) {
-			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
-			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-			pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
-
-			PxFilterData boxRigidStaticFilterData;
-			boxRigidStaticFilterData.word0 = typeObject;
-			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
-			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
-			pShapeBoxRigidStatic->release();
-		}
-	}
-	return pBoxRigidStatic;
-}
-
-PxRigidStatic* PhysXManager::CreateBoxRigidStaticTrigger(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject) {
-	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-	if (pBoxRigidStatic) {
-		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(xSize, ySize, zSize)), *PhysXManager::GetInstance().GetMaterial());
+		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(size.x, size.y, size.z)), *PhysXManager::GetInstance().GetMaterial());
 		if (pShapeBoxRigidStatic) {
 
-			PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
-			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
-			flags |= PxShapeFlag::eTRIGGER_SHAPE;
-			pShapeBoxRigidStatic->setFlags(flags);
+			if (!isTrigger) {
+				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+				pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
+			}
+			else {
+				PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
+				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+				flags |= PxShapeFlag::eTRIGGER_SHAPE;
+				pShapeBoxRigidStatic->setFlags(flags);
+			}
 
 			PxFilterData boxRigidStaticFilterData;
 			boxRigidStaticFilterData.word0 = typeObject;
@@ -217,7 +205,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 	return pRigidCookedDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isTrigger, STypeObject::Enum typeObject) {
 	// Define the path to the cached cooked mesh file
 	std::string savePath = filePath + fileName + ".bin";
 
@@ -251,9 +239,18 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
 		if (pShapeRigidCookedStatic) {
-			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
-			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-			pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+
+			if (!isTrigger) {
+				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+				pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+			}
+			else {
+				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+				flags |= PxShapeFlag::eTRIGGER_SHAPE;
+				pShapeRigidCookedStatic->setFlags(flags);
+			}
 			
 			PxFilterData rigidStaticFilterData;
 			rigidStaticFilterData.word0 = typeObject;

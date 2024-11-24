@@ -20,6 +20,7 @@ void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
 	InitMountaignsBiomeWarm();
 	//InitTreesBiomeWarm();
+	InitBarriersBiomeWarm();
 	InitBoostsBiomeWarm();
 }
 
@@ -28,7 +29,7 @@ void Biome::InitBiomeCold() {
 	InitMountaignsBiomeCold();
 
 	// ========================= Sapin Froid
-	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", STypeObject::eHardObject);
+	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
 
 	if (pSapinFroidPX != nullptr) {
 		// Création du mesh
@@ -44,7 +45,7 @@ void Biome::InitBiomeCold() {
 // ============================================================ TRIGGEUR CHANGEMENT DE BIOME =========================================================== //
 
 void Biome::InitTriggBiomeWarmToCold() {
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(TRANSFORM_TRIGGER_AB, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerChangingBiome);
 	if (pPhysXtriggChangBiome != nullptr) {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
@@ -56,7 +57,7 @@ void Biome::InitTriggBiomeWarmToCold() {
 }
 
 void Biome::InitTriggBiomeColdToWarm() {
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(TRANSFORM_TRIGGER_BA, X_TRIGGER, Y_TRIGGER, Z_TRIGGER, STypeObject::eTriggerChangingBiome);
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerChangingBiome);
 	if (pPhysXtriggChangBiome != nullptr) {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
@@ -89,6 +90,10 @@ void Biome::InitMountaignsBiomeWarm() {
 	ChargeurOBJ chargeurLave;
 	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\" });
 	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eDeadZone, true);
+
+	ChargeurOBJ chargeurLac1;
+	chargeurLac1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Lacs\\" });
+	CreateCollidersCookedBlender(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Lacs\\", STypeObject::eDeadZone, true);
 }
 
 void Biome::InitMountaignsBiomeCold() {
@@ -103,7 +108,7 @@ void Biome::InitMountaignsBiomeCold() {
 
 void Biome::InitTreesBiomeWarm() {
 
-	std::ifstream file("modeles\\Blender data\\BiomeChaud_Arbre.txt");
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Arbre.txt");
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -117,9 +122,35 @@ void Biome::InitTreesBiomeWarm() {
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
+				-2.0f,
 				STypeObject::eHardObject,
 				true,
 				true
+			);
+		}
+	}
+	file.close();
+}
+
+// ====================================================================== BARRIERES ==================================================================== //
+
+void Biome::InitBarriersBiomeWarm() {
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Barriere.txt");
+	if (!file.is_open()) { return; }
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlender(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudBarriere(),
+				PxVec3(0.5f, 4.0f, 10.0f),
+				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				0.5f,
+				+2.0f,
+				STypeObject::eHardObject,
+				true,
+				false
 			);
 		}
 	}
@@ -141,7 +172,7 @@ void Biome::InitBoostsBiomeCold() {
 // ==================================================================================================================================================== //
 
 void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA) {
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, typeObject);
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, false, typeObject);
 
 	if (pPhysXOBJ != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }
@@ -153,7 +184,7 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileN
 	}
 }
 
-void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
+void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
 	// Manipulation à cause des différents repère entre Blender et PhysX
 	quat.x = -quat.x;
@@ -164,7 +195,7 @@ void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQu
 	PxVec3 centerToPosOBJ = quat.getNormalized().rotate(UP_PHYSX);
 	centerToPosOBJ.x = -centerToPosOBJ.x;
 
-	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET - 2.0f);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 	
 	PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
 	rotationAxis.normalize();
@@ -207,7 +238,7 @@ void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQu
 }
 
 void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
-	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(transform, X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
+	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(transform, PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
 
 	if (pBoostPX != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }

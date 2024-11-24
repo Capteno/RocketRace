@@ -66,20 +66,19 @@ public:
 
     bool isActorInAreaVehicule(PxRigidActor* actor);
 
-    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateBoxRigidStaticContact(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateBoxRigidStaticTrigger(PxTransform transform, float xSize, float ySize, float zSize, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject);
 
     PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
     
     PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
-    PxRigidStatic* CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isTrigger, STypeObject::Enum typeObject);
 
     PxTriangleMesh* CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath);
     PxTriangleMesh* LoadCookedMesh(std::string& savePath);
 
     PxRigidStatic* CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
-    PxConvexMesh* CookHullToShape(ChargeurOBJ chargeur, const std::string& savePath);
-    PxConvexMesh* LoadCookedHull(std::string& savePath);
+    PxConvexMesh*  CookHullToShape(ChargeurOBJ chargeur, const std::string& savePath);
+    PxConvexMesh*  LoadCookedHull(std::string& savePath);
 };
