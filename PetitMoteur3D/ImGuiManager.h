@@ -8,6 +8,8 @@ private:
 
 	ImGuiManager(const ImGuiManager&) = delete;
 	ImGuiManager& operator=(const ImGuiManager&) = delete;
+
+	ImGuiIO* io;
 public:
 
 	static ImGuiManager& GetInstance() {

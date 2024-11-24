@@ -45,9 +45,9 @@ void PhysXManager::InitPhysics(bool interactive) {
 void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SpaceManager::GetInstance().SimulateGravity();
-	VehicleManager::GetInstance().GetVehicle()->stepPhysics(1.0f / 60.0f);
+	VehicleManager::GetInstance().GetVehicle()->stepPhysics(ECART_TEMPS);
 
-	pxScene->simulate(1.0f / 60.0f); // 60 FPS
+	pxScene->simulate(ECART_TEMPS);
 	pxScene->fetchResults(true);
 }
 

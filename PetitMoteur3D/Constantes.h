@@ -10,8 +10,7 @@ using namespace DirectX;
 // ====================================================================== MOTEUR ====================================================================== //
 																																						
 constexpr int	 IMAGES_PAR_SECONDE = 60;																												
-constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);																																												
-																																						
+constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);																																																																										
 // ====================================================================== CAMERA ====================================================================== //
 
 // ================================ GLOBAL ================================ //
