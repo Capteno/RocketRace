@@ -17,6 +17,9 @@ private:
     ~UIManager() {
         for (auto& ui : uiObjects) {
             if (ui.second != nullptr) {
+
+
+
                 delete ui.second;
                 ui.second = nullptr;
             }
@@ -67,4 +70,6 @@ public:
     void HandleInputs();
     void UpdateUI();
     void DetectClickOnButton(long x, long y, long z);
+
+
 };

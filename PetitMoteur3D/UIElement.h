@@ -13,6 +13,7 @@ public:
 	std::function<void()> f;
 	bool isDisplayed;
 	UIElement() = default;
+	virtual ~UIElement() = default;
 	virtual void Update(const std::wstring& str) {}
 	bool IsPressed(float x, float y);
 	int GetKey() { return key; }

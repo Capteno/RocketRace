@@ -91,14 +91,15 @@ namespace PM3D
 		DXEssayer(pDispositif->GetD3DDevice()->CreateShaderResourceView(pTexture,
 			&srvDesc, &pTextureView));
 		pCharBitmap->UnlockBits(&bmData);
-
 	}
+
 	AfficheurTexte::~AfficheurTexte()
 	{
 		DXRelacher(pTexture);
 		DXRelacher(pTextureView);
 		DXRelacher(pSurface);
 	}
+
 	void AfficheurTexte::Ecrire(const std::wstring& s)
 	{
 		// Effacer

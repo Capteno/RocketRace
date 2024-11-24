@@ -8,7 +8,7 @@ void ImGuiManager::Init()
 
 	IMGUI_CHECKVERSION();
 	ImGui::CreateContext();
-	ImGuiIO& io = ImGui::GetIO();
+	io = &ImGui::GetIO();
 	ImGui_ImplWin32_Init(moteurWindows->GetHWND());
 	ImGui_ImplDX11_Init(moteurWindows->GetDispositif()->GetD3DDevice(), moteurWindows->GetDispositif()->GetImmediateContext());
 	ImGui::StyleColorsDark();
@@ -77,6 +77,8 @@ void ImGuiManager::Draw()
 	bool seeFrustrumCulling = CameraManager::GetInstance().GetSeeFrustrumCulling();
 	if (ImGui::Checkbox("See Frostrum Culling", &seeFrustrumCulling))
 		CameraManager::GetInstance().SetSeeFrustrumCulling(seeFrustrumCulling);
+
+	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
 	// Fin de la fenêtre
 	ImGui::End();
