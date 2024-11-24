@@ -38,7 +38,7 @@ void SpaceManager::InitBox() {
 }
 
 void SpaceManager::InitStorm() {
-	PxRigidStatic* pPhysXStorm = PhysXManager::GetInstance().CreateBoxRigidStaticTrigger(INIT_TRANSFORM_STORM, SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM, STypeObject::eTriggerStorm);
+	PxRigidStatic* pPhysXStorm = PhysXManager::GetInstance().CreateBoxRigidStatic(INIT_TRANSFORM_STORM, PxVec3(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM), true, STypeObject::eTriggerStorm);
 	if (pPhysXStorm != nullptr) {
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);

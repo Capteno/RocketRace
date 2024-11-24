@@ -46,7 +46,7 @@ void PlanetManager::InitSphere() {
 
 void PlanetManager::InitMountains() {
 
-	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\", STypeObject::eHardObject);
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\", false, STypeObject::eHardObject);
 
 	if (pMontagnesPX != nullptr) {
 		// Load le .obj 
