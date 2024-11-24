@@ -42,9 +42,9 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
 	}
 
-	if (isVehicle_DeadZone) {
-		pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_CONTACT_POINTS;
-	}
+	//if (isVehicle_DeadZone) {
+	//	pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_CONTACT_POINTS;
+	//}
 
 	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 	return PxFilterFlag::eDEFAULT;

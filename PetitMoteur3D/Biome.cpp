@@ -20,6 +20,7 @@ void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
 	InitMountaignsBiomeWarm();
 	InitTreesBiomeWarm();
+	InitBarriersBiomeWarm();
 	InitBoostsBiomeWarm();
 }
 
@@ -103,7 +104,7 @@ void Biome::InitMountaignsBiomeCold() {
 
 void Biome::InitTreesBiomeWarm() {
 
-	std::ifstream file("modeles\\Blender data\\BiomeChaud_Arbre.txt");
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Arbre.txt");
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -117,9 +118,35 @@ void Biome::InitTreesBiomeWarm() {
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
+				-2.0f,
 				STypeObject::eHardObject,
 				true,
 				true
+			);
+		}
+	}
+	file.close();
+}
+
+// ====================================================================== BARRIERES ==================================================================== //
+
+void Biome::InitBarriersBiomeWarm() {
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Barriere.txt");
+	if (!file.is_open()) { return; }
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlender(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudBarriere(),
+				PxVec3(0.5f, 4.0f, 10.0f),
+				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				0.5f,
+				+2.0f,
+				STypeObject::eHardObject,
+				true,
+				false
 			);
 		}
 	}
@@ -153,7 +180,7 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileN
 	}
 }
 
-void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
+void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
 	// Manipulation à cause des différents repère entre Blender et PhysX
 	quat.x = -quat.x;
@@ -164,7 +191,7 @@ void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQu
 	PxVec3 centerToPosOBJ = quat.getNormalized().rotate(UP_PHYSX);
 	centerToPosOBJ.x = -centerToPosOBJ.x;
 
-	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET - 2.0f);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 	
 	PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
 	rotationAxis.normalize();
