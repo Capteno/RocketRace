@@ -30,6 +30,7 @@
 #include "ImGuiManager.h"
 #include "VehicleManager.h"
 #include "SpaceManager.h"
+#include "LightManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -156,6 +157,7 @@ public:
 		
 		VehicleManager::GetInstance().Init();						// Initialisation du véhicule
 		SpaceManager::GetInstance().Init();							// Initialisation de l'ensemble de l'espace (la scene)
+		LightManager::GetInstance().Init();							// Initialisation des lumières
 		
 		CameraManager::GetInstance().Init();						// Initialisation de la caméra
 		
@@ -266,6 +268,7 @@ private:
 				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
+				LightManager::GetInstance().Update();				// On met à jour les lumières
 			}
 			UIManager::GetInstance().UpdateUI();
 			

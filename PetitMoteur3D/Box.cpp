@@ -198,6 +198,11 @@ namespace PM3D
 
 	void Box::Draw()
 	{
+		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		{
+			return;
+		}
+
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 
@@ -257,8 +262,6 @@ namespace PM3D
 			variableTexture->SetResource(pTextureD3D);
 		}
 
-		
-
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
 
@@ -266,8 +269,7 @@ namespace PM3D
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 		pCB->SetConstantBuffer(pConstantBuffer);
 
-		if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
-			pImmediateContext->DrawIndexed(36, 0, 0);
+		pImmediateContext->DrawIndexed(36, 0, 0);
 
 		variableTextureSM->SetResource(nullptr);
 		pPasse->Apply(0, pImmediateContext);
@@ -275,6 +277,10 @@ namespace PM3D
 
 	void Box::DrawShadowMap()
 	{
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
+			return;
+		}
+
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 
@@ -309,8 +315,8 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasseSM->Apply(0, pImmediateContext);
-		//if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine
-			pImmediateContext->DrawIndexed(36, 0, 0);
+		
+		pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
 	void Box::SetTexture(Texture* pTexture)

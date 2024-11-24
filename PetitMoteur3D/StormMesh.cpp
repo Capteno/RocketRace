@@ -213,8 +213,8 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
-		//if(CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
-			pImmediateContext->DrawIndexed(36, 0, 0);
+		
+		pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
 	void StormMesh::InitEffet()

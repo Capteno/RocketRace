@@ -1,4 +1,5 @@
 ﻿#include "stdafx.h"
+#include "MoteurWindows.h"
 #include "VehicleMesh.h"
 #include "CameraManager.h"
 #include "VehicleManager.h"
@@ -32,6 +33,11 @@ namespace PM3D
 
 	void VehicleMesh::Draw()
 	{
+		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		{
+			return;
+		}
+
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		// Choisir la topologie des primitives
@@ -129,7 +135,7 @@ namespace PM3D
 				pCB->SetConstantBuffer(pConstantBuffer);
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
-				if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) { pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); } // si c'est pas dans le frustrum, on draw pas
+				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
 			}
 		}
 
@@ -139,6 +145,10 @@ namespace PM3D
 
 	void VehicleMesh::DrawShadowMap()
 	{
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
+			return;
+		}
+
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		// Choisir la topologie des primitives
@@ -199,8 +209,7 @@ namespace PM3D
 				pCB->SetConstantBuffer(pConstantBuffer);
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
-				//if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox()))
-					pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustrum, on draw pas
+				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustrum, on draw pas
 			}
 		}
 	}
