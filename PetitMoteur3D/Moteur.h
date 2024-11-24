@@ -108,13 +108,10 @@ public:
 		CameraManager::GetInstance().Init();						// Initialisation de la caméra
 		
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
-		//Deplacé dans l'uiManager pour que le chrono ne demarre pas au menu principal
-		//Chronometer::GetInstance().Start();						// Démarrage du chronomètre	
+
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
 
 		AudioManager::GetInstance().Init();							// Initialisation du moteur audio
-		
-		AudioManager::GetInstance().PlaySound("Sons\\OST.wav", { 0, 0, 0 }, 0.0f);
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
@@ -165,6 +162,7 @@ private:
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 				LightManager::GetInstance().Update();				// On met à jour les lumières
+				AudioManager::GetInstance().Update();				// On met à jour le moteur audio
 			}
 			UIManager::GetInstance().UpdateUI();
 			

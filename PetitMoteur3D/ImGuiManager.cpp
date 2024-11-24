@@ -44,8 +44,7 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Bounds : %.2f %.2f %.2f %.2f %.2f %.2f", bounds.minimum.x, bounds.minimum.y, bounds.minimum.z, bounds.maximum.x, bounds.maximum.y, bounds.maximum.z);
 
-	PxVec3 velo = pVehicle->GetRigidDynamic()->getGlobalPose().q.getBasisVector2();
-	velo = velo.getNormalized();
+	PxVec3 velo = pVehicle->GetRigidDynamic()->getLinearVelocity();
 
 	ImGui::Text("Linear Velocity : %.2f %.2f %.2f", velo.x, velo.y, velo.z);
 

@@ -1,11 +1,19 @@
 #include "stdafx.h"
 #include "AudioManager.h"
+#include "VehicleManager.h"
 
 void AudioManager::Init() {
     sgpImplementation = new Implementation;
+
+    //PlaySound("Sons\\OST.wav", { 0, 0, 0 }, 0.0f);
+    LoadBank("Sons\\Master.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
 }
 
 void AudioManager::Update() {
+	float rpm = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() / 35.0f * 7000.0f;
+    SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);
     sgpImplementation->Update();
 }
 
@@ -103,7 +111,8 @@ void AudioManager::LoadEvent(const std::string& strEventName) {
     if (tFoundit != sgpImplementation->mEvents.end())
         return;
     FMOD::Studio::EventDescription* pEventDescription = NULL;
-    AudioManager::ErrorCheck(sgpImplementation->mpStudioSystem->getEvent(strEventName.c_str(), &pEventDescription));
+	FMOD_RESULT result = sgpImplementation->mpStudioSystem->getEvent(strEventName.c_str(), &pEventDescription);
+    AudioManager::ErrorCheck(result);
     if (pEventDescription) {
         FMOD::Studio::EventInstance* pEventInstance = NULL;
         AudioManager::ErrorCheck(pEventDescription->createInstance(&pEventInstance));
@@ -121,7 +130,8 @@ void AudioManager::PlayEvent(const string& strEventName) {
         if (tFoundit == sgpImplementation->mEvents.end())
             return;
     }
-    tFoundit->second->start();
+    FMOD_RESULT aaa = tFoundit->second->start();
+    int a =0;
 }
 
 void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
@@ -139,11 +149,26 @@ bool AudioManager::IsEventPlaying(const string& strEventName) const {
     if (tFoundIt == sgpImplementation->mEvents.end())
         return false;
 
-    FMOD_STUDIO_PLAYBACK_STATE* state = NULL;
-    if (tFoundIt->second->getPlaybackState(state) == FMOD_STUDIO_PLAYBACK_PLAYING) {
+	FMOD_STUDIO_PLAYBACK_STATE* state = new FMOD_STUDIO_PLAYBACK_STATE();
+    
+	FMOD_RESULT aaa = tFoundIt->second->getPlaybackState(state);
+
+    if ( *state == FMOD_STUDIO_PLAYBACK_PLAYING) {
         return true;
     }
     return false;
+}
+
+FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const string& strEventName) const
+{
+	auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
+	if (tFoundIt == sgpImplementation->mEvents.end())
+		return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
+
+	FMOD_STUDIO_PLAYBACK_STATE* state = new FMOD_STUDIO_PLAYBACK_STATE();
+	tFoundIt->second->getPlaybackState(state);
+
+	return *state;
 }
 
 void AudioManager::GetEventParameter(const string& strEventName, const string& strParameterName, float* parameter) {

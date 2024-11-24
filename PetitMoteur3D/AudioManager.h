@@ -13,7 +13,7 @@ using namespace std;
 
 class AudioManager {
 private:
-    Implementation* sgpImplementation = nullptr;
+    
 
 	AudioManager() = default;
 	~AudioManager() = default;
@@ -25,6 +25,8 @@ public:
 		static AudioManager instance;
 		return instance;
 	}
+
+    Implementation* sgpImplementation = nullptr;
 
     void Init();
     void Update();
@@ -47,6 +49,10 @@ public:
     void SetChannelVolume(int nChannelId, float fVolumedB);
     bool IsPlaying(int nChannelId) const;
     bool IsEventPlaying(const string& strEventName) const;
+
+	FMOD_STUDIO_PLAYBACK_STATE GetEventPlaybackState(const string& strEventName) const;
+
+
     float dbToVolume(float db);
     float VolumeTodB(float volume);
     FMOD_VECTOR VectorToFmod(const Vector3& vPosition);
