@@ -240,10 +240,6 @@ protected:
 		RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
 		if (bBoucle) {
-			const int64_t TempsCompteurCourant = GetTimeSpecific();
-			const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
-
-			CameraManager::GetInstance().HandleCameras(TempsEcoule);
 
 			Animation(earlyPresent);
 		}
@@ -255,21 +251,21 @@ private:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
 		if (TempsEcoule > ECART_TEMPS) {
-
-			UpdateInputs();
-
+			
 			if (earlyPresent)
 				pDispositif->Present();
+
+			UpdateInputs();
 			
 			VehicleManager::GetInstance().HandleInput();
 			UIManager::GetInstance().HandleInputs();
+			CameraManager::GetInstance().HandleCameras(TempsEcoule);
 
 			if (gameState == GAME) {
 				//SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
 				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
-				CameraManager::GetInstance().ExtractFrustumPlanes(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj()); // update frustrum plane
 			}
 			UIManager::GetInstance().UpdateUI();
 			

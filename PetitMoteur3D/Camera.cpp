@@ -34,10 +34,16 @@ void Camera::Rotate(float deltaTime, float yaw, float pitch) {
 	// Combine the rotations
 	XMVECTOR qCombined = XMQuaternionMultiply(qYaw, qPitch);
 
-	// Apply rotation to the direction vector
-	direction = XMVector3Rotate(direction, qCombined);
-	direction = XMVector3Normalize(direction); // Normalize to maintain direction integrity
+	XMVECTOR newDirection = XMVector3Rotate(direction, qCombined);
+	newDirection = XMVector3Normalize(newDirection);
 
+	XMVECTOR projDirection = XMVectorSet(XMVectorGetX(newDirection), 0.0f, XMVectorGetZ(newDirection), 0.0f);
+	XMVECTOR prevDirection = XMVectorSet(XMVectorGetX(direction), 0.0f, XMVectorGetZ(direction), 0.0f);
+
+	float dotProduct = XMVectorGetX(XMVector3Dot(projDirection, prevDirection));
+
+	if (dotProduct >= 0.0f)
+		direction = newDirection;
 }
 
 void Camera::UpdateSize(float width, float height) {

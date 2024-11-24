@@ -21,7 +21,7 @@ constexpr float PLAN_ELOIGNE		= 600;									//
 constexpr float PLAN_ELOIGNE_FREE	= 2000.0;								//
 constexpr float RATIO_WIDTH			= 20.0f;								//
 constexpr float RATIO_HEIGHT		= 20.0f;								//
-constexpr float SPEED				= 0.25f;								//
+constexpr float SPEED				= 140.25f;								//
 																			//
 constexpr float SENSIBILITY_X		= 0.0001f;								//	
 constexpr float SENSIBILITY_Y		= 0.0001f;								//

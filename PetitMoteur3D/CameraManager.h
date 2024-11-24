@@ -25,11 +25,13 @@ private:
     ECameraType     currentTypeCamera = THIRD_PERSON;
     ECameraType     lastCamera = THIRD_PERSON;
 	Camera*         pCurrentCamera = pThirdPersonCamera;
+	VehiculeCamera* pCurrentVehiculeCamera = pThirdPersonCamera;
 	Camera*         pLastCamera = pThirdPersonCamera;
 
     bool isVKeyPreviouslyPressed = false;
     bool hasThirdCameraContact = false;
     bool hasBackCameraContact = false;
+    bool seeFrustrumCulling = false;
 
     PxVec3 updatedThirdCamPose = { 0.0f, 0.0f, 0.0f };
     PxVec3 updatedBackCamPose = { 0.0f, 0.0f, 0.0f };
@@ -66,6 +68,9 @@ public:
 
     float GetWidth() { return width; }
     float GetHeight() { return height; }
+
+	bool GetSeeFrustrumCulling() { return seeFrustrumCulling; }
+	void SetSeeFrustrumCulling(bool _boolean) { seeFrustrumCulling = _boolean; }
 
     // Gestion des caméras
     void HandleChangementCamera();

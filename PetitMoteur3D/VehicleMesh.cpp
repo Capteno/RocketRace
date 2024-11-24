@@ -199,7 +199,8 @@ namespace PM3D
 				pCB->SetConstantBuffer(pConstantBuffer);
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
-				if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) { pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); } // si c'est pas dans le frustrum, on draw pas
+				//if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox()))
+					pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustrum, on draw pas
 			}
 		}
 	}
