@@ -5,6 +5,7 @@
 #include <sstream>
 #include "UITexte.h"
 #include "UIImage.h"
+#include "AudioManager.h"
 
 std::function<void()> f_void = []() {};
 std::function<void()> f_pause = []() {
@@ -34,6 +35,8 @@ std::function<void()> f_fullscreen = []() {
 std::function<void()> f_play = []() {
 	MoteurWindows::GetInstance().SetGameState(GAME);
 	Chronometer::GetInstance().Start();
+	AudioManager::GetInstance().StopAllChannels();
+	AudioManager::GetInstance().PlaySound("Sons\\Tokyo_Drift.mp3", { 0, 0, 0 }, 0.0f);
 	};
 void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 

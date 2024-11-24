@@ -31,13 +31,11 @@
 #include "VehicleManager.h"
 #include "SpaceManager.h"
 #include "LightManager.h"
+#include "AudioManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
 #include "ImGui/imgui_impl_win32.h"
-
-#include <xaudio2.h>
-#pragma comment(lib, "xaudio2.lib")
 
 #include "Constantes.h"
 
@@ -57,58 +55,6 @@ namespace PM3D
 template <class T, class TClasseDispositif> class Moteur : public CSingleton<T>
 {
 public:
-	IXAudio2* pXAudio2 = nullptr;
-	IXAudio2MasteringVoice* pMasterVoice = nullptr;
-	IXAudio2SourceVoice* pSourceVoice = nullptr;
-	BYTE* pAudioData = nullptr; // Les données audio chargées
-	DWORD audioDataSize = 0;    // Taille des données audio
-
-	bool ChargerFichierWAV(const char* filename) {
-		std::ifstream file(filename, std::ios::binary);
-		if (!file) {
-			return false;
-		}
-
-		// Lire le fichier WAV (simplifié pour PCM standard)
-		file.seekg(0, std::ios::end);
-		std::streamsize fileSize = file.tellg();
-		file.seekg(0, std::ios::beg);
-
-		std::vector<BYTE> fileBuffer(fileSize);
-		if (!file.read(reinterpret_cast<char*>(fileBuffer.data()), fileSize)) {
-			return false;
-		}
-
-		// Vérifier l'en-tête (RIFF, WAVE, fmt, etc.)
-		BYTE* ptr = fileBuffer.data();
-		if (std::memcmp(ptr, "RIFF", 4) != 0 || std::memcmp(ptr + 8, "WAVE", 4) != 0) {
-			return false;
-		}
-
-		// Trouver le chunk 'data'
-		DWORD dataOffset = 0;
-		DWORD chunkSize = 0;
-		for (DWORD i = 12; i < fileSize; i += 8 + chunkSize) {
-			chunkSize = *reinterpret_cast<DWORD*>(ptr + i + 4);
-			if (std::memcmp(ptr + i, "data", 4) == 0) {
-				dataOffset = i + 8;
-				break;
-			}
-		}
-
-		if (dataOffset == 0) {
-			return false;
-		}
-
-		// Sauvegarder les données audio
-		audioDataSize = chunkSize;
-		pAudioData = new BYTE[audioDataSize];
-		std::memcpy(pAudioData, ptr + dataOffset, audioDataSize);
-
-		return true;
-	}
-
-
 	// Getters
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 
@@ -166,59 +112,9 @@ public:
 		//Chronometer::GetInstance().Start();						// Démarrage du chronomètre	
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
 
-
-
-
-		//// Initialisation XAudio2
-		//HRESULT hr = XAudio2Create(&pXAudio2, 0);
-		//if (FAILED(hr)) {
-		//	return false;
-		//}
-
-		//hr = pXAudio2->CreateMasteringVoice(&pMasterVoice);
-		//if (FAILED(hr)) {
-		//	return false;
-		//}
-
-		//// Charger un fichier WAV
-		//if (!ChargerFichierWAV("Sons\\OST.wav")) {
-		//	return false;
-		//}
-
-		//// Créer une source voice
-		//WAVEFORMATEX waveFormat = {}; // Format audio chargé avec ChargerFichierWAV
-		//waveFormat.wFormatTag = WAVE_FORMAT_PCM;
-		//waveFormat.nChannels = 2; // Stéréo
-		//waveFormat.nSamplesPerSec = 44100;
-		//waveFormat.wBitsPerSample = 16;
-		//waveFormat.nBlockAlign = (waveFormat.nChannels * waveFormat.wBitsPerSample) / 8;
-		//waveFormat.nAvgBytesPerSec = waveFormat.nSamplesPerSec * waveFormat.nBlockAlign;
-
-		//hr = pXAudio2->CreateSourceVoice(&pSourceVoice, &waveFormat);
-		//if (FAILED(hr)) {
-		//	return false;
-		//}
-
-		//// Préparer un buffer audio
-		//XAUDIO2_BUFFER buffer = {};
-		//buffer.AudioBytes = audioDataSize;
-		//buffer.pAudioData = pAudioData;
-		//buffer.Flags = XAUDIO2_END_OF_STREAM;
-
-		//hr = pSourceVoice->SubmitSourceBuffer(&buffer);
-		//if (FAILED(hr)) {
-		//	return false;
-		//}
-
-		//// Jouer le son
-		//hr = pSourceVoice->Start(0);
-		//if (FAILED(hr)) {
-		//	return false;
-		//}
-
-
-
-
+		AudioManager::GetInstance().Init();							// Initialisation du moteur audio
+		
+		AudioManager::GetInstance().PlaySound("Sons\\OST.wav", { 0, 0, 0 }, 0.0f);
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
