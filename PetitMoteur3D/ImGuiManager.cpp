@@ -74,8 +74,9 @@ void ImGuiManager::Draw()
 
 	pVehicle->GetVehiclePX()->mEngineDriveParams.autoboxParams.downRatios;
 
-
-
+	bool seeFrustrumCulling = CameraManager::GetInstance().GetSeeFrustrumCulling();
+	if (ImGui::Checkbox("See Frostrum Culling", &seeFrustrumCulling))
+		CameraManager::GetInstance().SetSeeFrustrumCulling(seeFrustrumCulling);
 
 	// Fin de la fenêtre
 	ImGui::End();

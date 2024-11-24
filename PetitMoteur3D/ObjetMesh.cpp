@@ -295,7 +295,8 @@ namespace PM3D
 				// IMPORTANT pour ajuster les param.
 				pPasseSM->Apply(0, pImmediateContext);
 
-				if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) { pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); } // si c'est pas dans le frustrum, on draw pas
+				// if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox()))
+					pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); // si c'est pas dans le frustrum, on draw pas
 			}
 		}
 	}

@@ -309,7 +309,7 @@ namespace PM3D
 
 		// **** Rendu de l’objet 
 		pPasseSM->Apply(0, pImmediateContext);
-		//if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		//if (CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine
 			pImmediateContext->DrawIndexed(36, 0, 0);
 	}
 
