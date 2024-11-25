@@ -14,9 +14,13 @@ private:
     ChargeurOBJManager& operator=(const ChargeurOBJManager&) = delete;
 
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBoost;
-    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeChaudArbre1;
-    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeChaudArbre2;
-    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeChaudBarriere;
+
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmArbre1;
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmArbre2;
+
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmBarriere;
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmBallot;
+
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurSapinFroid;
 
 public:
@@ -28,8 +32,12 @@ public:
     void InitChargeurs();
 
     PM3D::ChargeurOBJ* GetChargeurOBJBoost() { return chargeurBoost.get(); }
-    PM3D::ChargeurOBJ* GetChargeurOBJBiomeChaudArbre1() { return chargeurBiomeChaudArbre1.get(); }
-    PM3D::ChargeurOBJ* GetChargeurOBJBiomeChaudArbre2() { return chargeurBiomeChaudArbre2.get(); }
-    PM3D::ChargeurOBJ* GetChargeurOBJBiomeChaudBarriere() { return chargeurBiomeChaudBarriere.get(); }
+
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmArbre1() { return chargeurBiomeWarmArbre1.get(); }
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmArbre2() { return chargeurBiomeWarmArbre1.get(); }
+
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmBarriere() { return chargeurBiomeWarmBarriere.get(); }
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmBallot() { return chargeurBiomeWarmBallot.get(); }
+
     PM3D::ChargeurOBJ* GetChargeurOBJSapinFroid() { return chargeurSapinFroid.get(); }
 };

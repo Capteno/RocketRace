@@ -21,7 +21,7 @@ public:
     // Getters
     const std::vector<PhysXStaticObject*>&  GetInvTriggers() const { return invTriggers; }
     const std::vector<StaticMeshObject*>&   GetVisTriggers() const { return visTriggers; }
-    //const std::vector<Animal*>&   GetAnimals() const { return animals; }
+    ::const std::vector<Animal*>&   GetAnimals() const { return animals; }
     const std::vector<StaticMeshObject*>&   GetColliders() const { return colliders; }
     const std::vector<DirectXMeshObject*>&  GetBackSets() const { return backSets; }
 
@@ -34,11 +34,13 @@ public:
     void InitMountaignsBiomeWarm();
     void InitMountaignsBiomeCold();
 
-    void InitLavaBiomeChaud();
-    void InitWaterZonesBiomeChaud();
+    void InitLavaBiomeWarm();
+    void InitWaterZonesBiomeWarm();
 
     void InitTreesBiomeWarm();
+    void InitHaybalesBiomeWarm();
 
+    void InitInclinesBiomeWarm();
     void InitBarriersBiomeWarm();
 
     void InitBoostsBiomeWarm();

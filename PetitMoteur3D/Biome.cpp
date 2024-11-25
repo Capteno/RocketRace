@@ -18,11 +18,16 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	InitMountaignsBiomeWarm();
-	InitLavaBiomeChaud();
-	InitWaterZonesBiomeChaud();
+	//InitMountaignsBiomeWarm();
+	//InitLavaBiomeWarm();
+	//InitWaterZonesBiomeWarm();
+	//InitInclinesBiomeWarm();
+
 	//InitTreesBiomeWarm();
-	InitBarriersBiomeWarm();
+
+	//InitBarriersBiomeWarm();
+	InitHaybalesBiomeWarm();
+
 	InitBoostsBiomeWarm();
 }
 
@@ -100,15 +105,15 @@ void Biome::InitMountaignsBiomeCold() {
 
 // ========================================================================= LAVA ======================================================================= //
 
-void Biome::InitLavaBiomeChaud() {
+void Biome::InitLavaBiomeWarm() {
 	ChargeurOBJ chargeurLave;
 	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\" });
 	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eDeadZone, true);
 }
 
-// ========================================================================= LAKES ====================================================================== //
+// ========================================================================= LACS ======================================================================= //
 
-void Biome::InitWaterZonesBiomeChaud() {
+void Biome::InitWaterZonesBiomeWarm() {
 	ChargeurOBJ chargeurLac1;
 	chargeurLac1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
 	CreateCollidersCookedBlender(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
@@ -126,12 +131,23 @@ void Biome::InitWaterZonesBiomeChaud() {
 	CreateCollidersCookedBlender(chargeurRiviere2, "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 }
 
+// ======================================================================== PENTES ===================================================================== //
+
+void Biome::InitInclinesBiomeWarm() {
+	ChargeurOBJ chargeurSaut1;
+	chargeurSaut1.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\" });
+	CreateCollidersCookedBlender(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\", STypeObject::eHardObject, true);
+}
+
 // ======================================================================== ARBRES ===================================================================== //
 
 void Biome::InitTreesBiomeWarm() {
+	auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Arbre.txt");
-	if (!file.is_open()) { return; }
+	if (!file.is_open()) {
+		return;
+	}
 
 	std::string line;
 	while (std::getline(file, line)) {
@@ -139,10 +155,11 @@ void Biome::InitTreesBiomeWarm() {
 		float rotX, rotY;
 
 		if (lineStream >> rotX >> rotY) {
-
 			int nbRandom = std::rand() % 2;
 			ChargeurOBJ chargeur;
-			chargeur = (nbRandom == 0 ? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre1() : *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudArbre2());	// Génération aléatoire pour le choix de l'obj de l'arbre
+			chargeur = (nbRandom == 0
+				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre1()
+				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre2()); // Génération aléatoire pour le choix de l'obj de l'arbre
 
 			CreateCollidersPhysXBlender(
 				chargeur,
@@ -157,6 +174,51 @@ void Biome::InitTreesBiomeWarm() {
 		}
 	}
 	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "Temps init arbres : " << duration << " ms\n";
+	logFile.close();
+}
+
+// ====================================================================== BALLOTS ==================================================================== //
+
+void Biome::InitHaybalesBiomeWarm() {
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ, rotW;
+
+		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
+			CreateCollidersPhysXBlender(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot(),
+				PxVec3(1.5f, 2.0f, 4.0f),
+				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				0.5f,
+				1.0f,
+				STypeObject::eHardObject,
+				true,
+				true
+			);
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "Temps init ballots : " << duration << " ms\n";
+	logFile.close();
 }
 
 // ====================================================================== BARRIERES ==================================================================== //
@@ -168,9 +230,9 @@ void Biome::InitBarriersBiomeWarm() {
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ;
-		if (lineStream >> rotX >> rotY >> rotZ) {
+		if (lineStream >> rotX >> rotY ) {
 			CreateCollidersPhysXBlender(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeChaudBarriere(),
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
 				PxVec3(0.5f, 4.0f, 10.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
@@ -187,7 +249,7 @@ void Biome::InitBarriersBiomeWarm() {
 // ======================================================================== BOOST ====================================================================== //
 
 void Biome::InitBoostsBiomeWarm() {
-	CreateBoost(PxTransform(0.0f, RADIUS_PLANET + 2.0f, 10.0f), true);
+	CreateBoost(PxTransform(501.5f, 250.0f, -221.0f), true);
 }
 
 void Biome::InitBoostsBiomeCold() {
