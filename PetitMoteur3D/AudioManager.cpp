@@ -17,8 +17,11 @@ void AudioManager::Update() {
     
     float rpm;
 
-    if (rpmBrute < 300) {
+    if (rpmBrute < 200) {
 		rpm = 1000.0f;
+    }
+    else if (rpmBrute > 420) {
+        rpm = 6000.0f;
     }
     else {
 		rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
