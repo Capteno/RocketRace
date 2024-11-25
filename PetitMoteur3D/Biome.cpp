@@ -18,9 +18,9 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	InitMountaignsBiomeWarm();
-	InitLavaBiomeChaud();
-	InitWaterZonesBiomeChaud();
+	//InitMountaignsBiomeWarm();
+	//InitLavaBiomeChaud();
+	//InitWaterZonesBiomeChaud();
 	//InitTreesBiomeWarm();
 	InitBarriersBiomeWarm();
 	InitBoostsBiomeWarm();

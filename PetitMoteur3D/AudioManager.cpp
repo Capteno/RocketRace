@@ -13,7 +13,17 @@ void AudioManager::Init() {
 }
 
 void AudioManager::Update() {
-	float rpm = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() / 35.0f * 7000.0f;
+    float rpmBrute = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
+    
+    float rpm;
+
+    if (rpmBrute < 300) {
+		rpm = 1000.0f;
+    }
+    else {
+		rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
+    }
+    
     SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);
     sgpImplementation->Update();
 }
@@ -131,8 +141,8 @@ void AudioManager::PlayEvent(const string& strEventName) {
         if (tFoundit == sgpImplementation->mEvents.end())
             return;
     }
-    FMOD_RESULT aaa = tFoundit->second->start();
-    int a =0;
+    tFoundit->second->start();
+
 }
 
 void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
