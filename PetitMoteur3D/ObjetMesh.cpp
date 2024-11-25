@@ -308,6 +308,88 @@ namespace PM3D
 			}
 		}
 	}
+	
+	void ObjetMesh::DrawMiniMap()
+	{
+		// Obtenir le contexte
+		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
+		// Choisir la topologie des primitives
+		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		// input layout des sommets
+		pImmediateContext->IASetInputLayout(pVertexLayout);
+		// Index buffer
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+
+		// Vertex buffer
+		UINT stride = sizeof(Sommet);
+		UINT offset = 0;
+		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		// Initialiser et sélectionner les « constantes » de l’effet
+		ShadersParams sp;
+		XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
+		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj();
+
+		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
+		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
+		sp.matWorld = XMMatrixTranspose(matWorld);
+
+		sp.vLumiere = INIT_POS_SUNLIGHT;
+		sp.vCamera = UIManager::GetInstance().GetPosition();
+		sp.vAEcl = INIT_VALUE_AMBIENT;
+		sp.vDEcl = INIT_VALUE_DIFFUSE;
+		sp.vSEcl = INIT_VALUE_SPECULAR;
+
+		// Le sampler state
+		ID3DX11EffectSamplerVariable* variableSampler;
+		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
+		variableSampler->SetSampler(0, pSampleState);
+
+		ID3DX11EffectShaderResourceVariable* variableTextureSM;
+		variableTextureSM = pEffet->GetVariableByName("ShadowMap")->AsShaderResource();
+		variableTextureSM->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
+
+		pDispositif->ActiverMelangeAlpha();
+		for (int i = 0; i < NombreSubmesh; ++i)
+		{
+			int indexStart = SubsetIndex[i];
+			int indexDrawAmount = SubsetIndex[i + 1] - SubsetIndex[i];
+			if (indexDrawAmount)
+			{
+				sp.vAMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Ambient);
+				sp.vDMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Diffuse);
+				sp.vSMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Specular);
+				sp.puissance = Material[SubsetMaterialIndex[i]].Puissance;
+
+				// Activation de la texture ou non
+				if (Material[SubsetMaterialIndex[i]].pTextureD3D != nullptr)
+				{
+					ID3DX11EffectShaderResourceVariable* variableTexture;
+					variableTexture =
+						pEffet->GetVariableByName("textureEntree")->AsShaderResource();
+
+					variableTexture->SetResource(Material[SubsetMaterialIndex[i]].pTextureD3D);
+					sp.bTex = 1;
+				}
+				else
+				{
+					sp.bTex = 0;
+				}
+
+				// IMPORTANT pour ajuster les param.
+				pPasse->Apply(0, pImmediateContext);
+
+				// Nous n’avons qu’un seul CBuffer
+				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
+				pCB->SetConstantBuffer(pConstantBuffer);
+				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+
+				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
+			}
+		}
+
+		variableTextureSM->SetResource(nullptr);
+		pPasse->Apply(0, pImmediateContext);
+	}
 
 	void ObjetMesh::Anime(float tempsEcoule)
 	{
