@@ -15,7 +15,7 @@
 Vache::Vache(PxTransform transform, bool isInBiomeA) {
 
 	// === Chargement du mesh === //
-	std::unique_ptr<ObjetMesh> pVacheMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot());
+	std::unique_ptr<ObjetMesh> pVacheMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmCow());
 	pVacheMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 	mesh = std::move(pVacheMesh);
 
@@ -38,7 +38,8 @@ void Vache::Update() {
 	// ============== Hurté par la voiture ================ //
 	if (isHit) {
 		PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
-		rigidDynamic->addForce(forward * 20000, PxForceMode::eIMPULSE, true);
+		float speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
+		rigidDynamic->addForce(forward * FORCE_VACHE, PxForceMode::eIMPULSE, true); 
 		isHit = false;
 	}
 

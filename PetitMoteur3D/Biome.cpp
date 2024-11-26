@@ -20,12 +20,12 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	//InitMountaignsBiomeWarm();
+	InitMountainsBiomeWarm();
 	//InitLavaBiomeWarm();
 	//InitWaterZonesBiomeWarm();
 
 	//InitInclinesBiomeWarm();
-	//InitTreesBiomeWarm();
+	InitTreesBiomeWarm();
 	//InitBarriersBiomeWarm();
 	//InitHaybalesBiomeWarm();
 
@@ -309,7 +309,6 @@ void Biome::InitBoostsBiomeCold() {
 void Biome::InitCowsBiomeWarm() {
 	Vache* pVache = new Vache(PxTransform(43.0f, 600.0f, 23.0f), true);
 	animals.push_back(pVache);
-	//pVache->GetRigidDynamic()->userData = static_cast<void*>(pVache);
 }
 
 // ==================================================================================================================================================== //

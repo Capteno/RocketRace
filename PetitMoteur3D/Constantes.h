@@ -101,7 +101,7 @@ constexpr float			X_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Y_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Z_BOX_TRIGGER		= 1.0f;							//
 																			// 
-// ================================= STORM ================================ //
+// ================================ STORM ================================= //
 																			//
 constexpr float			SIZE_X_STORM = RADIUS_PLANET + 100.0f;				//
 constexpr float			SIZE_Y_STORM = 0.1f;								//
@@ -131,6 +131,10 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 								0.0f),										//
 								INIT_ROT_VEHICLE);							//
 																			//
+// ================================= VACHE ================================	//  
+																			//
+constexpr float			FORCE_VACHE			= 80000.0f;						//
+																			// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
