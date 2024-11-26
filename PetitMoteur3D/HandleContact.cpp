@@ -12,21 +12,15 @@
 void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs) {
     for (PxU32 i = 0; i < nbPairs; ++i) {
 
-        const PxShape* shape0 = pairs[i].shape[0];
-        PxFilterData filterData0 = shape0->getSimulationFilterData();
+        const PxShape* shape = pairs[i].shape[0];
+        PxFilterData filterData = shape->getSimulationFilterData();
 
-        PxContactModifyPair& contactPair = pairs[i];
-        for (PxU32 cIdx = 0; cIdx < contactPair.contacts.size(); cIdx++) {
-
-            PxActor* actor0 = shape0->getActor();
-            if (actor0) {
-                PxRigidDynamic* rigidDynamic = static_cast<PxRigidDynamic*>(actor0);
-                if (rigidDynamic) {
-                    PxVec3 force(0.0f, 500.0f, 0.0f);
-                    rigidDynamic->addForce(force, PxForceMode::eIMPULSE);
-                }
+        if (filterData.word0 == STypeObject::eVache) {
+            PxActor* actor = shape->getActor();
+            if (actor) {
+                Vache* vache = static_cast<Vache*>(actor->userData);
+                if (vache) { vache->SetIsHit(true); }
             }
-            
         }
     }
 }

@@ -5,6 +5,7 @@
 
 #include "ChargeurOBJManager.h"
 #include "PhysXManager.h"
+#include "VehicleManager.h"
 
 #include "GameObject/TypeObject.h"
 #include "Constantes.h"
@@ -24,6 +25,7 @@ Vache::Vache(PxTransform transform, bool isInBiomeA) {
 
 	if (rigidDynamic) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
+		rigidDynamic->userData =this;
 
 		// === Calcul des positions max et min à atteindre === //
 		posMax = rigidDynamic->getGlobalPose().p.x + distanceDeplacement / 2;
@@ -35,7 +37,8 @@ void Vache::Update() {
 
 	// ============== Hurté par la voiture ================ //
 	if (isHit) {
-		rigidDynamic->addForce(PxVec3(1000000.0f, 0.0f, 0.0f), PxForceMode::eIMPULSE, true);
+		PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
+		rigidDynamic->addForce(forward * 20000, PxForceMode::eIMPULSE, true);
 		isHit = false;
 	}
 
