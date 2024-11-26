@@ -5,11 +5,11 @@
 void AudioManager::Init() {
     sgpImplementation = new Implementation;
 
-    //PlaySound("Sons\\OST.wav", { 0, 0, 0 }, 0.0f);
     LoadBank("Sons\\Master.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
-    //AudioManager::GetInstance().PlaySound("Sons\\OST.wav", { 0, 0, 0 }, -3.0f);
+
+	OnTitleScreen();
 }
 
 void AudioManager::Update() {
@@ -17,7 +17,7 @@ void AudioManager::Update() {
     
     float rpm;
 
-    if (rpmBrute < 200) {
+    if (rpmBrute < 300) {
 		rpm = 1000.0f;
     }
     else if (rpmBrute > 420) {
@@ -225,12 +225,12 @@ FMOD_VECTOR AudioManager::VectorToFmod(const Vector3& vPosition) {
     return fVec;
 }
 
-float  AudioManager::dbToVolume(float dB)
+float AudioManager::dbToVolume(float dB)
 {
     return powf(10.0f, 0.05f * dB);
 }
 
-float  AudioManager::VolumeTodB(float volume)
+float AudioManager::VolumeTodB(float volume)
 {
     return 20.0f * log10f(volume);
 }
@@ -248,4 +248,21 @@ int AudioManager::ErrorCheck(FMOD_RESULT result) {
 
 void AudioManager::Shutdown() {
     delete sgpImplementation;
+}
+
+void AudioManager::OnTitleScreen()
+{
+    //PlaySound("Sons\\OST.wav", { 0, 0, 0 }, -18.0f);
+}
+
+void AudioManager::OnPlay()
+{
+    /*StopAllChannels();
+    PlayEvent("event:/Vehicles/Music");
+    PlayEvent("event:/Vehicles/Car Engine");*/
+}
+
+void AudioManager::OnRetry()
+{
+    /*PlayEvent("event:/Vehicles/Music");*/
 }
