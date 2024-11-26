@@ -48,11 +48,11 @@ void VehiculeCamera::InitPhysXCamera() {
 
 void VehiculeCamera::Update() {
 	if (vehicule != nullptr) {
-
 		// ==================== PhysX ====================
 		PxTransform transformCamera;
 
 		const PxReal AngularVeloM = vehicule->getAngularVelocity().magnitude();
+
 
 		if (AngularVeloM < 2.2f) {
 			transformCamera = GetTransformCamera();
@@ -62,7 +62,18 @@ void VehiculeCamera::Update() {
 		}
 
 		rigidDynamic->setGlobalPose(transformCamera);
+		if (camType == LEVEL) {
+			float xPos = -rigidDynamic->getGlobalPose().p.x, yPos = rigidDynamic->getGlobalPose().p.y, zPos = rigidDynamic->getGlobalPose().p.z;
+			float xDir = -xPos, yDir = -yPos, zDir = -zPos;
 
+			position = XMVectorSet(xPos, yPos, zPos, 1.0f);
+			up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
+			direction = XMVectorSet(xDir, yDir, zDir, 1.0f);
+
+			pMatView = XMMatrixLookAtLH(position, position + direction, up);
+			pMatViewProj = (pMatView) * (pMatProj);
+			return;
+		}
 		// ==================== DirectX ====================
 		float xPos = -rigidDynamic->getGlobalPose().p.x, yPos = rigidDynamic->getGlobalPose().p.y, zPos = rigidDynamic->getGlobalPose().p.z;
 		float xDir = -rigidDynamic->getGlobalPose().q.getBasisVector2().x, yDir = rigidDynamic->getGlobalPose().q.getBasisVector2().y, zDir = rigidDynamic->getGlobalPose().q.getBasisVector2().z;
@@ -125,7 +136,8 @@ PxTransform VehiculeCamera::GetTransformCamera() {
 			mat = mat * PxMat33(rotationX);
 			break;
 		case LEVEL:
-			vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_LEVEL, Z_DIFF_LEVEL));
+			//vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_LEVEL, Z_DIFF_LEVEL));
+			vecPos = vehicule->getGlobalPose().p.getNormalized()* (RADIUS_PLANET + Y_DIFF_LEVEL);
 			mat = PxMat33(b0, b2, -b1);
 			break;
 

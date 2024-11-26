@@ -35,9 +35,10 @@ void Biome::InitBiomeWarm() {
 
 void Biome::InitBiomeCold() {
 	InitTriggBiomeColdToWarm();
-	InitMountainsBiomeCold();
+	//InitMountainsBiomeCold();
 
-	InitTreesBiomeCold();
+	InitHousesBiomeCold();
+	//InitTreesBiomeCold();
 
 	//// ========================= Sapin Froid
 	//PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
@@ -160,11 +161,18 @@ void Biome::InitTreesBiomeCold() {
 		float rotX, rotY, rotZ;
 
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			int nbRandom = std::rand() % 2;
+			int nbRandom = std::rand() % 3;
 			ChargeurOBJ chargeur;
-			chargeur = (nbRandom == 0
-				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin()
-				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbresSansFeuilles()); // Génération aléatoire pour le choix de l'obj de l'arbre
+			if (nbRandom == 0) { // Génération aléatoire pour le choix de l'obj de l'arbre
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin();
+			}
+			else if (nbRandom == 1) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSansFeuilles();
+			}
+			else {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSpruce();
+			}
+
 
 			CreateCollidersPhysXBlender(
 				chargeur,
@@ -292,6 +300,50 @@ void Biome::InitBarriersBiomeWarm() {
 	}
 	file.close();
 }
+
+// ======================================================================== MAISONS ===================================================================== //
+
+void Biome::InitHousesBiomeCold() {
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeFroid\\BiomeFroid_House.txt");
+
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			int nbRandom = std::rand() % 3;
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
+
+			CreateCollidersPhysXBlender(
+				chargeur,
+				PxVec3(1.1f, 4.0f, 1.1f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				0.5f,
+				-2.0f,
+				STypeObject::eHardObject,
+				false,
+				true
+			);
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("logHouseCold.txt", std::ios::app);
+	logFile << "Temps init cold houses : " << duration << " ms\n";
+	logFile.close();
+}
+
 
 // ======================================================================== BOOST ====================================================================== //
 

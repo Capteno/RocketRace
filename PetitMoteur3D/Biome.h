@@ -48,6 +48,8 @@ public:
     void InitBoostsBiomeWarm();
     void InitBoostsBiomeCold();
 
+    void InitHousesBiomeCold();
+
     void InitCowsBiomeWarm();
 
     //void CreateInvTriggerPhysXBlender();
