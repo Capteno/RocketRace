@@ -77,6 +77,26 @@ void ImGuiManager::Draw()
 	if (ImGui::Checkbox("See Frostrum Culling", &seeFrustrumCulling))
 		CameraManager::GetInstance().SetSeeFrustrumCulling(seeFrustrumCulling);
 
+	static int selected_item = 0;
+	const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "MiniMap"};
+	const int items_count = IM_ARRAYSIZE(items);
+
+	if (ImGui::BeginCombo("View", items[selected_item]))
+	{
+		for (int n = 0; n < items_count; n++)
+		{
+			const bool is_selected = (selected_item == n);
+			if (ImGui::Selectable(items[n], is_selected))
+				selected_item = n;
+
+			if (is_selected)
+				ImGui::SetItemDefaultFocus();
+		}
+		ImGui::EndCombo();
+	}
+	CameraManager::GetInstance().SetSelectedView(static_cast<SSelectedView::Enum>(selected_item));
+
+
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
 	// Fin de la fenêtre

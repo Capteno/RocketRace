@@ -36,9 +36,9 @@ void Biome::InitBiomeWarm() {
 
 void Biome::InitBiomeCold() {
 	InitTriggBiomeColdToWarm();
-	//InitMountainsBiomeCold();
+	InitMountainsBiomeCold();
 
-	//InitTreesBiomeCold();
+	InitTreesBiomeCold();
 
 	//// ========================= Sapin Froid
 	//PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
@@ -150,6 +150,7 @@ void Biome::InitTreesBiomeCold() {
 	auto start = std::chrono::high_resolution_clock::now();
 
 	std::ifstream file("modeles\\Blender data\\BiomeFroid\\BiomeFroid_Sapin.txt");
+
 	if (!file.is_open()) {
 		return;
 	}
@@ -157,19 +158,19 @@ void Biome::InitTreesBiomeCold() {
 	std::string line;
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
-		float rotX, rotY;
+		float rotX, rotY, rotZ;
 
-		if (lineStream >> rotX >> rotY) {
+		if (lineStream >> rotX >> rotY >> rotZ) {
 			int nbRandom = std::rand() % 2;
 			ChargeurOBJ chargeur;
 			chargeur = (nbRandom == 0
 				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin()
-				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin()); // Génération aléatoire pour le choix de l'obj de l'arbre
+				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbresSansFeuilles()); // Génération aléatoire pour le choix de l'obj de l'arbre
 
 			CreateCollidersPhysXBlender(
 				chargeur,
 				PxVec3(1.1f, 4.0f, 1.1f),
-				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
 				0.5f,
 				-2.0f,
 				STypeObject::eHardObject,

@@ -152,7 +152,7 @@ namespace PM3D
 		ShadersParams sp;
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
 		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
 

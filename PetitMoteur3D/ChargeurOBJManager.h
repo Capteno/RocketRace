@@ -23,6 +23,7 @@ private:
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmCow;
 
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdSapin;
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdArbresSansFeuilles;
 
 public:
     static ChargeurOBJManager& GetInstance() {
@@ -42,4 +43,5 @@ public:
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmCow() { return chargeurBiomeWarmCow.get(); }
 
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdSapin() { return chargeurBiomeColdSapin.get(); }
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdArbresSansFeuilles() { return chargeurBiomeColdArbresSansFeuilles.get(); }
 };

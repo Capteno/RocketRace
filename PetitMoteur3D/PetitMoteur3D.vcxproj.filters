@@ -548,14 +548,17 @@
     <ClInclude Include="Vache.h">
       <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
     </ClInclude>
-    <ClInclude Include="TypeLight.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="AudioImplementation.h">
       <Filter>Fichiers d%27en-tête\Audio</Filter>
     </ClInclude>
     <ClInclude Include="AudioManager.h">
       <Filter>Fichiers d%27en-tête\Audio</Filter>
+    </ClInclude>
+    <ClInclude Include="TypeLight.h">
+      <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
+    </ClInclude>
+    <ClInclude Include="SelectedView.h">
+      <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

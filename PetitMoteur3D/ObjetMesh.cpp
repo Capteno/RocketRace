@@ -150,7 +150,7 @@ namespace PM3D
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
-		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
 		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
 
@@ -296,7 +296,7 @@ namespace PM3D
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
-		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+		XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
 		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj();
 
 		sp.matWorld = XMMatrixTranspose(matWorld);
@@ -304,7 +304,7 @@ namespace PM3D
 		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
 
-		sp.vCamera = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
+		sp.vCamera = UIManager::GetInstance().GetPosition();
 
 		sp.vLumiere = INIT_POS_SUNLIGHT;
 		sp.vAEcl = INIT_SUN_AMBIENT;
