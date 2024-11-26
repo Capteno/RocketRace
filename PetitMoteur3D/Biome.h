@@ -60,6 +60,7 @@ public:
 
     //void CreateBackSetBlender();
 
+    void CreateCow(PxQuat quat);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
 
 	void SimulateGravity();

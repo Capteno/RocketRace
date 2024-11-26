@@ -25,12 +25,11 @@ void Biome::InitBiomeWarm() {
 	//InitWaterZonesBiomeWarm();
 
 	//InitInclinesBiomeWarm();
-	InitTreesBiomeWarm();
-	//InitBarriersBiomeWarm();
+	//InitTreesBiomeWarm();
+	InitBarriersBiomeWarm();
 	//InitHaybalesBiomeWarm();
 
 	InitBoostsBiomeWarm();
-
 	InitCowsBiomeWarm();
 }
 
@@ -227,10 +226,9 @@ void Biome::InitTreesBiomeWarm() {
 	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 
 	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-	logFile << "Temps init arbres : " << duration << " ms\n";
+	logFile << "Temps init arbres chaud : " << duration << " ms\n";
 	logFile.close();
 }
-
 
 // ====================================================================== BALLOTS ==================================================================== //
 
@@ -308,8 +306,30 @@ void Biome::InitBoostsBiomeCold() {
 // ====================================================================== ANIMAUX ====================================================================== //
 
 void Biome::InitCowsBiomeWarm() {
-	Vache* pVache = new Vache(PxTransform(43.0f, 600.0f, 23.0f), true);
-	animals.push_back(pVache);
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+			CreateCow(PxQuat(rotX, rotY, 0.0f, 1.0f));
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "Temps init arbres chaud : " << duration << " ms\n";
+	logFile.close();
 }
 
 // ==================================================================================================================================================== //
@@ -331,15 +351,7 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileN
 
 void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
-	// Manipulation à cause des différents repère entre Blender et PhysX
-	quat.x = -quat.x;
-	const float yQuatSave = -quat.y;
-	quat.y = quat.z;
-	quat.z = yQuatSave;
-
-	PxVec3 centerToPosOBJ = quat.getNormalized().rotate(UP_PHYSX);
-	centerToPosOBJ.x = -centerToPosOBJ.x;
-
+	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
@@ -385,6 +397,16 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
 		visTriggers.push_back(pBoost);
 	}
+}
+
+void Biome::CreateCow(PxQuat quat) {
+
+	const PxVec3 centerToPosCow = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET - 2.0f);
+	const PxQuat rotationCow = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosCow);
+
+	Vache* pVache = new Vache(PxTransform(positionCow, rotationCow), true);
+	animals.push_back(pVache);
 }
 
 // ==================================================================================================================================================== //

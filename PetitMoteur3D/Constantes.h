@@ -134,6 +134,7 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 // ================================= VACHE ================================	//  
 																			//
 constexpr float			FORCE_VACHE			= 80000.0f;						//
+constexpr float			DENSITY_VACHE		= 10.0f;						//
 																			// 
 // ================================ TUNNEL ================================	// 
 																			//
