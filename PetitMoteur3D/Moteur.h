@@ -168,6 +168,7 @@ private:
 			UIManager::GetInstance().UpdateUI();
 			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			//UIManager::GetInstance().UpdateMiniMap();
 
 			if (!earlyPresent)
 				pDispositif->Present(); // Utile pendant les resize de fenêtre

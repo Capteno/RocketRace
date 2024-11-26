@@ -1,6 +1,7 @@
 #pragma once
 #include "GameObject/PhysXStaticObject.h"
 #include "GameObject/StaticMeshObject.h"
+#include "GameObject/DynamicMeshObject.h"
 #include "GameObject/TypeObject.h"
 
 #include "ChargeurOBJ.h"
@@ -8,11 +9,11 @@
 class Biome
 {
 private:
-    std::vector<PhysXStaticObject*> invTriggers; // Triggers invisibles
-    std::vector<StaticMeshObject*> visTriggers;  // Triggers visibles
-    // std::vector<Animal*> animals;
-    std::vector<StaticMeshObject*> colliders;
-    std::vector<DirectXMeshObject*> backSets; // Décors arrières
+    std::vector<PhysXStaticObject*> invTriggers;    // Triggers invisibles
+    std::vector<StaticMeshObject*>  visTriggers;    // Triggers visibles
+    std::vector<DynamicMeshObject*> animals;
+    std::vector<StaticMeshObject*>  colliders;      // Obstacles
+    std::vector<DirectXMeshObject*> backSets;       // Décors arrières
 
 public:
     Biome() = default;
@@ -21,9 +22,9 @@ public:
     // Getters
     const std::vector<PhysXStaticObject*>&  GetInvTriggers() const { return invTriggers; }
     const std::vector<StaticMeshObject*>&   GetVisTriggers() const { return visTriggers; }
-    //const std::vector<Animal*>&   GetAnimals() const { return animals; }
-    const std::vector<StaticMeshObject*>&   GetColliders() const { return colliders; }
-    const std::vector<DirectXMeshObject*>&  GetBackSets() const { return backSets; }
+    const std::vector<DynamicMeshObject*>&  GetAnimals()     const { return animals; }
+    const std::vector<StaticMeshObject*>&   GetColliders()   const { return colliders; }
+    const std::vector<DirectXMeshObject*>&  GetBackSets()    const { return backSets; }
 
 	void InitBiomeCold();
 	void InitBiomeWarm();
@@ -39,12 +40,13 @@ public:
 
     void InitTreesBiomeWarm();
     void InitHaybalesBiomeWarm();
-
     void InitInclinesBiomeWarm();
     void InitBarriersBiomeWarm();
 
     void InitBoostsBiomeWarm();
     void InitBoostsBiomeCold();
+
+    void InitCowsBiomeWarm();
 
     //void CreateInvTriggerPhysXBlender();
     //void CreateVisTriggerPhysXBlender();

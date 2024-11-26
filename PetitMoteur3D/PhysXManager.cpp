@@ -30,6 +30,7 @@ void PhysXManager::InitPhysics(bool interactive) {
 	sceneDesc.filterShader = PlanetFilterShader;
 	//sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 	sceneDesc.simulationEventCallback = myCallback;
+	sceneDesc.contactModifyCallback = myCallback;
 	
 	pxScene = pxPhysics->createScene(sceneDesc);
 	PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();
@@ -82,6 +83,17 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	if (distanceSquared <= (Z_DIFF_THIRD - 3) * (Z_DIFF_THIRD - 3)) { return true; }
 	return false;
+}
+
+PxQuat PhysXManager::GetQuaternionWithPos(PxVec3 centerToPosOBJ) {
+	PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
+	rotationAxis.normalize();
+
+	const float dotProduct = UP_PHYSX.dot(centerToPosOBJ);	// On calcule l'angle de rotation entre les deux vecteurs
+	const float angle = PxAcos(dotProduct);					// Inverse du cosinus : arccos -> Permet de calculer l'angle lorsque l'on connaît la valeur du cosinus de cet angle
+
+	const PxQuat rotation(angle, rotationAxis);
+	return rotation;
 }
 
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject) {

@@ -12,6 +12,8 @@
 #include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
+#include "Vache.h"
+
 // ==================================================================================================================================================== //
 // ================================================================== INITIALISATION ================================================================== //
 // ==================================================================================================================================================== //
@@ -21,14 +23,15 @@ void Biome::InitBiomeWarm() {
 	//InitMountaignsBiomeWarm();
 	//InitLavaBiomeWarm();
 	//InitWaterZonesBiomeWarm();
+
 	//InitInclinesBiomeWarm();
-
-	InitTreesBiomeWarm();
-
+	//InitTreesBiomeWarm();
 	//InitBarriersBiomeWarm();
-	InitHaybalesBiomeWarm();
+	//InitHaybalesBiomeWarm();
 
 	InitBoostsBiomeWarm();
+
+	InitCowsBiomeWarm();
 }
 
 void Biome::InitBiomeCold() {
@@ -256,6 +259,14 @@ void Biome::InitBoostsBiomeCold() {
 
 }
 
+// ====================================================================== ANIMAUX ====================================================================== //
+
+void Biome::InitCowsBiomeWarm() {
+	Vache* pVache = new Vache(PxTransform(43.0f, 600.0f, 23.0f), true);
+	animals.push_back(pVache);
+	//pVache->GetRigidDynamic()->userData = static_cast<void*>(pVache);
+}
+
 // ==================================================================================================================================================== //
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
@@ -285,14 +296,7 @@ void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQu
 	centerToPosOBJ.x = -centerToPosOBJ.x;
 
 	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
-	
-	PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
-	rotationAxis.normalize();
-
-	const float dotProduct = UP_PHYSX.dot(centerToPosOBJ);	// On calcule l'angle de rotation entre les deux vecteurs
-	const float angle = PxAcos(dotProduct);					// Inverse du cosinus : arccos -> Permet de calculer l'angle lorsque l'on connaît la valeur du cosinus de cet angle
-
-	const PxQuat rotation(angle, rotationAxis);
+	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 	PxTransform transform(positionOBJ, rotation);
 
@@ -314,9 +318,7 @@ void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQu
 			pPhysX->attachShape(*pShapePhysX);
 			pShapePhysX->release();
 		}
-	}
 
-	if (pPhysX != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
 
 		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur);
@@ -345,7 +347,9 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 // ==================================================================================================================================================== //
 
 void Biome::SimulateGravity() {
-	// Simuler la gravité pour les game objects dynamiques
+	for (auto& animal : animals) {
+		animal->SimulateGravity();
+	}
 }
 
 void Biome::RemoveAllActorsFromPhysXScene() {
@@ -368,7 +372,9 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 }
 
 void Biome::AddDynamicsActorsToPhysXScene() {
-	//for (auto& animal : animals) { PhysXManager::GetInstance().GetScene()->addActor(*animal->GetRigidDynamic()); }
+	for (auto& animal : animals) { 
+		PhysXManager::GetInstance().GetScene()->addActor(*animal->GetRigidDynamic()); 
+	}
 }
 
 void Biome::UpdateStaticActorsFromPhysXScene() {
@@ -414,7 +420,9 @@ void Biome::AddStaticActorsToPhysXScene() {
 }
 
 void Biome::Update() {
-	// Update des animaux
+	for (auto& animal : animals) {
+		animal->Update();
+	}
 }
 
 void Biome::Anime(float tempsEcoule) {
@@ -429,6 +437,10 @@ void Biome::Draw() {
 		pBackSet->GetMesh()->Draw();
 	}
 
+	for (auto& animal : animals) {
+		animal->GetMesh()->Draw();
+	}
+
 	for (auto& pVisTrigger : visTriggers) {
 		pVisTrigger->GetMesh()->Draw();
 	}
@@ -438,6 +450,10 @@ void Biome::DrawShadowMap()
 {
 	for (auto& pCollider : colliders) {
 		pCollider->GetMesh()->DrawShadowMap();
+	}
+
+	for (auto& animal : animals) {
+		animal->GetMesh()->DrawShadowMap();
 	}
 
 	for (auto& pBackSet : backSets) {
@@ -466,11 +482,11 @@ void Biome::Cleanup() {
 	}
 	visTriggers.clear();
 
-	// for (auto& animal : animals) {
-	//     delete animal;
-	//	   animal = nullptr;
-	// }
-	// animals.clear();
+	for (auto& animal : animals) {
+		delete animal;
+		animal = nullptr;
+	}
+	animals.clear();
 
 	for (auto& collider : colliders) {
 		delete collider;

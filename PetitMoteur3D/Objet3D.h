@@ -107,6 +107,7 @@ namespace PM3D
 		virtual void InitEffet();
 		virtual void Draw() {};
 		virtual void DrawShadowMap() {};
+		virtual void DrawMiniMap() {};
 		virtual void SetTexture(Texture* pTexture) {};
 
 		BoundingBox* GetBoundingBox() { return AABB.get(); }
