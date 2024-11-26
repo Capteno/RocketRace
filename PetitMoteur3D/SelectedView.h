@@ -11,5 +11,6 @@ struct SSelectedView
 		BACK_VIEW = 5,
 		SUN_VIEW = 6,
 		MOON_VIEW = 7,
+		MINIMAP_VIEW = 8,
 	};
 };
