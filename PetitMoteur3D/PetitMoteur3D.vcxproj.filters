@@ -127,6 +127,12 @@
     <Filter Include="Fichiers sources\Space\Animaux">
       <UniqueIdentifier>{f8c9fe31-d5ce-43d5-9e9e-ccc215d7934f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\Audio">
+      <UniqueIdentifier>{d984a0ff-2c71-41f7-ab04-a949d61f51b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Audio">
+      <UniqueIdentifier>{0cb76959-acd8-4bf2-bcde-2f39ef6faed5}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -312,17 +318,17 @@
     <ClCompile Include="ChargeurOBJManager.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="AudioManager.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="AudioImplementation.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Objet3D.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
     <ClCompile Include="Vache.cpp">
       <Filter>Fichiers sources\Space\Animaux</Filter>
+    </ClCompile>
+    <ClCompile Include="AudioImplementation.cpp">
+      <Filter>Fichiers sources\Audio</Filter>
+    </ClCompile>
+    <ClCompile Include="AudioManager.cpp">
+      <Filter>Fichiers sources\Audio</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -539,14 +545,17 @@
     <ClInclude Include="ChargeurOBJManager.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="AudioManager.h">
+    <ClInclude Include="Vache.h">
+      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
+    </ClInclude>
+    <ClInclude Include="TypeLight.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="AudioImplementation.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+      <Filter>Fichiers d%27en-tête\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="Vache.h">
-      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
+    <ClInclude Include="AudioManager.h">
+      <Filter>Fichiers d%27en-tête\Audio</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

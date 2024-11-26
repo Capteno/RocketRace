@@ -56,4 +56,8 @@ public:
     float dbToVolume(float db);
     float VolumeTodB(float volume);
     FMOD_VECTOR VectorToFmod(const Vector3& vPosition);
+
+	void OnTitleScreen();
+    void OnPlay();
+    void OnRetry();
 };
