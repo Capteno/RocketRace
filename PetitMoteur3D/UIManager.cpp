@@ -6,6 +6,7 @@
 #include "UITexte.h"
 #include "UIImage.h"
 #include "AudioManager.h"
+#include "MiniMapMesh.h"
 
 std::function<void()> f_void = []() {};
 std::function<void()> f_pause = []() {
@@ -153,10 +154,10 @@ void UIManager::Init() {
 
 	// Création de la minimap
 	ChargeurOBJ chargeurPlanet;
-	chargeurPlanet.Chargement(ParametresChargement{ "planetTexturedFlat.obj", ".\\modeles\\Global\\" });
+	chargeurPlanet.Chargement(ParametresChargement{ "planetCroquis.obj", ".\\modeles\\Global\\" });
 
-	std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet);
-	pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 0.2f, RADIUS_PLANET - 0.2f, RADIUS_PLANET - 0.2f));
+	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
+	pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f)/5.0f));
 	miniMapObject = new DirectXMeshObject(std::move(pPlanetDX));
 }
 
@@ -235,30 +236,9 @@ void UIManager::DetectClickOnButton(long x, long y, long z) {
 }
 
 void UIManager::UpdateMiniMap() {
-
-	PxRigidBody* vehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic();
-
-	const PxVec3 b0 = vehicule->getGlobalPose().q.getBasisVector0();
-	const PxVec3 b1 = vehicule->getGlobalPose().q.getBasisVector1();
-	const PxVec3 b2 = vehicule->getGlobalPose().q.getBasisVector2();
-	auto vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_LEVEL, Z_DIFF_LEVEL));
-	auto mat = PxMat33(b0, b2, -b1);
-	auto transform = PxTransform(vecPos, PxQuat(mat));
-	float xPos = -transform.p.x, yPos = transform.p.y, zPos = transform.p.z;
-	camPosition = XMVectorSet(xPos, yPos, zPos, 1.0f);
-	float xDir = -transform.q.getBasisVector2().x, yDir = transform.q.getBasisVector2().y, zDir = transform.q.getBasisVector2().z;
-	XMVECTOR posCam = XMVectorSet(xPos, yPos, zPos, 1.0f);
-	XMVECTOR dirCam = XMVectorSet(-transform.q.getBasisVector1().x, transform.q.getBasisVector1().y, transform.q.getBasisVector1().z, 1.0f);
-	XMVECTOR upCam = XMVectorSet(xDir, yDir, zDir, 1.0f);
-
-	// Matrice de la vision
-	auto pMatView = XMMatrixLookAtLH(posCam, posCam + dirCam, upCam);
-
-	float halfWidth = width / RATIO_WIDTH;
-	float halfHeight = height / RATIO_HEIGHT;
-	auto pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE);
-	// Recalculer matViewProj
-	matViewProj = (pMatView) * (pMatProj);
+	CameraManager::GetInstance().GetLevelCamera()->Update();
+	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
+	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 
 	miniMapObject->GetMesh()->DrawMiniMap();
 }
