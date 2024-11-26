@@ -78,7 +78,7 @@ void ImGuiManager::Draw()
 		CameraManager::GetInstance().SetSeeFrustrumCulling(seeFrustrumCulling);
 
 	static int selected_item = 0;
-	const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon" };
+	const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "MiniMap"};
 	const int items_count = IM_ARRAYSIZE(items);
 
 	if (ImGui::BeginCombo("View", items[selected_item]))

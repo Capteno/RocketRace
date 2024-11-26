@@ -12,3 +12,6 @@ Temps init arbres : 897 ms
 Temps init arbres : 883 ms
 Temps init arbres : 897 ms
 Temps init arbres : 887 ms
+Temps init arbres : 963 ms
+Temps init arbres : 936 ms
+Temps init arbres : 861 ms

@@ -194,6 +194,8 @@ XMMATRIX CameraManager::GetCurrentMatViewProj()
 		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 	case SSelectedView::MOON_VIEW:
 		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
+	case SSelectedView::MINIMAP_VIEW:
+		return UIManager::GetInstance().GetMatViewProj();
 	}
 
 	return pCurrentCamera->GetMatViewProj();
