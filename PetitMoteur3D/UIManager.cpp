@@ -115,6 +115,10 @@ void UIManager::Init() {
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	UpdateSize(width, height);
+	/*AddUIText("miniMap", XMINT2(0, height / 3), XMINT2(width / 3, height / 3),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
+	UpdateUIText("miniMap", std::wstring(L"."));*/
+	AddUIImage("miniMap", XMINT2(width / 6-10, height / 6+10), XMINT2(20, 20), "Textures/upArrow.dds", f_void);
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
@@ -189,6 +193,7 @@ void UIManager::UpdateUI() {
 		ShowUIObject("titlescreenButton");
 		break;
 	case GAME:
+		ShowUIObject("miniMap");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
@@ -198,6 +203,7 @@ void UIManager::UpdateUI() {
 		//UpdateMiniMap();
 		break;
 	case PAUSE:
+		ShowUIObject("miniMap");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
