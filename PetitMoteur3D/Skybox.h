@@ -18,6 +18,11 @@ namespace PM3D
 		Sommet* sommets;
 		uint16_t* index_bloc;
 
+		struct ShadersParams
+		{
+			XMMATRIX viewProj; // matrice de vue-projection
+		};
+
 	public:
 		Skybox(const float dx, const float dy, const float dz);
 		virtual ~Skybox() override;

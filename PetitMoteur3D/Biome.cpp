@@ -23,7 +23,7 @@ void Biome::InitBiomeWarm() {
 	//InitWaterZonesBiomeWarm();
 	//InitInclinesBiomeWarm();
 
-	//InitTreesBiomeWarm();
+	InitTreesBiomeWarm();
 
 	//InitBarriersBiomeWarm();
 	InitHaybalesBiomeWarm();

@@ -1,6 +1,8 @@
 #pragma once 
 #include "Dispositif.h" 
 #include "../util.h"
+
+
 namespace PM3D
 {
 	// 
@@ -22,9 +24,13 @@ namespace PM3D
 		ID3D11DepthStencilState* pDepthStencilState;
 		ID3D11DepthStencilState* pDepthStencilStateDisabled;
 
-		ID3D11Texture2D* pShadowMap;
-		ID3D11DepthStencilView* pShadowMapDSV;
-		ID3D11ShaderResourceView* pShadowMapSRV;
+		ID3D11Texture2D* pShadowMapSun;
+		ID3D11DepthStencilView* pShadowMapDSVSun;
+		ID3D11ShaderResourceView* pShadowMapSRVSun;
+
+		ID3D11Texture2D* pShadowMapMoon;
+		ID3D11DepthStencilView* pShadowMapDSVMoon;
+		ID3D11ShaderResourceView* pShadowMapSRVMoon;
 
 		ID3D11RasterizerState* mSolidCullBackRS;
 		// Pour le mélange alpha (transparence)
@@ -45,9 +51,9 @@ namespace PM3D
 		ID3D11DepthStencilView* GetDepthStencilView() { return pDepthStencilView; }
 		ID3D11DepthStencilState* GetDepthStencilState() { return pDepthStencilState; }
 
-		ID3D11Texture2D* GetShadowMap() { return pShadowMap; }
-		ID3D11DepthStencilView* GetShadowMapDSV() { return pShadowMapDSV; }
-		ID3D11ShaderResourceView* GetShadowMapSRV() { return pShadowMapSRV; }
+		ID3D11Texture2D* GetShadowMap();
+		ID3D11DepthStencilView* GetShadowMapDSV();
+		ID3D11ShaderResourceView* GetShadowMapSRV();
 
 
 

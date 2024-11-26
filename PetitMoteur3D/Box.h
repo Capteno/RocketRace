@@ -12,8 +12,6 @@ namespace PM3D
 	// BUT : Classe de bloc 
 	class Box : public Objet3D {
 	private:
-		void InitEffet();
-
 		ID3D11ShaderResourceView* pTextureD3D = nullptr;
 
 		Sommet* sommets;

@@ -3,6 +3,7 @@
 #include "DispositifD3D11.h" 
 #include "InfoDispositif.h"
 #include "../CameraManager.h"
+#include "../LightManager.h"
 #include "../Util.h" 
 namespace PM3D
 {
@@ -171,9 +172,9 @@ namespace PM3D
 		DXRelacher(alphaBlendEnable);
 		DXRelacher(alphaBlendDisable);
 
-		DXRelacher(pShadowMapDSV);
-		DXRelacher(pShadowMapSRV);
-		DXRelacher(pShadowMap);
+		DXRelacher(pShadowMapDSVSun);
+		DXRelacher(pShadowMapSRVSun);
+		DXRelacher(pShadowMapSun);
 		
 		if (debug) {
 			HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
@@ -272,20 +273,12 @@ namespace PM3D
 		shadowMapDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL | D3D11_BIND_SHADER_RESOURCE;
 		shadowMapDesc.CPUAccessFlags = 0;
 		shadowMapDesc.MiscFlags = 0;
-		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
-			nullptr, &pShadowMap),
-			DXE_ERREURCREATIONTEXTURE);
-
 
 		D3D11_DEPTH_STENCIL_VIEW_DESC descShadowMapDSView;
 		ZeroMemory(&descShadowMapDSView, sizeof(descShadowMapDSView));
 		descShadowMapDSView.Format = DXGI_FORMAT_D32_FLOAT;
 		descShadowMapDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 		descShadowMapDSView.Texture2D.MipSlice = 0;
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMap,
-			&descShadowMapDSView,
-			&pShadowMapDSV),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
 		ZeroMemory(&srvDesc, sizeof(srvDesc));
@@ -293,10 +286,38 @@ namespace PM3D
 		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
 		srvDesc.Texture2D.MipLevels = 1;
 		srvDesc.Texture2D.MostDetailedMip = 0;
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMap,
+
+
+		// ================== Sun ==================
+		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
+			nullptr, &pShadowMapSun),
+			DXE_ERREURCREATIONTEXTURE);
+
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMapSun,
+			&descShadowMapDSView,
+			&pShadowMapDSVSun),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMapSun,
 			&srvDesc,
-			&pShadowMapSRV),
+			&pShadowMapSRVSun),
 			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+
+		// ================== Moon ==================
+		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
+			nullptr, &pShadowMapMoon),
+			DXE_ERREURCREATIONTEXTURE);
+
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMapMoon,
+			&descShadowMapDSView,
+			&pShadowMapDSVMoon),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMapMoon,
+			&srvDesc,
+			&pShadowMapSRVMoon),
+			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+
 	}
 
 	void DispositifD3D11::SetViewPort(int width, int height) {
@@ -323,4 +344,8 @@ namespace PM3D
 			0xffffffff);
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 	}
+
+	ID3D11Texture2D* DispositifD3D11::GetShadowMap() { return LightManager::GetInstance().GetCurrentLight() == STypeLight::SUN ? pShadowMapSun : pShadowMapMoon; }
+	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV() { return LightManager::GetInstance().GetCurrentLight() == STypeLight::SUN ? pShadowMapDSVSun : pShadowMapDSVMoon; }
+	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapSRV() { return LightManager::GetInstance().GetCurrentLight() == STypeLight::SUN ? pShadowMapSRVSun : pShadowMapSRVMoon; }
 }

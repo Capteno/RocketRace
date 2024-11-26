@@ -263,7 +263,7 @@ void MoteurWindows::EndRenderSceneSpecific()
 
 }
 
-void MoteurWindows::BeginRenderShadowMap() {
+void MoteurWindows::BeginRenderShadowMaps() {
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV();
 
@@ -272,8 +272,21 @@ void MoteurWindows::BeginRenderShadowMap() {
 	pDispositif->SetViewPort(2048, 2048);
 }
 
-void MoteurWindows::EndRenderShadowMap()
+void MoteurWindows::MidRenderShadowMaps() {
+	LightManager::GetInstance().SwitchLight();
+
+	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
+	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV();
+
+	pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
+	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
+	pDispositif->SetViewPort(2048, 2048);
+}
+
+void MoteurWindows::EndRenderShadowMaps()
 {
+	LightManager::GetInstance().SwitchLight();
+
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 }
 

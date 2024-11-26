@@ -32,7 +32,7 @@ constexpr float Z_PHYSX_CAMERA		= 0.5f;									//
 // =============================== FREE CAM =============================== //
 																			//
 constexpr float INIT_POS_X_FREE		= 0.0f;									//
-constexpr float INIT_POS_Y_FREE		= 750.0f;								//
+constexpr float INIT_POS_Y_FREE		= -750.0f;								//
 constexpr float INIT_POS_Z_FREE		= 0.0f;									//
 constexpr float INIT_POS_W_FREE		= 1.0f;									//
 																			//
@@ -172,8 +172,14 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 																			//		
 constexpr XMVECTOR INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
-constexpr XMVECTOR INIT_VALUE_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
-constexpr XMVECTOR INIT_VALUE_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
-constexpr XMVECTOR INIT_VALUE_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };				//
+constexpr XMVECTOR INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+																			//
+constexpr XMVECTOR INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
+																			//		
+constexpr XMVECTOR INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };				//
+constexpr XMVECTOR INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
 // ========================================================================	// 

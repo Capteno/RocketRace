@@ -54,6 +54,11 @@ namespace PM3D
 
 		std::vector<std::pair<std::unique_ptr<CSprite>, bool>> tabSprites;
 
+		struct ShadersParams
+		{
+			XMMATRIX matWVP; // la matrice totale
+		};
+
 	};
 } // namespace PM3D
 

@@ -10,29 +10,6 @@
 
 namespace PM3D
 {
-	struct ShadersParams // toujours un multiple de 16 pour les constantes
-	{
-		XMMATRIX matWorldViewProj; // la matrice totale
-		XMMATRIX matLightWorldViewProj; // la matrice totale
-		XMMATRIX matWorld; // matrice de transformation dans le monde
-		XMVECTOR vLumiere; // la position de la source d’éclairage (Point)
-		XMVECTOR vCamera; // la position de la caméra
-		XMVECTOR vAEcl; // la valeur ambiante de l’éclairage
-		XMVECTOR vAMat; // la valeur ambiante du matériau
-		XMVECTOR vDEcl; // la valeur diffuse de l’éclairage
-		XMVECTOR vDMat; // la valeur diffuse du matériau
-		XMVECTOR vSEcl; // la valeur spéculaire de l’éclairage
-		XMVECTOR vSMat; // la valeur spéculaire du matériau
-		float puissance; // la puissance de spécularité
-		int bTex; // Texture ou materiau
-		XMFLOAT2 remplissage; // Ne sert à rien, garanti le multiple de 16
-	};
-
-	struct ShadowMapShadersParams // toujours un multiple de 16 pour les constantes
-	{
-		XMMATRIX matLightWorldViewProj; // la matrice totale
-	};
-
 	Box::~Box()
 	{
 	}
@@ -142,55 +119,6 @@ namespace PM3D
 		InitBoundingBox(24);
 	}
 
-	void Box::InitEffet()
-	{
-		// Compilation et chargement du vertex shader 
-		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
-		// Création d’un tampon pour les constantes du VS 
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, NULL, &pConstantBuffer);
-
-		// ================== MINIPHONG ==================
-		ID3DBlob* pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongSMPCF.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffet);
-		pFXBlob->Release();
-		pTechnique = pEffet->GetTechniqueByIndex(0);
-		pPasse = pTechnique->GetPassByIndex(0);
-
-
-		// ================== SHADOW MAP ==================
-		pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/ShadowMap.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffetSM);
-		pFXBlob->Release();
-		pTechniqueSM = pEffetSM->GetTechniqueByIndex(0);
-		pPasseSM = pTechniqueSM->GetPassByIndex(0);
-
-		// Créer l’organisation des sommets pour le VS de notre effet 
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		pPasse->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
-		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex,
-			&effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
-			Sommet::numElements,
-			vsCodePtr,
-			vsCodeLen,
-			&pVertexLayout),
-			DXE_CREATIONLAYOUT);
-
-		CreateSamplerState();
-	}
-
 	void Box::Anime(float tempsEcoule)
 	{
 
@@ -225,17 +153,25 @@ namespace PM3D
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj();
+		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
+		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
 
 		sp.matWorld					= XMMatrixTranspose(matWorld);
 		sp.matWorldViewProj			= XMMatrixTranspose(matWorld * viewProj);
-		sp.matLightWorldViewProj	= XMMatrixTranspose(matWorld * lightViewProj);
+		sp.matSunWorldViewProj		= XMMatrixTranspose(matWorld * lightSunViewProj);
+		sp.matMoonWorldViewProj		= XMMatrixTranspose(matWorld * lightMoonViewProj);
+
+		sp.vCamera = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 
 		sp.vLumiere					= INIT_POS_SUNLIGHT;
-		sp.vCamera					= CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
-		sp.vAEcl					= INIT_VALUE_AMBIENT;
-		sp.vDEcl					= INIT_VALUE_DIFFUSE;
-		sp.vSEcl					= INIT_VALUE_SPECULAR;
+		sp.vAEcl					= INIT_SUN_AMBIENT;
+		sp.vDEcl					= INIT_SUN_DIFFUSE;
+		sp.vSEcl					= INIT_SUN_SPECULAR;
+
+		sp.vLumiere2				= INIT_POS_MOONLIGHT;
+		sp.vAEcl2					= INIT_MOON_AMBIENT;
+		sp.vDEcl2					= INIT_MOON_DIFFUSE;
+		sp.vSEcl2					= INIT_MOON_SPECULAR;
 
 		sp.vAMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
@@ -251,9 +187,17 @@ namespace PM3D
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
 
-		ID3DX11EffectShaderResourceVariable* variableTextureSM;
-		variableTextureSM = pEffet->GetVariableByName("ShadowMap")->AsShaderResource();
-		variableTextureSM->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
+		ID3DX11EffectShaderResourceVariable* variableTextureSMSun;
+		variableTextureSMSun = pEffet->GetVariableByName("ShadowMapSun")->AsShaderResource();
+		variableTextureSMSun->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
+
+		LightManager::GetInstance().SwitchLight();
+
+		ID3DX11EffectShaderResourceVariable* variableTextureSMMoon;
+		variableTextureSMMoon = pEffet->GetVariableByName("ShadowMapMoon")->AsShaderResource();
+		variableTextureSMMoon->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
+
+		LightManager::GetInstance().SwitchLight();
 
 		if (sp.bTex == 1) {
 			// Activation de la texture 
@@ -271,7 +215,8 @@ namespace PM3D
 
 		pImmediateContext->DrawIndexed(36, 0, 0);
 
-		variableTextureSM->SetResource(nullptr);
+		variableTextureSMMoon->SetResource(nullptr);
+		variableTextureSMSun->SetResource(nullptr);
 		pPasse->Apply(0, pImmediateContext);
 	}
 

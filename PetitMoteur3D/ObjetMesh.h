@@ -18,8 +18,6 @@ namespace PM3D
 		void Draw();
 		void DrawShadowMap();
 
-		void InitEffet();
-
 		void Anime(float tempsEcoule);
 
 	protected:
@@ -49,29 +47,6 @@ namespace PM3D
 			{
 				//DXRelacher(pTextureD3D);
 			}
-		};
-
-		struct ShadersParams // toujours un multiple de 16 pour les constantes
-		{
-			XMMATRIX matWorldViewProj; // la matrice totale
-			XMMATRIX matLightWorldViewProj; // la matrice totale
-			XMMATRIX matWorld; // matrice de transformation dans le monde
-			XMVECTOR vLumiere; // la position de la source d’éclairage (Point)
-			XMVECTOR vCamera; // la position de la caméra
-			XMVECTOR vAEcl; // la valeur ambiante de l’éclairage
-			XMVECTOR vAMat; // la valeur ambiante du matériau
-			XMVECTOR vDEcl; // la valeur diffuse de l’éclairage
-			XMVECTOR vDMat; // la valeur diffuse du matériau
-			XMVECTOR vSEcl; // la valeur spéculaire de l’éclairage
-			XMVECTOR vSMat; // la valeur spéculaire du matériau
-			float puissance; // la puissance de spécularité
-			int bTex; // Texture ou materiau
-			XMFLOAT2 remplissage; // Ne sert à rien, garanti le multiple de 16
-		};
-
-		struct ShadowMapShadersParams // toujours un multiple de 16 pour les constantes
-		{
-			XMMATRIX matLightWorldViewProj; // la matrice totale
 		};
 
 		void TransfertObjet(const IChargeur& chargeur);

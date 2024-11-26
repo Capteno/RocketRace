@@ -3,10 +3,57 @@
 
 #include "moteurWindows.h"
 #include "Objet3D.h"
+#include "resource.h"
 
 namespace PM3D
 {
 	Objet3D::Objet3D() { pDispositif = MoteurWindows::GetInstance().GetDispositif(); }
+
+	void Objet3D::InitEffet()
+	{
+		// Compilation et chargement du vertex shader
+		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
+		// Création d’un tampon pour les constantes du VS
+		D3D11_BUFFER_DESC bd;
+		ZeroMemory(&bd, sizeof(bd));
+		bd.Usage = D3D11_USAGE_DEFAULT;
+		bd.ByteWidth = sizeof(ShadersParams);
+		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+		bd.CPUAccessFlags = 0;
+		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
+
+
+		// ================== MINIPHONG ==================
+		ID3DBlob* pFXBlob = nullptr;
+		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongSM.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
+		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffet);
+		pFXBlob->Release();
+		pTechnique = pEffet->GetTechniqueByIndex(0);
+		pPasse = pTechnique->GetPassByIndex(0);
+
+
+		// ================== SHADOW MAP ==================
+		pFXBlob = nullptr;
+		DXEssayer(D3DCompileFromFile(L"Shaders/ShadowMap.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
+		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffetSM);
+		pFXBlob->Release();
+		pTechniqueSM = pEffetSM->GetTechniqueByIndex(0);
+		pPasseSM = pTechniqueSM->GetPassByIndex(0);
+
+
+		// Créer l’organisation des sommets pour le VS de notre effet
+		D3DX11_PASS_SHADER_DESC effectVSDesc;
+		pPasse->GetVertexShaderDesc(&effectVSDesc);
+		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
+		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
+		const void* vsCodePtr = effectVSDesc2.pBytecode;
+		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
+		pVertexLayout = nullptr;
+		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
+
+
+		CreateSamplerState();
+	}
 
 	void Objet3D::InitBoundingBox(unsigned int nbrSommets) {
 

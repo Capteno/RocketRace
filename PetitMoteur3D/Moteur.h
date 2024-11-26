@@ -76,8 +76,9 @@ protected:
 	virtual void BeginRenderSceneSpecific() = 0;
 	virtual void EndRenderSceneSpecific() = 0;
 
-	virtual void BeginRenderShadowMap() = 0;
-	virtual void EndRenderShadowMap() = 0;
+	virtual void BeginRenderShadowMaps() = 0;
+	virtual void MidRenderShadowMaps() = 0;
+	virtual void EndRenderShadowMaps() = 0;
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
@@ -178,11 +179,15 @@ private:
 	
 	// Fonctions spécifiques au rendu et à la présentation de la scène 
 	bool RenderScene() {
-		BeginRenderShadowMap();
+		BeginRenderShadowMaps();
 
 		SpaceManager::GetInstance().DrawShadowMap(); // On dessine la scène
 
-		EndRenderShadowMap();
+		MidRenderShadowMaps();
+
+		SpaceManager::GetInstance().DrawShadowMap(); // On dessine la scène
+
+		EndRenderShadowMaps();
 
 
 

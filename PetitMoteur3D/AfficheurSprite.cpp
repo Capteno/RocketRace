@@ -5,10 +5,6 @@
 #include "util.h"
 namespace PM3D
 {
-	struct ShadersParams
-	{
-		XMMATRIX matWVP; // la matrice totale
-	};
 	// Definir l’organisation de notre sommet
 	D3D11_INPUT_ELEMENT_DESC CSommetSprite::layout[] =
 	{

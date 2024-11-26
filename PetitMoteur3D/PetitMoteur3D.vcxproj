@@ -237,6 +237,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
+    <ClInclude Include="TypeLight.h" />
     <ClInclude Include="LightManager.h" />
     <ClInclude Include="StormMesh.h" />
     <ClInclude Include="Camera.h" />

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "VehicleManager.h"
+#include "TypeLight.h"
 #include "Constantes.h"
 
 class LightManager
@@ -12,9 +13,13 @@ private:
 	LightManager(const LightManager&) = delete;
 	LightManager& operator=(const LightManager&) = delete;
 
-	std::vector<XMFLOAT4> planes;
+	std::vector<XMFLOAT4> SunPlanes;
+	std::vector<XMFLOAT4> MoonPlanes;
 
-	XMMATRIX matLightViewProj;
+	XMMATRIX matSunViewProj;
+	XMMATRIX matMoonViewProj;
+
+	STypeLight::Enum currentLight = STypeLight::SUN;
 
 public:
 	static LightManager& GetInstance() {
@@ -30,9 +35,14 @@ public:
 		PxRigidBody* vehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic();
 
 		float xPovVeh = -vehicule->getGlobalPose().p.x;
-		float yPovVeh = vehicule->getGlobalPose().p.y;
 		float zPovVeh = vehicule->getGlobalPose().p.z;
+		UpdateMoon(xPovVeh, zPovVeh);
+		UpdateSun(xPovVeh, zPovVeh);
+		
+	}
 
+	void UpdateSun(float xPovVeh, float zPovVeh) {
+		
 		XMVECTOR posLight = XMVectorSet(xPovVeh, 750.0f, zPovVeh, 1.0f);
 		XMVECTOR dirLight = XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f);
 		XMVECTOR upLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
@@ -42,12 +52,41 @@ public:
 		float halfWidth = 75;
 		XMMATRIX matProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, 750.0f);
 
-		matLightViewProj = matView * matProj;
+		matSunViewProj = matView * matProj;
 
-		ExtractFrustumPlanes(matLightViewProj);
+		ExtractFrustumPlanes(matSunViewProj, STypeLight::SUN);
 	}
 
-	XMMATRIX GetMatLightViewProj() { return matLightViewProj; }
+	void UpdateMoon(float xPovVeh, float zPovVeh) {
+
+		XMVECTOR posLight = XMVectorSet(xPovVeh, -750.0f, zPovVeh, 1.0f);
+		XMVECTOR dirLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+		XMVECTOR upLight = XMVectorSet(0.0f, 0.0f, -1.0f, 0.0f);
+
+		XMMATRIX matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
+		float halfHeight = 75;
+		float halfWidth = 75;
+		XMMATRIX matProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, 750.0f);
+
+		matMoonViewProj = matView * matProj;
+
+		ExtractFrustumPlanes(matMoonViewProj, STypeLight::MOON);
+	}
+
+	void SwitchLight() {
+		if (currentLight == STypeLight::SUN) {
+			currentLight = STypeLight::MOON;
+		}
+		else {
+			currentLight = STypeLight::SUN;
+		}
+	}
+
+	XMMATRIX GetMatLightViewProj() { return currentLight == STypeLight::SUN ? matSunViewProj : matMoonViewProj; }
+
+	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { return lType == STypeLight::SUN ? matSunViewProj : matMoonViewProj; }
+
+	STypeLight::Enum GetCurrentLight() { return currentLight; }
 
 	bool IsObjectInFrustrum(BoundingBox* boundingBox) {
 		if (boundingBox == nullptr) {
@@ -56,7 +95,7 @@ public:
 		for (int i = 0; i < 6; i++)
 		{
 			// Check each plane of the frustum
-			const XMFLOAT4& plane = planes[i];
+			const XMFLOAT4& plane = (currentLight == STypeLight::SUN) ? SunPlanes[i] : MoonPlanes[i];
 
 			// Find the positive and negative vertex
 			XMFLOAT3 positive, negative;
@@ -76,8 +115,9 @@ public:
 		return true;
 	}
 
-	void ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {
-		planes.clear();
+	void ExtractFrustumPlanes(XMMATRIX viewProjMatrix, STypeLight::Enum lType) {
+		std::vector<XMFLOAT4> planes = std::vector<XMFLOAT4>();
+
 		// Left Frustum Plane
 		// Add first column of the matrix to the fourth column
 		planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._11,
@@ -121,6 +161,13 @@ public:
 			viewProjMatrix._24 - viewProjMatrix._23,
 			viewProjMatrix._34 - viewProjMatrix._33,
 			viewProjMatrix._44 - viewProjMatrix._43));
+
+		if (lType == STypeLight::SUN) {
+			SunPlanes = planes;
+		}
+		else {
+			MoonPlanes = planes;
+		}
 	}
 
 };

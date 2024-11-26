@@ -9,11 +9,6 @@
 
 namespace PM3D
 {
-	struct ShadersParams
-	{
-		XMMATRIX viewProj; // matrice de vue-projection
-	};
-
 	Skybox::~Skybox()
 	{
 	}
