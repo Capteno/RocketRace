@@ -37,6 +37,9 @@ private:
     std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
     int width;
     int height;
+    DirectXMeshObject* miniMapObject;
+    XMVECTOR camPosition;
+    XMMATRIX matViewProj;
 
 public:
     static UIManager& GetInstance() {
@@ -45,6 +48,9 @@ public:
     }
 
     Objet3D* GetMesh() { return mesh.get(); }
+
+    XMMATRIX GetMatViewProj() { return matViewProj; }
+    XMVECTOR GetPosition() { return camPosition; }
 
     void SetMesh(std::unique_ptr<AfficheurSprite> _mesh){
         mesh = std::move(_mesh);
@@ -62,7 +68,7 @@ public:
     void UpdateUIText(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
     void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }
-
+    void UpdateMiniMap();
 
     void Init();
     void AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, std::function<void()>& _f);

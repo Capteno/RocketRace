@@ -17,6 +17,7 @@ namespace PM3D
 
 		void Draw();
 		void DrawShadowMap();
+		void DrawMiniMap();
 
 		void InitEffet();
 
