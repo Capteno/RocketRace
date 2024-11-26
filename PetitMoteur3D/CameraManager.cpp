@@ -2,6 +2,7 @@
 #include "CameraManager.h"
 #include "PhysXManager.h"
 #include "MoteurWindows.h"
+#include "TypeLight.h"
 #include "GameObject/TypeObject.h"
 
 void CameraManager::HandleChangementCamera() {
@@ -172,6 +173,31 @@ void CameraManager::HandleRotationMouseFreeCamera() {
 	}
 }
 
+
+XMMATRIX CameraManager::GetCurrentMatViewProj()
+{
+	switch (SelectedView)
+	{
+	case SSelectedView::CURRENT_VIEW:
+		return pCurrentCamera->GetMatViewProj();
+	case SSelectedView::FREE_VIEW:
+		return pFreeCamera->GetMatViewProj();
+	case SSelectedView::LEVEL_VIEW:
+		return pLevelCamera->GetMatViewProj();
+	case SSelectedView::FIRST_VIEW:
+		return pFirstPersonCamera->GetMatViewProj();
+	case SSelectedView::THIRD_VIEW:
+		return pThirdPersonCamera->GetMatViewProj();
+	case SSelectedView::BACK_VIEW:
+		return pBackCamera->GetMatViewProj();
+	case SSelectedView::SUN_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
+	case SSelectedView::MOON_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
+	}
+
+	return pCurrentCamera->GetMatViewProj();
+}
 
 PxRigidActor* CameraManager::GetCameraToRemove() {
 	PxU32 nbActors = PhysXManager::GetInstance().GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);

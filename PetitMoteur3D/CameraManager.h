@@ -4,6 +4,7 @@
 #include "Camera.h"
 #include "VehiculeCamera.h"
 #include "Constantes.h"
+#include "SelectedView.h"
 
 class CameraManager {
 private:
@@ -38,6 +39,8 @@ private:
 
     std::vector<XMFLOAT4> planes;
 
+    SSelectedView::Enum SelectedView = SSelectedView::CURRENT_VIEW;
+
 public:
     // Accès à l'instance Singleton
     static CameraManager& GetInstance() {
@@ -53,6 +56,10 @@ public:
     VehiculeCamera* GetBackCamera() { return pBackCamera; }
     ECameraType GetCurrentCameraType() { return currentTypeCamera; }
 	Camera* GetCurrentCamera() { return pCurrentCamera; }
+
+    XMMATRIX GetCurrentMatViewProj();
+
+	void SetSelectedView(SSelectedView::Enum view) { SelectedView = view; }
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
 
