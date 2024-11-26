@@ -1,0 +1,3 @@
+Temps init arbres : 982 ms
+Temps init arbres : 894 ms
+Temps init arbres : 894 ms
