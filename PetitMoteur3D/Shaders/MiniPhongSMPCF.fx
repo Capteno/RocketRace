@@ -29,8 +29,8 @@ cbuffer param
 struct VS_Sortie
 {
     float4 Pos : SV_Position;
-    float4 SunPos : TEXCOORD0;
-    float4 MoonPos : TEXCOORD1;
+    float4 PosSun : TEXCOORD0;
+    float4 PosMoon : TEXCOORD1;
     float3 Norm : TEXCOORD2;
     float3 vDirLum : TEXCOORD3;
     float3 vDirLum2 : TEXCOORD4;
@@ -59,8 +59,8 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
     VS_Sortie sortie = (VS_Sortie) 0;
     
     sortie.Pos = mul(Pos, matWorldViewProj);
-    sortie.SunPos = mul(Pos, matSunWorldViewProj);
-    sortie.MoonPos = mul(Pos, matMoonWorldViewProj);
+    sortie.PosSun = mul(Pos, matSunWorldViewProj);
+    sortie.PosMoon = mul(Pos, matMoonWorldViewProj);
     
     sortie.Norm = mul(float4(Normale, 0.0f), matWorld).xyz;
     
@@ -80,101 +80,84 @@ SamplerState SampleState; // l’état de sampling
 Texture2D ShadowMapSun;
 Texture2D ShadowMapMoon;
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
-{    
+float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 vSEcl, int bTex, float3 couleurTexture, float4 PosLight, Texture2D ShadowMap)
+{
     float3 couleurAmbient;
-    float3 couleurSun;
-    float3 couleurMoon;
-    
-    // Normaliser les paramètres
-    float3 N = normalize(vs.Norm);
-    float3 L = normalize(vs.vDirLum);
-    float3  L2 = normalize(vs.vDirLum2);
-    float3 V = normalize(vs.vDirCam);
+    float3 couleurLight;
     
     // Valeur de la composante diffuse
     float3 diff = saturate(dot(N, L));
-    float3 diff2 = saturate(dot(N, L2));
     
     // R = 2 * (N.L) * N – L
     float3 R = normalize(2 * diff * N - L);
-    float3 R2 = normalize(2 * diff2 * N - L2);
     
     // Calcul de la spécularité
     float3 S = pow(saturate(dot(R, V)), puissance);
-    float3 S2 = pow(saturate(dot(R2, V)), puissance);
- 
+    
     if (bTex > 0)
     {
-        float3 couleurTexture = textureEntree.Sample(SampleState, vs.coordTex).rgb;
-    
         couleurAmbient = couleurTexture * (vAEcl.rgb + vAEcl2.rgb) / 2.0f;
-        couleurSun = couleurTexture * vDEcl.rgb * diff + vSEcl.rgb * vSMat.rgb * S;
-        couleurMoon = couleurTexture * vDEcl2.rgb * diff2 + vSEcl2.rgb * vSMat.rgb * S2;
+        couleurLight = couleurTexture * vDEcl.rgb * diff + vSEcl.rgb * vSMat.rgb * S;
     }
     else
     {
         couleurAmbient = (vAEcl.rgb + vAEcl2.rgb) / 2.0f * vAMat.rgb;
-        couleurSun = vDEcl.rgb * vDMat.rgb * diff + vSEcl.rgb * vSMat.rgb * S;
-        couleurMoon = vDEcl2.rgb * vDMat.rgb * diff2 + vSEcl2.rgb * vSMat.rgb * S2;
+        couleurLight = vDEcl.rgb * vDMat.rgb * diff + vSEcl.rgb * vSMat.rgb * S;
     }
     
-    vs.SunPos.xyz /= vs.SunPos.w;
-    vs.MoonPos.xyz /= vs.MoonPos.w;
+    PosLight.xyz /= PosLight.w;
     
-    if ((vs.SunPos.x < -1.0f || vs.SunPos.x > 1.0f || vs.SunPos.y < -1.0f || vs.SunPos.y > 1.0f || vs.SunPos.z < 0.0f || vs.SunPos.z > 1.0f) &&
-        (vs.MoonPos.x < -1.0f || vs.MoonPos.x > 1.0f || vs.MoonPos.y < -1.0f || vs.MoonPos.y > 1.0f || vs.MoonPos.z < 0.0f || vs.MoonPos.z > 1.0f)) //Fonctionne car lumière verticale
+    if ((PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f /*|| PosLight.z < 0.0f || PosLight.z > 1.0f*/)) //Fonctionne car lumière verticale
     {
-        return float4(couleurAmbient + couleurSun + couleurMoon, 1.0f);
+        return couleurAmbient + couleurLight;
     }
     
-    vs.SunPos.x = vs.SunPos.x * 0.5f + 0.5f;
-    vs.SunPos.y = -vs.SunPos.y * 0.5f + 0.5f;
-    
-    vs.MoonPos.x = vs.MoonPos.x * 0.5f + 0.5f;
-    vs.MoonPos.y = -vs.MoonPos.y * 0.5f + 0.5f;
-    
-    
+    PosLight.x = PosLight.x * 0.5f + 0.5f;
+    PosLight.y = -PosLight.y * 0.5f + 0.5f;
+      
     float orientation = (1.0 - dot(N, L));
-    float bias;
     
     if (orientation >= 0.999 && orientation <= 1.001)
     {
-        return float4(couleurAmbient, 1.0f);
+        return couleurAmbient;
     }
     
-    bias = max(0.003 * orientation, 0.001);
-    vs.SunPos.z -= bias;
+    float bias = max(0.003 * orientation, 0.001);
+    PosLight.z -= bias;
     
-    float orientation2 = (1.0 - dot(N, L2));
-    float bias2;
-    
-    if (orientation2 >= 0.999 && orientation2 <= 1.001)
-    {
-        return float4(couleurAmbient, 1.0f);
-    }
-    
-    bias2 = max(0.003 * orientation2, 0.001);
-    vs.MoonPos.z -= bias2;
-    
-    
-    //PCF sampling for shadow map
     float sum = 0;
     
-    // Perform PCF filtering on a 4x4 texel neighborhood
-    for (float y = -1.5; y <= 1.5; y += 1.0)
-    {
-        for (float x = -1.5; x <= 1.5; x += 1.0)
-        {
-            sum += ShadowMapSun.SampleCmpLevelZero(cmpSampler, vs.SunPos.xy + texOffset(x, y), vs.SunPos.z);
+    for (float y = -1.5; y <= 1.5; y += 1.0) {
+        for (float x = -1.5; x <= 1.5; x += 1.0) {
+            sum += ShadowMap.SampleCmpLevelZero(cmpSampler, PosLight.xy + texOffset(x, y), PosLight.z);
         }
     }
  
     float shadowFactor = sum / 16.0;
 
-    return float4(couleurAmbient + shadowFactor * (couleurMoon + couleurSun), 1.0f);
-
+    return couleurAmbient + shadowFactor * couleurLight;
 }
+
+float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+{    
+    float3 couleurTexture = float3(1.0f, 1.0f, 1.0f);
+
+    if (bTex > 0)
+    {
+        couleurTexture = textureEntree.Sample(SampleState, vs.coordTex).rgb;
+    }
+
+    float3 N = normalize(vs.Norm);
+    float3 V = normalize(vs.vDirCam);
+    
+    float3 couleurFinale = float3(0.0f, 0.0f, 0.0f);
+    
+    couleurFinale += Shadow(N, V, normalize(vs.vDirLum), vAEcl, vDEcl, vSEcl, bTex, couleurTexture, vs.PosSun, ShadowMapSun);
+    couleurFinale += Shadow(N, V, normalize(vs.vDirLum2), vAEcl2, vDEcl2, vSEcl2, bTex, couleurTexture, vs.PosMoon, ShadowMapMoon);
+    
+    return float4(couleurFinale, 1.0f);
+}
+
 technique11 MiniPhong
 {
     pass pass0
