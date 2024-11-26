@@ -36,20 +36,22 @@ void Biome::InitBiomeWarm() {
 
 void Biome::InitBiomeCold() {
 	InitTriggBiomeColdToWarm();
-	InitMountaignsBiomeCold();
+	//InitMountainsBiomeCold();
 
-	// ========================= Sapin Froid
-	PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
+	//InitTreesBiomeCold();
 
-	if (pSapinFroidPX != nullptr) {
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJSapinFroid());
-		pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+	//// ========================= Sapin Froid
+	//PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
 
-		// Création du StaticMeshObject
-		StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
-		colliders.push_back(pSapin);
-	}
+	//if (pSapinFroidPX != nullptr) {
+	//	// Création du mesh
+	//	std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin());
+	//	pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+
+	//	// Création du StaticMeshObject
+	//	StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
+	//	colliders.push_back(pSapin);
+	//}
 }
 
 // ============================================================ TRIGGEUR CHANGEMENT DE BIOME =========================================================== //
@@ -80,7 +82,7 @@ void Biome::InitTriggBiomeColdToWarm() {
 
 // ====================================================================== MOUNTAINS ==================================================================== //
 
-void Biome::InitMountaignsBiomeWarm() {
+void Biome::InitMountainsBiomeWarm() {
 	ChargeurOBJ chargeurMontagne1;
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
 	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
@@ -98,10 +100,10 @@ void Biome::InitMountaignsBiomeWarm() {
 	CreateCollidersCookedBlender(chargeurMontagne4,  "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 }
 
-void Biome::InitMountaignsBiomeCold() {
+void Biome::InitMountainsBiomeCold() {
 	ChargeurOBJ chargeurMontagne1;
-	chargeurMontagne1.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, "montagnesFroid.obj", ".\\modeles\\", STypeObject::eHardObject, false);
+	chargeurMontagne1.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne1, "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 
 	// ... //
 }
@@ -144,6 +146,48 @@ void Biome::InitInclinesBiomeWarm() {
 
 // ======================================================================== ARBRES ===================================================================== //
 
+void Biome::InitTreesBiomeCold() {
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeFroid\\BiomeFroid_Sapin.txt");
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+			int nbRandom = std::rand() % 2;
+			ChargeurOBJ chargeur;
+			chargeur = (nbRandom == 0
+				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin()
+				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin()); // Génération aléatoire pour le choix de l'obj de l'arbre
+
+			CreateCollidersPhysXBlender(
+				chargeur,
+				PxVec3(1.1f, 4.0f, 1.1f),
+				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				0.5f,
+				-2.0f,
+				STypeObject::eHardObject,
+				false,
+				true
+			);
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("log.txt", std::ios::app);
+	logFile << "Temps init arbres : " << duration << " ms\n";
+	logFile.close();
+}
+
 void Biome::InitTreesBiomeWarm() {
 	auto start = std::chrono::high_resolution_clock::now();
 
@@ -185,6 +229,7 @@ void Biome::InitTreesBiomeWarm() {
 	logFile << "Temps init arbres : " << duration << " ms\n";
 	logFile.close();
 }
+
 
 // ====================================================================== BALLOTS ==================================================================== //
 

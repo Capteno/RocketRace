@@ -24,7 +24,7 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeWarmBallot->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Ballot.obj", ".\\modeles\\BiomeChaud\\" });
 
     // ========== SAPIN FROID ========== //
-    chargeurSapinFroid = std::make_unique<PM3D::ChargeurOBJ>();
-    chargeurSapinFroid->Chargement(PM3D::ParametresChargement{ "SapinFroid.obj", ".\\modeles\\" });
+    chargeurBiomeColdSapin = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdSapin->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Sapin.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
 
 }

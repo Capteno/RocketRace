@@ -32,13 +32,15 @@ public:
     void InitTriggBiomeWarmToCold();
     void InitTriggBiomeColdToWarm();
 
-    void InitMountaignsBiomeWarm();
-    void InitMountaignsBiomeCold();
+    void InitMountainsBiomeWarm();
+    void InitMountainsBiomeCold();
 
     void InitLavaBiomeWarm();
     void InitWaterZonesBiomeWarm();
 
     void InitTreesBiomeWarm();
+    void InitTreesBiomeCold();
+
     void InitHaybalesBiomeWarm();
     void InitInclinesBiomeWarm();
     void InitBarriersBiomeWarm();
