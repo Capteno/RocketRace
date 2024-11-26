@@ -13,7 +13,8 @@ struct STypeObject
 
 		eTriggerStorm = 6,
 		eTriggerChangingBiome = 7,
-		eTriggerBoost = 8
+		eTriggerBoost = 8,
 
+		eVache = 9,
 	};
 };

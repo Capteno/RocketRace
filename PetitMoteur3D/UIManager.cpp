@@ -26,7 +26,8 @@ std::function<void()> f_restart = []() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
 	SpaceManager::GetInstance().RestartGame();
 	MoteurWindows::GetInstance().SetGameState(GAME);
-	AudioManager::GetInstance().PlayEvent("event:/Vehicles/Music"); };
+	//AudioManager::GetInstance().PlayEvent("event:/Vehicles/Music"); 
+	};
 std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();
 	};
@@ -38,8 +39,8 @@ std::function<void()> f_play = []() {
 	Chronometer::GetInstance().Start();
 	AudioManager::GetInstance().StopAllChannels();
 	
-	AudioManager::GetInstance().PlayEvent("event:/Vehicles/Music");
-	AudioManager::GetInstance().PlayEvent("event:/Vehicles/Car Engine");
+	//AudioManager::GetInstance().PlayEvent("event:/Vehicles/Music");
+	//AudioManager::GetInstance().PlayEvent("event:/Vehicles/Car Engine");
 	};
 void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 

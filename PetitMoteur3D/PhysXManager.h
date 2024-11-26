@@ -65,6 +65,7 @@ public:
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
     bool isActorInAreaVehicule(PxRigidActor* actor);
+    PxQuat GetQuaternionWithPos(PxVec3 centerToPosOBJ);
 
     PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject);

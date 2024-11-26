@@ -4,12 +4,33 @@
 #include "CameraManager.h"
 #include "PlanetManager.h"
 #include "InputManager.h"
-#include "MoteurWindows.h"
 #include "VehicleManager.h"
 
-void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs) {
+#include "Vache.h"
+#include "MoteurWindows.h"
 
-};
+void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs) {
+    for (PxU32 i = 0; i < nbPairs; ++i) {
+
+        const PxShape* shape0 = pairs[i].shape[0];
+        PxFilterData filterData0 = shape0->getSimulationFilterData();
+
+        PxContactModifyPair& contactPair = pairs[i];
+        for (PxU32 cIdx = 0; cIdx < contactPair.contacts.size(); cIdx++) {
+
+            PxActor* actor0 = shape0->getActor();
+            if (actor0) {
+                PxRigidDynamic* rigidDynamic = static_cast<PxRigidDynamic*>(actor0);
+                if (rigidDynamic) {
+                    PxVec3 force(0.0f, 500.0f, 0.0f);
+                    rigidDynamic->addForce(force, PxForceMode::eIMPULSE);
+                }
+            }
+            
+        }
+    }
+}
+
 
 void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
@@ -65,6 +86,9 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
 
         bool isVehicle_DeadZone  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eDeadZone) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eDeadZone);
+
+        bool isVehicle_Vache    =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
 
         if (isCamera_HardObject) {
             HandleCameraHardObjectContact(pairs, indicePair);

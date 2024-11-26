@@ -100,12 +100,6 @@
     <Filter Include="Fichiers sources\UI">
       <UniqueIdentifier>{d18f026f-cb78-4adb-a59a-4df5b12a9d6c}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Planet">
-      <UniqueIdentifier>{f70e9a76-25af-4a52-924b-216da450ca39}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Planet">
-      <UniqueIdentifier>{2aea6723-0d71-4dd2-9706-c6dd2a3c5d93}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Fichiers d%27en-tête\GameObject\Vehicle">
       <UniqueIdentifier>{b465eb5f-0691-458e-8610-3df6ad1f0f8f}</UniqueIdentifier>
     </Filter>
@@ -120,6 +114,18 @@
     </Filter>
     <Filter Include="Fichiers sources\Input">
       <UniqueIdentifier>{6886972b-cfa4-402a-b91e-33a95341d6b2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Space">
+      <UniqueIdentifier>{f70e9a76-25af-4a52-924b-216da450ca39}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Space">
+      <UniqueIdentifier>{2aea6723-0d71-4dd2-9706-c6dd2a3c5d93}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Space\Animaux">
+      <UniqueIdentifier>{fb8f50f9-750b-4295-b2e1-db03b3015301}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Space\Animaux">
+      <UniqueIdentifier>{f8c9fe31-d5ce-43d5-9e9e-ccc215d7934f}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -232,10 +238,10 @@
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
     <ClCompile Include="PlanetManager.cpp">
-      <Filter>Fichiers sources\Planet</Filter>
+      <Filter>Fichiers sources\Space</Filter>
     </ClCompile>
     <ClCompile Include="Biome.cpp">
-      <Filter>Fichiers sources\Planet</Filter>
+      <Filter>Fichiers sources\Space</Filter>
     </ClCompile>
     <ClCompile Include="UIElement.cpp">
       <Filter>Fichiers sources\UI</Filter>
@@ -286,7 +292,7 @@
       <Filter>Fichiers sources\PhysX</Filter>
     </ClCompile>
     <ClCompile Include="SpaceManager.cpp">
-      <Filter>Fichiers sources\Planet</Filter>
+      <Filter>Fichiers sources\Space</Filter>
     </ClCompile>
     <ClCompile Include="UITexte.cpp">
       <Filter>Fichiers sources\UI</Filter>
@@ -306,14 +312,17 @@
     <ClCompile Include="ChargeurOBJManager.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="Objet3D.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="AudioManager.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="AudioImplementation.cpp">
       <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Objet3D.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Vache.cpp">
+      <Filter>Fichiers sources\Space\Animaux</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -447,10 +456,10 @@
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
     <ClInclude Include="PlanetManager.h">
-      <Filter>Fichiers d%27en-tête\Planet</Filter>
+      <Filter>Fichiers d%27en-tête\Space</Filter>
     </ClInclude>
     <ClInclude Include="Biome.h">
-      <Filter>Fichiers d%27en-tête\Planet</Filter>
+      <Filter>Fichiers d%27en-tête\Space</Filter>
     </ClInclude>
     <ClInclude Include="UIElement.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
@@ -510,7 +519,7 @@
       <Filter>Fichiers d%27en-tête\PhysX</Filter>
     </ClInclude>
     <ClInclude Include="SpaceManager.h">
-      <Filter>Fichiers d%27en-tête\Planet</Filter>
+      <Filter>Fichiers d%27en-tête\Space</Filter>
     </ClInclude>
     <ClInclude Include="UITexte.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
@@ -535,6 +544,9 @@
     </ClInclude>
     <ClInclude Include="AudioImplementation.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Vache.h">
+      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
