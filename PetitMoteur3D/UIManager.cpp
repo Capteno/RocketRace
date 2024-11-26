@@ -115,10 +115,10 @@ void UIManager::Init() {
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	UpdateSize(width, height);
-	AddUIText("chrono", XMINT2(0, 100), XMINT2(400, 50),
-		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
-	AddUIText("speed", XMINT2(0, 50), XMINT2(400, 50),
-		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
+	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
+	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
 	AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
 	UpdateUIText("pauseButton", std::wstring(L"||"));
