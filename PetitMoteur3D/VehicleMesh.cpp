@@ -54,7 +54,7 @@ namespace PM3D
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
-		XMMATRIX viewProj		= CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
 		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
 

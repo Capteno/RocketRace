@@ -8,6 +8,8 @@
 #include "MoteurWindows.h"
 #include "ChargeurOBJ.h" 
 
+#include "PxPhysicsAPI.h"
+
 #include "../physx/snippets/snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/BaseSerialization.h"
 #include "../physx/snippets/snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
@@ -97,16 +99,21 @@ PxQuat PhysXManager::GetQuaternionWithPos(PxVec3 centerToPosOBJ) {
 }
 
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject) {
-	PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	//PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
+	PxRigidDynamic* pBoxRigidDynamic = physx::PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), 10.0f);
 	if (pBoxRigidDynamic) {
-		PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(size.x, size.y, size.z)), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeBoxRigidDynamic) {
-			PxFilterData boxRigidDynamicFilterData;
-			boxRigidDynamicFilterData.word0 = typeObject;
-			pShapeBoxRigidDynamic->setSimulationFilterData(boxRigidDynamicFilterData);
-			pBoxRigidDynamic->attachShape(*pShapeBoxRigidDynamic);
-			pShapeBoxRigidDynamic->release();
-		}
+		//PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(boxGeometry, *PhysXManager::GetInstance().GetMaterial());
+		//if (pShapeBoxRigidDynamic) {
+		//	PxFilterData boxRigidDynamicFilterData;
+		//	boxRigidDynamicFilterData.word0 = typeObject;
+		//	pShapeBoxRigidDynamic->setSimulationFilterData(boxRigidDynamicFilterData);
+		//	pBoxRigidDynamic->attachShape(*pShapeBoxRigidDynamic);
+		//	pShapeBoxRigidDynamic->release();
+		//}
+		PxShape* pShape;
+		pBoxRigidDynamic->getShapes(&pShape, 1);
+		pShape->setSimulationFilterData(PxFilterData(STypeObject::eVache, 0, 0, 0));
 	}
 	return pBoxRigidDynamic;
 }

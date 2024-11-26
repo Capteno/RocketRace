@@ -26,7 +26,7 @@ std::function<void()> f_restart = []() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
 	SpaceManager::GetInstance().RestartGame();
 	MoteurWindows::GetInstance().SetGameState(GAME);
-	//AudioManager::GetInstance().PlayEvent("event:/Vehicles/Music"); 
+	AudioManager::GetInstance().OnRetry();
 	};
 std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();
@@ -37,10 +37,7 @@ std::function<void()> f_fullscreen = []() {
 std::function<void()> f_play = []() {
 	MoteurWindows::GetInstance().SetGameState(GAME);
 	Chronometer::GetInstance().Start();
-	AudioManager::GetInstance().StopAllChannels();
-	
-	//AudioManager::GetInstance().PlayEvent("event:/Vehicles/Music");
-	//AudioManager::GetInstance().PlayEvent("event:/Vehicles/Car Engine");
+	AudioManager::GetInstance().OnPlay();
 	};
 
 
