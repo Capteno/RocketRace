@@ -16,10 +16,10 @@ constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
 // ================================ GLOBAL ================================ //
 																			//
 constexpr float PLAN_RAPPROCHE		= 0.1;									//
-constexpr float PLAN_ELOIGNE		= 600;									//
+constexpr float PLAN_ELOIGNE		= 600.0;								//
 constexpr float PLAN_ELOIGNE_FREE	= 2000.0;								//
-constexpr float RATIO_WIDTH			= 20.0f;								//
-constexpr float RATIO_HEIGHT		= 20.0f;								//
+constexpr float RATIO_WIDTH			= 5.0f;									//
+constexpr float RATIO_HEIGHT		= 5.0f;									//
 constexpr float SPEED				= 140.25f;								//
 																			//
 constexpr float SENSIBILITY_X		= 0.0001f;								//	

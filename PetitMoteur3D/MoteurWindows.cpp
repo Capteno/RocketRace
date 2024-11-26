@@ -271,6 +271,12 @@ void MoteurWindows::BeginRenderShadowMaps() {
 	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
 	pDispositif->SetViewPort(2048, 2048);
 }
+void MoteurWindows::BeginRenderMiniMap() {
+	pDispositif->SetViewPort(pDispositif->GetLargeur()/3, pDispositif->GetHauteur()/3);
+}
+void MoteurWindows::EndRenderMiniMap() {
+	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
+}
 
 void MoteurWindows::MidRenderShadowMaps() {
 	LightManager::GetInstance().SwitchLight();
