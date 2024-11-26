@@ -23,12 +23,19 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeWarmBallot = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeWarmBallot->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Ballot.obj", ".\\modeles\\BiomeChaud\\" });
 
-    // ========== SAPIN BIOME FROID ========== //
+    // ========== ARBRE SAPIN BIOME FROID ========== //
     chargeurBiomeColdSapin = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdSapin->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Sapin.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
 
-    // ========== ARBRES SANS FEUILLES BIOME FROID ========== //
-    chargeurBiomeColdArbresSansFeuilles = std::make_unique<PM3D::ChargeurOBJ>();
-    chargeurBiomeColdArbresSansFeuilles->Chargement(PM3D::ParametresChargement{ "BiomeFroid_ArbreSansFeuilles.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+    // ========== ARBRE SANS FEUILLES BIOME FROID ========== //
+    chargeurBiomeColdArbreSansFeuilles = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbreSansFeuilles->Chargement(PM3D::ParametresChargement{ "BiomeFroid_ArbreSansFeuilles.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
 
+    // ========== ARBRE SPRUCE BIOME FROID ========== //
+    chargeurBiomeColdArbreSpruce = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbreSpruce->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Spruce.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== HOUSE BIOME FROID ========== //
+    chargeurBiomeColdHouse = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdHouse->Chargement(PM3D::ParametresChargement{ "BiomeFroid_House.obj", ".\\modeles\\BiomeFroid\\" });
 }
