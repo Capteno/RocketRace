@@ -45,5 +45,5 @@ void ChargeurOBJManager::InitChargeurs() {
 
     // ========== HOUSE BIOME FROID ========== //
     chargeurBiomeColdHouse = std::make_unique<PM3D::ChargeurOBJ>();
-    chargeurBiomeColdHouse->Chargement(PM3D::ParametresChargement{ "BiomeFroid_House.obj", ".\\modeles\\BiomeFroid\\" });
+    chargeurBiomeColdHouse->Chargement(PM3D::ParametresChargement{ "BiomeFroid_House.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
 }
