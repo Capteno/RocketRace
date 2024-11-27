@@ -187,7 +187,7 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
 
 	// Define the path to the cached cooked mesh file
-	std::string savePath = filePath + fileName + ".bin";
+	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxTriangleMesh* triangleMesh = nullptr;
 
@@ -230,7 +230,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 
 PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isTrigger, STypeObject::Enum typeObject) {
 	// Define the path to the cached cooked mesh file
-	std::string savePath = filePath + fileName + ".bin";
+	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxTriangleMesh* triangleMesh = nullptr;
 
@@ -356,7 +356,7 @@ PxTriangleMesh* PhysXManager::LoadCookedMesh(std::string& savePath) {
 
 PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
 		// Define the path to the cached cooked mesh file
-	std::string savePath = filePath + fileName + ".bin";
+	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxConvexMesh* convexMesh = nullptr;
 

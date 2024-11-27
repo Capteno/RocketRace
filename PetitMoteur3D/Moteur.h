@@ -58,6 +58,8 @@ public:
 	// Getters
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 
+	XMMATRIX t;
+
 	GameState GetGameState() { return gameState; }
 	void SetGameState(GameState _gameState) { 
 		gameState = _gameState; 
@@ -106,9 +108,9 @@ public:
 		
 		VehicleManager::GetInstance().Init();						// Initialisation du véhicule
 		SpaceManager::GetInstance().Init();							// Initialisation de l'ensemble de l'espace (la scene)
-		LightManager::GetInstance().Init();							// Initialisation des lumières
 		
 		CameraManager::GetInstance().Init();						// Initialisation de la caméra
+		LightManager::GetInstance().Init();							// Initialisation des lumières
 		
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
 

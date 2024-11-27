@@ -97,6 +97,9 @@ bool Vehicle::initVehicle()
 		PxShape* shape = NULL;
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
 
+		shape->setGeometry(PxBoxGeometry(0.841f/0.9f, 0.18f, 2.55f/1.3f));
+		// 0.841, 0.655, 2.470 - Dimensions par défaut
+
 		shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
 		shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 		shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);
