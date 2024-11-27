@@ -175,16 +175,18 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 																			//
 // =============================== LUMIERE ================================ //
 																			//		
-constexpr XMVECTOR INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
+constexpr XMVECTOR	INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
-constexpr XMVECTOR INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
-constexpr XMVECTOR INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };				//
-constexpr XMVECTOR INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR	INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
-constexpr XMVECTOR INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
+constexpr XMVECTOR	INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
 																			//		
-constexpr XMVECTOR INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };				//
-constexpr XMVECTOR INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };				//
-constexpr XMVECTOR INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+																			//
+constexpr float		HALF_SIZE = 100.0f;										//
 																			//
 // ========================================================================	// 

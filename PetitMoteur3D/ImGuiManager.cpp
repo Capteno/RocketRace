@@ -97,6 +97,22 @@ void ImGuiManager::Draw()
 	CameraManager::GetInstance().SetSelectedView(static_cast<SSelectedView::Enum>(selected_item));
 
 
+
+	XMMATRIX matViewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+
+	XMVECTOR frustumCorners[8];
+	GetFrustumCorners(matViewProj, frustumCorners);
+
+	ImGui::Text("Frustum Corners :");
+	for (int i = 0; i < 8; i++)
+	{
+		XMFLOAT4 corner;
+		XMStoreFloat4(&corner, frustumCorners[i]);
+		ImGui::Text("Corner %i : %.2f %.2f %.2f %.2f", i, corner.x, corner.y, corner.z, corner.w);
+	}
+
+
+
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
 	// Fin de la fenêtre
