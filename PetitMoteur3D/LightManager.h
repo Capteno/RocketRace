@@ -23,6 +23,8 @@ private:
 	Light sun = Light();
 	Light moon = Light();
 
+	bool seeShadowMap = false;
+
 public:
 	static LightManager& GetInstance() {
 		static LightManager instance;
@@ -35,8 +37,21 @@ public:
 	}
 
 	void Update() {
-		sun.Update();
-		moon.Update();
+
+		XMVECTOR cameraPos;
+		XMVECTOR cameraDir;
+
+		if (seeShadowMap) {
+			cameraPos = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetPosition();
+			cameraDir = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetDirection();
+		}
+		else {
+			cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
+			cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
+		}
+
+		sun.Update(cameraPos, cameraDir);
+		moon.Update(cameraPos, cameraDir);
 	}
 
 	void SwitchLight() {
@@ -47,6 +62,9 @@ public:
 			currentLight = STypeLight::SUN;
 		}
 	}
+
+	void SetSeeShadowMap(bool see) { seeShadowMap = see; }
+	bool GetSeeShadowMap() { return seeShadowMap; }
 
 	XMMATRIX GetMatLightViewProj() { return GetMatLightViewProj(currentLight); }
 

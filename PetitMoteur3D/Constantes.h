@@ -179,14 +179,19 @@ constexpr XMVECTOR	INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
 constexpr XMVECTOR	INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 constexpr XMVECTOR	INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
-constexpr XMVECTOR	INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
 constexpr XMVECTOR	INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
 																			//		
-constexpr XMVECTOR	INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };			//
-constexpr XMVECTOR	INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };			//
-constexpr XMVECTOR	INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_DIFFUSE	{ 0.4f, 0.4f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
-constexpr float		HALF_SIZE = 100.0f;										//
+constexpr float		LIGHT_FRUSTUM_HEIGHT	= 750.0f;						//
+constexpr float		LIGHT_NEAR_PLANE		= 0.1f;							//
+constexpr float		LIGHT_FAR_PLANE			= 750.0f;						//
+																			//
+constexpr float		LIGHT_HALF_SIZE			= 100.0f;						//
+constexpr float		LIGHT_MAX_ADD_HALF_SIZE	= 200.0f;						//
 																			//
 // ========================================================================	// 

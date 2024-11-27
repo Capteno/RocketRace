@@ -13,16 +13,16 @@ private:
 	XMVECTOR dirLight;
 	XMVECTOR upLight;
 
-	float halfSize = HALF_SIZE;
-
 	std::vector<XMFLOAT4> planes;
+
+	float currentHauteur;
 
 public:
 	Light() = default;
 	~Light() = default;
 
 	void Init(XMVECTOR dir);
-	void Update();
+	void Update(XMVECTOR cameraPos, XMVECTOR cameraDir);
 
 	XMMATRIX GetMatView() const { return matView; }
 	XMMATRIX GetMatProj() const { return matProj; }
