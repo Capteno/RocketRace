@@ -1,6 +1,6 @@
 .vs/
 PetitMoteur3D/imgui.ini
-
+PetitMoteur3D/log.txt
 PetitMoteur3D/x64/Debug/*
 !PetitMoteur3D/x64/Debug/*.dll
 !PetitMoteur3D/x64/Debug/*.lib
