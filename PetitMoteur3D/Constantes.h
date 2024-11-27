@@ -182,4 +182,6 @@ constexpr XMVECTOR INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };				//
 constexpr XMVECTOR INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };				//
 constexpr XMVECTOR INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
+constexpr float HALF_SIZE = 75.0f;											//
+																			//
 // ========================================================================	// 
