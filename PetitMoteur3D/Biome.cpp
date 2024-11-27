@@ -27,12 +27,13 @@ void Biome::InitBiomeWarm() {
 	//InitInclinesBiomeWarm();
 	InitHousesBiomeWarm();
 
-	InitTreesBiomeWarm();
+	//InitTreesBiomeWarm();
+	//InitHerbeBiomeWarm();
 	InitBarriersBiomeWarm();
-	InitHaybalesBiomeWarm();
+	//InitHaybalesBiomeWarm();
 
-	InitBoostsBiomeWarm();
-	InitCowsBiomeWarm();
+	//InitBoostsBiomeWarm();
+	//InitCowsBiomeWarm();
 }
 
 void Biome::InitBiomeCold() {
@@ -240,6 +241,14 @@ void Biome::InitTreesBiomeWarm() {
 	logFile.close();
 }
 
+// ======================================================================= DÉCOS ===================================================================== //
+
+void Biome::InitHerbeBiomeWarm() {
+	//for (int i = 0; i < 100000; ++i) {
+	//	CreateRandomHerbe();
+	//}
+}
+
 // ====================================================================== BALLOTS ==================================================================== //
 
 void Biome::InitHaybalesBiomeWarm() {
@@ -358,15 +367,49 @@ void Biome::InitHousesBiomeWarm() {
 	std::string line;
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
-		float rotX, rotY;
+		float rotX, rotY, diffRadius;
 
 		if (lineStream >> rotX >> rotY) {
-			int nbRandom = std::rand() % 3;
+			int nbRandom = std::rand() % 2;
 			ChargeurOBJ chargeur;
-			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse();
+			if (nbRandom == 0) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse();
+				diffRadius = -2.0f;
+			}
+			else {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2();
+				diffRadius = -0.7f;
+			}
 
 			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
+				PxVec3(1.1f, 4.0f, 1.1f),
+				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				0.5f,
+				diffRadius,
+				STypeObject::eHardObject,
+				true,
+				true
+			);
+		}
+	}
+	file.close();
+
+	std::ifstream file2("modeles\\Blender data\\BiomeChaud\\Biomechaud_Store.txt");
+
+	if (!file2.is_open()) {
+		return;
+	}
+
+	std::string line2;
+	while (std::getline(file2, line2)) {
+		std::istringstream lineStream(line2);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
@@ -377,7 +420,7 @@ void Biome::InitHousesBiomeWarm() {
 			);
 		}
 	}
-	file.close();
+	file2.close();
 
 	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
 	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
@@ -476,11 +519,36 @@ void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTr
 
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
 
-		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur);
+		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur); 
 		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
 		colliders.push_back(new StaticMeshObject(std::move(pMesh), pPhysX));
 	}
+}
+
+void Biome::CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 pos) {
+	XMMATRIX matTranslation = XMMatrixTranslation(pos.x, pos.y, pos.z);
+
+	std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur);
+	pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET*100, RADIUS_PLANET * 100, RADIUS_PLANET * 100));
+	pMesh->UpdateMatTranslation(matTranslation);
+
+	backSets.push_back(new DirectXMeshObject(std::move(pMesh)));
+}
+
+void Biome::CreateRandomHerbe() {
+
+	std::srand(static_cast<unsigned>(std::time(nullptr)));
+
+	const float theta = acosf(-1.0f + 2.0f * (rand() / static_cast<float>(RAND_MAX)));	// Theta : [0, π]
+	const float phi = 2.0f * XM_PI * (rand() / static_cast<float>(RAND_MAX));			// Phi	 : [0, 2π]
+
+	// Conversion en coordonnées cartésiennes
+	const float x = RADIUS_PLANET * sinf(theta) * cosf(phi);
+	const float y = RADIUS_PLANET * sinf(theta) * sinf(phi);
+	const float z = RADIUS_PLANET * cosf(theta);
+
+	CreateBackSetBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHerbe(),PxVec3(x, y, z));
 }
 
 void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {

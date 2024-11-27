@@ -15,6 +15,10 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeWarmArbre2 = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeWarmArbre2->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Arbre2.obj", ".\\modeles\\BiomeChaud\\Arbres\\" });
 
+    // ========== ARBRE 2 BIOME CHAUD ========== //
+    chargeurBiomeWarmHerbe = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeWarmHerbe->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Herbe.obj", ".\\modeles\\BiomeChaud\\Arbres\\" });
+
     // ========== BARRIERE BIOME CHAUD ========== //
     chargeurBiomeWarmBarriere = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeWarmBarriere->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Barriere.obj", ".\\modeles\\BiomeChaud\\" });
@@ -30,6 +34,14 @@ void ChargeurOBJManager::InitChargeurs() {
     // ========== MAISON 1 BIOME CHAUD ========== //
     chargeurBiomeWarmHouse = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeWarmHouse->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Maison.obj", ".\\modeles\\BiomeChaud\\Maison\\" });
+
+    // ========== MAISON 2 BIOME CHAUD ========== //
+    chargeurBiomeWarmHouse2 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeWarmHouse2->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Maison2.obj", ".\\modeles\\BiomeChaud\\Maison\\" });
+
+    // ========== STORE BIOME CHAUD ========== //
+    chargeurBiomeWarmStore = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeWarmStore->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Store.obj", ".\\modeles\\BiomeChaud\\Maison\\" });
 
     // ========== SAPIN BIOME FROID ========== //
     chargeurBiomeColdSapin = std::make_unique<PM3D::ChargeurOBJ>();
