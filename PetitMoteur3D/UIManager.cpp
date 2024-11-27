@@ -6,6 +6,7 @@
 #include "UITexte.h"
 #include "UIImage.h"
 #include "AudioManager.h"
+#include "MiniMapMesh.h"
 
 std::function<void()> f_void = []() {};
 std::function<void()> f_pause = []() {
@@ -114,10 +115,14 @@ void UIManager::Init() {
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	UpdateSize(width, height);
-	AddUIText("chrono", XMINT2(0, 100), XMINT2(400, 50),
-		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
-	AddUIText("speed", XMINT2(0, 50), XMINT2(400, 50),
-		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::TOP, AlignmentCol::LEFT, f_void);
+	/*AddUIText("miniMap", XMINT2(0, height / 3), XMINT2(width / 3, height / 3),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
+	UpdateUIText("miniMap", std::wstring(L"."));*/
+	AddUIImage("miniMap", XMINT2(width / 6-10, height / 6+10), XMINT2(20, 20), "Textures/upArrow.dds", f_void);
+	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
+	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
 	AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
 	UpdateUIText("pauseButton", std::wstring(L"||"));
@@ -153,10 +158,10 @@ void UIManager::Init() {
 
 	// Création de la minimap
 	ChargeurOBJ chargeurPlanet;
-	chargeurPlanet.Chargement(ParametresChargement{ "planetTexturedFlat.obj", ".\\modeles\\Global\\" });
+	chargeurPlanet.Chargement(ParametresChargement{ "planetCroquis.obj", ".\\modeles\\Global\\" });
 
-	std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet);
-	pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 0.2f, RADIUS_PLANET - 0.2f, RADIUS_PLANET - 0.2f));
+	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
+	pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f)/5.0f));
 	miniMapObject = new DirectXMeshObject(std::move(pPlanetDX));
 }
 
@@ -188,6 +193,7 @@ void UIManager::UpdateUI() {
 		ShowUIObject("titlescreenButton");
 		break;
 	case GAME:
+		ShowUIObject("miniMap");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
@@ -197,6 +203,7 @@ void UIManager::UpdateUI() {
 		//UpdateMiniMap();
 		break;
 	case PAUSE:
+		ShowUIObject("miniMap");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
@@ -235,30 +242,9 @@ void UIManager::DetectClickOnButton(long x, long y, long z) {
 }
 
 void UIManager::UpdateMiniMap() {
-
-	PxRigidBody* vehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic();
-
-	const PxVec3 b0 = vehicule->getGlobalPose().q.getBasisVector0();
-	const PxVec3 b1 = vehicule->getGlobalPose().q.getBasisVector1();
-	const PxVec3 b2 = vehicule->getGlobalPose().q.getBasisVector2();
-	auto vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_LEVEL, Z_DIFF_LEVEL));
-	auto mat = PxMat33(b0, b2, -b1);
-	auto transform = PxTransform(vecPos, PxQuat(mat));
-	float xPos = -transform.p.x, yPos = transform.p.y, zPos = transform.p.z;
-	camPosition = XMVectorSet(xPos, yPos, zPos, 1.0f);
-	float xDir = -transform.q.getBasisVector2().x, yDir = transform.q.getBasisVector2().y, zDir = transform.q.getBasisVector2().z;
-	XMVECTOR posCam = XMVectorSet(xPos, yPos, zPos, 1.0f);
-	XMVECTOR dirCam = XMVectorSet(-transform.q.getBasisVector1().x, transform.q.getBasisVector1().y, transform.q.getBasisVector1().z, 1.0f);
-	XMVECTOR upCam = XMVectorSet(xDir, yDir, zDir, 1.0f);
-
-	// Matrice de la vision
-	auto pMatView = XMMatrixLookAtLH(posCam, posCam + dirCam, upCam);
-
-	float halfWidth = width / RATIO_WIDTH;
-	float halfHeight = height / RATIO_HEIGHT;
-	auto pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE);
-	// Recalculer matViewProj
-	matViewProj = (pMatView) * (pMatProj);
+	CameraManager::GetInstance().GetLevelCamera()->Update();
+	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
+	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 
 	miniMapObject->GetMesh()->DrawMiniMap();
 }

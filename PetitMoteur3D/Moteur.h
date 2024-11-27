@@ -81,6 +81,8 @@ protected:
 	virtual void BeginRenderShadowMaps() = 0;
 	virtual void MidRenderShadowMaps() = 0;
 	virtual void EndRenderShadowMaps() = 0;
+	virtual void BeginRenderMiniMap() = 0;
+	virtual void EndRenderMiniMap() = 0;
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
@@ -170,7 +172,6 @@ private:
 			UIManager::GetInstance().UpdateUI();
 			
 			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
-			//UIManager::GetInstance().UpdateMiniMap();
 
 			if (!earlyPresent)
 				pDispositif->Present(); // Utile pendant les resize de fenêtre
@@ -198,6 +199,9 @@ private:
 		BeginRenderSceneSpecific();
 
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
+		BeginRenderMiniMap();
+		UIManager::GetInstance().UpdateMiniMap();
+		EndRenderMiniMap();
 		UIManager::GetInstance().GetMesh()->Draw(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
 		//RenderManager::GetInstance().RenderScene();

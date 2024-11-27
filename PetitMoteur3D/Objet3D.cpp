@@ -67,7 +67,7 @@ namespace PM3D
 			std::numeric_limits<float>::lowest(),	// zMax
 		};
 
-		for (size_t i = 0; i < nbrSommets; ++i) { // creer AABB de l'objet avec les coordonnées maximales et minimales de ses sommets
+		for (size_t i = 0; i < nbrSommets; ++i) {	// creer AABB de l'objet avec les coordonnées maximales et minimales de ses sommets
 			const Sommet vertex = vertices[i];
 			const DirectX::XMFLOAT3& pos = vertex.GetPosition();
 			XMMATRIX posMat;
@@ -76,7 +76,7 @@ namespace PM3D
 			posMat._13 = pos.z;
 			posMat._14 = 1;
 
-			posMat = XMMatrixMultiply(posMat, matWorld);
+			//posMat = XMMatrixMultiply(posMat, matWorld);
 
 			boundingBox.xMin = (((boundingBox.xMin) < (posMat._11)) ? (boundingBox.xMin) : (posMat._11));
 			boundingBox.yMin = (((boundingBox.yMin) < (posMat._12)) ? (boundingBox.yMin) : (posMat._12));
@@ -88,6 +88,52 @@ namespace PM3D
 		}
 		SetBoundingBox(std::make_unique<BoundingBox>(boundingBox));
 	}
+
+	void Objet3D::UpdateBoundingBoxWorld() {
+
+
+		BoundingBox boundingBox = {
+			-std::numeric_limits<float>::lowest(),	// xMin
+			std::numeric_limits<float>::lowest(), 	// xMax
+			-std::numeric_limits<float>::lowest(),	// yMin
+			std::numeric_limits<float>::lowest(),	// yMax
+			-std::numeric_limits<float>::lowest(),	// zMin
+			std::numeric_limits<float>::lowest(),	// zMax
+		};
+
+		BoundingBox* bb = AABB.get();
+
+		float x[2] = { bb->xMin, bb->xMax };
+		float y[2] = { bb->yMin, bb->yMax };
+		float z[2] = { bb->zMin, bb->zMax };
+
+		for (auto xx : x) {
+			for (auto yy : y) {
+				for (auto zz : z) {
+					XMMATRIX posMat;
+					posMat._11 = xx;
+					posMat._12 = yy;
+					posMat._13 = zz;
+					posMat._14 = 1;
+
+
+					posMat = XMMatrixMultiply(posMat, matWorld);
+
+					boundingBox.xMin = (((boundingBox.xMin) < (posMat._11)) ? (boundingBox.xMin) : (posMat._11));
+					boundingBox.yMin = (((boundingBox.yMin) < (posMat._12)) ? (boundingBox.yMin) : (posMat._12));
+					boundingBox.zMin = (((boundingBox.zMin) < (posMat._13)) ? (boundingBox.zMin) : (posMat._13));
+
+					boundingBox.xMax = (((boundingBox.xMax) > (posMat._11)) ? (boundingBox.xMax) : (posMat._11));
+					boundingBox.yMax = (((boundingBox.yMax) > (posMat._12)) ? (boundingBox.yMax) : (posMat._12));
+					boundingBox.zMax = (((boundingBox.zMax) > (posMat._13)) ? (boundingBox.zMax) : (posMat._13));// beurk std::min marche pas
+
+				}
+			}
+			SetBoundingBoxWorld(std::make_unique<BoundingBox>(boundingBox));
+		}
+	}
+
+
 	void Objet3D::CreateSamplerState()
 	{
 		ID3D11Device* pD3DDevice = MoteurWindows::GetInstance().GetDispositif()->GetD3DDevice();

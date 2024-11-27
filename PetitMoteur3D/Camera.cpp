@@ -54,7 +54,7 @@ void Camera::UpdateSize(float width, float height) {
 
 		if (camType != LEVEL) {
 
-			const int plan_eloigne = (camType == FREE) ? PLAN_ELOIGNE_FREE : PLAN_ELOIGNE;
+			const int plan_eloigne = (camType == FREE ) ? PLAN_ELOIGNE_FREE : PLAN_ELOIGNE;
 
 			pMatProj = XMMatrixPerspectiveFovLH(
 				champDeVision,
@@ -65,7 +65,7 @@ void Camera::UpdateSize(float width, float height) {
 		else {
 			float halfWidth = width / RATIO_WIDTH;
 			float halfHeight = height / RATIO_HEIGHT;
-			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE);
+			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE_FREE);
 		}
 	}
 

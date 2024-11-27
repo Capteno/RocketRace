@@ -16,10 +16,10 @@ constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
 // ================================ GLOBAL ================================ //
 																			//
 constexpr float PLAN_RAPPROCHE		= 0.1;									//
-constexpr float PLAN_ELOIGNE		= 600;									//
+constexpr float PLAN_ELOIGNE		= 600.0;								//
 constexpr float PLAN_ELOIGNE_FREE	= 2000.0;								//
-constexpr float RATIO_WIDTH			= 20.0f;								//
-constexpr float RATIO_HEIGHT		= 20.0f;								//
+constexpr float RATIO_WIDTH			= 5.0f;									//
+constexpr float RATIO_HEIGHT		= 5.0f;									//
 constexpr float SPEED				= 140.25f;								//
 																			//
 constexpr float SENSIBILITY_X		= 0.0001f;								//	
@@ -101,7 +101,7 @@ constexpr float			X_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Y_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Z_BOX_TRIGGER		= 1.0f;							//
 																			// 
-// ================================= STORM ================================ //
+// ================================ STORM ================================= //
 																			//
 constexpr float			SIZE_X_STORM = RADIUS_PLANET + 100.0f;				//
 constexpr float			SIZE_Y_STORM = 0.1f;								//
@@ -131,6 +131,11 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 								0.0f),										//
 								INIT_ROT_VEHICLE);							//
 																			//
+// ================================= VACHE ================================	//  
+																			//
+constexpr float			FORCE_VACHE			= 80000.0f;						//
+constexpr float			DENSITY_VACHE		= 10.0f;						//
+																			// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
@@ -170,18 +175,18 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 																			//
 // =============================== LUMIERE ================================ //
 																			//		
-constexpr XMVECTOR INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
+constexpr XMVECTOR	INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
-constexpr XMVECTOR INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
-constexpr XMVECTOR INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };				//
-constexpr XMVECTOR INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR	INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
-constexpr XMVECTOR INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
+constexpr XMVECTOR	INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
 																			//		
-constexpr XMVECTOR INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };				//
-constexpr XMVECTOR INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };				//
-constexpr XMVECTOR INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
-constexpr float HALF_SIZE = 75.0f;											//
+constexpr float		HALF_SIZE = 100.0f;										//
 																			//
 // ========================================================================	// 

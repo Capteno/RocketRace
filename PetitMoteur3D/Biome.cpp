@@ -20,25 +20,27 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	//InitMountainsBiomeWarm();
+	InitMountainsBiomeWarm();
 	//InitLavaBiomeWarm();
 	//InitWaterZonesBiomeWarm();
 
 	//InitInclinesBiomeWarm();
-	//InitTreesBiomeWarm();
-	//InitBarriersBiomeWarm();
-	//InitHaybalesBiomeWarm();
+	InitHousesBiomeWarm();
+
+	InitTreesBiomeWarm();
+	InitBarriersBiomeWarm();
+	InitHaybalesBiomeWarm();
 
 	InitBoostsBiomeWarm();
-
 	InitCowsBiomeWarm();
 }
 
 void Biome::InitBiomeCold() {
 	InitTriggBiomeColdToWarm();
-	InitMountainsBiomeCold();
+	//InitMountainsBiomeCold();
 
-	InitTreesBiomeCold();
+	InitHousesBiomeCold();
+	//InitTreesBiomeCold();
 
 	//// ========================= Sapin Froid
 	//PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
@@ -161,13 +163,20 @@ void Biome::InitTreesBiomeCold() {
 		float rotX, rotY, rotZ;
 
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			int nbRandom = std::rand() % 2;
+			int nbRandom = std::rand() % 3;
 			ChargeurOBJ chargeur;
-			chargeur = (nbRandom == 0
-				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin()
-				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbresSansFeuilles()); // Génération aléatoire pour le choix de l'obj de l'arbre
+			if (nbRandom == 0) { // Génération aléatoire pour le choix de l'obj de l'arbre
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin();
+			}
+			else if (nbRandom == 1) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSansFeuilles();
+			}
+			else {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSpruce();
+			}
 
-			CreateCollidersPhysXBlender(
+
+			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
@@ -209,7 +218,7 @@ void Biome::InitTreesBiomeWarm() {
 				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre1()
 				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre2()); // Génération aléatoire pour le choix de l'obj de l'arbre
 
-			CreateCollidersPhysXBlender(
+			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
@@ -227,10 +236,9 @@ void Biome::InitTreesBiomeWarm() {
 	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
 
 	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-	logFile << "Temps init arbres : " << duration << " ms\n";
+	logFile << "Temps init arbres chaud : " << duration << " ms\n";
 	logFile.close();
 }
-
 
 // ====================================================================== BALLOTS ==================================================================== //
 
@@ -248,7 +256,7 @@ void Biome::InitHaybalesBiomeWarm() {
 		float rotX, rotY, rotZ, rotW;
 
 		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-			CreateCollidersPhysXBlender(
+			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot(),
 				PxVec3(1.5f, 2.0f, 4.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
@@ -280,7 +288,7 @@ void Biome::InitBarriersBiomeWarm() {
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ;
 		if (lineStream >> rotX >> rotY ) {
-			CreateCollidersPhysXBlender(
+			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
 				PxVec3(0.5f, 4.0f, 10.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
@@ -293,6 +301,90 @@ void Biome::InitBarriersBiomeWarm() {
 		}
 	}
 	file.close();
+}
+
+// ======================================================================== MAISONS ===================================================================== //
+
+void Biome::InitHousesBiomeCold() {
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeFroid\\BiomeFroid_House.txt");
+
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			int nbRandom = std::rand() % 3;
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
+
+			CreateCollidersPhysXBlenderWithQuat(
+				chargeur,
+				PxVec3(1.1f, 4.0f, 1.1f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				0.5f,
+				-2.0f,
+				STypeObject::eHardObject,
+				false,
+				true
+			);
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("logHouseCold.txt", std::ios::app);
+	logFile << "Temps init cold houses : " << duration << " ms\n";
+	logFile.close();
+}
+
+void Biome::InitHousesBiomeWarm() {
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\Biomechaud_Maison.txt");
+
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+			int nbRandom = std::rand() % 3;
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse();
+
+			CreateCollidersPhysXBlenderWithQuat(
+				chargeur,
+				PxVec3(1.1f, 4.0f, 1.1f),
+				PxQuat(rotX, rotY, 0.0f, 1.0f),
+				0.5f,
+				-2.0f,
+				STypeObject::eHardObject,
+				true,
+				true
+			);
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("logHouseCold.txt", std::ios::app);
+	logFile << "Temps init cold houses : " << duration << " ms\n";
+	logFile.close();
 }
 
 // ======================================================================== BOOST ====================================================================== //
@@ -308,9 +400,30 @@ void Biome::InitBoostsBiomeCold() {
 // ====================================================================== ANIMAUX ====================================================================== //
 
 void Biome::InitCowsBiomeWarm() {
-	Vache* pVache = new Vache(PxTransform(43.0f, 600.0f, 23.0f), true);
-	animals.push_back(pVache);
-	//pVache->GetRigidDynamic()->userData = static_cast<void*>(pVache);
+	auto start = std::chrono::high_resolution_clock::now();
+
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+			CreateCow(PxQuat(rotX, rotY, 0.0f, 1.0f));
+		}
+	}
+	file.close();
+
+	auto end = std::chrono::high_resolution_clock::now(); // Fin de la mesure
+	auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start).count();
+
+	std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
+	logFile << "Temps init arbres chaud : " << duration << " ms\n";
+	logFile.close();
 }
 
 // ==================================================================================================================================================== //
@@ -330,17 +443,9 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileN
 	}
 }
 
-void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
+void Biome::CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
-	// Manipulation à cause des différents repère entre Blender et PhysX
-	quat.x = -quat.x;
-	const float yQuatSave = -quat.y;
-	quat.y = quat.z;
-	quat.z = yQuatSave;
-
-	PxVec3 centerToPosOBJ = quat.getNormalized().rotate(UP_PHYSX);
-	centerToPosOBJ.x = -centerToPosOBJ.x;
-
+	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
@@ -352,6 +457,10 @@ void Biome::CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQu
 		transform.q = randomRotation * transform.q;
 	}
 
+	CreateCollidersPhysXBlenderWithTransform(chargeur, transform, size, restitution, typeObject, isInBiomeA);
+}
+
+void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
 	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pPhysX) {
 		PxShape* pShapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
@@ -386,6 +495,16 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
 		visTriggers.push_back(pBoost);
 	}
+}
+
+void Biome::CreateCow(PxQuat quat) {
+
+	const PxVec3 centerToPosCow = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET - 2.0f);
+	const PxQuat rotationCow = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosCow);
+
+	Vache* pVache = new Vache(PxTransform(positionCow, rotationCow), true);
+	animals.push_back(pVache);
 }
 
 // ==================================================================================================================================================== //

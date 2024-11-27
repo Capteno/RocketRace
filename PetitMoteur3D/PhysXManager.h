@@ -66,8 +66,9 @@ public:
 
     bool isActorInAreaVehicule(PxRigidActor* actor);
     PxQuat GetQuaternionWithPos(PxVec3 centerToPosOBJ);
+    PxVec3 GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender);
 
-    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject);
+    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, STypeObject::Enum typeObject);
     PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject);
 
     PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
