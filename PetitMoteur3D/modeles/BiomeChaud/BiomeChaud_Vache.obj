@@ -1,7 +1,7 @@
 # Blender 4.3.0
 # www.blender.org
 mtllib BiomeChaud_Vache.mtl
-o Low_poly_COW
+o cowOrigin
 v 0.006034 0.001374 -0.006009
 v 0.006225 0.001647 -0.006014
 v 0.006004 0.001101 -0.005820

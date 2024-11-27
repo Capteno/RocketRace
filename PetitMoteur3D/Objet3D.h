@@ -29,6 +29,7 @@ namespace PM3D
 		XMMATRIX matTranslation = XMMatrixIdentity();
 
 		std::unique_ptr <BoundingBox> AABB;
+		std::unique_ptr <BoundingBox> AABBWorld;
 
 		std::unique_ptr<Sommet[]> vertices;
 		int nbSommets=0;
@@ -110,14 +111,16 @@ namespace PM3D
 		virtual void DrawMiniMap() {};
 		virtual void SetTexture(Texture* pTexture) {};
 
-		BoundingBox* GetBoundingBox() { return AABB.get(); }
+		BoundingBox* GetBoundingBox() { return AABBWorld.get(); }
 		void SetBoundingBox(std::unique_ptr<BoundingBox> _AABB) { AABB = std::move(_AABB); }
+		void SetBoundingBoxWorld(std::unique_ptr<BoundingBox> _AABB) { AABBWorld = std::move(_AABB); }
 
 		void InitBoundingBox(unsigned int nbrSommets);
+		void UpdateBoundingBoxWorld();
 
 		void UpdateMatWorld() {
 			matWorld = matScaling * matRotation * matTranslation;
-			InitBoundingBox(nbSommets);
+			UpdateBoundingBoxWorld();
 		}
 
 		void UpdateMatScaling(XMMATRIX newMatScaling) {
