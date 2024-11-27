@@ -10,7 +10,10 @@ private:
 	std::wstring text;
 public:
 	UITexte(std::unique_ptr<AfficheurTexte>, XMFLOAT2, XMFLOAT2, XMINT4, XMINT4, int, std::function<void()>& _f);
+	UITexte(std::unique_ptr<AfficheurTexte>, XMFLOAT2, XMFLOAT2, XMINT4, XMINT4, int);
 	void Update(const std::wstring& str) override;
+	void HoverAnimation() override;
+	void RemoveHoverAnimation() override;
 	~UITexte() {
 		afficheurTexte.reset();
 	}

@@ -7,40 +7,7 @@
 #include "UIImage.h"
 #include "AudioManager.h"
 #include "MiniMapMesh.h"
-
-std::function<void()> f_void = []() {};
-std::function<void()> f_pause = []() {
-	switch (MoteurWindows::GetInstance().GetGameState()) {
-	case GAME:
-		MoteurWindows::GetInstance().SetGameState(PAUSE);
-		Chronometer::GetInstance().Pause();
-		break;
-	case PAUSE:
-		MoteurWindows::GetInstance().SetGameState(GAME);
-		Chronometer::GetInstance().Resume();
-		break;
-	default:
-		break;
-	}
-	};
-std::function<void()> f_restart = []() {
-	CameraManager::GetInstance().ResetToThirdPersonCamera();
-	SpaceManager::GetInstance().RestartGame();
-	MoteurWindows::GetInstance().SetGameState(GAME);
-	AudioManager::GetInstance().OnRetry();
-	};
-std::function<void()> f_quit = []() {
-	MoteurWindows::GetInstance().Quit();
-	};
-std::function<void()> f_fullscreen = []() {
-	MoteurWindows::GetInstance().ChangeFullScreen();
-	};
-std::function<void()> f_play = []() {
-	MoteurWindows::GetInstance().SetGameState(GAME);
-	Chronometer::GetInstance().Start();
-	AudioManager::GetInstance().OnPlay();
-	};
-
+#include "functions.h"
 
 void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
 
@@ -79,6 +46,45 @@ void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _
     uiObjects.insert(std::pair{ id, new UITexte(std::move(pTexte), 
         XMFLOAT2(static_cast<float>(position.x)/width, static_cast<float>(position.y)/height), 
         XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), _brushColor, _backgroundColor, key, _f) });
+}
+
+void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol) {
+
+	auto pTexte = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), size.x, size.y,
+		fonts[fontId].get(), _brushColor, _backgroundColor);
+	switch (alignmentLine)
+	{
+	case TOP:
+		pTexte->AlignTop();
+		break;
+	case BOT:
+		pTexte->AlignBot();
+		break;
+	case CENTERLINE:
+		pTexte->AlignCenterLine();
+		break;
+	default:
+		break;
+	}
+	switch (alignmentCol)
+	{
+	case LEFT:
+		pTexte->AlignLeft();
+		break;
+	case RIGHT:
+		pTexte->AlignRight();
+		break;
+	case CENTERCOL:
+		pTexte->AlignCenterCol();
+		break;
+	default:
+		break;
+	}
+	int key = mesh->AjouterSpriteTexte(pTexte->GetTextureView(), position.x, position.y);
+
+	uiObjects.insert(std::pair{ id, new UITexte(std::move(pTexte),
+		XMFLOAT2(static_cast<float>(position.x) / width, static_cast<float>(position.y) / height),
+		XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), _brushColor, _backgroundColor, key) });
 }
 
 void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f) {
@@ -120,16 +126,16 @@ void UIManager::Init() {
 	UpdateUIText("miniMap", std::wstring(L"."));*/
 	AddUIImage("miniMap", XMINT2(width / 6-10, height / 6+10), XMINT2(20, 20), "Textures/upArrow.dds", f_void);
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
-		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
+		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT, f_void);
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
 	UpdateUIText("pauseButton", std::wstring(L"||"));
 	AddUIText("backgroundPause", XMINT2(0, height), XMINT2(width, height),
-		XMINT4(0, 255, 255, 255), XMINT4(64, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
+		XMINT4(0, 255, 255, 255), XMINT4(64, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	AddUIText("pauseMenu", XMINT2(width / 2 - 75, height / 2-100), XMINT2(150, 50),
-		XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
+		XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("pauseMenu", std::wstring(L"Pause"));
 	AddUIText("resumeButton", XMINT2(width / 2 - 175, height / 2 + 50), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
@@ -153,7 +159,7 @@ void UIManager::Init() {
 		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY AGAIN"));
 	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
+		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUI();
 
 	// Création de la minimap
@@ -166,6 +172,7 @@ void UIManager::Init() {
 }
 
 void UIManager::HandleInputs() {
+	UIManager::GetInstance().DetectHoverOnButton(InputManager::GetInstance()->mouseX, InputManager::GetInstance()->mouseY);
 
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_ESCAPE)) {
 		f_pause();
@@ -175,7 +182,7 @@ void UIManager::HandleInputs() {
 	}
 	if (InputManager::GetInstance()->is_leftbutton_released()) {
 		auto& etatSouris = InputManager::GetInstance()->AncienEtatSouris();
-		UIManager::GetInstance().DetectClickOnButton(InputManager::GetInstance()->mouseX, InputManager::GetInstance()->mouseY, 0);
+		UIManager::GetInstance().DetectClickOnButton(InputManager::GetInstance()->mouseX, InputManager::GetInstance()->mouseY);
 	}	// Est-il temps de rendre l’image ?
 }
 
@@ -232,12 +239,27 @@ void UIManager::UpdateUI() {
 	
 }
 
-void UIManager::DetectClickOnButton(long x, long y, long z) {
+void UIManager::DetectClickOnButton(long x, long y) {
 	auto w = width;
 	auto h = height;
 	for (auto& pair : uiObjects) {
 		if (pair.second->IsPressed(static_cast<float>(x) / w, static_cast<float>(y) / h))
 			pair.second->f();
+	}
+}
+void UIManager::DetectHoverOnButton(long x, long y) {
+	auto w = width;
+	auto h = height;
+	for (auto& pair : uiObjects) {
+		if (pair.second->IsPressed(static_cast<float>(x) / w, static_cast<float>(y) / h)) {
+			if (!pair.second->IsHovered() && pair.second->IsButton())
+				pair.second->HoverAnimation();
+
+		}
+		else if (pair.second->IsHovered() && pair.second->IsButton()) {
+			pair.second->RemoveHoverAnimation();
+
+		}
 	}
 }
 
