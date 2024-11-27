@@ -133,6 +133,12 @@
     <Filter Include="Fichiers d%27en-tête\Audio">
       <UniqueIdentifier>{0cb76959-acd8-4bf2-bcde-2f39ef6faed5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Light">
+      <UniqueIdentifier>{92368d5d-f09c-493e-82b6-24e19f3a8531}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Light">
+      <UniqueIdentifier>{29bc223c-234b-4938-a27e-61d39fc214c1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -312,9 +318,6 @@
     <ClCompile Include="Box.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="LightManager.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="ChargeurOBJManager.cpp">
       <Filter>Fichiers sources\Ressource</Filter>
     </ClCompile>
@@ -332,6 +335,11 @@
     </ClCompile>
     <ClCompile Include="MiniMapMesh.cpp">
       <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Light.cpp">
+      <Filter>Fichiers sources\Light</Filter>
+    </ClCompile>
+    <ClCompile Include="LightManager.cpp">
+      <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -542,9 +550,6 @@
     <ClInclude Include="Box.h">
       <Filter>Fichiers d%27en-tête\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="LightManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="ChargeurOBJManager.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
@@ -568,6 +573,11 @@
     </ClInclude>
     <ClInclude Include="functions.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Light.h">
+      <Filter>Fichiers d%27en-tête\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="LightManager.h">
+      <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

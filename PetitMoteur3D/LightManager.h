@@ -1,8 +1,13 @@
 #pragma once
 
 #include "VehicleManager.h"
+#include "CameraManager.h"
 #include "TypeLight.h"
 #include "Constantes.h"
+#include "Util.h"
+#include "PxPhysicsAPI.h"
+#include "Light.h"
+
 
 class LightManager
 {
@@ -13,13 +18,12 @@ private:
 	LightManager(const LightManager&) = delete;
 	LightManager& operator=(const LightManager&) = delete;
 
-	std::vector<XMFLOAT4> SunPlanes;
-	std::vector<XMFLOAT4> MoonPlanes;
-
-	XMMATRIX matSunViewProj;
-	XMMATRIX matMoonViewProj;
-
 	STypeLight::Enum currentLight = STypeLight::SUN;
+
+	Light sun = Light();
+	Light moon = Light();
+
+	bool seeShadowMap = false;
 
 public:
 	static LightManager& GetInstance() {
@@ -28,49 +32,26 @@ public:
 	}
 
 	void Init() {
-		Update();
+		sun.Init(XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f));
+		moon.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
 	}
 
 	void Update() {
-		PxRigidBody* vehicule = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic();
 
-		float xPovVeh = -vehicule->getGlobalPose().p.x;
-		float zPovVeh = vehicule->getGlobalPose().p.z;
-		UpdateMoon(xPovVeh, zPovVeh);
-		UpdateSun(xPovVeh, zPovVeh);
-		
-	}
+		XMVECTOR cameraPos;
+		XMVECTOR cameraDir;
 
-	void UpdateSun(float xPovVeh, float zPovVeh) {
-		
-		XMVECTOR posLight = XMVectorSet(xPovVeh, 750.0f, zPovVeh, 1.0f);
-		XMVECTOR dirLight = XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f);
-		XMVECTOR upLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
+		if (seeShadowMap) {
+			cameraPos = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetPosition();
+			cameraDir = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetDirection();
+		}
+		else {
+			cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
+			cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
+		}
 
-		XMMATRIX matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-		float halfHeight = 75;
-		float halfWidth = 75;
-		XMMATRIX matProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, 750.0f);
-
-		matSunViewProj = matView * matProj;
-
-		ExtractFrustumPlanes(matSunViewProj, STypeLight::SUN);
-	}
-
-	void UpdateMoon(float xPovVeh, float zPovVeh) {
-
-		XMVECTOR posLight = XMVectorSet(xPovVeh, -750.0f, zPovVeh, 1.0f);
-		XMVECTOR dirLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
-		XMVECTOR upLight = XMVectorSet(0.0f, 0.0f, -1.0f, 0.0f);
-
-		XMMATRIX matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-		float halfHeight = 75;
-		float halfWidth = 75;
-		XMMATRIX matProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, 750.0f);
-
-		matMoonViewProj = matView * matProj;
-
-		ExtractFrustumPlanes(matMoonViewProj, STypeLight::MOON);
+		sun.Update(cameraPos, cameraDir);
+		moon.Update(cameraPos, cameraDir);
 	}
 
 	void SwitchLight() {
@@ -82,20 +63,26 @@ public:
 		}
 	}
 
-	XMMATRIX GetMatLightViewProj() { return currentLight == STypeLight::SUN ? matSunViewProj : matMoonViewProj; }
+	void SetSeeShadowMap(bool see) { seeShadowMap = see; }
+	bool GetSeeShadowMap() { return seeShadowMap; }
 
-	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { return lType == STypeLight::SUN ? matSunViewProj : matMoonViewProj; }
+	XMMATRIX GetMatLightViewProj() { return GetMatLightViewProj(currentLight); }
+
+	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { return lType == STypeLight::SUN ? sun.GetMatViewProj() : moon.GetMatViewProj(); }
 
 	STypeLight::Enum GetCurrentLight() { return currentLight; }
 
 	bool IsObjectInFrustrum(BoundingBox* boundingBox) {
+		std::vector<XMFLOAT4> Planes = (currentLight == STypeLight::SUN) ? sun.GetPlanes() : moon.GetPlanes();
+
+
 		if (boundingBox == nullptr) {
 			return true;
 		}
 		for (int i = 0; i < 6; i++)
 		{
 			// Check each plane of the frustum
-			const XMFLOAT4& plane = (currentLight == STypeLight::SUN) ? SunPlanes[i] : MoonPlanes[i];
+			const XMFLOAT4& plane = Planes[i];
 
 			// Find the positive and negative vertex
 			XMFLOAT3 positive, negative;
@@ -114,60 +101,4 @@ public:
 		}
 		return true;
 	}
-
-	void ExtractFrustumPlanes(XMMATRIX viewProjMatrix, STypeLight::Enum lType) {
-		std::vector<XMFLOAT4> planes = std::vector<XMFLOAT4>();
-
-		// Left Frustum Plane
-		// Add first column of the matrix to the fourth column
-		planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._11,
-			viewProjMatrix._24 + viewProjMatrix._21,
-			viewProjMatrix._34 + viewProjMatrix._31,
-			viewProjMatrix._44 + viewProjMatrix._41));
-
-		// Right Frustum Plane
-		// Subtract first column of matrix from the fourth column
-		planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._11,
-			viewProjMatrix._24 - viewProjMatrix._21,
-			viewProjMatrix._34 - viewProjMatrix._31,
-			viewProjMatrix._44 - viewProjMatrix._41));
-
-		// Top Frustum Plane
-		// Subtract second column of matrix from the fourth column
-		planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._12,
-			viewProjMatrix._24 - viewProjMatrix._22,
-			viewProjMatrix._34 - viewProjMatrix._32,
-			viewProjMatrix._44 - viewProjMatrix._42));
-
-
-		// Bottom Frustum Plane
-		// Add second column of the matrix to the fourth column
-		planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._12,
-			viewProjMatrix._24 + viewProjMatrix._22,
-			viewProjMatrix._34 + viewProjMatrix._32,
-			viewProjMatrix._44 + viewProjMatrix._42));
-
-		// Near Frustum Plane
-		// We could add the third column to the fourth column to get the near plane,
-		// but we don't have to do this because the third column IS the near plane
-		planes.push_back(XMFLOAT4(viewProjMatrix._13,
-			viewProjMatrix._23,
-			viewProjMatrix._33,
-			viewProjMatrix._43));
-
-		// Far Frustum Plane
-		// Subtract third column of matrix from the fourth column
-		planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._13,
-			viewProjMatrix._24 - viewProjMatrix._23,
-			viewProjMatrix._34 - viewProjMatrix._33,
-			viewProjMatrix._44 - viewProjMatrix._43));
-
-		if (lType == STypeLight::SUN) {
-			SunPlanes = planes;
-		}
-		else {
-			MoonPlanes = planes;
-		}
-	}
-
 };

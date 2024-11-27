@@ -98,19 +98,23 @@ PxQuat PhysXManager::GetQuaternionWithPos(PxVec3 centerToPosOBJ) {
 	return rotation;
 }
 
-PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, STypeObject::Enum typeObject) {
-	//PxRigidDynamic* pBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+PxVec3 PhysXManager::GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender) {
+	// Manipulation à cause des différents repère entre Blender et PhysX
+	quatBlender.x = -quatBlender.x;
+	const float yQuatSave = -quatBlender.y;
+	quatBlender.y = quatBlender.z;
+	quatBlender.z = yQuatSave;
+
+	PxVec3 centerToPosOBJ = quatBlender.getNormalized().rotate(UP_PHYSX);
+	centerToPosOBJ.x = -centerToPosOBJ.x;
+
+	return centerToPosOBJ;
+}
+
+PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, STypeObject::Enum typeObject) {
 	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
-	PxRigidDynamic* pBoxRigidDynamic = physx::PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), 10.0f);
+	PxRigidDynamic* pBoxRigidDynamic = physx::PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
 	if (pBoxRigidDynamic) {
-		//PxShape* pShapeBoxRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(boxGeometry, *PhysXManager::GetInstance().GetMaterial());
-		//if (pShapeBoxRigidDynamic) {
-		//	PxFilterData boxRigidDynamicFilterData;
-		//	boxRigidDynamicFilterData.word0 = typeObject;
-		//	pShapeBoxRigidDynamic->setSimulationFilterData(boxRigidDynamicFilterData);
-		//	pBoxRigidDynamic->attachShape(*pShapeBoxRigidDynamic);
-		//	pShapeBoxRigidDynamic->release();
-		//}
 		PxShape* pShape;
 		pBoxRigidDynamic->getShapes(&pShape, 1);
 		pShape->setSimulationFilterData(PxFilterData(STypeObject::eVache, 0, 0, 0));
@@ -183,7 +187,7 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
 
 	// Define the path to the cached cooked mesh file
-	std::string savePath = filePath + fileName + ".bin";
+	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxTriangleMesh* triangleMesh = nullptr;
 
@@ -226,7 +230,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 
 PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isTrigger, STypeObject::Enum typeObject) {
 	// Define the path to the cached cooked mesh file
-	std::string savePath = filePath + fileName + ".bin";
+	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxTriangleMesh* triangleMesh = nullptr;
 
@@ -352,7 +356,7 @@ PxTriangleMesh* PhysXManager::LoadCookedMesh(std::string& savePath) {
 
 PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
 		// Define the path to the cached cooked mesh file
-	std::string savePath = filePath + fileName + ".bin";
+	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxConvexMesh* convexMesh = nullptr;
 

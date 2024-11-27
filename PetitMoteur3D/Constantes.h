@@ -33,7 +33,7 @@ constexpr float Z_PHYSX_CAMERA		= 0.5f;									//
 // =============================== FREE CAM =============================== //
 																			//
 constexpr float INIT_POS_X_FREE		= 0.0f;									//
-constexpr float INIT_POS_Y_FREE		= -750.0f;								//
+constexpr float INIT_POS_Y_FREE		= 750.0f;								//
 constexpr float INIT_POS_Z_FREE		= 0.0f;									//
 constexpr float INIT_POS_W_FREE		= 1.0f;									//
 																			//
@@ -102,7 +102,7 @@ constexpr float			X_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Y_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Z_BOX_TRIGGER		= 1.0f;							//
 																			// 
-// ================================= STORM ================================ //
+// ================================ STORM ================================= //
 																			//
 constexpr float			SIZE_X_STORM = RADIUS_PLANET + 100.0f;				//
 constexpr float			SIZE_Y_STORM = 0.1f;								//
@@ -132,6 +132,11 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 								0.0f),										//
 								INIT_ROT_VEHICLE);							//
 																			//
+// ================================= VACHE ================================	//  
+																			//
+constexpr float			FORCE_VACHE			= 80000.0f;						//
+constexpr float			DENSITY_VACHE		= 10.0f;						//
+																			// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
@@ -171,16 +176,23 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 																			//
 // =============================== LUMIERE ================================ //
 																			//		
-constexpr XMVECTOR INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
+constexpr XMVECTOR	INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
-constexpr XMVECTOR INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
-constexpr XMVECTOR INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };				//
-constexpr XMVECTOR INIT_SUN_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR	INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_SUN_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 																			//
-constexpr XMVECTOR INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
+constexpr XMVECTOR	INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
 																			//		
-constexpr XMVECTOR INIT_MOON_AMBIENT{ 0.2f, 0.2f, 0.2f, 1.0f };				//
-constexpr XMVECTOR INIT_MOON_DIFFUSE{ 0.4f, 0.4f, 1.0f, 1.0f };				//
-constexpr XMVECTOR INIT_MOON_SPECULAR{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_DIFFUSE	{ 0.4f, 0.4f, 1.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+																			//
+constexpr float		LIGHT_FRUSTUM_HEIGHT	= 750.0f;						//
+constexpr float		LIGHT_NEAR_PLANE		= 0.1f;							//
+constexpr float		LIGHT_FAR_PLANE			= 750.0f;						//
+																			//
+constexpr float		LIGHT_HALF_SIZE			= 100.0f;						//
+constexpr float		LIGHT_MAX_ADD_HALF_SIZE	= 200.0f;						//
 																			//
 // ========================================================================	// 

@@ -1,4 +1,8 @@
 #pragma once
+#include <DirectXMath.h>
+
+using namespace DirectX;
+
 // Essayer en envoyant le code d'erreur comme résultat 
 // Il ne faut pas oublier de "rattraper" le code... 
 template <class Type>
@@ -36,5 +40,31 @@ inline void DXRelacher(Type& UnPointeur)
 	{
 		UnPointeur->Release();
 		UnPointeur = nullptr;
+	}
+}
+
+
+inline void GetFrustumCorners(XMMATRIX matViewProj, XMVECTOR* outCorners)
+{
+	// Inverser la matrice de vue-projection
+	XMMATRIX matInv = XMMatrixInverse(nullptr, matViewProj);
+
+	// Définir les coins du frustum dans les coordonnées NDC (espace homogène)
+	XMVECTOR frustumCorners[8] = {
+		// Near plane (z = -1) and far plane (z = 1)
+		XMVectorSet(-1.0f, -1.0f, 0.0f, 1.0f), // Near bottom-left
+		XMVectorSet(1.0f, -1.0f, 0.0f, 1.0f), // Near bottom-right
+		XMVectorSet(1.0f,  1.0f, 0.0f, 1.0f), // Near top-right
+		XMVectorSet(-1.0f,  1.0f, 0.0f, 1.0f), // Near top-left
+		XMVectorSet(-1.0f, -1.0f,  1.0f, 1.0f), // Far bottom-left
+		XMVectorSet(1.0f, -1.0f,  1.0f, 1.0f), // Far bottom-right
+		XMVectorSet(1.0f,  1.0f,  1.0f, 1.0f), // Far top-right
+		XMVectorSet(-1.0f,  1.0f,  1.0f, 1.0f)  // Far top-left
+	};
+
+	// Transformer les coins du frustum en coordonnées monde
+	for (int i = 0; i < 8; ++i) {
+		outCorners[i] = XMVector4Transform(frustumCorners[i], matInv);
+		outCorners[i] /= outCorners[i].vector4_f32[3];
 	}
 }

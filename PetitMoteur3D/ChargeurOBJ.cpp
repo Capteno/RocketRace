@@ -59,6 +59,15 @@ namespace PM3D
 
 	void ChargeurOBJ::Chargement(const ParametresChargement& param)
 	{
+		// On suppose que tout est au même endroit 
+		cheminModele = param.NomChemin;
+		std::string binFilePath = cheminModele + param.NomFichier + "_Mesh.bin";
+
+		if (LoadFromBinary(binFilePath)) {
+			//Successfully loaded from binary
+			return;
+		}
+
 		// Les indices de OBJ commencent à 1
 		Position.emplace_back(0.0f, 0.0f, 0.0f);
 		CoordTex.emplace_back(0.0f, 0.0f);
@@ -71,8 +80,7 @@ namespace PM3D
 		bInverserCulling = param.bInverserCulling;
 		bMainGauche = param.bMainGauche;
 
-		// On suppose que tout est au même endroit 
-		cheminModele = param.NomChemin;
+
 
 		LireFichier(cheminModele + param.NomFichier);
 
@@ -80,6 +88,7 @@ namespace PM3D
 		{
 			LireFichierMateriel();
 		}
+		SaveToBinary(binFilePath);
 	}
 
 	void ChargeurOBJ::GetMaterial(
@@ -160,7 +169,7 @@ namespace PM3D
 		if (!fichier.is_open())
 		{
 			std::string error = strerror(errno); // Récupère le message d'erreur
-			std::cerr << "Raison : " << strerror(errno) << std::endl;  // Affiche la raison spécifique
+			std::cerr << "Raison : fichier material a un prob" << OBJMaterialLib << strerror(errno) << std::endl;  // Affiche la raison spécifique
 
 			return false;
 		}
@@ -567,5 +576,197 @@ namespace PM3D
 
 		return index;
 	}
+
+	// Serialize and save to binary
+	void ChargeurOBJ::SaveToBinary(const std::string& binFilePath) const {
+		std::ofstream outFile(binFilePath, std::ios::binary);
+		if (!outFile) {
+			throw std::runtime_error("Failed to open file for writing: " + binFilePath);
+		}
+
+		// Serialize positions
+		size_t positionCount = Position.size();
+		outFile.write(reinterpret_cast<const char*>(&positionCount), sizeof(positionCount));
+		outFile.write(reinterpret_cast<const char*>(Position.data()), positionCount * sizeof(XMFLOAT3));
+
+		// Serialize texture coordinates
+		size_t coordTexCount = CoordTex.size();
+		outFile.write(reinterpret_cast<const char*>(&coordTexCount), sizeof(coordTexCount));
+		outFile.write(reinterpret_cast<const char*>(CoordTex.data()), coordTexCount * sizeof(XMFLOAT2));
+
+		// Serialize normals
+		size_t normaleCount = Normale.size();
+		outFile.write(reinterpret_cast<const char*>(&normaleCount), sizeof(normaleCount));
+		outFile.write(reinterpret_cast<const char*>(Normale.data()), normaleCount * sizeof(XMFLOAT3));
+
+		// Serialize vertex info
+		size_t vertexInfoCount = tabVertexInfo.size();
+		outFile.write(reinterpret_cast<const char*>(&vertexInfoCount), sizeof(vertexInfoCount));
+		outFile.write(reinterpret_cast<const char*>(tabVertexInfo.data()), vertexInfoCount * sizeof(OBJVertexInfo));
+
+		// Serialize indices
+		size_t indexCount = tabIndex.size();
+		outFile.write(reinterpret_cast<const char*>(&indexCount), sizeof(indexCount));
+		outFile.write(reinterpret_cast<const char*>(tabIndex.data()), indexCount * sizeof(int));
+
+		// Serialize subindices
+		size_t subsetIndexCount = SubsetIndex.size();
+		outFile.write(reinterpret_cast<const char*>(&subsetIndexCount), sizeof(subsetIndexCount));
+		outFile.write(reinterpret_cast<const char*>(SubsetIndex.data()), subsetIndexCount * sizeof(int));
+
+		// Serialize materials
+		//size_t materialCount = material.size();
+		//outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
+		//outFile.write(reinterpret_cast<const char*>(material.data()), materialCount * sizeof(OBJMaterial));
+		// Materials
+		size_t materialCount = material.size();
+		outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
+		for (const auto& mat : material) {
+			// Write strings
+			size_t textureNameLength = mat.NomFichierTexture.size();
+			outFile.write(reinterpret_cast<const char*>(&textureNameLength), sizeof(textureNameLength));
+			outFile.write(mat.NomFichierTexture.data(), textureNameLength);
+
+			size_t materialNameLength = mat.NomMateriau.size();
+			outFile.write(reinterpret_cast<const char*>(&materialNameLength), sizeof(materialNameLength));
+			outFile.write(mat.NomMateriau.data(), materialNameLength);
+
+			// Write other properties
+			outFile.write(reinterpret_cast<const char*>(&mat.Ambient), sizeof(mat.Ambient));
+			outFile.write(reinterpret_cast<const char*>(&mat.Diffuse), sizeof(mat.Diffuse));
+			outFile.write(reinterpret_cast<const char*>(&mat.Specular), sizeof(mat.Specular));
+			outFile.write(reinterpret_cast<const char*>(&mat.Puissance), sizeof(mat.Puissance));
+			outFile.write(reinterpret_cast<const char*>(&mat.Transparent), sizeof(mat.Transparent));
+		}
+
+		// Serialize NombreMateriaux
+		outFile.write(reinterpret_cast<const char*>(&NombreMateriaux), sizeof(NombreMateriaux));
+
+		// Serialize other relevant fields
+		outFile.write(reinterpret_cast<const char*>(&NombreSubset), sizeof(NombreSubset));
+
+		// Material Library String
+			size_t materialLibLength = OBJMaterialLib.size();
+		outFile.write(reinterpret_cast<const char*>(&materialLibLength), sizeof(materialLibLength));
+		outFile.write(OBJMaterialLib.data(), materialLibLength);
+
+		// Material Names Vector
+		size_t materialNameCount = materialName.size();
+		outFile.write(reinterpret_cast<const char*>(&materialNameCount), sizeof(materialNameCount));
+		for (const auto& name : materialName) {
+			size_t nameLength = name.size();
+			outFile.write(reinterpret_cast<const char*>(&nameLength), sizeof(nameLength));
+			outFile.write(name.data(), nameLength);
+		}
+	}
+
+	// Deserialize and load from binary
+	bool ChargeurOBJ::LoadFromBinary(const std::string& binFilePath) {
+		std::ifstream inFile(binFilePath, std::ios::binary);
+		if (!inFile) {
+			return false;  // Binary file doesn't exist
+		}
+
+		// Deserialize positions
+		size_t positionCount;
+		inFile.read(reinterpret_cast<char*>(&positionCount), sizeof(positionCount));
+		Position.resize(positionCount);
+		inFile.read(reinterpret_cast<char*>(Position.data()), positionCount * sizeof(XMFLOAT3));
+
+		// Deserialize texture coordinates
+		size_t coordTexCount;
+		inFile.read(reinterpret_cast<char*>(&coordTexCount), sizeof(coordTexCount));
+		CoordTex.resize(coordTexCount);
+		inFile.read(reinterpret_cast<char*>(CoordTex.data()), coordTexCount * sizeof(XMFLOAT2));
+
+		// Deserialize normals
+		size_t normaleCount;
+		inFile.read(reinterpret_cast<char*>(&normaleCount), sizeof(normaleCount));
+		Normale.resize(normaleCount);
+		inFile.read(reinterpret_cast<char*>(Normale.data()), normaleCount * sizeof(XMFLOAT3));
+
+		// Deserialize vertex info
+		size_t vertexInfoCount;
+		inFile.read(reinterpret_cast<char*>(&vertexInfoCount), sizeof(vertexInfoCount));
+		tabVertexInfo.resize(vertexInfoCount);
+		inFile.read(reinterpret_cast<char*>(tabVertexInfo.data()), vertexInfoCount * sizeof(OBJVertexInfo));
+
+		// Deserialize indices
+		size_t indexCount;
+		inFile.read(reinterpret_cast<char*>(&indexCount), sizeof(indexCount));
+		tabIndex.resize(indexCount);
+		inFile.read(reinterpret_cast<char*>(tabIndex.data()), indexCount * sizeof(int));
+
+		// Deserialize subsetIndices
+		size_t subsetIndexCount;
+		inFile.read(reinterpret_cast<char*>(&subsetIndexCount), sizeof(subsetIndexCount));
+		SubsetIndex.resize(subsetIndexCount);
+		inFile.read(reinterpret_cast<char*>(SubsetIndex.data()), subsetIndexCount * sizeof(int));
+
+		//// Deserialize materials
+		//size_t materialCount;
+		//inFile.read(reinterpret_cast<char*>(&materialCount), sizeof(materialCount));
+		//material.resize(materialCount);
+		//inFile.read(reinterpret_cast<char*>(material.data()), materialCount * sizeof(OBJMaterial));
+		// Materials
+		size_t materialCount;
+		inFile.read(reinterpret_cast<char*>(&materialCount), sizeof(materialCount));
+		if (materialCount > 1'000) {
+			throw std::runtime_error("Unrealistic material count in binary file.");
+		}
+		material.resize(materialCount);
+
+		for (auto& mat : material) {
+			// Read strings
+			size_t textureNameLength;
+			inFile.read(reinterpret_cast<char*>(&textureNameLength), sizeof(textureNameLength));
+			if (textureNameLength > 1'000) {
+				throw std::runtime_error("Unrealistic texture name length in binary file.");
+			}
+			mat.NomFichierTexture.resize(textureNameLength);
+			inFile.read(mat.NomFichierTexture.data(), textureNameLength);
+
+			size_t materialNameLength;
+			inFile.read(reinterpret_cast<char*>(&materialNameLength), sizeof(materialNameLength));
+			if (materialNameLength > 1'000) {
+				throw std::runtime_error("Unrealistic material name length in binary file.");
+			}
+			mat.NomMateriau.resize(materialNameLength);
+			inFile.read(mat.NomMateriau.data(), materialNameLength);
+
+			// Read other properties
+			inFile.read(reinterpret_cast<char*>(&mat.Ambient), sizeof(mat.Ambient));
+			inFile.read(reinterpret_cast<char*>(&mat.Diffuse), sizeof(mat.Diffuse));
+			inFile.read(reinterpret_cast<char*>(&mat.Specular), sizeof(mat.Specular));
+			inFile.read(reinterpret_cast<char*>(&mat.Puissance), sizeof(mat.Puissance));
+			inFile.read(reinterpret_cast<char*>(&mat.Transparent), sizeof(mat.Transparent));
+		}
+
+		// NombreMateriaux
+		inFile.read(reinterpret_cast<char*>(&NombreMateriaux), sizeof(NombreMateriaux));
+
+		// Deserialize other relevant fields
+		inFile.read(reinterpret_cast<char*>(&NombreSubset), sizeof(NombreSubset));
+
+		// Material Library String
+		size_t materialLibLength;
+		inFile.read(reinterpret_cast<char*>(&materialLibLength), sizeof(materialLibLength));
+		OBJMaterialLib.resize(materialLibLength);
+		inFile.read(OBJMaterialLib.data(), materialLibLength);
+
+		// Material Names Vector
+		size_t materialNameCount;
+		inFile.read(reinterpret_cast<char*>(&materialNameCount), sizeof(materialNameCount));
+		materialName.resize(materialNameCount);
+		for (auto& name : materialName) {
+			size_t nameLength;
+			inFile.read(reinterpret_cast<char*>(&nameLength), sizeof(nameLength));
+			name.resize(nameLength);
+			inFile.read(name.data(), nameLength);
+		}
+
+		return true;
+	}
+
 
 } // // namespace PM3D

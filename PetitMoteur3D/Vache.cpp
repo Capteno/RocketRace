@@ -10,18 +10,20 @@
 #include "GameObject/TypeObject.h"
 #include "Constantes.h"
 
+#include "Box.h"
+
 #include <cmath>
 
 Vache::Vache(PxTransform transform, bool isInBiomeA) {
 
 	// === Chargement du mesh === //
-	std::unique_ptr<ObjetMesh> pVacheMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot());
+	std::unique_ptr<ObjetMesh> pVacheMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmCow());
+	//std::unique_ptr<Box> pVacheMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
 	pVacheMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
 	mesh = std::move(pVacheMesh);
 
 	// === Création de la hitbox === //
-	transform.q = PhysXManager::GetInstance().GetQuaternionWithPos(transform.p);
-	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(2.0f,2.0f,2.0f), STypeObject::eVache);
+	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(2.0f,2.0f,2.0f), DENSITY_VACHE, STypeObject::eVache);
 
 	if (rigidDynamic) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
@@ -38,7 +40,8 @@ void Vache::Update() {
 	// ============== Hurté par la voiture ================ //
 	if (isHit) {
 		PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
-		rigidDynamic->addForce(forward * 20000, PxForceMode::eIMPULSE, true);
+		float speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
+		rigidDynamic->addForce(forward * FORCE_VACHE, PxForceMode::eIMPULSE, true); 
 		isHit = false;
 	}
 

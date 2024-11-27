@@ -41,6 +41,8 @@ public:
     void InitTreesBiomeWarm();
     void InitTreesBiomeCold();
 
+    void InitHerbeBiomeWarm();
+
     void InitHaybalesBiomeWarm();
     void InitInclinesBiomeWarm();
     void InitBarriersBiomeWarm();
@@ -48,19 +50,23 @@ public:
     void InitBoostsBiomeWarm();
     void InitBoostsBiomeCold();
 
+    void InitHousesBiomeWarm();
+    void InitHousesBiomeCold();
+
     void InitCowsBiomeWarm();
 
     //void CreateInvTriggerPhysXBlender();
     //void CreateVisTriggerPhysXBlender();
 
-    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);                                                // Ici on prends la forme cooké
-    void CreateCollidersPhysXBlender(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom);   // Ici on fait nous mêmes la forme avec une box
+    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);                                                        // Ici on prends la forme cooké
+    void CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom);   // Ici on fait nous mêmes la forme avec une box
+    void CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA);
 
-    void CreateAnimalPhysXBlender();
+    void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);
 
-    //void CreateBackSetBlender();
-
+    void CreateCow(PxQuat quat);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
+    void CreateRandomHerbe();
 
 	void SimulateGravity();
 
