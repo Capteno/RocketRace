@@ -666,22 +666,22 @@ void Biome::Draw() {
 	}
 }
 
-void Biome::DrawShadowMap()
+void Biome::DrawShadowMap(STypeLight::Enum typeLight)
 {
 	for (auto& pCollider : colliders) {
-		pCollider->GetMesh()->DrawShadowMap();
+		pCollider->GetMesh()->DrawShadowMap(typeLight);
 	}
 
 	for (auto& animal : animals) {
-		animal->GetMesh()->DrawShadowMap();
+		animal->GetMesh()->DrawShadowMap(typeLight);
 	}
 
 	for (auto& pBackSet : backSets) {
-		pBackSet->GetMesh()->DrawShadowMap();
+		pBackSet->GetMesh()->DrawShadowMap(typeLight);
 	}
 
 	for (auto& pVisTrigger : visTriggers) {
-		pVisTrigger->GetMesh()->DrawShadowMap();
+		pVisTrigger->GetMesh()->DrawShadowMap(typeLight);
 	}
 }
 

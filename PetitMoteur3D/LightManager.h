@@ -18,8 +18,6 @@ private:
 	LightManager(const LightManager&) = delete;
 	LightManager& operator=(const LightManager&) = delete;
 
-	STypeLight::Enum currentLight = STypeLight::SUN;
-
 	Light sun = Light();
 	Light moon = Light();
 
@@ -54,26 +52,13 @@ public:
 		moon.Update(cameraPos, cameraDir);
 	}
 
-	void SwitchLight() {
-		if (currentLight == STypeLight::SUN) {
-			currentLight = STypeLight::MOON;
-		}
-		else {
-			currentLight = STypeLight::SUN;
-		}
-	}
-
 	void SetSeeShadowMap(bool see) { seeShadowMap = see; }
 	bool GetSeeShadowMap() { return seeShadowMap; }
 
-	XMMATRIX GetMatLightViewProj() { return GetMatLightViewProj(currentLight); }
-
 	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { return lType == STypeLight::SUN ? sun.GetMatViewProj() : moon.GetMatViewProj(); }
 
-	STypeLight::Enum GetCurrentLight() { return currentLight; }
-
-	bool IsObjectInFrustrum(BoundingBox* boundingBox) {
-		std::vector<XMFLOAT4> Planes = (currentLight == STypeLight::SUN) ? sun.GetPlanes() : moon.GetPlanes();
+	bool IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight) {
+		std::vector<XMFLOAT4> Planes = (typeLight == STypeLight::SUN) ? sun.GetPlanes() : moon.GetPlanes();
 
 
 		if (boundingBox == nullptr) {

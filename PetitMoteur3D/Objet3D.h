@@ -107,8 +107,7 @@ namespace PM3D
 		virtual void Anime(float tempsEcoule) {};
 		virtual void InitEffet();
 		virtual void Draw() {};
-		virtual void DrawShadowMap() {};
-		virtual void DrawMiniMap() {};
+		virtual void DrawShadowMap(STypeLight::Enum typeLight) {};
 		virtual void SetTexture(Texture* pTexture) {};
 
 		BoundingBox* GetBoundingBox() { return AABBWorld.get(); }

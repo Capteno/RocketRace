@@ -189,15 +189,11 @@ namespace PM3D
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSMSun;
 		variableTextureSMSun = pEffet->GetVariableByName("ShadowMapSun")->AsShaderResource();
-		variableTextureSMSun->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
-
-		LightManager::GetInstance().SwitchLight();
+		variableTextureSMSun->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV(STypeLight::SUN));
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSMMoon;
 		variableTextureSMMoon = pEffet->GetVariableByName("ShadowMapMoon")->AsShaderResource();
-		variableTextureSMMoon->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV());
-
-		LightManager::GetInstance().SwitchLight();
+		variableTextureSMMoon->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV(STypeLight::MOON));
 
 		if (sp.bTex == 1) {
 			// Activation de la texture 
@@ -220,9 +216,9 @@ namespace PM3D
 		pPasse->Apply(0, pImmediateContext);
 	}
 
-	void Box::DrawShadowMap()
+	void Box::DrawShadowMap(STypeLight::Enum typeLight)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight)) {
 			return;
 		}
 
@@ -247,7 +243,7 @@ namespace PM3D
 		ShadowMapShadersParams sp;
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj();
+		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(typeLight);
 
 		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 

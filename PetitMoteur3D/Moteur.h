@@ -185,11 +185,11 @@ private:
 	bool RenderScene() {
 		BeginRenderShadowMaps();
 
-		SpaceManager::GetInstance().DrawShadowMap(); // On dessine la scène
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
 
 		MidRenderShadowMaps();
 
-		SpaceManager::GetInstance().DrawShadowMap(); // On dessine la scène
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
 
 		EndRenderShadowMaps();
 

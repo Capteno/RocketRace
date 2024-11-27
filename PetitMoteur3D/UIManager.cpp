@@ -246,5 +246,5 @@ void UIManager::UpdateMiniMap() {
 	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 
-	miniMapObject->GetMesh()->DrawMiniMap();
+	miniMapObject->GetMesh()->Draw();
 }

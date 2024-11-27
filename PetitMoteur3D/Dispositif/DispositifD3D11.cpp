@@ -5,6 +5,7 @@
 #include "../CameraManager.h"
 #include "../LightManager.h"
 #include "../Util.h" 
+
 namespace PM3D
 {
 	void DispositifD3D11::InitBlendStates()
@@ -345,7 +346,7 @@ namespace PM3D
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
 	}
 
-	ID3D11Texture2D* DispositifD3D11::GetShadowMap() { return LightManager::GetInstance().GetCurrentLight() == STypeLight::SUN ? pShadowMapSun : pShadowMapMoon; }
-	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV() { return LightManager::GetInstance().GetCurrentLight() == STypeLight::SUN ? pShadowMapDSVSun : pShadowMapDSVMoon; }
-	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapSRV() { return LightManager::GetInstance().GetCurrentLight() == STypeLight::SUN ? pShadowMapSRVSun : pShadowMapSRVMoon; }
+	ID3D11Texture2D* DispositifD3D11::GetShadowMap(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapSun : pShadowMapMoon; }
+	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapDSVSun : pShadowMapDSVMoon; }
+	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapSRV(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapSRVSun : pShadowMapSRVMoon; }
 }

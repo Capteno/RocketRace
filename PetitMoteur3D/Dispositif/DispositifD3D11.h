@@ -1,6 +1,7 @@
 #pragma once 
 #include "Dispositif.h" 
 #include "../util.h"
+#include "../TypeLight.h"
 
 
 namespace PM3D
@@ -51,9 +52,9 @@ namespace PM3D
 		ID3D11DepthStencilView* GetDepthStencilView() { return pDepthStencilView; }
 		ID3D11DepthStencilState* GetDepthStencilState() { return pDepthStencilState; }
 
-		ID3D11Texture2D* GetShadowMap();
-		ID3D11DepthStencilView* GetShadowMapDSV();
-		ID3D11ShaderResourceView* GetShadowMapSRV();
+		ID3D11Texture2D* GetShadowMap(STypeLight::Enum typeLight);
+		ID3D11DepthStencilView* GetShadowMapDSV(STypeLight::Enum typeLight);
+		ID3D11ShaderResourceView* GetShadowMapSRV(STypeLight::Enum typeLight);
 
 
 
