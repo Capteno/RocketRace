@@ -16,6 +16,7 @@ namespace PM3D
 		pDispositif = _pDispositif;
 		// Placer l'objet sur la carte graphique
 		TransfertObjet(chargeur);
+
 		// Initialisation de l'effet
 		InitEffet();
 	}
@@ -119,7 +120,7 @@ namespace PM3D
 					matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 				}
 
-				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matTranslation * matWorld;
+				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matTranslation * matTranslationInit * matWorld;
 				sp.matWorld = XMMatrixTranspose(matWorldTemp);
 				sp.matWorldViewProj = XMMatrixTranspose(matWorldTemp * viewProj);
 				sp.matSunWorldViewProj = XMMatrixTranspose(matWorldTemp * lightSunViewProj);
@@ -215,7 +216,7 @@ namespace PM3D
 					matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 				}
 
-				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matTranslation * matWorld;
+				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matTranslation * matTranslationInit * matWorld;
 				sp.matLightWorldViewProj = XMMatrixTranspose(matWorldTemp * lightViewProj);
 
 				// IMPORTANT pour ajuster les param.

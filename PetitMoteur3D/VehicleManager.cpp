@@ -14,6 +14,7 @@ void VehicleManager::Init() {
 
 	std::unique_ptr<VehicleMesh> pCar = std::make_unique<VehicleMesh>(chargeurCar, MoteurWindows::GetInstance().GetDispositif());
 	pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
+	//pCar->UpdateMatScaling(XMMatrixScaling(1.8f, 2.0f, 2.4f));
 	pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 
 	// Création du Vehicle

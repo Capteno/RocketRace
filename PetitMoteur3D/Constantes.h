@@ -32,7 +32,7 @@ constexpr float Z_PHYSX_CAMERA		= 0.5f;									//
 // =============================== FREE CAM =============================== //
 																			//
 constexpr float INIT_POS_X_FREE		= 0.0f;									//
-constexpr float INIT_POS_Y_FREE		= -750.0f;								//
+constexpr float INIT_POS_Y_FREE		= 750.0f;								//
 constexpr float INIT_POS_Z_FREE		= 0.0f;									//
 constexpr float INIT_POS_W_FREE		= 1.0f;									//
 																			//

@@ -90,7 +90,7 @@ void CameraManager::HandleDeplacementFreeCamera(const double TempsEcoule) {
 
 	XMVECTOR position = pFreeCamera->GetPosition();
 	XMVECTOR direction = pFreeCamera->GetDirection();
-	float speed = SPEED * TempsEcoule;
+	float speed = SPEED * TempsEcoule * 1.5f;
 
 	// Déplacements de la caméra en fonction des touches directionnelles
 	if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {
