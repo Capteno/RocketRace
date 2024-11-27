@@ -20,16 +20,16 @@
 
 void Biome::InitBiomeWarm() {
 	InitTriggBiomeWarmToCold();
-	InitMountainsBiomeWarm();
+	//InitMountainsBiomeWarm();
 	//InitLavaBiomeWarm();
 	//InitWaterZonesBiomeWarm();
 
 	//InitInclinesBiomeWarm();
 	//InitTreesBiomeWarm();
-	InitBarriersBiomeWarm();
+	//InitBarriersBiomeWarm();
 	//InitHaybalesBiomeWarm();
 
-	InitBoostsBiomeWarm();
+	//InitBoostsBiomeWarm();
 	InitCowsBiomeWarm();
 }
 
@@ -37,21 +37,8 @@ void Biome::InitBiomeCold() {
 	InitTriggBiomeColdToWarm();
 	//InitMountainsBiomeCold();
 
-	InitHousesBiomeCold();
+	//InitHousesBiomeCold();
 	//InitTreesBiomeCold();
-
-	//// ========================= Sapin Froid
-	//PxRigidStatic* pSapinFroidPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "SapinFroid.obj", ".\\modeles\\", false, STypeObject::eHardObject);
-
-	//if (pSapinFroidPX != nullptr) {
-	//	// Création du mesh
-	//	std::unique_ptr<ObjetMesh> pSapinFroidDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin());
-	//	pSapinFroidDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
-
-	//	// Création du StaticMeshObject
-	//	StaticMeshObject* pSapin = new StaticMeshObject(std::move(pSapinFroidDX), pSapinFroidPX);
-	//	colliders.push_back(pSapin);
-	//}
 }
 
 // ============================================================ TRIGGEUR CHANGEMENT DE BIOME =========================================================== //
