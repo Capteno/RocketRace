@@ -29,7 +29,7 @@ void Biome::InitBiomeWarm() {
 
 	//InitTreesBiomeWarm();
 	//InitHerbeBiomeWarm();
-	InitBarriersBiomeWarm();
+	//InitBarriersBiomeWarm();
 	//InitHaybalesBiomeWarm();
 
 	//InitBoostsBiomeWarm();
@@ -40,7 +40,7 @@ void Biome::InitBiomeCold() {
 	InitTriggBiomeColdToWarm();
 	//InitMountainsBiomeCold();
 
-	//InitHousesBiomeCold();
+	InitHousesBiomeCold();
 	//InitTreesBiomeCold();
 }
 
@@ -254,7 +254,7 @@ void Biome::InitHaybalesBiomeWarm() {
 		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot(),
-				PxVec3(1.5f, 2.0f, 4.0f),
+				PxVec3(2.0f, 2.0f, 3.85f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				1.0f,
@@ -286,7 +286,7 @@ void Biome::InitBarriersBiomeWarm() {
 		if (lineStream >> rotX >> rotY ) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
-				PxVec3(0.5f, 4.0f, 10.0f),
+				PxVec3(0.75f, 4.0f, 10.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				+2.0f,
@@ -322,7 +322,7 @@ void Biome::InitHousesBiomeCold() {
 
 			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
-				PxVec3(1.1f, 4.0f, 1.1f),
+				PxVec3(5.9f, 4.0f, 6.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				0.5f,
 				-2.0f,
@@ -355,6 +355,7 @@ void Biome::InitHousesBiomeWarm() {
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
 		float rotX, rotY, diffRadius;
+		PxVec3 size;
 
 		if (lineStream >> rotX >> rotY) {
 			int nbRandom = std::rand() % 2;
@@ -362,15 +363,17 @@ void Biome::InitHousesBiomeWarm() {
 			if (nbRandom == 0) {
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse();
 				diffRadius = -2.0f;
+				size = PxVec3(9.0f, 4.0f, 7.0f);
 			}
 			else {
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2();
 				diffRadius = -0.7f;
+				size = PxVec3(5.9f, 4.0f, 6.0f);
 			}
 
 			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
-				PxVec3(1.1f, 4.0f, 1.1f),
+				size,
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				diffRadius,
@@ -397,7 +400,7 @@ void Biome::InitHousesBiomeWarm() {
 
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
-				PxVec3(1.1f, 4.0f, 1.1f),
+				PxVec3(9.0f, 4.0f, 7.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				-2.0f,
