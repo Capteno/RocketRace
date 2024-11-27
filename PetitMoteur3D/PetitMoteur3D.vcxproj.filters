@@ -335,6 +335,7 @@
     </ClCompile>
     <ClCompile Include="MiniMapMesh.cpp">
       <Filter>Fichiers sources</Filter>
+    </ClCompile>
     <ClCompile Include="Light.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
@@ -573,6 +574,7 @@
     </ClInclude>
     <ClInclude Include="functions.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
     <ClInclude Include="Light.h">
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
