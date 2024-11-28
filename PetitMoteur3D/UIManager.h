@@ -25,6 +25,11 @@ private:
             }
         }
         uiObjects.clear();
+
+		if (miniMapObject != nullptr) {
+			delete miniMapObject;
+			miniMapObject = nullptr;
+		}
     }
 
     UIManager(const UIManager&) = delete;
