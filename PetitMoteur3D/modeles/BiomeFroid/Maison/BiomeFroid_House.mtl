@@ -10,7 +10,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_DoorStep.dds
 
 newmtl Door_Handle
 Ns 562.500000
@@ -21,7 +20,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_Door.dds
 
 newmtl Door_Wood
 Ns 62.500000
@@ -32,7 +30,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_Door.dds
 
 newmtl Glass
 Ns 250.000000
@@ -53,7 +50,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_Poutres.dds
 
 newmtl Roof
 Ns 62.500000
@@ -64,7 +60,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_Roof.dds
 
 newmtl Stone
 Ns 62.500000
@@ -75,7 +70,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_Stone.dds
 
 newmtl Walls
 Ns 62.500000
@@ -86,7 +80,6 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_Murs_Rouge.dds
 
 newmtl WoodWindow
 Ns 62.500000
@@ -97,4 +90,3 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.450000
 d 1.000000
 illum 2
-map_Kd Texture_House_WindowFrame.dds

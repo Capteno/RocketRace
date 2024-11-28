@@ -28,6 +28,7 @@
 #include "PhysXManager.h"
 #include "RenderManager.h"
 #include "UIManager.h"
+#include "LoadingScreen.h"
 #include "ImGuiManager.h"
 #include "VehicleManager.h"
 #include "SpaceManager.h"
@@ -51,7 +52,7 @@
 
 namespace PM3D
 {
-	enum GameState { TITLESCREEN, GAME, PAUSE, ENDSCREEN };
+	enum GameState { TITLESCREEN, GAME, PAUSE, ENDSCREEN, LOADING };
 //
 //   TEMPLATE : Moteur
 //
@@ -112,6 +113,10 @@ public:
 
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
 
+		LoadingScreen::GetInstance().Init();
+
+		pDispositif->Present();
+
 		ChargeurOBJManager::GetInstance().InitChargeurs();			// Initialisation de tous les chargeurs OBJ redondant
 
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
@@ -131,8 +136,14 @@ public:
 		pQuadMesh = new QuadMesh();									// Initialisation du quad mesh
 		PROFILE_END("INIT");
 
+		PROFILE_BEGIN("1 FRAME");
+		PROFILE_END("1 FRAME");
+
+		
+
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
+		LoadingScreen::GetInstance().Quit();
 		RenderScene();												// Preparation de la première image								
 
 		return true;
@@ -202,7 +213,11 @@ private:
 
 	void RenderScene() {
 		PROFILE("RENDER");
-		
+		if (gameState == LOADING) {
+			LoadingScreen::GetInstance().Draw();
+			return;
+		}
+
 		// ===== Shadow Maps =====
 		BeginRenderShadowMaps();
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène

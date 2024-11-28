@@ -150,16 +150,16 @@ void UIManager::Init() {
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
 	//AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
-	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/titleScreen.dds", f_void);
-	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 175), XMINT2(150, 100),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
+	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
+	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 125), XMINT2(150, 100),
+		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
-	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/VictoryScreen.dds", f_void);
-	AddUIText("victoryscreenButton", XMINT2(width / 2 - 175, height / 2 + 175), XMINT2(350, 100),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
-	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY AGAIN"));
+	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
+	AddUIText("victoryscreenButton", XMINT2(width / 2 - 100, height / 2 + 175), XMINT2(200, 150),
+		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
+	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
 	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUI();
 
 	// Création de la minimap

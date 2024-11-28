@@ -26,11 +26,19 @@ public:
 
 	void Start(const std::string& id) {
 		startTimes[id] = std::chrono::high_resolution_clock::now();
+
+		if (durations.find(id) == durations.end())
+			durations[id] = 0.0f;
 	}
 
 	void End(const std::string& id) {
 		auto endTime = std::chrono::high_resolution_clock::now();
 		durations[id] = std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTimes[id]).count() / 1000.0f;
+	}
+
+	void End_Add(const std::string& id) {
+		auto endTime = std::chrono::high_resolution_clock::now();
+		durations[id] += std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTimes[id]).count() / 1000.0f;
 	}
 
 	std::unordered_map<std::string, float >& GetDurations() {
@@ -50,6 +58,18 @@ struct Profil {
 	}
 };
 
+struct Profil_Add {
+	const char* name;
+
+	Profil_Add(const char* name) : name(name) {
+		Profiler::GetInstance().Start(name);
+	}
+
+	~Profil_Add() {
+		Profiler::GetInstance().End_Add(name);
+	}
+};
+
 #define PROFILE_BEGIN(id) \
 Profiler::GetInstance().Start(id);
 
@@ -58,6 +78,15 @@ Profiler::GetInstance().End(id);
 
 #define PROFILE(id) \
 Profil profil(id);
+
+#define PROFILE_ADD_BEGIN(id) \
+Profiler::GetInstance().Start(id);
+
+#define PROFILE_ADD_END(id) \
+Profiler::GetInstance().End_Add(id);
+
+#define PROFILE_ADD(id) \
+Profil_Add profil_add(id);
 
 
 #endif // PROFILER_H
