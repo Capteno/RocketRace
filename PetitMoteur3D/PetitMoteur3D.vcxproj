@@ -144,6 +144,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="ChargeurOBJManager.cpp" />
     <ClCompile Include="Light.cpp" />
     <ClCompile Include="LightManager.cpp" />
+    <ClCompile Include="LoadingScreen.cpp" />
     <ClCompile Include="MiniMapMesh.cpp" />
     <ClCompile Include="Objet3D.cpp" />
     <ClCompile Include="QuadMesh.cpp" />
@@ -247,6 +248,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="ChargeurOBJManager.h" />
     <ClInclude Include="functions.h" />
     <ClInclude Include="Light.h" />
+    <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="MiniMapMesh.h" />
     <ClInclude Include="Profiler.h" />
     <ClInclude Include="QuadMesh.h" />

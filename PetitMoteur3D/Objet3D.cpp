@@ -22,7 +22,7 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 
-
+		PROFILE_ADD_BEGIN("Objet3D:InitEffet:CompileShaderFromFile");
 		// ================== MINIPHONG ==================
 		ID3DBlob* pFXBlob = nullptr;
 		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongSMPCF.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
@@ -39,7 +39,7 @@ namespace PM3D
 		pFXBlob->Release();
 		pTechniqueSM = pEffetSM->GetTechniqueByIndex(0);
 		pPasseSM = pTechniqueSM->GetPassByIndex(0);
-
+		PROFILE_ADD_END("Objet3D:InitEffet:CompileShaderFromFile");
 
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;

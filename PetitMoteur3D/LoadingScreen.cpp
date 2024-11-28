@@ -1,0 +1,17 @@
+#include "stdafx.h"
+#include "LoadingScreen.h"
+#include "MoteurWindows.h"
+
+void LoadingScreen::Init() {
+	width = MoteurWindows::GetInstance().GetDispositif()->GetLargeur();
+	height = MoteurWindows::GetInstance().GetDispositif()->GetHauteur();
+	std::unique_ptr<AfficheurSprite> pAfficheurSprite = std::make_unique<AfficheurSprite>();
+	SetMesh(std::move(pAfficheurSprite));
+	mesh->AjouterSprite("Textures/LoadingScreen.dds", 0, height, width, height);
+	Draw();
+}
+void LoadingScreen::Quit() {
+}
+void LoadingScreen::Draw() {
+	mesh->Draw();
+}

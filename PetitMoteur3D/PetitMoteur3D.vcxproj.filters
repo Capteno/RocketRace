@@ -342,6 +342,18 @@
     <ClCompile Include="LightManager.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
+    <ClCompile Include="BiomeChaud.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="BiomeFroid.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="QuadMesh.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadingScreen.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -581,6 +593,21 @@
     <ClInclude Include="LightManager.h">
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
+    <ClInclude Include="BiomeChaud.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="BiomeFroid.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Profiler.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="QuadMesh.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="LoadingScreen.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">
@@ -598,11 +625,14 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\MiniPhong.fx" />
-    <FxCompile Include="Sprite1.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Shaders\MiniPhongSM.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
+    <FxCompile Include="Shaders\Pixelisation.fx" />
+    <FxCompile Include="Shaders\PostEffect.fx" />
+    <FxCompile Include="Shaders\Distortion.fx" />
+    <FxCompile Include="Shaders\Sprite1.fx" />
   </ItemGroup>
 </Project>
