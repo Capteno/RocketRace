@@ -35,7 +35,6 @@ public:
     void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);
 
     // === DANS UNE AUTRE CLASSE ? === //
-    void CreateCow(PxQuat quat);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
     void CreateRandomHerbe();
 

@@ -11,120 +11,165 @@
 #include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
+#include "Vache.h"
+
 void BiomeChaud::Init() {
-	InitTriggBiomeWarmToCold();
 
-	//InitMountainsBiomeWarm();
-
-	//InitLavaBiomeWarm();
-
-	//InitWaterZonesBiomeWarm();
-
-	//InitInclinesBiomeWarm();
-
-	//InitHousesBiomeWarm();
-
-	//InitTreesBiomeWarm();
-
-	//InitBarriersBiomeWarm();
-
-	//InitHaybalesBiomeWarm();
-
-	//InitBoostsBiomeWarm();
-
-	//InitCowsBiomeWarm();
+	InitReliefs();				// Initialisation des reliefs
+	InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	InitBuildings();			// Initialisation des batîments
+	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
+	InitAnimals();				// Initialisation des animaux
+	InitBonusMalus();			// Initialisation des bonus et malus récupérables par le joueur
+	InitTriggers();				// Initialisation des triggers
 }
 
-void BiomeChaud::InitTriggBiomeWarmToCold() {
-	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerChangingBiome);
-	if (pPhysXtriggChangBiome != nullptr) {
+// ==================================================================================================================================================== //
+// ============================================================= INITIALISATIONS GÉNÉRALES ============================================================ //
+// ==================================================================================================================================================== //
 
-		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
-
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER); // INUTILE ?
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
-		invTriggers.push_back(pObjectMur);
-	}
+void BiomeChaud::InitReliefs() {
+	InitMountains();
+	InitMountainsArches();
+	InitBridges();
+	InitJumps();
 }
 
-void BiomeChaud::InitMountainsBiomeWarm() {
-	ChargeurOBJ chargeurMontagne1;
-	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeurMontagne2;
-	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeurMontagne3;
-	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeurMontagne4;
-	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne4, "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeuArche1;
-	chargeuArche1.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeuArche2;
-	chargeuArche2.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuArche2, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeuPont1;
-	chargeuPont1.Chargement(ParametresChargement{ "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuPont1, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeuPont2;
-	chargeuPont2.Chargement(ParametresChargement{ "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuPont2, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeuDrapeauFrance1;
-	chargeuDrapeauFrance1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\" });
-	CreateCollidersCookedBlender(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
-
-	ChargeurOBJ chargeuDrapeauFrance2;
-	chargeuDrapeauFrance2.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\" });
-	CreateCollidersCookedBlender(chargeuDrapeauFrance2, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
+void BiomeChaud::InitDeathZones() {
+	InitLava();
+	InitWaterZones();
 }
 
-void BiomeChaud::InitLavaBiomeWarm() {
+void BiomeChaud::InitBuildings() {
+	InitHouses();
+	InitStores();
+}
+
+void BiomeChaud::InitProps() {
+	InitTrees();
+	InitBarriers();
+	InitHaybales();
+	InitMountainsFlags();
+}
+
+void BiomeChaud::InitAnimals() {
+	InitCows();
+}
+
+void BiomeChaud::InitBonusMalus() {
+	InitMalus();
+	InitBonus();
+	InitMysteries();
+}
+
+void BiomeChaud::InitMalus() {
+
+}
+
+void BiomeChaud::InitBonus() {
+	InitBoosts();
+}
+
+void BiomeChaud::InitTriggers() {
+	InitTriggChangementBiome();
+}
+
+// ==================================================================================================================================================== //
+// ============================================================ INITIALISATION DES RELIEFS ============================================================ //
+// ==================================================================================================================================================== //
+
+void BiomeChaud::InitMountains() {
+	ChargeurOBJ chargeurMontagne;
+
+	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+}
+
+void BiomeChaud::InitMountainsArches() {
+	ChargeurOBJ chargeuArche;
+
+	chargeuArche.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuArche, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	chargeuArche.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuArche, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+}
+
+void BiomeChaud::InitBridges() {
+	ChargeurOBJ chargeurPont;
+
+	chargeurPont.Chargement(ParametresChargement{ "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurPont, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	chargeurPont.Chargement(ParametresChargement{ "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurPont, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+}
+
+void BiomeChaud::InitJumps() {
+	ChargeurOBJ chargeurSaut;
+
+	chargeurSaut.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\" });
+	CreateCollidersCookedBlender(chargeurSaut, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\", STypeObject::eHardObject, true);
+}
+
+// ==================================================================================================================================================== //
+// ========================================================= INITIALISATION DES DEATHS ZONES ========================================================== //
+// ==================================================================================================================================================== //
+
+void BiomeChaud::InitLava() {
 	ChargeurOBJ chargeurLave;
 	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\" });
 	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eDeadZone, true);
 }
 
-void BiomeChaud::InitWaterZonesBiomeWarm() {
-	ChargeurOBJ chargeurLac1;
-	chargeurLac1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+void BiomeChaud::InitWaterZones() {
+	ChargeurOBJ chargeurEau;
+	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 
-	ChargeurOBJ chargeurLac2;
-	chargeurLac2.Chargement(ParametresChargement{ "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurLac2, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 
-	ChargeurOBJ chargeurRiviere1;
-	chargeurRiviere1.Chargement(ParametresChargement{ "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurRiviere1, "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 
-	ChargeurOBJ chargeurRiviere2;
-	chargeurRiviere2.Chargement(ParametresChargement{ "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurRiviere2, "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 }
 
-void BiomeChaud::InitInclinesBiomeWarm() {
-	ChargeurOBJ chargeurSaut1;
-	chargeurSaut1.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\" });
-	CreateCollidersCookedBlender(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\", STypeObject::eHardObject, true);
-}
+// ==================================================================================================================================================== //
+// =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
+// ==================================================================================================================================================== //
 
-void BiomeChaud::InitTreesBiomeWarm() {
+void BiomeChaud::InitHouses() {
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\Biomechaud_Maison.txt");
 
-	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Arbre.txt");
-	if (!file.is_open()) {
-		return;
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+		if (lineStream >> rotX >> rotY) {
+			CreateHouse(PxQuat(rotX, rotY, 0.0f, 1.0f));
+		}
 	}
+	file.close();
+}
+
+void BiomeChaud::InitStores() {
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\Biomechaud_Store.txt");
+
+	if (!file.is_open()) { return; }
 
 	std::string line;
 	while (std::getline(file, line)) {
@@ -132,28 +177,57 @@ void BiomeChaud::InitTreesBiomeWarm() {
 		float rotX, rotY;
 
 		if (lineStream >> rotX >> rotY) {
-			int nbRandom = std::rand() % 2;
-			ChargeurOBJ chargeur;
-			chargeur = (nbRandom == 0
-				? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre1()
-				: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre2()); // Génération aléatoire pour le choix de l'obj de l'arbre
+			CreateStore(PxQuat(rotX, rotY, 0.0f, 1.0f));
+		}
+	}
+	file.close();
+}
 
+// ==================================================================================================================================================== //
+// ============================================================= INITIALISATION DES PROPS ============================================================= //
+// ==================================================================================================================================================== //
+
+void BiomeChaud::InitTrees() {
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Arbre.txt");
+
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+			CreateTree(PxQuat(rotX, rotY, 0.0f, 1.0f));
+		}
+	}
+	file.close();
+}
+
+void BiomeChaud::InitBarriers() {
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Barriere.txt");
+	if (!file.is_open()) { return; }
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY) {
 			CreateCollidersPhysXBlenderWithQuat(
-				chargeur,
-				PxVec3(1.1f, 4.0f, 1.1f),
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
+				PxVec3(0.75f, 4.0f, 10.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
-				-2.0f,
+				+2.0f,
 				STypeObject::eHardObject,
 				true,
-				true
+				false
 			);
 		}
 	}
 	file.close();
 }
 
-void BiomeChaud::InitHaybalesBiomeWarm() {
+void BiomeChaud::InitHaybales() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
 	if (!file.is_open()) {
 		return;
@@ -180,103 +254,21 @@ void BiomeChaud::InitHaybalesBiomeWarm() {
 	file.close();
 }
 
-void BiomeChaud::InitBarriersBiomeWarm() {
-	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Barriere.txt");
-	if (!file.is_open()) { return; }
-	std::string line;
-	while (std::getline(file, line)) {
-		std::istringstream lineStream(line);
-		float rotX, rotY, rotZ;
-		if (lineStream >> rotX >> rotY) {
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
-				PxVec3(0.75f, 4.0f, 10.0f),
-				PxQuat(rotX, rotY, 0.0f, 1.0f),
-				0.5f,
-				+2.0f,
-				STypeObject::eHardObject,
-				true,
-				false
-			);
-		}
-	}
-	file.close();
+void BiomeChaud::InitMountainsFlags() {
+	ChargeurOBJ chargeuDrapeauFrance1;
+	chargeuDrapeauFrance1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\" });
+	CreateCollidersCookedBlender(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuDrapeauFrance2;
+	chargeuDrapeauFrance2.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\" });
+	CreateCollidersCookedBlender(chargeuDrapeauFrance2, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
 }
 
-void BiomeChaud::InitHousesBiomeWarm() {
-	std::ifstream file("modeles\\Blender data\\BiomeChaud\\Biomechaud_Maison.txt");
+// ==================================================================================================================================================== //
+// ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
+// ==================================================================================================================================================== //
 
-	if (!file.is_open()) {
-		return;
-	}
-
-	std::string line;
-	while (std::getline(file, line)) {
-		std::istringstream lineStream(line);
-		float rotX, rotY, diffRadius;
-		PxVec3 size;
-
-		if (lineStream >> rotX >> rotY) {
-			int nbRandom = std::rand() % 2;
-			ChargeurOBJ chargeur;
-			if (nbRandom == 0) {
-				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse();
-				diffRadius = -2.0f;
-				size = PxVec3(9.0f, 4.0f, 7.0f);
-			}
-			else {
-				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2();
-				diffRadius = -0.7f;
-				size = PxVec3(5.9f, 4.0f, 6.0f);
-			}
-
-			CreateCollidersPhysXBlenderWithQuat(
-				chargeur,
-				size,
-				PxQuat(rotX, rotY, 0.0f, 1.0f),
-				0.5f,
-				diffRadius,
-				STypeObject::eHardObject,
-				true,
-				true
-			);
-		}
-	}
-	file.close();
-
-	std::ifstream file2("modeles\\Blender data\\BiomeChaud\\Biomechaud_Store.txt");
-
-	if (!file2.is_open()) {
-		return;
-	}
-
-	std::string line2;
-	while (std::getline(file2, line2)) {
-		std::istringstream lineStream(line2);
-		float rotX, rotY;
-
-		if (lineStream >> rotX >> rotY) {
-
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
-				PxVec3(9.0f, 4.0f, 7.0f),
-				PxQuat(rotX, rotY, 0.0f, 1.0f),
-				0.5f,
-				-2.0f,
-				STypeObject::eHardObject,
-				true,
-				true
-			);
-		}
-	}
-	file2.close();
-}
-
-void BiomeChaud::InitBoostsBiomeWarm() {
-	CreateBoost(PxTransform(501.5f, 250.0f, -221.0f), true);
-}
-
-void BiomeChaud::InitCowsBiomeWarm() {
+void BiomeChaud::InitCows() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
 	if (!file.is_open()) {
 		return;
@@ -292,4 +284,123 @@ void BiomeChaud::InitCowsBiomeWarm() {
 		}
 	}
 	file.close();
+}
+
+// ==================================================================================================================================================== //
+// ========================================================= INITIALISATION DES BONUS / MALUS ========================================================= //
+// ==================================================================================================================================================== //
+
+void BiomeChaud::InitBoosts() {
+	CreateBoost(PxTransform(501.5f, 250.0f, -221.0f), true);
+}
+
+void BiomeChaud::InitMysteries() {
+
+}
+
+// ==================================================================================================================================================== //
+// ============================================================ INITIALISATION DES TRIGGERS =========================================================== //
+// ==================================================================================================================================================== //
+
+
+void BiomeChaud::InitTriggChangementBiome() {
+	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerChangingBiome);
+
+	if (pPhysXtriggChangBiome != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
+		invTriggers.push_back(pObjectMur);
+	}
+}
+
+// ==================================================================================================================================================== //
+// ===================================================================== CREATION ===================================================================== //
+// ==================================================================================================================================================== //
+
+// ============================= MAISON ============================= //
+
+void BiomeChaud::CreateHouse(PxQuat quat) {
+
+	int nbRandom = std::rand() % 2;
+	float diffRadius;
+	PxVec3 size;
+	ChargeurOBJ chargeur;
+
+	if (nbRandom == 0)	{ CreateHouse1(quat); }
+	else				{ CreateHouse2(quat); }
+}
+
+void BiomeChaud::CreateHouse1(PxQuat quat) {
+	CreateCollidersPhysXBlenderWithQuat(
+		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse(),
+		HITBOX_SIZE_HOUSE_1,
+		PxQuat(quat.x, quat.y, quat.z, quat.w),
+		0.5f,
+		DIFF_RADIUS_HOUSE_1,
+		STypeObject::eHardObject,
+		true,
+		true
+	);
+}
+
+void BiomeChaud::CreateHouse2(PxQuat quat) {
+	CreateCollidersPhysXBlenderWithQuat(
+		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2(),
+		HITBOX_SIZE_HOUSE_2,
+		PxQuat(quat.x, quat.y, quat.z, quat.w),
+		0.5f,
+		DIFF_RADIUS_HOUSE_2,
+		STypeObject::eHardObject,
+		true,
+		true
+	);
+}
+
+// ============================= STORE ============================= //
+
+void BiomeChaud::CreateStore(PxQuat quat) {
+	CreateCollidersPhysXBlenderWithQuat(
+		*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
+		PxVec3(9.0f, 4.0f, 7.0f),
+		PxQuat(quat.x, quat.y, quat.z, quat.w),
+		0.5f,
+		-2.0f,
+		STypeObject::eHardObject,
+		true,
+		true
+	);
+}
+
+// ============================= ARBRE ============================= //
+
+void BiomeChaud::CreateTree(PxQuat quat) {
+	int nbRandom = std::rand() % 2;
+	ChargeurOBJ chargeur;
+
+	chargeur = (nbRandom == 0
+		? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre1()
+		: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre2()); // Génération aléatoire pour le choix de l'obj de l'arbre
+
+	CreateCollidersPhysXBlenderWithQuat(
+		chargeur,
+		PxVec3(1.1f, 4.0f, 1.1f),
+		PxQuat(quat.x, quat.y, quat.z, quat.w),
+		0.5f,
+		-2.0f,
+		STypeObject::eHardObject,
+		true,
+		true
+	);
+}
+
+// ============================= VACHE ============================= //
+
+void BiomeChaud::CreateCow(PxQuat quat) {
+
+	const PxVec3 centerToPosCow = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET - 2.0f);
+	const PxQuat rotationCow = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosCow);
+
+	Vache* pVache = new Vache(PxTransform(positionCow, rotationCow), true);
+	animals.push_back(pVache);
 }

@@ -172,6 +172,14 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 								Z_POS_TRIGGER_BA),							//
 								ROT_TRIGGER);								//
 																			//
+// ================================ MAISON ================================	//
+																			//
+constexpr float		DIFF_RADIUS_HOUSE_1			= -2.0f;					//
+const	  PxVec3	HITBOX_SIZE_HOUSE_1			= PxVec3(9.0f, 4.0f, 7.0f);	//
+																			//
+constexpr float		DIFF_RADIUS_HOUSE_2			= -0.7f;					//
+const	  PxVec3	HITBOX_SIZE_HOUSE_2			= PxVec3(5.9f, 4.0f, 6.0f);	//
+																			//
 // ==================================================================== DIRECTX11 ===================================================================== //
 																			//
 // =============================== LUMIERE ================================ //
