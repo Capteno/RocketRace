@@ -77,6 +77,10 @@ void ImGuiManager::Draw()
 	if (ImGui::Checkbox("See Frostrum Culling", &seeFrustrumCulling))
 		CameraManager::GetInstance().SetSeeFrustrumCulling(seeFrustrumCulling);
 
+	bool seeShadowMap = LightManager::GetInstance().GetSeeShadowMap();
+	if (ImGui::Checkbox("See Shadow Map", &seeShadowMap))
+		LightManager::GetInstance().SetSeeShadowMap(seeShadowMap);
+
 	static int selected_item = 0;
 	const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "MiniMap"};
 	const int items_count = IM_ARRAYSIZE(items);

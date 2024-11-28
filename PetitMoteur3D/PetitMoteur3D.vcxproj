@@ -144,6 +144,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="LightManager.cpp" />
     <ClCompile Include="MiniMapMesh.cpp" />
     <ClCompile Include="Objet3D.cpp" />
+    <ClCompile Include="QuadMesh.cpp" />
     <ClCompile Include="StormMesh.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
@@ -240,8 +241,10 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
+    <ClInclude Include="functions.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="MiniMapMesh.h" />
+    <ClInclude Include="QuadMesh.h" />
     <ClInclude Include="SelectedView.h" />
     <ClInclude Include="TypeLight.h" />
     <ClInclude Include="LightManager.h" />
@@ -316,6 +319,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <FxCompile Include="Shaders\MiniPhong.fx" />
     <FxCompile Include="Shaders\MiniPhongSM.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
+    <FxCompile Include="Shaders\PostEffect.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Sprite1.fx" />

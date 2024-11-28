@@ -25,6 +25,11 @@ private:
             }
         }
         uiObjects.clear();
+
+		if (miniMapObject != nullptr) {
+			delete miniMapObject;
+			miniMapObject = nullptr;
+		}
     }
 
     UIManager(const UIManager&) = delete;
@@ -72,10 +77,12 @@ public:
 
     void Init();
     void AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, std::function<void()>& _f);
+    void AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol);
     void AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f);
     void HandleInputs();
     void UpdateUI();
-    void DetectClickOnButton(long x, long y, long z);
+    void DetectClickOnButton(long x, long y);
+    void DetectHoverOnButton(long x, long y);
 
 
 };

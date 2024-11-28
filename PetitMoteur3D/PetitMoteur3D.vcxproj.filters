@@ -333,6 +333,9 @@
     <ClCompile Include="AudioManager.cpp">
       <Filter>Fichiers sources\Audio</Filter>
     </ClCompile>
+    <ClCompile Include="MiniMapMesh.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
     <ClCompile Include="Light.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
@@ -566,6 +569,12 @@
     <ClInclude Include="SelectedView.h">
       <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
     </ClInclude>
+    <ClInclude Include="MiniMapMesh.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="functions.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
     <ClInclude Include="Light.h">
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
@@ -594,5 +603,6 @@
     <FxCompile Include="Shaders\MiniPhongSM.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
+    <FxCompile Include="Shaders\MiniMap.fx" />
   </ItemGroup>
 </Project>

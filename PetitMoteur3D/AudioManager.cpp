@@ -246,7 +246,7 @@ int AudioManager::ErrorCheck(FMOD_RESULT result) {
     return 0;
 }
 
-void AudioManager::Shutdown() {
+void AudioManager::Cleanup() {
     delete sgpImplementation;
 }
 

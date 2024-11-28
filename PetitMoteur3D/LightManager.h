@@ -18,10 +18,10 @@ private:
 	LightManager(const LightManager&) = delete;
 	LightManager& operator=(const LightManager&) = delete;
 
-	STypeLight::Enum currentLight = STypeLight::SUN;
-
 	Light sun = Light();
 	Light moon = Light();
+
+	bool seeShadowMap = false;
 
 public:
 	static LightManager& GetInstance() {
@@ -35,27 +35,30 @@ public:
 	}
 
 	void Update() {
-		sun.Update();
-		moon.Update();
-	}
 
-	void SwitchLight() {
-		if (currentLight == STypeLight::SUN) {
-			currentLight = STypeLight::MOON;
+		XMVECTOR cameraPos;
+		XMVECTOR cameraDir;
+
+		if (seeShadowMap) {
+			cameraPos = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetPosition();
+			cameraDir = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetDirection();
 		}
 		else {
-			currentLight = STypeLight::SUN;
+			cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
+			cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
 		}
+
+		sun.Update(cameraPos, cameraDir);
+		moon.Update(cameraPos, cameraDir);
 	}
 
-	XMMATRIX GetMatLightViewProj() { return GetMatLightViewProj(currentLight); }
+	void SetSeeShadowMap(bool see) { seeShadowMap = see; }
+	bool GetSeeShadowMap() { return seeShadowMap; }
 
 	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { return lType == STypeLight::SUN ? sun.GetMatViewProj() : moon.GetMatViewProj(); }
 
-	STypeLight::Enum GetCurrentLight() { return currentLight; }
-
-	bool IsObjectInFrustrum(BoundingBox* boundingBox) {
-		std::vector<XMFLOAT4> Planes = (currentLight == STypeLight::SUN) ? sun.GetPlanes() : moon.GetPlanes();
+	bool IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight) {
+		std::vector<XMFLOAT4> Planes = (typeLight == STypeLight::SUN) ? sun.GetPlanes() : moon.GetPlanes();
 
 
 		if (boundingBox == nullptr) {

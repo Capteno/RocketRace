@@ -118,10 +118,10 @@ void SpaceManager::Draw() {
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
 }
 
-void SpaceManager::DrawShadowMap() {
-	pObjectBox->GetMesh()->DrawShadowMap();
-	VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap();
-	PlanetManager::GetInstance().DrawShadowMap();
+void SpaceManager::DrawShadowMap(STypeLight::Enum typeLight) {
+	pObjectBox->GetMesh()->DrawShadowMap(typeLight);
+	VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap(typeLight);
+	PlanetManager::GetInstance().DrawShadowMap(typeLight);
 }
 
 void SpaceManager::RestartGame() {

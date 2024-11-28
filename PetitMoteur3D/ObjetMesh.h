@@ -16,8 +16,7 @@ namespace PM3D
 		~ObjetMesh() override;
 
 		void Draw();
-		void DrawShadowMap();
-		void DrawMiniMap();
+		void DrawShadowMap(STypeLight::Enum typeLight);
 
 		void Anime(float tempsEcoule);
 

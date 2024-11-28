@@ -56,6 +56,7 @@ public:
     VehiculeCamera* GetBackCamera() { return pBackCamera; }
     ECameraType GetCurrentCameraType() { return currentTypeCamera; }
 	Camera* GetCurrentCamera() { return pCurrentCamera; }
+	VehiculeCamera* GetCurrentVehiculeCamera() { return pCurrentVehiculeCamera; }
 
     XMMATRIX GetCurrentMatViewProj();
 
