@@ -4,6 +4,9 @@
 
 class BiomeChaud : public Biome
 {
+public:
+	std::vector< DynamicMeshObject*> GetCows();
+private:
 	virtual void Init() override;
 
 	void InitTriggers();
@@ -40,6 +43,7 @@ class BiomeChaud : public Biome
 	void InitCows();
 
 
+
 	void CreateCow(PxQuat quat);
 
 	void CreateHouse(PxQuat quat);
@@ -49,5 +53,10 @@ class BiomeChaud : public Biome
 	void CreateStore(PxQuat quat);
 
 	void CreateTree(PxQuat quat);
+
+
+
+	virtual void ReplaceAnimals() override;
+	void ReplaceCows();
 };
 

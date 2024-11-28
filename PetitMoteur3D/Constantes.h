@@ -110,8 +110,8 @@ constexpr float			SIZE_Z_STORM = RADIUS_PLANET/2 + 100.0f;			//
 																			//
 constexpr float			INIT_X_POS_STORM = 0.0f;							//
 constexpr float			INIT_Y_POS_STORM = 0.0f;							//
-constexpr float			INIT_Z_POS_STORM = -SIZE_Z_STORM;					//
-const     PxQuat		INIT_ROT_STORM =									//
+constexpr float			INIT_Z_POS_STORM = SIZE_Z_STORM;					//
+const     PxQuat		INIT_ROT_STORM	 =									//
 						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//
 const	  PxTransform	INIT_TRANSFORM_STORM(								//
 						PxVec3(	INIT_X_POS_STORM,							//
@@ -121,11 +121,11 @@ const	  PxTransform	INIT_TRANSFORM_STORM(								//
 																			//
 // =============================== VEHICULE =============================== //
 																			//
-constexpr float			SIZE_X_VEHICLE = 10.0f;								//
-constexpr float			SIZE_Y_VEHICLE = 10.0f;								//
-constexpr float			SIZE_Z_VEHICLE = 10.0f;								//
+constexpr float			SIZE_X_VEHICLE   = 10.0f;							//
+constexpr float			SIZE_Y_VEHICLE   = 10.0f;							//
+constexpr float			SIZE_Z_VEHICLE	 = 10.0f;							//
 const     PxQuat		INIT_ROT_VEHICLE =									//
-						PxQuat(0 * PxPi / 2, PxVec3(1, 0, 0));				//	A AJUSTER
+						PxQuat(90 * PxPi / 2, PxVec3(0, 1, 0));				//	A AJUSTER
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 						PxVec3(	20.0f,										//
 								RADIUS_PLANET+1,							// 
@@ -136,6 +136,7 @@ const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
 																			//
 constexpr float			FORCE_VACHE			= 80000.0f;						//
 constexpr float			DENSITY_VACHE		= 10.0f;						//
+constexpr float			DIFF_RADIUS_VACHE	= -2.0f;						//
 																			// 
 // ================================ TUNNEL ================================	// 
 																			//
@@ -150,12 +151,12 @@ constexpr float			Y_TRIGGER			= 30.0f;						//
 constexpr float			Z_TRIGGER			= 0.1f;							//
 																			//
 constexpr float			X_POS_TRIGGER_AB	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_AB	= 15.0f;						//
-constexpr float			Z_POS_TRIGGER_AB	= RADIUS_PLANET;				//
+constexpr float			Y_POS_TRIGGER_AB	= -15.0f;						//
+constexpr float			Z_POS_TRIGGER_AB	= -RADIUS_PLANET;				//
 																			//
 constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_BA	= -15.0f;						//
-constexpr float			Z_POS_TRIGGER_BA	= -RADIUS_PLANET;				//
+constexpr float			Y_POS_TRIGGER_BA	= 15.0f;						//
+constexpr float			Z_POS_TRIGGER_BA	= RADIUS_PLANET;				//
 																			//
 const     PxQuat		ROT_TRIGGER			=								//
 						PxQuat(45 * PxPi / 2, PxVec3(1, 0, 0));				//

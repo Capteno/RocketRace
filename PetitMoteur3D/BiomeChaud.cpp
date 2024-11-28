@@ -13,15 +13,37 @@
 
 #include "Vache.h"
 
+// ==================================================================================================================================================== //
+// ====================================================================== GETTERS ===================================================================== //
+// ==================================================================================================================================================== //
+
+std::vector <DynamicMeshObject*> BiomeChaud::GetCows() {
+	std::vector <DynamicMeshObject*> cows;
+	for (auto& animal : animals) {
+		if (auto* cow = dynamic_cast<Vache*>(animal)) {
+			cows.push_back(cow);
+		}
+	}
+	return cows;
+}
+
+// ==================================================================================================================================================== //
+// ==================================================================== OVERRIDE ====================================================================== //
+// ==================================================================================================================================================== //
+
 void BiomeChaud::Init() {
 
-	InitReliefs();				// Initialisation des reliefs
-	InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	InitBuildings();			// Initialisation des batîments
-	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
+	//InitReliefs();				// Initialisation des reliefs
+	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	//InitBuildings();			// Initialisation des batîments
+	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
-	InitBonusMalus();			// Initialisation des bonus et malus récupérables par le joueur
+	//InitBonusMalus();			// Initialisation des bonus et malus récupérables par le joueur
 	InitTriggers();				// Initialisation des triggers
+}
+
+void BiomeChaud::ReplaceAnimals() {
+	ReplaceCows();
 }
 
 // ==================================================================================================================================================== //
@@ -152,7 +174,6 @@ void BiomeChaud::InitWaterZones() {
 
 void BiomeChaud::InitHouses() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\Biomechaud_Maison.txt");
-
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -168,7 +189,6 @@ void BiomeChaud::InitHouses() {
 
 void BiomeChaud::InitStores() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\Biomechaud_Store.txt");
-
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -189,7 +209,6 @@ void BiomeChaud::InitStores() {
 
 void BiomeChaud::InitTrees() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Arbre.txt");
-
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -207,6 +226,7 @@ void BiomeChaud::InitTrees() {
 void BiomeChaud::InitBarriers() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Barriere.txt");
 	if (!file.is_open()) { return; }
+
 	std::string line;
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
@@ -229,9 +249,7 @@ void BiomeChaud::InitBarriers() {
 
 void BiomeChaud::InitHaybales() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
-	if (!file.is_open()) {
-		return;
-	}
+	if (!file.is_open()) { return; }
 
 	std::string line;
 	while (std::getline(file, line)) {
@@ -270,9 +288,7 @@ void BiomeChaud::InitMountainsFlags() {
 
 void BiomeChaud::InitCows() {
 	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
-	if (!file.is_open()) {
-		return;
-	}
+	if (!file.is_open()) { return; }
 
 	std::string line;
 	while (std::getline(file, line)) {
@@ -398,9 +414,46 @@ void BiomeChaud::CreateTree(PxQuat quat) {
 void BiomeChaud::CreateCow(PxQuat quat) {
 
 	const PxVec3 centerToPosCow = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET - 2.0f);
+	const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET + DIFF_RADIUS_VACHE);
 	const PxQuat rotationCow = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosCow);
 
 	Vache* pVache = new Vache(PxTransform(positionCow, rotationCow), true);
 	animals.push_back(pVache);
+}
+
+// ==================================================================================================================================================== //
+// =================================================================== REPLACEMENT ==================================================================== //
+// ==================================================================================================================================================== //
+
+void BiomeChaud::ReplaceCows() {
+	std::vector<DynamicMeshObject*> cows = GetCows();
+
+	std::ifstream file("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	unsigned int indice = 0;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+
+			const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, 0.0f, 1.0f));
+			const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_VACHE);
+			const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
+
+			PxTransform transform(positionOBJ, rotation);
+			cows[indice]->GetRigidDynamic()->setGlobalPose(transform);
+
+			PxRigidDynamic* dynamicActor = cows[indice]->GetRigidDynamic()->is<PxRigidDynamic>();
+
+			if (dynamicActor) {
+				dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+				dynamicActor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+			}
+		}
+		++indice;
+	}
+	file.close();
 }

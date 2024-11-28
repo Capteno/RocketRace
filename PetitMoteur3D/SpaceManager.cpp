@@ -77,7 +77,7 @@ void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
 	//pStorm->Update();
-	//MoveStorm();
+	MoveStorm();
 }
 
 void SpaceManager::UpdateActorsPhysX() {
@@ -87,7 +87,7 @@ void SpaceManager::UpdateActorsPhysX() {
 void SpaceManager::MoveStorm() {
 
 	float angle = PxPi / 1800 * level/3;													// < === A AJUSTER PLUS TARD
-	PxQuat rotation(angle, PxVec3(1, 0, 0));
+	PxQuat rotation(-angle, PxVec3(1, 0, 0));
 
 	PxTransform currentTransform = pStorm->GetRigidStatic()->getGlobalPose();
 	PxVec3 newPosition = rotation.rotate(currentTransform.p);
@@ -125,18 +125,27 @@ void SpaceManager::DrawShadowMap(STypeLight::Enum typeLight) {
 }
 
 void SpaceManager::RestartGame() {
+
+	// ===== RESTART VEHICULE ===== //
 	VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
 	VehicleManager::GetInstance().GetVehicle()->initVehicle();
-	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1; 	// On repart en vitesse 1
+	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1;
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
 
-	pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
+	// ===== RESTART STORM ===== //
+	//pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
+	RestartLevel();
 
+	// ===== RESTART ELEMS BIOME CHAUD ===== //
+	if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) { PlanetManager::GetInstance().SetIsChangingBiome(true); }
+
+	// ===== REPLACE ANIMALS ===== //
+	PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals();
+	PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals();
+
+	// ===== RESTART CHRONO ===== //
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
-
-	PlanetManager::GetInstance().RestartBiomes();
-	RestartLevel();
 }
 
 // ==================================================================================================================================================== //

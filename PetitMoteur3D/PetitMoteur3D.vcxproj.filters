@@ -139,6 +139,12 @@
     <Filter Include="Fichiers sources\Light">
       <UniqueIdentifier>{29bc223c-234b-4938-a27e-61d39fc214c1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers d%27en-tête\Space\Biomes">
+      <UniqueIdentifier>{77ec9f77-69f8-4795-8162-fa78983d7b66}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Space\Biomes">
+      <UniqueIdentifier>{5c16b53d-03f2-4042-9c44-99d15f61406f}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -252,9 +258,6 @@
     <ClCompile Include="PlanetManager.cpp">
       <Filter>Fichiers sources\Space</Filter>
     </ClCompile>
-    <ClCompile Include="Biome.cpp">
-      <Filter>Fichiers sources\Space</Filter>
-    </ClCompile>
     <ClCompile Include="UIElement.cpp">
       <Filter>Fichiers sources\UI</Filter>
     </ClCompile>
@@ -341,6 +344,18 @@
     </ClCompile>
     <ClCompile Include="LightManager.cpp">
       <Filter>Fichiers sources\Light</Filter>
+    </ClCompile>
+    <ClCompile Include="QuadMesh.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="BiomeChaud.cpp">
+      <Filter>Fichiers sources\Space\Biomes</Filter>
+    </ClCompile>
+    <ClCompile Include="Biome.cpp">
+      <Filter>Fichiers sources\Space\Biomes</Filter>
+    </ClCompile>
+    <ClCompile Include="BiomeFroid.cpp">
+      <Filter>Fichiers sources\Space\Biomes</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -476,9 +491,6 @@
     <ClInclude Include="PlanetManager.h">
       <Filter>Fichiers d%27en-tête\Space</Filter>
     </ClInclude>
-    <ClInclude Include="Biome.h">
-      <Filter>Fichiers d%27en-tête\Space</Filter>
-    </ClInclude>
     <ClInclude Include="UIElement.h">
       <Filter>Fichiers d%27en-tête\UI</Filter>
     </ClInclude>
@@ -581,6 +593,21 @@
     <ClInclude Include="LightManager.h">
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
+    <ClInclude Include="Profiler.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="QuadMesh.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Biome.h">
+      <Filter>Fichiers d%27en-tête\Space\Biomes</Filter>
+    </ClInclude>
+    <ClInclude Include="BiomeChaud.h">
+      <Filter>Fichiers d%27en-tête\Space\Biomes</Filter>
+    </ClInclude>
+    <ClInclude Include="BiomeFroid.h">
+      <Filter>Fichiers d%27en-tête\Space\Biomes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="PetitMoteur3D.ico">
@@ -598,11 +625,14 @@
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\MiniPhong.fx" />
-    <FxCompile Include="Sprite1.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Shaders\MiniPhongSM.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
+    <FxCompile Include="Shaders\Pixelisation.fx" />
+    <FxCompile Include="Shaders\PostEffect.fx" />
+    <FxCompile Include="Shaders\Distortion.fx" />
+    <FxCompile Include="Shaders\Sprite1.fx" />
   </ItemGroup>
 </Project>
