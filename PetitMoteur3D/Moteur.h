@@ -136,6 +136,11 @@ public:
 		pQuadMesh = new QuadMesh();									// Initialisation du quad mesh
 		PROFILE_END("INIT");
 
+		PROFILE_BEGIN("1 FRAME");
+		PROFILE_END("1 FRAME");
+
+		
+
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
 		LoadingScreen::GetInstance().Quit();

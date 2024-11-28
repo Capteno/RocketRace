@@ -26,6 +26,9 @@ public:
 
 	void Start(const std::string& id) {
 		startTimes[id] = std::chrono::high_resolution_clock::now();
+
+		if (durations.find(id) == durations.end())
+			durations[id] = 0.0f;
 	}
 
 	void End(const std::string& id) {
