@@ -27,6 +27,7 @@ public:
     const std::vector<DirectXMeshObject*>&  GetBackSets()    const { return backSets; }
 
     virtual void Init() = 0;
+    virtual void ReplaceAnimals() = 0;
 
     // === DANS UNE AUTRE CLASSE ? === //
     void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);                                                        // Ici on prends la forme cooké

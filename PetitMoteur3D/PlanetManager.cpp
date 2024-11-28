@@ -84,6 +84,7 @@ void PlanetManager::UpdateActorsPhysX() {
 		pOtherBiome->RemoveAllActorsFromPhysXScene();
 		pCurrentBiome->AddDynamicsActorsToPhysXScene();
 		pCurrentBiome->AddStaticActorsToPhysXScene();
+		pCurrentBiome->ReplaceAnimals();
 		SetIsChangingBiome(false);
 	}
 	else {

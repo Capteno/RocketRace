@@ -42,7 +42,6 @@ public:
     Biome* GetBiomeWarm() { return pBiomeWarm; }
     Biome* GetBiomeCold() { return pBiomeCold; }
     Biome* GetCurrentBiome() { return pCurrentBiome; }
-    void RestartBiomes(){ pCurrentBiome = pBiomeWarm; pOtherBiome = pBiomeCold; }
 
     void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
 

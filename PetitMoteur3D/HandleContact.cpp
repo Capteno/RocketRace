@@ -12,14 +12,28 @@
 void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs) {
     for (PxU32 i = 0; i < nbPairs; ++i) {
 
-        const PxShape* shape = pairs[i].shape[0];
-        PxFilterData filterData = shape->getSimulationFilterData();
+        const PxShape* shape0 = pairs[i].shape[0];
+        const PxShape* shape1 = pairs[i].shape[1];
+        PxFilterData filterData0 = shape0->getSimulationFilterData();
+        PxFilterData filterData1 = shape1->getSimulationFilterData();
 
-        if (filterData.word0 == STypeObject::eVache) {
-            PxActor* actor = shape->getActor();
-            if (actor) {
-                Vache* vache = static_cast<Vache*>(actor->userData);
-                if (vache) { vache->SetIsHit(true); }
+        if (filterData0.word0 == STypeObject::eVache || filterData1.word0 == STypeObject::eVache) {
+            PxActor* actor0 = shape0->getActor();
+
+            if (actor0) {
+                Vache* vache = static_cast<Vache*>(actor0->userData);
+
+                if (vache) {    // Si l'actor 0 est la vache
+                    vache->SetIsHit(true); 
+                }
+                else {          // Si l'actor 1 est la vache
+                    PxActor* actor1 = shape1->getActor();
+
+                    if (actor1) {
+                        Vache* vache = static_cast<Vache*>(actor1->userData);
+                        if (vache) { vache->SetIsHit(true); }
+                    }
+                }
             }
         }
     }
