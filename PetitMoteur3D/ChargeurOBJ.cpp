@@ -61,7 +61,7 @@ namespace PM3D
 	{
 		// On suppose que tout est au même endroit 
 		cheminModele = param.NomChemin;
-		std::string binFilePath = cheminModele + param.NomFichier + "_Mesh.bin";
+		std::string binFilePath = cheminModele + param.NomFichier + "_Mesh.cache";
 
 		if (LoadFromBinary(binFilePath)) {
 			//Successfully loaded from binary

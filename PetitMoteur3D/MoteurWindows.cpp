@@ -265,7 +265,7 @@ void MoteurWindows::EndRenderSceneSpecific()
 
 void MoteurWindows::BeginRenderShadowMaps() {
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
-	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV();
+	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV(STypeLight::SUN);
 
 	pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
 	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
@@ -278,11 +278,30 @@ void MoteurWindows::EndRenderMiniMap() {
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 }
 
+void MoteurWindows::BeginRenderPostFX()
+{
+	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
+	ID3D11RenderTargetView* pPostFXRTV = pDispositif->GetPostFXRTV();
+	// On efface la surface de rendu 
+	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
+	pImmediateContext->ClearRenderTargetView(pPostFXRTV, Couleur);
+
+	// On réinitialise le tampon de profondeur
+	ID3D11DepthStencilView* pDepthStencilView = pDispositif->GetDepthStencilView();
+	pImmediateContext->ClearDepthStencilView(pDepthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
+
+	pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, pDepthStencilView);
+}
+
+void MoteurWindows::EndRenderPostFX()
+{
+
+}
+
 void MoteurWindows::MidRenderShadowMaps() {
-	LightManager::GetInstance().SwitchLight();
 
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
-	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV();
+	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV(STypeLight::MOON);
 
 	pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
 	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
@@ -291,8 +310,6 @@ void MoteurWindows::MidRenderShadowMaps() {
 
 void MoteurWindows::EndRenderShadowMaps()
 {
-	LightManager::GetInstance().SwitchLight();
-
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 }
 

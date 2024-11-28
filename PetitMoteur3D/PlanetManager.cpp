@@ -107,12 +107,12 @@ void PlanetManager::Draw() {
 	pCurrentBiome->Draw();
 }
 
-void PlanetManager::DrawShadowMap() {
-	pMountains->GetMesh()->DrawShadowMap();
+void PlanetManager::DrawShadowMap(STypeLight::Enum typeLight) {
+	pMountains->GetMesh()->DrawShadowMap(typeLight);
 
-	pSphere->GetMesh()->DrawShadowMap();
+	pSphere->GetMesh()->DrawShadowMap(typeLight);
 
-	pCurrentBiome->DrawShadowMap();
+	pCurrentBiome->DrawShadowMap(typeLight);
 }
 
 // ==================================================================================================================================================== //

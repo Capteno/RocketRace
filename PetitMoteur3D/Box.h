@@ -24,7 +24,7 @@ namespace PM3D
 		virtual void Anime(float tempsEcoule);
 
 		void Draw();
-		void DrawShadowMap();
+		void DrawShadowMap(STypeLight::Enum typeLight);
 
 		void SetTexture(Texture* pTexture);
 	};

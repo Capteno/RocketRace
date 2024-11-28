@@ -1,0 +1,37 @@
+#pragma once
+#include <functional>
+#include "MoteurWindows.h"
+
+
+static std::function<void()> f_void = []() {};
+static std::function<void()> f_pause = []() {
+	switch (MoteurWindows::GetInstance().GetGameState()) {
+	case GAME:
+		MoteurWindows::GetInstance().SetGameState(PAUSE);
+		Chronometer::GetInstance().Pause();
+		break;
+	case PAUSE:
+		MoteurWindows::GetInstance().SetGameState(GAME);
+		Chronometer::GetInstance().Resume();
+		break;
+	default:
+		break;
+	}
+	};
+static std::function<void()> f_restart = []() {
+	CameraManager::GetInstance().ResetToThirdPersonCamera();
+	SpaceManager::GetInstance().RestartGame();
+	MoteurWindows::GetInstance().SetGameState(GAME);
+	AudioManager::GetInstance().OnRetry();
+	};
+static std::function<void()> f_quit = []() {
+	MoteurWindows::GetInstance().Quit();
+	};
+static std::function<void()> f_fullscreen = []() {
+	MoteurWindows::GetInstance().ChangeFullScreen();
+	};
+static std::function<void()> f_play = []() {
+	MoteurWindows::GetInstance().SetGameState(GAME);
+	Chronometer::GetInstance().Start();
+	AudioManager::GetInstance().OnPlay();
+	};

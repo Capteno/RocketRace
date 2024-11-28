@@ -55,7 +55,74 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeColdArbreSpruce = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdArbreSpruce->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Spruce.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
 
+    // ========== ARBRE 1 BIOME FROID ========== //
+    chargeurBiomeColdArbre1 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre1->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre1.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 2 BIOME FROID ========== //
+    chargeurBiomeColdArbre2 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre2->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre2.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 3 BIOME FROID ========== //
+    chargeurBiomeColdArbre3 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre3->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre3.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 4 BIOME FROID ========== //
+    chargeurBiomeColdArbre4 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre4->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre4.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 5 BIOME FROID ========== //
+    chargeurBiomeColdArbre5 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre5->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre5.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 6 BIOME FROID ========== //
+    chargeurBiomeColdArbre6 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre6->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre6.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 7 BIOME FROID ========== //
+    chargeurBiomeColdArbre7 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre7->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre7.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 8 BIOME FROID ========== //
+    chargeurBiomeColdArbre8 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre8->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre8.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 9 BIOME FROID ========== //
+    chargeurBiomeColdArbre9 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre9->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre9.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 10 BIOME FROID ========== //
+    chargeurBiomeColdArbre10 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre10->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre10.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 11 BIOME FROID ========== //
+    chargeurBiomeColdArbre11 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre11->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre11.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 12 BIOME FROID ========== //
+    chargeurBiomeColdArbre12 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre12->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre12.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 13 BIOME FROID ========== //
+    chargeurBiomeColdArbre13 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre13->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre13.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 14 BIOME FROID ========== //
+    chargeurBiomeColdArbre14 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre14->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre14.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 15 BIOME FROID ========== //
+    chargeurBiomeColdArbre15 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre15->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre15.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+    // ========== ARBRE 16 BIOME FROID ========== //
+    chargeurBiomeColdArbre16 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdArbre16->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Arbre16.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
+
+
     // ========== HOUSE BIOME FROID ========== //
     chargeurBiomeColdHouse = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdHouse->Chargement(PM3D::ParametresChargement{ "BiomeFroid_House.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+
+    //
 }
