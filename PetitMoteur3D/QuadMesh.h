@@ -12,20 +12,22 @@ namespace PM3D
 	// BUT : Classe de bloc 
 	class QuadMesh : public Objet3D {
 	private:
-		ID3D11ShaderResourceView* pTextureD3D = nullptr;
+
+		struct PostFXParams // toujours un multiple de 16 pour les constantes
+		{
+			XMFLOAT2	remplissage;			// Ne sert à rien, garanti le multiple de 16
+		};
 
 		Sommet* sommets;
 		uint16_t* index_bloc;
 
 	public:
-		QuadMesh(const float dx, const float dy, const float dz);
+		QuadMesh();
 		virtual ~QuadMesh() override;
 
 		void InitEffet() override;
 
 		void Draw() override;
-
-		void SetTexture(Texture* pTexture);
 	};
 
 }

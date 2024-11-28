@@ -14,15 +14,15 @@ namespace PM3D
 	{
 	}
 
-	QuadMesh::QuadMesh(const float dx, const float dy, const float dz)
+	QuadMesh::QuadMesh()
 	{
 		// Les points 
 		XMFLOAT3 point[4] =
 		{
 		XMFLOAT3(-1, 1, 0),		// haut gauche
-		XMFLOAT3(1, 1, -dz),	// haut droite
-		XMFLOAT3(1, -1, -dz),	// bas droite
-		XMFLOAT3(-1, -1, -dz),	// bas gauche
+		XMFLOAT3(1, 1, 0),	// haut droite
+		XMFLOAT3(1, -1, 0),	// bas droite
+		XMFLOAT3(-1, -1, 0),	// bas gauche
 		};
 
 		// Calculer les normales 
@@ -36,7 +36,7 @@ namespace PM3D
 			Sommet(point[3], n, XMFLOAT2(0.0f, 1.0f)),
 			});
 
-		uint16_t index_bloc[36] =
+		uint16_t index_bloc[6] =
 		{
 			0,1,2,
 			0,2,3
@@ -128,36 +128,7 @@ namespace PM3D
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 
 		// Initialiser et sélectionner les « constantes » du VS
-		ShadersParams sp;
-
-		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
-		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
-		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
-
-		sp.matWorld					= XMMatrixTranspose(matWorld);
-		sp.matWorldViewProj			= XMMatrixTranspose(matWorld * viewProj);
-		sp.matSunWorldViewProj		= XMMatrixTranspose(matWorld * lightSunViewProj);
-		sp.matMoonWorldViewProj		= XMMatrixTranspose(matWorld * lightMoonViewProj);
-
-		sp.vCamera = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
-
-		sp.vLumiere					= INIT_POS_SUNLIGHT;
-		sp.vAEcl					= INIT_SUN_AMBIENT;
-		sp.vDEcl					= INIT_SUN_DIFFUSE;
-		sp.vSEcl					= INIT_SUN_SPECULAR;
-
-		sp.vLumiere2				= INIT_POS_MOONLIGHT;
-		sp.vAEcl2					= INIT_MOON_AMBIENT;
-		sp.vDEcl2					= INIT_MOON_DIFFUSE;
-		sp.vSEcl2					= INIT_MOON_SPECULAR;
-
-		sp.vAMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vDMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-		sp.vSMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
-
-		sp.puissance				= 1.0f;
-		sp.bTex						= (!pTextureD3D) ? 0 : 1;
+		PostFXParams sp;
 
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
@@ -166,12 +137,9 @@ namespace PM3D
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
 
-		if (sp.bTex == 1) {
-			// Activation de la texture 
-			ID3DX11EffectShaderResourceVariable* variableTexture;
-			variableTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-			variableTexture->SetResource(pTextureD3D);
-		}
+		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
+		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
+		variablePostFXTexture->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetPostFXSRV());
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
@@ -180,15 +148,10 @@ namespace PM3D
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 		pCB->SetConstantBuffer(pConstantBuffer);
 
-		pImmediateContext->DrawIndexed(36, 0, 0);
+		pImmediateContext->DrawIndexed(6, 0, 0);
 
 		/*variableTextureSMMoon->SetResource(nullptr);
 		variableTextureSMSun->SetResource(nullptr);
 		pPasse->Apply(0, pImmediateContext);*/
-	}
-
-	void QuadMesh::SetTexture(Texture* pTexture)
-	{
-		pTextureD3D = pTexture->GetD3DTexture();
 	}
 }

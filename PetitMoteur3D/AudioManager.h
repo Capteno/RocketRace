@@ -30,7 +30,7 @@ public:
 
     void Init();
     void Update();
-    void Shutdown();
+    void Cleanup();
     int ErrorCheck(FMOD_RESULT result);
 
     void LoadBank(const string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);

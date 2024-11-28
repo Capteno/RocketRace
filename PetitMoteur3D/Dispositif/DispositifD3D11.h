@@ -33,7 +33,12 @@ namespace PM3D
 		ID3D11DepthStencilView* pShadowMapDSVMoon;
 		ID3D11ShaderResourceView* pShadowMapSRVMoon;
 
+		ID3D11Texture2D* pPostFXTexture;
+		ID3D11ShaderResourceView* pPostFXSRV;
+		ID3D11RenderTargetView* pPostFXRTV;
+
 		ID3D11RasterizerState* mSolidCullBackRS;
+
 		// Pour le mélange alpha (transparence)
 		ID3D11BlendState* alphaBlendEnable;
 		ID3D11BlendState* alphaBlendDisable;
@@ -56,7 +61,9 @@ namespace PM3D
 		ID3D11DepthStencilView* GetShadowMapDSV(STypeLight::Enum typeLight);
 		ID3D11ShaderResourceView* GetShadowMapSRV(STypeLight::Enum typeLight);
 
-
+		ID3D11Texture2D* GetPostFXTexture() { return pPostFXTexture; }
+		ID3D11ShaderResourceView* GetPostFXSRV() { return pPostFXSRV; }
+		ID3D11RenderTargetView* GetPostFXRTV() { return pPostFXRTV; }
 
 		virtual void PresentSpecific() override;
 
@@ -69,6 +76,8 @@ namespace PM3D
 		void CreateDepthStencil(int width, int height);
 
 		void CreateShadowMap(int width, int height);
+
+		void CreatePostFX(int width, int height);
 
 		void SetViewPort(int width, int height);
 		

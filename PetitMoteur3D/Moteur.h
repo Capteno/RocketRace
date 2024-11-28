@@ -19,6 +19,7 @@
 
 #include "GameObject/TypeObject.h"
 #include "ObjetMesh.h"
+#include "QuadMesh.h"
 #include "GameObject/DynamicMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/DirectXMeshObject.h"
@@ -81,8 +82,14 @@ protected:
 	virtual void BeginRenderShadowMaps() = 0;
 	virtual void MidRenderShadowMaps() = 0;
 	virtual void EndRenderShadowMaps() = 0;
+
 	virtual void BeginRenderMiniMap() = 0;
 	virtual void EndRenderMiniMap() = 0;
+
+	virtual void BeginRenderPostFX() = 0;
+	virtual void EndRenderPostFX() = 0;
+
+	QuadMesh* pQuadMesh = nullptr;							// Un objet 3D
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
@@ -117,6 +124,8 @@ public:
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
 
 		AudioManager::GetInstance().Init();							// Initialisation du moteur audio
+
+		pQuadMesh = new QuadMesh();									// Initialisation du quad mesh
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
@@ -196,15 +205,18 @@ private:
 
 
 
-		BeginRenderSceneSpecific();
-
+		BeginRenderPostFX();
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
+		EndRenderPostFX();
+
+
+		BeginRenderSceneSpecific();
+		pQuadMesh->Draw(); // On dessine le quad mesh
 		BeginRenderMiniMap();
 		UIManager::GetInstance().UpdateMiniMap();
 		EndRenderMiniMap();
 		UIManager::GetInstance().GetMesh()->Draw(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
-		//RenderManager::GetInstance().RenderScene();
 
 		EndRenderSceneSpecific();
 		return true;
@@ -233,6 +245,11 @@ public:
 
 private:
 	void Cleanup() {
+		if (pQuadMesh) { // Détruire le quad mesh
+			delete pQuadMesh;
+			pQuadMesh = nullptr;
+		}
+
 		//UIManager::GetInstance().Cleanup();
 		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
@@ -240,6 +257,7 @@ private:
 		RenderManager::GetInstance().Cleanup();
 		CameraManager::GetInstance().Cleanup();
 		TextureManager::GetInstance().Cleanup();
+		AudioManager::GetInstance().Cleanup();
 		ImGuiManager::GetInstance().Cleanup();
 		
 		if (pDispositif) { // Détruire le dispositif 
