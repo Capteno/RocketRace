@@ -28,7 +28,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     float4 couleurTexture = textureEntree.Sample(SampleState, vs.coordTex);
     
     
-    if (d < 35)
+    if (d < 1)
     {
         // Échantillonner la couleur du pixel à partir de la texture
         return couleurTexture;
