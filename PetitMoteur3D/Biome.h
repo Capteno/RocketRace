@@ -8,7 +8,7 @@
 
 class Biome
 {
-private:
+protected:
     std::vector<PhysXStaticObject*> invTriggers;    // Triggers invisibles
     std::vector<StaticMeshObject*>  visTriggers;    // Triggers visibles
     std::vector<DynamicMeshObject*> animals;
@@ -26,44 +26,15 @@ public:
     const std::vector<StaticMeshObject*>&   GetColliders()   const { return colliders; }
     const std::vector<DirectXMeshObject*>&  GetBackSets()    const { return backSets; }
 
-	void InitBiomeCold();
-	void InitBiomeWarm();
+    virtual void Init() = 0;
 
-    void InitTriggBiomeWarmToCold();
-    void InitTriggBiomeColdToWarm();
-
-    void InitMountainsBiomeWarm();
-    void InitMountainsBiomeCold();
-
-    void InitLavaBiomeWarm();
-    void InitWaterZonesBiomeWarm();
-
-    void InitTreesBiomeWarm();
-    void InitTreesBiomeCold();
-
-    void InitHerbeBiomeWarm();
-
-    void InitHaybalesBiomeWarm();
-    void InitInclinesBiomeWarm();
-    void InitBarriersBiomeWarm();
-
-    void InitBoostsBiomeWarm();
-    void InitBoostsBiomeCold();
-
-    void InitHousesBiomeWarm();
-    void InitHousesBiomeCold();
-
-    void InitCowsBiomeWarm();
-
-    //void CreateInvTriggerPhysXBlender();
-    //void CreateVisTriggerPhysXBlender();
-
+    // === DANS UNE AUTRE CLASSE ? === //
     void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);                                                        // Ici on prends la forme cooké
     void CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom);   // Ici on fait nous mêmes la forme avec une box
     void CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA);
-
     void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);
 
+    // === DANS UNE AUTRE CLASSE ? === //
     void CreateCow(PxQuat quat);
     void CreateBoost(PxTransform transform, bool isInBiomeA);
     void CreateRandomHerbe();
@@ -85,11 +56,4 @@ public:
     void DrawShadowMap(STypeLight::Enum typeLight);
 
     void Cleanup();
-
-
-
-
-    // =>
-    void RemoveInvTrigger(PxActor* object);
-    void RemoveVisTrigger(PxActor* object);
 };

@@ -11,8 +11,8 @@ void PlanetManager::InitAllObjects() {
 	InitSphere();
 	InitMountains();
 
-	pBiomeCold->InitBiomeCold();
-	pBiomeWarm->InitBiomeWarm();
+	pBiomeCold->Init();
+	pBiomeWarm->Init();
 }
 
 void PlanetManager::InitSphere() {

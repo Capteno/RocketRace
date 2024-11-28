@@ -80,3 +80,6 @@ Temps init cold houses : 1305 ms
 Temps init cold houses : 1337 ms
 Temps init cold houses : 1551 ms
 Temps init cold houses : 1441 ms
+Temps init cold houses : 4007 ms
+Temps init cold houses : 3806 ms
+Temps init cold houses : 316 ms

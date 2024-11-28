@@ -1,7 +1,8 @@
 #pragma once
 
 #include "MoteurWindows.h"
-#include "Biome.h"
+#include "BiomeChaud.h"
+#include "BiomeFroid.h"
 
 #include <vector>
 
@@ -22,9 +23,9 @@ private:
     StaticMeshObject* pMountains = nullptr;
     StaticMeshObject* pSphere = nullptr;
 
-    Biome* pBiomeWarm = new Biome();    // Biome A
-    Biome* pBiomeCold = new Biome();    // Biome B
-    Biome* pCurrentBiome = pBiomeWarm;  // On commence dans le Biome A
+    Biome* pBiomeWarm = new BiomeChaud();       // Biome A
+    Biome* pBiomeCold = new BiomeFroid();       // Biome B
+    Biome* pCurrentBiome = pBiomeWarm;          // On commence dans le Biome A
     Biome* pOtherBiome = pBiomeCold;    
 
     bool isChangingBiome;
