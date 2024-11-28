@@ -25,23 +25,23 @@ void Biome::InitBiomeWarm() {
 	//InitWaterZonesBiomeWarm();
 
 	//InitInclinesBiomeWarm();
-	InitHousesBiomeWarm();
+	//InitHousesBiomeWarm();
 
 	//InitTreesBiomeWarm();
 	//InitHerbeBiomeWarm();
-	InitBarriersBiomeWarm();
+	//InitBarriersBiomeWarm();
 	//InitHaybalesBiomeWarm();
 
 	//InitBoostsBiomeWarm();
-	//InitCowsBiomeWarm();
+	InitCowsBiomeWarm();
 }
 
 void Biome::InitBiomeCold() {
-	InitTriggBiomeColdToWarm();
+	//InitTriggBiomeColdToWarm();
 	//InitMountainsBiomeCold();
 
-	//InitHousesBiomeCold();
-	//InitTreesBiomeCold();
+	InitHousesBiomeCold();
+	InitTreesBiomeCold();
 }
 
 // ============================================================ TRIGGEUR CHANGEMENT DE BIOME =========================================================== //
@@ -151,17 +151,64 @@ void Biome::InitTreesBiomeCold() {
 		float rotX, rotY, rotZ;
 
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			int nbRandom = std::rand() % 3;
+			int nbRandom = std::rand() % 17;
 			ChargeurOBJ chargeur;
+
 			if (nbRandom == 0) { // Génération aléatoire pour le choix de l'obj de l'arbre
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin();
 			}
 			else if (nbRandom == 1) {
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSansFeuilles();
 			}
-			else {
-				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSpruce();
+			else if (nbRandom == 2) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre1();
 			}
+			else if (nbRandom == 3) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre2();
+			}
+			else if (nbRandom == 4) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre3();
+			}
+			else if (nbRandom == 5) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre4();
+			}
+			else if (nbRandom == 6) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre5();
+			}
+			else if (nbRandom == 7) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre6();
+			}
+			else if (nbRandom == 8) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre7();
+			}
+			else if (nbRandom == 9) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre8();
+			}
+			else if (nbRandom == 10) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre9();
+			}
+			else if (nbRandom == 11) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre10();
+			}
+			else if (nbRandom == 12) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre11();
+			}
+			else if (nbRandom == 13) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre12();
+			}
+			else if (nbRandom == 14) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre13();
+			}
+			else if (nbRandom == 15) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre14();
+			}
+			else if (nbRandom == 16) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre15();
+			}
+			else {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre16();
+			}
+
 
 
 			CreateCollidersPhysXBlenderWithQuat(
