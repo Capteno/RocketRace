@@ -137,6 +137,8 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
     <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
     <ClCompile Include="Biome.cpp" />
+    <ClCompile Include="BiomeChaud.cpp" />
+    <ClCompile Include="BiomeFroid.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
@@ -238,6 +240,8 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
     <ClInclude Include="Autres\serialization\SerializationCommon.h" />
     <ClInclude Include="Biome.h" />
+    <ClInclude Include="BiomeChaud.h" />
+    <ClInclude Include="BiomeFroid.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
