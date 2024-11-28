@@ -244,6 +244,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="functions.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="MiniMapMesh.h" />
+    <ClInclude Include="Profiler.h" />
     <ClInclude Include="QuadMesh.h" />
     <ClInclude Include="SelectedView.h" />
     <ClInclude Include="TypeLight.h" />
@@ -322,7 +323,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <FxCompile Include="Shaders\PostEffect.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
-    <FxCompile Include="Sprite1.fx" />
+    <FxCompile Include="Shaders\Sprite1.fx" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

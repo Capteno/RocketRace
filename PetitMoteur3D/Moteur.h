@@ -40,6 +40,8 @@
 
 #include "Constantes.h"
 
+#include "Profiler.h"
+
 #include <iostream>
 #include <fstream>
 #include <vector>
@@ -103,6 +105,7 @@ public:
 // ==================================================================================================================================================== //
 
 	bool Initialisations() {
+		PROFILE_BEGIN("INIT");
 		std::srand(static_cast<unsigned>(std::time(0)));			// Pour générer des nombres aléatoires
 
 		InitialisationsSpecific();									// Initialisations propre à la plateforme
@@ -126,6 +129,7 @@ public:
 		AudioManager::GetInstance().Init();							// Initialisation du moteur audio
 
 		pQuadMesh = new QuadMesh();									// Initialisation du quad mesh
+		PROFILE_END("INIT");
 
 		TempsSuivant = GetTimeSpecific();							// Initialisation du temps de l'animation
 		TempsCompteurPrecedent = TempsSuivant; 						// Initialisation du temps de l'animation
@@ -160,56 +164,58 @@ private:
 		const double TempsEcoule = GetTimeIntervalsInSec(TempsCompteurPrecedent, TempsCompteurCourant);
 
 		if (TempsEcoule > ECART_TEMPS) {
-			
+			PROFILE_BEGIN("1 FRAME");
 			if (earlyPresent)
 				pDispositif->Present();
 
-			UpdateInputs();
+			UpdateScene(TempsEcoule);	// On met à jour la scène
 			
-			VehicleManager::GetInstance().HandleInput();
-			UIManager::GetInstance().HandleInputs();
-			CameraManager::GetInstance().HandleCameras(TempsEcoule);
-
-			if (gameState == GAME) {
-				SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
-				PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
-				SpaceManager::GetInstance().Update();				// On met à jour la scène
-				SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
-				LightManager::GetInstance().Update();				// On met à jour les lumières
-				AudioManager::GetInstance().Update();				// On met à jour le moteur audio
-			}
-			UIManager::GetInstance().UpdateUI();
-			
-			RenderScene(); // On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			RenderScene();				// On rend l’image sur la surface de travail (tampon d’arrière plan) 
 
 			if (!earlyPresent)
 				pDispositif->Present(); // Utile pendant les resize de fenêtre
 
 			TempsCompteurPrecedent = TempsCompteurCourant; // Calcul du temps du prochain affichage
-			
+			PROFILE_END("1 FRAME");
 		}
 	}
 	
-	// Fonctions spécifiques au rendu et à la présentation de la scène 
-	bool RenderScene() {
+	void UpdateScene(float TempsEcoule) {
+		PROFILE("UPDATE");
+
+		UpdateInputs();
+
+		VehicleManager::GetInstance().HandleInput();
+		UIManager::GetInstance().HandleInputs();
+		CameraManager::GetInstance().HandleCameras(TempsEcoule);
+
+		if (gameState == GAME) {
+			SpaceManager::GetInstance().UpdateActorsPhysX();	// On met à jour les acteurs physiques
+			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
+			SpaceManager::GetInstance().Update();				// On met à jour la scène
+			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
+			LightManager::GetInstance().Update();				// On met à jour les lumières
+			AudioManager::GetInstance().Update();				// On met à jour le moteur audio
+		}
+		UIManager::GetInstance().UpdateUI();
+	}
+
+	void RenderScene() {
+		PROFILE("RENDER");
+		
+		// ===== Shadow Maps =====
 		BeginRenderShadowMaps();
-
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
-
 		MidRenderShadowMaps();
-
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
-
 		EndRenderShadowMaps();
 
-
-
-
+		// ===== Post FX =====
 		BeginRenderPostFX();
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
 		EndRenderPostFX();
 
-
+		// ===== Scene & UI =====
 		BeginRenderSceneSpecific();
 		pQuadMesh->Draw(); // On dessine le quad mesh
 		BeginRenderMiniMap();
@@ -217,9 +223,7 @@ private:
 		EndRenderMiniMap();
 		UIManager::GetInstance().GetMesh()->Draw(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
-
 		EndRenderSceneSpecific();
-		return true;
 	}
 
 	bool UpdateInputs() {

@@ -1,6 +1,11 @@
 .vs/
-PetitMoteur3D/imgui.ini
+*imgui.ini
+*imgui*.ini
+*Mesh.bin
+*Cooked.bin
 PetitMoteur3D/log.txt
+
+
 PetitMoteur3D/x64/Debug/*
 !PetitMoteur3D/x64/Debug/*.dll
 !PetitMoteur3D/x64/Debug/*.lib
@@ -8,3 +13,6 @@ PetitMoteur3D/x64/Debug/*
 PetitMoteur3D/x64/Release/*
 !PetitMoteur3D/x64/Release/*.dll
 !PetitMoteur3D/x64/Release/*.lib
+/PetitMoteur3D/imgui.ini
+/PetitMoteur3D/log.txt
+/PetitMoteur3D/logHouseCold.txt
