@@ -25,23 +25,23 @@ void Biome::InitBiomeWarm() {
 	//InitWaterZonesBiomeWarm();
 
 	//InitInclinesBiomeWarm();
-	InitHousesBiomeWarm();
+	//InitHousesBiomeWarm();
 
 	//InitTreesBiomeWarm();
 	//InitHerbeBiomeWarm();
-	InitBarriersBiomeWarm();
+	//InitBarriersBiomeWarm();
 	//InitHaybalesBiomeWarm();
 
 	//InitBoostsBiomeWarm();
-	//InitCowsBiomeWarm();
+	InitCowsBiomeWarm();
 }
 
 void Biome::InitBiomeCold() {
-	InitTriggBiomeColdToWarm();
+	//InitTriggBiomeColdToWarm();
 	//InitMountainsBiomeCold();
 
-	//InitHousesBiomeCold();
-	//InitTreesBiomeCold();
+	InitHousesBiomeCold();
+	InitTreesBiomeCold();
 }
 
 // ============================================================ TRIGGEUR CHANGEMENT DE BIOME =========================================================== //
@@ -88,6 +88,30 @@ void Biome::InitMountainsBiomeWarm() {
 	ChargeurOBJ chargeurMontagne4;
 	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
 	CreateCollidersCookedBlender(chargeurMontagne4,  "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuArche1;
+	chargeuArche1.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuArche2;
+	chargeuArche2.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuArche2, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuPont1;
+	chargeuPont1.Chargement(ParametresChargement{ "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuPont1, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuPont2;
+	chargeuPont2.Chargement(ParametresChargement{ "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuPont2, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuDrapeauFrance1;
+	chargeuDrapeauFrance1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\" });
+	CreateCollidersCookedBlender(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
+
+	ChargeurOBJ chargeuDrapeauFrance2;
+	chargeuDrapeauFrance2.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\" });
+	CreateCollidersCookedBlender(chargeuDrapeauFrance2, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
 }
 
 void Biome::InitMountainsBiomeCold() {
@@ -151,17 +175,64 @@ void Biome::InitTreesBiomeCold() {
 		float rotX, rotY, rotZ;
 
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			int nbRandom = std::rand() % 3;
+			int nbRandom = std::rand() % 17;
 			ChargeurOBJ chargeur;
+
 			if (nbRandom == 0) { // Génération aléatoire pour le choix de l'obj de l'arbre
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin();
 			}
 			else if (nbRandom == 1) {
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSansFeuilles();
 			}
-			else {
-				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSpruce();
+			else if (nbRandom == 2) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre1();
 			}
+			else if (nbRandom == 3) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre2();
+			}
+			else if (nbRandom == 4) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre3();
+			}
+			else if (nbRandom == 5) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre4();
+			}
+			else if (nbRandom == 6) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre5();
+			}
+			else if (nbRandom == 7) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre6();
+			}
+			else if (nbRandom == 8) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre7();
+			}
+			else if (nbRandom == 9) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre8();
+			}
+			else if (nbRandom == 10) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre9();
+			}
+			else if (nbRandom == 11) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre10();
+			}
+			else if (nbRandom == 12) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre11();
+			}
+			else if (nbRandom == 13) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre12();
+			}
+			else if (nbRandom == 14) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre13();
+			}
+			else if (nbRandom == 15) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre14();
+			}
+			else if (nbRandom == 16) {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre15();
+			}
+			else {
+				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre16();
+			}
+
 
 
 			CreateCollidersPhysXBlenderWithQuat(
@@ -254,7 +325,7 @@ void Biome::InitHaybalesBiomeWarm() {
 		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot(),
-				PxVec3(1.5f, 2.0f, 4.0f),
+				PxVec3(2.0f, 2.0f, 3.85f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				1.0f,
@@ -286,7 +357,7 @@ void Biome::InitBarriersBiomeWarm() {
 		if (lineStream >> rotX >> rotY ) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
-				PxVec3(0.5f, 4.0f, 10.0f),
+				PxVec3(0.75f, 4.0f, 10.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				+2.0f,
@@ -322,7 +393,7 @@ void Biome::InitHousesBiomeCold() {
 
 			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
-				PxVec3(1.1f, 4.0f, 1.1f),
+				PxVec3(5.9f, 4.0f, 6.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				0.5f,
 				-2.0f,
@@ -355,6 +426,7 @@ void Biome::InitHousesBiomeWarm() {
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
 		float rotX, rotY, diffRadius;
+		PxVec3 size;
 
 		if (lineStream >> rotX >> rotY) {
 			int nbRandom = std::rand() % 2;
@@ -362,15 +434,17 @@ void Biome::InitHousesBiomeWarm() {
 			if (nbRandom == 0) {
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse();
 				diffRadius = -2.0f;
+				size = PxVec3(9.0f, 4.0f, 7.0f);
 			}
 			else {
 				chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2();
 				diffRadius = -0.7f;
+				size = PxVec3(5.9f, 4.0f, 6.0f);
 			}
 
 			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
-				PxVec3(1.1f, 4.0f, 1.1f),
+				size,
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				diffRadius,
@@ -397,7 +471,7 @@ void Biome::InitHousesBiomeWarm() {
 
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
-				PxVec3(1.1f, 4.0f, 1.1f),
+				PxVec3(9.0f, 4.0f, 7.0f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
 				-2.0f,
