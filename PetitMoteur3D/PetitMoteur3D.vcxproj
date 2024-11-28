@@ -324,7 +324,9 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <FxCompile Include="Shaders\MiniPhong.fx" />
     <FxCompile Include="Shaders\MiniPhongSM.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
+    <FxCompile Include="Shaders\Pixelisation.fx" />
     <FxCompile Include="Shaders\PostEffect.fx" />
+    <FxCompile Include="Shaders\Distortion.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Shaders\Sprite1.fx" />
