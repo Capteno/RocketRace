@@ -19,8 +19,12 @@ public:
 
 	void Init();
 	void Cleanup();
-
 	void Draw();
+
+	void ShowVehicleInfo();
+	void ShowCameraInfo();
+	void ShowAutresInfo();
+	void ShowProfilerInfo();
 
 	int nTimer = 0;
 };
