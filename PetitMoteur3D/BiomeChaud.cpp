@@ -16,7 +16,7 @@
 void BiomeChaud::Init() {
 
 	InitReliefs();				// Initialisation des reliefs
-	InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
