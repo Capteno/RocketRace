@@ -6,26 +6,48 @@ class BiomeChaud : public Biome
 {
 	virtual void Init() override;
 
-	void InitTriggBiomeWarmToCold();
+	void InitTriggers();
+	void InitTriggChangementBiome();
 
-	void InitMountainsBiomeWarm();
+	void InitReliefs();
+	void InitMountains();
+	void InitMountainsArches();
+	void InitBridges();
+	void InitJumps();
 
-	void InitLavaBiomeWarm();
+	void InitDeathZones();
+	void InitLava();
+	void InitWaterZones();
 
-	void InitWaterZonesBiomeWarm();
+	void InitBuildings();
+	void InitHouses();
+	void InitStores();
 
-	void InitTreesBiomeWarm();
+	void InitProps();
+	void InitMountainsFlags();
+	void InitTrees();
+	void InitHaybales();
+	void InitBarriers();
 
-	void InitHaybalesBiomeWarm();
 
-	void InitInclinesBiomeWarm();
+	void InitBonusMalus();
+	void InitMalus();
+	void InitBonus();
+	void InitMysteries();
+	void InitBoosts();
 
-	void InitBarriersBiomeWarm();
+	void InitAnimals();
+	void InitCows();
 
-	void InitBoostsBiomeWarm();
 
-	void InitHousesBiomeWarm();
+	void CreateCow(PxQuat quat);
 
-	void InitCowsBiomeWarm();
+	void CreateHouse(PxQuat quat);
+	void CreateHouse1(PxQuat quat);
+	void CreateHouse2(PxQuat quat);
+
+	void CreateStore(PxQuat quat);
+
+	void CreateTree(PxQuat quat);
 };
 

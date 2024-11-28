@@ -12,8 +12,6 @@
 #include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
-#include "Vache.h"
-
 // ==================================================================================================================================================== //
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
@@ -108,16 +106,6 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
 		visTriggers.push_back(pBoost);
 	}
-}
-
-void Biome::CreateCow(PxQuat quat) {
-
-	const PxVec3 centerToPosCow = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET - 2.0f);
-	const PxQuat rotationCow = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosCow);
-
-	Vache* pVache = new Vache(PxTransform(positionCow, rotationCow), true);
-	animals.push_back(pVache);
 }
 
 // ==================================================================================================================================================== //
