@@ -140,14 +140,13 @@ namespace PM3D
 					sp.bTex = 0;
 				}
 
-				// IMPORTANT pour ajuster les param.
-				pPasse->Apply(0, pImmediateContext);
-
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 				pCB->SetConstantBuffer(pConstantBuffer);
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
+				// IMPORTANT pour ajuster les param.
+				pPasse->Apply(0, pImmediateContext);
 				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
 			}
 		}

@@ -79,16 +79,22 @@ void PlanetManager::UpdateCurrentBiome() {
 }
 
 void PlanetManager::UpdateActorsPhysX() {
-	if (isChangingBiome) { // On est en train de changer de biome
-		UpdateCurrentBiome();
-		pOtherBiome->RemoveAllActorsFromPhysXScene();
-		pCurrentBiome->AddDynamicsActorsToPhysXScene();
-		pCurrentBiome->AddStaticActorsToPhysXScene();
-		pCurrentBiome->ReplaceAnimals();
+	if (isChangingBiome) {
+		UpdateCurrentBiome();								// On inverse les pointeurs du biome courant / autre
+
+		pOtherBiome->RemoveAllActorsFromPhysXScene();		// On enlève tous les acteurs du biome que l'on vient de quitter
+		pCurrentBiome->AddDynamicsActorsToPhysXScene();		// On ajoute tous les acteurs dynamiques au biome courant
+		pCurrentBiome->AddStaticActorsToPhysXScene();		// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+
+		pCurrentBiome->ReplaceAnimals();					// On replace les animals qu'on a envoyé dans l'espace intergalactique (pauvre vache)
+
+		pCurrentBiome->AddMysteriesBox();					// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
+		pCurrentBiome->RestartNbMysterieBoxTaken();			// On remets le nombre de mysterie box prises à 0
+
 		SetIsChangingBiome(false);
 	}
 	else {
-		pCurrentBiome->UpdateStaticActorsFromPhysXScene();
+		pCurrentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome que l'on vient de quitter & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
 	}
 }
 

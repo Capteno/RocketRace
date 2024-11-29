@@ -186,22 +186,10 @@ namespace PM3D
 		pD3DDevice->CreateBuffer(&bd, NULL, &pConstantBuffer);
 
 		// Pour l’effet 
-		ID3DBlob* pFXBlob = NULL;
-
-		DXEssayer(D3DCompileFromFile(L"Shaders/Skybox.fx", 0, 0, 0,
-			"fx_5_0", 0, 0,
-			&pFXBlob, 0),
-			0);
-
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(),
-			pFXBlob->GetBufferSize(),
-			0,
-			pD3DDevice,
-			&pEffet);
-		pFXBlob->Release();
-
+		pEffet = ShaderManager::GetInstance().GetShader("Skybox")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
+
 		// Créer l’organisation des sommets pour le VS de notre effet 
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
 		pPasse->GetVertexShaderDesc(&effectVSDesc);

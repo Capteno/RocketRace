@@ -202,12 +202,14 @@ namespace PM3D
 			variableTexture->SetResource(pTextureD3D);
 		}
 
-		// **** Rendu de l’objet 
-		pPasse->Apply(0, pImmediateContext);
+		
 
 		// Nous n’avons qu’un seul CBuffer 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 		pCB->SetConstantBuffer(pConstantBuffer);
+
+		// **** Rendu de l’objet 
+		pPasse->Apply(0, pImmediateContext);
 
 		pImmediateContext->DrawIndexed(36, 0, 0);
 
