@@ -102,7 +102,7 @@ PxVec3 PhysXManager::GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender) {
 	// Manipulation à cause des différents repère entre Blender et PhysX
 	quatBlender.x = -quatBlender.x;
 	const float yQuatSave = -quatBlender.y;
-	quatBlender.y = quatBlender.z;
+	quatBlender.y = -quatBlender.z;
 	quatBlender.z = yQuatSave;
 
 	PxVec3 centerToPosOBJ = quatBlender.getNormalized().rotate(UP_PHYSX);
