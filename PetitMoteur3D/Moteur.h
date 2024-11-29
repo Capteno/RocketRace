@@ -35,6 +35,7 @@
 #include "LightManager.h"
 #include "AudioManager.h"
 #include "ShaderManager.h"
+#include "PostFXManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -90,9 +91,6 @@ protected:
 	virtual void BeginRenderMiniMap() = 0;
 	virtual void EndRenderMiniMap() = 0;
 
-	virtual void BeginRenderPostFX() = 0;
-	virtual void EndRenderPostFX() = 0;
-
 	QuadMesh* pQuadMesh = nullptr;							// Un objet 3D
 
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
@@ -121,6 +119,8 @@ public:
 		ChargeurOBJManager::GetInstance().InitChargeurs();			// Initialisation de tous les chargeurs OBJ redondant
 		
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
+
+		PostFXManager::GetInstance().Init();
 		
 		VehicleManager::GetInstance().Init();						// Initialisation du véhicule
 		SpaceManager::GetInstance().Init();							// Initialisation de l'ensemble de l'espace (la scene)
@@ -227,13 +227,15 @@ private:
 		EndRenderShadowMaps();
 
 		// ===== Post FX =====
-		BeginRenderPostFX();
+		PostFXManager::GetInstance().BeginRenderPostFX();
+
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
-		EndRenderPostFX();
+
+		PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
+
+		PostFXManager::GetInstance().EndRenderPostFX();
 
 		// ===== Scene & UI =====
-		BeginRenderSceneSpecific();
-		pQuadMesh->Draw(); // On dessine le quad mesh
 		BeginRenderMiniMap();
 		UIManager::GetInstance().UpdateMiniMap();
 		EndRenderMiniMap();

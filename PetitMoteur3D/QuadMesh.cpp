@@ -1,12 +1,13 @@
 ﻿#include "stdafx.h"
+#include "MoteurWindows.h" 
 #include "QuadMesh.h"
 
+#include "PostFXManager.h"
 #include "LightManager.h"
-#include "stdafx.h" 
-#include "Sommet.h" 
-#include "MoteurWindows.h" 
+
 #include "resource.h" 
 #include "util.h" 
+
 
 namespace PM3D
 {
@@ -68,8 +69,6 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer), 0);
 
 		InitEffet();
-
-		vertices = std::move(sommets);
 	}
 
 	void QuadMesh::InitEffet()
@@ -100,7 +99,6 @@ namespace PM3D
 		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
 		pVertexLayout = nullptr;
 		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
-
 
 		CreateSamplerState();
 	}
@@ -136,7 +134,7 @@ namespace PM3D
 
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
 		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetPostFXSRV());
+		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
 
 		// Nous n’avons qu’un seul CBuffer 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");

@@ -23,13 +23,10 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 
-
 		// ================== MINIPHONG ==================
 		pEffet = ShaderManager::GetInstance().GetShader("MiniMap")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
-
-
 
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
@@ -94,8 +91,6 @@ namespace PM3D
 					sp.bTex = 0;
 				}
 
-				
-
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 				pCB->SetConstantBuffer(pConstantBuffer);
@@ -107,8 +102,6 @@ namespace PM3D
 				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
 			}
 		}
-
-		pPasse->Apply(0, pImmediateContext);
 	}
 
 	MiniMapMesh::MiniMapMesh(const IChargeur& chargeur)

@@ -4,6 +4,7 @@
 #include "InfoDispositif.h"
 #include "../CameraManager.h"
 #include "../LightManager.h"
+#include "../PostFXManager.h"
 #include "../Util.h" 
 
 namespace PM3D
@@ -131,7 +132,7 @@ namespace PM3D
 		
 		CreateShadowMap(widthWindow, heightWindow);
 		CreatePostFX(widthWindow, heightWindow);
-
+		
 		InitDepthBuffer();
 
 		
@@ -226,6 +227,7 @@ namespace PM3D
 		CreateDepthStencil(width, height);
 		CreatePostFX(width, height);
 		CreateShadowMap(width, height);
+		PostFXManager::GetInstance().UpdateSize(width, height);
 
 		SetViewPort(width, height);
 	}

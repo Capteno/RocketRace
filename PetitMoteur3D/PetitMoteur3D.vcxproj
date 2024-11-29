@@ -142,11 +142,14 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
+    <ClCompile Include="Distortion.cpp" />
     <ClCompile Include="Light.cpp" />
     <ClCompile Include="LightManager.cpp" />
     <ClCompile Include="LoadingScreen.cpp" />
     <ClCompile Include="MiniMapMesh.cpp" />
     <ClCompile Include="Objet3D.cpp" />
+    <ClCompile Include="Pixelisation.cpp" />
+    <ClCompile Include="PostFXManager.cpp" />
     <ClCompile Include="QuadMesh.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderManager.cpp" />
@@ -248,10 +251,13 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
+    <ClInclude Include="Distortion.h" />
     <ClInclude Include="functions.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="MiniMapMesh.h" />
+    <ClInclude Include="Pixelisation.h" />
+    <ClInclude Include="PostFXManager.h" />
     <ClInclude Include="Profiler.h" />
     <ClInclude Include="QuadMesh.h" />
     <ClInclude Include="SelectedView.h" />
@@ -333,6 +339,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <FxCompile Include="Shaders\Pixelisation.fx" />
     <FxCompile Include="Shaders\PostEffect.fx" />
     <FxCompile Include="Shaders\Distortion.fx" />
+    <FxCompile Include="Shaders\RadialBlur.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
     <FxCompile Include="Shaders\Sprite1.fx" />
