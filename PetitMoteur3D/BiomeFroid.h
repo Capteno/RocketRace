@@ -5,15 +5,38 @@
 class BiomeFroid : public Biome
 {
 	virtual void Init() override;
+	virtual void ReplaceAnimals() override {};
 
-	void InitTriggBiomeColdToWarm();
+	void InitTriggers();
+	void InitTriggChangementBiome();
 
-	void InitMountainsBiomeCold();
+	void InitReliefs();
+	void InitMountains();
+	void InitRocks();
 
-	void InitTreesBiomeCold();
+	void InitDeathZones();
+	void InitWaterZones();
 
-	void InitBoostsBiomeCold();
+	void InitBuildings();
+	void InitHouses();
 
-	void InitHousesBiomeCold();
+	void InitProps();
+	void InitTrees();
+
+	void InitAnimals();
+	void InitPenguins();
+
+	void InitBonusMalus();
+	void InitMalus();
+	void InitBonus();
+	void InitMysteries();
+	void InitBoosts();	
+
+
+	void CreateHouse(PxQuat quat);
+	void CreateHouse1(PxQuat quat);
+	void CreateHouse2(PxQuat quat);
+
+	std::vector<ChargeurOBJ> chargeursArbres;
 };
 
