@@ -36,7 +36,5 @@ class BiomeFroid : public Biome
 	void CreateHouse(PxQuat quat);
 	void CreateHouse1(PxQuat quat);
 	void CreateHouse2(PxQuat quat);
-
-	std::vector<ChargeurOBJ> chargeursArbres;
 };
 

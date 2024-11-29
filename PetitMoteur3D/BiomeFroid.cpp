@@ -42,25 +42,6 @@ void BiomeFroid::InitBuildings() {
 }
 
 void BiomeFroid::InitProps() {
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSapin());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbreSansFeuilles());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre1());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre2());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre3());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre4());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre5());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre6());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre7());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre8());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre9());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre10());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre11());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre12());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre13());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre14());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre15());
-	chargeursArbres.push_back(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdArbre16());
-
 	InitTrees();
 	//InitBarriers();
 	//InitHaybales();
@@ -165,8 +146,9 @@ void BiomeFroid::InitTrees() {
 		float rotX, rotY, rotZ;
 
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			int nbRandom = std::rand() % chargeursArbres.size();
-			ChargeurOBJ chargeur = chargeursArbres[nbRandom];
+			std::vector<PM3D::ChargeurOBJ*> vecArbres = ChargeurOBJManager::GetInstance().GetChargeursArbres();			
+			int nbRandom = std::rand() % vecArbres.size();
+			PM3D::ChargeurOBJ chargeur = *vecArbres[nbRandom];
 			CreateCollidersPhysXBlenderWithQuat(
 				chargeur,
 				PxVec3(1.1f, 4.0f, 1.1f),
@@ -225,22 +207,6 @@ void BiomeFroid::CreateHouse(PxQuat quat) {
 
 	if (nbRandom == 0) { CreateHouse1(quat); }
 	else { CreateHouse2(quat); }
-
-
-	/*int nbRandom = std::rand() % 2;
-	ChargeurOBJ chargeur;
-	chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();*/
-
-	//CreateCollidersPhysXBlenderWithQuat(
-	//	chargeur,
-	//	PxVec3(5.9f, 4.0f, 6.0f),
-	//	PxQuat(rotX, rotY, rotZ, 1.0f),
-	//	0.5f,
-	//	-2.0f,
-	//	STypeObject::eHardObject,
-	//	false,
-	//	true
-	//);
 }
 
 void BiomeFroid::CreateHouse1(PxQuat quat) {
