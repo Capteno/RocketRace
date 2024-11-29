@@ -21,20 +21,6 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-float2 distort(float2 p, float2 distortion_level)
-{
-    float theta = atan2(p.y, p.x);
-    float r = length(p);
-    
-    r = pow(r, distortion_level);
-    
-    p.x = r * cos(theta);
-    p.y = r * sin(theta);
-    return 0.5 * (p + 1.0);
-
-}
-
-
 SamplerComparisonState cmpSampler
 {
    // sampler state
@@ -52,12 +38,8 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     float2 xy = 2.0 * vs.coordTex.xy - 1.0;
     float r = length(xy);
     float theta = atan2(xy.y, xy.x);
-    //float2 texelSize = float2(1.0f / 1920.0f, 1.0f / 1080.0f);
-    //float2 center = { 0.0f, 0.0f };
-    float blurLevel = 1.0f;
-    
 
-    //float2 positionTexel = (center + xy) * blurLevel;
+    float blurLevel = 1.0f;
     
     const int sampleCount = 11;
 
@@ -90,7 +72,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
 
     float4 couleurTexture = { 0,0,0,0};
-    if (true) //r>0.1
+    if (false) //r>0.1
     {
         for (int i = 0; i < sampleCount; i++)
         {
