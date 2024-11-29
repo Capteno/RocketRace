@@ -111,14 +111,14 @@ void BiomeChaud::InitMountains() {
 }
 
 void BiomeChaud::InitMountainsArches() {
-	ChargeurOBJ chargeuArche1;
-	ChargeurOBJ chargeuArche2;
+	ChargeurOBJ chargeurArche1;
+	ChargeurOBJ chargeurArche2;
 
-	chargeuArche1.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurArche1.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
-	chargeuArche2.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuArche2, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurArche2.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurArche2, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 }
 
 void BiomeChaud::InitBridges() {

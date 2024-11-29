@@ -326,6 +326,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ResourceCompile Include="PetitMoteur3D.rc" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="Shaders\CursedRadialBlur.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
     <FxCompile Include="Shaders\MiniPhong.fx" />
     <FxCompile Include="Shaders\MiniPhongSM.fx" />

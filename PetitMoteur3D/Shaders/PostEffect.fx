@@ -50,13 +50,14 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
    
     float2 xy = 2.0 * vs.coordTex.xy - 1.0;
-    float d = length(xy);
-    float2 texelSize = float2(1.0f / 1920.0f, 1.0f / 1080.0f);
-    float2 center = { 0.0f, 0.0f };
+    float r = length(xy);
+    float theta = atan2(xy.y, xy.x);
+    //float2 texelSize = float2(1.0f / 1920.0f, 1.0f / 1080.0f);
+    //float2 center = { 0.0f, 0.0f };
     float blurLevel = 1.0f;
     
 
-    float2 positionTexel = (center + xy) * blurLevel;
+    //float2 positionTexel = (center + xy) * blurLevel;
     
     const int sampleCount = 11;
 
@@ -89,12 +90,12 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
 
     float4 couleurTexture = { 0,0,0,0};
-    if (false) //d>0.1
+    if (true) //r>0.1
     {
         for (int i = 0; i < sampleCount; i++)
         {
-            float2 uvOffset = offsets[i] * positionTexel;
-            float4 col = textureEntree.Sample(SampleState, vs.coordTex + uvOffset);
+            float2 uvOffset = offsets[i] * r * blurLevel * float2(cos(theta), sin(theta)); //((offsets[i] * r) * cos(theta), (offsets[i] * r) * sin(theta));
+            float4 col = textureEntree.Sample(SampleState, vs.coordTex+uvOffset);
             col *= weights[i];
             couleurTexture += col;
         }
