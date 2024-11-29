@@ -30,6 +30,7 @@ public:
 
     virtual void Init() = 0;
     virtual void ReplaceAnimals() = 0;
+    virtual void ReplaceBonusMalus() = 0;
 
     // === DANS UNE AUTRE CLASSE ? === //
     void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);                                                        // Ici on prends la forme cooké
@@ -37,10 +38,11 @@ public:
     void CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA);
     void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);
 
-    // === DANS UNE AUTRE CLASSE ? === //
-    void CreateBoost(PxTransform transform, bool isInBiomeA);
-    void CreateMysterieBox(PxTransform transform, bool isInBiomeA);
-    void CreateRandomHerbe();
+    void InitBoosts(std::string cheminFichier);
+
+    void InitMysteriesBox(std::string cheminFichier);
+    void AddMysteriesBox(std::string cheminFichier);
+    void MysterieBoxTaken() { nbMysterieBoxTaken++; }
 
 	void SimulateGravity();
 
@@ -58,10 +60,9 @@ public:
 	void Draw();
     void DrawShadowMap(STypeLight::Enum typeLight);
     
+    void CreateVisTrigger(PxQuat quat, ChargeurOBJ& chargeur, bool isinBiomeA, STypeObject::Enum typeObject);
     void RemoveVisTrigger(void* userdata);
-    void MysterieBoxTaken() { nbMysterieBoxTaken++; }
-    virtual void AddMysteriesBox() = 0;
-
+    bool IsQuatFree(PxQuat quat);
 
     void Cleanup();
 };

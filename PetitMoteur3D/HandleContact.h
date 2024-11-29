@@ -13,7 +13,7 @@ public:
 	void onContactModifyCow(const PxShape* shape0, const PxShape* shape1);
 
 	void onTrigger(PxTriggerPair* pairs, PxU32 count) override;
-	void onTriggerMalus(PxShape* triggerShape);
+	void onTriggerMysterieBox(PxShape* triggerShape);
 
 	void onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs);
 	void onContactDeadZone(const PxContactPair* pairs, PxU32 indicePair);

@@ -91,16 +91,16 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
         }
         if (isVehicule_MysterieBox) {
-            onTriggerMalus(triggerShape);
+            onTriggerMysterieBox(triggerShape);
         }
         if (isVehicle_Storm) {
-            MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-            Chronometer::GetInstance().Pause();
+            /*MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+            Chronometer::GetInstance().Pause();*/
         }
     }
 }
 
-void HandleContact::onTriggerMalus(PxShape* triggerShape) {
+void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
     if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().SetIsTakingBoost(true); }

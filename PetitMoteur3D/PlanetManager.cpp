@@ -89,7 +89,7 @@ void PlanetManager::UpdateActorsPhysX() {
 		if (pCurrentBiome->GetAnimals().size() > 0) 
 			pCurrentBiome->ReplaceAnimals();				// On replace les animals qu'on a envoyé dans l'espace intergalactique (pauvre vache)
 
-		pCurrentBiome->AddMysteriesBox();					// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
+		pCurrentBiome->ReplaceBonusMalus();					// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
 
 		SetIsChangingBiome(false);
 	}

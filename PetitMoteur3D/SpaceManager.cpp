@@ -133,7 +133,7 @@ void SpaceManager::RestartGame() {
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
 
 	// ===== RESTART STORM ===== //
-	//pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
+	pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
 	RestartLevel();
 
 	// ===== RESTART ELEMS BIOME CHAUD ===== //
@@ -142,6 +142,9 @@ void SpaceManager::RestartGame() {
 	// ===== REPLACE ANIMALS ===== //
 	if (PlanetManager::GetInstance().GetBiomeWarm()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals(); }
 	if (PlanetManager::GetInstance().GetBiomeCold()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals(); }
+
+	// ==== REPLACE BONUS - MALUS ==== //
+	PlanetManager::GetInstance().GetBiomeWarm()->InitBoostsMysteries();
 
 	// ===== RESTART CHRONO ===== //
 	Chronometer::GetInstance().Stop();

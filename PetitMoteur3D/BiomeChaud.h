@@ -6,7 +6,7 @@ class BiomeChaud : public Biome
 {
 public:
 	std::vector< DynamicMeshObject*> GetCows();
-private:
+
 	virtual void Init() override;
 
 	void InitTriggers();
@@ -34,9 +34,9 @@ private:
 
 
 	void InitBoostsMysteries();
+	void EraseAllBoosts();
+	void EraseAllMysteries();
 	void EraseAllBoostsMysteries();
-	void InitMysteries();
-	void InitBoosts();
 
 	void InitAnimals();
 	void InitCows();
@@ -53,9 +53,7 @@ private:
 
 	void CreateTree(PxQuat quat);
 
-
-	virtual void AddMysteriesBox() override;
+	virtual void ReplaceBonusMalus() override;
 	virtual void ReplaceAnimals() override;
 	void ReplaceCows();
 };
-

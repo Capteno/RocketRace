@@ -3,7 +3,7 @@
 
 #include <fstream>
 #include <sstream>
-#include <cstdlib>  
+#include <cstdlib>
 
 #include "PhysXManager.h"
 #include "PlanetManager.h"
@@ -33,7 +33,7 @@ std::vector <DynamicMeshObject*> BiomeChaud::GetCows() {
 
 void BiomeChaud::Init() {
 
-	//InitReliefs();				// Initialisation des reliefs
+	InitReliefs();				// Initialisation des reliefs
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
 	//InitBuildings();			// Initialisation des batîments
 	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
@@ -79,13 +79,14 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts();
-	InitMysteries();
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	nbMysterieBoxTaken = 0;
 }
 
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
-	InitBoostsMysteries();
+	//InitBoostsMysteries();
 }
 
 // ==================================================================================================================================================== //
@@ -307,23 +308,38 @@ void BiomeChaud::InitCows() {
 // ==================================================================================================================================================== //
 
 void BiomeChaud::EraseAllBoostsMysteries() {
-	for (auto& visTrigger : visTriggers) {
+	EraseAllMysteries();
+	EraseAllBoosts();
+}
 
-		PxShape* pShape;
-		visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-
-		if (pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox) {
-
-		}
+void BiomeChaud::EraseAllBoosts() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
+				}),
+			visTriggers.end()
+		);
 	}
 }
 
-void BiomeChaud::InitBoosts() {
-	CreateBoost(PxTransform(10.0f, 602, 10.0f), true);
-}
-
-void BiomeChaud::InitMysteries() {
-	CreateMysterieBox(PxTransform(0.0f, 602, 10.0f), true);
+void BiomeChaud::EraseAllMysteries() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+				}),
+			visTriggers.end()
+		);
+	}
 }
 
 // ==================================================================================================================================================== //
@@ -470,9 +486,10 @@ void BiomeChaud::ReplaceCows() {
 	file.close();
 }
 
-void BiomeChaud::AddMysteriesBox() {
-	
+void BiomeChaud::ReplaceBonusMalus() {
+	EraseAllBoosts();
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
 
-
+	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
 	nbMysterieBoxTaken = 0;
 }
