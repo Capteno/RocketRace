@@ -22,8 +22,6 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 
-		PROFILE_ADD_BEGIN("Objet3D:InitEffet:CompileShaderFromFile");
-
 		pEffet = ShaderManager::GetInstance().GetShader("MiniPhongSMPCF")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
@@ -31,8 +29,6 @@ namespace PM3D
 		pEffetSM = ShaderManager::GetInstance().GetShader("ShadowMap")->GetEffet();
 		pTechniqueSM = pEffetSM->GetTechniqueByIndex(0);
 		pPasseSM = pTechniqueSM->GetPassByIndex(0);
-
-		PROFILE_ADD_END("Objet3D:InitEffet:CompileShaderFromFile");
 
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
@@ -59,26 +55,20 @@ namespace PM3D
 			-std::numeric_limits<float>::lowest(),	// zMin
 			std::numeric_limits<float>::lowest(),	// zMax
 		};
-
+		
 		for (size_t i = 0; i < nbrSommets; ++i) {	// creer AABB de l'objet avec les coordonnées maximales et minimales de ses sommets
-			const Sommet vertex = vertices[i];
-			const DirectX::XMFLOAT3& pos = vertex.GetPosition();
-			XMMATRIX posMat;
-			posMat._11 = pos.x;
-			posMat._12 = pos.y;
-			posMat._13 = pos.z;
-			posMat._14 = 1;
+			const DirectX::XMFLOAT3& pos = vertices[i].GetPosition();
 
-			//posMat = XMMatrixMultiply(posMat, matWorld);
+			if (boundingBox.xMin > pos.x)			boundingBox.xMin = pos.x;
+			else if (boundingBox.xMax < pos.x)		boundingBox.xMax = pos.x;
 
-			boundingBox.xMin = (((boundingBox.xMin) < (posMat._11)) ? (boundingBox.xMin) : (posMat._11));
-			boundingBox.yMin = (((boundingBox.yMin) < (posMat._12)) ? (boundingBox.yMin) : (posMat._12));
-			boundingBox.zMin = (((boundingBox.zMin) < (posMat._13)) ? (boundingBox.zMin) : (posMat._13));
+			if (boundingBox.yMin > pos.y)			boundingBox.yMin = pos.y;
+			else if (boundingBox.yMax < pos.y)		boundingBox.yMax = pos.y;
 
-			boundingBox.xMax = (((boundingBox.xMax) > (posMat._11)) ? (boundingBox.xMax) : (posMat._11));
-			boundingBox.yMax = (((boundingBox.yMax) > (posMat._12)) ? (boundingBox.yMax) : (posMat._12));
-			boundingBox.zMax = (((boundingBox.zMax) > (posMat._13)) ? (boundingBox.zMax) : (posMat._13));// beurk std::min marche pas
+			if (boundingBox.zMin > pos.z)			boundingBox.zMin = pos.z;
+			else if (boundingBox.zMax < pos.z)		boundingBox.zMax = pos.z;
 		}
+
 		SetBoundingBox(std::make_unique<BoundingBox>(boundingBox));
 	}
 

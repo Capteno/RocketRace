@@ -74,9 +74,9 @@ public:
 
 	void CopieSubsetIndex(std::vector<int>& dest) const override { dest = SubsetIndex; }
 
-	const XMFLOAT3& GetPosition(int NoSommet) const override { return Position[tabVertexInfo[NoSommet].PositionIndex]; }
-	const XMFLOAT2& GetCoordTex(int NoSommet) const override { return CoordTex[tabVertexInfo[NoSommet].TextCoordIndex]; }
-	const XMFLOAT3& GetNormale(int NoSommet) const override { return Normale[tabVertexInfo[NoSommet].NormalIndex]; }
+	const XMFLOAT3& GetPosition(const int NoSommet) const override { return Position[tabVertexInfo[NoSommet].PositionIndex]; }
+	const XMFLOAT2& GetCoordTex(const int NoSommet) const override { return CoordTex[tabVertexInfo[NoSommet].TextCoordIndex]; }
+	const XMFLOAT3& GetNormale(const int NoSommet) const override { return Normale[tabVertexInfo[NoSommet].NormalIndex]; }
 
 	void SaveToBinary(const std::string& binFilePath) const;
 	bool LoadFromBinary(const std::string& binFilePath);
