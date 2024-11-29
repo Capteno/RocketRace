@@ -38,7 +38,7 @@ void BiomeChaud::Init() {
 	//InitBuildings();			// Initialisation des batîments
 	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
-	//InitBonusMalus();			// Initialisation des bonus et malus récupérables par le joueur
+	//InitBoostsMysteries();		// Initialisation des bonus et malus récupérables par le joueur
 	InitTriggers();				// Initialisation des triggers
 }
 
@@ -78,18 +78,9 @@ void BiomeChaud::InitAnimals() {
 	InitCows();
 }
 
-void BiomeChaud::InitBonusMalus() {
-	InitMalus();
-	InitBonus();
+void BiomeChaud::InitBoostsMysteries() {
+	//InitBoosts();
 	InitMysteries();
-}
-
-void BiomeChaud::InitMalus() {
-
-}
-
-void BiomeChaud::InitBonus() {
-	InitBoosts();
 }
 
 void BiomeChaud::InitTriggers() {
@@ -307,11 +298,11 @@ void BiomeChaud::InitCows() {
 // ==================================================================================================================================================== //
 
 void BiomeChaud::InitBoosts() {
-	CreateBoost(PxTransform(501.5f, 250.0f, -221.0f), true);
+	CreateBoost(PxTransform(0.0f, 602, 10.0f), true);
 }
 
 void BiomeChaud::InitMysteries() {
-
+	CreateMysterieBox(PxTransform(0.0f, 602, 10.0f), true);
 }
 
 // ==================================================================================================================================================== //
@@ -337,9 +328,9 @@ void BiomeChaud::InitTriggChangementBiome() {
 
 void BiomeChaud::CreateHouse(PxQuat quat) {
 
-	int nbRandom = std::rand() % 2;
-	float diffRadius;
-	PxVec3 size;
+	const int nbRandom = std::rand() % 2;
+	float diffRadius = 0.0f;
+	const PxVec3 size;
 	ChargeurOBJ chargeur;
 
 	if (nbRandom == 0)	{ CreateHouse1(quat); }

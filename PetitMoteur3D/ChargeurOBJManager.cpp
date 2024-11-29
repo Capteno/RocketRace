@@ -44,6 +44,7 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeWarmStore->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Store.obj", ".\\modeles\\BiomeChaud\\Maison\\" });
 
     // ========== SAPIN BIOME FROID ========== //
+    //chargeurBiomeColdSapin = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdSapin = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdSapin->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Sapin.obj", ".\\modeles\\BiomeFroid\\Arbres\\" });
 
@@ -124,4 +125,24 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeColdHouse->Chargement(PM3D::ParametresChargement{ "BiomeFroid_House.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
 
     //
+
+    chargeursArbres.push_back(GetChargeurBiomeColdSapin());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbreSansFeuilles());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbreSpruce());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre1());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre2());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre3());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre4());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre5());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre6());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre7());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre8());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre9());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre10());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre11());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre12());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre13());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre14());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre15());
+    chargeursArbres.push_back(GetChargeurBiomeColdArbre16());
 }

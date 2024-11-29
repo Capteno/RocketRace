@@ -6,6 +6,7 @@ class BiomeFroid : public Biome
 {
 	virtual void Init() override;
 	virtual void ReplaceAnimals() override {};
+	virtual void AddMysteriesBox() override {};
 
 	void InitTriggers();
 	void InitTriggChangementBiome();
@@ -36,7 +37,5 @@ class BiomeFroid : public Biome
 	void CreateHouse(PxQuat quat);
 	void CreateHouse1(PxQuat quat);
 	void CreateHouse2(PxQuat quat);
-
-	std::vector<ChargeurOBJ> chargeursArbres;
 };
 

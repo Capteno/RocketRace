@@ -15,6 +15,8 @@ protected:
     std::vector<StaticMeshObject*>  colliders;      // Obstacles
     std::vector<DirectXMeshObject*> backSets;       // Décors arrières
 
+    unsigned int nbMysterieBoxTaken = 0;
+
 public:
     Biome() = default;
     ~Biome() = default;
@@ -37,6 +39,7 @@ public:
 
     // === DANS UNE AUTRE CLASSE ? === //
     void CreateBoost(PxTransform transform, bool isInBiomeA);
+    void CreateMysterieBox(PxTransform transform, bool isInBiomeA);
     void CreateRandomHerbe();
 
 	void SimulateGravity();
@@ -54,6 +57,12 @@ public:
 
 	void Draw();
     void DrawShadowMap(STypeLight::Enum typeLight);
+    
+    void RemoveVisTrigger(void* userdata);
+    void MysterieBoxTaken() { nbMysterieBoxTaken++; }
+    virtual void AddMysteriesBox() = 0;
+    void RestartNbMysterieBoxTaken() { nbMysterieBoxTaken = 0; }
+
 
     void Cleanup();
 };
