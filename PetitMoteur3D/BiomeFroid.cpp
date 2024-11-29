@@ -77,11 +77,20 @@ void BiomeFroid::InitTriggers() {
 // ==================================================================================================================================================== //
 
 void BiomeFroid::InitMountains() {
-	ChargeurOBJ chargeurMontagne;
+	ChargeurOBJ chargeurMontagne1; 
+	//chargeurMontagne.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\" });
+	//CreateCollidersCookedBlender(chargeurMontagne, "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 
-	chargeurMontagne.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne, "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
+	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
+	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 
+	ChargeurOBJ chargeurMontagne2;
+	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
+	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
+
+	ChargeurOBJ chargeurMontagne3;
+	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
+	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 	// ... //
 }
 

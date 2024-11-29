@@ -33,9 +33,9 @@ std::vector <DynamicMeshObject*> BiomeChaud::GetCows() {
 
 void BiomeChaud::Init() {
 
-	//InitReliefs();				// Initialisation des reliefs
+	InitReliefs();				// Initialisation des reliefs
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	//InitBuildings();			// Initialisation des batîments
+	InitBuildings();			// Initialisation des batîments
 	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
 	//InitBoostsMysteries();		// Initialisation des bonus et malus récupérables par le joueur
@@ -92,46 +92,51 @@ void BiomeChaud::InitTriggers() {
 // ==================================================================================================================================================== //
 
 void BiomeChaud::InitMountains() {
-	ChargeurOBJ chargeurMontagne;
+	ChargeurOBJ chargeurMontagne1;
+	ChargeurOBJ chargeurMontagne2;
+	ChargeurOBJ chargeurMontagne3;
+	ChargeurOBJ chargeurMontagne4;
 
-	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
-	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
-	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
-	chargeurMontagne.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne, "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurMontagne4, "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 }
 
 void BiomeChaud::InitMountainsArches() {
-	ChargeurOBJ chargeuArche;
+	ChargeurOBJ chargeuArche1;
+	ChargeurOBJ chargeuArche2;
 
-	chargeuArche.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuArche, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeuArche1.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
-	chargeuArche.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeuArche, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeuArche2.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeuArche2, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 }
 
 void BiomeChaud::InitBridges() {
-	ChargeurOBJ chargeurPont;
+	ChargeurOBJ chargeurPont1;
+	ChargeurOBJ chargeurPont2;
 
-	chargeurPont.Chargement(ParametresChargement{ "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurPont, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurPont1.Chargement(ParametresChargement{ "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurPont1, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 
-	chargeurPont.Chargement(ParametresChargement{ "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurPont, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
+	chargeurPont2.Chargement(ParametresChargement{ "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\" });
+	CreateCollidersCookedBlender(chargeurPont2, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Montagnes\\", STypeObject::eHardObject, true);
 }
 
 void BiomeChaud::InitJumps() {
-	ChargeurOBJ chargeurSaut;
+	ChargeurOBJ chargeurSaut1;
 
-	chargeurSaut.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\" });
-	CreateCollidersCookedBlender(chargeurSaut, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\", STypeObject::eHardObject, true);
+	chargeurSaut1.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\" });
+	CreateCollidersCookedBlender(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Pentes\\", STypeObject::eHardObject, true);
 }
 
 // ==================================================================================================================================================== //
@@ -145,18 +150,21 @@ void BiomeChaud::InitLava() {
 }
 
 void BiomeChaud::InitWaterZones() {
-	ChargeurOBJ chargeurEau;
-	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	ChargeurOBJ chargeurEau1;
+	chargeurEau1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 
-	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	ChargeurOBJ chargeurEau2;
+	chargeurEau2.Chargement(ParametresChargement{ "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau2, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 
-	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	ChargeurOBJ chargeurEau3;
+	chargeurEau3.Chargement(ParametresChargement{ "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau3, "BiomeChaud_Riviere1.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 
-	chargeurEau.Chargement(ParametresChargement{ "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
-	CreateCollidersCookedBlender(chargeurEau, "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
+	ChargeurOBJ chargeurEau4;
+	chargeurEau4.Chargement(ParametresChargement{ "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\" });
+	CreateCollidersCookedBlender(chargeurEau4, "BiomeChaud_Riviere2.obj", ".\\modeles\\BiomeChaud\\Eau\\", STypeObject::eDeadZone, true);
 }
 
 // ==================================================================================================================================================== //

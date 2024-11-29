@@ -63,10 +63,10 @@ namespace PM3D
 		cheminModele = param.NomChemin;
 		std::string binFilePath = cheminModele + param.NomFichier + "_Mesh.cache";
 
-		if (LoadFromBinary(binFilePath)) {
+		//if (LoadFromBinary(binFilePath)) {
 			//Successfully loaded from binary
-			return;
-		}
+		//	return;
+		//}
 
 		// Les indices de OBJ commencent à 1
 		Position.emplace_back(0.0f, 0.0f, 0.0f);

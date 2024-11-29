@@ -264,7 +264,7 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 		if (pShapeRigidCookedStatic) {
 
 			if (!isTrigger) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions adjust last coordinate for less bounciness
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
 			}
