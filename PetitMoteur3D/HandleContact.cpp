@@ -63,6 +63,9 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicule_Boost       =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
+        bool isVehicule_MysterieBox =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
+
         bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
 
@@ -71,6 +74,11 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData); // Suppression de l'acteur dans le vector du biome
+        }
+        if (isVehicule_MysterieBox) {
+
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData); // Suppression de l'acteur dans le vector du biome
         }
         if (isVehicle_Storm) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);

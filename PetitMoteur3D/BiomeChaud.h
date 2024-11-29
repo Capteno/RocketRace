@@ -33,11 +33,9 @@ private:
 	void InitBarriers();
 
 
-	void InitBonusMalus();
-	void InitMalus();
-	void InitBonus();
+	void InitBoostsMysteries();
 	void InitMysteries();
-	void InitBoosts();
+	void InitBoosts();		// Rampe + tunnels
 
 	void InitAnimals();
 	void InitCows();

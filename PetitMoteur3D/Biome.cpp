@@ -104,6 +104,8 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
 		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
+		pBoostPX->userData = pBoost;
+
 		visTriggers.push_back(pBoost);
 	}
 }
@@ -230,6 +232,18 @@ void Biome::DrawShadowMap(STypeLight::Enum typeLight)
 		pVisTrigger->GetMesh()->DrawShadowMap(typeLight);
 	}
 }
+
+void Biome::RemoveVisTrigger(void* userdata) {
+	auto it = std::find_if(visTriggers.begin(), visTriggers.end(),
+		[userdata](const auto& visTrigger) {
+			return userdata == visTrigger;
+		});
+
+	if (it != visTriggers.end()) {
+		visTriggers.erase(it);
+	}
+}
+
 
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //

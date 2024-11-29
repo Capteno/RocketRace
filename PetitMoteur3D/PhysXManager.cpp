@@ -113,7 +113,7 @@ PxVec3 PhysXManager::GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender) {
 
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, STypeObject::Enum typeObject) {
 	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
-	PxRigidDynamic* pBoxRigidDynamic = physx::PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
+	PxRigidDynamic* pBoxRigidDynamic = PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
 	if (pBoxRigidDynamic) {
 		PxShape* pShape;
 		pBoxRigidDynamic->getShapes(&pShape, 1);
@@ -138,29 +138,29 @@ PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, fl
 }
 
 PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject) {
-	PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
+	PxRigidStatic* pBoxRigidStatic = PxCreateStatic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial());
+
+	//PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pBoxRigidStatic) {
-		PxShape* pShapeBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(PxVec3(size.x, size.y, size.z)), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeBoxRigidStatic) {
+		PxShape* pShape;
+		pBoxRigidStatic->getShapes(&pShape, 1);
 
-			if (!isTrigger) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
-				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-				pShapeBoxRigidStatic->setMaterials(&wallMaterial, 1);
-			}
-			else {
-				PxShapeFlags flags = pShapeBoxRigidStatic->getFlags();
-				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
-				flags |= PxShapeFlag::eTRIGGER_SHAPE;
-				pShapeBoxRigidStatic->setFlags(flags);
-			}
-
-			PxFilterData boxRigidStaticFilterData;
-			boxRigidStaticFilterData.word0 = typeObject;
-			pShapeBoxRigidStatic->setSimulationFilterData(boxRigidStaticFilterData);
-			pBoxRigidStatic->attachShape(*pShapeBoxRigidStatic);
-			pShapeBoxRigidStatic->release();
+		if (!isTrigger) {
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShape->setMaterials(&wallMaterial, 1);
 		}
+		else {
+			PxShapeFlags flags = pShape->getFlags();
+			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+			flags |= PxShapeFlag::eTRIGGER_SHAPE;
+			pShape->setFlags(flags);
+		}
+
+		PxFilterData boxRigidStaticFilterData;
+		boxRigidStaticFilterData.word0 = typeObject;
+		pShape->setSimulationFilterData(boxRigidStaticFilterData);
 	}
 	return pBoxRigidStatic;
 }
