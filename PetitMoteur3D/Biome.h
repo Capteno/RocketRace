@@ -61,7 +61,6 @@ public:
     void RemoveVisTrigger(void* userdata);
     void MysterieBoxTaken() { nbMysterieBoxTaken++; }
     virtual void AddMysteriesBox() = 0;
-    void RestartNbMysterieBoxTaken() { nbMysterieBoxTaken = 0; }
 
 
     void Cleanup();

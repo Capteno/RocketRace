@@ -34,8 +34,9 @@ private:
 
 
 	void InitBoostsMysteries();
+	void EraseAllBoostsMysteries();
 	void InitMysteries();
-	void InitBoosts();		// Rampe + tunnels
+	void InitBoosts();
 
 	void InitAnimals();
 	void InitCows();
@@ -53,7 +54,7 @@ private:
 	void CreateTree(PxQuat quat);
 
 
-	virtual void AddMysteriesBox() override {};
+	virtual void AddMysteriesBox() override;
 	virtual void ReplaceAnimals() override;
 	void ReplaceCows();
 };

@@ -101,6 +101,8 @@ const	  PxTransform	INIT_TRANSFORM_PLANET(								//
 constexpr float			X_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Y_BOX_TRIGGER		= 1.0f;							//
 constexpr float			Z_BOX_TRIGGER		= 1.0f;							//
+																			//
+constexpr int			PROBA_BOOST			= 60;							//
 																			// 
 // ================================ STORM ================================= //
 																			//

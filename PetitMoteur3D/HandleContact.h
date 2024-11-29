@@ -9,15 +9,19 @@ using namespace physx;
 class HandleContact : public PxSimulationEventCallback, public PxContactModifyCallback
 {
 public:
-	void onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs);
-	void onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs);
+	void onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs); 
+	void onContactModifyCow(const PxShape* shape0, const PxShape* shape1);
 
 	void onTrigger(PxTriggerPair* pairs, PxU32 count) override;
+	void onTriggerMalus(PxShape* triggerShape);
+
+	void onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs);
+	void onContactDeadZone(const PxContactPair* pairs, PxU32 indicePair);
+	void onContactCameraHardObject(const PxContactPair* pairs, PxU32 indicePair);
+
 	void onWake(PxActor** actors, PxU32 count) override {}
 	void onSleep(PxActor** actors, PxU32 count) override {}
 	void onAdvance(const PxRigidBody* const* bodyBuffer, const PxTransform* poseBuffer, const PxU32 count) override {}
 	void onConstraintBreak(PxConstraintInfo* constraints, PxU32 count) override {}
 
-	bool HandleDeadZoneContact(const PxContactPair* pairs, PxU32 indicePair);
-	void HandleCameraHardObjectContact(const PxContactPair* pairs, PxU32 indicePair);
 };

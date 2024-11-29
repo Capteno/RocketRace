@@ -33,12 +33,11 @@ std::vector <DynamicMeshObject*> BiomeChaud::GetCows() {
 
 void BiomeChaud::Init() {
 
-	InitReliefs();				// Initialisation des reliefs
+	//InitReliefs();				// Initialisation des reliefs
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	InitBuildings();			// Initialisation des batîments
+	//InitBuildings();			// Initialisation des batîments
 	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
-	InitAnimals();				// Initialisation des animaux
-	//InitBoostsMysteries();		// Initialisation des bonus et malus récupérables par le joueur
+	//InitAnimals();				// Initialisation des animaux
 	InitTriggers();				// Initialisation des triggers
 }
 
@@ -79,12 +78,14 @@ void BiomeChaud::InitAnimals() {
 }
 
 void BiomeChaud::InitBoostsMysteries() {
-	//InitBoosts();
+	EraseAllBoostsMysteries();
+	InitBoosts();
 	InitMysteries();
 }
 
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
+	InitBoostsMysteries();
 }
 
 // ==================================================================================================================================================== //
@@ -305,8 +306,20 @@ void BiomeChaud::InitCows() {
 // ========================================================= INITIALISATION DES BONUS / MALUS ========================================================= //
 // ==================================================================================================================================================== //
 
+void BiomeChaud::EraseAllBoostsMysteries() {
+	for (auto& visTrigger : visTriggers) {
+
+		PxShape* pShape;
+		visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+
+		if (pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox) {
+
+		}
+	}
+}
+
 void BiomeChaud::InitBoosts() {
-	CreateBoost(PxTransform(0.0f, 602, 10.0f), true);
+	CreateBoost(PxTransform(10.0f, 602, 10.0f), true);
 }
 
 void BiomeChaud::InitMysteries() {
@@ -455,4 +468,11 @@ void BiomeChaud::ReplaceCows() {
 		++indice;
 	}
 	file.close();
+}
+
+void BiomeChaud::AddMysteriesBox() {
+	
+
+
+	nbMysterieBoxTaken = 0;
 }

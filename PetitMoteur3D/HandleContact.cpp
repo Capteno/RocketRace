@@ -9,36 +9,50 @@
 #include "Vache.h"
 #include "MoteurWindows.h"
 
+// ==================================================================================================================================================== //
+// ================================================================= ON CONTACT MODIFY ================================================================ //
+// ==================================================================================================================================================== //
+
 void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs) {
     for (PxU32 i = 0; i < nbPairs; ++i) {
 
-        const PxShape* shape0 = pairs[i].shape[0];
-        const PxShape* shape1 = pairs[i].shape[1];
-        PxFilterData filterData0 = shape0->getSimulationFilterData();
-        PxFilterData filterData1 = shape1->getSimulationFilterData();
+        const PxShape* shape0       = pairs[i].shape[0];
+        const PxShape* shape1       = pairs[i].shape[1];
+        PxFilterData filterData0    = shape0->getSimulationFilterData();
+        PxFilterData filterData1    = shape1->getSimulationFilterData();
 
-        if (filterData0.word0 == STypeObject::eVache || filterData1.word0 == STypeObject::eVache) {
-            PxActor* actor0 = shape0->getActor();
+        bool isVehicle_Vache        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
 
-            if (actor0) {
-                Vache* vache = static_cast<Vache*>(actor0->userData);
+        if (isVehicle_Vache) {
+            onContactModifyCow(shape0, shape1);
+        }
+    }
+}
 
-                if (vache) {    // Si l'actor 0 est la vache
-                    vache->SetIsHit(true); 
-                }
-                else {          // Si l'actor 1 est la vache
-                    PxActor* actor1 = shape1->getActor();
+void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* shape1) {
+    PxActor* actor0 = shape0->getActor();
 
-                    if (actor1) {
-                        Vache* vache = static_cast<Vache*>(actor1->userData);
-                        if (vache) { vache->SetIsHit(true); }
-                    }
-                }
+    if (actor0) {
+        Vache* vache = static_cast<Vache*>(actor0->userData);
+
+        if (vache) {    // Si l'actor 0 est la vache
+            vache->SetIsHit(true);
+        }
+        else {          // Si l'actor 1 est la vache
+            PxActor* actor1 = shape1->getActor();
+
+            if (actor1) {
+                Vache* vache = static_cast<Vache*>(actor1->userData);
+                if (vache) { vache->SetIsHit(true); }
             }
         }
     }
 }
 
+// ==================================================================================================================================================== //
+// ==================================================================== ON TRIGGER ==================================================================== //
+// ==================================================================================================================================================== //
 
 void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
@@ -63,8 +77,8 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicule_Boost       =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
-        bool isVehicule_MysterieBox =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
-                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
+        bool isVehicule_MysterieBox =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerMysterieBox);
 
         bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
@@ -75,14 +89,9 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
-            PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrmentation du nombre de mysterie box prises
         }
         if (isVehicule_MysterieBox) {
-
-            // Faire les actions randoms de malus / bonus
-
-            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
-            PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrmentation du nombre de mysterie box prises
+            onTriggerMalus(triggerShape);
         }
         if (isVehicle_Storm) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
@@ -90,6 +99,40 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
     }
 }
+
+void HandleContact::onTriggerMalus(PxShape* triggerShape) {
+    const int nbRandom = std::rand() % 100;
+
+    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().SetIsTakingBoost(true); }
+    else {
+        const int nbRandomMalus = std::rand() % 100;
+
+        // -- Else if pour le moment peut changer -- //
+
+        if (nbRandomMalus < 20) {
+            // Malus 1
+        }
+        else if (nbRandomMalus < 40) {
+            // Malus 2
+        }
+        else if (nbRandomMalus < 60) {
+            // Malus 3
+        }
+        else if (nbRandomMalus < 80) {
+            // Malus 4
+        }
+        else {
+            // Malus 5
+        }
+    }
+
+    PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
+    PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrmentation du nombre de mysterie box prises
+}
+
+// ==================================================================================================================================================== //
+// ==================================================================== ON CONTACT ==================================================================== //
+// ==================================================================================================================================================== //
 
 void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs) {
     const PxVec3 vehiclePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
@@ -107,31 +150,23 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         bool isVehicle_DeadZone  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eDeadZone) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eDeadZone);
 
-        bool isVehicle_Vache    =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
+        bool isVehicle_Vache     =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
 
-        if (isCamera_HardObject) {
-            HandleCameraHardObjectContact(pairs, indicePair);
-        }
-        else if (isVehicle_DeadZone) {
-            if (HandleDeadZoneContact(pairs, indicePair)) { break; }
-        }
+        if      (isCamera_HardObject)   { onContactCameraHardObject(pairs, indicePair); }
+        else if (isVehicle_DeadZone)    { onContactDeadZone(pairs, indicePair); }
     }
 }
 
-// ======================================================================================================================================================================================================= //
-
-bool HandleContact::HandleDeadZoneContact(const PxContactPair* pairs, PxU32 indicePair) {
+void HandleContact::onContactDeadZone(const PxContactPair* pairs, PxU32 indicePair) {
     const PxContactPair& pair = pairs[indicePair];
     if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
         MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
         Chronometer::GetInstance().Pause();
-        return true;
     }
-    return false;
 }
 
-void HandleContact::HandleCameraHardObjectContact(const PxContactPair* pairs, PxU32 indicePair) {
+void HandleContact::onContactCameraHardObject(const PxContactPair* pairs, PxU32 indicePair) {
     const PxContactPair& cp = pairs[indicePair];
 
     if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
@@ -151,11 +186,20 @@ void HandleContact::HandleCameraHardObjectContact(const PxContactPair* pairs, Px
 
             const PxVec3 newPositionCamera = contactMean + normaleMean.getNormalized() * 0.1f;
 
-            if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetUpdatedThirdCamPose(newPositionCamera); }    // Si le joueur est sur la 3ème personne cam
-            else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetUpdatedBackCamPose(newPositionCamera); }        // Si le joueur est sur la back cam              
+            if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {  // Si le joueur est sur la 3ème personne cam
+                CameraManager::GetInstance().SetUpdatedThirdCamPose(newPositionCamera); 
+            }    
+            else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {     // Si le joueur est sur la back cam    
+                CameraManager::GetInstance().SetUpdatedBackCamPose(newPositionCamera); 
+            }                  
         }
-        if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetStateContactThirdCam(true); }                    // Si le joueur est sur la 3ème personne cam
-        else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetStateContactBackCam(true); }                        // Si le joueur est sur la back cam
+
+        if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {      // Si le joueur est sur la 3ème personne cam
+            CameraManager::GetInstance().SetStateContactThirdCam(true); 
+        }                    
+        else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {         // Si le joueur est sur la back cam
+            CameraManager::GetInstance().SetStateContactBackCam(true); 
+        }                        
     }
 
     if (cp.events & PxPairFlag::eNOTIFY_TOUCH_LOST) {           // Si on a perdu le contact avec le body

@@ -140,8 +140,8 @@ void SpaceManager::RestartGame() {
 	if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) { PlanetManager::GetInstance().SetIsChangingBiome(true); }
 
 	// ===== REPLACE ANIMALS ===== //
-	PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals();
-	PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals();
+	if (PlanetManager::GetInstance().GetBiomeWarm()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals(); }
+	if (PlanetManager::GetInstance().GetBiomeCold()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals(); }
 
 	// ===== RESTART CHRONO ===== //
 	Chronometer::GetInstance().Stop();
