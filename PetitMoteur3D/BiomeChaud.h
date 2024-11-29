@@ -53,7 +53,7 @@ private:
 	void CreateTree(PxQuat quat);
 
 
-
+	virtual void AddMysteriesBox() override {};
 	virtual void ReplaceAnimals() override;
 	void ReplaceCows();
 };

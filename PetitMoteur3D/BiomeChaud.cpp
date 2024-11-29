@@ -38,7 +38,7 @@ void BiomeChaud::Init() {
 	//InitBuildings();			// Initialisation des batîments
 	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
-	InitBoostsMysteries();			// Initialisation des bonus et malus récupérables par le joueur
+	//InitBoostsMysteries();		// Initialisation des bonus et malus récupérables par le joueur
 	InitTriggers();				// Initialisation des triggers
 }
 
@@ -79,7 +79,7 @@ void BiomeChaud::InitAnimals() {
 }
 
 void BiomeChaud::InitBoostsMysteries() {
-	InitBoosts();;
+	//InitBoosts();
 	InitMysteries();
 }
 
@@ -302,7 +302,7 @@ void BiomeChaud::InitBoosts() {
 }
 
 void BiomeChaud::InitMysteries() {
-	// Random
+	CreateMysterieBox(PxTransform(0.0f, 602, 10.0f), true);
 }
 
 // ==================================================================================================================================================== //

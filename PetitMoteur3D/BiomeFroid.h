@@ -6,6 +6,7 @@ class BiomeFroid : public Biome
 {
 	virtual void Init() override;
 	virtual void ReplaceAnimals() override {};
+	virtual void AddMysteriesBox() override {};
 
 	void InitTriggers();
 	void InitTriggChangementBiome();

@@ -74,11 +74,15 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
-            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData); // Suppression de l'acteur dans le vector du biome
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
+            PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrmentation du nombre de mysterie box prises
         }
         if (isVehicule_MysterieBox) {
 
-            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData); // Suppression de l'acteur dans le vector du biome
+            // Faire les actions randoms de malus / bonus
+
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
+            PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrmentation du nombre de mysterie box prises
         }
         if (isVehicle_Storm) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);

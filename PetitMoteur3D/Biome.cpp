@@ -12,6 +12,8 @@
 #include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
+#include "Box.h"
+
 // ==================================================================================================================================================== //
 // ====================================================================== CREATION ==================================================================== //
 // ==================================================================================================================================================== //
@@ -107,6 +109,22 @@ void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
 		pBoostPX->userData = pBoost;
 
 		visTriggers.push_back(pBoost);
+	}
+}
+
+void Biome::CreateMysterieBox(PxTransform transform, bool isInBiomeA) {
+	PxRigidStatic* pMysterieBoxPX = PhysXManager::GetInstance().CreateBoxRigidStatic(transform, PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER + 3.0f, Z_BOX_TRIGGER), true, STypeObject::eTriggerMysterieBox); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
+
+	if (pMysterieBoxPX != nullptr) {
+		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pMysterieBoxPX); }
+
+		std::unique_ptr<Box> pMysterieBoxDX = std::make_unique<Box>(1.0f, 4.0f, 1.0f);
+		pMysterieBoxDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+
+		StaticMeshObject* pMysterieBox = new StaticMeshObject(std::move(pMysterieBoxDX), pMysterieBoxPX);
+		pMysterieBoxPX->userData = pMysterieBox;
+
+		visTriggers.push_back(pMysterieBox);
 	}
 }
 
