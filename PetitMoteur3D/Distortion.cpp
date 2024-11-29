@@ -22,7 +22,7 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 
 		// ================== Shader ==================
-		pEffet = ShaderManager::GetInstance().GetShader("Pixelisation")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("Distortion")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -79,5 +79,8 @@ namespace PM3D
 		pPasse->Apply(0, pImmediateContext);
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
+
+		variablePostFXTexture->SetResource(nullptr);
+		pPasse->Apply(0, pImmediateContext);
 	}
 }

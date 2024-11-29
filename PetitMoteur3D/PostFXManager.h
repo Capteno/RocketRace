@@ -52,16 +52,22 @@ public:
 
 	void SwitchTexture() { currentTexture = (currentTexture == TEXTURE_A) ? TEXTURE_B : TEXTURE_A; }
 
-	ID3D11ShaderResourceView* GetCurrentSRV() { return (currentTexture == TEXTURE_A) ? pPostFXSRVA : pPostFXSRVB; }
-	ID3D11RenderTargetView* GetCurrentRTV() { return (currentTexture == TEXTURE_A) ? pPostFXRTVA : pPostFXRTVB; }
+	ID3D11ShaderResourceView* GetCurrentSRV() { 
+		return (currentTexture == TEXTURE_A) ? pPostFXSRVB : pPostFXSRVA; 
+	}
+
+	ID3D11RenderTargetView* GetCurrentRTV() { 
+		return (currentTexture == TEXTURE_A) ? pPostFXRTVA : pPostFXRTVB; 
+	}
 
 
 	void BeginRenderPostFX();
 
-	void MidRenderPostFX();
+	void PreparePostFX();
 
 	void EndRenderPostFX();
 
 	void Apply();
 
+	void Cleanup();
 };

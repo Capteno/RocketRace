@@ -7,7 +7,10 @@ namespace PM3D
 	{
 
 	public:
-		Distortion() = default;
+		Distortion() {
+			InitEffet();
+		}
+
 		virtual ~Distortion() = default;
 
 		virtual void InitEffet();

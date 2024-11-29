@@ -60,8 +60,8 @@ void PostFXManager::UpdateSize(int width, int height)
 	DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTextureA, &srvDesc, &pPostFXSRVA), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 
 	DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTextureB), DXE_ERREURCREATIONTEXTURE);
-	DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTextureA, &descPostFXRTV, &pPostFXRTVB), DXE_ERREURCREATIONRENDERTARGET);
-	DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTextureA, &srvDesc, &pPostFXSRVB), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+	DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTextureB, &descPostFXRTV, &pPostFXRTVB), DXE_ERREURCREATIONRENDERTARGET);
+	DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTextureB, &srvDesc, &pPostFXSRVB), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 }
 
 void PostFXManager::BeginRenderPostFX()
@@ -79,38 +79,67 @@ void PostFXManager::BeginRenderPostFX()
 	pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, pDepthStencilView);
 }
 
-void PostFXManager::MidRenderPostFX()
+void PostFXManager::PreparePostFX()
 {
-	BeginRenderPostFX();
+	SwitchTexture();
+
+	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
+	ID3D11RenderTargetView* pPostFXRTV = GetCurrentRTV();
+	// On efface la surface de rendu 
+	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
+	pImmediateContext->ClearRenderTargetView(pPostFXRTV, Couleur);
+
+	pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
 }
 
 void PostFXManager::EndRenderPostFX()
 {
+	SwitchTexture();
+
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11RenderTargetView* pRenderTargetView = pDispositif->GetRenderTargetView();
+
 	// On efface la surface de rendu 
 	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
 	pImmediateContext->ClearRenderTargetView(pRenderTargetView, Couleur);
 
-	// On réinitialise le tampon de profondeur
-	ID3D11DepthStencilView* pDepthStencilView = pDispositif->GetDepthStencilView();
-	pImmediateContext->ClearDepthStencilView(pDepthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 
-	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
+	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, nullptr);
 
 	pQuadMesh->Draw();
 }
 
 void PostFXManager::Apply()
 {
-	//SwitchTexture();		// B
-	//MidRenderPostFX();
-	//SwitchTexture();		// A
-
-	//pPixelisation->Draw();
-
-	//SwitchTexture();		// B
+	//PreparePostFX();
 	//pDistortion->Draw();
 
-	//MidRenderPostFX();
+	//PreparePostFX();
+	//pPixelisation->Draw();
+}
+
+void PostFXManager::Cleanup()
+{
+	DXRelacher(pPostFXTextureA);
+	DXRelacher(pPostFXRTVA);
+	DXRelacher(pPostFXSRVA);
+
+	DXRelacher(pPostFXTextureB);
+	DXRelacher(pPostFXRTVB);
+	DXRelacher(pPostFXSRVB);
+
+	if (pQuadMesh) {
+		delete pQuadMesh;
+		pQuadMesh = nullptr;
+	}
+
+	if (pPixelisation) {
+		delete pPixelisation;
+		pPixelisation = nullptr;
+	}
+
+	if (pDistortion) {
+		delete pDistortion;
+		pDistortion = nullptr;
+	}
 }
