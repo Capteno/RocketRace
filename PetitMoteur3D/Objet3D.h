@@ -99,8 +99,6 @@ namespace PM3D
 			DXRelacher(pIndexBuffer);
 			DXRelacher(pConstantBuffer);
 			DXRelacher(pVertexLayout);
-			DXRelacher(pEffet);
-			DXRelacher(pEffetSM);
 			DXRelacher(pSampleState);
 		}
 

@@ -34,6 +34,7 @@
 #include "SpaceManager.h"
 #include "LightManager.h"
 #include "AudioManager.h"
+#include "ShaderManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -269,7 +270,8 @@ private:
 			pQuadMesh = nullptr;
 		}
 
-		//UIManager::GetInstance().Cleanup();
+		//UIManager::GetInstance().Cleanup();			// On passe par les destructeurs
+		//ShaderManager::GetInstance().Cleanup();		// On passe par les destructeurs
 		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
 		VehicleManager::GetInstance().CleanUp();
