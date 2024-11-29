@@ -21,6 +21,13 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
+SamplerState mirrorSampler
+{
+    Filter = MIN_MAG_MIP_LINEAR;
+    AddressU = MIRROR;
+    AddressV = MIRROR;
+};
+
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
     float2 ctx = vs.coordTex;
@@ -29,7 +36,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
     float2 ctx2 = float2(ctxint) / 64.0;
     
-    return textureEntree.Sample(SampleState, ctx2);
+    return textureEntree.Sample(mirrorSampler, ctx2);
 
 }
 

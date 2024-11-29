@@ -6,6 +6,8 @@ namespace PM3D
     {
     public :
         MiniMapMesh(const IChargeur& chargeur);
+		~MiniMapMesh() = default;
+
         void InitEffet();
         void Draw();
     };

@@ -91,8 +91,6 @@ protected:
 	virtual void BeginRenderMiniMap() = 0;
 	virtual void EndRenderMiniMap() = 0;
 
-	QuadMesh* pQuadMesh = nullptr;							// Un objet 3D
-
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
 	GameState gameState = TITLESCREEN;
@@ -134,7 +132,6 @@ public:
 
 		AudioManager::GetInstance().Init();							// Initialisation du moteur audio
 
-		pQuadMesh = new QuadMesh();									// Initialisation du quad mesh
 		PROFILE_END("INIT");
 
 		PROFILE_BEGIN("1 FRAME");
@@ -267,13 +264,10 @@ public:
 
 private:
 	void Cleanup() {
-		if (pQuadMesh) { // Détruire le quad mesh
-			delete pQuadMesh;
-			pQuadMesh = nullptr;
-		}
 
 		//UIManager::GetInstance().Cleanup();			// On passe par les destructeurs
 		//ShaderManager::GetInstance().Cleanup();		// On passe par les destructeurs
+		PostFXManager::GetInstance().Cleanup();
 		SpaceManager::GetInstance().Cleanup();
 		PhysXManager::GetInstance().CleanupPhysics(true);
 		VehicleManager::GetInstance().CleanUp();

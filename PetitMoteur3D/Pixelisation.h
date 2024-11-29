@@ -7,11 +7,13 @@ namespace PM3D
 	{
 
 	public:
-		Pixelisation() = default;
+		Pixelisation() {
+			InitEffet();
+		}
 		virtual ~Pixelisation() = default;
 
-		virtual void InitEffet();
+		void InitEffet() override;
 
-		virtual void Draw();
+		void Draw() override;
 	};
 }
