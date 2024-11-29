@@ -111,8 +111,8 @@ void PostFXManager::EndRenderPostFX()
 
 void PostFXManager::Apply()
 {
-	//PreparePostFX();
-	//pDistortion->Draw();
+	PreparePostFX();
+	pPixelisation->Draw();
 
 	//PreparePostFX();
 	//pPixelisation->Draw();

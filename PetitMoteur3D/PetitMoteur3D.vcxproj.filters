@@ -139,6 +139,24 @@
     <Filter Include="Fichiers sources\Light">
       <UniqueIdentifier>{29bc223c-234b-4938-a27e-61d39fc214c1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Fichiers sources\Effet">
+      <UniqueIdentifier>{5d9a7a22-7414-4d32-8a10-dc6960dd3cb5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Effet">
+      <UniqueIdentifier>{e4789051-2cc3-436c-9eba-d89690888c4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers d%27en-tête\Effet\PostFX">
+      <UniqueIdentifier>{fb6336ed-d597-49db-aa3a-32c34e737fcc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Fichiers sources\Effet\PostFX">
+      <UniqueIdentifier>{40466a50-9650-4c02-89d5-47d5c980f7d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader">
+      <UniqueIdentifier>{cf0ff744-035b-4631-acae-62e745f5839e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shader\PostFX">
+      <UniqueIdentifier>{2c7ae6a6-22ca-410c-896b-da13a2468cba}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Texture.cpp">
@@ -333,26 +351,41 @@
     <ClCompile Include="AudioManager.cpp">
       <Filter>Fichiers sources\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="MiniMapMesh.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Light.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
     <ClCompile Include="LightManager.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
-    <ClCompile Include="BiomeChaud.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="BiomeFroid.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
-    <ClCompile Include="QuadMesh.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="LoadingScreen.cpp">
       <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Shader.cpp">
+      <Filter>Fichiers sources\Effet</Filter>
+    </ClCompile>
+    <ClCompile Include="ShaderManager.cpp">
+      <Filter>Fichiers sources\Effet</Filter>
+    </ClCompile>
+    <ClCompile Include="BiomeChaud.cpp">
+      <Filter>Fichiers sources\Space</Filter>
+    </ClCompile>
+    <ClCompile Include="BiomeFroid.cpp">
+      <Filter>Fichiers sources\Space</Filter>
+    </ClCompile>
+    <ClCompile Include="MiniMapMesh.cpp">
+      <Filter>Fichiers sources\MeshObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Distortion.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
+    <ClCompile Include="Pixelisation.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
+    <ClCompile Include="PostFXManager.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
+    <ClCompile Include="QuadMesh.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -581,9 +614,6 @@
     <ClInclude Include="SelectedView.h">
       <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
     </ClInclude>
-    <ClInclude Include="MiniMapMesh.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="functions.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
@@ -593,20 +623,38 @@
     <ClInclude Include="LightManager.h">
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
-    <ClInclude Include="BiomeChaud.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="BiomeFroid.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="Profiler.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
-    <ClInclude Include="QuadMesh.h">
-      <Filter>Fichiers d%27en-tête</Filter>
-    </ClInclude>
     <ClInclude Include="LoadingScreen.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Shader.h">
+      <Filter>Fichiers d%27en-tête\Effet</Filter>
+    </ClInclude>
+    <ClInclude Include="ShaderManager.h">
+      <Filter>Fichiers d%27en-tête\Effet</Filter>
+    </ClInclude>
+    <ClInclude Include="BiomeChaud.h">
+      <Filter>Fichiers d%27en-tête\Space</Filter>
+    </ClInclude>
+    <ClInclude Include="BiomeFroid.h">
+      <Filter>Fichiers d%27en-tête\Space</Filter>
+    </ClInclude>
+    <ClInclude Include="MiniMapMesh.h">
+      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Profiler.h">
+      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    </ClInclude>
+    <ClInclude Include="Distortion.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="Pixelisation.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="PostFXManager.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="QuadMesh.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -624,15 +672,39 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Shaders\MiniPhong.fx" />
-    <FxCompile Include="Shaders\ShadowMap.fx" />
-    <FxCompile Include="Shaders\MiniPhongSM.fx" />
-    <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
-    <FxCompile Include="Shaders\Skybox.fx" />
-    <FxCompile Include="Shaders\MiniMap.fx" />
-    <FxCompile Include="Shaders\Pixelisation.fx" />
-    <FxCompile Include="Shaders\PostEffect.fx" />
-    <FxCompile Include="Shaders\Distortion.fx" />
     <FxCompile Include="Shaders\Sprite1.fx" />
+    <FxCompile Include="Shaders\CursedRadialBlur.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\Distortion.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\Pixelisation.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\PostEffect.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\RadialBlur.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\MiniMap.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\MiniPhong.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\MiniPhongSM.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\MiniPhongSMPCF.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\ShadowMap.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\Skybox.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
