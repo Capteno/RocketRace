@@ -23,22 +23,15 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 
 		PROFILE_ADD_BEGIN("Objet3D:InitEffet:CompileShaderFromFile");
-		// ================== MINIPHONG ==================
-		ID3DBlob* pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/MiniPhongSMPCF.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffet);
-		pFXBlob->Release();
+
+		pEffet = ShaderManager::GetInstance().GetShader("MiniPhongSMPCF")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
-
-		// ================== SHADOW MAP ==================
-		pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/ShadowMap.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffetSM);
-		pFXBlob->Release();
+		pEffetSM = ShaderManager::GetInstance().GetShader("ShadowMap")->GetEffet();
 		pTechniqueSM = pEffetSM->GetTechniqueByIndex(0);
 		pPasseSM = pTechniqueSM->GetPassByIndex(0);
+
 		PROFILE_ADD_END("Objet3D:InitEffet:CompileShaderFromFile");
 
 		// Créer l’organisation des sommets pour le VS de notre effet

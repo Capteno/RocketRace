@@ -25,10 +25,7 @@ namespace PM3D
 
 
 		// ================== MINIPHONG ==================
-		ID3DBlob* pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/MiniMap.fx", 0, 0, 0, "fx_5_0", 0, 0, &pFXBlob, 0), DXE_ERREURCREATION_FX);
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(), pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffet);
-		pFXBlob->Release();
+		pEffet = ShaderManager::GetInstance().GetShader("MiniMap")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -97,13 +94,15 @@ namespace PM3D
 					sp.bTex = 0;
 				}
 
-				// IMPORTANT pour ajuster les param.
-				pPasse->Apply(0, pImmediateContext);
+				
 
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 				pCB->SetConstantBuffer(pConstantBuffer);
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+
+				// IMPORTANT pour ajuster les param.
+				pPasse->Apply(0, pImmediateContext);
 
 				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
 			}

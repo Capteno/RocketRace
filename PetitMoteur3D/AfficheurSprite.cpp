@@ -53,17 +53,12 @@ namespace PM3D
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
 		pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer);
+
 		// Pour l’effet
-		ID3DBlob* pFXBlob = nullptr;
-		DXEssayer(D3DCompileFromFile(L"Shaders/Sprite1.fx", 0, 0, 0,
-			"fx_5_0", 0, 0,
-			&pFXBlob, 0),
-			DXE_ERREURCREATION_FX);
-		D3DX11CreateEffectFromMemory(pFXBlob->GetBufferPointer(),
-			pFXBlob->GetBufferSize(), 0, pD3DDevice, &pEffet);
-		pFXBlob->Release();
+		pEffet = ShaderManager::GetInstance().GetShader("Sprite1")->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
+
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
 		pPasse->GetVertexShaderDesc(&effectVSDesc);
@@ -88,7 +83,6 @@ namespace PM3D
 	{
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pSampleState);
-		DXRelacher(pEffet);
 		DXRelacher(pVertexLayout);
 		DXRelacher(pVertexBuffer);
 	}
