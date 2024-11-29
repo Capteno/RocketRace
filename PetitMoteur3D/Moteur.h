@@ -117,14 +117,14 @@ public:
 		LoadingScreen::GetInstance().Init();
 
 		pDispositif->Present();
-
+		
 		ChargeurOBJManager::GetInstance().InitChargeurs();			// Initialisation de tous les chargeurs OBJ redondant
-
+		
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
 		
 		VehicleManager::GetInstance().Init();						// Initialisation du véhicule
 		SpaceManager::GetInstance().Init();							// Initialisation de l'ensemble de l'espace (la scene)
-		
+
 		CameraManager::GetInstance().Init();						// Initialisation de la caméra
 		LightManager::GetInstance().Init();							// Initialisation des lumières
 		

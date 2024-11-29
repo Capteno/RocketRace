@@ -44,8 +44,7 @@ namespace PM3D
 			D3D11_BUFFER_DESC bd;
 			ZeroMemory(&bd, sizeof(bd));
 			bd.Usage = D3D11_USAGE_IMMUTABLE;
-			bd.ByteWidth = static_cast<uint32_t>(sizeof(Sommet) *
-				nombreSommets);
+			bd.ByteWidth = static_cast<uint32_t>(sizeof(Sommet) * nombreSommets);
 			bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 			bd.CPUAccessFlags = 0;
 			D3D11_SUBRESOURCE_DATA InitData;
