@@ -159,6 +159,10 @@ void ImGuiManager::ShowPostFXInfo()
 {
 	if (ImGui::CollapsingHeader("PostFX"))
 	{
+		bool bBlooom = PostFXManager::GetInstance().GetBloom();
+		if (ImGui::Checkbox("Bloom", &bBlooom))
+			PostFXManager::GetInstance().SetBloom(bBlooom);
+
 		bool bPixelisation = PostFXManager::GetInstance().GetPixelisation();
 		if (ImGui::Checkbox("Pixelisation", &bPixelisation))
 			PostFXManager::GetInstance().SetPixelisation(bPixelisation);
@@ -174,5 +178,9 @@ void ImGuiManager::ShowPostFXInfo()
 		bool bCursedRadialBlur = PostFXManager::GetInstance().GetCursedRadialBlur();
 		if (ImGui::Checkbox("Cursed Radial Blur", &bCursedRadialBlur))
 			PostFXManager::GetInstance().SetCursedRadialBlur(bCursedRadialBlur);
+
+		bool bInvColor = PostFXManager::GetInstance().GetInvColor();
+		if (ImGui::Checkbox("Invert Color", &bInvColor))
+			PostFXManager::GetInstance().SetInvColor(bInvColor);
 	}
 }

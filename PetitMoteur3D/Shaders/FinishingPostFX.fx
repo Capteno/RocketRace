@@ -1,8 +1,3 @@
-cbuffer param
-{
-    float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
-}
-
 struct VS_Sortie
 {
     float4 Pos      : SV_Position;
@@ -20,7 +15,6 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
-
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {

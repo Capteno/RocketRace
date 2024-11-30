@@ -1,8 +1,3 @@
-cbuffer param
-{
-    float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
-}
-
 struct VS_Sortie
 {
     float4 Pos      : SV_Position;
@@ -21,29 +16,11 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-float2 distort(float2 p, float2 distortion_level)
+SamplerState cmpSampler
 {
-    float theta = atan2(p.y, p.x);
-    float r = length(p);
-    
-    //r = pow(r, distortion_level);
-    
-    //p.x = r * cos(theta);
-    //p.y = r * sin(theta);
-    return 0.5 * (p + 1.0);
-
-}
-
-
-SamplerComparisonState cmpSampler
-{
-   // sampler state
-    Filter = COMPARISON_MIN_MAG_MIP_LINEAR;
-    AddressU = MIRROR;
-    AddressV = MIRROR;
- 
-   // sampler comparison state
-    ComparisonFunc = LESS_EQUAL;
+    Filter = MIN_MAG_MIP_LINEAR;
+    AddressU = CLAMP;
+    AddressV = CLAMP;
 };
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
@@ -51,14 +28,8 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
    
     float2 xy = 2.0 * vs.coordTex.xy - 1.0;
     float r = length(xy);
-    float theta = atan2(xy.y, xy.x);
-    float2 texelSize = float2(1.0f / 1920.0f, 1.0f / 1080.0f);
-    float2 center = { 0.0f, 0.0f };
     float blurLevel = 1.0f;
-    
-
-    float2 positionTexel = (center + xy) * blurLevel;
-    
+   
     const int sampleCount = 11;
 
     float weights[sampleCount];
@@ -88,24 +59,16 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     offsets[9] = 0.04;
     offsets[10] = 0.05;
     
-
     float4 couleurTexture = { 0,0,0,0};
-    if (r > 0.1) //r>0.1
-    {
-        for (int i = 0; i < sampleCount; i++)
-        {
-            float2 uvOffset = (positionTexel * (r + offsets[i]) , positionTexel * (r + offsets[i]));
-            float4 col = textureEntree.Sample(SampleState, vs.coordTex + uvOffset);
-            col *= weights[i];
-            couleurTexture += col;
-        }
-    }
-    else
-    {
-        couleurTexture = textureEntree.Sample(SampleState, vs.coordTex);
-        return couleurTexture;
-    }
 
+    for (int i = 0; i < sampleCount; i++)
+    {
+        float2 uvOffset = (xy * blurLevel * (r + offsets[i]), xy * blurLevel * (r + offsets[i]));
+        float4 col = textureEntree.Sample(SampleState, vs.coordTex + uvOffset);
+        col *= weights[i];
+        couleurTexture += col;
+    }
+    
     return couleurTexture;
 }
 

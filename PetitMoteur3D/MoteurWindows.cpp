@@ -247,9 +247,9 @@ void MoteurWindows::BeginRenderSceneSpecific()
 {
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11RenderTargetView* pRenderTargetView = pDispositif->GetRenderTargetView();
+
 	// On efface la surface de rendu 
-	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
-	pImmediateContext->ClearRenderTargetView(pRenderTargetView, Couleur);
+	pImmediateContext->ClearRenderTargetView(pRenderTargetView, COULEUR);
 
 	// On réinitialise le tampon de profondeur
 	ID3D11DepthStencilView* pDepthStencilView = pDispositif -> GetDepthStencilView();

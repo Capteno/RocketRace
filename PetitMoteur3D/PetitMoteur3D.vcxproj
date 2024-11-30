@@ -140,6 +140,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Biome.cpp" />
     <ClCompile Include="BiomeChaud.cpp" />
     <ClCompile Include="BiomeFroid.cpp" />
+    <ClCompile Include="Bloom.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
@@ -249,6 +250,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="Biome.h" />
     <ClInclude Include="BiomeChaud.h" />
     <ClInclude Include="BiomeFroid.h" />
+    <ClInclude Include="Bloom.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
@@ -332,7 +334,9 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ResourceCompile Include="PetitMoteur3D.rc" />
   </ItemGroup>
   <ItemGroup>
+    <FxCompile Include="Shaders\Bloom.fx" />
     <FxCompile Include="Shaders\CursedRadialBlur.fx" />
+    <FxCompile Include="Shaders\InvColor.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
     <FxCompile Include="Shaders\MiniPhong.fx" />
     <FxCompile Include="Shaders\MiniPhongSM.fx" />
