@@ -79,7 +79,7 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	//InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Bonus.txt");
 	InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }
@@ -488,7 +488,7 @@ void BiomeChaud::ReplaceCows() {
 
 void BiomeChaud::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Bonus.txt");
 
 	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
