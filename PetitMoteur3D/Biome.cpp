@@ -261,27 +261,39 @@ void Biome::AddStaticActorsToPhysXScene() {
 }
 
 void Biome::Update() {
+
+	static float time = 0.0f; // Pour suivre le temps afin de faire les oscillations
+	time += 0.01f;
+
 	for (auto& animal : animals) {
 		animal->Update();
 	}
 
 	for (auto& visTrigger : visTriggers) {
-		float randomAngle = PxPi / 100;
 
+		// === ROTATION POUR PHYSX === //
 		PxTransform currentTransform = visTrigger->GetRigidStatic()->getGlobalPose();
 		PxVec3 upAxis = currentTransform.p.getNormalized();
-		PxQuat rotation(randomAngle, upAxis);
-
+		PxQuat rotation(ANGLE_ROTATION, upAxis);
 		currentTransform.q = rotation * currentTransform.q;
 
-		visTrigger->GetRigidStatic()->setGlobalPose(currentTransform);
-
-		// Conversion de la rotation en XMMATRIX
+		// === ROTATION POUR DIRECTX11 === //
 		XMFLOAT4 quaternion(-currentTransform.q.x, currentTransform.q.y, currentTransform.q.z, -currentTransform.q.w);
 		XMVECTOR xmQuaternion = XMLoadFloat4(&quaternion);
 		XMMATRIX rotationMatrix = XMMatrixRotationQuaternion(xmQuaternion);
 
+		// === OSCILLATION PHYSX === //
+		float displacement = AMPLITUDE_OSCI * sinf(SPEED_OSCI * time);
+		PxVec3 oscillatedPosition = currentTransform.p + (upAxis * displacement);
+		currentTransform.p = oscillatedPosition;
+
+		// === OSCILLATION DIRECTX11
+		XMMATRIX translationMatrix = XMMatrixTranslation(-oscillatedPosition.x, oscillatedPosition.y, oscillatedPosition.z);
+
+		// === MAJ TRANSFORM & MATRICES === //
 		visTrigger->GetMesh()->UpdateMatRotation(rotationMatrix);
+		visTrigger->GetMesh()->UpdateMatTranslation(translationMatrix);
+		visTrigger->GetRigidStatic()->setGlobalPose(currentTransform);
 	}
 }
 
