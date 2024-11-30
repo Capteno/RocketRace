@@ -40,6 +40,7 @@ void ImGuiManager::Draw()
 	ShowProfilerInfo();
 	ShowCameraInfo();
 	ShowVehicleInfo();
+	ShowPostFXInfo();
 	ShowAutresInfo();
 
 	ImGui::End();
@@ -151,5 +152,27 @@ void ImGuiManager::ShowProfilerInfo()
 			float duration = pair.second;
 			ImGui::Text("%s : %.2f ms", id.c_str(), duration);
 		}
+	}
+}
+
+void ImGuiManager::ShowPostFXInfo()
+{
+	if (ImGui::CollapsingHeader("PostFX"))
+	{
+		bool bPixelisation = PostFXManager::GetInstance().GetPixelisation();
+		if (ImGui::Checkbox("Pixelisation", &bPixelisation))
+			PostFXManager::GetInstance().SetPixelisation(bPixelisation);
+
+		bool bDistortion = PostFXManager::GetInstance().GetDistortion();
+		if (ImGui::Checkbox("Distortion", &bDistortion))
+			PostFXManager::GetInstance().SetDistortion(bDistortion);
+
+		bool bRadialBlur = PostFXManager::GetInstance().GetRadialBlur();
+		if (ImGui::Checkbox("Radial Blur", &bRadialBlur))
+			PostFXManager::GetInstance().SetRadialBlur(bRadialBlur);
+
+		bool bCursedRadialBlur = PostFXManager::GetInstance().GetCursedRadialBlur();
+		if (ImGui::Checkbox("Cursed Radial Blur", &bCursedRadialBlur))
+			PostFXManager::GetInstance().SetCursedRadialBlur(bCursedRadialBlur);
 	}
 }

@@ -357,9 +357,6 @@
     <ClCompile Include="LightManager.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
-    <ClCompile Include="LoadingScreen.cpp">
-      <Filter>Fichiers sources</Filter>
-    </ClCompile>
     <ClCompile Include="Shader.cpp">
       <Filter>Fichiers sources\Effet</Filter>
     </ClCompile>
@@ -375,17 +372,14 @@
     <ClCompile Include="MiniMapMesh.cpp">
       <Filter>Fichiers sources\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Distortion.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
-    </ClCompile>
-    <ClCompile Include="Pixelisation.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
-    </ClCompile>
     <ClCompile Include="PostFXManager.cpp">
       <Filter>Fichiers sources\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="QuadMesh.cpp">
+    <ClCompile Include="NoParamPostFX.cpp">
       <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
+    <ClCompile Include="LoadingScreen.cpp">
+      <Filter>Fichiers sources</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -644,16 +638,13 @@
     <ClInclude Include="Profiler.h">
       <Filter>Fichiers d%27en-tête\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="Distortion.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
-    </ClInclude>
-    <ClInclude Include="Pixelisation.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
-    </ClInclude>
     <ClInclude Include="PostFXManager.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="QuadMesh.h">
+    <ClInclude Include="PostFX.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="NoParamPostFX.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
   </ItemGroup>
@@ -672,7 +663,6 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Shaders\Sprite1.fx" />
     <FxCompile Include="Shaders\CursedRadialBlur.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
@@ -682,7 +672,7 @@
     <FxCompile Include="Shaders\Pixelisation.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\PostEffect.fx">
+    <FxCompile Include="Shaders\FinishingPostFX.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\RadialBlur.fx">
@@ -704,6 +694,9 @@
       <Filter>Shader</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\Skybox.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\Sprite1.fx">
       <Filter>Shader</Filter>
     </FxCompile>
   </ItemGroup>

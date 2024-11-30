@@ -10,11 +10,14 @@ void PostFXManager::Init()
 	pDispositif = MoteurWindows::GetInstance().GetDispositif();
 	pD3DDevice = pDispositif->GetD3DDevice();
 
-	pQuadMesh = new QuadMesh();
-	pPixelisation = new Pixelisation();
-	pDistortion = new Distortion();
+	pFinishingPostFX = std::make_unique<NoParamPostFX>("FinishingPostFX");
 
 	UpdateSize(pDispositif->GetLargeur(), pDispositif->GetHauteur());
+
+	pPixelisation		= std::make_unique<NoParamPostFX>("Pixelisation");
+	pDistortion			= std::make_unique<NoParamPostFX>("Distortion");
+	pRadialBlur			= std::make_unique<NoParamPostFX>("RadialBlur");
+	pCursedRadialBlur	= std::make_unique<NoParamPostFX>("CursedRadialBlur");
 }
 
 void PostFXManager::UpdateSize(int width, int height)
@@ -106,16 +109,36 @@ void PostFXManager::EndRenderPostFX()
 
 	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, nullptr);
 
-	pQuadMesh->Draw();
+	pFinishingPostFX->Draw();
 }
 
 void PostFXManager::Apply()
 {
-	PreparePostFX();
-	pPixelisation->Draw();
 
-	//PreparePostFX();
-	//pPixelisation->Draw();
+
+	if (bPixelisation)
+	{
+		PreparePostFX();
+		pPixelisation->Draw();
+	}
+
+	if (bDistortion)
+	{
+		PreparePostFX();
+		pDistortion->Draw();
+	}
+
+	if (bRadialBlur)
+	{
+		PreparePostFX();
+		pRadialBlur->Draw();
+	}
+
+	if (bCursedRadialBlur)
+	{
+		PreparePostFX();
+		pCursedRadialBlur->Draw();
+	}
 }
 
 void PostFXManager::Cleanup()
@@ -127,19 +150,4 @@ void PostFXManager::Cleanup()
 	DXRelacher(pPostFXTextureB);
 	DXRelacher(pPostFXRTVB);
 	DXRelacher(pPostFXSRVB);
-
-	if (pQuadMesh) {
-		delete pQuadMesh;
-		pQuadMesh = nullptr;
-	}
-
-	if (pPixelisation) {
-		delete pPixelisation;
-		pPixelisation = nullptr;
-	}
-
-	if (pDistortion) {
-		delete pDistortion;
-		pDistortion = nullptr;
-	}
 }

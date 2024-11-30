@@ -19,7 +19,6 @@
 
 #include "GameObject/TypeObject.h"
 #include "ObjetMesh.h"
-#include "QuadMesh.h"
 #include "GameObject/DynamicMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/DirectXMeshObject.h"

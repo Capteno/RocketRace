@@ -25,6 +25,7 @@ public:
 	void ShowCameraInfo();
 	void ShowAutresInfo();
 	void ShowProfilerInfo();
+	void ShowPostFXInfo();
 
 	int nTimer = 0;
 };

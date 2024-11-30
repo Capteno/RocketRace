@@ -3,9 +3,10 @@
 #include "Dispositif/Dispositif.h"
 #include "Dispositif/DispositifD3D11.h"
 
-#include "QuadMesh.h"
-#include "Pixelisation.h"
-#include "Distortion.h"
+#include "NoParamPostFX.h"
+
+class PostFX;
+
 
 class PostFXManager
 {
@@ -34,17 +35,33 @@ private:
 
 	TextureIndex currentTexture = TEXTURE_A;
 
-	QuadMesh* pQuadMesh;
+	std::unique_ptr<NoParamPostFX> pFinishingPostFX;
 
-	Pixelisation* pPixelisation;
+	std::unique_ptr<NoParamPostFX> pPixelisation;
+	std::unique_ptr<NoParamPostFX> pDistortion;
+	std::unique_ptr<NoParamPostFX> pRadialBlur;
+	std::unique_ptr<NoParamPostFX> pCursedRadialBlur;
 
-	Distortion* pDistortion;
+	bool bPixelisation = false;
+	bool bDistortion = false;
+	bool bRadialBlur = false;
+	bool bCursedRadialBlur = false;
 
 public:
 	static PostFXManager& GetInstance() {
 		static PostFXManager instance;
 		return instance;
 	}
+
+	void SetPixelisation(bool b) { bPixelisation = b; }
+	void SetDistortion(bool b) { bDistortion = b; }
+	void SetRadialBlur(bool b) { bRadialBlur = b; }
+	void SetCursedRadialBlur(bool b) { bCursedRadialBlur = b; }
+
+	bool GetPixelisation() { return bPixelisation; }
+	bool GetDistortion() { return bDistortion; }
+	bool GetRadialBlur() { return bRadialBlur; }
+	bool GetCursedRadialBlur() { return bCursedRadialBlur; }
 
 	void Init();
 
@@ -59,7 +76,6 @@ public:
 	ID3D11RenderTargetView* GetCurrentRTV() { 
 		return (currentTexture == TEXTURE_A) ? pPostFXRTVA : pPostFXRTVB; 
 	}
-
 
 	void BeginRenderPostFX();
 
