@@ -18,6 +18,8 @@ void PostFXManager::Init()
 	pDistortion = std::make_unique<NoParamPostFX>("Distortion");
 	pRadialBlur = std::make_unique<NoParamPostFX>("RadialBlur");
 	pCursedRadialBlur = std::make_unique<NoParamPostFX>("CursedRadialBlur");
+	pInvColor = std::make_unique<NoParamPostFX>("InvColor");
+	pBloom = std::make_unique<Bloom>();
 }
 
 void PostFXManager::UpdateSize(int width, int height)
@@ -71,9 +73,9 @@ void PostFXManager::BeginRenderPostFX()
 {
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11RenderTargetView* pPostFXRTV = GetCurrentRTV();
+
 	// On efface la surface de rendu 
-	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
-	pImmediateContext->ClearRenderTargetView(pPostFXRTV, Couleur);
+	pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
 
 	// On rinitialise le tampon de profondeur
 	ID3D11DepthStencilView* pDepthStencilView = pDispositif->GetDepthStencilView();
@@ -88,9 +90,9 @@ void PostFXManager::PreparePostFX()
 
 	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 	ID3D11RenderTargetView* pPostFXRTV = GetCurrentRTV();
+
 	// On efface la surface de rendu 
-	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
-	pImmediateContext->ClearRenderTargetView(pPostFXRTV, Couleur);
+	pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
 
 	pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
 }
@@ -103,8 +105,7 @@ void PostFXManager::EndRenderPostFX()
 	ID3D11RenderTargetView* pRenderTargetView = pDispositif->GetRenderTargetView();
 
 	// On efface la surface de rendu 
-	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
-	pImmediateContext->ClearRenderTargetView(pRenderTargetView, Couleur);
+	pImmediateContext->ClearRenderTargetView(pRenderTargetView, COULEUR);
 
 
 	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, nullptr);
@@ -114,7 +115,11 @@ void PostFXManager::EndRenderPostFX()
 
 void PostFXManager::Apply()
 {
-
+	if (bBloom)
+	{
+		PreparePostFX();
+		pBloom->Draw();
+	}
 
 	if (bPixelisation)
 	{
@@ -138,6 +143,12 @@ void PostFXManager::Apply()
 	{
 		PreparePostFX();
 		pCursedRadialBlur->Draw();
+	}
+
+	if (bInvColor)
+	{
+		PreparePostFX();
+		pInvColor->Draw();
 	}
 }
 

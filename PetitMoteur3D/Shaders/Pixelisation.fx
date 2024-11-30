@@ -1,8 +1,3 @@
-cbuffer param
-{
-    float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
-}
-
 struct VS_Sortie
 {
     float4 Pos      : SV_Position;
@@ -21,23 +16,20 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-SamplerState mirrorSampler
+SamplerState clampSampler
 {
     Filter = MIN_MAG_MIP_LINEAR;
-    AddressU = MIRROR;
-    AddressV = MIRROR;
+    AddressU = CLAMP;
+    AddressV = CLAMP;
 };
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
-    float2 ctx = vs.coordTex;
+    int2 cTexint = int2(vs.coordTex * 64);
     
-    int2 ctxint = int2(ctx * 64);
+    float2 ctx2 = float2(cTexint) / 64.0;
     
-    float2 ctx2 = float2(ctxint) / 64.0;
-    
-    return textureEntree.Sample(mirrorSampler, ctx2);
-
+    return textureEntree.Sample(clampSampler, ctx2);
 }
 
 technique11 MiniPhong

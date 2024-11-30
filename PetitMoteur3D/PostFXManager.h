@@ -4,6 +4,7 @@
 #include "Dispositif/DispositifD3D11.h"
 
 #include "NoParamPostFX.h"
+#include "Bloom.h"
 
 class PostFX;
 
@@ -37,15 +38,19 @@ private:
 
 	std::unique_ptr<NoParamPostFX> pFinishingPostFX;
 
-	std::unique_ptr<NoParamPostFX> pPixelisation;
-	std::unique_ptr<NoParamPostFX> pDistortion;
-	std::unique_ptr<NoParamPostFX> pRadialBlur;
-	std::unique_ptr<NoParamPostFX> pCursedRadialBlur;
+	std::unique_ptr<NoParamPostFX>	pPixelisation;
+	std::unique_ptr<NoParamPostFX>	pDistortion;
+	std::unique_ptr<NoParamPostFX>	pRadialBlur;
+	std::unique_ptr<NoParamPostFX>	pCursedRadialBlur;
+	std::unique_ptr<NoParamPostFX>	pInvColor;
+	std::unique_ptr<Bloom>			pBloom;
 
-	bool bPixelisation = false;
-	bool bDistortion = false;
-	bool bRadialBlur = false;
-	bool bCursedRadialBlur = false;
+	bool bPixelisation		= false;
+	bool bDistortion		= false;
+	bool bRadialBlur		= false;
+	bool bCursedRadialBlur	= false;
+	bool bBloom				= false;
+	bool bInvColor			= false;
 
 public:
 	static PostFXManager& GetInstance() {
@@ -53,15 +58,19 @@ public:
 		return instance;
 	}
 
-	void SetPixelisation(bool b) { bPixelisation = b; }
-	void SetDistortion(bool b) { bDistortion = b; }
-	void SetRadialBlur(bool b) { bRadialBlur = b; }
-	void SetCursedRadialBlur(bool b) { bCursedRadialBlur = b; }
+	void SetPixelisation(bool b)		{ bPixelisation = b; }
+	void SetDistortion(bool b)			{ bDistortion = b; }
+	void SetRadialBlur(bool b)			{ bRadialBlur = b; }
+	void SetCursedRadialBlur(bool b)	{ bCursedRadialBlur = b; }
+	void SetBloom(bool b)				{ bBloom = b; }
+	void SetInvColor(bool b)			{ bInvColor = b; }
 
-	bool GetPixelisation() { return bPixelisation; }
-	bool GetDistortion() { return bDistortion; }
-	bool GetRadialBlur() { return bRadialBlur; }
-	bool GetCursedRadialBlur() { return bCursedRadialBlur; }
+	bool GetPixelisation()			{ return bPixelisation; }
+	bool GetDistortion()			{ return bDistortion; }
+	bool GetRadialBlur()			{ return bRadialBlur; }
+	bool GetCursedRadialBlur()		{ return bCursedRadialBlur; }
+	bool GetBloom()					{ return bBloom; }
+	bool GetInvColor()				{ return bInvColor; }
 
 	void Init();
 

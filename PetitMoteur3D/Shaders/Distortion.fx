@@ -1,16 +1,8 @@
-cbuffer param
-{
-    float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
-}
-
 struct VS_Sortie
 {
-    float4 Pos      : SV_Position;
+    float4 Pos : SV_Position;
     float2 coordTex : TEXCOORD4;
 };
-
-static const float FLT_MAX = 3.402823e+38;
-static const float FLT_MIN = 1.175494e-38;
 
 VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
 {
@@ -24,7 +16,7 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-float distortion_level = 2.0;
+const float distortion_level = 2.0;
 
 float2 distort(float2 p)
 {
@@ -35,10 +27,9 @@ float2 distort(float2 p)
     
     p.x = r * cos(theta);
     p.y = r * sin(theta);
+    
     return 0.5 * (p + 1.0);
-
 }
-
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
@@ -46,16 +37,11 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     float2 uv;
     float d = length(xy);
     
-    
     if (d < 1)
-    {
         uv = distort(xy);
-    }
     else
-    {
         uv = vs.coordTex;
-    }
-    
+
     return textureEntree.Sample(SampleState, uv);
 }
 
