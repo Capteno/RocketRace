@@ -381,6 +381,18 @@
     <ClCompile Include="LoadingScreen.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="AfficheurPanneau.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="Bloom.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
+    <ClCompile Include="FXAA.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -644,7 +656,16 @@
     <ClInclude Include="PostFX.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="NoParamPostFX.h">
+    <ClInclude Include="AfficheurPanneau.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleManager.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="FXAA.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="Bloom.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
   </ItemGroup>
@@ -698,6 +719,15 @@
     </FxCompile>
     <FxCompile Include="Shaders\Sprite1.fx">
       <Filter>Shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\FXAA.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\Bloom.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
+    <FxCompile Include="Shaders\InvColor.fx">
+      <Filter>Shader\PostFX</Filter>
     </FxCompile>
   </ItemGroup>
 </Project>

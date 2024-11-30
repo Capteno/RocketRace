@@ -1,0 +1,58 @@
+libffi:
+  licenseFile: libffi-LICENSE.txt
+  packageName: libffi
+  packageType: packman
+  source:
+    branch: merge-request
+    change: 674dacf685767330a9d0e9c32c5814cd3e651862
+    path: https://gitlab/omniverse/externals/libffi-build.git
+    scm: git
+  swipat: http://nvbugs/3217408
+  version: 3.4.2+nv1-windows-x86_64
+openssl:
+  licenseFile: openssl-LICENSE.txt
+  packageName: openssl
+  packageType: packman
+  source:
+    branch: merge-request
+    change: 3154af421778b73ac856b14f3065e213d0752240
+    path: https://gitlab/omniverse/externals/openssl-build.git
+    scm: git
+  swipat: http://nvbugs/2820294
+  version: 1.1.1o+nv1-windows-x86_64
+pip:
+  licenseFile: pip-LICENSE.txt
+  packageName: pip
+  packageType: packman
+  source:
+    branch: merge-request
+    change: 7a3e732b7b7d997ea5ffd10491368c8dd133452a
+    path: https://gitlab/omniverse/externals/pip-build.git
+    scm: git
+  swipat: https://nvbugs/3354358
+  version: 21.2.1+nv1
+xz:
+  licenseFile: xz-LICENSE.txt
+  packageName: xz
+  packageType: packman
+  source:
+    branch: merge-request
+    change: 031e90485eb5ca43e53e9137f8a32ade742e4128
+    path: https://gitlab/omniverse/externals/xz-build.git
+    scm: git
+  swipat: http://nvbugs/3381177
+  version: 5.2.5+nv1-windows-x86_64
+zlib:
+  depth: 1
+  inheritedFrom:
+  - C:/packman-repo/chk/openssl/1.1.1o+nv1-windows-x86_64/PACKAGE-DEPS.yaml
+  licenseFile: zlib-LICENSE.txt
+  packageName: zlib
+  packageType: packman
+  source:
+    branch: merge-request
+    change: 774960a41e6c83864c88879f402bd1ff1622fe50
+    path: https://gitlab/omniverse/externals/zlib-build.git
+    scm: git
+  swipat: http://nvbugs/2550776
+  version: 1.2.12+nv1-windows-x86_64

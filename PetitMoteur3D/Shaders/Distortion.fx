@@ -16,7 +16,7 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-const float distortion_level = 2.0;
+static const float distortion_level = 2.0;
 
 float2 distort(float2 p)
 {

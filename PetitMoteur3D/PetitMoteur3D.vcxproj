@@ -68,7 +68,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories);C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include;$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories);$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -78,7 +78,7 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
-      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies);fmodL_vc.lib;fmodstudioL_vc.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies);fmodL_vc.lib;fmodstudioL_vc.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;$(ProjectDir)\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;%(AdditionalLibraryDirectories);$(SolutionDir)FMOD_API\api\studio\lib\x64;$(SolutionDir)FMOD_API\api\core\lib\x64</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
@@ -97,7 +97,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>;C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;C:\packman-repo\chk\freeglut-windows\3.4_1.1\include;$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;C:\packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include;$(ProjectDir)..\physx\source\geomutils\include;$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
     </ClCompile>
@@ -109,7 +109,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention>
       </DataExecutionPrevention>
-      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXPvdSDK_static_64.lib;C:\packman-repo\chk\freeglut-windows\3.4_1.1\lib\win64\freeglutd.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;fmodL_vc.lib;fmodstudioL_vc.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXPvdSDK_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;fmodL_vc.lib;fmodstudioL_vc.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
       <AdditionalLibraryDirectories>$(ProjectDir)\x64\Release\;$(ProjectDir)\physx\bin\win.x86_64.vc143.md\release\PhysXCooking_64.lib;%(AdditionalLibraryDirectories);$(SolutionDir)FMOD_API\api\studio\lib\x64;$(SolutionDir)FMOD_API\api\core\lib\x64</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
@@ -144,6 +144,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
+    <ClCompile Include="FXAA.cpp" />
     <ClCompile Include="Light.cpp" />
     <ClCompile Include="LightManager.cpp" />
     <ClCompile Include="LoadingScreen.cpp" />
@@ -255,6 +256,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
     <ClInclude Include="functions.h" />
+    <ClInclude Include="FXAA.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="MiniMapMesh.h" />
@@ -336,6 +338,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
   <ItemGroup>
     <FxCompile Include="Shaders\Bloom.fx" />
     <FxCompile Include="Shaders\CursedRadialBlur.fx" />
+    <FxCompile Include="Shaders\FXAA.fx" />
     <FxCompile Include="Shaders\InvColor.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
     <FxCompile Include="Shaders\MiniPhong.fx" />

@@ -1,0 +1,16 @@
+Package : python
+Version : 3.10.5+nv1-windows-x86_64
+Maintainers : Jason Gorski
+Description : Python distribution
+License : PACKAGE-LICENSES/python310-LICENSE.txt
+Repository : https://gitlab-ci-token:ajz9r_Cy53RrgcS9tKd5@gitlab-master.nvidia.com/omniverse/externals/python-build.git
+SWIPAT NvBug : 
+- http : //nvbugs/3600671
+Branch : Merge-Request
+Commit : d499a75df9b1bbe8df59675dc09a07a174694742
+Time : Mon Jun 13 09:15:01 2022
+Builder Name : tor-build-win03
+Packman Version : 6.42
+Packagemaker Version : 0.3.46
+Platform : windows-x86_64
+CI Build Number : 3.10.5+nv1
