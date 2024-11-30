@@ -55,7 +55,7 @@ public:
 	~ChargeurOBJ() {
 		material.clear();
 	}
-	void Chargement(const ParametresChargement& param) override;
+	void Chargement(const ParametresChargement& param, bool isPhysX = false ) override;
 
 	size_t GetNombreSommets() const override { return tabVertexInfo.size(); }
 	size_t GetNombreIndex() const override { return tabIndex.size(); }

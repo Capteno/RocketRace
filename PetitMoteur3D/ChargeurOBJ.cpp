@@ -57,13 +57,13 @@ namespace
 namespace PM3D
 {
 
-	void ChargeurOBJ::Chargement(const ParametresChargement& param)
+	void ChargeurOBJ::Chargement(const ParametresChargement& param, bool isPhysX)
 	{
 		// On suppose que tout est au même endroit 
 		cheminModele = param.NomChemin;
 		std::string binFilePath = cheminModele + param.NomFichier + "_Mesh.cache";
 
-		if (LoadFromBinary(binFilePath)) {
+		if ( !isPhysX && LoadFromBinary(binFilePath)) {
 			//Successfully loaded from binary
 			return;
 		}
@@ -88,7 +88,9 @@ namespace PM3D
 		{
 			LireFichierMateriel();
 		}
-		SaveToBinary(binFilePath);
+		if (!isPhysX) {
+			SaveToBinary(binFilePath);
+		}
 	}
 
 	void ChargeurOBJ::GetMaterial(
