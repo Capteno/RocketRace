@@ -96,6 +96,9 @@ void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::st
 }
 
 void UIManager::Init() {
+	//Particules
+	m_ParticleSystem = new ParticleSystem;
+	auto result = m_ParticleSystem->Initialize(MoteurWindows::GetInstance().GetDispositif()->GetD3DDevice(), MoteurWindows::GetInstance().GetDispositif()->GetImmediateContext(), L"Textures/UneTexture.dds");
 
 	//======================================================================= UI ==========================================================================
 	// Création d’un objet sprite
@@ -203,6 +206,8 @@ void UIManager::UpdateUI() {
 		ShowUIObject("titlescreenButton");
 		break;
 	case GAME:
+		m_ParticleSystem->Frame(0.016, MoteurWindows::GetInstance().GetDispositif()->GetImmediateContext());
+		m_ParticleSystem->Render(MoteurWindows::GetInstance().GetDispositif()->GetImmediateContext());
 		ShowUIObject("miniMap");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");

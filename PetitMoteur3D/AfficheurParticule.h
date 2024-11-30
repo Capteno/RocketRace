@@ -9,11 +9,11 @@
 #include "afficheurSprite.h"
 namespace PM3D
 {
-	class AfficheurPanneau : public Objet3D
+	class AfficheurParticule : public Objet3D
 	{
 	public:
-		AfficheurPanneau();
-		virtual ~AfficheurPanneau();
+		AfficheurParticule();
+		virtual ~AfficheurParticule();
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw();
 		void SetPosDim(int _x, int _y, int _dx = 0, int _dy = 0);

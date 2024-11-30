@@ -4,6 +4,7 @@
 #include <string>
 #include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
+#include "ParticleSystem.h"
 #include "UIElement.h"
 #include "GameObject/DirectXMeshObject.h"
 #include "RenderManager.h"
@@ -45,6 +46,8 @@ private:
     DirectXMeshObject* miniMapObject;
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
+
+    ParticleSystem* m_ParticleSystem;
 
 public:
     static UIManager& GetInstance() {
