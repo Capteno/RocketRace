@@ -68,7 +68,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories);$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories);$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)PetitMoteur3D\Autres\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
     </ClCompile>
     <Link>
@@ -97,7 +97,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)packman-repo\chk\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)PetitMoteur3D\Autres\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
     </ClCompile>

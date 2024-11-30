@@ -1,5 +1,0 @@
-Package : clang-physxmetadata
-Maintainers : sschirm@nvidia.com, jcarius@nvidia.com
-Description : Clang customized for PhysX meta data generation.
-SWIPAT NvBug : 
-Repository : p4sw:2006 sw/physx/externals/clang-physxmetadata/4.0.0
