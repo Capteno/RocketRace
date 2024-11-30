@@ -119,6 +119,11 @@ namespace PM3D
 				// Initialiser et sélectionner les « constantes » de l’effet
 				ShadersParams sp;
 				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim);
+				if (tabSprites[i].first->bPanneau) {
+					const XMMATRIX& viewProj =
+						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+					sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim * viewProj);
+				}
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr,
 					&sp, 0, 0);
 				pCB->SetConstantBuffer(pConstantBuffer);
@@ -177,6 +182,48 @@ namespace PM3D
 		// On l’ajoute à notre vecteur
 		int n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pSprite), true });
+		return n;
+	}
+	int AfficheurSprite::AjouterPanneau(const std::string& NomTexture,
+		const XMFLOAT3& _position,
+		float _dx, float _dy)
+	{
+		// Initialisation de la texture
+		std::wstring ws(NomTexture.begin(), NomTexture.end());
+		std::unique_ptr<CPanneau> pPanneau = std::make_unique<CPanneau>();
+		pPanneau->pTextureD3D =
+			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
+		// Obtenir la dimension de la texture si _dx et _dy sont à 0;
+		if (_dx == 0.0f && _dy == 0.0f)
+		{
+			ID3D11Resource* pResource;
+			ID3D11Texture2D* pTextureInterface = 0;
+			pPanneau->pTextureD3D->GetResource(&pResource);
+			pResource->QueryInterface<ID3D11Texture2D>(&pTextureInterface);
+			D3D11_TEXTURE2D_DESC desc;
+			pTextureInterface->GetDesc(&desc);
+			DXRelacher(pResource);
+			DXRelacher(pTextureInterface);
+			pPanneau->dimension.x = float(desc.Width);
+			pPanneau->dimension.y = float(desc.Height);
+			// Dimension en facteur
+			pPanneau->dimension.x = pPanneau->dimension.x * 2.0f / pDispositif->GetLargeur();
+			pPanneau->dimension.y = pPanneau->dimension.y * 2.0f / pDispositif->GetHauteur();
+		}
+		else
+		{
+			pPanneau->dimension.x = float(_dx);
+			pPanneau->dimension.y = float(_dy);
+		}
+		// Position en coordonnées du monde
+		pPanneau->position = _position;
+		pPanneau->matPosDim = XMMatrixScaling(pPanneau->dimension.x,
+			pPanneau->dimension.y, 1.0f) *
+			XMMatrixTranslation(pPanneau->position.x,
+				pPanneau->position.y, pPanneau->position.z);
+		// On l’ajoute à notre vecteur
+		int n = tabSprites.size();
+		tabSprites.push_back(std::pair{ std::move(pPanneau), true });
 		return n;
 	}
 	int AfficheurSprite::AjouterSpriteTexte(
