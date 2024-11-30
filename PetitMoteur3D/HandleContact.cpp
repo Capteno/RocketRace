@@ -111,7 +111,7 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
         // -- Else if pour le moment peut changer -- //
 
         if (nbRandomMalus < 20) {
-            //PostFXManager::GetInstance().set
+            PostFXManager::GetInstance().SetPixelisation(!PostFXManager::GetInstance().GetPixelisation());
         }
         else if (nbRandomMalus < 40) {
             // Malus 2

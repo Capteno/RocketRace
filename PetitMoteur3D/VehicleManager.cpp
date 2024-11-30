@@ -25,6 +25,10 @@ void VehicleManager::HandleInput() {
 	Vehicle* pVehicle = VehicleManager::GetInstance().GetVehicle();
 
 	if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
+
+		if (InputManager::GetInstance()->ToucheAppuyee(DIK_SPACE) && pVehicle->GetCurrentSpeed() < 0.1) {
+			SideUpVehicle();
+		}
 		if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {
 			auto i = InputManager::GetInstance();
 			pVehicle->SetPressKeyAccel(true);
@@ -53,6 +57,22 @@ void VehicleManager::HandleInput() {
 	}
 }
 
+void VehicleManager::SideUpVehicle() {
+	const PxVec3 vehiclePosition = pVehicle->GetRigidDynamic()->getGlobalPose().p;
+	const PxVec3 upDirection = vehiclePosition.getNormalized();
+	const PxVec3 vehicleUp = pVehicle->GetRigidDynamic()->getGlobalPose().q.getBasisVector1();
+	const PxVec3 rotationAxis = vehicleUp.cross(upDirection);	// Calculer l'axe de rotation (produit vectoriel)
+
+	if (rotationAxis.magnitudeSquared() > 0) {
+		const float angle = PxAcos(vehicleUp.dot(upDirection));	// Calculer l'angle de rotation (produit scalaire)
+
+		const PxQuat rotationToAlign(angle, rotationAxis.getNormalized());
+		const PxQuat newRotation = rotationToAlign * pVehicle->GetRigidDynamic()->getGlobalPose().q;
+
+		const PxTransform newTransform(vehiclePosition, newRotation);
+		pVehicle->GetRigidDynamic()->setGlobalPose(newTransform);
+	}
+}
 
 XMMATRIX VehicleManager::GetFrontLeftWheelRotation() {
 	PxShape* shape;

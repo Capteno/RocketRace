@@ -266,16 +266,25 @@ void Biome::Update() {
 	}
 
 	for (auto& visTrigger : visTriggers) {
-		float randomAngle = PxPi / 18;
-		PxTransform newTransform = visTrigger->GetRigidStatic()->getGlobalPose();
-		PxVec3 centerToPosOBJ = newTransform.p;
+		float randomAngle = PxPi / 100;
 
-		const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
-		newTransform.q = randomRotation * newTransform.q;
+		PxTransform currentTransform = visTrigger->GetRigidStatic()->getGlobalPose();
+		PxVec3 upAxis = currentTransform.p.getNormalized();
+		PxQuat rotation(randomAngle, upAxis);
 
-		visTrigger->GetRigidStatic()->setGlobalPose(newTransform);
+		currentTransform.q = rotation * currentTransform.q;
+
+		visTrigger->GetRigidStatic()->setGlobalPose(currentTransform);
+
+		// Conversion de la rotation en XMMATRIX
+		XMFLOAT4 quaternion(currentTransform.q.x, currentTransform.q.y, currentTransform.q.z, currentTransform.q.w);
+		XMVECTOR xmQuaternion = XMLoadFloat4(&quaternion);
+		XMMATRIX rotationMatrix = XMMatrixRotationQuaternion(xmQuaternion);
+
+		visTrigger->GetMesh()->UpdateMatRotation(rotationMatrix);
 	}
 }
+
 
 // ==================================================================================================================================================== //
 // ======================================================================= RENDU ====================================================================== //
@@ -337,7 +346,7 @@ void Biome::CreateVisTrigger(PxQuat quat, ChargeurOBJ& chargeur, bool isInBiomeA
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
 
 		std::unique_ptr<ObjetMesh> pDirectX = std::make_unique<ObjetMesh>(chargeur);
-		pDirectX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+		pDirectX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
 		StaticMeshObject* pVisTrigger = new StaticMeshObject(std::move(pDirectX), pPhysX);
 		pPhysX->userData = pVisTrigger;
