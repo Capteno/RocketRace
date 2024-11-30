@@ -107,8 +107,8 @@ constexpr float			Z_BOX_TRIGGER		= 2.0f;							//
 																			//
 constexpr int			PROBA_BOOST			= 60;							//
 																			//
-constexpr int			NB_POS_MYSTERIES_BOX= 34;							//
-constexpr int			NB_MYSTERIES_BOX	= 16;							//
+constexpr int			NB_POS_MYSTERIES_BOX= 43;							//
+constexpr int			NB_MYSTERIES_BOX	= 25;							//
 																			//
 const float				ANGLE_ROTATION		= PxPi / 100.0f;				//
 constexpr float			AMPLITUDE_OSCI		= 0.02f;						//

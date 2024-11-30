@@ -35,9 +35,9 @@ void BiomeChaud::Init() {
 
 	InitReliefs();				// Initialisation des reliefs
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	//InitBuildings();			// Initialisation des batîments
-	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
-	//InitAnimals();				// Initialisation des animaux
+	InitBuildings();			// Initialisation des batîments
+	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
+	InitAnimals();				// Initialisation des animaux
 	InitTriggers();				// Initialisation des triggers
 }
 
@@ -70,7 +70,7 @@ void BiomeChaud::InitProps() {
 	InitTrees();
 	InitBarriers();
 	InitHaybales();
-	InitMountainsFlags();
+	InitFlags();
 }
 
 void BiomeChaud::InitAnimals() {
@@ -79,8 +79,8 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
-	//InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	//InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }
 
@@ -273,7 +273,7 @@ void BiomeChaud::InitHaybales() {
 	file.close();
 }
 
-void BiomeChaud::InitMountainsFlags() {
+void BiomeChaud::InitFlags() {
 	ChargeurOBJ chargeuDrapeauFrance1;
 	chargeuDrapeauFrance1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\" });
 	CreateCollidersCookedBlender(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
@@ -490,6 +490,6 @@ void BiomeChaud::ReplaceBonusMalus() {
 	EraseAllBoosts();
 	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
 
-	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }

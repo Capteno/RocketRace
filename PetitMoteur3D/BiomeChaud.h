@@ -27,7 +27,7 @@ public:
 	void InitStores();
 
 	void InitProps();
-	void InitMountainsFlags();
+	void InitFlags();
 	void InitTrees();
 	void InitHaybales();
 	void InitBarriers();
