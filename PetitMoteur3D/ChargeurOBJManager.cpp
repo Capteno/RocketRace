@@ -5,7 +5,7 @@ void ChargeurOBJManager::InitChargeurs() {
 
     // ========== BOOST ========== //
     chargeurBoost = std::make_unique<PM3D::ChargeurOBJ>();
-    chargeurBoost->Chargement(PM3D::ParametresChargement{ "bolt.obj", ".\\modeles\\" });
+    chargeurBoost->Chargement(PM3D::ParametresChargement{ "test.obj", ".\\modeles\\BiomeChaud\\" });
 
     // ========== ARBRE 1 BIOME CHAUD ========== //
     chargeurBiomeWarmArbre1 = std::make_unique<PM3D::ChargeurOBJ>();

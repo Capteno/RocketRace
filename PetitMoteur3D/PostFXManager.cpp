@@ -14,10 +14,10 @@ void PostFXManager::Init()
 
 	UpdateSize(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 
-	pPixelisation		= std::make_unique<NoParamPostFX>("Pixelisation");
-	pDistortion			= std::make_unique<NoParamPostFX>("Distortion");
-	pRadialBlur			= std::make_unique<NoParamPostFX>("RadialBlur");
-	pCursedRadialBlur	= std::make_unique<NoParamPostFX>("CursedRadialBlur");
+	pPixelisation = std::make_unique<NoParamPostFX>("Pixelisation");
+	pDistortion = std::make_unique<NoParamPostFX>("Distortion");
+	pRadialBlur = std::make_unique<NoParamPostFX>("RadialBlur");
+	pCursedRadialBlur = std::make_unique<NoParamPostFX>("CursedRadialBlur");
 }
 
 void PostFXManager::UpdateSize(int width, int height)
@@ -75,7 +75,7 @@ void PostFXManager::BeginRenderPostFX()
 	float Couleur[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
 	pImmediateContext->ClearRenderTargetView(pPostFXRTV, Couleur);
 
-	// On réinitialise le tampon de profondeur
+	// On rinitialise le tampon de profondeur
 	ID3D11DepthStencilView* pDepthStencilView = pDispositif->GetDepthStencilView();
 	pImmediateContext->ClearDepthStencilView(pDepthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 

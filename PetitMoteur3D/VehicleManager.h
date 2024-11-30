@@ -29,10 +29,12 @@ public:
 
     void SetIsTakingBoost(bool _bool) { isTakingBoost = _bool; }
 
-	XMMATRIX VehicleManager::GetFrontLeftWheelRotation();
-	XMMATRIX VehicleManager::GetFrontRightWheelRotation();
-	XMMATRIX VehicleManager::GetBackLeftWheelRotation();
-	XMMATRIX VehicleManager::GetBackRightWheelRotation();
+    void SideUpVehicle();
+
+	XMMATRIX GetFrontLeftWheelRotation();
+	XMMATRIX GetFrontRightWheelRotation();
+	XMMATRIX GetBackLeftWheelRotation();
+	XMMATRIX GetBackRightWheelRotation();
 
     void CleanUp();
 };
