@@ -34,7 +34,7 @@ namespace PM3D
 	class IChargeur {
 	public:
 		virtual ~IChargeur() = default;
-		virtual void Chargement(const ParametresChargement& param) = 0;
+		virtual void Chargement(const ParametresChargement& param, bool isPhysX=false) = 0;
 		virtual size_t GetNombreSommets() const = 0;
 		virtual size_t GetNombreIndex() const = 0;
 		virtual const void* GetIndexData() const = 0;

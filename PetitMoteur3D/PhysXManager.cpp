@@ -200,7 +200,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 	else {
 		// Cook and save the mesh
 		ChargeurOBJ chargeurMontagnes;
-		chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		chargeurMontagnes.Chargement(ParametresChargement{ fileName, filePath, false, false }, true);
 		triangleMesh = CookMeshToShape(chargeurMontagnes, savePath);
 		triangleMesh = LoadCookedMesh(savePath);
 	}
@@ -244,7 +244,7 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	else {
 		// Cook and save the mesh
 		ChargeurOBJ chargeur;
-		chargeur.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		chargeur.Chargement(ParametresChargement{ fileName, filePath, false, false }, true);
 		triangleMesh = CookMeshToShape(chargeur, savePath);
 		triangleMesh = LoadCookedMesh(savePath);
 	}
@@ -309,6 +309,7 @@ PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur, const std::s
 
 	PxTolerancesScale scaleCooking;
 	PxCookingParams params(scaleCooking);
+	params.meshPreprocessParams |= PxMeshPreprocessingFlag::eWELD_VERTICES;
 
 	// Cook the mesh and save it to a file
 	PxDefaultFileOutputStream outputStream(savePath.c_str());
@@ -370,7 +371,7 @@ PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, 
 	else {
 		// Cook and save the mesh
 		ChargeurOBJ chargeur;
-		chargeur.Chargement(ParametresChargement{ fileName, filePath, false, false });
+		chargeur.Chargement(ParametresChargement{ fileName, filePath, false, false }, true);
 		convexMesh = CookHullToShape(chargeur, savePath);
 		convexMesh = LoadCookedHull(savePath);
 	}
