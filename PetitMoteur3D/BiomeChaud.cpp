@@ -79,14 +79,14 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	//InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
 	InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
 	nbMysterieBoxTaken = 0;
 }
 
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
-	//InitBoostsMysteries();
+	InitBoostsMysteries();
 }
 
 // ==================================================================================================================================================== //

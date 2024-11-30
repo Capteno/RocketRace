@@ -105,7 +105,7 @@ constexpr float			Z_BOX_TRIGGER		= 2.0f;							//
 constexpr int			PROBA_BOOST			= 60;							//
 																			//
 constexpr int			NB_POS_MYSTERIES_BOX	= 34;						//
-constexpr int			NB_MYSTERIES_BOX	= 15;							//
+constexpr int			NB_MYSTERIES_BOX	= 16;							//
 																			// 
 // ================================ STORM ================================= //
 																			//

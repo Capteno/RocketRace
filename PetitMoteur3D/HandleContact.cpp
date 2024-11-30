@@ -5,6 +5,7 @@
 #include "PlanetManager.h"
 #include "InputManager.h"
 #include "VehicleManager.h"
+#include "PostFXManager.h"
 
 #include "Vache.h"
 #include "MoteurWindows.h"
@@ -110,7 +111,7 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
         // -- Else if pour le moment peut changer -- //
 
         if (nbRandomMalus < 20) {
-            // Malus 1
+            //PostFXManager::GetInstance().set
         }
         else if (nbRandomMalus < 40) {
             // Malus 2

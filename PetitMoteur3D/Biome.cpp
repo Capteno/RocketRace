@@ -264,6 +264,17 @@ void Biome::Update() {
 	for (auto& animal : animals) {
 		animal->Update();
 	}
+
+	for (auto& visTrigger : visTriggers) {
+		float randomAngle = PxPi / 18;
+		PxTransform newTransform = visTrigger->GetRigidStatic()->getGlobalPose();
+		PxVec3 centerToPosOBJ = newTransform.p;
+
+		const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
+		newTransform.q = randomRotation * newTransform.q;
+
+		visTrigger->GetRigidStatic()->setGlobalPose(newTransform);
+	}
 }
 
 // ==================================================================================================================================================== //
