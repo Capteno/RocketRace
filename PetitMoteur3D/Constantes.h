@@ -107,8 +107,12 @@ constexpr float			Z_BOX_TRIGGER		= 2.0f;							//
 																			//
 constexpr int			PROBA_BOOST			= 60;							//
 																			//
-constexpr int			NB_POS_MYSTERIES_BOX	= 34;						//
+constexpr int			NB_POS_MYSTERIES_BOX= 34;							//
 constexpr int			NB_MYSTERIES_BOX	= 16;							//
+																			//
+const float				ANGLE_ROTATION		= PxPi / 100.0f;				//
+constexpr float			AMPLITUDE_OSCI		= 0.02f;						//
+constexpr float			SPEED_OSCI			= 2.5f;							//
 																			// 
 // ================================ STORM ================================= //
 																			//
@@ -188,6 +192,7 @@ const	  PxVec3	HITBOX_SIZE_HOUSE_1			= PxVec3(9.0f, 4.0f, 7.0f);	//
 																			//
 constexpr float		DIFF_RADIUS_HOUSE_2			= -0.7f;					//
 const	  PxVec3	HITBOX_SIZE_HOUSE_2			= PxVec3(5.9f, 4.0f, 6.0f);	//
+																			//
 																			//
 // ==================================================================== DIRECTX11 ===================================================================== //
 																			//
