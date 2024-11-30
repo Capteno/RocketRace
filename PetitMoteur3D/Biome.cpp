@@ -5,6 +5,7 @@
 #include <sstream>
 #include <cstdlib>  
 #include <ctime> 
+#include <random>
 
 #include "PhysXManager.h"
 #include "PlanetManager.h"
@@ -15,7 +16,7 @@
 #include "Box.h"
 
 // ==================================================================================================================================================== //
-// ====================================================================== CREATION ==================================================================== //
+// =============================================================== CREATION AVEC BLENDER ============================================================== //
 // ==================================================================================================================================================== //
 
 void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA) {
@@ -81,55 +82,110 @@ void Biome::CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 pos) {
 	backSets.push_back(new DirectXMeshObject(std::move(pMesh)));
 }
 
-void Biome::CreateRandomHerbe() {
+// ==================================================================================================================================================== //
+// ======================================================================= BOOSTS ===================================================================== //
+// ==================================================================================================================================================== //
 
-	std::srand(static_cast<unsigned>(std::time(nullptr)));
+void Biome::InitBoosts(std::string cheminFichier) {
+	std::ifstream file(cheminFichier);
+	if (!file.is_open()) { return; }
 
-	const float theta = acosf(-1.0f + 2.0f * (rand() / static_cast<float>(RAND_MAX)));	// Theta : [0, π]
-	const float phi = 2.0f * XM_PI * (rand() / static_cast<float>(RAND_MAX));			// Phi	 : [0, 2π]
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ, rotW;
 
-	// Conversion en coordonnées cartésiennes
-	const float x = RADIUS_PLANET * sinf(theta) * cosf(phi);
-	const float y = RADIUS_PLANET * sinf(theta) * sinf(phi);
-	const float z = RADIUS_PLANET * cosf(theta);
-
-	CreateBackSetBlender(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHerbe(),PxVec3(x, y, z));
+		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
+			CreateVisTrigger(PxQuat(rotX, rotY, 0.0f, 1.0f), 
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
+				true, 
+				STypeObject::eTriggerBoost);
+		}
+	}
+	file.close();
 }
 
-void Biome::CreateBoost(PxTransform transform, bool isInBiomeA) {
-	PxRigidStatic* pBoostPX = PhysXManager::GetInstance().CreateBoxRigidStatic(transform, PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, STypeObject::eTriggerBoost); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
+// ==================================================================================================================================================== //
+// =================================================================== MYSTERIES BOX ================================================================== //
+// ==================================================================================================================================================== //
 
-	if (pBoostPX != nullptr) {
-		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pBoostPX); }
+void Biome::InitMysteriesBox(std::string cheminFichier) {
+	std::ifstream file(cheminFichier);
+	if (!file.is_open()) { return; }
 
-		std::unique_ptr<ObjetMesh> pBoostDX = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost());
-		pBoostDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+	std::vector<PxVec4> allQuatXY;
 
-		StaticMeshObject* pBoost = new StaticMeshObject(std::move(pBoostDX), pBoostPX);
-		pBoostPX->userData = pBoost;
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ, rotW;
+		if (lineStream >> rotX >> rotY >> rotZ >> rotW)
+			allQuatXY.push_back({ rotX, rotY, rotZ, rotW });
+	}
+	file.close();
 
-		visTriggers.push_back(pBoost);
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_int_distribution<> dis(0, NB_POS_MYSTERIES_BOX);
+
+	std::vector<int> numbers;
+	for (int i = 0; i <= NB_POS_MYSTERIES_BOX; ++i) { numbers.push_back(i); }
+
+	std::shuffle(numbers.begin(), numbers.end(), gen);
+	std::vector<int> random_numbers(numbers.begin(), numbers.begin() + NB_MYSTERIES_BOX);
+
+	for (int i = 0; i < NB_MYSTERIES_BOX; ++i) {
+		int index = random_numbers[i];
+		if (index < allQuatXY.size()) {
+			CreateVisTrigger(
+				PxQuat(allQuatXY[index].x, allQuatXY[index].y, allQuatXY[index].z, allQuatXY[index].w), 
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
+				true, 
+				STypeObject::eTriggerMysterieBox);
+		}
 	}
 }
 
-void Biome::CreateMysterieBox(PxTransform transform, bool isInBiomeA) {
-	PxRigidStatic* pMysterieBoxPX = PhysXManager::GetInstance().CreateBoxRigidStatic(transform, PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER + 3.0f, Z_BOX_TRIGGER), true, STypeObject::eTriggerMysterieBox); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
+void Biome::AddMysteriesBox(std::string cheminFichier) {
+	std::ifstream file(cheminFichier);
+	if (!file.is_open()) { return; }
 
-	if (pMysterieBoxPX != nullptr) {
-		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pMysterieBoxPX); }
+	std::vector<PxVec4> freeQuatXY;
 
-		std::unique_ptr<Box> pMysterieBoxDX = std::make_unique<Box>(1.0f, 4.0f, 1.0f);
-		pMysterieBoxDX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ, rotW;
+		if ( (lineStream >> rotX >> rotY >> rotZ >> rotW) && IsQuatFree(PxQuat(rotX, rotY, 0.0f, 1.0f))) {
+			freeQuatXY.push_back({ rotX, rotY, rotZ, rotW });
+		}
+	}
+	file.close();
 
-		StaticMeshObject* pMysterieBox = new StaticMeshObject(std::move(pMysterieBoxDX), pMysterieBoxPX);
-		pMysterieBoxPX->userData = pMysterieBox;
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_int_distribution<> dis(0, freeQuatXY.size());
 
-		visTriggers.push_back(pMysterieBox);
+	std::vector<int> numbers;
+	for (int i = 0; i <= freeQuatXY.size(); ++i) { numbers.push_back(i); }
+
+	std::shuffle(numbers.begin(), numbers.end(), gen);
+	std::vector<int> random_numbers(numbers.begin(), numbers.begin() + nbMysterieBoxTaken);
+
+	for (int i = 0; i < nbMysterieBoxTaken; ++i) {
+		int index = random_numbers[i];
+		if (index < freeQuatXY.size()) {
+			CreateVisTrigger(
+				PxQuat(freeQuatXY[index].x, freeQuatXY[index].y, freeQuatXY[index].z, freeQuatXY[index].w), 
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
+				true, 
+				STypeObject::eTriggerMysterieBox);
+		}
 	}
 }
 
 // ==================================================================================================================================================== //
-// ====================================================================== RUNNING ===================================================================== //
+// ======================================================================= PHYSX ====================================================================== //
 // ==================================================================================================================================================== //
 
 void Biome::SimulateGravity() {
@@ -141,7 +197,6 @@ void Biome::SimulateGravity() {
 void Biome::RemoveAllActorsFromPhysXScene() {
 	PxScene* pScene = PhysXManager::GetInstance().GetScene();
 
-	// Faire une méthode pour avoir tous les acteurs dynamiques et statiques
 	PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
 	std::vector<PxRigidActor*> actors(nbActors);
 	pScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
@@ -211,6 +266,10 @@ void Biome::Update() {
 	}
 }
 
+// ==================================================================================================================================================== //
+// ======================================================================= RENDU ====================================================================== //
+// ==================================================================================================================================================== //
+
 void Biome::Anime(float tempsEcoule) {
 }
 
@@ -251,6 +310,31 @@ void Biome::DrawShadowMap(STypeLight::Enum typeLight)
 	}
 }
 
+// ==================================================================================================================================================== //
+// ======================================================================= UTILS ====================================================================== //
+// ==================================================================================================================================================== //
+
+void Biome::CreateVisTrigger(PxQuat quat, ChargeurOBJ& chargeur, bool isInBiomeA, STypeObject::Enum typeObject) {
+
+	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 3.0f);
+	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
+
+	PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, typeObject); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
+
+	if (pPhysX != nullptr) {
+		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
+
+		std::unique_ptr<ObjetMesh> pDirectX = std::make_unique<ObjetMesh>(chargeur);
+		pDirectX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+
+		StaticMeshObject* pVisTrigger = new StaticMeshObject(std::move(pDirectX), pPhysX);
+		pPhysX->userData = pVisTrigger;
+
+		visTriggers.push_back(pVisTrigger);
+	}
+}
+
 void Biome::RemoveVisTrigger(void* userdata) {
 	auto it = std::find_if(visTriggers.begin(), visTriggers.end(),
 		[userdata](const auto& visTrigger) {
@@ -262,6 +346,18 @@ void Biome::RemoveVisTrigger(void* userdata) {
 	}
 }
 
+bool Biome::IsQuatFree(PxQuat quat) {
+	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 3.0f);
+	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
+
+	auto it = std::find_if(visTriggers.begin(), visTriggers.end(), [&positionOBJ, &rotation](const auto& visTrigger) {
+		return visTrigger->GetRigidStatic()->getGlobalPose().p == positionOBJ &&
+			visTrigger->GetRigidStatic()->getGlobalPose().q == rotation;
+		});
+
+	return it == visTriggers.end();		// Si on trouve un élément, cela signifie qu'il n'est pas libre
+}
 
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //

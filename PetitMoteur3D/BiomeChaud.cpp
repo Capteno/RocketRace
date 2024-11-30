@@ -3,7 +3,7 @@
 
 #include <fstream>
 #include <sstream>
-#include <cstdlib>  
+#include <cstdlib>
 
 #include "PhysXManager.h"
 #include "PlanetManager.h"
@@ -35,10 +35,9 @@ void BiomeChaud::Init() {
 
 	InitReliefs();				// Initialisation des reliefs
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	InitBuildings();			// Initialisation des batîments
+	//InitBuildings();			// Initialisation des batîments
 	//InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
-	InitAnimals();				// Initialisation des animaux
-	//InitBoostsMysteries();		// Initialisation des bonus et malus récupérables par le joueur
+	//InitAnimals();				// Initialisation des animaux
 	InitTriggers();				// Initialisation des triggers
 }
 
@@ -79,12 +78,15 @@ void BiomeChaud::InitAnimals() {
 }
 
 void BiomeChaud::InitBoostsMysteries() {
-	//InitBoosts();
-	InitMysteries();
+	EraseAllBoostsMysteries();
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	nbMysterieBoxTaken = 0;
 }
 
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
+	//InitBoostsMysteries();
 }
 
 // ==================================================================================================================================================== //
@@ -305,12 +307,39 @@ void BiomeChaud::InitCows() {
 // ========================================================= INITIALISATION DES BONUS / MALUS ========================================================= //
 // ==================================================================================================================================================== //
 
-void BiomeChaud::InitBoosts() {
-	CreateBoost(PxTransform(0.0f, 602, 10.0f), true);
+void BiomeChaud::EraseAllBoostsMysteries() {
+	EraseAllMysteries();
+	EraseAllBoosts();
 }
 
-void BiomeChaud::InitMysteries() {
-	CreateMysterieBox(PxTransform(0.0f, 602, 10.0f), true);
+void BiomeChaud::EraseAllBoosts() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
+				}),
+			visTriggers.end()
+		);
+	}
+}
+
+void BiomeChaud::EraseAllMysteries() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+				}),
+			visTriggers.end()
+		);
+	}
 }
 
 // ==================================================================================================================================================== //
@@ -455,4 +484,12 @@ void BiomeChaud::ReplaceCows() {
 		++indice;
 	}
 	file.close();
+}
+
+void BiomeChaud::ReplaceBonusMalus() {
+	EraseAllBoosts();
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+
+	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	nbMysterieBoxTaken = 0;
 }

@@ -124,6 +124,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AfficheurPanneau.cpp" />
     <ClCompile Include="AfficheurSprite.cpp" />
     <ClCompile Include="AfficheurTexte.cpp" />
     <ClCompile Include="AudioImplementation.cpp" />
@@ -148,6 +149,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="MiniMapMesh.cpp" />
     <ClCompile Include="NoParamPostFX.cpp" />
     <ClCompile Include="Objet3D.cpp" />
+    <ClCompile Include="ParticleManager.cpp" />
     <ClCompile Include="PostFXManager.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderManager.cpp" />
@@ -231,6 +233,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="VehiculeCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AfficheurPanneau.h" />
     <ClInclude Include="AfficheurSprite.h" />
     <ClInclude Include="AfficheurTexte.h" />
     <ClInclude Include="AudioImplementation.h" />
@@ -253,7 +256,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="Light.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="MiniMapMesh.h" />
-    <ClInclude Include="NoParamPostFX.h" />
+    <ClInclude Include="ParticleManager.h" />
     <ClInclude Include="PostFXManager.h" />
     <ClInclude Include="Profiler.h" />
     <ClInclude Include="PostFX.h" />

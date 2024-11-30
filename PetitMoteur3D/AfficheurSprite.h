@@ -33,6 +33,8 @@ namespace PM3D
 		void SetPosDim(int _x, int _y, int _dx = 0, int _dy = 0);
 		int AjouterSprite(std::string NomTexture, int _x, int _y, int _dx = 0, int _dy = 0) override;
 		int AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y)override;
+		int AjouterPanneau(const std::string& NomTexture, const XMFLOAT3&	_position,
+			float _dx = 0.0f, float _dy = 0.0f) override;
 		void Hide(int key) override { tabSprites[key].second = false; }
 		void Show(int key) override { tabSprites[key].second = true; }
 	private:
@@ -42,10 +44,23 @@ namespace PM3D
 			ID3D11ShaderResourceView* pTextureD3D = nullptr;
 			XMMATRIX matPosDim;
 			bool bPanneau;
+			//Attributs pertinents uniquement pout les panneaux
+			/*XMFLOAT3 position;
+			XMFLOAT2 dimension;*/
 			CSprite()
 				: bPanneau(false)
 				, pTextureD3D(nullptr)
 			{
+			}
+		}; 
+		class CPanneau : public CSprite
+		{
+		public:
+			XMFLOAT3 position;
+			XMFLOAT2 dimension;
+			CPanneau()
+			{
+				bPanneau = true;
 			}
 		};
 		static CSommetSprite sommets[6];

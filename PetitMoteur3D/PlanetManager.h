@@ -23,9 +23,9 @@ private:
     StaticMeshObject* pMountains = nullptr;
     StaticMeshObject* pSphere = nullptr;
 
-    Biome* pBiomeWarm = new BiomeChaud();       // Biome A
-    Biome* pBiomeCold = new BiomeFroid();       // Biome B
-    Biome* pCurrentBiome = pBiomeWarm;          // On commence dans le Biome A
+    BiomeChaud* pBiomeWarm = new BiomeChaud();      // Biome A
+    BiomeFroid* pBiomeCold = new BiomeFroid();      // Biome B
+    Biome* pCurrentBiome = pBiomeWarm;              // On commence dans le Biome A
     Biome* pOtherBiome = pBiomeCold;    
 
     bool isChangingBiome;
@@ -37,11 +37,11 @@ public:
     }
 
 	// Getters
-    StaticMeshObject* GetMountains() { return pMountains; }
-    StaticMeshObject* GetSphere() { return pSphere; }
-    Biome* GetBiomeWarm() { return pBiomeWarm; }
-    Biome* GetBiomeCold() { return pBiomeCold; }
-    Biome* GetCurrentBiome() { return pCurrentBiome; }
+    StaticMeshObject*   GetMountains()    { return pMountains; }
+    StaticMeshObject*   GetSphere()       { return pSphere; }
+    BiomeChaud*         GetBiomeWarm()    { return pBiomeWarm; }
+    BiomeFroid*         GetBiomeCold()    { return pBiomeCold; }
+    Biome*              GetCurrentBiome() { return pCurrentBiome; }
 
     void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
 
