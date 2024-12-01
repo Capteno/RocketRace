@@ -94,9 +94,9 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicule_MysterieBox) {
             onTriggerMysterieBox(triggerShape);
         }
-        if (isVehicle_Storm) {
-            /*MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-            Chronometer::GetInstance().Pause();*/
+        if (isVehicle_Storm && stormContact) {
+            MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+            Chronometer::GetInstance().Pause();
         }
     }
 }
@@ -155,7 +155,7 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
 
         if      (isCamera_HardObject)   { onContactCameraHardObject(pairs, indicePair); }
-        else if (isVehicle_DeadZone)    { onContactDeadZone(pairs, indicePair); }
+        else if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
     }
 }
 

@@ -37,6 +37,8 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
+
+	ShowContactInfo();
 	ShowProfilerInfo();
 	ShowCameraInfo();
 	ShowVehicleInfo();
@@ -46,6 +48,22 @@ void ImGuiManager::Draw()
 	ImGui::End();
 	ImGui::Render();
 	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+}
+
+void ImGuiManager::ShowContactInfo()
+{
+	if (ImGui::CollapsingHeader("Contact"))
+	{
+		HandleContact* handleContact = PhysXManager::GetInstance().GethandleContact();
+
+		bool stormContact = handleContact->GetStormContact();
+		if (ImGui::Checkbox("Storm Contact", &stormContact))
+			handleContact->SetStormContact(stormContact);
+
+		bool deadZoneContact = handleContact->GetDeadZoneContact();
+		if (ImGui::Checkbox("DeadZone Contact", &deadZoneContact))
+			handleContact->SetDeadZoneContact(deadZoneContact);
+	}
 }
 
 void ImGuiManager::ShowVehicleInfo()
@@ -86,7 +104,6 @@ void ImGuiManager::ShowVehicleInfo()
 		float rpm = pVehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
 		ImGui::Text("RPM : %.2f", rpm);
 	}
-
 }
 
 void ImGuiManager::ShowCameraInfo()

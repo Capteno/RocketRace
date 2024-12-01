@@ -24,14 +24,14 @@ namespace PM3D
 		// Les points 
 		XMFLOAT3 point[8] =
 		{
-		XMFLOAT3(-dx, dy, -2*dz),
-		XMFLOAT3(dx, dy, -2*dz),
-		XMFLOAT3(dx, -dy, -2*dz),
-		XMFLOAT3(-dx, -dy, -2*dz),
 		XMFLOAT3(-dx, dy, 0),
-		XMFLOAT3(-dx, -dy, 0),
+		XMFLOAT3(dx, dy, 0),
 		XMFLOAT3(dx, -dy, 0),
-		XMFLOAT3(dx, dy, 0)
+		XMFLOAT3(-dx, -dy, 0),
+		XMFLOAT3(-dx, dy, 2 * dz),
+		XMFLOAT3(-dx, -dy, 2 * dz),
+		XMFLOAT3(dx, -dy, 2 * dz),
+		XMFLOAT3(dx, dy, 2 * dz)
 		};
 
 		// Calculer les normales 
@@ -129,6 +129,11 @@ namespace PM3D
 
 	void StormMesh::Draw()
 	{
+		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		{
+			return;
+		}
+
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 
@@ -154,17 +159,10 @@ namespace PM3D
 		XMMATRIX lightSunViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 		XMMATRIX lightMoonViewProj = LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
 
-		StaticMeshObject* pStorm = SpaceManager::GetInstance().GetStorm();
-		PxQuat quat = pStorm->GetRigidStatic()->getGlobalPose().q;
-
-		XMVECTOR stormRotationQuaternion = XMVectorSet(quat.x, quat.y, quat.z, quat.w);
-		XMMATRIX matRotation = XMMatrixRotationQuaternion(stormRotationQuaternion);
-		XMMATRIX matWorldTemp = matRotation  * XMMatrixIdentity();
-
-		sp.matWorld					= XMMatrixTranspose(matWorldTemp);
-		sp.matWorldViewProj			= XMMatrixTranspose(matWorldTemp * viewProj);
-		sp.matSunWorldViewProj = XMMatrixTranspose(matWorld * lightSunViewProj);
-		sp.matMoonWorldViewProj = XMMatrixTranspose(matWorld * lightMoonViewProj);
+		sp.matWorld					= XMMatrixTranspose(matWorld);
+		sp.matWorldViewProj			= XMMatrixTranspose(matWorld * viewProj);
+		sp.matSunWorldViewProj		= XMMatrixTranspose(matWorld * lightSunViewProj);
+		sp.matMoonWorldViewProj		= XMMatrixTranspose(matWorld * lightMoonViewProj);
 
 		sp.vCamera					= CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 

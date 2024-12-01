@@ -3,6 +3,8 @@
 *imgui*.ini
 *Mesh.bin
 *Cooked.bin
+*Mesh.cache
+*Cooked.cache
 PetitMoteur3D/log.txt
 /PetitMoteur3D/imgui.ini
 /PetitMoteur3D/log.txt

@@ -48,6 +48,9 @@ void SpaceManager::InitStorm() {
 
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshStorm), pPhysXStorm);
 		pStorm = pObjectMur;
+		pStorm->GetMesh()->UpdateMatRotation(XMMatrixIdentity());
+		pStorm->GetMesh()->UpdateMatTranslation(XMMatrixIdentity());
+		pStorm->GetMesh()->UpdateMatScaling(XMMatrixIdentity());
 	}
 }
 
@@ -76,8 +79,7 @@ void SpaceManager::SimulateGravity() {
 void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
-	//pStorm->Update();
-	//MoveStorm();
+	MoveStorm();
 }
 
 void SpaceManager::UpdateActorsPhysX() {
@@ -92,8 +94,10 @@ void SpaceManager::MoveStorm() {
 	PxTransform currentTransform = pStorm->GetRigidStatic()->getGlobalPose();
 	PxVec3 newPosition = rotation.rotate(currentTransform.p);
 	PxQuat newRotation = currentTransform.q * rotation;
-
 	pStorm->GetRigidStatic()->setGlobalPose(PxTransform(newPosition, newRotation));
+
+	XMVECTOR stormRotationQuaternion = XMVectorSet(newRotation.x, newRotation.y, newRotation.z, newRotation.w);
+	pStorm->GetMesh()->UpdateMatRotation(XMMatrixRotationQuaternion(stormRotationQuaternion));
 
 	// Actualisation de la vitesse de rotation
 	if (isStormHemisphereTop && newPosition.y < 0) {
