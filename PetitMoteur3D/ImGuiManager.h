@@ -21,6 +21,7 @@ public:
 	void Cleanup();
 	void Draw();
 
+	void ShowContactInfo();
 	void ShowVehicleInfo();
 	void ShowCameraInfo();
 	void ShowAutresInfo();

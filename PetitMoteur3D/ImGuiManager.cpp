@@ -37,6 +37,21 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
+	PxTransform transform = SpaceManager::GetInstance().GetStorm()->GetRigidStatic()->getGlobalPose();
+	float angleStorm = atan2(transform.p.y, transform.p.z);
+	ImGui::Text("Angle Storm : %.2f", angleStorm);
+
+	PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
+	float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
+	ImGui::Text("Angle Vehicle : %.2f", angleVehicle);
+
+	if (angleStorm > angleVehicle)
+		angleStorm -= 2*PxPi;
+
+	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
+	ImGui::Text("Percent : %.2f", percent);
+
+	ShowContactInfo();
 	ShowProfilerInfo();
 	ShowCameraInfo();
 	ShowVehicleInfo();
@@ -46,6 +61,22 @@ void ImGuiManager::Draw()
 	ImGui::End();
 	ImGui::Render();
 	ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
+}
+
+void ImGuiManager::ShowContactInfo()
+{
+	if (ImGui::CollapsingHeader("Contact"))
+	{
+		HandleContact* handleContact = PhysXManager::GetInstance().GethandleContact();
+
+		bool stormContact = handleContact->GetStormContact();
+		if (ImGui::Checkbox("Storm Contact", &stormContact))
+			handleContact->SetStormContact(stormContact);
+
+		bool deadZoneContact = handleContact->GetDeadZoneContact();
+		if (ImGui::Checkbox("DeadZone Contact", &deadZoneContact))
+			handleContact->SetDeadZoneContact(deadZoneContact);
+	}
 }
 
 void ImGuiManager::ShowVehicleInfo()
@@ -86,7 +117,6 @@ void ImGuiManager::ShowVehicleInfo()
 		float rpm = pVehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
 		ImGui::Text("RPM : %.2f", rpm);
 	}
-
 }
 
 void ImGuiManager::ShowCameraInfo()
