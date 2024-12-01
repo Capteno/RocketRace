@@ -37,6 +37,19 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
+	PxTransform transform = SpaceManager::GetInstance().GetStorm()->GetRigidStatic()->getGlobalPose();
+	float angleStorm = atan2(transform.p.y, transform.p.z);
+	ImGui::Text("Angle Storm : %.2f", angleStorm);
+
+	PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
+	float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
+	ImGui::Text("Angle Vehicle : %.2f", angleVehicle);
+
+	if (angleStorm > angleVehicle)
+		angleStorm -= 2*PxPi;
+
+	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
+	ImGui::Text("Percent : %.2f", percent);
 
 	ShowContactInfo();
 	ShowProfilerInfo();
