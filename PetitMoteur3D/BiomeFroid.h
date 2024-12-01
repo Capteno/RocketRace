@@ -21,6 +21,7 @@ public:
 
 	void InitBuildings();
 	void InitHouses();
+	void InitCastle();
 
 	void InitProps();
 	void InitTrees();
