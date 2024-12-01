@@ -32,16 +32,16 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera	 && filterData1.word0 == STypeObject::eHardObject) ||
 									(filterData1.word0 == STypeObject::eCamera   && filterData0.word0 == STypeObject::eHardObject); 
 
-	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
+	if (PxFilterObjectIsTrigger(attributes0) || PxFilterObjectIsTrigger(attributes1)) {
+		pairFlags = PxPairFlag::eTRIGGER_DEFAULT | PxPairFlag::eNOTIFY_TOUCH_FOUND;
+		return PxFilterFlag::eDEFAULT;
+	}
 
 	if (isVehicle_Camera || isPlanet_Camera) {
 		return PxFilterFlag::eKILL;
 	}
 
-	if (PxFilterObjectIsTrigger(attributes0) || PxFilterObjectIsTrigger(attributes1)) {
-		pairFlags = PxPairFlag::eTRIGGER_DEFAULT | PxPairFlag::eNOTIFY_TOUCH_FOUND;
-		return PxFilterFlag::eDEFAULT;
-	}
+	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 
 	if (isCamera_HardObject) {
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
