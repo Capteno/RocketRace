@@ -70,7 +70,7 @@ void BiomeChaud::InitProps() {
 	InitTrees();
 	InitBarriers();
 	InitHaybales();
-	InitMountainsFlags();
+	InitFlags();
 }
 
 void BiomeChaud::InitAnimals() {
@@ -79,8 +79,8 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
-	//InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	InitMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }
 
@@ -273,7 +273,7 @@ void BiomeChaud::InitHaybales() {
 	file.close();
 }
 
-void BiomeChaud::InitMountainsFlags() {
+void BiomeChaud::InitFlags() {
 	ChargeurOBJ chargeuDrapeauFrance1;
 	chargeuDrapeauFrance1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\" });
 	CreateCollidersCookedBlender(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\", STypeObject::eHardObject, true);
@@ -488,8 +488,8 @@ void BiomeChaud::ReplaceCows() {
 
 void BiomeChaud::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Ballot.txt");
+	InitBoosts("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Bonus.txt");
 
-	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_Cow.txt");
+	AddMysteriesBox("modeles\\Blender data\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }
