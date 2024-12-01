@@ -22,17 +22,15 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
 
 		// ================== Shader ==================
-		pEffet = ShaderManager::GetInstance().GetShader("Bloom")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("FXAA")->GetEffet();
 		
-		extractPass = pEffet->GetTechniqueByName("BloomEffect")->GetPassByName("ExtractBrightAreas");
-		blurHPass = pEffet->GetTechniqueByName("BloomEffect")->GetPassByName("BlurHorizontal");
-		blurVPass = pEffet->GetTechniqueByName("BloomEffect")->GetPassByName("BlurVertical");
-		combinePass = pEffet->GetTechniqueByName("BloomEffect")->GetPassByName("Combine");
+		LumaPass = pEffet->GetTechniqueByName("FXAAEffect")->GetPassByName("Luma");
+		blurPass = pEffet->GetTechniqueByName("FXAAEffect")->GetPassByName("Blur");
 
 
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		extractPass->GetVertexShaderDesc(&effectVSDesc);
+		blurPass->GetVertexShaderDesc(&effectVSDesc);
 		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
 		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
@@ -49,10 +47,6 @@ namespace PM3D
 		DXRelacher(pPostFXTexture1);
 		DXRelacher(pPostFXRTV1);
 		DXRelacher(pPostFXSRV1);
-
-		DXRelacher(pPostFXTexture2);
-		DXRelacher(pPostFXRTV2);
-		DXRelacher(pPostFXSRV2);
 
 		int width = pDispositif->GetLargeur();
 		int height = pDispositif->GetHauteur();
@@ -89,10 +83,6 @@ namespace PM3D
 		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTexture1), DXE_ERREURCREATIONTEXTURE);
 		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture1, &descPostFXRTV, &pPostFXRTV1), DXE_ERREURCREATIONRENDERTARGET);
 		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture1, &srvDesc, &pPostFXSRV1), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
-
-		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTexture2), DXE_ERREURCREATIONTEXTURE);
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture2, &descPostFXRTV, &pPostFXRTV2), DXE_ERREURCREATIONRENDERTARGET);
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture2, &srvDesc, &pPostFXSRV2), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 	}
 
 	void FXAA::Draw()
@@ -107,6 +97,33 @@ namespace PM3D
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		SetupRenderContext(pImmediateContext);
 
+
+
+		// =============== Combinaison ===============
+		ID3D11RenderTargetView* pPostFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
+
+		// On efface la surface de rendu 
+		pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
+		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
+
+		// Le sampler state 
+		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
+		variableSampler->SetSampler(0, pSampleState);
+
+		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
+		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
+
+		// **** Rendu de l’objet 
+		blurPass->Apply(0, pImmediateContext);
+		pImmediateContext->DrawIndexed(6, 0, 0);
+
+		variablePostFXTexture->SetResource(nullptr);
+		blurPass->Apply(0, pImmediateContext);
+
+
+
+
+		/*
 
 
 		// =============== Extraction des zones lumineuses ===============
@@ -126,47 +143,6 @@ namespace PM3D
 
 		variablePostFXTexture->SetResource(nullptr);
 		extractPass->Apply(0, pImmediateContext);
-
-
-
-		// =============== Flou horizontal ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV2, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV2, nullptr);
-
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(pPostFXSRV1);
-
-		// **** Rendu de l’objet 
-		blurHPass->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(6, 0, 0);
-
-		variablePostFXTexture->SetResource(nullptr);
-		blurHPass->Apply(0, pImmediateContext);
-
-
-		// =============== Flou vertical ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
-
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(pPostFXSRV2);
-
-		// **** Rendu de l’objet 
-		blurVPass->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(6, 0, 0);
-
-		variablePostFXTexture->SetResource(nullptr);
-		blurVPass->Apply(0, pImmediateContext);
-
-
 
 		// =============== Combinaison ===============
 		ID3D11RenderTargetView* pPostFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
@@ -192,6 +168,8 @@ namespace PM3D
 		variablePostFXTexture->SetResource(nullptr);
 		variablePostFXTexture2->SetResource(nullptr);
 		combinePass->Apply(0, pImmediateContext);
+
+		*/
 
 	}
 }

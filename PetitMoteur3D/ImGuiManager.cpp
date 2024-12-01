@@ -189,6 +189,10 @@ void ImGuiManager::ShowPostFXInfo()
 {
 	if (ImGui::CollapsingHeader("PostFX"))
 	{
+		bool bFXAA = PostFXManager::GetInstance().GetFXAA();
+		if (ImGui::Checkbox("FXAA", &bFXAA))
+			PostFXManager::GetInstance().SetFXAA(bFXAA);
+
 		bool bBlooom = PostFXManager::GetInstance().GetBloom();
 		if (ImGui::Checkbox("Bloom", &bBlooom))
 			PostFXManager::GetInstance().SetBloom(bBlooom);

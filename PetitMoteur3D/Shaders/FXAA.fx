@@ -1,6 +1,18 @@
-float BloomThreshold = 0.8f; // Seuil de luminosité pour extraire les zones lumineuses.
-float BloomIntensity = 1.0f; // Intensité du bloom.
-int BlurRadius = 5;     // Rayon de flou.
+// Trims the algorithm from processing darks.
+//   0.0833 - upper limit (default, the start of visible unfiltered edges)
+//   0.0625 - high quality (faster)
+//   0.0312 - visible limit (slower)
+float contrastTreshold = 0.0833f; // Seuil de contraste pour le flou.
+
+
+// The minimum amount of local contrast required to apply algorithm.
+//   0.333 - too little (faster)
+//   0.250 - low quality
+//   0.166 - default
+//   0.125 - high quality 
+//   0.063 - overkill (slower)
+float relativeThreshold = 0.166f; // Seuil de contraste relatif pour le flou.
+
 
 // Textures et samplers
 Texture2D textureEntree : register(t0); // Texture contenant la scène initiale.
@@ -13,6 +25,13 @@ struct VS_Sortie
     float2 Tex : TEXCOORD0;
 };
 
+float ComputeLuminance(float3 color)
+{
+    const float3 luminanceWeights = float3(0.2126, 0.7152, 0.0722);
+
+    return dot(color, luminanceWeights);
+}
+
 VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
 {
     VS_Sortie output;
@@ -22,85 +41,84 @@ VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 co
 }
 
 // Étape 1 : Extraction des zones lumineuses
-float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
+float4 LumaPS(VS_Sortie input) : SV_Target
 {
-    float4 color = textureEntree.Sample(SampleState, input.Tex);
-    float luminance = dot(color.rgb, float3(0.2126, 0.7152, 0.0722)); // Luminance perceptuelle
-    //float luminance = dot(color.rgb, float3(1.0, 0.0, 0.0)); // Luminance perceptuelle
-    if (luminance > BloomThreshold) {
-        return color * BloomIntensity;
-    } else {
-        return float4(0.0, 0.0, 0.0, 0.0); // Ignorer les zones sombres
-    }
+    return textureEntree.Sample(SampleState, input.Tex);
 }
 
-// Étape 2 : Flou horizontal
-float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
+// Étape 2 : Flou
+float4 BlurPS(VS_Sortie input) : SV_Target
 {
     int dimX, dimY;
     textureEntree.GetDimensions(dimX, dimY);
     
-    float2 texelSize = float2(1.0 / dimX, 0.0);
-    float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
-    float sumWeights = 0.0;
-
-    // Appliquer un flou gaussien horizontal
-    for (int i = -BlurRadius; i <= BlurRadius; i++)
-    {
-        float weight = exp(-0.5 * (i / BlurRadius) * (i / BlurRadius));
-        blurredColor += textureEntree.Sample(SampleState, input.Tex + float2(i, 0.0) * texelSize) * weight;
-        sumWeights += weight;
-    }
-    return blurredColor / sumWeights;
-}
-
-// Étape 3 : Flou vertical
-float4 BlurVerticalPS(VS_Sortie input) : SV_Target
-{
-    int dimX, dimY;
-    textureEntree.GetDimensions(dimX, dimY);
+    float lumaM = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex).rgb);
+    float lumaN = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(0.0, -1.0 / dimY)).rgb);
+    float lumaS = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(0.0, 1.0 / dimY)).rgb);
+    float lumaW = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(-1.0 / dimX, 0.0)).rgb);
+    float lumaE = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(1.0 / dimX, 0.0)).rgb);
     
-    float2 texelSize = float2(0.0, 1.0 / dimY);
-    float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
-    float sumWeights = 0.0;
-
-    // Appliquer un flou gaussien vertical
-    for (int i = -BlurRadius; i <= BlurRadius; i++)
+    float lumaMax = max(lumaM, max(max(lumaN, lumaS), max(lumaW, lumaE)));
+    float lumaMin = min(lumaM, min(min(lumaN, lumaS), min(lumaW, lumaE)));
+    float contrast = lumaMax - lumaMin;
+    
+    if (contrast < max(contrastTreshold, lumaMax * relativeThreshold))
+        return textureEntree.Sample(SampleState, input.Tex);
+    
+    float lumaNE = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(1.0 / dimX, -1.0 / dimY)).rgb);
+    float lumaNW = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(-1.0 / dimX, -1.0 / dimY)).rgb);
+    float lumaSE = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(1.0 / dimX, 1.0 / dimY)).rgb);
+    float lumaSW = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(-1.0 / dimX, 1.0 / dimY)).rgb);
+    
+    float filter = lumaNE + lumaNW + lumaSE + lumaSW + 2.0 * (lumaN + lumaS + lumaW + lumaE);
+    filter /= 12.0;
+    filter = abs(filter - lumaM) / contrast;
+    filter = saturate(filter);
+    
+    float blendFactor = smoothstep(0.0, 1.0, filter);
+    blendFactor = blendFactor * blendFactor;
+    
+    float horizontal = abs(lumaN + lumaS - 2 * lumaM) + abs(lumaNE + lumaSE - 2 * lumaE) + abs(lumaNW + lumaSW - 2 * lumaW);
+    float vertical = abs(lumaW + lumaE - 2 * lumaM) + abs(lumaNE + lumaNW - 2 * lumaN) + abs(lumaSE + lumaSW - 2 * lumaS);
+    
+    bool isHorizontal = horizontal >= vertical;
+    
+    float nluma = isHorizontal ? lumaN : lumaW;
+    float pluma = isHorizontal ? lumaS : lumaE;
+    
+    float pixelOffset = isHorizontal ? 1.0 / dimY : 1.0 / dimX;
+    
+    float ngrad = abs(nluma - lumaM);
+    float pgrad = abs(pluma - lumaM);
+    
+    if (pgrad < ngrad)
     {
-        float weight = exp(-0.5 * (i / BlurRadius) * (i / BlurRadius));
-        blurredColor += textureEntree.Sample(SampleState, input.Tex + float2(0.0, i) * texelSize) * weight;
-        sumWeights += weight;
+        pixelOffset = -pixelOffset;
     }
-    return blurredColor / sumWeights;
-}
-
-// Étape 4 : Combinaison avec la scène originale
-float4 CombinePS(VS_Sortie input) : SV_Target
-{
-    float4 original = textureEntree.Sample(SampleState, input.Tex);
-    float4 blurred = textureEntree2.Sample(SampleState, input.Tex);
-    return original + blurred; // Ajouter le bloom à la scène
+    
+    float2 uv = input.Tex;
+    
+    if (isHorizontal)
+    {
+        uv.y += pixelOffset * blendFactor;
+    }
+    else
+    {
+        uv.x += pixelOffset * blendFactor;
+    }
+    
+    return textureEntree.Sample(SampleState, uv);
 }
 
 // Techniques
-technique11 BloomEffect {
-    pass ExtractBrightAreas {
+technique11 FXAAEffect {
+    pass Luma {
         SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
-        SetPixelShader(CompileShader(ps_5_0, ExtractBrightAreasPS()));
+        SetPixelShader(CompileShader(ps_5_0, LumaPS()));
     }
 
-    pass BlurHorizontal {
+    pass Blur {
         SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
-        SetPixelShader(CompileShader(ps_5_0, BlurHorizontalPS()));
-    }
-
-    pass BlurVertical {
-        SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
-        SetPixelShader(CompileShader(ps_5_0, BlurVerticalPS()));
-    }
-
-    pass Combine {
-        SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
-        SetPixelShader(CompileShader(ps_5_0, CombinePS()));
+        SetPixelShader(CompileShader(ps_5_0, BlurPS()));
     }
 }

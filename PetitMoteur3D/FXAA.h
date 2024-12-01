@@ -9,15 +9,8 @@ namespace PM3D
 		ID3D11ShaderResourceView* pPostFXSRV1 = nullptr;
 		ID3D11RenderTargetView* pPostFXRTV1 = nullptr;
 
-		ID3D11Texture2D* pPostFXTexture2 = nullptr;
-		ID3D11ShaderResourceView* pPostFXSRV2 = nullptr;
-		ID3D11RenderTargetView* pPostFXRTV2 = nullptr;
-
-
-		ID3DX11EffectPass* extractPass = nullptr;
-		ID3DX11EffectPass* blurHPass = nullptr;
-		ID3DX11EffectPass* blurVPass = nullptr;
-		ID3DX11EffectPass* combinePass = nullptr;
+		ID3DX11EffectPass* LumaPass = nullptr;
+		ID3DX11EffectPass* blurPass = nullptr;
 
 
 	public:
@@ -28,10 +21,6 @@ namespace PM3D
 			DXRelacher(pPostFXTexture1);
 			DXRelacher(pPostFXRTV1);
 			DXRelacher(pPostFXSRV1);
-
-			DXRelacher(pPostFXTexture2);
-			DXRelacher(pPostFXRTV2);
-			DXRelacher(pPostFXSRV2);
 		}
 
 		void InitEffet() override;
