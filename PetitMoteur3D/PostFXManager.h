@@ -5,6 +5,7 @@
 
 #include "NoParamPostFX.h"
 #include "Bloom.h"
+#include "FXAA.h"
 
 class PostFX;
 
@@ -44,12 +45,14 @@ private:
 	std::unique_ptr<NoParamPostFX>	pCursedRadialBlur;
 	std::unique_ptr<NoParamPostFX>	pInvColor;
 	std::unique_ptr<Bloom>			pBloom;
+	std::unique_ptr<FXAA>			pFXAA;
 
 	bool bPixelisation		= false;
 	bool bDistortion		= false;
 	bool bRadialBlur		= false;
 	bool bCursedRadialBlur	= false;
 	bool bBloom				= false;
+	bool bFXAA				= false;
 	bool bInvColor			= false;
 
 public:
@@ -63,6 +66,7 @@ public:
 	void SetRadialBlur(bool b)			{ bRadialBlur = b; }
 	void SetCursedRadialBlur(bool b)	{ bCursedRadialBlur = b; }
 	void SetBloom(bool b)				{ bBloom = b; }
+	void SetFXAA(bool b)				{ bFXAA = b; }
 	void SetInvColor(bool b)			{ bInvColor = b; }
 
 	bool GetPixelisation()			{ return bPixelisation; }
@@ -70,6 +74,7 @@ public:
 	bool GetRadialBlur()			{ return bRadialBlur; }
 	bool GetCursedRadialBlur()		{ return bCursedRadialBlur; }
 	bool GetBloom()					{ return bBloom; }
+	bool GetFXAA()					{ return bFXAA; }
 	bool GetInvColor()				{ return bInvColor; }
 
 	void Init();

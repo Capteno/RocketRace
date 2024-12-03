@@ -38,7 +38,7 @@ void BiomeFroid::InitDeathZones() {
 
 void BiomeFroid::InitBuildings() {
 	InitHouses();
-	//InitStores();
+	InitCastle();
 }
 
 void BiomeFroid::InitProps() {
@@ -136,7 +136,11 @@ void BiomeFroid::InitHouses() {
 	file.close();
 }
 
-
+void BiomeFroid::InitCastle() {
+	ChargeurOBJ chargeurChateau;
+	chargeurChateau.Chargement(ParametresChargement{ "BiomeFroid_Chateau.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	CreateCollidersCookedBlender(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", STypeObject::eHardObject, false);
+}
 // ==================================================================================================================================================== //
 // ============================================================= INITIALISATION DES PROPS ============================================================= //
 // ==================================================================================================================================================== //

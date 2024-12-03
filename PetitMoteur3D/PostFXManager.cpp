@@ -14,12 +14,13 @@ void PostFXManager::Init()
 
 	UpdateSize(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 
-	pPixelisation = std::make_unique<NoParamPostFX>("Pixelisation");
-	pDistortion = std::make_unique<NoParamPostFX>("Distortion");
-	pRadialBlur = std::make_unique<NoParamPostFX>("RadialBlur");
-	pCursedRadialBlur = std::make_unique<NoParamPostFX>("CursedRadialBlur");
-	pInvColor = std::make_unique<NoParamPostFX>("InvColor");
-	pBloom = std::make_unique<Bloom>();
+	pPixelisation		= std::make_unique<NoParamPostFX>("Pixelisation");
+	pDistortion			= std::make_unique<NoParamPostFX>("Distortion");
+	pRadialBlur			= std::make_unique<NoParamPostFX>("RadialBlur");
+	pCursedRadialBlur	= std::make_unique<NoParamPostFX>("CursedRadialBlur");
+	pInvColor			= std::make_unique<NoParamPostFX>("InvColor");
+	pBloom				= std::make_unique<Bloom>();
+	pFXAA				= std::make_unique<FXAA>();
 }
 
 void PostFXManager::UpdateSize(int width, int height)
@@ -149,6 +150,12 @@ void PostFXManager::Apply()
 	{
 		PreparePostFX();
 		pInvColor->Draw();
+	}
+
+	if (bFXAA)
+	{
+		PreparePostFX();
+		pFXAA->Draw();
 	}
 }
 
