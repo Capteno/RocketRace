@@ -7,6 +7,27 @@
 
 void CameraManager::HandleChangementCamera() {
 
+	Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
+	VehiculeCamera* vehicleCamera = static_cast<VehiculeCamera*>(camera);
+
+	if (currentTypeCamera != FREE) {
+		PxVec3 origin = vehicleCamera->GetRigidDynamic()->getGlobalPose().p;
+		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
+		PxVec3 unitDir = (dest - origin).getNormalized();
+		origin += unitDir;
+		PxReal maxDistance = (dest - origin).magnitude();
+		PxRaycastBuffer hit;
+
+		PxQueryFilterData queryFilter(PxQueryFlag::eSTATIC | PxQueryFlag::eDYNAMIC);
+		queryFilter.data.word0 = ~STypeObject::eVehicule | ~STypeObject::eCamera;
+		PxHitFlags flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL | PxHitFlag::eUV | PxHitFlag:: eMESH_BOTH_SIDES | PxHitFlag::eANY_HIT; /* | PxHitFlag::eDEFAULT;*/
+		bool status = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags);
+		if (status) {
+			PxVec3 hitPosition = hit.block.position;
+			int n = 0;
+		}
+	}
+
 	PxRigidActor* pCameraToRemove = GetCameraToRemove();
 
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra

@@ -1,11 +1,11 @@
 #include "stdafx.h"
-#include "AfficheurPanneau.h"
+#include "AfficheurParticule.h"
 #include "resource.h"
 #include "MoteurWindows.h"
 #include "util.h"
 namespace PM3D
 {
-	CSommetSprite AfficheurPanneau::sommets[6] = {
+	CSommetSprite AfficheurParticule::sommets[6] = {
 		CSommetSprite(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
 		CSommetSprite(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
 		CSommetSprite(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
@@ -14,7 +14,7 @@ namespace PM3D
 		CSommetSprite(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
 	};
 
-	AfficheurPanneau::AfficheurPanneau()
+	AfficheurParticule::AfficheurParticule()
 	{
 		// Création du vertex buffer et copie des sommets
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -32,7 +32,7 @@ namespace PM3D
 		// Initialisation de l’effet
 		InitEffet();
 	}
-	void AfficheurPanneau::InitEffet()
+	void AfficheurParticule::InitEffet()
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
@@ -70,7 +70,7 @@ namespace PM3D
 		CreateSamplerState();
 	}
 
-	AfficheurPanneau::~AfficheurPanneau()
+	AfficheurParticule::~AfficheurParticule()
 	{
 		DXRelacher(pConstantBuffer);
 		DXRelacher(pSampleState);
@@ -78,7 +78,7 @@ namespace PM3D
 		DXRelacher(pVertexBuffer);
 	}
 
-	void AfficheurPanneau::Draw()
+	void AfficheurParticule::Draw()
 	{
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext =
@@ -125,7 +125,7 @@ namespace PM3D
 		pDispositif->DesactiverMelangeAlpha();
 	}
 
-	int AfficheurPanneau::AjouterPanneau(const std::string& NomTexture,
+	int AfficheurParticule::AjouterPanneau(const std::string& NomTexture,
 		const XMFLOAT3& _position,
 		float _dx, float _dy)
 	{

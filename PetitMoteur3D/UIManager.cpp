@@ -96,7 +96,6 @@ void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::st
 }
 
 void UIManager::Init() {
-
 	//======================================================================= UI ==========================================================================
 	// Création d’un objet sprite
 	// Création de l’afficheur de sprites et ajout des sprites
@@ -121,8 +120,8 @@ void UIManager::Init() {
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	UpdateSize(width, height);
-	mesh->AjouterPanneau("Textures/UneTexture.dds",
-		XMFLOAT3(20.0f,	RADIUS_PLANET + 1, 0.0f), 100, 100);
+	/*mesh->AjouterPanneau("Textures/UneTexture.dds",
+		XMFLOAT3(20.0f,	RADIUS_PLANET + 1, 0.0f), 100, 100);*/
 
 	/*AddUIText("miniMap", XMINT2(0, height / 3), XMINT2(width / 3, height / 3),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
