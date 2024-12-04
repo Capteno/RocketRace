@@ -11,7 +11,7 @@ VS_Sortie Sprite1VS(float4 Pos : POSITION, float2 coordTex : TEXCOORD)
 {
     VS_Sortie sortie = (VS_Sortie) 0;
     sortie.Pos = mul(Pos, matWVP);
-    sortie.Pos.z = sortie.Pos.w;
+    //sortie.Pos.z = sortie.Pos.w;
 // Coordonnées d’application de texture
     sortie.coordTex = coordTex;
     return sortie;

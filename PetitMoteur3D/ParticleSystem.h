@@ -1,6 +1,7 @@
 #pragma once
 #include "AfficheurParticule.h"
 #include "GameObject/DirectXMeshObject.h"
+#include <chrono>
 using namespace PM3D;
 
 class ParticleSystem : public DirectXMeshObject
@@ -18,6 +19,7 @@ private:
         float red, green, blue;
         float velocity;
         bool active;
+        int frameCount;
     };
 
     ParticleType* m_particleList;

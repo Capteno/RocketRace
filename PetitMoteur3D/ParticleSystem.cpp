@@ -1,6 +1,9 @@
 #include "stdafx.h"
 #include "ParticleSystem.h"
 #include "TextureManager.h"
+#include "VehicleManager.h"
+
+using namespace PM3D;
 
 ParticleSystem::ParticleSystem()
 {
@@ -67,6 +70,9 @@ bool ParticleSystem::Frame(float frameTime, ID3D11DeviceContext* deviceContext)
 {
     bool result;
 
+    m_posSpawn = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z);
 
     // Release old particles.
     KillParticles();
@@ -132,8 +138,8 @@ bool ParticleSystem::InitializeParticleSystem()
     m_particleDeviationZ = m_particleSize * 2;
 
     // Set the speed and speed variation of particles.
-    m_particleVelocity = 1.0f;
-    m_particleVelocityVariation = 0.2f;
+    m_particleVelocity = 0.0f;
+    m_particleVelocityVariation = 0.0f;
 
     // Set the physical size of the particles.
     //m_particleSize = 0.2f;
@@ -361,6 +367,7 @@ void ParticleSystem::EmitParticles(float frameTime)
             m_particleList[i].blue = m_particleList[j].blue;
             m_particleList[i].velocity = m_particleList[j].velocity;
             m_particleList[i].active = m_particleList[j].active;
+            m_particleList[i].frameCount = m_particleList[j].frameCount;
             i--;
             j--;
         }
@@ -374,9 +381,11 @@ void ParticleSystem::EmitParticles(float frameTime)
         m_particleList[index].blue = blue;
         m_particleList[index].velocity = velocity;
         m_particleList[index].active = true;
+        m_particleList[index].frameCount = 0;
     }
     mesh->ClearSprites();
     for (int k = 0; k < m_currentParticleCount; k++) {
+        m_particleList[k].frameCount++;
         if(m_particleList[k].active)
             mesh->AjouterPanneau("Textures/UneTexture.dds", XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
     }
@@ -403,7 +412,7 @@ void ParticleSystem::KillParticles()
     // Kill all the particles that have gone below a certain height range.
     for (i = 0; i < m_maxParticles; i++)
     {
-        if ((m_particleList[i].active == true) && (m_particleList[i].positionY - m_posSpawn.y < -3.0f))
+        if ((m_particleList[i].active == true) && (m_particleList[i].frameCount >60))
         {
             m_particleList[i].active = false;
             m_currentParticleCount--;
