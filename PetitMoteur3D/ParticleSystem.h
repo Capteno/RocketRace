@@ -31,7 +31,7 @@ private:
     int m_maxParticles;
     int m_currentParticleCount;
     float m_accumulatedTime;
-
+    XMFLOAT3 m_posSpawn;
 
     bool LoadTexture(ID3D11Device*, ID3D11DeviceContext*, std::wstring);
     void ReleaseTexture();
@@ -51,7 +51,7 @@ public:
     ParticleSystem();
     ParticleSystem(const ParticleSystem&);
     ~ParticleSystem();
-    bool Initialize(ID3D11Device*, ID3D11DeviceContext*, std::wstring);
+    bool Initialize(ID3D11Device*, ID3D11DeviceContext*, std::wstring, XMFLOAT3, int);
     void Shutdown();
     bool Frame(float, ID3D11DeviceContext*);
     void Render(ID3D11DeviceContext*);

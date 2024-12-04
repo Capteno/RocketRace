@@ -392,14 +392,20 @@ namespace PM3D
 		// Activer le mélange - alpha blending.
 		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
 			0xffffffff);
-		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled,1);
 	}
 	void DispositifD3D11::DesactiverMelangeAlpha()
 	{
 		// Désactiver le mélange - alpha blending.
 		pImmediateContext->OMSetBlendState(alphaBlendDisable, nullptr,
 			0xffffffff);
+	}
+	void DispositifD3D11::ActiverDepthBuffer()
+	{
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
+	}
+	void DispositifD3D11::DesactiverDepthBuffer()
+	{
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled, 1);
 	}
 
 	ID3D11Texture2D* DispositifD3D11::GetShadowMap(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapSun : pShadowMapMoon; }

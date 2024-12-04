@@ -390,7 +390,6 @@
     <ClCompile Include="ParticleSystem.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    </ClCompile>
     <ClCompile Include="Bloom.cpp">
       <Filter>Fichiers sources\Effet\PostFX</Filter>
     </ClCompile>

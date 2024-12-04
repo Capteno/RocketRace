@@ -112,6 +112,7 @@ namespace PM3D
 		variableTexture =
 			pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		pDispositif->ActiverMelangeAlpha();
+		pDispositif->DesactiverDepthBuffer();
 		// Faire le rendu de tous nos sprites
 		for (int i = 0; i < tabSprites.size(); ++i)
 		{
@@ -135,6 +136,7 @@ namespace PM3D
 			}
 		}
 		pDispositif->DesactiverMelangeAlpha();
+		pDispositif->ActiverDepthBuffer();
 	}
 
 	int AfficheurSprite::AjouterSprite(std::string NomTexture,

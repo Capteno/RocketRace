@@ -2,10 +2,22 @@
 
 #include <map>
 #include <string>
-#include "GameObject/DirectXMeshObject.h"
+#include "ParticleSystem.h"
 #include "RenderManager.h"
 using namespace PM3D;
-class ParticleManager 
+class ParticleManager
 {
+    ParticleManager() = default;
+    ParticleManager(const ParticleManager&) = delete;
+    ParticleManager& operator=(const ParticleManager&) = delete;
+    std::vector<ParticleSystem*> systems;
+public :
+    static ParticleManager& GetInstance() {
+        static ParticleManager instance;
+        return instance;
+    }
+    void Init();
+    void Update();
+    void Render();
 };
 

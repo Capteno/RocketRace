@@ -19,6 +19,7 @@ namespace PM3D
 		void SetPosDim(int _x, int _y, int _dx = 0, int _dy = 0);
 		int AjouterPanneau(const std::string& NomTexture, const XMFLOAT3& _position,
 			float _dx = 0.0f, float _dy = 0.0f) override;
+		void ClearSprites() override{ tabSprites.clear(); }
 		void Hide(int key) override { tabSprites[key].second = false; }
 		void Show(int key) override { tabSprites[key].second = true; }
 	private:

@@ -47,7 +47,6 @@ private:
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
 
-    ParticleSystem* m_ParticleSystem;
 
 public:
     static UIManager& GetInstance() {

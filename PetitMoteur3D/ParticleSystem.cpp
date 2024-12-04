@@ -20,11 +20,11 @@ ParticleSystem::~ParticleSystem()
 {
 }
 
-bool ParticleSystem::Initialize(ID3D11Device* device, ID3D11DeviceContext* deviceContext, std::wstring textureFilename)
+bool ParticleSystem::Initialize(ID3D11Device* device, ID3D11DeviceContext* deviceContext, std::wstring textureFilename, XMFLOAT3 posSpawn, int size)
 {
     bool result;
-
-
+    m_posSpawn = posSpawn;
+    m_particleSize = size;
     // Load the texture that is used for the particles.
     result = LoadTexture(device, deviceContext, textureFilename);
     if (!result)
@@ -127,16 +127,16 @@ void ParticleSystem::ReleaseTexture()
 bool ParticleSystem::InitializeParticleSystem()
 {
     int i; // Set the random deviation of where the particles can be located when emitted.
-    m_particleDeviationX = 0.5f;
-    m_particleDeviationY = 0.1f;
-    m_particleDeviationZ = 2.0f;
+    m_particleDeviationX = m_particleSize*2;
+    m_particleDeviationY = m_particleSize * 2;
+    m_particleDeviationZ = m_particleSize * 2;
 
     // Set the speed and speed variation of particles.
     m_particleVelocity = 1.0f;
     m_particleVelocityVariation = 0.2f;
 
     // Set the physical size of the particles.
-    m_particleSize = 0.2f;
+    //m_particleSize = 0.2f;
 
     // Set the number of particles to emit per second.
     m_particlesPerSecond = 100.0f;
@@ -173,75 +173,75 @@ void ParticleSystem::ShutdownParticleSystem()
 
 bool ParticleSystem::InitializeBuffers(ID3D11Device* device)
 {
-    unsigned long* indices;
-    int i;
-    D3D11_BUFFER_DESC vertexBufferDesc, indexBufferDesc;
-    D3D11_SUBRESOURCE_DATA vertexData, indexData;
-    HRESULT result;
+    //unsigned long* indices;
+    //int i;
+    //D3D11_BUFFER_DESC vertexBufferDesc, indexBufferDesc;
+    //D3D11_SUBRESOURCE_DATA vertexData, indexData;
+    //HRESULT result;
 
 
-    // Set the maximum number of vertices in the vertex array.
-    m_vertexCount = m_maxParticles * 6;
+    //// Set the maximum number of vertices in the vertex array.
+    //m_vertexCount = m_maxParticles * 6;
 
-    // Set the maximum number of indices in the index array.
-    m_indexCount = m_vertexCount;
+    //// Set the maximum number of indices in the index array.
+    //m_indexCount = m_vertexCount;
 
-    // Create the vertex array for the particles that will be rendered.
-    m_vertices = new VertexType[m_vertexCount];
+    //// Create the vertex array for the particles that will be rendered.
+    //m_vertices = new VertexType[m_vertexCount];
 
-    // Create the index array.
-    indices = new unsigned long[m_indexCount];
+    //// Create the index array.
+    //indices = new unsigned long[m_indexCount];
 
-    // Initialize vertex array to zeros at first.
-    memset(m_vertices, 0, (sizeof(VertexType) * m_vertexCount));
+    //// Initialize vertex array to zeros at first.
+    //memset(m_vertices, 0, (sizeof(VertexType) * m_vertexCount));
 
-    // Initialize the index array.
-    for (i = 0; i < m_indexCount; i++)
-    {
-        indices[i] = i;
-    }
-    // Set up the description of the dynamic vertex buffer.
-    vertexBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
-    vertexBufferDesc.ByteWidth = sizeof(VertexType) * m_vertexCount;
-    vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-    vertexBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-    vertexBufferDesc.MiscFlags = 0;
-    vertexBufferDesc.StructureByteStride = 0;
+    //// Initialize the index array.
+    //for (i = 0; i < m_indexCount; i++)
+    //{
+    //    indices[i] = i;
+    //}
+    //// Set up the description of the dynamic vertex buffer.
+    //vertexBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+    //vertexBufferDesc.ByteWidth = sizeof(VertexType) * m_vertexCount;
+    //vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+    //vertexBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+    //vertexBufferDesc.MiscFlags = 0;
+    //vertexBufferDesc.StructureByteStride = 0;
 
-    // Give the subresource structure a pointer to the vertex data.
-    vertexData.pSysMem = m_vertices;
-    vertexData.SysMemPitch = 0;
-    vertexData.SysMemSlicePitch = 0;
+    //// Give the subresource structure a pointer to the vertex data.
+    //vertexData.pSysMem = m_vertices;
+    //vertexData.SysMemPitch = 0;
+    //vertexData.SysMemSlicePitch = 0;
 
-    // Now finally create the vertex buffer.
-    result = device->CreateBuffer(&vertexBufferDesc, &vertexData, &m_vertexBuffer);
-    if (FAILED(result))
-    {
-        return false;
-    }
-    // Set up the description of the static index buffer.
-    indexBufferDesc.Usage = D3D11_USAGE_DEFAULT;
-    indexBufferDesc.ByteWidth = sizeof(unsigned long) * m_indexCount;
-    indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
-    indexBufferDesc.CPUAccessFlags = 0;
-    indexBufferDesc.MiscFlags = 0;
-    indexBufferDesc.StructureByteStride = 0;
+    //// Now finally create the vertex buffer.
+    //result = device->CreateBuffer(&vertexBufferDesc, &vertexData, &m_vertexBuffer);
+    //if (FAILED(result))
+    //{
+    //    return false;
+    //}
+    //// Set up the description of the static index buffer.
+    //indexBufferDesc.Usage = D3D11_USAGE_DEFAULT;
+    //indexBufferDesc.ByteWidth = sizeof(unsigned long) * m_indexCount;
+    //indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+    //indexBufferDesc.CPUAccessFlags = 0;
+    //indexBufferDesc.MiscFlags = 0;
+    //indexBufferDesc.StructureByteStride = 0;
 
-    // Give the subresource structure a pointer to the index data.
-    indexData.pSysMem = indices;
-    indexData.SysMemPitch = 0;
-    indexData.SysMemSlicePitch = 0;
+    //// Give the subresource structure a pointer to the index data.
+    //indexData.pSysMem = indices;
+    //indexData.SysMemPitch = 0;
+    //indexData.SysMemSlicePitch = 0;
 
-    // Create the index buffer.
-    result = device->CreateBuffer(&indexBufferDesc, &indexData, &m_indexBuffer);
-    if (FAILED(result))
-    {
-        return false;
-    }
+    //// Create the index buffer.
+    //result = device->CreateBuffer(&indexBufferDesc, &indexData, &m_indexBuffer);
+    //if (FAILED(result))
+    //{
+    //    return false;
+    //}
 
-    // Release just the index array since it is no longer needed.
-    delete[] indices;
-    indices = 0;
+    //// Release just the index array since it is no longer needed.
+    //delete[] indices;
+    //indices = 0;
 
     return true;
 }
@@ -321,9 +321,9 @@ void ParticleSystem::EmitParticles(float frameTime)
         m_currentParticleCount++;
 
         // Now generate the randomized particle properties.
-        positionX = (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
-        positionY = (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
-        positionZ = (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
+        positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
+        positionY = m_posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
+        positionZ = m_posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
 
         velocity = m_particleVelocity + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleVelocityVariation;
 
@@ -375,7 +375,11 @@ void ParticleSystem::EmitParticles(float frameTime)
         m_particleList[index].velocity = velocity;
         m_particleList[index].active = true;
     }
-    /*for(auto& d : part)*/
+    mesh->ClearSprites();
+    for (int k = 0; k < m_currentParticleCount; k++) {
+        if(m_particleList[k].active)
+            mesh->AjouterPanneau("Textures/UneTexture.dds", XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
+    }
     return;
 }
 void ParticleSystem::UpdateParticles(float frameTime)
@@ -399,7 +403,7 @@ void ParticleSystem::KillParticles()
     // Kill all the particles that have gone below a certain height range.
     for (i = 0; i < m_maxParticles; i++)
     {
-        if ((m_particleList[i].active == true) && (m_particleList[i].positionY < -3.0f))
+        if ((m_particleList[i].active == true) && (m_particleList[i].positionY - m_posSpawn.y < -3.0f))
         {
             m_particleList[i].active = false;
             m_currentParticleCount--;
@@ -424,72 +428,72 @@ void ParticleSystem::KillParticles()
 
 bool ParticleSystem::UpdateBuffers(ID3D11DeviceContext* deviceContext)
 {
-    int index, i;
-    HRESULT result;
-    D3D11_MAPPED_SUBRESOURCE mappedResource;
-    VertexType* verticesPtr;
+    //int index, i;
+    //HRESULT result;
+    //D3D11_MAPPED_SUBRESOURCE mappedResource;
+    //VertexType* verticesPtr;
 
 
-    // Initialize vertex array to zeros at first.
-    memset(m_vertices, 0, (sizeof(VertexType) * m_vertexCount));
+    //// Initialize vertex array to zeros at first.
+    //memset(m_vertices, 0, (sizeof(VertexType) * m_vertexCount));
 
-    // Now build the vertex array from the particle list array.  Each particle is a quad made out of two triangles.
-    index = 0;
+    //// Now build the vertex array from the particle list array.  Each particle is a quad made out of two triangles.
+    //index = 0;
 
-    for (i = 0; i < m_currentParticleCount; i++)
-    {
-        // Bottom left.
-        m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
-        m_vertices[index].texture = XMFLOAT2(0.0f, 1.0f);
-        m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
-        index++;
+    //for (i = 0; i < m_currentParticleCount; i++)
+    //{
+    //    // Bottom left.
+    //    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
+    //    m_vertices[index].texture = XMFLOAT2(0.0f, 1.0f);
+    //    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+    //    index++;
 
-        // Top left.
-        m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
-        m_vertices[index].texture = XMFLOAT2(0.0f, 0.0f);
-        m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
-        index++;
+    //    // Top left.
+    //    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
+    //    m_vertices[index].texture = XMFLOAT2(0.0f, 0.0f);
+    //    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+    //    index++;
 
-        // Bottom right.
-        m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
-        m_vertices[index].texture = XMFLOAT2(1.0f, 1.0f);
-        m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
-        index++;
+    //    // Bottom right.
+    //    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
+    //    m_vertices[index].texture = XMFLOAT2(1.0f, 1.0f);
+    //    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+    //    index++;
 
-        // Bottom right.
-        m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
-        m_vertices[index].texture = XMFLOAT2(1.0f, 1.0f);
-        m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
-        index++;
+    //    // Bottom right.
+    //    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
+    //    m_vertices[index].texture = XMFLOAT2(1.0f, 1.0f);
+    //    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+    //    index++;
 
-        // Top left.
-        m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
-        m_vertices[index].texture = XMFLOAT2(0.0f, 0.0f);
-        m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
-        index++;
+    //    // Top left.
+    //    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
+    //    m_vertices[index].texture = XMFLOAT2(0.0f, 0.0f);
+    //    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+    //    index++;
 
-        // Top right.
-        m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
-        m_vertices[index].texture = XMFLOAT2(1.0f, 0.0f);
-        m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
-        index++;
-    }
+    //    // Top right.
+    //    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
+    //    m_vertices[index].texture = XMFLOAT2(1.0f, 0.0f);
+    //    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+    //    index++;
+    //}
 
-    // Lock the vertex buffer.
-    result = deviceContext->Map(m_vertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
-    if (FAILED(result))
-    {
-        return false;
-    }
+    //// Lock the vertex buffer.
+    //result = deviceContext->Map(m_vertexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource);
+    //if (FAILED(result))
+    //{
+    //    return false;
+    //}
 
-    // Get a pointer to the data in the vertex buffer.
-    verticesPtr = (VertexType*)mappedResource.pData;
+    //// Get a pointer to the data in the vertex buffer.
+    //verticesPtr = (VertexType*)mappedResource.pData;
 
-    // Copy the data into the vertex buffer.
-    memcpy(verticesPtr, (void*)m_vertices, (sizeof(VertexType) * m_vertexCount));
+    //// Copy the data into the vertex buffer.
+    //memcpy(verticesPtr, (void*)m_vertices, (sizeof(VertexType) * m_vertexCount));
 
-    // Unlock the vertex buffer.
-    deviceContext->Unmap(m_vertexBuffer, 0);
+    //// Unlock the vertex buffer.
+    //deviceContext->Unmap(m_vertexBuffer, 0);
 
     return true;
 }
