@@ -82,15 +82,15 @@ void BiomeFroid::InitMountains() {
 	//CreateCollidersCookedBlender(chargeurMontagne, "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
+	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
 
 	ChargeurOBJ chargeurMontagne2;
 	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
+	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
 
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
+	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
 	// ... //
 }
 
@@ -139,7 +139,7 @@ void BiomeFroid::InitHouses() {
 void BiomeFroid::InitCastle() {
 	ChargeurOBJ chargeurChateau;
 	chargeurChateau.Chargement(ParametresChargement{ "BiomeFroid_Chateau.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
-	CreateCollidersCookedBlender(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", STypeObject::eHardObject, false);
+	CreateCollidersCookedBlender(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", STypeObject::eHardObject, true, false);
 }
 // ==================================================================================================================================================== //
 // ============================================================= INITIALISATION DES PROPS ============================================================= //

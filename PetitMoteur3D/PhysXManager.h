@@ -77,7 +77,7 @@ public:
     PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
     
     PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isTrigger, STypeObject::Enum typeObject);
+    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
 
     PxTriangleMesh* CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath);
     PxTriangleMesh* LoadCookedMesh(std::string& savePath);

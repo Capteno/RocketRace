@@ -250,7 +250,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 	return pRigidCookedDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isTrigger, STypeObject::Enum typeObject) {
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject) {
 	// Define the path to the cached cooked mesh file
 	std::string savePath = filePath + fileName + "_Cooked.bin";
 
@@ -259,8 +259,6 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	// Check if the cooked mesh file exists
 	std::ifstream file(savePath, std::ios::binary);
 	if (file.good()) {
-		// Load the cooked mesh
-
 		triangleMesh = LoadCookedMesh(savePath);
 	}
 	else {
@@ -285,23 +283,19 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 
 		if (pShapeRigidCookedStatic) {
 
-			if (!isTrigger) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions adjust last coordinate for less bounciness
-				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-				pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions adjust last coordinate for less bounciness
+			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
+			pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
 
-				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+			PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+			if (!isSceneQueryNeeded) {
 				flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
-				pShapeRigidCookedStatic->setFlags(flags);
-
 			}
 			else {
-				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
-				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
-				flags |= PxShapeFlag::eTRIGGER_SHAPE;
-				pShapeRigidCookedStatic->setFlags(flags);
+				flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
 			}
-			
+			pShapeRigidCookedStatic->setFlags(flags);
+
 			PxFilterData rigidStaticFilterData;
 			rigidStaticFilterData.word0 = typeObject;
 			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
