@@ -19,6 +19,16 @@ namespace PM3D
 		ID3DX11EffectPass* blurVPass = nullptr;
 		ID3DX11EffectPass* combinePass = nullptr;
 
+		float	bloomIntensity	= 1.0f; // Intensité du bloom.
+		int		blurRadius		= 5;     // Rayon de flou.
+
+		struct PostFXParams // toujours un multiple de 16 pour les constantes
+		{
+			float		BloomIntensity;		// Intensité du bloom.
+			int			BlurRadius;			// Rayon de flou.
+			XMFLOAT2	remplissage;		// Ne sert à rien, garanti le multiple de 16
+		};
+
 
 	public:
 		Bloom() {
@@ -33,6 +43,12 @@ namespace PM3D
 			DXRelacher(pPostFXRTV2);
 			DXRelacher(pPostFXSRV2);
 		}
+
+		void SetBloomIntensity(float value) { bloomIntensity = value; }
+		void SetBlurRadius(int value) { blurRadius = value; }
+
+		float GetBloomIntensity() const { return bloomIntensity; }
+		int GetBlurRadius() const { return blurRadius; }
 
 		void InitEffet() override;
 		void UpdateSize();

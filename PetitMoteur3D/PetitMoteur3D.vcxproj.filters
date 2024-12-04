@@ -735,5 +735,8 @@
     <FxCompile Include="Shaders\InvColor.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
+    <FxCompile Include="Shaders\BW.fx">
+      <Filter>Shader\PostFX</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

@@ -193,9 +193,48 @@ void ImGuiManager::ShowPostFXInfo()
 		if (ImGui::Checkbox("FXAA", &bFXAA))
 			PostFXManager::GetInstance().SetFXAA(bFXAA);
 
+		std::unique_ptr<FXAA>& pFXAA = PostFXManager::GetInstance().GetFXAAPostFX();
+
+		if (bFXAA)
+		{
+			ImGui::Separator();
+
+			float fxaaContrastThreshold = pFXAA.get()->GetContrastThreshold();
+			if (ImGui::SliderFloat("Contrast Threshold", &fxaaContrastThreshold, 0.0312f, 0.0833f))
+				pFXAA.get()->SetContrastThreshold(fxaaContrastThreshold);
+
+			float fxaaRelativeThreshold = pFXAA.get()->GetRelativeThreshold();
+			if (ImGui::SliderFloat("Relative Threshold", &fxaaRelativeThreshold, 0.063f, 0.333f))
+				pFXAA.get()->SetRelativeThreshold(fxaaRelativeThreshold);
+
+			float fxaaSubpixelBlending = pFXAA.get()->GetSubpixelBlending();
+			if (ImGui::SliderFloat("Subpixel Blending", &fxaaSubpixelBlending, 0.0f, 1.0f))
+				pFXAA.get()->SetSubpixelBlending(fxaaSubpixelBlending);
+
+			ImGui::Separator();
+		}
+
 		bool bBlooom = PostFXManager::GetInstance().GetBloom();
 		if (ImGui::Checkbox("Bloom", &bBlooom))
 			PostFXManager::GetInstance().SetBloom(bBlooom);
+
+		std::unique_ptr<Bloom>& pBloom = PostFXManager::GetInstance().GetBloomPostFX();
+
+		if (bBlooom)
+		{
+			ImGui::Separator();
+
+			float bloomIntensity = pBloom.get()->GetBloomIntensity();
+			if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensity, 0.0f, 5.0f))
+				pBloom.get()->SetBloomIntensity(bloomIntensity);
+
+			int BlurRadius = pBloom.get()->GetBlurRadius();
+			if (ImGui::SliderInt("Blur Radius", &BlurRadius, 1, 50))
+				pBloom.get()->SetBlurRadius(BlurRadius);
+
+			ImGui::Separator();
+		}
+
 
 		bool bPixelisation = PostFXManager::GetInstance().GetPixelisation();
 		if (ImGui::Checkbox("Pixelisation", &bPixelisation))

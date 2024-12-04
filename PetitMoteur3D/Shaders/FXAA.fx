@@ -1,18 +1,10 @@
-// Trims the algorithm from processing darks.
-//   0.0833 - upper limit (default, the start of visible unfiltered edges)
-//   0.0625 - high quality (faster)
-//   0.0312 - visible limit (slower)
-float contrastTreshold = 0.0833f; // Seuil de contraste pour le flou.
-
-
-// The minimum amount of local contrast required to apply algorithm.
-//   0.333 - too little (faster)
-//   0.250 - low quality
-//   0.166 - default
-//   0.125 - high quality 
-//   0.063 - overkill (slower)
-float relativeThreshold = 0.166f; // Seuil de contraste relatif pour le flou.
-
+cbuffer param
+{
+    float   contrastTreshold;   // Seuil de contraste pour le flou.
+    float   relativeThreshold;  // Seuil de contraste relatif pour le flou.
+    float   subpixelBlending;   // Facteur de mélange des sous-pixels.
+    float   remplissage;        // Ne sert à rien, garanti le multiple de 16
+}
 
 // Textures et samplers
 Texture2D textureEntree : register(t0); // Texture contenant la scène initiale.
@@ -49,6 +41,10 @@ float4 LumaPS(VS_Sortie input) : SV_Target
 // Étape 2 : Flou
 float4 BlurPS(VS_Sortie input) : SV_Target
 {
+    int EDGE_STEP_COUNT = 10;
+    float EDGE_STEPS[10] = { 1.0, 1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 4.0 };
+    float EDGE_GUESS = 8.0; 
+    
     int dimX, dimY;
     textureEntree.GetDimensions(dimX, dimY);
     
@@ -76,7 +72,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
     filter = saturate(filter);
     
     float blendFactor = smoothstep(0.0, 1.0, filter);
-    blendFactor = blendFactor * blendFactor;
+    blendFactor = blendFactor * blendFactor * subpixelBlending;
     
     float horizontal = abs(lumaN + lumaS - 2 * lumaM) + abs(lumaNE + lumaSE - 2 * lumaE) + abs(lumaNW + lumaSW - 2 * lumaW);
     float vertical = abs(lumaW + lumaE - 2 * lumaM) + abs(lumaNE + lumaNW - 2 * lumaN) + abs(lumaSE + lumaSW - 2 * lumaS);
@@ -91,21 +87,116 @@ float4 BlurPS(VS_Sortie input) : SV_Target
     float ngrad = abs(nluma - lumaM);
     float pgrad = abs(pluma - lumaM);
     
+    float oppositeLuma, gradient;
+    
     if (pgrad < ngrad)
     {
         pixelOffset = -pixelOffset;
+        oppositeLuma = nluma;
+        gradient = ngrad;
+    }
+    else 
+    {
+        oppositeLuma = pluma;
+        gradient = pgrad;
     }
     
     float2 uv = input.Tex;
     
+    float2 uvEdge = uv;
+    float2 edgeStep;
+    
     if (isHorizontal)
     {
-        uv.y += pixelOffset * blendFactor;
+        edgeStep = float2(1.0 / dimX, 0.0);
+        uvEdge.y += pixelOffset * 0.5;
     }
     else
     {
-        uv.x += pixelOffset * blendFactor;
+        edgeStep = float2(0.0, 1.0 / dimY);
+        uvEdge.x += pixelOffset * 0.5;
     }
+    
+    float edgeLuma = (lumaM + oppositeLuma) * 0.5;
+    float gradientThreshold = gradient * 0.25;
+    
+    float2 puv = uvEdge;
+    float pLumaDelta;
+    bool pAtEnd = false;
+    
+    for (int i = 0; i < EDGE_STEP_COUNT && !pAtEnd; i++)
+    {
+        puv += edgeStep * EDGE_STEPS[i];
+        float pEdgeLuma = ComputeLuminance(textureEntree.Sample(SampleState, puv).rgb);
+        pLumaDelta = pEdgeLuma - edgeLuma;
+        pAtEnd = abs(pLumaDelta) >= gradientThreshold;
+    }
+    if (!pAtEnd)
+    {
+        puv += edgeStep * EDGE_GUESS;
+    }
+    
+    float2 nuv = uvEdge;
+    float nLumaDelta;
+    bool nAtEnd = false;
+    
+    for (int j = 0; j < EDGE_STEP_COUNT && !nAtEnd; j++)
+    {
+        nuv -= edgeStep * EDGE_STEPS[j];
+        float nEdgeLuma = ComputeLuminance(textureEntree.Sample(SampleState, nuv).rgb);
+        nLumaDelta = nEdgeLuma - edgeLuma;
+        nAtEnd = abs(nLumaDelta) >= gradientThreshold;
+    }
+    if (!nAtEnd)
+    {
+        nuv -= edgeStep * EDGE_GUESS;
+    }
+    
+    float pDistance, nDistance;
+    if (isHorizontal)
+    {
+        pDistance = puv.x - uv.x;
+        nDistance = uv.x - nuv.x;
+    }
+    else
+    {
+        pDistance = puv.y - uv.y;
+        nDistance = uv.y - nuv.y;
+    }
+    
+    float shortestDistance;
+    bool deltaSign;
+    
+    if (pDistance <= nDistance)
+    {
+        shortestDistance = pDistance;
+        deltaSign = pLumaDelta >= 0.0;
+    }
+    else
+    {
+        shortestDistance = nDistance;
+        deltaSign = nLumaDelta >= 0.0;
+    }
+    
+    float edgeBlend = 0.5 - shortestDistance / (pDistance + nDistance);
+    
+    if (deltaSign == (lumaM - edgeLuma >= 0.0))
+    {
+        edgeBlend = 0.0;
+
+    }   
+    
+    float finalBlend = max(blendFactor, edgeBlend);
+    
+    
+    if (isHorizontal)
+    {
+        uv.y += pixelOffset * finalBlend;
+    }
+    else
+    {
+        uv.x += pixelOffset * finalBlend;
+    }   
     
     return textureEntree.Sample(SampleState, uv);
 }

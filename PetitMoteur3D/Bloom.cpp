@@ -16,7 +16,7 @@ namespace PM3D
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
+		bd.ByteWidth = sizeof(PostFXParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
@@ -113,6 +113,17 @@ namespace PM3D
 		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
 		
+
+
+		// Le constant buffer
+		PostFXParams sp;
+		sp.BloomIntensity = bloomIntensity;
+		sp.BlurRadius = blurRadius;
+
+		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
+		pCB->SetConstantBuffer(pConstantBuffer);
+		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+
 		// Le sampler state 
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
