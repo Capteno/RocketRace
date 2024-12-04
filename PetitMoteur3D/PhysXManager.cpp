@@ -73,6 +73,8 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 
 bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
+	if (PhysXDisabled) { return false; }
+
 	if (CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL) { return false; }
 
 	const PxVec3 vehiculePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;

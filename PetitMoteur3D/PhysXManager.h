@@ -43,11 +43,16 @@ private:
 
     HandleContact* myCallback = new HandleContact();
 
+	bool PhysXDisabled = false;
+
 public:
     static PhysXManager& GetInstance() {
         static PhysXManager instance;
         return instance;
     }
+
+	void SetPhysXDiabled(bool disabled) { PhysXDisabled = disabled; }
+	bool GetPhysXDisabled() { return PhysXDisabled; }
 
     // Méthodes de gestion de la physique
     void InitPhysics(bool interactive);
