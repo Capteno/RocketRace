@@ -39,7 +39,6 @@ public:
     void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);
 
     void InitBoosts(std::string cheminFichier);
-
     void InitMysteriesBox(std::string cheminFichier);
     void AddMysteriesBox(std::string cheminFichier);
     void MysterieBoxTaken() { nbMysterieBoxTaken++; }

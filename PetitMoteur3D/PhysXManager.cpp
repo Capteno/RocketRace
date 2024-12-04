@@ -137,6 +137,8 @@ PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec
 		PxShape* pShape;
 		pBoxRigidDynamic->getShapes(&pShape, 1);
 		pShape->setSimulationFilterData(PxFilterData(STypeObject::eVache, 0, 0, 0));
+		pShape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
+		pShape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 	}
 	return pBoxRigidDynamic;
 }

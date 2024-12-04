@@ -161,7 +161,6 @@ protected:
 		RunSpecific(); // Propre à la plateforme - (Conditions d'arrêt, interface, messages)
 
 		if (bBoucle) {
-
 			Animation(earlyPresent);
 		}
 	}
