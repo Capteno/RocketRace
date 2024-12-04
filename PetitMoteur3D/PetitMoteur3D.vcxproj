@@ -337,6 +337,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\Bloom.fx" />
+    <FxCompile Include="Shaders\BW.fx" />
     <FxCompile Include="Shaders\CursedRadialBlur.fx" />
     <FxCompile Include="Shaders\FXAA.fx" />
     <FxCompile Include="Shaders\InvColor.fx" />

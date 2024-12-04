@@ -16,7 +16,7 @@ namespace PM3D
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
+		bd.ByteWidth = sizeof(PostFXParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
 		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
@@ -97,14 +97,22 @@ namespace PM3D
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		SetupRenderContext(pImmediateContext);
 
-
-
 		// =============== Combinaison ===============
 		ID3D11RenderTargetView* pPostFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
 
 		// On efface la surface de rendu 
 		pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
+
+		// Le constant buffer
+		PostFXParams sp;
+		sp.contrastTreshold = contrastThreshold;
+		sp.relativeThreshold = relativeThreshold;
+		sp.subpixelBlending = subpixelBlending;
+
+		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
+		pCB->SetConstantBuffer(pConstantBuffer);
+		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
 		// Le sampler state 
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
@@ -119,57 +127,5 @@ namespace PM3D
 
 		variablePostFXTexture->SetResource(nullptr);
 		blurPass->Apply(0, pImmediateContext);
-
-
-
-
-		/*
-
-
-		// =============== Extraction des zones lumineuses ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
-		
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-		
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
-
-		// **** Rendu de l’objet 
-		extractPass->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(6, 0, 0);
-
-		variablePostFXTexture->SetResource(nullptr);
-		extractPass->Apply(0, pImmediateContext);
-
-		// =============== Combinaison ===============
-		ID3D11RenderTargetView* pPostFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
-
-		// On efface la surface de rendu 
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
-
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
-
-		variablePostFXTexture2 = pEffet->GetVariableByName("textureEntree2")->AsShaderResource();
-		variablePostFXTexture2->SetResource(pPostFXSRV1);
-
-		// **** Rendu de l’objet 
-		combinePass->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(6, 0, 0);
-
-		variablePostFXTexture->SetResource(nullptr);
-		variablePostFXTexture2->SetResource(nullptr);
-		combinePass->Apply(0, pImmediateContext);
-
-		*/
-
 	}
 }
