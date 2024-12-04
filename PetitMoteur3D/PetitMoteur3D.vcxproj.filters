@@ -381,10 +381,13 @@
     <ClCompile Include="LoadingScreen.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
-    <ClCompile Include="AfficheurPanneau.cpp">
+    <ClCompile Include="AfficheurParticule.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="ParticleManager.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
+    <ClCompile Include="ParticleSystem.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
     <ClCompile Include="Bloom.cpp">
@@ -656,10 +659,13 @@
     <ClInclude Include="PostFX.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="AfficheurPanneau.h">
+    <ClInclude Include="AfficheurParticule.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="ParticleManager.h">
+      <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleSystem.h">
       <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
     <ClInclude Include="FXAA.h">

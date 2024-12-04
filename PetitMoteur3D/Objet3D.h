@@ -141,7 +141,7 @@ namespace PM3D
 		virtual int AjouterSprite(std::string NomTexture, int _x, int _y, int _dx = 0, int _dy = 0) { return 0; }
 		virtual int AjouterPanneau(const std::string& NomTexture, const XMFLOAT3& _position,
 			float _dx = 0.0f, float _dy = 0.0f){ return 0; }
-
+		virtual void ClearSprites() {};
 		virtual void Hide(int key) {}
 		virtual void Show(int key) {}
 	};

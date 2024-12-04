@@ -83,6 +83,8 @@ namespace PM3D
 		
 		void ActiverMelangeAlpha();
 		void DesactiverMelangeAlpha();
+		void ActiverDepthBuffer();
+		void DesactiverDepthBuffer();
 	};
 }
 

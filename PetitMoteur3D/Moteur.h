@@ -27,6 +27,7 @@
 #include "PhysXManager.h"
 #include "RenderManager.h"
 #include "UIManager.h"
+#include "ParticleManager.h"
 #include "LoadingScreen.h"
 #include "ImGuiManager.h"
 #include "VehicleManager.h"
@@ -124,7 +125,8 @@ public:
 
 		CameraManager::GetInstance().Init();						// Initialisation de la caméra
 		LightManager::GetInstance().Init();							// Initialisation des lumières
-		
+
+		ParticleManager::GetInstance().Init();						// Initialisation des systemes de particules
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
 
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
@@ -204,6 +206,7 @@ private:
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			AudioManager::GetInstance().Update();				// On met à jour le moteur audio
 		}
+		ParticleManager::GetInstance().Update();				// On met à jour les particules
 		UIManager::GetInstance().UpdateUI();
 	}
 
@@ -225,6 +228,7 @@ private:
 		PostFXManager::GetInstance().BeginRenderPostFX();
 
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
+		ParticleManager::GetInstance().Render(); // On dessine les particules
 
 		PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
 
