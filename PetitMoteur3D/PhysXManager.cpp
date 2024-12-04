@@ -137,6 +137,8 @@ PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec
 		PxShape* pShape;
 		pBoxRigidDynamic->getShapes(&pShape, 1);
 		pShape->setSimulationFilterData(PxFilterData(STypeObject::eVache, 0, 0, 0));
+		pShape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
+		pShape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 	}
 	return pBoxRigidDynamic;
 }
@@ -172,6 +174,7 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 
 		}
 		else {
 			PxShapeFlags flags = pShape->getFlags();
+			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
 			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
 			flags |= PxShapeFlag::eTRIGGER_SHAPE;
 			pShape->setFlags(flags);
@@ -286,6 +289,11 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions adjust last coordinate for less bounciness
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+
+				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+				flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
+				pShapeRigidCookedStatic->setFlags(flags);
+
 			}
 			else {
 				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
