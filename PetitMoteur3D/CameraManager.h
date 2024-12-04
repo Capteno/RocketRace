@@ -82,6 +82,7 @@ public:
 
     // Gestion des caméras
     void HandleChangementCamera();
+    void HandleContactsCamera();
     void HandleDeplacementFreeCamera(const double TempsEcoule);
     void HandleRotationKeyboardFreeCamera(const double TempsEcoule);
     void HandleRotationMouseFreeCamera();

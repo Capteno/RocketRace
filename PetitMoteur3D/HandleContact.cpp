@@ -175,9 +175,9 @@ void HandleContact::onContactCameraHardObject(const PxContactPair* pairs, PxU32 
         const PxU32 contactCount = cp.extractContacts(contactPoints, 5);
 
         if (contactCount > 0) {
-            PxVec3 cameraPosition;
-            if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { cameraPosition = CameraManager::GetInstance().GetThirdPersonCamera()->GetRigidDynamic()->getGlobalPose().p; }
-            else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { cameraPosition = CameraManager::GetInstance().GetBackCamera()->GetRigidDynamic()->getGlobalPose().p; }
+            //PxVec3 cameraPosition;
+            //if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { cameraPosition = CameraManager::GetInstance().GetThirdPersonCamera()->GetRigidDynamic()->getGlobalPose().p; }
+            //else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { cameraPosition = CameraManager::GetInstance().GetBackCamera()->GetRigidDynamic()->getGlobalPose().p; }
 
             PxVec3 contactMean = PxVec3(0.0f), normaleMean = PxVec3(0.0f);
             for (int indiceContact = 0; indiceContact < contactCount; ++indiceContact) {    // Calcul du centre des points de contacts et du vecteur normale moyen
