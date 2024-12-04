@@ -49,14 +49,14 @@ public:
     }
 
     // Méthodes d'accès aux caméras
-    Camera* GetFreeCamera() { return pFreeCamera; }
-    VehiculeCamera* GetLevelCamera() { return pLevelCamera; }
-    VehiculeCamera* GetFirstPersonCamera() { return pFirstPersonCamera; }
-    VehiculeCamera* GetThirdPersonCamera() { return pThirdPersonCamera; }
-    VehiculeCamera* GetBackCamera() { return pBackCamera; }
-    ECameraType GetCurrentCameraType() { return currentTypeCamera; }
-	Camera* GetCurrentCamera() { return pCurrentCamera; }
-	VehiculeCamera* GetCurrentVehiculeCamera() { return pCurrentVehiculeCamera; }
+    Camera*         GetFreeCamera()             { return pFreeCamera; }
+    VehiculeCamera* GetLevelCamera()            { return pLevelCamera; }
+    VehiculeCamera* GetFirstPersonCamera()      { return pFirstPersonCamera; }
+    VehiculeCamera* GetThirdPersonCamera()      { return pThirdPersonCamera; }
+    VehiculeCamera* GetBackCamera()             { return pBackCamera; }
+    ECameraType     GetCurrentCameraType()      { return currentTypeCamera; }
+	Camera*         GetCurrentCamera()          { return pCurrentCamera; }
+	VehiculeCamera* GetCurrentVehiculeCamera()  { return pCurrentVehiculeCamera; }
 
     XMMATRIX GetCurrentMatViewProj();
 
@@ -82,6 +82,7 @@ public:
 
     // Gestion des caméras
     void HandleChangementCamera();
+    void HandleContactsCamera();
     void HandleDeplacementFreeCamera(const double TempsEcoule);
     void HandleRotationKeyboardFreeCamera(const double TempsEcoule);
     void HandleRotationMouseFreeCamera();

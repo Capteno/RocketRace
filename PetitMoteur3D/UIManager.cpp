@@ -166,7 +166,7 @@ void UIManager::Init() {
 
 	// Création de la minimap
 	ChargeurOBJ chargeurPlanet;
-	chargeurPlanet.Chargement(ParametresChargement{ "planetCroquis.obj", ".\\modeles\\Global\\" });
+	chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
 
 	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
 	pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f)/5.0f));

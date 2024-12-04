@@ -27,7 +27,6 @@ public:
 
 	void onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs);
 	void onContactDeadZone(const PxContactPair* pairs, PxU32 indicePair);
-	void onContactCameraHardObject(const PxContactPair* pairs, PxU32 indicePair);
 
 	void onWake(PxActor** actors, PxU32 count) override {}
 	void onSleep(PxActor** actors, PxU32 count) override {}

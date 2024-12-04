@@ -6,28 +6,7 @@
 #include "GameObject/TypeObject.h"
 
 void CameraManager::HandleChangementCamera() {
-
-	Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
-	VehiculeCamera* vehicleCamera = static_cast<VehiculeCamera*>(camera);
-
-	if (currentTypeCamera != FREE) {
-		PxVec3 origin = vehicleCamera->GetRigidDynamic()->getGlobalPose().p;
-		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
-		PxVec3 unitDir = (dest - origin).getNormalized();
-		origin += unitDir;
-		PxReal maxDistance = (dest - origin).magnitude();
-		PxRaycastBuffer hit;
-
-		PxQueryFilterData queryFilter(PxQueryFlag::eSTATIC | PxQueryFlag::eDYNAMIC);
-		queryFilter.data.word0 = ~STypeObject::eVehicule | ~STypeObject::eCamera;
-		PxHitFlags flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL | PxHitFlag::eUV | PxHitFlag:: eMESH_BOTH_SIDES | PxHitFlag::eANY_HIT; /* | PxHitFlag::eDEFAULT;*/
-		bool status = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags);
-		if (status) {
-			PxVec3 hitPosition = hit.block.position;
-			int n = 0;
-		}
-	}
-
+				
 	PxRigidActor* pCameraToRemove = GetCameraToRemove();
 
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
@@ -104,6 +83,68 @@ void CameraManager::HandleChangementCamera() {
 		if (pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 		PhysXManager::GetInstance().GetScene()->addActor(*static_cast<VehiculeCamera*>(pCurrentCamera)->GetRigidDynamic());
+	}
+}
+
+void CameraManager::HandleContactsCamera() {
+	if (currentTypeCamera != FREE) {
+		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
+		VehiculeCamera* vehicleCamera = dynamic_cast<VehiculeCamera*>(camera);
+
+		PxVec3 origin = vehicleCamera->GetRigidDynamic()->getGlobalPose().p;
+		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
+
+		// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //
+		//if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
+		//	dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
+		//	dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 3.35f;	// Repositionnement horizontal
+		//}
+		//else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
+		//	dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
+		//	dest -= VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 0.7f;	// Repositionnement horizontal
+		//}
+
+		const PxVec3 unitDir = (dest - origin).getNormalized();
+		origin += unitDir * (Z_PHYSX_CAMERA + 0.1f);			// Repositionnement du point de départ pour éviter le contact avec la caméra
+		const PxReal maxDistance = (dest - origin).magnitude();
+		PxRaycastBuffer hit;
+
+		const PxHitFlags flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL | PxHitFlag::eUV | PxHitFlag::eMESH_BOTH_SIDES | PxHitFlag::eANY_HIT;
+		const bool status = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags);
+
+		if (status) {	// Contact détecté
+			const PxVec3 hitPosition = hit.block.position;
+			const PxVec3 hitNormal = hit.block.normal;
+			const PxVec3 newPositionCamera = hitPosition + hitNormal.getNormalized() * 0.1f;
+
+			// === On vérifie que le hit n'est pas avec le véhicule (Cas où on fait des donuts) === //
+			const PxRigidActor* actor = hit.block.shape->getActor(); 
+			if (actor) {
+				PxShape* pShape;
+				actor->getShapes(&pShape, 1);
+				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule) { return; }
+			}
+
+			// === On mets à jour la position de la caméra updated === //
+			if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
+				CameraManager::GetInstance().SetUpdatedThirdCamPose(newPositionCamera);
+			}
+			else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
+				CameraManager::GetInstance().SetUpdatedBackCamPose(newPositionCamera);
+			}
+
+			// === On indique qu'il y a eu un contact avec la caméra === ///
+			if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
+				CameraManager::GetInstance().SetStateContactThirdCam(true);
+			}
+			else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
+				CameraManager::GetInstance().SetStateContactBackCam(true);
+			}
+		}
+		else {		// Aucun contact détecté
+			CameraManager::GetInstance().SetStateContactThirdCam(false);
+			CameraManager::GetInstance().SetStateContactBackCam(false);
+		}
 	}
 }
 
@@ -262,6 +303,7 @@ void CameraManager::Init() {
 
 void CameraManager::HandleCameras(double tempsEcoule) {
 	HandleChangementCamera();
+	HandleContactsCamera();
 
 	if (seeFrustrumCulling) {
 		ExtractFrustumPlanes(pCurrentVehiculeCamera->GetMatViewProj());
@@ -270,7 +312,6 @@ void CameraManager::HandleCameras(double tempsEcoule) {
 		ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
 	}
 	
-
 	if (currentTypeCamera == FREE) {
 		HandleDeplacementFreeCamera(tempsEcoule);
 		HandleRotationKeyboardFreeCamera(tempsEcoule);
@@ -280,7 +321,6 @@ void CameraManager::HandleCameras(double tempsEcoule) {
 	}
 	else {
 		pCurrentCamera->Update();
-		
 	}
 }
 

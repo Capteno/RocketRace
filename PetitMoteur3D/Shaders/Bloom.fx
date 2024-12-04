@@ -1,6 +1,11 @@
 float BloomThreshold = 0.8f; // Seuil de luminosité pour extraire les zones lumineuses.
-float BloomIntensity = 1.0f; // Intensité du bloom.
-int BlurRadius = 5;     // Rayon de flou.
+
+cbuffer param
+{
+    float BloomIntensity; // Intensité du bloom.
+    int   BlurRadius; // Rayon du flou gaussien.
+    float remplissage; // Ne sert à rien, garanti le multiple de 16
+}
 
 // Textures et samplers
 Texture2D textureEntree : register(t0); // Texture contenant la scène initiale.

@@ -33,7 +33,7 @@ public:
     virtual void ReplaceBonusMalus() = 0;
 
     // === DANS UNE AUTRE CLASSE ? === //
-    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);                                                        // Ici on prends la forme cooké
+    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA);                                                        // Ici on prends la forme cooké
     void CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom);   // Ici on fait nous mêmes la forme avec une box
     void CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA);
     void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);

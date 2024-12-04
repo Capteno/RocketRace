@@ -77,6 +77,9 @@ public:
 	bool GetFXAA()					{ return bFXAA; }
 	bool GetInvColor()				{ return bInvColor; }
 
+	std::unique_ptr<FXAA>& GetFXAAPostFX() { return pFXAA; }
+	std::unique_ptr<Bloom>& GetBloomPostFX() { return pBloom; }
+
 	void Init();
 
 	void UpdateSize(int width, int height);

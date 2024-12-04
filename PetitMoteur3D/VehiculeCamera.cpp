@@ -100,7 +100,7 @@ void VehiculeCamera::Update() {
 
 		position = XMVectorSet(xPos, yPos, zPos, 1.0f);
 		up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
-		direction = XMVectorSet(xDir, yDir, zDir, 1.0f);
+		direction = XMVector3Normalize(XMVectorSet(xDir, yDir, zDir, 1.0f));
 
 		pMatView = XMMatrixLookAtLH(position, position + direction, up);
 		pMatViewProj = (pMatView) * (pMatProj);
