@@ -109,6 +109,8 @@ bool ParticleSystem::InitializeParticleSystem()
 
     // Set the number of particles to emit per second.
     m_particlesPerSecond = 120.0f;
+
+    // Set the number of particles to emit per frame.
     m_particlesPerFrame = 2;
 
     // Create the particle list.
