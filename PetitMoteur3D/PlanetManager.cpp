@@ -46,12 +46,12 @@ void PlanetManager::InitSphere() {
 
 void PlanetManager::InitMountains() {
 
-	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\Global\\", true, STypeObject::eHardObject);
+	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\Global\\ChaineMontagnes\\", true, STypeObject::eHardObject);
 
 	if (pMontagnesPX != nullptr) {
 		// Load le .obj 
 		ChargeurOBJ chargeurMontagnes;
-		chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\Global\\" });
+		chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 
 		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
 

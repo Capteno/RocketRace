@@ -10,7 +10,7 @@ void VehicleManager::Init() {
 
 	// Création du mesh
 	ChargeurOBJ chargeurCar;
-	chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\" });
+	chargeurCar.Chargement(ParametresChargement{ "car.obj", ".\\modeles\\Global\\Utils\\" });
 
 	std::unique_ptr<VehicleMesh> pCar = std::make_unique<VehicleMesh>(chargeurCar, MoteurWindows::GetInstance().GetDispositif());
 	pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
