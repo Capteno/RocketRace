@@ -107,7 +107,7 @@ void BiomeFroid::InitMountains() {
 // =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
 // ==================================================================================================================================================== //
 void BiomeFroid::InitHouses() {
-	std::ifstream file("modeles\\Blender data\\BiomeFroid\\BiomeFroid_House.txt");
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_House.txt");
 
 	if (!file.is_open()) { return; }
 
@@ -147,7 +147,7 @@ void BiomeFroid::InitCastle() {
 
 
 void BiomeFroid::InitTrees() {
-	std::ifstream file("modeles\\Blender data\\BiomeFroid\\BiomeFroid_Sapin.txt");
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Sapin.txt");
 
 	if (!file.is_open()) {
 		return;

@@ -396,6 +396,9 @@
     <ClCompile Include="FXAA.cpp">
       <Filter>Fichiers sources\Effet\PostFX</Filter>
     </ClCompile>
+    <ClCompile Include="ParticleType.cpp">
+      <Filter>Fichiers sources</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -673,6 +676,9 @@
     </ClInclude>
     <ClInclude Include="Bloom.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="ParticleType.h">
+      <Filter>Fichiers d%27en-tête</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

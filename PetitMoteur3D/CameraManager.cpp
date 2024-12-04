@@ -122,7 +122,7 @@ void CameraManager::HandleContactsCamera() {
 			if (actor) {
 				PxShape* pShape;
 				actor->getShapes(&pShape, 1);
-				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule) { return; }
+				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerStorm) { return; }
 			}
 
 			// === On mets à jour la position de la caméra updated === //
