@@ -153,9 +153,7 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
 
         bool isVehicle_Vache     =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
-
-        if      (isCamera_HardObject)   { onContactCameraHardObject(pairs, indicePair); }
-        else if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
+        if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
     }
 }
 
@@ -164,55 +162,5 @@ void HandleContact::onContactDeadZone(const PxContactPair* pairs, PxU32 indicePa
     if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
         MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
         Chronometer::GetInstance().Pause();
-    }
-}
-
-void HandleContact::onContactCameraHardObject(const PxContactPair* pairs, PxU32 indicePair) {
-    const PxContactPair& cp = pairs[indicePair];
-
-    if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
-        PxContactPairPoint contactPoints[16];
-        const PxU32 contactCount = cp.extractContacts(contactPoints, 5);
-
-        if (contactCount > 0) {
-            //PxVec3 cameraPosition;
-            //if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { cameraPosition = CameraManager::GetInstance().GetThirdPersonCamera()->GetRigidDynamic()->getGlobalPose().p; }
-            //else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { cameraPosition = CameraManager::GetInstance().GetBackCamera()->GetRigidDynamic()->getGlobalPose().p; }
-
-            PxVec3 contactMean = PxVec3(0.0f), normaleMean = PxVec3(0.0f);
-            for (int indiceContact = 0; indiceContact < contactCount; ++indiceContact) {    // Calcul du centre des points de contacts et du vecteur normale moyen
-                contactMean += contactPoints[indiceContact].position / static_cast<float>(contactCount);
-                normaleMean     += contactPoints[indiceContact].normal   / static_cast<float>(contactCount);
-            }
-
-            const PxVec3 newPositionCamera = contactMean + normaleMean.getNormalized() * 0.1f;
-
-            if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {  // Si le joueur est sur la 3ème personne cam
-                CameraManager::GetInstance().SetUpdatedThirdCamPose(newPositionCamera); 
-            }    
-            else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {     // Si le joueur est sur la back cam    
-                CameraManager::GetInstance().SetUpdatedBackCamPose(newPositionCamera); 
-            }                  
-        }
-
-        if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {      // Si le joueur est sur la 3ème personne cam
-            CameraManager::GetInstance().SetStateContactThirdCam(true); 
-        }                    
-        else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {         // Si le joueur est sur la back cam
-            CameraManager::GetInstance().SetStateContactBackCam(true); 
-        }                        
-    }
-
-    if (cp.events & PxPairFlag::eNOTIFY_TOUCH_LOST) {           // Si on a perdu le contact avec le body
-        if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetStateContactThirdCam(false); }                   // Si le joueur est sur la 3ème personne cam
-        else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetStateContactBackCam(false); }                       // Si le joueur est sur la back cam
-    }
-
-    if (InputManager::GetInstance()->ToucheRelachee(DIK_B)) {   // Si on passe en caméra troisième personne
-        if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) { CameraManager::GetInstance().SetStateContactBackCam(false); }                            // Si le joueur est sur la back cam
-    }
-
-    if (InputManager::GetInstance()->ToucheAppuyee(DIK_B)) {    // Si on passe en caméra première personne
-        if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) { CameraManager::GetInstance().SetStateContactThirdCam(false); }                   // Si le joueur est sur la 3ème personne cam
     }
 }
