@@ -2,16 +2,14 @@
 #include "ParticleSystem.h"
 #include "TextureManager.h"
 #include "VehicleManager.h"
+#include "Constantes.h"
 
 using namespace PM3D;
 
 ParticleSystem::ParticleSystem()
 {
-    m_Texture = 0;
+    m_Texture = "";
     m_particleList = 0;
-    m_vertices = 0;
-    m_vertexBuffer = 0;
-    m_indexBuffer = 0;
 }
 
 ParticleSystem::ParticleSystem(const ParticleSystem& other)
@@ -23,17 +21,12 @@ ParticleSystem::~ParticleSystem()
 {
 }
 
-bool ParticleSystem::Initialize(ID3D11Device* device, ID3D11DeviceContext* deviceContext, std::wstring textureFilename, XMFLOAT3 posSpawn, int size)
+bool ParticleSystem::Initialize(ID3D11Device* device, ID3D11DeviceContext* deviceContext, std::string textureFilename, XMFLOAT3 posSpawn, float size)
 {
     bool result;
     m_posSpawn = posSpawn;
     m_particleSize = size;
-    // Load the texture that is used for the particles.
-    result = LoadTexture(device, deviceContext, textureFilename);
-    if (!result)
-    {
-        return false;
-    }
+    m_Texture = textureFilename;
     mesh = std::make_unique<AfficheurParticule>();
     // Initialize the particle system.
     result = InitializeParticleSystem();
@@ -60,8 +53,6 @@ void ParticleSystem::Shutdown()
     // Release the particle system.
     ShutdownParticleSystem();
 
-    // Release the texture used for the particles.
-    ReleaseTexture();
 
     return;
 }
@@ -101,40 +92,12 @@ void ParticleSystem::Render(ID3D11DeviceContext* deviceContext)
     return;
 }
 
-ID3D11ShaderResourceView* ParticleSystem::GetTexture()
-{
-    return m_Texture->GetD3DTexture();
-}
-
-bool ParticleSystem::LoadTexture(ID3D11Device* device, ID3D11DeviceContext* deviceContext, std::wstring filename)
-{
-    bool result;
-
-
-    // Create and initialize the texture object.
-    m_Texture = TextureManager::GetInstance().GetTexture(filename);
-
-    return true;
-}
-
-void ParticleSystem::ReleaseTexture()
-{
-    // Release the texture object.
-    if (m_Texture)
-    {
-        m_Texture->~Texture();
-        delete m_Texture;
-        m_Texture = 0;
-    }
-
-    return;
-}
 
 bool ParticleSystem::InitializeParticleSystem()
 {
     int i; // Set the random deviation of where the particles can be located when emitted.
     m_particleDeviationX = m_particleSize*2;
-    m_particleDeviationY = m_particleSize * 2;
+    m_particleDeviationY = m_particleSize /5;
     m_particleDeviationZ = m_particleSize * 2;
 
     // Set the speed and speed variation of particles.
@@ -145,14 +108,15 @@ bool ParticleSystem::InitializeParticleSystem()
     //m_particleSize = 0.2f;
 
     // Set the number of particles to emit per second.
-    m_particlesPerSecond = 100.0f;
+    m_particlesPerSecond = 120.0f;
 
-    // Set the maximum number of particles allowed in the particle system.
-    m_maxParticles = 1000;
+    // Set the number of particles to emit per frame.
+    m_particlesPerFrame = 2;
+
     // Create the particle list.
-    m_particleList = new ParticleType[m_maxParticles];
+    m_particleList = new ParticleType[MAX_PARTICLES];
     // Initialize the particle list.
-    for (i = 0; i < m_maxParticles; i++)
+    for (i = 0; i < MAX_PARTICLES; i++)
     {
         m_particleList[i].active = false;
     }
@@ -254,26 +218,26 @@ bool ParticleSystem::InitializeBuffers(ID3D11Device* device)
 
 void ParticleSystem::ShutdownBuffers()
 {
-    // Release the index buffer.
-    if (m_indexBuffer)
-    {
-        m_indexBuffer->Release();
-        m_indexBuffer = 0;
-    }
+    //// Release the index buffer.
+    //if (m_indexBuffer)
+    //{
+    //    m_indexBuffer->Release();
+    //    m_indexBuffer = 0;
+    //}
 
-    // Release the vertex buffer.
-    if (m_vertexBuffer)
-    {
-        m_vertexBuffer->Release();
-        m_vertexBuffer = 0;
-    }
+    //// Release the vertex buffer.
+    //if (m_vertexBuffer)
+    //{
+    //    m_vertexBuffer->Release();
+    //    m_vertexBuffer = 0;
+    //}
 
-    // Release the vertices.
-    if (m_vertices)
+    //// Release the vertices.
+    /*if (m_vertices)
     {
         delete[] m_vertices;
         m_vertices = 0;
-    }
+    }*/
 
     return;
 }
@@ -296,7 +260,7 @@ void ParticleSystem::RenderBuffers(ID3D11DeviceContext* deviceContext)
 
     //// Set the type of primitive that should be rendered from this vertex buffer.
     //deviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-
+    mesh->UpdateBuffers(m_particleList, m_currentParticleCount, m_particleSize);
     mesh->Draw();
     return;
 }
@@ -320,11 +284,12 @@ void ParticleSystem::EmitParticles(float frameTime)
         m_accumulatedTime = 0.0f;
         emitParticle = true;
     }
-
+    int n = 0;
     // If there are particles to emit then emit one per frame.
-    if ((emitParticle == true) && (m_currentParticleCount < (m_maxParticles - 1)))
+    while ((emitParticle == true) && (m_currentParticleCount < (MAX_PARTICLES - 1)) && n< m_particlesPerFrame)
     {
         m_currentParticleCount++;
+        n++;
 
         // Now generate the randomized particle properties.
         positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
@@ -387,7 +352,7 @@ void ParticleSystem::EmitParticles(float frameTime)
     for (int k = 0; k < m_currentParticleCount; k++) {
         m_particleList[k].frameCount++;
         if(m_particleList[k].active)
-            mesh->AjouterPanneau("Textures/UneTexture.dds", XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
+            mesh->AjouterPanneau(m_Texture, XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
     }
     return;
 }
@@ -410,7 +375,7 @@ void ParticleSystem::KillParticles()
 
 
     // Kill all the particles that have gone below a certain height range.
-    for (i = 0; i < m_maxParticles; i++)
+    for (i = 0; i < MAX_PARTICLES; i++)
     {
         if ((m_particleList[i].active == true) && (m_particleList[i].frameCount >60))
         {
@@ -418,7 +383,7 @@ void ParticleSystem::KillParticles()
             m_currentParticleCount--;
 
             // Now shift all the live particles back up the array to erase the destroyed particle and keep the array sorted correctly.
-            for (j = i; j < m_maxParticles - 1; j++)
+            for (j = i; j < MAX_PARTICLES - 1; j++)
             {
                 m_particleList[j].positionX = m_particleList[j + 1].positionX;
                 m_particleList[j].positionY = m_particleList[j + 1].positionY;

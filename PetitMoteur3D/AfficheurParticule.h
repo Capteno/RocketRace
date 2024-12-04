@@ -7,6 +7,8 @@
 #include "./Dispositif/DispositifD3D11.h"
 #include "Texture.h"
 #include "afficheurSprite.h"
+#include "ParticleType.h"
+
 namespace PM3D
 {
 	class AfficheurParticule : public Objet3D
@@ -22,12 +24,15 @@ namespace PM3D
 		void ClearSprites() override{ tabSprites.clear(); }
 		void Hide(int key) override { tabSprites[key].second = false; }
 		void Show(int key) override { tabSprites[key].second = true; }
+		void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize);
 	private:
 		class CSprite
 		{
 		public:
 			ID3D11ShaderResourceView* pTextureD3D = nullptr;
 			XMMATRIX matPosDim;
+			XMMATRIX matScaling;
+			XMMATRIX matTranslation;
 			bool bPanneau;
 			//Attributs pertinents uniquement pout les panneaux
 			/*XMFLOAT3 position;
@@ -41,18 +46,29 @@ namespace PM3D
 		class CPanneau : public CSprite
 		{
 		public:
-			XMFLOAT3 position;
+			XMVECTOR position;
 			XMFLOAT2 dimension;
 			CPanneau()
 			{
 				bPanneau = true;
 			}
 		};
+
+		struct VertexType
+		{
+			XMFLOAT3 position;
+			XMFLOAT2 texture;
+			XMFLOAT4 color;
+		};
 		static CSommetSprite sommets[6];
 
 		virtual void InitEffet();
 
-		std::vector<std::pair<std::unique_ptr<CSprite>, bool>> tabSprites;
+		std::vector<std::pair<std::unique_ptr<CPanneau>, bool>> tabSprites;
+
+		ID3D11Buffer* m_vertexBuffer, * m_indexBuffer;
+		VertexType* m_vertices;
+		int m_vertexCount, m_indexCount;
 
 		struct ShadersParams
 		{

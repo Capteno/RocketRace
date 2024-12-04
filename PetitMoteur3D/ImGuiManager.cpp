@@ -131,6 +131,16 @@ void ImGuiManager::ShowCameraInfo()
 		if (ImGui::Checkbox("See Shadow Map", &seeShadowMap))
 			LightManager::GetInstance().SetSeeShadowMap(seeShadowMap);
 
+		Camera* pCurrentCamera = CameraManager::GetInstance().GetCurrentCamera();
+		XMVECTOR position = pCurrentCamera->GetPosition();
+		XMVECTOR direction = pCurrentCamera->GetDirection();
+		XMVECTOR up = pCurrentCamera->GetUp();
+
+		ImGui::Text("Position : %.2f %.2f %.2f", XMVectorGetX(position), XMVectorGetY(position), XMVectorGetZ(position));
+		ImGui::Text("Direction : %.2f %.2f %.2f", XMVectorGetX(direction), XMVectorGetY(direction), XMVectorGetZ(direction));
+		ImGui::Text("Up : %.2f %.2f %.2f", XMVectorGetX(up), XMVectorGetY(up), XMVectorGetZ(up));
+
+
 		static int selected_item = 0;
 		const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "MiniMap" };
 		const int items_count = IM_ARRAYSIZE(items);
