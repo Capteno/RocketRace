@@ -3,6 +3,7 @@
 #include "TextureManager.h"
 #include "VehicleManager.h"
 #include "Constantes.h"
+#include <fstream>
 
 using namespace PM3D;
 
@@ -64,7 +65,29 @@ bool ParticleSystem::Frame(float frameTime, ID3D11DeviceContext* deviceContext)
     m_posSpawn = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x,
         VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y,
         VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z);
+    m_posSpawn.x += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().x;
+    m_posSpawn.y += -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().y;
+    m_posSpawn.z += -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().z;
+    auto speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
+    if (VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed<=0) {
+        m_particlesPerFrame = 0;
+    }
+    else {
+        m_particlesPerFrame = min(speed/2+1, 40);
+    }
 
+    m_particleDeviationX = -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().x * 1.5 +
+                           -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().x / 3;
+    m_particleDeviationY = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().y * 1.5 +
+                           VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().y / 3;
+    m_particleDeviationZ = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().z * 1.5 +
+                           VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().z / 3;
+    m_particleDeviation0 = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().x,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().y, 
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().z);
+    m_particleDeviation1 = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().x,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().y,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().z);
     // Release old particles.
     KillParticles();
 
@@ -260,7 +283,7 @@ void ParticleSystem::RenderBuffers(ID3D11DeviceContext* deviceContext)
 
     //// Set the type of primitive that should be rendered from this vertex buffer.
     //deviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    mesh->UpdateBuffers(m_particleList, m_currentParticleCount, m_particleSize);
+    //mesh->UpdateBuffers(m_particleList, m_currentParticleCount, m_particleSize);
     mesh->Draw();
     return;
 }
@@ -291,16 +314,23 @@ void ParticleSystem::EmitParticles(float frameTime)
         m_currentParticleCount++;
         n++;
 
+        float deviation0 = ((float)rand() / RAND_MAX -0.5) ;
+        float deviation1 = ((float)rand() / RAND_MAX - 0.5) /3;
+
+        positionX = m_posSpawn.x + deviation0 * m_particleDeviation0.x + deviation1 * m_particleDeviation1.x;
+        positionY = m_posSpawn.y + deviation0 * m_particleDeviation0.y + deviation1 * m_particleDeviation1.y;
+        positionZ = m_posSpawn.z + deviation0 * m_particleDeviation0.z + deviation1 * m_particleDeviation1.z;
+
         // Now generate the randomized particle properties.
-        positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
-        positionY = m_posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
-        positionZ = m_posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
+        //positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
+        //positionY = m_posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
+        //positionZ = m_posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
 
-        velocity = m_particleVelocity + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleVelocityVariation;
+        velocity = m_particleVelocity ;
 
-        red = (((float)rand() - (float)rand()) / RAND_MAX) + 0.5f;
-        green = (((float)rand() - (float)rand()) / RAND_MAX) + 0.5f;
-        blue = (((float)rand() - (float)rand()) / RAND_MAX) + 0.5f;
+        red = 0;
+        green =0;
+        blue = 0;
 
         // Now since the particles need to be rendered from back to front for blending we have to sort the particle array.
         // We will sort using Z depth so we need to find where in the list the particle should be inserted.
@@ -350,7 +380,6 @@ void ParticleSystem::EmitParticles(float frameTime)
     }
     mesh->ClearSprites();
     for (int k = 0; k < m_currentParticleCount; k++) {
-        m_particleList[k].frameCount++;
         if(m_particleList[k].active)
             mesh->AjouterPanneau(m_Texture, XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
     }
@@ -377,7 +406,10 @@ void ParticleSystem::KillParticles()
     // Kill all the particles that have gone below a certain height range.
     for (i = 0; i < MAX_PARTICLES; i++)
     {
-        if ((m_particleList[i].active == true) && (m_particleList[i].frameCount >60))
+        m_particleList[i].frameCount++;
+        if ((m_particleList[i].active == true) && 
+            (m_particleList[i].frameCount >=30 || 
+                XMVectorGetX(XMVector3Length(XMVectorSet(m_particleList[i].positionX, m_particleList[i].positionY, m_particleList[i].positionZ, 1) - XMLoadFloat3(&m_posSpawn))) > 1))
         {
             m_particleList[i].active = false;
             m_currentParticleCount--;
