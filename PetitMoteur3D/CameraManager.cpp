@@ -6,7 +6,7 @@
 #include "GameObject/TypeObject.h"
 
 void CameraManager::HandleChangementCamera() {
-				
+	if (MoteurWindows::GetInstance().GetGameState() != GAME) return;
 	PxRigidActor* pCameraToRemove = GetCameraToRemove();
 
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
