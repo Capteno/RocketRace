@@ -95,7 +95,7 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	);
 
 	const float distanceSquaredVehicule = (vehiculePosition - closestPointVehicule).magnitudeSquared();
-	float distanceSquaredCamera = 0.0f;
+	float distanceSquaredCamera = 1000.0f;
 
 	if (!isHighCam)
 	{
@@ -303,7 +303,7 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 
 		if (pShapeRigidCookedStatic) {
 
-			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 1.0f); // bouncy material for collisions adjust last coordinate for less bounciness
+			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions adjust last coordinate for less bounciness
 			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 			pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
 
