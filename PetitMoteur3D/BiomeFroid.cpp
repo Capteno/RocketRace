@@ -86,22 +86,22 @@ void BiomeFroid::InitMountains() {
 	//CreateCollidersCookedBlender(chargeurMontagne, "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 
 	ChargeurOBJ chargeurMontagne2;
 	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 	// ... //
 }
 
 void BiomeFroid::InitExitWall() {
 	ChargeurOBJ chargeurExitWall;
 	chargeurExitWall.Chargement(ParametresChargement{ "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\" });
-	CreateCollidersCookedBlender(chargeurExitWall, "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\", STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurExitWall, "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 }
 
 // ==================================================================================================================================================== //
@@ -133,6 +133,7 @@ void BiomeFroid::InitHouses() {
 				chargeur,
 				PxVec3(5.9f, 4.0f, 6.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
 				0.5f,
 				-0.3f,
 				STypeObject::eHardObject,
@@ -147,7 +148,7 @@ void BiomeFroid::InitHouses() {
 void BiomeFroid::InitCastle() {
 	ChargeurOBJ chargeurChateau;
 	chargeurChateau.Chargement(ParametresChargement{ "BiomeFroid_Chateau.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
-	CreateCollidersCookedBlender(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 }
 // ==================================================================================================================================================== //
 // ============================================================= INITIALISATION DES PROPS ============================================================= //
@@ -174,6 +175,7 @@ void BiomeFroid::InitTrees() {
 				chargeur,
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
 				0.5f,
 				-0.3f,
 				STypeObject::eHardObject,
@@ -235,6 +237,7 @@ void BiomeFroid::CreateHouse1(PxQuat quat) {
 		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse(),
 		HITBOX_SIZE_HOUSE_1,
 		PxQuat(quat.x, quat.y, quat.z, quat.w),
+		std::pair<int, int>(1, INT_MAX),
 		0.5f,
 		DIFF_RADIUS_HOUSE_1,
 		STypeObject::eHardObject,
@@ -248,6 +251,7 @@ void BiomeFroid::CreateHouse2(PxQuat quat) {
 		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse(),
 		HITBOX_SIZE_HOUSE_2,
 		PxQuat(quat.x, quat.y, -quat.z, quat.w),
+		std::pair<int, int>(1, INT_MAX),
 		0.5f,
 		DIFF_RADIUS_HOUSE_2,
 		STypeObject::eHardObject,

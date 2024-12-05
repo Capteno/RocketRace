@@ -87,7 +87,7 @@ void CameraManager::HandleChangementCamera() {
 }
 
 void CameraManager::HandleContactsCamera() {
-	if (currentTypeCamera != FREE) {
+	if (currentTypeCamera == BACK || currentTypeCamera == THIRD_PERSON) {
 		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
 		VehiculeCamera* vehicleCamera = dynamic_cast<VehiculeCamera*>(camera);
 

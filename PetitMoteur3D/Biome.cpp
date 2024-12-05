@@ -19,7 +19,7 @@
 // =============================================================== CREATION AVEC BLENDER ============================================================== //
 // ==================================================================================================================================================== //
 
-void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA) {
+void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileName, std::string filePath, std::pair<int, int> pairLevel, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA) {
 	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, isSceneQueryNeeded, typeObject);
 
 	if (pPhysXOBJ != nullptr) {
@@ -28,11 +28,11 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileN
 		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
 		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
-		colliders.push_back(new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ));
+		colliders[new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ)] = pairLevel;
 	}
 }
 
-void Biome::CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
+void Biome::CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, std::pair<int, int> pairLevel, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
 
 	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
@@ -46,10 +46,10 @@ void Biome::CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 si
 		transform.q = randomRotation * transform.q;
 	}
 
-	CreateCollidersPhysXBlenderWithTransform(chargeur, transform, size, restitution, typeObject, isInBiomeA);
+	CreateCollidersPhysXBlenderWithTransform(chargeur, transform, size, pairLevel, restitution, typeObject, isInBiomeA);
 }
 
-void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
+void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, std::pair<int, int> pairLevel, float restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
 	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pPhysX) {
 		PxShape* pShapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
@@ -68,7 +68,7 @@ void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTr
 		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur); 
 		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
-		colliders.push_back(new StaticMeshObject(std::move(pMesh), pPhysX));
+		colliders[new StaticMeshObject(std::move(pMesh), pPhysX)] = pairLevel;
 	}
 }
 
@@ -253,9 +253,15 @@ void Biome::AddStaticActorsToPhysXScene() {
 		}
 	});
 
-	std::for_each(colliders.begin(), colliders.end(), [](auto& collider) {
-		if (PhysXManager::GetInstance().isActorInAreaVehicule(collider->GetRigidStatic())) {
-			PhysXManager::GetInstance().GetScene()->addActor(*collider->GetRigidStatic());
+	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+
+	std::for_each(colliders.begin(), colliders.end(), [currentLevel](auto& collider) {
+		StaticMeshObject* gameObjet = collider.first;
+		std::pair<int,int> turnInfos = collider.second;
+		if (PhysXManager::GetInstance().isActorInAreaVehicule(gameObjet->GetRigidStatic()) &&
+			turnInfos.first  <= currentLevel &&
+			turnInfos.second >= currentLevel ){
+			PhysXManager::GetInstance().GetScene()->addActor(*gameObjet->GetRigidStatic());
 		}
 	});
 }
@@ -306,8 +312,16 @@ void Biome::Anime(float tempsEcoule) {
 }
 
 void Biome::Draw() {
+
+	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+
 	for (auto& pCollider : colliders) {
-		pCollider->GetMesh()->Draw();
+		StaticMeshObject* gameObjet = pCollider.first;
+		std::pair<int, int> turnInfos = pCollider.second;
+
+		if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
+			gameObjet->GetMesh()->Draw();
+		}
 	}
 
 	for (auto& pBackSet : backSets) {
@@ -323,10 +337,16 @@ void Biome::Draw() {
 	}
 }
 
-void Biome::DrawShadowMap(STypeLight::Enum typeLight)
-{
+void Biome::DrawShadowMap(STypeLight::Enum typeLight) {
+
+	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+
 	for (auto& pCollider : colliders) {
-		pCollider->GetMesh()->DrawShadowMap(typeLight);
+		StaticMeshObject* gameObjet = pCollider.first;
+		std::pair<int, int> turnInfos = pCollider.second;
+		if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
+			gameObjet->GetMesh()->DrawShadowMap(typeLight);
+		}
 	}
 
 	for (auto& animal : animals) {
@@ -415,8 +435,7 @@ void Biome::Cleanup() {
 	animals.clear();
 
 	for (auto& collider : colliders) {
-		delete collider;
-		collider = nullptr;
+		delete collider.first;
 	}
 	colliders.clear();
 
