@@ -51,6 +51,9 @@ void ImGuiManager::Draw()
 	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
 	ImGui::Text("Percent : %.2f", percent);
 
+	if (ImGui::Button("Boost"))
+		VehicleManager::GetInstance().SetIsTakingBoost(true);
+
 	ShowContactInfo();
 	ShowProfilerInfo();
 	ShowCameraInfo();
