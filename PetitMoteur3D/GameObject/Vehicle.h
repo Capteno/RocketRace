@@ -61,9 +61,6 @@ private:
 	//const char* gVehicleDataPath = ".\\snippets\\media\\vehicledata\\";
 	const char* gVehicleDataPath = "..\\physx\\snippets\\media\\vehicledata";
 
-	//Gravitational acceleration
-	const PxVec3 gGravity = PxVec3(0.0f, -9.81f, 0.0f);
-
 	//The mapping between PxMaterial and friction.
 	PxVehiclePhysXMaterialFriction gPhysXMaterialFrictions[16];
 	PxU32 gNbPhysXMaterialFrictions = 0;

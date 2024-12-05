@@ -11,7 +11,7 @@ namespace PM3D
 		XMFLOAT3 posWheelBackLeft;
 		XMFLOAT3 posWheelBackRight;
 
-		XMMATRIX matTranslationInit = XMMatrixTranslation(0.0f, 0.0f, 0.75f);
+		XMMATRIX matTranslationInit = XMMatrixTranslation(0.0f, 0.08f, 0.75f);
 
 	public:
 		VehicleMesh() = default;
