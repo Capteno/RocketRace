@@ -75,15 +75,11 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	if (PhysXDisabled) { return false; }
 
-	if (CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL) { return false; }
-
+	bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL;
+	
+	// ==================== Vehicle ====================
 	const PxVec3 vehiculePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 	const PxBounds3 bounds = actor->getWorldBounds(); // On récupère la bounding box de l'actor
-
-	Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
-	VehiculeCamera* vehiculeCamera = static_cast<VehiculeCamera*>(camera);
-	const PxVec3 cameraPosition = vehiculeCamera->GetRigidDynamic()->getGlobalPose().p;
-	const PxBounds3 boundsCamera = vehiculeCamera->GetRigidDynamic()->getWorldBounds(); // On récupère la bounding box de l'actor
 
 	PxVec3 closestPointVehicule(
 		PxClamp(vehiculePosition.x, bounds.minimum.x, bounds.maximum.x),
@@ -91,14 +87,24 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 		PxClamp(vehiculePosition.z, bounds.minimum.z, bounds.maximum.z)
 	);
 
-	PxVec3 closestPointCamera(
-		PxClamp(cameraPosition.x, bounds.minimum.x, bounds.maximum.x),
-		PxClamp(cameraPosition.y, bounds.minimum.y, bounds.maximum.y),
-		PxClamp(cameraPosition.z, bounds.minimum.z, bounds.maximum.z)
-	);
+	const float distanceSquaredVehicule = (vehiculePosition - closestPointVehicule).magnitudeSquared();
+	float distanceSquaredCamera = 0.0f;
 
-	const float distanceSquaredVehicule	= (vehiculePosition - closestPointVehicule).magnitudeSquared();
-	const float distanceSquaredCamera	= (cameraPosition   - closestPointCamera).magnitudeSquared();
+	if (!isHighCam)
+	{
+		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
+		VehiculeCamera* vehiculeCamera = static_cast<VehiculeCamera*>(camera);
+		const PxVec3 cameraPosition = vehiculeCamera->GetRigidDynamic()->getGlobalPose().p;
+		const PxBounds3 boundsCamera = vehiculeCamera->GetRigidDynamic()->getWorldBounds(); // On récupère la bounding box de l'actor
+
+		PxVec3 closestPointCamera(
+			PxClamp(cameraPosition.x, bounds.minimum.x, bounds.maximum.x),
+			PxClamp(cameraPosition.y, bounds.minimum.y, bounds.maximum.y),
+			PxClamp(cameraPosition.z, bounds.minimum.z, bounds.maximum.z)
+		);
+
+		distanceSquaredCamera = (cameraPosition - closestPointCamera).magnitudeSquared();
+	}
 
 	if (distanceSquaredVehicule <= (5.0f) * (5.0f) || 
 		distanceSquaredCamera	<= (1.0f) * (1.0f)) { 
