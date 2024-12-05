@@ -202,15 +202,17 @@ namespace PM3D
 		CreateDepthStencil(widthWindow, heightWindow);
 
 		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
-		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
+		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = {};//CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
 		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
 		depthStencilDesc.DepthEnable = TRUE;
 		depthStencilDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
 		depthStencilDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
+		depthStencilDesc.StencilEnable = FALSE;
 
 		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
-		depthStencilDesc.DepthEnable = FALSE;
-		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilStateDisabled), 0);
+		D3D11_DEPTH_STENCIL_DESC depthNoWriteDesc = depthStencilDesc;
+		depthNoWriteDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO; // Bloquer l'écriture dans le Z-buffer
+		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthNoWriteDesc, &pDepthStencilStateDisabled), 0);
 	}
 
 	void DispositifD3D11::UpdateSize(int width, int height) {

@@ -64,7 +64,29 @@ bool ParticleSystem::Frame(float frameTime, ID3D11DeviceContext* deviceContext)
     m_posSpawn = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x,
         VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y,
         VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z);
+    m_posSpawn.x += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().x;
+    m_posSpawn.y += -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().y;
+    m_posSpawn.z += -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().z;
+    auto speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
+    if (speed < 1 || VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed<=0) {
+        m_particlesPerFrame = 0;
+    }
+    else if (speed < 15) {
+        m_particlesPerFrame = 10;
+    }
+    else if (speed < 30) {
+        m_particlesPerFrame = 15;
+    }
+    else {
+        m_particlesPerFrame = 20;
+    }
 
+    m_particleDeviationX = -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().x * 1.5 +
+                           -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().x / 3;
+    m_particleDeviationY = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().y * 1.5 +
+                           VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().y / 3;
+    m_particleDeviationZ = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().z * 1.5 +
+                           VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().z / 3;
     // Release old particles.
     KillParticles();
 
@@ -350,7 +372,6 @@ void ParticleSystem::EmitParticles(float frameTime)
     }
     mesh->ClearSprites();
     for (int k = 0; k < m_currentParticleCount; k++) {
-        m_particleList[k].frameCount++;
         if(m_particleList[k].active)
             mesh->AjouterPanneau(m_Texture, XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
     }
@@ -377,7 +398,10 @@ void ParticleSystem::KillParticles()
     // Kill all the particles that have gone below a certain height range.
     for (i = 0; i < MAX_PARTICLES; i++)
     {
-        if ((m_particleList[i].active == true) && (m_particleList[i].frameCount >60))
+        m_particleList[i].frameCount++;
+        if ((m_particleList[i].active == true) && 
+            (m_particleList[i].frameCount >=30 || 
+                XMVectorGetX(XMVector3Length(XMVectorSet(m_particleList[i].positionX, m_particleList[i].positionY, m_particleList[i].positionZ, 1) - XMLoadFloat3(&m_posSpawn))) > 1))
         {
             m_particleList[i].active = false;
             m_currentParticleCount--;

@@ -272,6 +272,7 @@ namespace PM3D
 		const XMMATRIX& viewProj =
 			CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 		pDispositif->ActiverMelangeAlpha();
+		pDispositif->DesactiverDepthBuffer();
 		// Faire le rendu de tous nos sprites
 		for (int i = 0; i < tabSprites.size(); ++i)
 		{
@@ -301,6 +302,7 @@ namespace PM3D
 			}
 		}
 		pDispositif->DesactiverMelangeAlpha();
+		pDispositif->ActiverDepthBuffer();
 	}
 
 	int AfficheurParticule::AjouterPanneau(const std::string& NomTexture,

@@ -15,7 +15,7 @@ void ParticleManager::Update() {
 	}
 }
 void ParticleManager::Render() {
-	if (MoteurWindows::GetInstance().GetGameState() != GAME) return;
+	if (MoteurWindows::GetInstance().GetGameState() != GAME && MoteurWindows::GetInstance().GetGameState() != PAUSE) return;
 	for (auto& system : systems) {
 		system->Render(MoteurWindows::GetInstance().GetDispositif()->GetImmediateContext());
 	}
