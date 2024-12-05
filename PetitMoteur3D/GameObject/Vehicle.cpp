@@ -146,7 +146,7 @@ void Vehicle::stepPhysics(float timestep)
 		PxVec3 forward = rigidDynamic->getGlobalPose().q.getBasisVector2().getNormalized();
 		float speed = rigidDynamic->getLinearVelocity().magnitude();
 		
-		rigidDynamic->addForce(forward * (32000+(55- speed) / 55 *32000), PxForceMode::eIMPULSE, true);
+		rigidDynamic->addForce(forward * (4'000+(40 - speed) / 40 *60'000), PxForceMode::eIMPULSE, true);
 
 		VehicleManager::GetInstance().SetIsTakingBoost(false);
 	}

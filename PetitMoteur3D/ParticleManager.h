@@ -19,5 +19,10 @@ public :
     void Init();
     void Update();
     void Render();
+    ~ParticleManager() {
+        for (auto& syst : systems) {
+            syst->~ParticleSystem();
+        }
+    }
 };
 

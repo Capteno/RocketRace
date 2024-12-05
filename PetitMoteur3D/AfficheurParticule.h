@@ -24,7 +24,7 @@ namespace PM3D
 		void ClearSprites() override{ tabSprites.clear(); }
 		void Hide(int key) override { tabSprites[key].second = false; }
 		void Show(int key) override { tabSprites[key].second = true; }
-		void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize);
+		void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize) override;
 	private:
 		class CSprite
 		{

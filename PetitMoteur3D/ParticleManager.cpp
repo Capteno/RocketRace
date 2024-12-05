@@ -5,7 +5,7 @@
 
 void ParticleManager::Init() {
 	auto particleSystem = new ParticleSystem;
-	particleSystem->Initialize(MoteurWindows::GetInstance().GetDispositif()->GetD3DDevice(), MoteurWindows::GetInstance().GetDispositif()->GetImmediateContext(), "Textures/Fumee.dds", XMFLOAT3(-20.0f, RADIUS_PLANET + 1, 0.0f), 0.5);
+	particleSystem->Initialize(MoteurWindows::GetInstance().GetDispositif()->GetD3DDevice(), MoteurWindows::GetInstance().GetDispositif()->GetImmediateContext(), "Textures/Fumee2.dds", XMFLOAT3(-20.0f, RADIUS_PLANET + 1, 0.0f), 0.5);
 	systems.push_back(particleSystem);
 }
 void ParticleManager::Update() {

@@ -17,68 +17,68 @@ namespace PM3D
 	AfficheurParticule::AfficheurParticule()
 	{
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
-		unsigned long* indices;
+		/*unsigned long* indices;
 		int i;
 		D3D11_BUFFER_DESC vertexBufferDesc, indexBufferDesc;
 		D3D11_SUBRESOURCE_DATA vertexData, indexData;
-		HRESULT result;
+		HRESULT result;*/
 
 
-		m_vertices = 0;
-		m_vertexBuffer = 0;
-		m_indexBuffer = 0;
-		// Set the maximum number of vertices in the vertex array.
-		m_vertexCount = MAX_PARTICLES * 6;
-		// Set the maximum number of indices in the index array.
-		m_indexCount = m_vertexCount;
-		// Create the vertex array for the particles that will be rendered.
-		m_vertices = new VertexType[m_vertexCount];
-		// Create the index array.
-		indices = new unsigned long[m_indexCount];
-		// Initialize vertex array to zeros at first.
-		memset(m_vertices, 0, (sizeof(VertexType) * m_vertexCount));
+		//m_vertices = 0;
+		//m_vertexBuffer = 0;
+		//m_indexBuffer = 0;
+		//// Set the maximum number of vertices in the vertex array.
+		//m_vertexCount = MAX_PARTICLES * 6;
+		//// Set the maximum number of indices in the index array.
+		//m_indexCount = m_vertexCount;
+		//// Create the vertex array for the particles that will be rendered.
+		//m_vertices = new VertexType[m_vertexCount];
+		//// Create the index array.
+		//indices = new unsigned long[m_indexCount];
+		//// Initialize vertex array to zeros at first.
+		//memset(m_vertices, 0, (sizeof(VertexType) * m_vertexCount));
 
-		// Initialize the index array.
-		for (i = 0; i < m_indexCount; i++)
-		{
-			indices[i] = i;
-		}
-		// Set up the description of the dynamic vertex buffer.
-		vertexBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
-		vertexBufferDesc.ByteWidth = sizeof(VertexType) * m_vertexCount;
-		vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-		vertexBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
-		vertexBufferDesc.MiscFlags = 0;
-		vertexBufferDesc.StructureByteStride = 0;
+		//// Initialize the index array.
+		//for (i = 0; i < m_indexCount; i++)
+		//{
+		//	indices[i] = i;
+		//}
+		//// Set up the description of the dynamic vertex buffer.
+		//vertexBufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+		//vertexBufferDesc.ByteWidth = sizeof(VertexType) * m_vertexCount;
+		//vertexBufferDesc.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+		//vertexBufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+		//vertexBufferDesc.MiscFlags = 0;
+		//vertexBufferDesc.StructureByteStride = 0;
 
-		// Give the subresource structure a pointer to the vertex data.
-		vertexData.pSysMem = m_vertices;
-		vertexData.SysMemPitch = 0;
-		vertexData.SysMemSlicePitch = 0;
+		//// Give the subresource structure a pointer to the vertex data.
+		//vertexData.pSysMem = m_vertices;
+		//vertexData.SysMemPitch = 0;
+		//vertexData.SysMemSlicePitch = 0;
 
-		// Now finally create the vertex buffer.
-		//result = device->CreateBuffer(&vertexBufferDesc, &vertexData, &m_vertexBuffer);
-		// Set up the description of the static index buffer.
-		indexBufferDesc.Usage = D3D11_USAGE_DEFAULT;
-		indexBufferDesc.ByteWidth = sizeof(unsigned long) * m_indexCount;
-		indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
-		indexBufferDesc.CPUAccessFlags = 0;
-		indexBufferDesc.MiscFlags = 0;
-		indexBufferDesc.StructureByteStride = 0;
+		//// Now finally create the vertex buffer.
+		////result = device->CreateBuffer(&vertexBufferDesc, &vertexData, &m_vertexBuffer);
+		//// Set up the description of the static index buffer.
+		//indexBufferDesc.Usage = D3D11_USAGE_DEFAULT;
+		//indexBufferDesc.ByteWidth = sizeof(unsigned long) * m_indexCount;
+		//indexBufferDesc.BindFlags = D3D11_BIND_INDEX_BUFFER;
+		//indexBufferDesc.CPUAccessFlags = 0;
+		//indexBufferDesc.MiscFlags = 0;
+		//indexBufferDesc.StructureByteStride = 0;
 
-		//// Give the subresource structure a pointer to the index data.
-		indexData.pSysMem = indices;
-		indexData.SysMemPitch = 0;
-		indexData.SysMemSlicePitch = 0;
+		////// Give the subresource structure a pointer to the index data.
+		//indexData.pSysMem = indices;
+		//indexData.SysMemPitch = 0;
+		//indexData.SysMemSlicePitch = 0;
 
-		//// Create the index buffer.
-		//result = device->CreateBuffer(&indexBufferDesc, &indexData, &m_indexBuffer);
+		////// Create the index buffer.
+		////result = device->CreateBuffer(&indexBufferDesc, &indexData, &m_indexBuffer);
 
-		//// Release just the index array since it is no longer needed.
-		delete[] indices;
-		indices = 0;
-		DXEssayer(pD3DDevice->CreateBuffer(&vertexBufferDesc, &vertexData, &m_vertexBuffer),
-			DXE_CREATIONVERTEXBUFFER);
+		////// Release just the index array since it is no longer needed.
+		//delete[] indices;
+		//indices = 0;
+		//DXEssayer(pD3DDevice->CreateBuffer(&vertexBufferDesc, &vertexData, &m_vertexBuffer),
+		//	DXE_CREATIONVERTEXBUFFER);
 
 
 
@@ -220,22 +220,7 @@ namespace PM3D
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext =
 			pDispositif->GetImmediateContext();
-		// Set vertex buffer stride and offset.
-		stride = sizeof(VertexType);
-		offset = 0;
-
-		// Set the vertex buffer to active in the input assembler so it can be rendered.
-		pImmediateContext->IASetVertexBuffers(0, 1, &m_vertexBuffer, &stride, &offset);
-
-		// Set the index buffer to active in the input assembler so it can be rendered.
-		pImmediateContext->IASetIndexBuffer(m_indexBuffer, DXGI_FORMAT_R32_UINT, 0);
-
-		// Set the type of primitive that should be rendered from this vertex buffer.
-		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-
-		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
-		ShadersParams sp; 
+		ShadersParams sp;
 		//sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim/* * rotation*/ * viewProj);
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr,
 			&sp, 0, 0);
@@ -245,11 +230,7 @@ namespace PM3D
 		variableTexture =
 			pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		pCB->SetConstantBuffer(pConstantBuffer);
-		// Activation de la texture
-		pPasse->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(m_indexCount, 0, 0);
-		//return;
-		
+
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(
 			D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
