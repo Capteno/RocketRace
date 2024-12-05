@@ -95,14 +95,14 @@ void CameraManager::HandleContactsCamera() {
 		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
 		// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //
-		//if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
-		//	dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
-		//	dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 3.35f;	// Repositionnement horizontal
-		//}
-		//else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
-		//	dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
-		//	dest -= VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 0.7f;	// Repositionnement horizontal
-		//}
+		if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
+			dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
+			dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 3.35f;	// Repositionnement horizontal
+		}
+		else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
+			dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
+			dest -= VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 0.7f;	// Repositionnement horizontal
+		}
 
 		const PxVec3 unitDir = (dest - origin).getNormalized();
 		origin += unitDir * (Z_PHYSX_CAMERA + 0.1f);			// Repositionnement du point de départ pour éviter le contact avec la caméra

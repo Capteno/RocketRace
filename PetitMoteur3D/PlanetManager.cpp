@@ -37,7 +37,7 @@ void PlanetManager::InitSphere() {
 		chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
 
 		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet);
-		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 0.2f, RADIUS_PLANET - 0.2f, RADIUS_PLANET - 0.2f));
+		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
 		// Création du StaticMeshObject
 		pSphere = new StaticMeshObject(std::move(pPlanetDX), pPlanetPX);
@@ -57,7 +57,7 @@ void PlanetManager::InitMountains() {
 
 		// Création du mesh
 		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes);
-		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
 		// Création du StaticMeshObject
 		pMountains = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX);

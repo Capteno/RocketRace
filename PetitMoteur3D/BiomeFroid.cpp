@@ -126,7 +126,7 @@ void BiomeFroid::InitHouses() {
 				PxVec3(5.9f, 4.0f, 6.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				0.5f,
-				-2.0f,
+				-0.3f,
 				STypeObject::eHardObject,
 				false,
 				true
@@ -167,7 +167,7 @@ void BiomeFroid::InitTrees() {
 				PxVec3(1.1f, 4.0f, 1.1f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				0.5f,
-				-2.0f,
+				-0.3f,
 				STypeObject::eHardObject,
 				false,
 				true

@@ -26,7 +26,7 @@ void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileN
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }
 
 		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
-		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f));
+		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
 		colliders.push_back(new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ));
 	}
@@ -66,7 +66,7 @@ void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTr
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
 
 		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur); 
-		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
 		colliders.push_back(new StaticMeshObject(std::move(pMesh), pPhysX));
 	}

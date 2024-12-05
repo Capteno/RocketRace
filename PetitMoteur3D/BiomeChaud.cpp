@@ -276,7 +276,7 @@ void BiomeChaud::InitHaybales() {
 				PxVec3(2.0f, 2.0f, 3.85f),
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				0.5f,
-				1.0f,
+				1.5f,
 				STypeObject::eHardObject,
 				true,
 				true
@@ -421,7 +421,7 @@ void BiomeChaud::CreateStore(PxQuat quat) {
 		PxVec3(9.0f, 4.0f, 7.0f),
 		PxQuat(quat.x, quat.y, quat.z, quat.w),
 		0.5f,
-		-2.0f,
+		-0.7f,
 		STypeObject::eHardObject,
 		true,
 		true
@@ -443,7 +443,7 @@ void BiomeChaud::CreateTree(PxQuat quat) {
 		PxVec3(1.1f, 4.0f, 1.1f),
 		PxQuat(quat.x, quat.y, quat.z, quat.w),
 		0.5f,
-		-2.0f,
+		-1.0f,
 		STypeObject::eHardObject,
 		true,
 		true
