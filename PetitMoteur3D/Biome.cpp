@@ -312,8 +312,16 @@ void Biome::Anime(float tempsEcoule) {
 }
 
 void Biome::Draw() {
+
+	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+
 	for (auto& pCollider : colliders) {
-		pCollider.first->GetMesh()->Draw();
+		StaticMeshObject* gameObjet = pCollider.first;
+		std::pair<int, int> turnInfos = pCollider.second;
+
+		if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
+			gameObjet->GetMesh()->Draw();
+		}
 	}
 
 	for (auto& pBackSet : backSets) {
@@ -329,10 +337,16 @@ void Biome::Draw() {
 	}
 }
 
-void Biome::DrawShadowMap(STypeLight::Enum typeLight)
-{
+void Biome::DrawShadowMap(STypeLight::Enum typeLight) {
+
+	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+
 	for (auto& pCollider : colliders) {
-		pCollider.first->GetMesh()->DrawShadowMap(typeLight);
+		StaticMeshObject* gameObjet = pCollider.first;
+		std::pair<int, int> turnInfos = pCollider.second;
+		if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
+			gameObjet->GetMesh()->DrawShadowMap(typeLight);
+		}
 	}
 
 	for (auto& animal : animals) {

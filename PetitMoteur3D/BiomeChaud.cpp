@@ -465,7 +465,7 @@ void BiomeChaud::CreateTree(PxQuat quat) {
 		chargeur,
 		PxVec3(1.1f, 4.0f, 1.1f),
 		PxQuat(quat.x, quat.y, quat.z, quat.w),
-		std::pair<int, int>(1, 1),
+		std::pair<int, int>(1, INT_MAX),
 		0.5f,
 		-1.0f,
 		STypeObject::eHardObject,
