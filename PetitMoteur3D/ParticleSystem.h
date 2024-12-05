@@ -13,6 +13,7 @@ private:
     ParticleType* m_particleList;
     std::string m_Texture;
     float m_particleDeviationX, m_particleDeviationY, m_particleDeviationZ;
+    XMFLOAT3 m_particleDeviation0, m_particleDeviation1;
     float m_particleVelocity, m_particleVelocityVariation;
     float m_particleSize, m_particlesPerSecond;
     int m_currentParticleCount;

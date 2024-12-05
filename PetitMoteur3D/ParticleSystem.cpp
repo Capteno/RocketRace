@@ -3,6 +3,7 @@
 #include "TextureManager.h"
 #include "VehicleManager.h"
 #include "Constantes.h"
+#include <fstream>
 
 using namespace PM3D;
 
@@ -68,17 +69,11 @@ bool ParticleSystem::Frame(float frameTime, ID3D11DeviceContext* deviceContext)
     m_posSpawn.y += -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().y;
     m_posSpawn.z += -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().z;
     auto speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
-    if (speed < 1 || VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed<=0) {
+    if (VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed<=0) {
         m_particlesPerFrame = 0;
     }
-    else if (speed < 15) {
-        m_particlesPerFrame = 10;
-    }
-    else if (speed < 30) {
-        m_particlesPerFrame = 15;
-    }
     else {
-        m_particlesPerFrame = 20;
+        m_particlesPerFrame = min(speed/2+1, 40);
     }
 
     m_particleDeviationX = -VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().x * 1.5 +
@@ -87,6 +82,12 @@ bool ParticleSystem::Frame(float frameTime, ID3D11DeviceContext* deviceContext)
                            VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().y / 3;
     m_particleDeviationZ = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().z * 1.5 +
                            VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().z / 3;
+    m_particleDeviation0 = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().x,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().y, 
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector0().z);
+    m_particleDeviation1 = XMFLOAT3(-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().x,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().y,
+        VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1().z);
     // Release old particles.
     KillParticles();
 
@@ -313,16 +314,23 @@ void ParticleSystem::EmitParticles(float frameTime)
         m_currentParticleCount++;
         n++;
 
+        float deviation0 = ((float)rand() / RAND_MAX -0.5) ;
+        float deviation1 = ((float)rand() / RAND_MAX - 0.5) /3;
+
+        positionX = m_posSpawn.x + deviation0 * m_particleDeviation0.x + deviation1 * m_particleDeviation1.x;
+        positionY = m_posSpawn.y + deviation0 * m_particleDeviation0.y + deviation1 * m_particleDeviation1.y;
+        positionZ = m_posSpawn.z + deviation0 * m_particleDeviation0.z + deviation1 * m_particleDeviation1.z;
+
         // Now generate the randomized particle properties.
-        positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
-        positionY = m_posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
-        positionZ = m_posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
+        //positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
+        //positionY = m_posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
+        //positionZ = m_posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
 
-        velocity = m_particleVelocity + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleVelocityVariation;
+        velocity = m_particleVelocity ;
 
-        red = (((float)rand() - (float)rand()) / RAND_MAX) + 0.5f;
-        green = (((float)rand() - (float)rand()) / RAND_MAX) + 0.5f;
-        blue = (((float)rand() - (float)rand()) / RAND_MAX) + 0.5f;
+        red = 0;
+        green =0;
+        blue = 0;
 
         // Now since the particles need to be rendered from back to front for blending we have to sort the particle array.
         // We will sort using Z depth so we need to find where in the list the particle should be inserted.
