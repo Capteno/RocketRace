@@ -135,7 +135,7 @@ void BiomeFroid::InitHouses() {
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
-				-2.0f,
+				-0.3f,
 				STypeObject::eHardObject,
 				false,
 				true
@@ -177,7 +177,7 @@ void BiomeFroid::InitTrees() {
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
-				-2.0f,
+				-0.3f,
 				STypeObject::eHardObject,
 				false,
 				true

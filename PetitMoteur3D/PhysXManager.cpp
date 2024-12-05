@@ -83,7 +83,7 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	}
 
 	bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL;
-	
+
 	// ==================== Vehicle ====================
 	const PxVec3 vehiculePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 	const PxBounds3 bounds = actor->getWorldBounds(); // On récupère la bounding box de l'actor
@@ -255,7 +255,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 	// Create a static actor with the triangle mesh
 	PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
 	if (pRigidCookedDynamic) {
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // scaling
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
@@ -297,7 +297,7 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	// Create a static actor with the triangle mesh
 	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pRigidCookedStatic) {
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // scaling
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
@@ -425,7 +425,7 @@ PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, 
 	// Create a static actor with the triangle mesh
 	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pRigidCookedStatic) {
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f, RADIUS_PLANET - 1.0f), PxQuat(PxIdentity)); // scaling
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
 		PxConvexMeshGeometry geom(convexMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 

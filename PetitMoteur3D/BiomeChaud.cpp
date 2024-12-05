@@ -286,7 +286,7 @@ void BiomeChaud::InitHaybales() {
 				PxQuat(rotX, rotY, 0.0f, 1.0f),
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
-				1.0f,
+				1.5f,
 				STypeObject::eHardObject,
 				true,
 				true
@@ -444,7 +444,7 @@ void BiomeChaud::CreateStore(PxQuat quat) {
 		PxQuat(quat.x, quat.y, quat.z, quat.w),
 		std::pair<int, int>(1, INT_MAX),
 		0.5f,
-		-2.0f,
+		-0.7f,
 		STypeObject::eHardObject,
 		true,
 		true
@@ -467,7 +467,7 @@ void BiomeChaud::CreateTree(PxQuat quat) {
 		PxQuat(quat.x, quat.y, quat.z, quat.w),
 		std::pair<int, int>(1, 1),
 		0.5f,
-		-2.0f,
+		-1.0f,
 		STypeObject::eHardObject,
 		true,
 		true
