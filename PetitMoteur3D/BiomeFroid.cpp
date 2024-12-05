@@ -13,14 +13,38 @@
 #include "ChargeurOBJManager.h"
 #include "MoteurWindows.h"
 
+#include "Penguin.h"
+
+
+// ==================================================================================================================================================== //
+// ====================================================================== GETTERS ===================================================================== //
+// ==================================================================================================================================================== //
+std::vector <DynamicMeshObject*> BiomeFroid::GetPenguins() {
+	std::vector <DynamicMeshObject*> penguins;
+	for (auto& animal : animals) {
+		if (auto* penguin = dynamic_cast<Penguin*>(animal)) {
+			penguins.push_back(penguin);
+		}
+	}
+	return penguins;
+}
+
+// ==================================================================================================================================================== //
+// ==================================================================== OVERRIDE ====================================================================== //
+// ==================================================================================================================================================== //
+
+
 void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
-	InitBonusMalus();			// Initialisation des bonus et malus récupérables par le joueur
 	InitTriggers();				// Initialisation des triggers
+}
+
+void BiomeFroid::ReplaceAnimals() {
+	ReplacePenguins();
 }
 
 // ==================================================================================================================================================== //
@@ -29,14 +53,9 @@ void BiomeFroid::Init() {
 void BiomeFroid::InitReliefs() {
 	InitMountains();
 	InitExitWall();
-
-	//InitMountainsArches();
-	//InitBridges();
-	//InitJumps();
 }
 
 void BiomeFroid::InitDeathZones() {
-	//InitLava();
 	//InitWaterZones();
 }
 
@@ -53,25 +72,19 @@ void BiomeFroid::InitProps() {
 }
 
 void BiomeFroid::InitAnimals() {
-	//InitCows();
+	InitPenguins();
 }
 
-void BiomeFroid::InitBonusMalus() {
-	InitMalus();
-	InitBonus();
-	//InitMysteries();
-}
-
-void BiomeFroid::InitMalus() {
-
-}
-
-void BiomeFroid::InitBonus() {
-	//InitBoosts();
+void BiomeFroid::InitBoostsMysteries() {
+	EraseAllBoostsMysteries();
+	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	nbMysterieBoxTaken = 0;
 }
 
 void BiomeFroid::InitTriggers() {
 	InitTriggChangementBiome();
+	InitBoostsMysteries();
 }
 
 
@@ -82,8 +95,6 @@ void BiomeFroid::InitTriggers() {
 
 void BiomeFroid::InitMountains() {
 	ChargeurOBJ chargeurMontagne1; 
-	//chargeurMontagne.Chargement(ParametresChargement{ "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\" });
-	//CreateCollidersCookedBlender(chargeurMontagne, "montagnesFroid.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, false);
 
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
 	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
@@ -95,7 +106,6 @@ void BiomeFroid::InitMountains() {
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
 	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
-	// ... //
 }
 
 void BiomeFroid::InitExitWall() {
@@ -109,7 +119,8 @@ void BiomeFroid::InitExitWall() {
 // ==================================================================================================================================================== //
 
 
-
+void BiomeFroid::InitWaterZones() {
+}
 
 // ==================================================================================================================================================== //
 // =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
@@ -191,13 +202,60 @@ void BiomeFroid::InitTrees() {
 // ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
 // ==================================================================================================================================================== //
 
+void BiomeFroid::InitPenguins() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Penguin.txt");
+	if (!file.is_open()) { return; }
 
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreatePenguin(PxQuat(rotX, rotY, rotZ, 1.0f));
+		}
+	}
+	file.close();
+}
 
 // ==================================================================================================================================================== //
 // ========================================================= INITIALISATION DES BONUS / MALUS ========================================================= //
 // ==================================================================================================================================================== //
 
+void BiomeFroid::EraseAllBoostsMysteries() {
+	EraseAllMysteries();
+	EraseAllBoosts();
+}
 
+void BiomeFroid::EraseAllBoosts() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
+				}),
+			visTriggers.end()
+		);
+	}
+}
+
+void BiomeFroid::EraseAllMysteries() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+				}),
+			visTriggers.end()
+		);
+	}
+}
 
 // ==================================================================================================================================================== //
 // ============================================================ INITIALISATION DES TRIGGERS =========================================================== //
@@ -205,11 +263,9 @@ void BiomeFroid::InitTrees() {
 
 void BiomeFroid::InitTriggChangementBiome() {
 	PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerChangingBiome);
+	
 	if (pPhysXtriggChangBiome != nullptr) {
-
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
-
-		std::unique_ptr<Objet3D> pMeshMur = std::make_unique<StormMesh>(X_TRIGGER, Y_TRIGGER, Z_TRIGGER); // INUTILE ?
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
 		invTriggers.push_back(pObjectMur);
 	}
@@ -258,4 +314,60 @@ void BiomeFroid::CreateHouse2(PxQuat quat) {
 		true,
 		true
 	);
+}
+
+// ======================== PENGUIN =========================//
+void BiomeFroid::CreatePenguin(PxQuat quat) {
+
+	const PxVec3 centerToPosPenguin = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionPenguin = centerToPosPenguin * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN); //+ DIFF_RADIUS_PENGUIN
+	const PxQuat rotationPenguin = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosPenguin);
+
+	Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false);
+	animals.push_back(pPenguin);
+}
+
+// ==================================================================================================================================================== //
+// =================================================================== REPLACEMENT ==================================================================== //
+// ==================================================================================================================================================== //
+
+void BiomeFroid::ReplacePenguins() {
+	std::vector<DynamicMeshObject*> penguins = GetPenguins();
+
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Penguin.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	unsigned int indice = 0;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+
+			const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, rotZ, 1.0f));
+			const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
+			const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
+
+			PxTransform transform(positionOBJ, rotation);
+			penguins[indice]->GetRigidDynamic()->setGlobalPose(transform);
+
+			PxRigidDynamic* dynamicActor = penguins[indice]->GetRigidDynamic()->is<PxRigidDynamic>();
+
+			if (dynamicActor) {
+				dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+				dynamicActor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+			}
+		}
+		++indice;
+	}
+	file.close();
+}
+
+void BiomeFroid::ReplaceBonusMalus() {
+	EraseAllBoosts();
+	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+
+	AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	nbMysterieBoxTaken = 0;
 }

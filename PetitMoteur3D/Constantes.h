@@ -142,6 +142,12 @@ constexpr float			FORCE_VACHE			= 80000.0f;						//
 constexpr float			DENSITY_VACHE		= 10.0f;						//
 constexpr float			DIFF_RADIUS_VACHE	= -2.0f;						//
 																			// 
+// ================================= PENGUIN ============================== //  
+																			//
+constexpr float			FORCE_PENGUIN = 80000.0f;							//
+constexpr float			DENSITY_PENGUIN = 10.0f;							//
+constexpr float			DIFF_RADIUS_PENGUIN = -2.0f;						//
+																			// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
@@ -159,7 +165,7 @@ constexpr float			Y_POS_TRIGGER_AB	= 75.0f;						//
 constexpr float			Z_POS_TRIGGER_AB	= -RADIUS_PLANET;				//
 																			//
 constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_BA	= -70.0f;						//
+constexpr float			Y_POS_TRIGGER_BA	= -75.0f;						//
 constexpr float			Z_POS_TRIGGER_BA	= RADIUS_PLANET;				//
 																			//
 const     PxQuat		ROT_TRIGGER			=								//
