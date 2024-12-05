@@ -54,6 +54,7 @@ void BiomeChaud::InitReliefs() {
 	InitMountainsArches();
 	InitBridges();
 	InitJumps();
+	InitExitWall();
 }
 
 void BiomeChaud::InitDeathZones() {
@@ -87,6 +88,7 @@ void BiomeChaud::InitBoostsMysteries() {
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
 	InitBoostsMysteries();
+	InitTriggGoalVache();
 }
 
 // ==================================================================================================================================================== //
@@ -143,6 +145,12 @@ void BiomeChaud::InitJumps() {
 
 	chargeurSaut1.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\" });
 	CreateCollidersCookedBlender(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\", STypeObject::eHardObject, true, true);
+}
+
+void BiomeChaud::InitExitWall() {
+	ChargeurOBJ chargeurExitWall;
+	chargeurExitWall.Chargement(ParametresChargement{ "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\" });
+	CreateCollidersCookedBlender(chargeurExitWall, "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\", STypeObject::eHardObject, true, true);
 }
 
 // ==================================================================================================================================================== //
@@ -366,6 +374,16 @@ void BiomeChaud::InitTriggChangementBiome() {
 	if (pPhysXtriggChangBiome != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
+		invTriggers.push_back(pObjectMur);
+	}
+}
+
+void BiomeChaud::InitTriggGoalVache() {
+	PxRigidStatic* pPhysXtrigg = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_GOAL_VACHE, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerGoalVache);
+
+	if (pPhysXtrigg != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtrigg);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtrigg);
 		invTriggers.push_back(pObjectMur);
 	}
 }

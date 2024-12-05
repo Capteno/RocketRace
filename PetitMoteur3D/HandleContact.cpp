@@ -66,12 +66,6 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
         const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
-        std::ofstream logFile("C:/5A/Infographie/log.txt", std::ios::app);
-        logFile << "TRIGGER detected : "
-            << "filterData0.word0 = " << filterData0.word0 << " | "
-            << "filterData1.word0 = " << filterData1.word0 << "\n";
-        logFile.close();
-
         bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
@@ -84,19 +78,29 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
 
+        bool isVache_TriggGoalVache =   (filterData0.word0 == STypeObject::eVache && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
+                                        (filterData1.word0 == STypeObject::eVache && filterData0.word0 == STypeObject::eTriggerGoalVache);
+
         if (isVehicle_TriggChgBio) {
             PlanetManager::GetInstance().SetIsChangingBiome(true);
         }
+
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
         }
+
         if (isVehicule_MysterieBox) {
             onTriggerMysterieBox(triggerShape);
         }
+
         if (isVehicle_Storm && stormContact) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
             Chronometer::GetInstance().Pause();
+        }
+
+        if (isVache_TriggGoalVache) {
+            AudioManager::GetInstance().PlaySound("Sons\\GOOAL.mp3", { 0, 0, 0 }, -18.0f);
         }
     }
 }

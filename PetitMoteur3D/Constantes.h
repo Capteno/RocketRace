@@ -154,11 +154,11 @@ constexpr float			Y_TRIGGER			= 30.0f;						//
 constexpr float			Z_TRIGGER			= 0.1f;							//
 																			//
 constexpr float			X_POS_TRIGGER_AB	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_AB	= -15.0f;						//
+constexpr float			Y_POS_TRIGGER_AB	= 75.0f;						//
 constexpr float			Z_POS_TRIGGER_AB	= -RADIUS_PLANET;				//
 																			//
 constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_BA	= 15.0f;						//
+constexpr float			Y_POS_TRIGGER_BA	= -70.0f;						//
 constexpr float			Z_POS_TRIGGER_BA	= RADIUS_PLANET;				//
 																			//
 const     PxQuat		ROT_TRIGGER			=								//
@@ -176,6 +176,16 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 								Z_POS_TRIGGER_BA),							//
 								ROT_TRIGGER);								//
 																			//
+constexpr float			X_POS_TRIGGER_GOAL_VACHE = 0.0f;					//
+constexpr float			Y_POS_TRIGGER_GOAL_VACHE = 115.0f;					//
+constexpr float			Z_POS_TRIGGER_GOAL_VACHE = -590.0f;					//
+																			//
+const	  PxTransform	TRANSFORM_TRIGGER_GOAL_VACHE(						//
+						PxVec3(	X_POS_TRIGGER_GOAL_VACHE,					//
+								Y_POS_TRIGGER_GOAL_VACHE,					// 
+								Z_POS_TRIGGER_GOAL_VACHE),					//
+								ROT_TRIGGER);								//
+																			//
 // ================================ MAISON ================================	//
 																			//
 constexpr float		DIFF_RADIUS_HOUSE_1			= -2.0f;					//
@@ -183,7 +193,6 @@ const	  PxVec3	HITBOX_SIZE_HOUSE_1			= PxVec3(9.0f, 4.0f, 7.0f);	//
 																			//
 constexpr float		DIFF_RADIUS_HOUSE_2			= -0.7f;					//
 const	  PxVec3	HITBOX_SIZE_HOUSE_2			= PxVec3(5.9f, 4.0f, 6.0f);	//
-																			//
 																			//
 																			//
 // ============================== PARTICULES ==============================	//

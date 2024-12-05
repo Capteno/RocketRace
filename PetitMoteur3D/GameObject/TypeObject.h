@@ -6,16 +6,20 @@ struct STypeObject
 	{
 		eGravityCenter = 0,
 		ePlanet = 1,
+
 		eVehicule = 2,
 		eCamera = 3,
+
 		eHardObject = 4,
 		eDeadZone = 5,
+		eExitWall = 6,
 
-		eTriggerStorm = 6,
-		eTriggerChangingBiome = 7,
-		eTriggerBoost = 8,
-		eTriggerMysterieBox = 9,
+		eTriggerStorm = 7,
+		eTriggerChangingBiome = 8,
+		eTriggerBoost = 9,
+		eTriggerMysterieBox = 10,
+		eTriggerGoalVache = 11,
 
-		eVache = 10,
+		eVache = 12,
 	};
 };

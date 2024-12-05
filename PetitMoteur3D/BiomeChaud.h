@@ -11,12 +11,14 @@ public:
 
 	void InitTriggers();
 	void InitTriggChangementBiome();
+	void InitTriggGoalVache();
 
 	void InitReliefs();
 	void InitMountains();
 	void InitMountainsArches();
 	void InitBridges();
 	void InitJumps();
+	void InitExitWall();
 
 	void InitDeathZones();
 	void InitLava();

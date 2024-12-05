@@ -75,6 +75,13 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	if (PhysXDisabled) { return false; }
 
+	PxRigidStatic* triggerGoalVache = static_cast<PxRigidStatic*>(actor);
+	if (actor != nullptr) {
+		PxShape* pShape;
+		actor->getShapes(&pShape, 1);
+		if (pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalVache) { return true; }
+	}
+
 	bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL;
 
 	// ==================== Vehicle ====================
@@ -170,23 +177,28 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 
 	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
 	PxRigidStatic* pBoxRigidStatic = PxCreateStatic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial());
 
-	//PxRigidStatic* pBoxRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pBoxRigidStatic) {
 		PxShape* pShape;
 		pBoxRigidStatic->getShapes(&pShape, 1);
+
+		PxShapeFlags flags = pShape->getFlags();
 
 		if (!isTrigger) {
 			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
 			wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 			pShape->setMaterials(&wallMaterial, 1);
+
+			flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
+			flags |= PxShapeFlag::eSIMULATION_SHAPE;
+			flags &= ~PxShapeFlag::eTRIGGER_SHAPE;
 		}
 		else {
-			PxShapeFlags flags = pShape->getFlags();
-			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+			flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
 			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
 			flags |= PxShapeFlag::eTRIGGER_SHAPE;
-			pShape->setFlags(flags);
+
 		}
+		pShape->setFlags(flags);
 
 		PxFilterData boxRigidStaticFilterData;
 		boxRigidStaticFilterData.word0 = typeObject;
