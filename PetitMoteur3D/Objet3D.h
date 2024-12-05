@@ -2,6 +2,7 @@
 #include "stdafx.h" 
 #include "./dispositif/DispositifD3D11.h"
 #include "Sommet.h"
+#include "ParticleType.h"
 #include "d3dx11effect.h"
 
 #include <limits>
@@ -144,5 +145,6 @@ namespace PM3D
 		virtual void ClearSprites() {};
 		virtual void Hide(int key) {}
 		virtual void Show(int key) {}
+		virtual void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize) {}
 	};
 } // namespace PM3D

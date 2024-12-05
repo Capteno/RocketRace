@@ -283,7 +283,7 @@ void ParticleSystem::RenderBuffers(ID3D11DeviceContext* deviceContext)
 
     //// Set the type of primitive that should be rendered from this vertex buffer.
     //deviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-    mesh->UpdateBuffers(m_particleList, m_currentParticleCount, m_particleSize);
+    //mesh->UpdateBuffers(m_particleList, m_currentParticleCount, m_particleSize);
     mesh->Draw();
     return;
 }

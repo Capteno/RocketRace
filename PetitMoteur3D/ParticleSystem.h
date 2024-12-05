@@ -6,7 +6,7 @@
 using namespace PM3D;
 
 
-class ParticleSystem /*: public DirectXMeshObject*/
+class ParticleSystem : public DirectXMeshObject
 {
 private:
 
@@ -20,7 +20,6 @@ private:
     float m_accumulatedTime;
     int m_particlesPerFrame;
     XMFLOAT3 m_posSpawn;
-    std::unique_ptr<AfficheurParticule> mesh;
 
     bool InitializeParticleSystem();
     void ShutdownParticleSystem();
