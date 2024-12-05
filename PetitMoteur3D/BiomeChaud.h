@@ -18,6 +18,7 @@ public:
 	void InitMountainsArches();
 	void InitBridges();
 	void InitJumps();
+	void InitExitWall();
 
 	void InitDeathZones();
 	void InitLava();

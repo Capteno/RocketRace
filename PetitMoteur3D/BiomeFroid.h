@@ -13,6 +13,7 @@ public:
 	void InitTriggChangementBiome();
 
 	void InitReliefs();
+	void InitExitWall();
 	void InitMountains();
 	void InitRocks();
 

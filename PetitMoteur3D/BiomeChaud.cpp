@@ -54,6 +54,7 @@ void BiomeChaud::InitReliefs() {
 	InitMountainsArches();
 	InitBridges();
 	InitJumps();
+	InitExitWall();
 }
 
 void BiomeChaud::InitDeathZones() {
@@ -144,6 +145,12 @@ void BiomeChaud::InitJumps() {
 
 	chargeurSaut1.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\" });
 	CreateCollidersCookedBlender(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\", STypeObject::eHardObject, true, true);
+}
+
+void BiomeChaud::InitExitWall() {
+	ChargeurOBJ chargeurExitWall;
+	chargeurExitWall.Chargement(ParametresChargement{ "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\" });
+	CreateCollidersCookedBlender(chargeurExitWall, "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\", STypeObject::eHardObject, true, true);
 }
 
 // ==================================================================================================================================================== //

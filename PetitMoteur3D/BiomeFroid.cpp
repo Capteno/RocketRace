@@ -5,6 +5,8 @@
 #include <sstream>
 #include <cstdlib>  
 
+#include "Box.h"
+
 #include "PhysXManager.h"
 #include "PlanetManager.h"
 #include "TextureManager.h"
@@ -26,6 +28,8 @@ void BiomeFroid::Init() {
 // ==================================================================================================================================================== //
 void BiomeFroid::InitReliefs() {
 	InitMountains();
+	InitExitWall();
+
 	//InitMountainsArches();
 	//InitBridges();
 	//InitJumps();
@@ -94,7 +98,11 @@ void BiomeFroid::InitMountains() {
 	// ... //
 }
 
-
+void BiomeFroid::InitExitWall() {
+	ChargeurOBJ chargeurExitWall;
+	chargeurExitWall.Chargement(ParametresChargement{ "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\" });
+	CreateCollidersCookedBlender(chargeurExitWall, "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\", STypeObject::eHardObject, true, false);
+}
 
 // ==================================================================================================================================================== //
 // ========================================================= INITIALISATION DES DEATHS ZONES ========================================================== //
