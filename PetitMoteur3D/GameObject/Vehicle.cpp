@@ -98,10 +98,6 @@ bool Vehicle::initVehicle()
 		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
 
 		shape->setGeometry(PxBoxGeometry(0.841f/0.9f, 0.9f, 2.55f/1.3f));
-		//PxTransform localPose = shape->getLocalPose();
-		//localPose.p = PxVec3(0.0f, 0.1f, 0.0f);
-		//shape->setLocalPose(localPose);
-		// 0.841f/0.9f, 0.18f, 2.55f/1.3f
 		// 0.841, 0.655, 2.470 - Dimensions par défaut
 
 		shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
