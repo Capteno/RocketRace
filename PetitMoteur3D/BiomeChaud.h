@@ -11,6 +11,7 @@ public:
 
 	void InitTriggers();
 	void InitTriggChangementBiome();
+	void InitTriggGoalVache();
 
 	void InitReliefs();
 	void InitMountains();

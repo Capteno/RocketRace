@@ -185,6 +185,16 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 								Z_POS_TRIGGER_BA),							//
 								ROT_TRIGGER);								//
 																			//
+constexpr float			X_POS_TRIGGER_GOAL_VACHE = 2.0f;					//
+constexpr float			Y_POS_TRIGGER_GOAL_VACHE = 200.0f;					//
+constexpr float			Z_POS_TRIGGER_GOAL_VACHE = -565.0f;					//
+																			//
+const	  PxTransform	TRANSFORM_TRIGGER_GOAL_VACHE(						//
+						PxVec3(	X_POS_TRIGGER_GOAL_VACHE,					//
+								Y_POS_TRIGGER_GOAL_VACHE,					// 
+								Z_POS_TRIGGER_GOAL_VACHE),					//
+								ROT_TRIGGER);								//
+																			//
 // ================================ MAISON ================================	//
 																			//
 constexpr float		DIFF_RADIUS_HOUSE_1			= -2.0f;					//

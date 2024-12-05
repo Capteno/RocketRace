@@ -117,12 +117,16 @@ void CameraManager::HandleContactsCamera() {
 			const PxVec3 hitNormal = hit.block.normal;
 			const PxVec3 newPositionCamera = hitPosition + hitNormal.getNormalized() * 0.1f;
 
-			// === On vérifie que le hit n'est pas avec le véhicule (Cas où on fait des donuts) === //
+			// === On vérifie que le hit n'est pas avec un objet que l'on ne veut pas gérer === //
 			const PxRigidActor* actor = hit.block.shape->getActor(); 
 			if (actor) {
 				PxShape* pShape;
 				actor->getShapes(&pShape, 1);
-				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerStorm) { return; }
+				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule		|| 
+					pShape->getSimulationFilterData().word0 == STypeObject::eTriggerStorm	||
+					pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalVache	) { 
+					return; 
+				}
 			}
 
 			// === On mets à jour la position de la caméra updated === //

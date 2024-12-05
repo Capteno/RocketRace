@@ -15,7 +15,8 @@ struct STypeObject
 		eTriggerChangingBiome = 7,
 		eTriggerBoost = 8,
 		eTriggerMysterieBox = 9,
+		eTriggerGoalVache = 10,
 
-		eVache = 10,
+		eVache = 11,
 	};
 };

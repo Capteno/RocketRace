@@ -87,6 +87,7 @@ void BiomeChaud::InitBoostsMysteries() {
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
 	InitBoostsMysteries();
+	InitTriggGoalVache();
 }
 
 // ==================================================================================================================================================== //
@@ -366,6 +367,16 @@ void BiomeChaud::InitTriggChangementBiome() {
 	if (pPhysXtriggChangBiome != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
+		invTriggers.push_back(pObjectMur);
+	}
+}
+
+void BiomeChaud::InitTriggGoalVache() {
+	PxRigidStatic* pPhysXtrigg = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_GOAL_VACHE, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerGoalVache);
+
+	if (pPhysXtrigg != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtrigg);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtrigg);
 		invTriggers.push_back(pObjectMur);
 	}
 }

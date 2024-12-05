@@ -75,6 +75,13 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	if (PhysXDisabled) { return false; }
 
+	PxRigidStatic* triggerGoalVache = static_cast<PxRigidStatic*>(actor);
+	if (actor != nullptr) {
+		PxShape* pShape;
+		actor->getShapes(&pShape, 1);
+		if (pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalVache) { return true; }
+	}
+
 	bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL;
 	
 	// ==================== Vehicle ====================
@@ -182,7 +189,7 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 
 		}
 		else {
 			PxShapeFlags flags = pShape->getFlags();
-			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+			flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
 			flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
 			flags |= PxShapeFlag::eTRIGGER_SHAPE;
 			pShape->setFlags(flags);
