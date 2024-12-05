@@ -6,6 +6,7 @@
 #include "MoteurWindows.h" 
 #include "resource.h" 
 #include "util.h" 
+#include "PlanetManager.h"
 
 namespace PM3D
 {
@@ -160,7 +161,13 @@ namespace PM3D
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
 		variableTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
-		variableTexture->SetResource(pTextureD3D);
+
+		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) {
+			variableTexture->SetResource(pTextureD3DSun);
+		}
+		else {
+			variableTexture->SetResource(pTextureD3DMoon);
+		}
 
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
@@ -209,8 +216,9 @@ namespace PM3D
 		CreateSamplerState();
 	}
 
-	void Skybox::SetTexture(Texture* pTexture)
+	void Skybox::SetTexture(Texture* pTexture, Texture* pTexture2)
 	{
-		pTextureD3D = pTexture->GetD3DTexture();
+		pTextureD3DSun = pTexture->GetD3DTexture();
+		pTextureD3DMoon = pTexture2->GetD3DTexture();
 	}
 }

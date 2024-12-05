@@ -13,7 +13,8 @@ namespace PM3D
 	private:
 		void InitEffet();
 
-		ID3D11ShaderResourceView* pTextureD3D = nullptr;
+		ID3D11ShaderResourceView* pTextureD3DSun = nullptr;
+		ID3D11ShaderResourceView* pTextureD3DMoon = nullptr;
 
 		Sommet* sommets;
 		uint16_t* index_bloc;
@@ -31,6 +32,6 @@ namespace PM3D
 
 		void Draw();
 
-		void SetTexture(Texture* pTexture);
+		void SetTexture(Texture* pTexture, Texture* pTexture2);
 	};
 }
