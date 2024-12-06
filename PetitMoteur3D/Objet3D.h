@@ -4,6 +4,7 @@
 #include "Sommet.h"
 #include "ParticleType.h"
 #include "d3dx11effect.h"
+#include "LightParams.h"
 
 #include <limits>
 #include <vector>
@@ -59,21 +60,11 @@ namespace PM3D
 		struct ShadersParams // toujours un multiple de 16 pour les constantes
 		{
 			XMMATRIX	matWorldViewProj;		// la matrice totale
-			XMMATRIX	matSunWorldViewProj;	// la matrice totale
-			XMMATRIX	matMoonWorldViewProj;	// la matrice totale
 			XMMATRIX	matWorld;				// matrice de transformation dans le monde
 			
 			XMVECTOR	vCamera;				// la position de la caméra
 
-			XMVECTOR	vLumiere;				// la position de la source d’éclairage (Point)
-			XMVECTOR	vAEcl;					// la valeur ambiante de l’éclairage
-			XMVECTOR	vDEcl;					// la valeur diffuse de l’éclairage
-			XMVECTOR	vSEcl;					// la valeur spéculaire de l’éclairage
-
-			XMVECTOR	vLumiere2;				// la position de la source d’éclairage (Point)
-			XMVECTOR	vAEcl2;					// la valeur ambiante de l’éclairage
-			XMVECTOR	vDEcl2;					// la valeur diffuse de l’éclairage
-			XMVECTOR	vSEcl2;					// la valeur spéculaire de l’éclairage
+			LightParams lights[2];				// les paramètres des lumières
 
 			XMVECTOR	vAMat;					// la valeur ambiante du matériau
 			XMVECTOR	vDMat;					// la valeur diffuse du matériau

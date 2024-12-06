@@ -161,20 +161,10 @@ namespace PM3D
 
 		sp.matWorld					= XMMatrixTranspose(matWorld);
 		sp.matWorldViewProj			= XMMatrixTranspose(matWorld * viewProj);
-		sp.matSunWorldViewProj		= XMMatrixTranspose(matWorld * lightSunViewProj);
-		sp.matMoonWorldViewProj		= XMMatrixTranspose(matWorld * lightMoonViewProj);
 
 		sp.vCamera					= CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 
-		sp.vLumiere					= INIT_POS_SUNLIGHT;
-		sp.vAEcl					= INIT_SUN_AMBIENT;
-		sp.vDEcl					= INIT_SUN_DIFFUSE;
-		sp.vSEcl					= INIT_SUN_SPECULAR;
-
-		sp.vLumiere2				= INIT_POS_MOONLIGHT;
-		sp.vAEcl2					= INIT_MOON_AMBIENT;
-		sp.vDEcl2					= INIT_MOON_DIFFUSE;
-		sp.vSEcl2					= INIT_MOON_SPECULAR;
+		LightManager::GetInstance().GetLightParams(sp.lights, matWorld);
 
 		sp.vAMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDMat					= XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);

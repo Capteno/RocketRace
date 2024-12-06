@@ -158,20 +158,10 @@ namespace PM3D
 
 		sp.matWorld					= XMMatrixTranspose(matWorld);
 		sp.matWorldViewProj			= XMMatrixTranspose(matWorld * viewProj);
-		sp.matSunWorldViewProj		= XMMatrixTranspose(matWorld * lightSunViewProj);
-		sp.matMoonWorldViewProj		= XMMatrixTranspose(matWorld * lightMoonViewProj);
 
 		sp.vCamera = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 
-		sp.vLumiere					= INIT_POS_SUNLIGHT;
-		sp.vAEcl					= INIT_SUN_AMBIENT;
-		sp.vDEcl					= INIT_SUN_DIFFUSE;
-		sp.vSEcl					= INIT_SUN_SPECULAR;
-
-		sp.vLumiere2				= INIT_POS_MOONLIGHT;
-		sp.vAEcl2					= INIT_MOON_AMBIENT;
-		sp.vDEcl2					= INIT_MOON_DIFFUSE;
-		sp.vSEcl2					= INIT_MOON_SPECULAR;
+		LightManager::GetInstance().GetLightParams(sp.lights, matWorld);
 
 		sp.vAMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
@@ -187,13 +177,9 @@ namespace PM3D
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
 
-		ID3DX11EffectShaderResourceVariable* variableTextureSMSun;
-		variableTextureSMSun = pEffet->GetVariableByName("ShadowMapSun")->AsShaderResource();
-		variableTextureSMSun->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV(STypeLight::SUN));
-
-		ID3DX11EffectShaderResourceVariable* variableTextureSMMoon;
-		variableTextureSMMoon = pEffet->GetVariableByName("ShadowMapMoon")->AsShaderResource();
-		variableTextureSMMoon->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapSRV(STypeLight::MOON));
+		ID3DX11EffectShaderResourceVariable* variableTextureSM;
+		variableTextureSM = pEffet->GetVariableByName("ShadowMaps")->AsShaderResource();
+		variableTextureSM->SetResource(MoteurWindows::GetInstance().GetDispositif()->GetShadowMapsSRV());
 
 		if (sp.bTex == 1) {
 			// Activation de la texture 
@@ -213,14 +199,13 @@ namespace PM3D
 
 		pImmediateContext->DrawIndexed(36, 0, 0);
 
-		variableTextureSMMoon->SetResource(nullptr);
-		variableTextureSMSun->SetResource(nullptr);
+		variableTextureSM->SetResource(nullptr);
 		pPasse->Apply(0, pImmediateContext);
 	}
 
 	void Box::DrawShadowMap(STypeLight::Enum typeLight)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight) && 
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight) || 
 			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
 			return;
 		}
