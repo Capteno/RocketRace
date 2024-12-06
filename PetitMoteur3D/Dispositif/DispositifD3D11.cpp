@@ -432,6 +432,8 @@ namespace PM3D
 			return pShadowMapDSVMoon;
 		case STypeLight::SPOT:
 			return pShadowMapDSVSpot;
+		default:
+			return nullptr;
 		}
 	}
 

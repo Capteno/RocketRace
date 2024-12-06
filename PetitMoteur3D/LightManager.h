@@ -72,6 +72,8 @@ public:
 			return moon.GetMatViewProj();
 		case STypeLight::SPOT:
 			return spot.GetMatViewProj();
+		default:
+			return XMMatrixIdentity();
 		}
 	}
 

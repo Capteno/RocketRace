@@ -34,6 +34,8 @@ bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum
 	case STypeLight::SPOT:
 		Planes = spot.GetPlanes();
 		break;
+	default:
+		break;
 	}
 
 	if (boundingBox == nullptr) {
