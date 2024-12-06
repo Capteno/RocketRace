@@ -10,6 +10,10 @@ void AudioManager::Init() {
     LoadBank("Sons\\Bank\\Desktop\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
 
+    LoadEvent("event:/Vehicles/Car Engine");
+    LoadEvent("event:/Biomes/OST Biome Froid");
+    LoadEvent("event:/Biomes/OST Biome Chaud");
+
 	OnTitleScreen();
 }
 
