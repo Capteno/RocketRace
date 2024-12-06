@@ -2,14 +2,38 @@
 #include "Light.h"
 #include "CameraManager.h"
 
-void Light::Init(XMVECTOR dir)
+void Light::Init(XMVECTOR dir, XMVECTOR position, XMVECTOR ambient, XMVECTOR diffuse, XMVECTOR specular)
 {
 	dirLight = dir;
+
+	lightParams.Position = position;
+	lightParams.Ambient = ambient;
+	lightParams.Diffuse = diffuse;
+	lightParams.Specular = specular;
 
 	XMVECTOR cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 	XMVECTOR cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
 
 	Update(cameraPos, cameraDir);
+}
+
+void Light::InitSpot()
+{
+	dirLight = XMVectorSet(0.0f, 0.0f, -1.0f, 0.0f);
+	upLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+	posLight = INIT_POS_SPOT;
+
+	lightParams.Position = INIT_POS_SPOT;
+	lightParams.Ambient = INIT_SPOT_AMBIENT;
+	lightParams.Diffuse = INIT_SPOT_DIFFUSE;
+	lightParams.Specular = INIT_SPOT_SPECULAR;
+
+	matProj = XMMatrixPerspectiveFovLH(XM_PI / 2.0f, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
+	matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
+
+	matViewProj = matView * matProj;
+
+	ExtractFrustumPlanes(matViewProj);
 }
 
 void Light::Update(XMVECTOR cameraPos, XMVECTOR cameraDir)
@@ -37,6 +61,11 @@ void Light::Update(XMVECTOR cameraPos, XMVECTOR cameraDir)
 	matViewProj = matView * matProj;
 
 	ExtractFrustumPlanes(matViewProj);
+}
+
+LightParams Light::GetLightParams(XMMATRIX matWorld) {
+	lightParams.matWorldViewProj = XMMatrixTranspose(matWorld * matViewProj);
+	return lightParams;
 }
 
 void Light::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {

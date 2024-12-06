@@ -176,12 +176,9 @@ namespace PM3D
 		DXRelacher(alphaBlendDisable);
 
 		DXRelacher(pShadowMapDSVSun);
-		DXRelacher(pShadowMapSRVSun);
-		DXRelacher(pShadowMapSun);
-
 		DXRelacher(pShadowMapDSVMoon);
-		DXRelacher(pShadowMapSRVMoon);
-		DXRelacher(pShadowMapMoon);
+		DXRelacher(pShadowMapsSRV);
+		DXRelacher(pShadowMaps);
 
 		DXRelacher(pPostFXRTV);
 		DXRelacher(pPostFXSRV);
@@ -275,12 +272,21 @@ namespace PM3D
 
 	void DispositifD3D11::CreateShadowMap(int width, int height)
 	{
+		
+
+		
+
+		
+
+
+
+		// ================== Texture ==================
 		D3D11_TEXTURE2D_DESC shadowMapDesc;
 		ZeroMemory(&shadowMapDesc, sizeof(shadowMapDesc));
 		shadowMapDesc.Width = 2048;
 		shadowMapDesc.Height = 2048;
 		shadowMapDesc.MipLevels = 1;
-		shadowMapDesc.ArraySize = 1;
+		shadowMapDesc.ArraySize = NB_LIGHTS;
 		shadowMapDesc.Format = DXGI_FORMAT_R32_TYPELESS;
 		shadowMapDesc.SampleDesc.Count = 1;
 		shadowMapDesc.SampleDesc.Quality = 0;
@@ -289,50 +295,47 @@ namespace PM3D
 		shadowMapDesc.CPUAccessFlags = 0;
 		shadowMapDesc.MiscFlags = 0;
 
-		D3D11_DEPTH_STENCIL_VIEW_DESC descShadowMapDSView;
-		ZeroMemory(&descShadowMapDSView, sizeof(descShadowMapDSView));
-		descShadowMapDSView.Format = DXGI_FORMAT_D32_FLOAT;
-		descShadowMapDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
-		descShadowMapDSView.Texture2D.MipSlice = 0;
+		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
+			nullptr, &pShadowMaps),
+			DXE_ERREURCREATIONTEXTURE);
 
+		// ================== ShaderResourceView ==================
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
 		ZeroMemory(&srvDesc, sizeof(srvDesc));
 		srvDesc.Format = DXGI_FORMAT_R32_FLOAT;
-		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
-		srvDesc.Texture2D.MipLevels = 1;
-		srvDesc.Texture2D.MostDetailedMip = 0;
+		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2DARRAY;
+		srvDesc.Texture2DArray.MostDetailedMip = 0;
+		srvDesc.Texture2DArray.MipLevels = 1;
+		srvDesc.Texture2DArray.FirstArraySlice = 0;
+		srvDesc.Texture2DArray.ArraySize = NB_LIGHTS;
 
+		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMaps,
+			&srvDesc,
+			&pShadowMapsSRV),
+			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 
-		// ================== Sun ==================
-		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
-			nullptr, &pShadowMapSun),
-			DXE_ERREURCREATIONTEXTURE);
+		// ================== DepthStencilView ==================
+		D3D11_DEPTH_STENCIL_VIEW_DESC descShadowMapDSView;
+		ZeroMemory(&descShadowMapDSView, sizeof(descShadowMapDSView));
+		descShadowMapDSView.Format = DXGI_FORMAT_D32_FLOAT;
+		descShadowMapDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2DARRAY;
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 0; // <---- 0
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMapSun,
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
 			&descShadowMapDSView,
 			&pShadowMapDSVSun),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMapSun,
-			&srvDesc,
-			&pShadowMapSRVSun),
-			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 1; // <---- 1
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
 
-		// ================== Moon ==================
-		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
-			nullptr, &pShadowMapMoon),
-			DXE_ERREURCREATIONTEXTURE);
-
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMapMoon,
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
 			&descShadowMapDSView,
 			&pShadowMapDSVMoon),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMapMoon,
-			&srvDesc,
-			&pShadowMapSRVMoon),
-			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
-
 	}
 
 	void DispositifD3D11::CreatePostFX(int width, int height)
@@ -410,7 +413,7 @@ namespace PM3D
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled, 1);
 	}
 
-	ID3D11Texture2D* DispositifD3D11::GetShadowMap(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapSun : pShadowMapMoon; }
+	ID3D11Texture2D* DispositifD3D11::GetShadowMaps() { return pShadowMaps; }
 	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapDSVSun : pShadowMapDSVMoon; }
-	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapSRV(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapSRVSun : pShadowMapSRVMoon; }
+	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapsSRV() { return pShadowMapsSRV; }
 }

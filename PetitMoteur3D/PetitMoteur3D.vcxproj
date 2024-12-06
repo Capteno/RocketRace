@@ -261,6 +261,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="functions.h" />
     <ClInclude Include="FXAA.h" />
     <ClInclude Include="Light.h" />
+    <ClInclude Include="LightParams.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="MiniMapMesh.h" />
     <ClInclude Include="ParticleManager.h" />

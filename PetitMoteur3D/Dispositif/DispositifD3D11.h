@@ -25,13 +25,10 @@ namespace PM3D
 		ID3D11DepthStencilState* pDepthStencilState;
 		ID3D11DepthStencilState* pDepthStencilStateDisabled;
 
-		ID3D11Texture2D* pShadowMapSun;
+		ID3D11Texture2D* pShadowMaps;
+		ID3D11ShaderResourceView* pShadowMapsSRV;
 		ID3D11DepthStencilView* pShadowMapDSVSun;
-		ID3D11ShaderResourceView* pShadowMapSRVSun;
-
-		ID3D11Texture2D* pShadowMapMoon;
 		ID3D11DepthStencilView* pShadowMapDSVMoon;
-		ID3D11ShaderResourceView* pShadowMapSRVMoon;
 
 		ID3D11Texture2D* pPostFXTexture;
 		ID3D11ShaderResourceView* pPostFXSRV;
@@ -57,9 +54,9 @@ namespace PM3D
 		ID3D11DepthStencilView* GetDepthStencilView() { return pDepthStencilView; }
 		ID3D11DepthStencilState* GetDepthStencilState() { return pDepthStencilState; }
 
-		ID3D11Texture2D* GetShadowMap(STypeLight::Enum typeLight);
+		ID3D11Texture2D* GetShadowMaps();
 		ID3D11DepthStencilView* GetShadowMapDSV(STypeLight::Enum typeLight);
-		ID3D11ShaderResourceView* GetShadowMapSRV(STypeLight::Enum typeLight);
+		ID3D11ShaderResourceView* GetShadowMapsSRV();
 
 		ID3D11Texture2D* GetPostFXTexture() { return pPostFXTexture; }
 		ID3D11ShaderResourceView* GetPostFXSRV() { return pPostFXSRV; }

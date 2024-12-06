@@ -21,7 +21,14 @@ Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
 void ShadowMapPS(VS_Sortie vs)
-{
+{    
+    //float2 fragPos = vs.Pos.xy;
+    
+
+    //float distance = length(fragPos);
+    
+    //clip(distance - 1); // on clip si la distance est supérieure à 1)
+
 }
 technique11 ShadowMap
 {
@@ -29,6 +36,5 @@ technique11 ShadowMap
     {
         SetVertexShader(CompileShader(vs_5_0, ShadowMapVS()));
         SetPixelShader(CompileShader(ps_5_0, ShadowMapPS()));
-        SetGeometryShader(NULL);
     }
 }
