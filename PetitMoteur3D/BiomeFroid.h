@@ -40,6 +40,8 @@ public:
 	void InitPenguins();
 
 	void CreatePenguin(PxQuat quat);
+	void CreatePenguin1(PxQuat quat);
+	void CreatePenguin2(PxQuat quat);
 
 	void CreateHouse(PxQuat quat);
 	void CreateHouse1(PxQuat quat);

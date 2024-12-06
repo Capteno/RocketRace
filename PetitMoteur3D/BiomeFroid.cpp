@@ -401,14 +401,21 @@ void BiomeFroid::CreateHouse2(PxQuat quat) {
 
 // ======================== PENGUIN =========================//
 void BiomeFroid::CreatePenguin(PxQuat quat) {
-
 	const PxVec3 centerToPosPenguin = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionPenguin = centerToPosPenguin * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN); //+ DIFF_RADIUS_PENGUIN
+	const PxVec3 positionPenguin = centerToPosPenguin * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
 	const PxQuat rotationPenguin = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosPenguin);
 
-	Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false);
-	animals.push_back(pPenguin);
+	const int nbRandom = std::rand() % 2;
+	if (nbRandom == 0) { 
+		Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false, false);
+		animals.push_back(pPenguin);
+	}
+	else { 
+		Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false, true);
+		animals.push_back(pPenguin);
+	}
 }
+
 
 // ==================================================================================================================================================== //
 // =================================================================== REPLACEMENT ==================================================================== //

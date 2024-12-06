@@ -14,11 +14,17 @@
 
 #include <cmath>
 
-Penguin::Penguin(PxTransform transform, bool isInBiomeA) {
+Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool withHat) {
 
 	// === Chargement du mesh === //
-	std::unique_ptr<ObjetMesh> pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguin());
-	//std::unique_ptr<Box> pPenguinMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
+	std::unique_ptr<ObjetMesh> pPenguinMesh;
+	if (!withHat) {
+		pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguin());
+	}
+	else {
+		pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguinWithHat());
+	}
+		//std::unique_ptr<Box> pPenguinMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
 	pPenguinMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 	mesh = std::move(pPenguinMesh);
 
