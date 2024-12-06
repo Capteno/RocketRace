@@ -111,9 +111,12 @@ void BiomeFroid::InitMountains() {
 
 void BiomeFroid::InitRocks() {
 	ChargeurOBJ chargeurRoche1;
-
 	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 	CreateCollidersCookedBlender(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+
+	ChargeurOBJ chargeurRoche2;
+	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	CreateCollidersCookedBlender(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 }
 
 void BiomeFroid::InitExitWall() {
@@ -217,7 +220,7 @@ void BiomeFroid::InitBarriers() {
 		if (lineStream >> rotX >> rotY >> rotZ) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdBarriere(),
-				PxVec3(0.75f, 4.0f, 10.0f),
+				PxVec3(0.75f, 1.5f, 4.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
@@ -242,7 +245,7 @@ void BiomeFroid::InitPetitsCones() {
 		if (lineStream >> rotX >> rotY >> rotZ) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPetitCone(),
-				PxVec3(0.75f, 4.0f, 10.0f),
+				PxVec3(0.75f, 0.75f, 0.75f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
@@ -267,7 +270,7 @@ void BiomeFroid::InitGrandsCones() {
 		if (lineStream >> rotX >> rotY >> rotZ) {
 			CreateCollidersPhysXBlenderWithQuat(
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGrandCone(),
-				PxVec3(0.75f, 4.0f, 10.0f),
+				PxVec3(1.0f, 1.0f, 1.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
