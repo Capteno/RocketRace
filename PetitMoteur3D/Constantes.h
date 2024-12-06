@@ -236,7 +236,7 @@ constexpr float		LIGHT_FAR_PLANE			= 750.0f;						//
 constexpr float		LIGHT_HALF_SIZE			= 100.0f;						//
 constexpr float		LIGHT_MAX_ADD_HALF_SIZE	= 200.0f;						//
 																			//
-constexpr float		SPOT_NEAR_PLANE = 0.1f;									//
+constexpr float		SPOT_NEAR_PLANE = 5.0f;									//
 constexpr float		SPOT_FAR_PLANE = 20.0f;									//
 																			//
 constexpr int		NB_LIGHTS = 3;											//
