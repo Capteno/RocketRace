@@ -128,7 +128,9 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeColdCastle = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdCastle->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Chateau.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
 
-    //
+    // ========== PENGUIN BIOME FROID ========= //
+    chargeurBiomeColdPenguin = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdPenguin->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Penguin.obj", ".\\modeles\\BiomeFroid\\Animaux\\" });
 
     chargeursArbres.push_back(GetChargeurBiomeColdSapin());
     chargeursArbres.push_back(GetChargeurBiomeColdArbreSansFeuilles());

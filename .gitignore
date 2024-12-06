@@ -1,15 +1,12 @@
 .vs/
 *imgui.ini
 *imgui*.ini
-*Mesh.bin
-*Cooked.bin
-*Mesh.cache
-*Cooked.cache
 PetitMoteur3D/log.txt
 /PetitMoteur3D/imgui.ini
 /PetitMoteur3D/log.txt
 /PetitMoteur3D/logHouseCold.txt
-*obj_Mesh.cache
+*.obj_Mesh.cache
+*.obj_Cooked.bin
 
 
 PetitMoteur3D/x64/Debug/*
@@ -19,4 +16,3 @@ PetitMoteur3D/x64/Debug/*
 PetitMoteur3D/x64/Release/*
 !PetitMoteur3D/x64/Release/*.dll
 !PetitMoteur3D/x64/Release/*.lib
-

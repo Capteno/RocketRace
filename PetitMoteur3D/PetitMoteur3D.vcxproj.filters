@@ -399,6 +399,9 @@
     <ClCompile Include="ParticleType.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="Penguin.cpp">
+      <Filter>Fichiers sources\Space\Animaux</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -679,6 +682,9 @@
     </ClInclude>
     <ClInclude Include="ParticleType.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="Penguin.h">
+      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
