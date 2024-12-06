@@ -29,6 +29,10 @@ public:
     Implementation* sgpImplementation = nullptr;
 
     void Init();
+    void LoadBanks();
+    void LoadEvents();
+    void SetVolumeEvents();
+
     void Update();
     void Cleanup();
     int ErrorCheck(FMOD_RESULT result);
@@ -48,6 +52,7 @@ public:
     void SetChannel3dPosition(int nChannelId, const Vector3& vPosition);
     void SetChannelVolume(int nChannelId, float fVolumedB);
 	void SetVolumeAllEvents(float fVolumedB);
+    void SetVolumeEvent(const std::string& strEventName, float fVolumedB);
     bool IsPlaying(int nChannelId) const;
     bool IsEventPlaying(const string& strEventName) const;
 
@@ -61,6 +66,7 @@ public:
 	void OnTitleScreen();
     void OnPlay();
     void OnRetry();
+    void PlayLoadedEvent(const string& strEventName);
 
     void EntryBiomeWarm();
     void EntryBiomeCold();

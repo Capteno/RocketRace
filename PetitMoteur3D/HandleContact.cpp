@@ -20,8 +20,8 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
 
         const PxShape* shape0       = pairs[i].shape[0];
         const PxShape* shape1       = pairs[i].shape[1];
-        PxFilterData filterData0    = shape0->getSimulationFilterData();
-        PxFilterData filterData1    = shape1->getSimulationFilterData();
+        const PxFilterData filterData0    = shape0->getSimulationFilterData();
+        const PxFilterData filterData1    = shape1->getSimulationFilterData();
 
         bool isVehicle_Vache        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
@@ -31,7 +31,7 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
         if (isVehicle_Penguin) {
             onContactModifyPenguin(shape0, shape1);
         }
-        if (isVehicle_Vache) {
+        else if (isVehicle_Vache) {
             onContactModifyCow(shape0, shape1);
         }
     }
@@ -50,12 +50,12 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
             PxActor* actor1 = shape1->getActor();
 
             if (actor1) {
-                Vache* vache = static_cast<Vache*>(actor1->userData);
+                vache = static_cast<Vache*>(actor1->userData);
                 if (vache) { vache->SetIsHit(true); }
             }
         }
     }
-    AudioManager::GetInstance().PlaySound("Sons\\MP3\\Vache.mp3", { 0, 0, 0 }, -18.0f);
+    AudioManager::GetInstance().PlayLoadedEvent("event:/Effects/Cow");
 }
 
 void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape* shape1) {
@@ -64,19 +64,19 @@ void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape*
     if (actor0) {
         Penguin* penguin = static_cast<Penguin*>(actor0->userData);
 
-        if (penguin) {    // Si l'actor 0 est le pingouin
+        if (penguin) {      // Si l'actor 0 est le pingouin
             penguin->SetIsHit(true);
         }
-        else {          // Si l'actor 1 est le pingouin
+        else {              // Si l'actor 1 est le pingouin
             PxActor* actor1 = shape1->getActor();
 
             if (actor1) {
-                Penguin* penguin = static_cast<Penguin*>(actor1->userData);
+                penguin = static_cast<Penguin*>(actor1->userData);
                 if (penguin) { penguin->SetIsHit(true); }
             }
         }
     }
-    AudioManager::GetInstance().PlaySound("Sons\\MP3\\Penguin.mp3", { 0, 0, 0 }, -10.0f);
+    AudioManager::GetInstance().PlayLoadedEvent("event:/Effects/Penguin");
 }
 
 // ==================================================================================================================================================== //
@@ -128,7 +128,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVache_TriggGoalVache) {
-            AudioManager::GetInstance().PlaySound("Sons\\MP3\\GOOAL.mp3", { 0, 0, 0 }, -18.0f);
+            AudioManager::GetInstance().PlayEvent("event:/Effects/GOAL");
         }
     }
 }

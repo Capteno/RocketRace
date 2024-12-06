@@ -86,7 +86,7 @@
 		</property>
 		<relationship name="sounds">
 			<destination>{6d1a7671-ed05-429d-9fa1-6e4a0e11a895}</destination>
-			<destination>{6d371a96-94a1-448b-aa19-8f380438fc45}</destination>
+			<destination>{f865c967-cdbc-4b0e-9b13-86a570df7934}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{3f6dce4b-0c9b-46c5-a889-75cf7f07aed9}">
@@ -106,7 +106,7 @@
 			<destination>{711e074f-6810-48e5-a05f-4f69884db713}</destination>
 		</relationship>
 	</object>
-	<object class="SingleSound" id="{6d371a96-94a1-448b-aa19-8f380438fc45}">
+	<object class="SingleSound" id="{f865c967-cdbc-4b0e-9b13-86a570df7934}">
 		<relationship name="audioFile">
 			<destination>{7e215d10-2e39-4706-b5fd-155a0e024bb5}</destination>
 		</relationship>
