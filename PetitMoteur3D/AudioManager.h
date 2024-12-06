@@ -47,6 +47,7 @@ public:
     void StopAllChannels();
     void SetChannel3dPosition(int nChannelId, const Vector3& vPosition);
     void SetChannelVolume(int nChannelId, float fVolumedB);
+	void SetVolumeAllEvents(float fVolumedB);
     bool IsPlaying(int nChannelId) const;
     bool IsEventPlaying(const string& strEventName) const;
 

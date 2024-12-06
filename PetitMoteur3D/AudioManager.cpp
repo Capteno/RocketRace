@@ -11,6 +11,10 @@ void AudioManager::Init() {
     LoadBank("Sons\\Bank\\Desktop\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
 
+    LoadEvent("event:/Vehicles/Car Engine");
+    LoadEvent("event:/Biomes/OST Biome Froid");
+    LoadEvent("event:/Biomes/OST Biome Chaud");
+
 	OnTitleScreen();
 }
 
@@ -111,6 +115,14 @@ void AudioManager::SetChannelVolume(int nChannelId, float fVolumedB)
     AudioManager::ErrorCheck(tFoundIt->second->setVolume(dbToVolume(fVolumedB)));
 }
 
+void AudioManager::SetVolumeAllEvents(float fVolumedB)
+{
+	for (auto& it : sgpImplementation->mEvents)
+	{
+		AudioManager::ErrorCheck(it.second->setVolume(dbToVolume(fVolumedB)));
+	}
+}
+
 void AudioManager::LoadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
     auto tFoundIt = sgpImplementation->mBanks.find(strBankName);
     if (tFoundIt != sgpImplementation->mBanks.end())
@@ -147,7 +159,6 @@ void AudioManager::PlayEvent(const string& strEventName) {
             return;
     }
     tFoundit->second->start();
-
 }
 
 void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
