@@ -346,7 +346,7 @@ void BiomeFroid::ReplacePenguins() {
 		if (lineStream >> rotX >> rotY >> rotZ) {
 
 			const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, rotZ, 1.0f));
-			const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET);
+			const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
 			const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 			PxTransform transform(positionOBJ, rotation);

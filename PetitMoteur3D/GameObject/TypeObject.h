@@ -21,5 +21,6 @@ struct STypeObject
 		eTriggerGoalVache = 11,
 
 		eVache = 12,
+		ePenguin = 13,
 	};
 };

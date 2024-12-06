@@ -8,6 +8,7 @@
 #include "PostFXManager.h"
 
 #include "Vache.h"
+#include "Penguin.h"
 #include "MoteurWindows.h"
 
 // ==================================================================================================================================================== //
@@ -24,7 +25,12 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
 
         bool isVehicle_Vache        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
+        bool isVehicle_Penguin      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
 
+        if (isVehicle_Penguin) {
+            onContactModifyPenguin(shape0, shape1);
+        }
         if (isVehicle_Vache) {
             onContactModifyCow(shape0, shape1);
         }
@@ -50,6 +56,27 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
         }
     }
     AudioManager::GetInstance().PlaySound("Sons\\MP3\\Vache.mp3", { 0, 0, 0 }, -18.0f);
+}
+
+void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape* shape1) {
+    PxActor* actor0 = shape0->getActor();
+
+    if (actor0) {
+        Penguin* penguin = static_cast<Penguin*>(actor0->userData);
+
+        if (penguin) {    // Si l'actor 0 est le pingouin
+            penguin->SetIsHit(true);
+        }
+        else {          // Si l'actor 1 est le pingouin
+            PxActor* actor1 = shape1->getActor();
+
+            if (actor1) {
+                Penguin* penguin = static_cast<Penguin*>(actor1->userData);
+                if (penguin) { penguin->SetIsHit(true); }
+            }
+        }
+    }
+    AudioManager::GetInstance().PlaySound("Sons\\MP3\\Penguin.mp3", { 0, 0, 0 }, -10.0f);
 }
 
 // ==================================================================================================================================================== //
@@ -158,6 +185,8 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
 
         bool isVehicle_Vache     =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
+        bool isVehicle_Penguin   =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
         if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
     }
 }

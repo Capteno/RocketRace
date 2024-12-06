@@ -29,6 +29,9 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_Vache		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
 
+	bool isVehicle_Penguin		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
+
 	bool isCamera_HardObject	=	(filterData0.word0 == STypeObject::eCamera	 && filterData1.word0 == STypeObject::eHardObject) ||
 									(filterData1.word0 == STypeObject::eCamera   && filterData0.word0 == STypeObject::eHardObject); 
 
@@ -47,7 +50,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		pairFlags = PxPairFlag::eDETECT_DISCRETE_CONTACT | PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST | PxPairFlag::eNOTIFY_CONTACT_POINTS | PxPairFlag::eNOTIFY_TOUCH_PERSISTS;
 	}
 
-	if (isVehicle_Vache) {
+	if (isVehicle_Vache || isVehicle_Penguin) {
 		pairFlags |= PxPairFlag::eMODIFY_CONTACTS;
 	}
 

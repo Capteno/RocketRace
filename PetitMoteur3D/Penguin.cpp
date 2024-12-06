@@ -23,7 +23,7 @@ Penguin::Penguin(PxTransform transform, bool isInBiomeA) {
 	mesh = std::move(pPenguinMesh);
 
 	// === Création de la hitbox === //
-	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, STypeObject::eVache);
+	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, STypeObject::ePenguin);
 
 	if (rigidDynamic) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }

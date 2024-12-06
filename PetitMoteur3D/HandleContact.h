@@ -21,6 +21,7 @@ public:
 
 	void onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs); 
 	void onContactModifyCow(const PxShape* shape0, const PxShape* shape1);
+	void onContactModifyPenguin(const PxShape* shape0, const PxShape* shape1);
 
 	void onTrigger(PxTriggerPair* pairs, PxU32 count) override;
 	void onTriggerMysterieBox(PxShape* triggerShape);

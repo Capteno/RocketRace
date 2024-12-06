@@ -12,7 +12,7 @@ private:
 	PxVec3 directionDeplacement = { 1.0f, 0.0f, 0.0f };	// X pour le moment -> Aléatoire plus tard ?
 
 	const float vitesse = 0.01f;
-	const float distanceDeplacement = 5.0f;
+	const float distanceDeplacement = 0.0f;
 
 
 	bool isHit = false;
