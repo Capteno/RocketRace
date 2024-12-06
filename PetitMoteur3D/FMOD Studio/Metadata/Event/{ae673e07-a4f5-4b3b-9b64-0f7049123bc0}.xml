@@ -84,9 +84,6 @@
 		<property name="looping">
 			<value>true</value>
 		</property>
-		<property name="playlistMode">
-			<value>1</value>
-		</property>
 		<relationship name="sounds">
 			<destination>{c257bab2-39b1-4439-8f92-4192aca60dc7}</destination>
 			<destination>{ab6b46d1-b40b-4433-aa17-4c6aea4ead5e}</destination>
