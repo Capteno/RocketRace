@@ -289,6 +289,16 @@ void MoteurWindows::MidRenderShadowMaps() {
 	pDispositif->SetViewPort(2048, 2048);
 }
 
+void MoteurWindows::MidRenderShadowMaps2() {
+
+	ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
+	ID3D11DepthStencilView* pShadowMapDSV = pDispositif->GetShadowMapDSV(STypeLight::SPOT);
+
+	pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
+	pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
+	pDispositif->SetViewPort(2048, 2048);
+}
+
 void MoteurWindows::EndRenderShadowMaps() {
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 }

@@ -6,6 +6,7 @@ struct STypeLight
 {
 	enum Enum {
 		SUN,
-		MOON
+		MOON,
+		SPOT
 	};
 };

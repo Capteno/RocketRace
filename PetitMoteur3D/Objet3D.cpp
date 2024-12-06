@@ -29,6 +29,7 @@ namespace PM3D
 		pEffetSM = ShaderManager::GetInstance().GetShader("ShadowMap")->GetEffet();
 		pTechniqueSM = pEffetSM->GetTechniqueByIndex(0);
 		pPasseSM = pTechniqueSM->GetPassByIndex(0);
+		pPasseSMSpot = pTechniqueSM->GetPassByIndex(1);
 
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;

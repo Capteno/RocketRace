@@ -2,6 +2,7 @@
 #include "stdafx.h" 
 #include "./dispositif/DispositifD3D11.h"
 #include "Sommet.h"
+#include "Constantes.h"
 #include "ParticleType.h"
 #include "d3dx11effect.h"
 #include "LightParams.h"
@@ -56,6 +57,7 @@ namespace PM3D
 		ID3DX11Effect* pEffetSM = nullptr;
 		ID3DX11EffectTechnique* pTechniqueSM = nullptr;
 		ID3DX11EffectPass* pPasseSM = nullptr;
+		ID3DX11EffectPass* pPasseSMSpot = nullptr;
 
 		struct ShadersParams // toujours un multiple de 16 pour les constantes
 		{
@@ -64,7 +66,7 @@ namespace PM3D
 			
 			XMVECTOR	vCamera;				// la position de la caméra
 
-			LightParams lights[2];				// les paramètres des lumières
+			LightParams lights[NB_LIGHTS];				// les paramètres des lumières
 
 			XMVECTOR	vAMat;					// la valeur ambiante du matériau
 			XMVECTOR	vDMat;					// la valeur diffuse du matériau

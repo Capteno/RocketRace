@@ -86,6 +86,7 @@ protected:
 
 	virtual void BeginRenderShadowMaps() = 0;
 	virtual void MidRenderShadowMaps() = 0;
+	virtual void MidRenderShadowMaps2() = 0;
 	virtual void EndRenderShadowMaps() = 0;
 
 	virtual void BeginRenderMiniMap() = 0;
@@ -221,6 +222,8 @@ private:
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
 		MidRenderShadowMaps();
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
+		MidRenderShadowMaps2();
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT); // On dessine la scène
 		EndRenderShadowMaps();
 
 		// ===== Post FX =====

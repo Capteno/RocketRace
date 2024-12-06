@@ -210,6 +210,8 @@ namespace PM3D
 			return;
 		}
 
+		bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 
@@ -243,7 +245,10 @@ namespace PM3D
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
 		// **** Rendu de l’objet 
-		pPasseSM->Apply(0, pImmediateContext);
+		if (isSpot)
+			pPasseSMSpot->Apply(0, pImmediateContext);
+		else
+			pPasseSM->Apply(0, pImmediateContext);
 		
 		pImmediateContext->DrawIndexed(36, 0, 0);
 	}

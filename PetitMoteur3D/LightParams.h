@@ -8,4 +8,6 @@ struct LightParams
 	XMVECTOR Ambient;					// Composante ambiante
 	XMVECTOR Diffuse;					// Composante diffuse
 	XMVECTOR Specular;					// Composante spéculaire
+	bool isSpot = false;				// Est-ce une lumière spot ?
+	XMFLOAT3 remplissage;				// Pour l'alignement
 };

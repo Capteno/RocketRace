@@ -22,8 +22,19 @@ void LightManager::Update() {
 
 
 bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight) {
-	std::vector<XMFLOAT4> Planes = (typeLight == STypeLight::SUN) ? sun.GetPlanes() : moon.GetPlanes();
-
+	std::vector<XMFLOAT4> Planes;
+	switch (typeLight)
+	{
+	case STypeLight::SUN:
+		Planes = sun.GetPlanes();
+		break;
+	case STypeLight::MOON:
+		Planes = moon.GetPlanes();
+		break;
+	case STypeLight::SPOT:
+		Planes = spot.GetPlanes();
+		break;
+	}
 
 	if (boundingBox == nullptr) {
 		return true;

@@ -54,6 +54,7 @@ namespace PM3D
 
 		virtual void BeginRenderShadowMaps() override;
 		virtual void MidRenderShadowMaps() override;
+		virtual void MidRenderShadowMaps2() override;
 		virtual void EndRenderShadowMaps() override;
 
 		virtual void BeginRenderMiniMap() override;

@@ -42,14 +42,38 @@ public:
 	void SetSeeShadowMap(bool see) { seeShadowMap = see; }
 	bool GetSeeShadowMap() { return seeShadowMap; }
 
-	LightParams GetLightParams(STypeLight::Enum lType, XMMATRIX matWorld) { return lType == STypeLight::SUN ? sun.GetLightParams(matWorld) : moon.GetLightParams(matWorld); }
-
 	void GetLightParams(LightParams* lightParams, XMMATRIX matWorld) {
 		lightParams[0] = sun.GetLightParams(matWorld);
 		lightParams[1] = moon.GetLightParams(matWorld);
+		lightParams[2] = spot.GetLightParams(matWorld);
 	}
 
-	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { return lType == STypeLight::SUN ? sun.GetMatViewProj() : moon.GetMatViewProj(); }
+	LightParams GetLightParams(STypeLight::Enum lType) {
+		XMMATRIX matWorld = XMMatrixIdentity();
+		switch (lType)
+		{
+		case STypeLight::SUN:
+			return sun.GetLightParams(matWorld);
+		case STypeLight::MOON:
+			return moon.GetLightParams(matWorld);
+		case STypeLight::SPOT:
+			return spot.GetLightParams(matWorld);
+		default:
+			return LightParams();
+		}
+	}
+
+	XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) { 
+		switch (lType)
+		{
+		case STypeLight::SUN:
+			return sun.GetMatViewProj();
+		case STypeLight::MOON:
+			return moon.GetMatViewProj();
+		case STypeLight::SPOT:
+			return spot.GetMatViewProj();
+		}
+	}
 
 	bool IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight);
 };

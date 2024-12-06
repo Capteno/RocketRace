@@ -336,6 +336,15 @@ namespace PM3D
 			&descShadowMapDSView,
 			&pShadowMapDSVMoon),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 2; // <---- 2
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
+
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
+			&descShadowMapDSView,
+			&pShadowMapDSVSpot),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 	}
 
 	void DispositifD3D11::CreatePostFX(int width, int height)
@@ -414,6 +423,17 @@ namespace PM3D
 	}
 
 	ID3D11Texture2D* DispositifD3D11::GetShadowMaps() { return pShadowMaps; }
-	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV(STypeLight::Enum typeLight) { return typeLight == STypeLight::SUN ? pShadowMapDSVSun : pShadowMapDSVMoon; }
+	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV(STypeLight::Enum typeLight) { 
+		switch (typeLight)
+		{
+		case STypeLight::SUN:
+			return pShadowMapDSVSun;
+		case STypeLight::MOON:
+			return pShadowMapDSVMoon;
+		case STypeLight::SPOT:
+			return pShadowMapDSVSpot;
+		}
+	}
+
 	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapsSRV() { return pShadowMapsSRV; }
 }

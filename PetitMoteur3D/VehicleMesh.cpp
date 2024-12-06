@@ -148,6 +148,8 @@ namespace PM3D
 			return;
 		}
 
+		bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		// Choisir la topologie des primitives
@@ -201,7 +203,10 @@ namespace PM3D
 				sp.matLightWorldViewProj = XMMatrixTranspose(matWorldTemp * lightViewProj);
 
 				// IMPORTANT pour ajuster les param.
-				pPasseSM->Apply(0, pImmediateContext);
+				if (isSpot)
+					pPasseSMSpot->Apply(0, pImmediateContext);
+				else
+					pPasseSM->Apply(0, pImmediateContext);
 
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffetSM->GetConstantBufferByName("param");

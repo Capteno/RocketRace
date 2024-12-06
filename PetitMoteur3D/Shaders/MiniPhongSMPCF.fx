@@ -5,9 +5,11 @@ struct LightParams
     float4 Ambient;                     // Composante ambiante
     float4 Diffuse;                     // Composante diffuse
     float4 Specular;                    // Composante spéculaire
+    bool   isSpot;                      // Booléen pour la présence d’un spot
+    float3 remplissage;                 // Ne sert à rien, garanti le multiple de 16
 };
 
-static const int NB_LIGHTS = 2;
+static const int NB_LIGHTS = 3;
 
 cbuffer param
 {
@@ -16,7 +18,7 @@ cbuffer param
     
     float4      vCamera;                // la position de la caméra
     
-    LightParams lights[NB_LIGHTS]; // la position de la source d’éclairage (Point)
+    LightParams lights[NB_LIGHTS];      // la position de la source d’éclairage (Point)
     
     float4      vAMat;                  // la valeur ambiante du matériau
     float4      vDMat;                  // la valeur diffuse du matériau
@@ -24,17 +26,17 @@ cbuffer param
     
     float       puissance;              // la puissance de spécularité
     int         bTex;                   // Booléen pour la présence de texture
-    float4      remplissage;            // Ne sert à rien, garanti le multiple de 16
+    float3      remplissage;            // Ne sert à rien, garanti le multiple de 16
 }
 
 struct VS_Sortie
 {
     float4 Pos : SV_Position;
-    float4 PosLight[2] : TEXCOORD0;
-    float3 Norm : TEXCOORD2;
-    float3 vDirLum[2] : TEXCOORD3;
-    float3 vDirCam : TEXCOORD5;
-    float2 coordTex : TEXCOORD6;
+    float4 PosLight[NB_LIGHTS] : TEXCOORD0;
+    float3 Norm : TEXCOORD3;
+    float3 vDirLum[NB_LIGHTS] : TEXCOORD4;
+    float3 vDirCam : TEXCOORD7;
+    float2 coordTex : TEXCOORD8;
 };
 
 SamplerComparisonState cmpSampler
@@ -64,7 +66,7 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
     sortie.vDirCam = vCamera.xyz - PosWorld;
     sortie.coordTex = coordTex;
     
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < NB_LIGHTS; i++)
     {
         sortie.PosLight[i] = mul(Pos, lights[i].matWorldViewProj);
         sortie.vDirLum[i] = lights[i].Position.xyz - PosWorld;
@@ -78,7 +80,7 @@ SamplerState SampleState; // l’état de sampling
 
 Texture2DArray ShadowMaps;
 
-float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 vSEcl, int bTex, float3 couleurTexture, float4 PosLight, int nSM)
+float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 vSEcl, int bTex, float3 couleurTexture, float4 PosLight, bool isSpot, int nSM)
 {
     float3 couleurAmbient;
     float3 couleurLight;
@@ -107,11 +109,23 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
     
     if ((PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f /*|| PosLight.z < 0.0f || PosLight.z > 1.0f*/)) //Fonctionne car lumière verticale
     {
-        return couleurAmbient + couleurLight;
+        if (isSpot)
+        {
+            return couleurAmbient;
+        }
+        else 
+        {
+            return couleurAmbient + couleurLight;
+        }
     }
     
     PosLight.x = PosLight.x * 0.5f + 0.5f;
     PosLight.y = -PosLight.y * 0.5f + 0.5f;
+    
+    if (ShadowMaps.Sample(SampleState, float3(PosLight.xy, nSM)).r == 1.0f)
+    {
+        return couleurAmbient;
+    }
       
     float orientation = (1.0 - dot(N, L));
     
@@ -151,11 +165,9 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
     float3 couleurFinale = float3(0.0f, 0.0f, 0.0f);
     
-    
-    
     for (int i = 0; i < NB_LIGHTS; i++)
     {
-        couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], i);
+        couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], lights[i].isSpot, i);
     }
     
     return float4(couleurFinale, 1.0f);

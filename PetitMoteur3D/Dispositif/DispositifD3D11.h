@@ -29,6 +29,7 @@ namespace PM3D
 		ID3D11ShaderResourceView* pShadowMapsSRV;
 		ID3D11DepthStencilView* pShadowMapDSVSun;
 		ID3D11DepthStencilView* pShadowMapDSVMoon;
+		ID3D11DepthStencilView* pShadowMapDSVSpot;
 
 		ID3D11Texture2D* pPostFXTexture;
 		ID3D11ShaderResourceView* pPostFXSRV;

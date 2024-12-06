@@ -221,6 +221,8 @@ namespace PM3D
 			return;
 		}
 
+		bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		// Choisir la topologie des primitives
@@ -254,7 +256,10 @@ namespace PM3D
 			if (indexDrawAmount)
 			{
 				// IMPORTANT pour ajuster les param.
-				pPasseSM->Apply(0, pImmediateContext);
+				if (isSpot)
+					pPasseSMSpot->Apply(0, pImmediateContext);
+				else
+					pPasseSM->Apply(0, pImmediateContext);
 				
 				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); // si c'est pas dans le frustrum, on draw pas
 			}

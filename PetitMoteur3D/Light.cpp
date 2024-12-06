@@ -19,7 +19,7 @@ void Light::Init(XMVECTOR dir, XMVECTOR position, XMVECTOR ambient, XMVECTOR dif
 
 void Light::InitSpot()
 {
-	dirLight = XMVectorSet(0.0f, 0.0f, -1.0f, 0.0f);
+	dirLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
 	upLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 	posLight = INIT_POS_SPOT;
 
@@ -27,6 +27,7 @@ void Light::InitSpot()
 	lightParams.Ambient = INIT_SPOT_AMBIENT;
 	lightParams.Diffuse = INIT_SPOT_DIFFUSE;
 	lightParams.Specular = INIT_SPOT_SPECULAR;
+	lightParams.isSpot = true;
 
 	matProj = XMMatrixPerspectiveFovLH(XM_PI / 2.0f, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
 	matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);

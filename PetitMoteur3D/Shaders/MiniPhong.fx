@@ -1,29 +1,32 @@
+struct LightParams
+{
+    float4x4 matWorldViewProj; // les matrices totales des sources d’éclairage
+    float4 Position; // Position de la lumière
+    float4 Ambient; // Composante ambiante
+    float4 Diffuse; // Composante diffuse
+    float4 Specular; // Composante spéculaire
+    bool isSpot; // Booléen pour la présence d’un spot
+    float3 remplissage; // Ne sert à rien, garanti le multiple de 16
+};
+
+static const int NB_LIGHTS = 3;
+
 cbuffer param
 {
-    float4x4    matWorldViewProj;       // la matrice totale
-    float4x4    matSunWorldViewProj;    // la matrice totale
-    float4x4    matMoonWorldViewProj;   // la matrice totale
-    float4x4    matWorld;               // matrice de transformation dans le monde
-
-    float4      vCamera;                // la position de la caméra
+    float4x4 matWorldViewProj; // la matrice totale
+    float4x4 matWorld; // matrice de transformation dans le monde
     
-    float4      vLumiere;               // la position de la source d’éclairage (Point)
-    float4      vAEcl;                  // la valeur ambiante de l’éclairage
-    float4      vDEcl;                  // la valeur diffuse de l’éclairage
-    float4      vSEcl;                  // la valeur spéculaire de l’éclairage
+    float4 vCamera; // la position de la caméra
     
-    float4      vLumiere2;              // la position de la source d’éclairage (Point)
-    float4      vAEcl2;                 // la valeur ambiante de l’éclairage
-    float4      vDEcl2;                 // la valeur diffuse de l’éclairage
-    float4      vSEcl2;                 // la valeur spéculaire de l’éclairage
-            
-    float4      vAMat;                  // la valeur ambiante du matériau
-    float4      vDMat;                  // la valeur diffuse du matériau
-    float4      vSMat;                  // la valeur spéculaire du matériau
+    LightParams lights[NB_LIGHTS]; // la position de la source d’éclairage (Point)
     
-    float       puissance;              // la puissance de spécularité
-    int         bTex;                   // Booléen pour la présence de texture
-    float4      remplissage;            // Ne sert à rien, garanti le multiple de 16
+    float4 vAMat; // la valeur ambiante du matériau
+    float4 vDMat; // la valeur diffuse du matériau
+    float4 vSMat; // la valeur spéculaire du matériau
+    
+    float puissance; // la puissance de spécularité
+    int bTex; // Booléen pour la présence de texture
+    float3 remplissage; // Ne sert à rien, garanti le multiple de 16
 }
 
 struct VS_Sortie
@@ -43,8 +46,8 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
     sortie.Pos = mul(Pos, matWorldViewProj);
     sortie.Norm = mul(float4(Normale, 0.0f), matWorld).xyz;
     float3 PosWorld = mul(Pos, matWorld).xyz;
-    sortie.vDirLum = vLumiere.xyz - PosWorld;
-    sortie.vDirLum2 = vLumiere2.xyz - PosWorld;
+    sortie.vDirLum = lights[0].Position.xyz - PosWorld;
+    sortie.vDirLum2 = lights[1].Position.xyz - PosWorld;
     sortie.vDirCam = vCamera.xyz - PosWorld;
     
     sortie.coordTex = coordTex;
@@ -83,15 +86,15 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
         float3 couleurTexture = textureEntree.Sample(SampleState, vs.coordTex).rgb;
         
         // I = A + D * N.L + (R.V)n
-        couleur =   couleurTexture * (vAEcl.rgb + vAEcl2.rgb) / 2.0f +
-                    couleurTexture * vDEcl.rgb * diff + vSEcl.rgb * vSMat.rgb * S +
-                    couleurTexture * vDEcl2.rgb * diff2 + vSEcl2.rgb * vSMat.rgb * S2;
+        couleur = couleurTexture * (lights[0].Ambient.rgb + lights[1].Ambient.rgb) / 2.0f +
+                    couleurTexture * lights[0].Diffuse.rgb * diff + lights[0].Specular.rgb * vSMat.rgb * S +
+                    couleurTexture * lights[1].Diffuse.rgb * diff2 + lights[1].Specular.rgb * vSMat.rgb * S2;
     }
     else
     {
-        couleur =   (vAEcl.rgb + vAEcl2.rgb) / 2.0f * vAMat.rgb +
-                    vDEcl.rgb * vDMat.rgb * diff + vSEcl.rgb * vSMat.rgb * S +
-                    vDEcl2.rgb * vDMat.rgb * diff2 + vSEcl2.rgb * vSMat.rgb * S2;
+        couleur = (lights[0].Ambient.rgb + lights[1].Ambient.rgb) / 2.0f * vAMat.rgb +
+                    lights[0].Diffuse.rgb * vDMat.rgb * diff + lights[0].Specular.rgb * vSMat.rgb * S +
+                    lights[1].Diffuse.rgb * vDMat.rgb * diff2 + lights[1].Specular.rgb * vSMat.rgb * S2;
     }
 
     return float4(couleur, 1.0f);
