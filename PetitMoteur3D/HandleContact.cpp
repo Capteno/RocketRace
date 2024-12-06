@@ -49,7 +49,7 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
             }
         }
     }
-    AudioManager::GetInstance().PlaySound("Sons\\Vache.mp3", { 0, 0, 0 }, -18.0f);
+    AudioManager::GetInstance().PlaySound("Sons\\MP3\\Vache.mp3", { 0, 0, 0 }, -18.0f);
 }
 
 // ==================================================================================================================================================== //
@@ -101,7 +101,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVache_TriggGoalVache) {
-            AudioManager::GetInstance().PlaySound("Sons\\GOOAL.mp3", { 0, 0, 0 }, -18.0f);
+            AudioManager::GetInstance().PlaySound("Sons\\MP3\\GOOAL.mp3", { 0, 0, 0 }, -18.0f);
         }
     }
 }

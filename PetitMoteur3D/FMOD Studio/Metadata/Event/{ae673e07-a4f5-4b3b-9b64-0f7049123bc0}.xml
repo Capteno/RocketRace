@@ -8,7 +8,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{f4e7aecc-7b4a-4b1f-a535-3c249174a83c}</destination>
+			<destination>{7ab90cca-ee04-43eb-a13b-7ad6a86401d3}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{607e5fb3-3275-4a00-8a1d-4ff542b94c24}</destination>
@@ -29,7 +29,7 @@
 			<destination>{f982784a-4043-470b-8b20-20d573d577ef}</destination>
 		</relationship>
 		<relationship name="banks">
-			<destination>{9cb6f205-ebbf-4bd3-9b04-9bb15b464725}</destination>
+			<destination>{267fae71-485f-4917-b306-8dd25efbef69}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixer" id="{607e5fb3-3275-4a00-8a1d-4ff542b94c24}">
