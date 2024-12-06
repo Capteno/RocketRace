@@ -220,7 +220,8 @@ namespace PM3D
 
 	void Box::DrawShadowMap(STypeLight::Enum typeLight)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight)) {
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight) && 
+			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
 			return;
 		}
 
