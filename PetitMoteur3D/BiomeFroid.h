@@ -27,6 +27,9 @@ public:
 
 	void InitProps();
 	void InitTrees();
+	void InitBarriers();
+	void InitPetitsCones();
+	void InitGrandsCones();
 
 	void InitBoostsMysteries();
 	void EraseAllBoosts();

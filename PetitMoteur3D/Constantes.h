@@ -145,7 +145,7 @@ constexpr float			DIFF_RADIUS_VACHE	= -2.0f;						//
 // ================================= PENGUIN ============================== //  
 																			//
 constexpr float			FORCE_PENGUIN = 80000.0f;							//
-constexpr float			DENSITY_PENGUIN = 10.0f;							//
+constexpr float			DENSITY_PENGUIN = 80.0f;							//
 constexpr float			DIFF_RADIUS_PENGUIN = -2.0f;						//
 																			// 
 // ================================ TUNNEL ================================	// 

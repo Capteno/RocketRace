@@ -52,6 +52,7 @@ void BiomeFroid::ReplaceAnimals() {
 // ==================================================================================================================================================== //
 void BiomeFroid::InitReliefs() {
 	InitMountains();
+	InitRocks();
 	InitExitWall();
 }
 
@@ -66,9 +67,9 @@ void BiomeFroid::InitBuildings() {
 
 void BiomeFroid::InitProps() {
 	InitTrees();
-	//InitBarriers();
-	//InitHaybales();
-	//InitMountainsFlags();
+	InitBarriers();
+	InitPetitsCones();
+	InitGrandsCones();
 }
 
 void BiomeFroid::InitAnimals() {
@@ -106,6 +107,13 @@ void BiomeFroid::InitMountains() {
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
 	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+}
+
+void BiomeFroid::InitRocks() {
+	ChargeurOBJ chargeurRoche1;
+
+	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	CreateCollidersCookedBlender(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 }
 
 void BiomeFroid::InitExitWall() {
@@ -192,6 +200,81 @@ void BiomeFroid::InitTrees() {
 				STypeObject::eHardObject,
 				false,
 				true
+			);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitBarriers() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Barriere.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdBarriere(),
+				PxVec3(0.75f, 4.0f, 10.0f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
+				0.5f,
+				+0.0f,
+				STypeObject::eHardObject,
+				true,
+				false
+			);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitPetitsCones() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_PetitCone.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPetitCone(),
+				PxVec3(0.75f, 4.0f, 10.0f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
+				0.5f,
+				+0.0f,
+				STypeObject::eHardObject,
+				true,
+				false
+			);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitGrandsCones() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_GrandCone.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGrandCone(),
+				PxVec3(0.75f, 4.0f, 10.0f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
+				0.5f,
+				+0.0f,
+				STypeObject::eHardObject,
+				true,
+				false
 			);
 		}
 	}
