@@ -49,6 +49,7 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
             }
         }
     }
+    AudioManager::GetInstance().PlaySound("Sons\\Vache.mp3", { 0, 0, 0 }, -18.0f);
 }
 
 // ==================================================================================================================================================== //

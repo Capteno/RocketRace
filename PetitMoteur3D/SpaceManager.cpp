@@ -83,9 +83,6 @@ void SpaceManager::Update() {
 	MoveStorm();
 }
 
-void SpaceManager::UpdateActorsPhysX() {
-	PlanetManager::GetInstance().UpdateActorsPhysX();
-}
 
 void SpaceManager::MoveStorm() {
 

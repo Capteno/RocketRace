@@ -72,34 +72,42 @@ void PlanetManager::SimulateGravity() {
 	pCurrentBiome->SimulateGravity();
 }
 
-void PlanetManager::UpdateCurrentBiome() {
-	Biome* temp = pCurrentBiome;
-	pCurrentBiome = pOtherBiome;
-	pOtherBiome = temp;
-}
-
-void PlanetManager::UpdateActorsPhysX() {
+void PlanetManager::Update() {
 	if (isChangingBiome) {
 		UpdateCurrentBiome();								// On inverse les pointeurs du biome courant / autre
 
-		pOtherBiome->RemoveAllActorsFromPhysXScene();		// On enlève tous les acteurs du biome que l'on vient de quitter
-		pCurrentBiome->AddDynamicsActorsToPhysXScene();		// On ajoute tous les acteurs dynamiques au biome courant
-		pCurrentBiome->AddStaticActorsToPhysXScene();		// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+		UpdatePhysXActors();								// Mis à jour de tous les actors PhysX
 
-		if (pCurrentBiome->GetAnimals().size() > 0) 
-			pCurrentBiome->ReplaceAnimals();				// On replace les animals qu'on a envoyé dans l'espace intergalactique (pauvre vache)
-
-		pCurrentBiome->ReplaceBonusMalus();					// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
+		UpdateSounds();										// Mis à jour des sons/OST du nouveau biome
 
 		SetIsChangingBiome(false);
 	}
 	else {
 		pCurrentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome que l'on vient de quitter & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
 	}
+	pCurrentBiome->Update();
 }
 
-void PlanetManager::Update() {
-	pCurrentBiome->Update();
+void PlanetManager::UpdateCurrentBiome() {
+	Biome* temp = pCurrentBiome;
+	pCurrentBiome = pOtherBiome;
+	pOtherBiome = temp;
+}
+
+void PlanetManager::UpdatePhysXActors() {
+	pOtherBiome->RemoveAllActorsFromPhysXScene();			// On enlève tous les acteurs du biome que l'on vient de quitter
+	pCurrentBiome->AddDynamicsActorsToPhysXScene();			// On ajoute tous les acteurs dynamiques au biome courant
+	pCurrentBiome->AddStaticActorsToPhysXScene();			// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+
+	if (pCurrentBiome->GetAnimals().size() > 0)
+		pCurrentBiome->ReplaceAnimals();					// On replace les animals qu'on a envoyé dans l'espace intergalactique (pauvre vache)
+
+	pCurrentBiome->ReplaceBonusMalus();						// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
+}
+
+void PlanetManager::UpdateSounds() {
+	if (pCurrentBiome == pBiomeWarm) { AudioManager::GetInstance().EntryBiomeWarm(); }
+	else { AudioManager::GetInstance().EntryBiomeCold(); }
 }
 
 void PlanetManager::Anime(float tempsEcoule) {

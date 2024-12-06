@@ -52,9 +52,10 @@ public:
 
 	void SimulateGravity();
 
+    void Update();
     void UpdateCurrentBiome();
-    void UpdateActorsPhysX();
-	void Update();
+    void UpdatePhysXActors();
+    void UpdateSounds();
 
     void Anime(float tempsEcoule);
 

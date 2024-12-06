@@ -39,8 +39,6 @@ public:
 
     void Update();
 
-    void UpdateActorsPhysX();
-
     void MoveStorm();
 
 	void Anime(float tempsEcoule);

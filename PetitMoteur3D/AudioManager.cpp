@@ -5,9 +5,10 @@
 void AudioManager::Init() {
     sgpImplementation = new Implementation;
 
-    LoadBank("Sons\\Master.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
-    LoadBank("Sons\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
-    LoadBank("Sons\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Biomes.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Master.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Master.strings.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Vehicles.bank", FMOD_STUDIO_LOAD_BANK_NORMAL);
 
 	OnTitleScreen();
 }
@@ -257,12 +258,22 @@ void AudioManager::OnTitleScreen()
 
 void AudioManager::OnPlay()
 {
-    /*StopAllChannels();
-    PlayEvent("event:/Vehicles/Music");
-    PlayEvent("event:/Vehicles/Car Engine");*/
+    StopAllChannels();
+    PlayEvent("event:/Biomes/OST Biome Chaud");
+    PlayEvent("event:/Vehicles/Car Engine");
 }
 
 void AudioManager::OnRetry()
 {
-    /*PlayEvent("event:/Vehicles/Music");*/
+    EntryBiomeWarm();
+}
+
+void AudioManager::EntryBiomeWarm() {
+    StopEvent("event:/Biomes/OST Biome Froid");
+    PlayEvent("event:/Biomes/OST Biome Chaud");
+}
+
+void AudioManager::EntryBiomeCold() {
+    StopEvent("event:/Biomes/OST Biome Chaud");
+    PlayEvent("event:/Biomes/OST Biome Froid");
 }

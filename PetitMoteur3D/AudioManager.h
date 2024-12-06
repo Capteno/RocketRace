@@ -60,4 +60,7 @@ public:
 	void OnTitleScreen();
     void OnPlay();
     void OnRetry();
+
+    void EntryBiomeWarm();
+    void EntryBiomeCold();
 };
