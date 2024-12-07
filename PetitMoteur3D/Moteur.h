@@ -233,6 +233,12 @@ private:
 		MidRenderShadowMaps(STypeLight::SPOT3);
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
 
+		MidRenderShadowMaps(STypeLight::HEADLIGHT_G);
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
+
+		MidRenderShadowMaps(STypeLight::HEADLIGHT_D);
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
+
 		EndRenderShadowMaps();
 
 		// ===== Post FX =====

@@ -222,12 +222,10 @@ constexpr XMVECTOR	INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
 constexpr XMVECTOR	INIT_MOON_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 constexpr XMVECTOR	INIT_MOON_DIFFUSE	{ 0.4f, 0.4f, 1.0f, 1.0f };			//
 constexpr XMVECTOR	INIT_MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
-																			//
-constexpr XMVECTOR	INIT_POS_SPOT{ 0.0f, 0.0f, -610.0f, 1.0f };				//
 																			//		
-constexpr XMVECTOR	INIT_SPOT_AMBIENT{ 0.0f, 0.0f, 0.0f, 1.0f };			//
-constexpr XMVECTOR	INIT_SPOT_DIFFUSE{ 0.1f, 0.1f, 0.1f, 1.0f };			//
-constexpr XMVECTOR	INIT_SPOT_SPECULAR{ 0.0f, 0.0f, 0.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_HEADLIGHT_AMBIENT{ 0.0f, 0.0f, 0.0f, 1.0f };		//
+constexpr XMVECTOR	INIT_HEADLIGHT_DIFFUSE{ 1.0f, 1.0f, 0.0f, 1.0f };		//
+constexpr XMVECTOR	INIT_HEADLIGHT_SPECULAR{ 0.0f, 0.0f, 0.0f, 1.0f };		//
 																			//
 constexpr float		LIGHT_FRUSTUM_HEIGHT	= 750.0f;						//
 constexpr float		LIGHT_NEAR_PLANE		= 0.1f;							//
@@ -240,6 +238,10 @@ constexpr float		SPOT_NEAR_PLANE = 1.0f;									//
 constexpr float		SPOT_FAR_PLANE = 20.0f;									//
 constexpr float		SPOT_FOV = XM_PI / 2.5f;								//
 																			//
-constexpr int		NB_LIGHTS = 5;											//
+constexpr float		HEADLIGHT_NEAR_PLANE = 0.008f;							// Pour eclairer derriere le sol
+constexpr float		HEADLIGHT_FAR_PLANE = 200.0f;							//
+constexpr float		HEADLIGHT_FOV = XM_PI / 6.0f;							//
+																			//
+constexpr int		NB_LIGHTS = 7;											//
 																			// 
 // ========================================================================	// 

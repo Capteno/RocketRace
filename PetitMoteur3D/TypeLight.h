@@ -9,6 +9,8 @@ struct STypeLight
 		MOON,
 		SPOT1,
 		SPOT2,
-		SPOT3
+		SPOT3,
+		HEADLIGHT_G,
+		HEADLIGHT_D
 	};
 };

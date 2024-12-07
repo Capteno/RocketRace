@@ -21,6 +21,8 @@ void LightManager::Update() {
 	spot1.Update();
 	spot2.Update();
 	spot3.Update();
+	headlightG.Update();
+	headlightD.Update();
 }
 
 
@@ -42,6 +44,12 @@ bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum
 		break;
 	case STypeLight::SPOT3:
 		Planes = spot3.GetPlanes();
+		break;
+	case STypeLight::HEADLIGHT_G:
+		Planes = headlightG.GetPlanes();
+		break;
+	case STypeLight::HEADLIGHT_D:
+		Planes = headlightD.GetPlanes();
 		break;
 	default:
 		break;

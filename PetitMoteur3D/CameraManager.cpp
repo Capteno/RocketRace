@@ -266,6 +266,10 @@ XMMATRIX CameraManager::GetCurrentMatViewProj()
 		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT2);
 	case SSelectedView::SPOT3_VIEW:
 		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT3);
+	case SSelectedView::HLG_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_G);
+	case SSelectedView::HLD_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_D);
 	case SSelectedView::MINIMAP_VIEW:
 		return UIManager::GetInstance().GetMatViewProj();
 	}
