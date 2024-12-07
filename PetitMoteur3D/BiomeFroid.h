@@ -27,6 +27,9 @@ public:
 
 	void InitProps();
 	void InitTrees();
+	void InitBarriers();
+	void InitPetitsCones();
+	void InitGrandsCones();
 
 	void InitBoostsMysteries();
 	void EraseAllBoosts();
@@ -37,6 +40,8 @@ public:
 	void InitPenguins();
 
 	void CreatePenguin(PxQuat quat);
+	void CreatePenguin1(PxQuat quat);
+	void CreatePenguin2(PxQuat quat);
 
 	void CreateHouse(PxQuat quat);
 	void CreateHouse1(PxQuat quat);

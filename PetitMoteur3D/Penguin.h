@@ -19,7 +19,7 @@ private:
 
 public:
 	Penguin() = default;
-	Penguin(PxTransform tranform, bool isInBiomeA);
+	Penguin(PxTransform tranform, bool isInBiomeA, bool withHat);
 	~Penguin() = default;
 
 	void SetIsHit(bool _bool) { isHit = _bool; }

@@ -7,6 +7,10 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBoost = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBoost->Chargement(PM3D::ParametresChargement{ "bolt.obj", ".\\modeles\\Global\\Utils\\" });
 
+    // =======================================================================================================//
+    // ========================================= BIOME CHAUD =================================================//
+    // =======================================================================================================//
+
     // ========== ARBRE 1 BIOME CHAUD ========== //
     chargeurBiomeWarmArbre1 = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeWarmArbre1->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Arbre1.obj", ".\\modeles\\BiomeChaud\\Arbres\\" });
@@ -42,6 +46,10 @@ void ChargeurOBJManager::InitChargeurs() {
     // ========== STORE BIOME CHAUD ========== //
     chargeurBiomeWarmStore = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeWarmStore->Chargement(PM3D::ParametresChargement{ "BiomeChaud_Store.obj", ".\\modeles\\BiomeChaud\\Buildings\\" });
+
+    // =======================================================================================================//
+    // ========================================= BIOME FROID =================================================//
+    // =======================================================================================================//
 
     // ========== SAPIN BIOME FROID ========== //
     //chargeurBiomeColdSapin = std::make_unique<PM3D::ChargeurOBJ>();
@@ -131,6 +139,22 @@ void ChargeurOBJManager::InitChargeurs() {
     // ========== PENGUIN BIOME FROID ========= //
     chargeurBiomeColdPenguin = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdPenguin->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Penguin.obj", ".\\modeles\\BiomeFroid\\Animaux\\" });
+
+    // ========== PENGUIN WITH HAT BIOME FROID ========= //
+    chargeurBiomeColdPenguinWithHat = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdPenguinWithHat->Chargement(PM3D::ParametresChargement{ "BiomeFroid_PenguinWithHat.obj", ".\\modeles\\BiomeFroid\\Animaux\\" });
+
+    // ========== BARRIERE BIOME FROID ========= //
+    chargeurBiomeColdBarriere = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdBarriere->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Barriere.obj", ".\\modeles\\BiomeFroid\\Travaux\\" });
+
+    // ========== PETIT CONE BIOME FROID ========= //
+    chargeurBiomeColdPetitCone = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdPetitCone->Chargement(PM3D::ParametresChargement{ "BiomeFroid_PetitCone.obj", ".\\modeles\\BiomeFroid\\Travaux\\" });
+
+    // ========== GRAND CONE BIOME FROID ========= //
+    chargeurBiomeColdGrandCone = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdGrandCone->Chargement(PM3D::ParametresChargement{ "BiomeFroid_GrandCone.obj", ".\\modeles\\BiomeFroid\\Travaux\\" });
 
     chargeursArbres.push_back(GetChargeurBiomeColdSapin());
     chargeursArbres.push_back(GetChargeurBiomeColdArbreSansFeuilles());

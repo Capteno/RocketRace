@@ -1,4 +1,4 @@
-# Blender 4.2.3 LTS MTL File: 'bolt.blend'
+# Blender 4.2.3 LTS MTL File: 'masterFroid.blend'
 # www.blender.org
 
 newmtl Material_0
@@ -13,7 +13,7 @@ illum 2
 
 newmtl phong1
 Ns 200.000000
-Ka 0.500000 0.500000 0.500000
+Ka 0.685897 0.685897 0.685897
 Kd 0.685897 0.685897 0.685897
 Ks 1.000000 1.000000 1.000000
 Ke 0.000000 0.000000 0.000000
