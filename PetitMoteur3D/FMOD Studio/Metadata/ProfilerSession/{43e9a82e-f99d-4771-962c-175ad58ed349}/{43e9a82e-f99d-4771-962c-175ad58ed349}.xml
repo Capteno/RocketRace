@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.02.00">
+	<object class="ProfilerSession" id="{43e9a82e-f99d-4771-962c-175ad58ed349}">
+		<property name="name">
+			<value>New Session 2</value>
+		</property>
+		<property name="outputFormat">
+			<value>0</value>
+		</property>
+		<relationship name="folder">
+			<destination>{26fc004a-e651-4c80-ac8f-6688d3221c0a}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a1d23afb-e577-49e7-8a58-f76b1e7e8dd6}</destination>
+		</relationship>
+		<relationship name="masterTrack">
+			<destination>{ecf150e6-88d2-48ff-9c7d-7b8802d476df}</destination>
+		</relationship>
+		<relationship name="automatableProperties">
+			<destination>{8acff39b-6997-4243-a72a-c690753d96a6}</destination>
+		</relationship>
+		<relationship name="markerTracks">
+			<destination>{d05ae864-1e3b-4a61-9ba5-098836231937}</destination>
+		</relationship>
+		<relationship name="timeline">
+			<destination>{1192a79a-992c-4629-b4fe-4720c903a9e4}</destination>
+		</relationship>
+		<relationship name="profilerTracks">
+			<destination>{e44529b5-6c73-4f0b-900d-5f4a8aa24ea6}</destination>
+			<destination>{773c4d7e-8a6a-450b-b2b1-768cfe5fc73f}</destination>
+			<destination>{2a837b9b-680c-47ea-8339-2d23ed85727f}</destination>
+			<destination>{b2c65e61-74c9-4b2b-89ef-c2ab0c1582af}</destination>
+			<destination>{5544d38e-e451-4552-96b3-a66232802ab1}</destination>
+			<destination>{73ab8bdb-2bfc-4d02-a8dd-a6106e351359}</destination>
+			<destination>{e5a5da5e-93d5-4b84-86a6-7655608b2e84}</destination>
+			<destination>{eee98b22-d5d8-4b83-bf9a-c0ab57932903}</destination>
+			<destination>{42a3e3f4-1308-4dce-a9fe-308e587ccd6a}</destination>
+			<destination>{90d0d419-ea2f-479a-a397-eeda467fb630}</destination>
+		</relationship>
+		<relationship name="profilerSystemTrack">
+			<destination>{d88504f6-2199-441d-b2df-1f0645d63d74}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixer" id="{a1d23afb-e577-49e7-8a58-f76b1e7e8dd6}">
+		<relationship name="masterBus">
+			<destination>{af7fae6d-44e5-4cf4-af15-f091d0c5cd73}</destination>
+		</relationship>
+	</object>
+	<object class="MasterTrack" id="{ecf150e6-88d2-48ff-9c7d-7b8802d476df}">
+		<relationship name="mixerGroup">
+			<destination>{af7fae6d-44e5-4cf4-af15-f091d0c5cd73}</destination>
+		</relationship>
+	</object>
+	<object class="EventAutomatableProperties" id="{8acff39b-6997-4243-a72a-c690753d96a6}" />
+	<object class="MarkerTrack" id="{d05ae864-1e3b-4a61-9ba5-098836231937}" />
+	<object class="Timeline" id="{1192a79a-992c-4629-b4fe-4720c903a9e4}">
+		<relationship name="markers">
+			<destination>{b6c2e3b3-80cc-4beb-97cf-a4e0a51740c1}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{e44529b5-6c73-4f0b-900d-5f4a8aa24ea6}">
+		<relationship name="objectBeingTracked">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{773c4d7e-8a6a-450b-b2b1-768cfe5fc73f}">
+		<relationship name="objectBeingTracked">
+			<destination>{ae673e07-a4f5-4b3b-9b64-0f7049123bc0}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{2a837b9b-680c-47ea-8339-2d23ed85727f}">
+		<relationship name="objectBeingTracked">
+			<destination>{506f5e69-8464-4567-8362-6653abeb6b54}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{b2c65e61-74c9-4b2b-89ef-c2ab0c1582af}">
+		<relationship name="objectBeingTracked">
+			<destination>{d16a976d-22f4-4a57-9894-a326e531194d}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{5544d38e-e451-4552-96b3-a66232802ab1}">
+		<relationship name="objectBeingTracked">
+			<destination>{19d41af8-ac39-4672-a020-a47f595829f1}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{73ab8bdb-2bfc-4d02-a8dd-a6106e351359}">
+		<relationship name="objectBeingTracked">
+			<destination>{83f5b0d3-23aa-40f4-8739-1f56baf7b030}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{e5a5da5e-93d5-4b84-86a6-7655608b2e84}">
+		<relationship name="objectBeingTracked">
+			<destination>{0c8363b4-23af-4f9c-af4b-0951bfd37d84}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{eee98b22-d5d8-4b83-bf9a-c0ab57932903}">
+		<relationship name="objectBeingTracked">
+			<destination>{23f91e82-1eb3-4a82-9510-895c6b453947}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{42a3e3f4-1308-4dce-a9fe-308e587ccd6a}">
+		<relationship name="objectBeingTracked">
+			<destination>{ce5f217b-124b-4392-a959-e0d9e3343a3b}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerTrack" id="{90d0d419-ea2f-479a-a397-eeda467fb630}">
+		<relationship name="objectBeingTracked">
+			<destination>{9bbb58c9-d110-4612-95f7-c6b92cf4d095}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerSystemTrack" id="{d88504f6-2199-441d-b2df-1f0645d63d74}">
+		<relationship name="automationTracks">
+			<destination>{7f0518f8-3e3d-4915-b58c-b5a66f26015d}</destination>
+			<destination>{61822b39-8f95-4a0c-9091-1a96cbde9d61}</destination>
+			<destination>{81e1a884-c20d-4247-b793-0219afcf3c34}</destination>
+			<destination>{c7a39c19-4b84-4e54-9396-ff592960623f}</destination>
+			<destination>{ed34e6af-6f96-4432-960b-f54b4cfc6b87}</destination>
+			<destination>{0d8af9ca-424f-4b9a-b141-171e48301591}</destination>
+			<destination>{6e8f821d-189e-4575-a1e1-04b5570bfdf1}</destination>
+			<destination>{265eb65d-4caa-4e36-ba38-3e2dca7a4e65}</destination>
+			<destination>{14ce5be8-2671-4a7c-b064-acc39b31ddf8}</destination>
+			<destination>{9d836ad7-6900-4201-b7b7-8a4713215f8d}</destination>
+			<destination>{800ef95d-74bc-493c-b17b-3d700638e62d}</destination>
+		</relationship>
+		<relationship name="objectBeingTracked">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixerMaster" id="{af7fae6d-44e5-4cf4-af15-f091d0c5cd73}">
+		<property name="name">
+			<value>Capture</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{19e4abf9-5735-4e5e-bd78-3623bae0ccfb}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{52db57f2-69c2-405e-944f-3a23f2abe4d7}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{a1d23afb-e577-49e7-8a58-f76b1e7e8dd6}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerRecordingMarker" id="{b6c2e3b3-80cc-4beb-97cf-a4e0a51740c1}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="name">
+			<value>07:22:00 </value>
+		</property>
+		<relationship name="timeline">
+			<destination>{1192a79a-992c-4629-b4fe-4720c903a9e4}</destination>
+		</relationship>
+		<relationship name="markerTrack">
+			<destination>{d05ae864-1e3b-4a61-9ba5-098836231937}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{7f0518f8-3e3d-4915-b58c-b5a66f26015d}">
+		<property name="graphType">
+			<value>10</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{61822b39-8f95-4a0c-9091-1a96cbde9d61}">
+		<property name="graphType">
+			<value>0</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{81e1a884-c20d-4247-b793-0219afcf3c34}">
+		<property name="graphType">
+			<value>9</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{c7a39c19-4b84-4e54-9396-ff592960623f}">
+		<property name="graphType">
+			<value>104</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{ed34e6af-6f96-4432-960b-f54b4cfc6b87}">
+		<property name="graphType">
+			<value>105</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{0d8af9ca-424f-4b9a-b141-171e48301591}">
+		<property name="graphType">
+			<value>1</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{6e8f821d-189e-4575-a1e1-04b5570bfdf1}">
+		<property name="graphType">
+			<value>11</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{265eb65d-4caa-4e36-ba38-3e2dca7a4e65}">
+		<property name="graphType">
+			<value>8</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{14ce5be8-2671-4a7c-b064-acc39b31ddf8}">
+		<property name="graphType">
+			<value>2</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{9d836ad7-6900-4201-b7b7-8a4713215f8d}">
+		<property name="graphType">
+			<value>3</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="ProfilerGraph" id="{800ef95d-74bc-493c-b17b-3d700638e62d}">
+		<property name="graphType">
+			<value>4</value>
+		</property>
+		<relationship name="objectBeingGraphed">
+			<destination>{af9d027a-3a1f-49a8-a9ef-4cbe20673632}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{19e4abf9-5735-4e5e-bd78-3623bae0ccfb}">
+		<relationship name="effects">
+			<destination>{0269f7b9-5cab-419b-a635-5e95e4a0e627}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{52db57f2-69c2-405e-944f-3a23f2abe4d7}" />
+	<object class="MixerBusFader" id="{0269f7b9-5cab-419b-a635-5e95e4a0e627}" />
+</objects>

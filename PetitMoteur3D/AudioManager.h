@@ -34,6 +34,11 @@ public:
     void SetVolumeEvents();
 
     void Update();
+    void UpdateEngineSound();
+    void UpdateThunderSound(float percent);
+    void UpdateAmbientSound(float percent);
+    void UpdateHeartSound(float percent);
+
     void Cleanup();
     int ErrorCheck(FMOD_RESULT result);
 
