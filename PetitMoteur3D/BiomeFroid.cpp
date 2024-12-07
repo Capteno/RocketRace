@@ -52,6 +52,7 @@ void BiomeFroid::ReplaceAnimals() {
 // ==================================================================================================================================================== //
 void BiomeFroid::InitReliefs() {
 	InitMountains();
+	InitRocks();
 	InitExitWall();
 }
 
@@ -66,9 +67,9 @@ void BiomeFroid::InitBuildings() {
 
 void BiomeFroid::InitProps() {
 	InitTrees();
-	//InitBarriers();
-	//InitHaybales();
-	//InitMountainsFlags();
+	InitBarriers();
+	InitPetitsCones();
+	InitGrandsCones();
 }
 
 void BiomeFroid::InitAnimals() {
@@ -106,6 +107,16 @@ void BiomeFroid::InitMountains() {
 	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
 	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+}
+
+void BiomeFroid::InitRocks() {
+	ChargeurOBJ chargeurRoche1;
+	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	CreateCollidersCookedBlender(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+
+	ChargeurOBJ chargeurRoche2;
+	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	CreateCollidersCookedBlender(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
 }
 
 void BiomeFroid::InitExitWall() {
@@ -192,6 +203,81 @@ void BiomeFroid::InitTrees() {
 				STypeObject::eHardObject,
 				false,
 				true
+			);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitBarriers() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Barriere.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdBarriere(),
+				PxVec3(0.75f, 1.5f, 4.0f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
+				0.5f,
+				+0.0f,
+				STypeObject::eHardObject,
+				true,
+				false
+			);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitPetitsCones() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_PetitCone.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPetitCone(),
+				PxVec3(0.75f, 0.75f, 0.75f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
+				0.5f,
+				+0.0f,
+				STypeObject::eHardObject,
+				true,
+				false
+			);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitGrandsCones() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_GrandCone.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateCollidersPhysXBlenderWithQuat(
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGrandCone(),
+				PxVec3(1.0f, 1.0f, 1.0f),
+				PxQuat(rotX, rotY, rotZ, 1.0f),
+				std::pair<int, int>(1, INT_MAX),
+				0.5f,
+				+0.0f,
+				STypeObject::eHardObject,
+				true,
+				false
 			);
 		}
 	}
@@ -318,14 +404,21 @@ void BiomeFroid::CreateHouse2(PxQuat quat) {
 
 // ======================== PENGUIN =========================//
 void BiomeFroid::CreatePenguin(PxQuat quat) {
-
 	const PxVec3 centerToPosPenguin = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionPenguin = centerToPosPenguin * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN); //+ DIFF_RADIUS_PENGUIN
+	const PxVec3 positionPenguin = centerToPosPenguin * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
 	const PxQuat rotationPenguin = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosPenguin);
 
-	Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false);
-	animals.push_back(pPenguin);
+	const int nbRandom = std::rand() % 2;
+	if (nbRandom == 0) { 
+		Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false, false);
+		animals.push_back(pPenguin);
+	}
+	else { 
+		Penguin* pPenguin = new Penguin(PxTransform(positionPenguin, rotationPenguin), false, true);
+		animals.push_back(pPenguin);
+	}
 }
+
 
 // ==================================================================================================================================================== //
 // =================================================================== REPLACEMENT ==================================================================== //
