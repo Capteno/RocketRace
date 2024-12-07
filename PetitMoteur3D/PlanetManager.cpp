@@ -78,7 +78,7 @@ void PlanetManager::Update() {
 
 		UpdatePhysXActors();								// Mis à jour de tous les actors PhysX
 
-		UpdateSounds();										// Mis à jour des sons/OST du nouveau biome
+		UpdateSoundsNewBiome();										// Mis à jour des sons/OST du nouveau biome
 
 		SetIsChangingBiome(false);
 	}
@@ -105,7 +105,7 @@ void PlanetManager::UpdatePhysXActors() {
 	pCurrentBiome->ReplaceBonusMalus();						// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
 }
 
-void PlanetManager::UpdateSounds() {
+void PlanetManager::UpdateSoundsNewBiome() {
 	if (pCurrentBiome == pBiomeWarm) { AudioManager::GetInstance().EntryBiomeWarm(); }
 	else { AudioManager::GetInstance().EntryBiomeCold(); }
 }

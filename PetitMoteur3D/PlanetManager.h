@@ -55,7 +55,7 @@ public:
     void Update();
     void UpdateCurrentBiome();
     void UpdatePhysXActors();
-    void UpdateSounds();
+    void UpdateSoundsNewBiome();
 
     void Anime(float tempsEcoule);
 

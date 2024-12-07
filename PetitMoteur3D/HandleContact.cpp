@@ -55,7 +55,7 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
             }
         }
     }
-    AudioManager::GetInstance().PlayLoadedEvent("event:/Effects/Cow");
+    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Cow");
 }
 
 void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape* shape1) {
@@ -76,7 +76,7 @@ void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape*
             }
         }
     }
-    AudioManager::GetInstance().PlayLoadedEvent("event:/Effects/Penguin");
+    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Penguin");
 }
 
 // ==================================================================================================================================================== //
@@ -128,7 +128,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVache_TriggGoalVache) {
-            AudioManager::GetInstance().PlayEvent("event:/Effects/GOAL");
+            AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
         }
     }
 }

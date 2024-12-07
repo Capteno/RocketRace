@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "AudioManager.h"
 #include "VehicleManager.h"
+#include "SpaceManager.h"
 
 void AudioManager::Init() {
     sgpImplementation = new Implementation;
@@ -10,13 +11,20 @@ void AudioManager::Init() {
     SetVolumeEvents();
 
 	OnTitleScreen();
+
+#ifdef _DEBUG
+    FMOD::System* system;
+    FMOD::System_Create(&system);
+    system->init(512, FMOD_INIT_NORMAL | FMOD_INIT_PROFILE_ENABLE, nullptr);
+#endif
 }
 
 void AudioManager::LoadBanks() {
     LoadBank("Sons\\Bank\\Desktop\\Vehicles.bank",          FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\FrequenceSounds.bank",   FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\OST.bank",               FMOD_STUDIO_LOAD_BANK_NORMAL);
-    LoadBank("Sons\\Bank\\Desktop\\Effects.bank",           FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\ContactSounds.bank",     FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\DistanceSounds.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
 
     LoadBank("Sons\\Bank\\Desktop\\Master.bank",            FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\Master.strings.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
@@ -31,14 +39,17 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/FrequenceSounds/Birds");
     LoadEvent("event:/FrequenceSounds/OhOhOh");
 
-    LoadEvent("event:/Effects/Cow");
-    LoadEvent("event:/Effects/Penguin");
-    LoadEvent("event:/Effects/GOAL");
+    LoadEvent("event:/ContactSounds/Cow");
+    LoadEvent("event:/ContactSounds/Penguin");
+    LoadEvent("event:/ContactSounds/GOAL");
 
+    LoadEvent("event:/DistanceSounds/Storm");
+    LoadEvent("event:/DistanceSounds/Heart");
+    LoadEvent("event:/DistanceSounds/Thunder");
 }
 
 void AudioManager::SetVolumeEvents() {
-    SetVolumeEvent("event:/Vehicles/Car Engine", -10.0f);
+    SetVolumeEvent("event:/Vehicles/Car Engine", 0.0f);
 
     SetVolumeEvent("event:/OST/OST Biome Chaud", -20.0f);
     SetVolumeEvent("event:/OST/OST Biome Froid", -20.0f);
@@ -46,28 +57,91 @@ void AudioManager::SetVolumeEvents() {
     SetVolumeEvent("event:/FrequenceSounds/Birds", -25.0f);
     SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -25.0f);
 
-    SetVolumeEvent("event:/Effects/Cow", -20.0f);
-    SetVolumeEvent("event:/Effects/Penguin", -20.0f);
-    SetVolumeEvent("event:/Effects/GOAL", -15.0f);
+    SetVolumeEvent("event:/ContactSounds/Cow", -20.0f);
+    SetVolumeEvent("event:/ContactSounds/Penguin", -20.0f);
+    SetVolumeEvent("event:/ContactSounds/GOAL", -15.0f);
+
+    SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
+    SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
+    SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
+}
+
+float CalculateDistance(const FMOD_VECTOR& point1, const FMOD_VECTOR& point2) {
+    return std::sqrt(std::pow(point2.x - point1.x, 2) +
+        std::pow(point2.y - point1.y, 2) +
+        std::pow(point2.z - point1.z, 2));
 }
 
 void AudioManager::Update() {
+    float percent = SpaceManager::GetInstance().GetPercent();
+
+    UpdateEngineSound();
+
+    UpdateThunderSound(percent);
+    UpdateAmbientSound(percent);
+    UpdateHeartSound(percent);
+
+    sgpImplementation->Update();
+}
+
+void AudioManager::UpdateEngineSound() {
     float rpmBrute = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
-    
+
     float rpm;
 
     if (rpmBrute < 300) {
-		rpm = 1000.0f;
+        rpm = 1000.0f;
     }
     else if (rpmBrute > 420) {
         rpm = 6000.0f;
     }
     else {
-		rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
+        rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
     }
-    
+
     SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);
-    sgpImplementation->Update();
+}
+
+void AudioManager::UpdateThunderSound(float percent) {
+    if (percent > 0.5) {
+        SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
+    }
+    else {
+        const float db = -40.0f * (percent / 0.2f);
+        SetVolumeEvent("event:/DistanceSounds/Thunder", db);
+    }
+}
+
+void AudioManager::UpdateAmbientSound(float percent) {
+    if (percent > 0.2) {
+        SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
+
+        SetVolumeEvent("event:/FrequenceSounds/Birds", -25.0f);
+        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -25.0f);
+
+        SetVolumeEvent("event:/OST/OST Biome Chaud", -20.0f);
+        SetVolumeEvent("event:/OST/OST Biome Froid", -20.0f);
+    }
+    else {
+        const float dB = -40.0f * (percent / 0.2f);
+        SetVolumeEvent("event:/DistanceSounds/Storm", dB);
+
+        SetVolumeEvent("event:/FrequenceSounds/Birds", -80.0f);
+        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
+
+        const float dbOST = -80.0f + (percent / 0.2f) * 55.0f;
+        SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
+        SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
+    }
+}
+
+void AudioManager::UpdateHeartSound(float percent) {
+    if (percent > 0.05) {
+        SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
+    }
+    else {
+        SetVolumeEvent("event:/DistanceSounds/Heart", 0.0f);
+    }
 }
 
 void AudioManager::LoadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream)
@@ -317,9 +391,14 @@ void AudioManager::OnTitleScreen()
 void AudioManager::OnPlay()
 {
     StopAllChannels();
-    PlayLoadedEvent("event:/OST/OST Biome Chaud");
-    PlayLoadedEvent("event:/FrequenceSounds/Birds");
+
+    EntryBiomeWarm();
+
     PlayLoadedEvent("event:/Vehicles/Car Engine");
+
+    PlayLoadedEvent("event:/DistanceSounds/Storm");
+    PlayLoadedEvent("event:/DistanceSounds/Heart");
+    PlayLoadedEvent("event:/DistanceSounds/Thunder");
 }
 
 void AudioManager::OnRetry()

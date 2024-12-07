@@ -1,5 +1,7 @@
 #pragma once
 
+#include "GameObject/StaticMeshObject.h"
+
 class SpaceManager
 {
 private:
@@ -21,6 +23,8 @@ public:
         static SpaceManager instance;
         return instance;
     }
+
+    float GetPercent(); // Distance en pourcentage entre le véhicule et la tempete
 
     StaticMeshObject* GetStorm() { return pStorm; }
     bool GetIsStormHemisphereTop() { return isStormHemisphereTop; }

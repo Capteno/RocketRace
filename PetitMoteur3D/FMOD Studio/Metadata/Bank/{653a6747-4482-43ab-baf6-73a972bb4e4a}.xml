@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="Bank" id="{653a6747-4482-43ab-baf6-73a972bb4e4a}">
 		<property name="name">
-			<value>Effects</value>
+			<value>ContactSounds</value>
 		</property>
 		<relationship name="folder">
 			<destination>{07fb52a7-88b7-4b50-aff5-5f9728462f36}</destination>

@@ -59,6 +59,20 @@ void SpaceManager::InitStorm() {
 // ====================================================================== RUNNING ===================================================================== //
 // ==================================================================================================================================================== //
 
+float SpaceManager::GetPercent() {
+	PxTransform transform = pStorm->GetRigidStatic()->getGlobalPose();
+	float angleStorm = atan2(transform.p.y, transform.p.z);
+
+	PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
+	float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
+
+	if (angleStorm > angleVehicle) { angleStorm -= 2 * PxPi; }
+
+	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
+
+	return percent;
+}
+
 void SpaceManager::SimulateGravity() {
 
 	PxShape* pShape = nullptr;
@@ -80,9 +94,9 @@ void SpaceManager::SimulateGravity() {
 void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
+	AudioManager::GetInstance().Update();
 	MoveStorm();
 }
-
 
 void SpaceManager::MoveStorm() {
 
