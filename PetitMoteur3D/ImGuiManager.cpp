@@ -55,7 +55,9 @@ void ImGuiManager::Draw()
 		VehicleManager::GetInstance().SetIsTakingBoost(true);
 
 	if (ImGui::Button("Mute"))
-		AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
+	{
+		AudioManager::GetInstance().OnMute();
+	}
 
 	ShowContactInfo();
 	ShowProfilerInfo();
