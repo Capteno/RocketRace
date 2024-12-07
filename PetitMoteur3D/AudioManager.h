@@ -27,6 +27,8 @@ public:
 		return instance;
 	}
 
+	bool GetMute() { return isMuted; }
+
 	void SetMute(bool mute) { isMuted = mute; }
 
     Implementation* sgpImplementation = nullptr;
