@@ -145,6 +145,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
     <ClCompile Include="FXAA.cpp" />
+    <ClCompile Include="Directionnelle.cpp" />
     <ClCompile Include="Light.cpp" />
     <ClCompile Include="LightManager.cpp" />
     <ClCompile Include="LoadingScreen.cpp" />
@@ -158,6 +159,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="PostFXManager.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderManager.cpp" />
+    <ClCompile Include="SpotTunnel.cpp" />
     <ClCompile Include="StormMesh.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="Chronometer.cpp" />
@@ -260,6 +262,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="ChargeurOBJManager.h" />
     <ClInclude Include="functions.h" />
     <ClInclude Include="FXAA.h" />
+    <ClInclude Include="Directionnelle.h" />
     <ClInclude Include="Light.h" />
     <ClInclude Include="LightParams.h" />
     <ClInclude Include="LoadingScreen.h" />
@@ -274,6 +277,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="SelectedView.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderManager.h" />
+    <ClInclude Include="SpotTunnel.h" />
     <ClInclude Include="TypeLight.h" />
     <ClInclude Include="LightManager.h" />
     <ClInclude Include="StormMesh.h" />

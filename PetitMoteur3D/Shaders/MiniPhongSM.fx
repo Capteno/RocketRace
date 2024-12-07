@@ -9,7 +9,7 @@ struct LightParams
     float3 remplissage;             // Ne sert à rien, garanti le multiple de 16
 };
 
-static const int NB_LIGHTS = 3;
+static const int NB_LIGHTS = 5;
 
 cbuffer param
 {
@@ -33,10 +33,10 @@ struct VS_Sortie
 {
     float4 Pos : SV_Position;
     float4 PosLight[NB_LIGHTS] : TEXCOORD0;
-    float3 Norm : TEXCOORD3;
-    float3 vDirLum[NB_LIGHTS] : TEXCOORD4;
-    float3 vDirCam : TEXCOORD7;
-    float2 coordTex : TEXCOORD8;
+    float3 Norm : TEXCOORD5;
+    float3 vDirLum[NB_LIGHTS] : TEXCOORD6;
+    float3 vDirCam : TEXCOORD11;
+    float2 coordTex : TEXCOORD12;
 };
 
 SamplerComparisonState cmpSampler

@@ -26,6 +26,9 @@ public:
 	void stepPhysics(float timestep);
 
 	EngineDriveVehicle* GetVehiclePX() { return &gVehicle; }
+	PxVec3 GetPosition() { return rigidDynamic->getGlobalPose().p; }
+	PxQuat GetRotation() { return rigidDynamic->getGlobalPose().q; }
+	float GetAngle() { return atan2(rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z); }
 
 	bool GetPressKeyAccel() { return pressKeyAccel; }
 	bool GetPressKeyBrake() { return pressKeyBrake; }

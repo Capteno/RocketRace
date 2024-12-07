@@ -6,7 +6,8 @@
 #include "Constantes.h"
 #include "Util.h"
 #include "PxPhysicsAPI.h"
-#include "Light.h"
+#include "Directionnelle.h"
+#include "SpotTunnel.h"
 
 
 class LightManager
@@ -18,10 +19,12 @@ private:
 	LightManager(const LightManager&) = delete;
 	LightManager& operator=(const LightManager&) = delete;
 
-	Light sun = Light();
-	Light moon = Light();
+	Directionnelle sun = Directionnelle();
+	Directionnelle moon = Directionnelle();
 
-	Light spot = Light();
+	SpotTunnel spot1 = SpotTunnel();
+	SpotTunnel spot2 = SpotTunnel();
+	SpotTunnel spot3 = SpotTunnel();
 
 	bool seeShadowMap = false;
 
@@ -34,7 +37,9 @@ public:
 	void Init() {
 		sun.Init(XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, INIT_SUN_AMBIENT, INIT_SUN_DIFFUSE, INIT_SUN_SPECULAR);
 		moon.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, INIT_MOON_AMBIENT, INIT_MOON_DIFFUSE, INIT_MOON_SPECULAR);
-		spot.InitSpot();
+		spot1.Init(SpotTunnel::Tunnel::FRQC, 0.4f, 0);
+		spot2.Init(SpotTunnel::Tunnel::FRQC, 0.0f, 10);
+		spot3.Init(SpotTunnel::Tunnel::FRQC, -0.4f, 20);
 	}
 
 	void Update();
@@ -45,7 +50,9 @@ public:
 	void GetLightParams(LightParams* lightParams, XMMATRIX matWorld) {
 		lightParams[0] = sun.GetLightParams(matWorld);
 		lightParams[1] = moon.GetLightParams(matWorld);
-		lightParams[2] = spot.GetLightParams(matWorld);
+		lightParams[2] = spot1.GetLightParams(matWorld);
+		lightParams[3] = spot2.GetLightParams(matWorld);
+		lightParams[4] = spot3.GetLightParams(matWorld);
 	}
 
 	LightParams GetLightParams(STypeLight::Enum lType) {
@@ -56,8 +63,12 @@ public:
 			return sun.GetLightParams(matWorld);
 		case STypeLight::MOON:
 			return moon.GetLightParams(matWorld);
-		case STypeLight::SPOT:
-			return spot.GetLightParams(matWorld);
+		case STypeLight::SPOT1:
+			return spot1.GetLightParams(matWorld);
+		case STypeLight::SPOT2:
+			return spot2.GetLightParams(matWorld);
+		case STypeLight::SPOT3:
+			return spot3.GetLightParams(matWorld);
 		default:
 			return LightParams();
 		}
@@ -70,8 +81,12 @@ public:
 			return sun.GetMatViewProj();
 		case STypeLight::MOON:
 			return moon.GetMatViewProj();
-		case STypeLight::SPOT:
-			return spot.GetMatViewProj();
+		case STypeLight::SPOT1:
+			return spot1.GetMatViewProj();
+		case STypeLight::SPOT2:
+			return spot2.GetMatViewProj();
+		case STypeLight::SPOT3:
+			return spot3.GetMatViewProj();
 		default:
 			return XMMatrixIdentity();
 		}

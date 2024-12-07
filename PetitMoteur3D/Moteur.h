@@ -85,8 +85,7 @@ protected:
 	virtual void EndRenderSceneSpecific() = 0;
 
 	virtual void BeginRenderShadowMaps() = 0;
-	virtual void MidRenderShadowMaps() = 0;
-	virtual void MidRenderShadowMaps2() = 0;
+	virtual void MidRenderShadowMaps(STypeLight::Enum typeLight) = 0;
 	virtual void EndRenderShadowMaps() = 0;
 
 	virtual void BeginRenderMiniMap() = 0;
@@ -219,11 +218,22 @@ private:
 
 		// ===== Shadow Maps =====
 		BeginRenderShadowMaps();
+
+		MidRenderShadowMaps(STypeLight::SUN);
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
-		MidRenderShadowMaps();
+
+		MidRenderShadowMaps(STypeLight::MOON);
 		SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
-		MidRenderShadowMaps2();
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT); // On dessine la scène
+
+		MidRenderShadowMaps(STypeLight::SPOT1);
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT1); // On dessine la scène
+
+		MidRenderShadowMaps(STypeLight::SPOT2);
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT2); // On dessine la scène
+
+		MidRenderShadowMaps(STypeLight::SPOT3);
+		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
+
 		EndRenderShadowMaps();
 
 		// ===== Post FX =====

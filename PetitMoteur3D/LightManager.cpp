@@ -18,6 +18,9 @@ void LightManager::Update() {
 
 	sun.Update(cameraPos, cameraDir);
 	moon.Update(cameraPos, cameraDir);
+	spot1.Update();
+	spot2.Update();
+	spot3.Update();
 }
 
 
@@ -31,8 +34,14 @@ bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum
 	case STypeLight::MOON:
 		Planes = moon.GetPlanes();
 		break;
-	case STypeLight::SPOT:
-		Planes = spot.GetPlanes();
+	case STypeLight::SPOT1:
+		Planes = spot1.GetPlanes();
+		break;
+	case STypeLight::SPOT2:
+		Planes = spot2.GetPlanes();
+		break;
+	case STypeLight::SPOT3:
+		Planes = spot3.GetPlanes();
 		break;
 	default:
 		break;

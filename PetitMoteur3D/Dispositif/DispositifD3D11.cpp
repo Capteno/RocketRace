@@ -177,6 +177,9 @@ namespace PM3D
 
 		DXRelacher(pShadowMapDSVSun);
 		DXRelacher(pShadowMapDSVMoon);
+		DXRelacher(pShadowMapDSVSpot1);
+		DXRelacher(pShadowMapDSVSpot2);
+		DXRelacher(pShadowMapDSVSpot3);
 		DXRelacher(pShadowMapsSRV);
 		DXRelacher(pShadowMaps);
 
@@ -272,13 +275,6 @@ namespace PM3D
 
 	void DispositifD3D11::CreateShadowMap(int width, int height)
 	{
-		
-
-		
-
-		
-
-
 
 		// ================== Texture ==================
 		D3D11_TEXTURE2D_DESC shadowMapDesc;
@@ -323,6 +319,7 @@ namespace PM3D
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 0; // <---- 0
 		descShadowMapDSView.Texture2DArray.ArraySize = 1;
 
+		// ------------------ Sun ------------------
 		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
 			&descShadowMapDSView,
 			&pShadowMapDSVSun),
@@ -332,6 +329,7 @@ namespace PM3D
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 1; // <---- 1
 		descShadowMapDSView.Texture2DArray.ArraySize = 1;
 
+		// ------------------ Moon ------------------
 		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
 			&descShadowMapDSView,
 			&pShadowMapDSVMoon),
@@ -341,9 +339,30 @@ namespace PM3D
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 2; // <---- 2
 		descShadowMapDSView.Texture2DArray.ArraySize = 1;
 
+		// ------------------ Spot1 ------------------
 		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
 			&descShadowMapDSView,
-			&pShadowMapDSVSpot),
+			&pShadowMapDSVSpot1),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 3; // <---- 3
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
+
+		// ------------------ Spot2 ------------------
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
+			&descShadowMapDSView,
+			&pShadowMapDSVSpot2),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 4; // <---- 4
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
+
+		// ------------------ Spot3 ------------------
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
+			&descShadowMapDSView,
+			&pShadowMapDSVSpot3),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 	}
 
@@ -430,8 +449,12 @@ namespace PM3D
 			return pShadowMapDSVSun;
 		case STypeLight::MOON:
 			return pShadowMapDSVMoon;
-		case STypeLight::SPOT:
-			return pShadowMapDSVSpot;
+		case STypeLight::SPOT1:
+			return pShadowMapDSVSpot1;
+		case STypeLight::SPOT2:
+			return pShadowMapDSVSpot2;
+		case STypeLight::SPOT3:
+			return pShadowMapDSVSpot3;
 		default:
 			return nullptr;
 		}

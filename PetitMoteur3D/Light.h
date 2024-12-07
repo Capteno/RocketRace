@@ -5,7 +5,7 @@
 
 class Light
 {
-private:
+protected:
 	XMMATRIX matView;
 	XMMATRIX matProj;
 	XMMATRIX matViewProj;
@@ -21,13 +21,6 @@ private:
 	float currentHauteur;
 
 public:
-	Light() = default;
-	~Light() = default;
-
-	void Init(XMVECTOR dir, XMVECTOR position, XMVECTOR ambient, XMVECTOR diffuse, XMVECTOR specular);
-	void InitSpot();
-	void Update(XMVECTOR cameraPos, XMVECTOR cameraDir);
-
 	XMMATRIX GetMatView() const { return matView; }
 	XMMATRIX GetMatProj() const { return matProj; }
 	XMMATRIX GetMatViewProj() const { return matViewProj; }

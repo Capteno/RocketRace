@@ -226,7 +226,7 @@ constexpr XMVECTOR	INIT_MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
 constexpr XMVECTOR	INIT_POS_SPOT{ 0.0f, 0.0f, -610.0f, 1.0f };				//
 																			//		
 constexpr XMVECTOR	INIT_SPOT_AMBIENT{ 0.0f, 0.0f, 0.0f, 1.0f };			//
-constexpr XMVECTOR	INIT_SPOT_DIFFUSE{ 0.4f, 0.0f, 0.0f, 1.0f };			//
+constexpr XMVECTOR	INIT_SPOT_DIFFUSE{ 0.1f, 0.1f, 0.1f, 1.0f };			//
 constexpr XMVECTOR	INIT_SPOT_SPECULAR{ 0.0f, 0.0f, 0.0f, 1.0f };			//
 																			//
 constexpr float		LIGHT_FRUSTUM_HEIGHT	= 750.0f;						//
@@ -236,9 +236,10 @@ constexpr float		LIGHT_FAR_PLANE			= 750.0f;						//
 constexpr float		LIGHT_HALF_SIZE			= 100.0f;						//
 constexpr float		LIGHT_MAX_ADD_HALF_SIZE	= 200.0f;						//
 																			//
-constexpr float		SPOT_NEAR_PLANE = 5.0f;									//
+constexpr float		SPOT_NEAR_PLANE = 1.0f;									//
 constexpr float		SPOT_FAR_PLANE = 20.0f;									//
+constexpr float		SPOT_FOV = XM_PI / 2.5f;								//
 																			//
-constexpr int		NB_LIGHTS = 3;											//
+constexpr int		NB_LIGHTS = 5;											//
 																			// 
 // ========================================================================	// 

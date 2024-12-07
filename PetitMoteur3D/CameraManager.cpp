@@ -260,8 +260,12 @@ XMMATRIX CameraManager::GetCurrentMatViewProj()
 		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
 	case SSelectedView::MOON_VIEW:
 		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
-	case SSelectedView::SPOT_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT);
+	case SSelectedView::SPOT1_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT1);
+	case SSelectedView::SPOT2_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT2);
+	case SSelectedView::SPOT3_VIEW:
+		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT3);
 	case SSelectedView::MINIMAP_VIEW:
 		return UIManager::GetInstance().GetMatViewProj();
 	}

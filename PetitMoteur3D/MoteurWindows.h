@@ -53,8 +53,7 @@ namespace PM3D
 		virtual void EndRenderSceneSpecific() override;
 
 		virtual void BeginRenderShadowMaps() override;
-		virtual void MidRenderShadowMaps() override;
-		virtual void MidRenderShadowMaps2() override;
+		virtual void MidRenderShadowMaps(STypeLight::Enum typeLight) override;
 		virtual void EndRenderShadowMaps() override;
 
 		virtual void BeginRenderMiniMap() override;
