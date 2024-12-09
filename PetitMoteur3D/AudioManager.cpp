@@ -79,15 +79,17 @@ float CalculateDistance(const FMOD_VECTOR& point1, const FMOD_VECTOR& point2) {
 }
 
 void AudioManager::Update() {
-    float percent = SpaceManager::GetInstance().GetPercent();
+    if (!isMuted) {
+        float percent = SpaceManager::GetInstance().GetPercent();
 
-    UpdateEngineSound();
+        UpdateEngineSound();
 
-    UpdateThunderSound(percent);
-    UpdateAmbientSound(percent);
-    UpdateHeartSound(percent);
+        UpdateThunderSound(percent);
+        UpdateAmbientSound(percent);
+        UpdateHeartSound(percent);
 
-    sgpImplementation->Update();
+        sgpImplementation->Update();
+    }
 }
 
 void AudioManager::UpdateEngineSound() {
@@ -408,6 +410,18 @@ void AudioManager::OnPlay() {
 
 void AudioManager::OnRetry() {
     EntryBiomeWarm();
+}
+
+void AudioManager::OnMute()
+{
+	isMuted = !isMuted;
+	if (isMuted) {
+        AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
+	}
+	else {
+		AudioManager::GetInstance().SetVolumeAllEvents(0.0f);
+	}
+    sgpImplementation->Update();
 }
 
 void AudioManager::EntryBiomeWarm() {

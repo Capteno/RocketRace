@@ -14,21 +14,18 @@ void SpotTunnel::Init(Tunnel _type, float _angle, int timeInit)
 	deviationAngle = _angle;
 	time = timeInit;
 
-	posLight = INIT_POS_SPOT;
-	dirLight = -XMVector3Normalize(posLight);
+	lightParams.isSpot = true;
+	matProj = XMMatrixPerspectiveFovLH(SPOT_FOV, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
+
+	posLight = XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
+	dirLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
 	upLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
-	lightParams.Position = INIT_POS_SPOT;
-	lightParams.Ambient = INIT_SPOT_AMBIENT;
-	lightParams.Diffuse = GetColor();
-	lightParams.Specular = INIT_SPOT_SPECULAR;
-	lightParams.isSpot = true;
-
-	matProj = XMMatrixPerspectiveFovLH(SPOT_FOV, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
 	matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 
-	matViewProj = matView * matProj;
+	Update();
 
+	matViewProj = matView * matProj;
 	ExtractFrustumPlanes(matViewProj);
 }
 

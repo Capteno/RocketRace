@@ -13,7 +13,10 @@ using namespace std;
 
 class AudioManager {
 private:
-    AudioManager() = default;
+    
+	bool isMuted = false;
+
+	AudioManager() = default;
 	~AudioManager() = default;
 
 	AudioManager(const AudioManager&) = delete;
@@ -24,6 +27,10 @@ public:
 		static AudioManager instance;
 		return instance;
 	}
+
+	bool GetMute() { return isMuted; }
+
+	void SetMute(bool mute) { isMuted = mute; }
 
     Implementation* sgpImplementation = nullptr;
 
@@ -70,6 +77,7 @@ public:
 	void OnTitleScreen();
     void OnPlay();
     void OnRetry();
+	void OnMute();
     void PlayLoadedEvent(const string& strEventName);
 
     void EntryBiomeWarm();

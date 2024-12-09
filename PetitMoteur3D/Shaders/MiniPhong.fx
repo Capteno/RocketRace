@@ -9,7 +9,7 @@ struct LightParams
     float3 remplissage; // Ne sert à rien, garanti le multiple de 16
 };
 
-static const int NB_LIGHTS = 5;
+static const int NB_LIGHTS = 7;
 
 cbuffer param
 {

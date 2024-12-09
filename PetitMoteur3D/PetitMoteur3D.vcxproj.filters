@@ -408,6 +408,9 @@
     <ClCompile Include="Light.cpp">
       <Filter>Fichiers sources\Light</Filter>
     </ClCompile>
+    <ClCompile Include="Headlight.cpp">
+      <Filter>Fichiers sources\Light</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -699,6 +702,9 @@
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
     <ClInclude Include="Light.h">
+      <Filter>Fichiers d%27en-tête\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="Headlight.h">
       <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
   </ItemGroup>

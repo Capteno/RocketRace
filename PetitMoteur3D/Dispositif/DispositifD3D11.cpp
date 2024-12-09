@@ -180,6 +180,8 @@ namespace PM3D
 		DXRelacher(pShadowMapDSVSpot1);
 		DXRelacher(pShadowMapDSVSpot2);
 		DXRelacher(pShadowMapDSVSpot3);
+		DXRelacher(pShadowMapDSVHeadlightG);
+		DXRelacher(pShadowMapDSVHeadlightD);
 		DXRelacher(pShadowMapsSRV);
 		DXRelacher(pShadowMaps);
 
@@ -364,6 +366,26 @@ namespace PM3D
 			&descShadowMapDSView,
 			&pShadowMapDSVSpot3),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 5; // <---- 5
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
+
+		// ------------------ HeadlightG ------------------
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
+			&descShadowMapDSView,
+			&pShadowMapDSVHeadlightG),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+
+		descShadowMapDSView.Texture2DArray.MipSlice = 0;
+		descShadowMapDSView.Texture2DArray.FirstArraySlice = 6; // <---- 6
+		descShadowMapDSView.Texture2DArray.ArraySize = 1;
+
+		// ------------------ HeadlightD ------------------
+		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
+			&descShadowMapDSView,
+			&pShadowMapDSVHeadlightD),
+			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 	}
 
 	void DispositifD3D11::CreatePostFX(int width, int height)
@@ -455,6 +477,10 @@ namespace PM3D
 			return pShadowMapDSVSpot2;
 		case STypeLight::SPOT3:
 			return pShadowMapDSVSpot3;
+		case STypeLight::HEADLIGHT_G:
+			return pShadowMapDSVHeadlightG;
+		case STypeLight::HEADLIGHT_D:
+			return pShadowMapDSVHeadlightD;
 		default:
 			return nullptr;
 		}

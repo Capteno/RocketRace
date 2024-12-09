@@ -14,6 +14,8 @@ struct SSelectedView
 		SPOT1_VIEW = 8,
 		SPOT2_VIEW = 9,
 		SPOT3_VIEW = 10,
-		MINIMAP_VIEW = 11,
+		HLG_VIEW = 11,
+		HLD_VIEW = 12,
+		MINIMAP_VIEW = 13,
 	};
 };
