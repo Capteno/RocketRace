@@ -27,12 +27,17 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
         bool isVehicle_Penguin      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
+        bool isVehicle_Haybale      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
 
         if (isVehicle_Penguin) {
             onContactModifyPenguin(shape0, shape1);
         }
         else if (isVehicle_Vache) {
             onContactModifyCow(shape0, shape1);
+        }
+        else if (isVehicle_Haybale) {
+            AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
         }
     }
 }
@@ -55,7 +60,7 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
             }
         }
     }
-    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Cow");
+    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Cow");
 }
 
 void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape* shape1) {
@@ -76,7 +81,7 @@ void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape*
             }
         }
     }
-    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Penguin");
+    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Penguin");
 }
 
 // ==================================================================================================================================================== //
@@ -135,18 +140,18 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
         if (isVehicle_EntryTunnel) {
             if (!VehicleManager::GetInstance().IsInTunnel()) {
-                AudioManager::GetInstance().VehicleEntryTunnel();
+                AudioManager::GetInstance().OnVehicleEntryTunnel();
                 VehicleManager::GetInstance().SetIsInTunnel(true);
             }
             else {
-                AudioManager::GetInstance().VehicleExitTunnel();
+                AudioManager::GetInstance().OnVehicleExitTunnel();
                 VehicleManager::GetInstance().SetIsInTunnel(false);
             }
         }
 
         if (isVehicle_ExitTunnel) {
             if (VehicleManager::GetInstance().IsInTunnel()) {
-                AudioManager::GetInstance().VehicleExitTunnel();
+                AudioManager::GetInstance().OnVehicleExitTunnel();
                 VehicleManager::GetInstance().SetIsInTunnel(false);
             }
         }

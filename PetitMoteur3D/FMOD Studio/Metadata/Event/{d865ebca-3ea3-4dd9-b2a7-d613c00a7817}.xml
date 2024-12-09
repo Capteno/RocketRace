@@ -8,7 +8,7 @@
 			<value>1</value>
 		</property>
 		<relationship name="folder">
-			<destination>{b3d6489b-cf99-44d4-afd1-21989dfebece}</destination>
+			<destination>{2c19eec4-be85-4ce5-9a4b-46f81d6db5ed}</destination>
 		</relationship>
 		<relationship name="mixer">
 			<destination>{39051135-0097-453c-857f-669120e717d6}</destination>
@@ -68,6 +68,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{39cd0f15-e3fc-42aa-ac2e-99f32e3128fe}">
+		<property name="volume">
+			<value>-10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{5c2fd0d8-c495-40da-9d02-f309b7ba4797}</destination>
 		</relationship>

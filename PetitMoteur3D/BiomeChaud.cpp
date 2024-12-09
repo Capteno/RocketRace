@@ -288,7 +288,7 @@ void BiomeChaud::InitHaybales() {
 				std::pair<int, int>(1, INT_MAX),
 				0.5f,
 				1.5f,
-				STypeObject::eHardObject,
+				STypeObject::eHayBale,
 				true,
 				true
 			);
