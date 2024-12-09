@@ -150,7 +150,6 @@ namespace PM3D
 		int _dx, int _dy)
 	{
 		float x, y, dx, dy;
-		float posX, posY;
 		float facteurX, facteurY;
 		
 		std::wstring ws(NomTexture.begin(), NomTexture.end());
@@ -183,10 +182,10 @@ namespace PM3D
 		// 0,0 pixel = -1,1
 		x = float(_x);
 		y = float(_y);
-		posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
-		posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
+		pSprite->posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
+		pSprite->posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
 		pSprite->matPosDim = XMMatrixScaling(facteurX, facteurY, 1.0f) *
-			XMMatrixTranslation(posX, posY, 0.0f);
+			XMMatrixTranslation(pSprite->posX, pSprite->posY, 0.0f);
 		// On l’ajoute à notre vecteur
 		int n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pSprite), true });

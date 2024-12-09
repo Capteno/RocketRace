@@ -37,12 +37,21 @@ namespace PM3D
 			float _dx = 0.0f, float _dy = 0.0f) override;
 		void Hide(int key) override { tabSprites[key].second = false; }
 		void Show(int key) override { tabSprites[key].second = true; }
+		void Move(int key, float newX, float newY) override {
+			tabSprites[key].first->matPosDim *= XMMatrixTranslation(-tabSprites[key].first->posX, -tabSprites[key].first->posY, 0.0f);
+			float x = newX * 2.0f / pDispositif->GetLargeur() - 1.0f;
+			float y = 1.0f - newY * 2.0f / pDispositif->GetHauteur();
+			tabSprites[key].first->matPosDim *= XMMatrixTranslation(x, y, 0.0f);
+			tabSprites[key].first->posX = x;
+			tabSprites[key].first->posY = y;
+		}
 	private:
 		class CSprite
 		{
 		public:
 			ID3D11ShaderResourceView* pTextureD3D = nullptr;
 			XMMATRIX matPosDim;
+			float posX, posY;
 			bool bPanneau;
 			//Attributs pertinents uniquement pout les panneaux
 			/*XMFLOAT3 position;
