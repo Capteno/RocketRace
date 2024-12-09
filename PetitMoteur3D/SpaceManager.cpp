@@ -147,6 +147,7 @@ void SpaceManager::RestartGame() {
 	VehicleManager::GetInstance().GetVehicle()->initVehicle();
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1;
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
+	VehicleManager::GetInstance().SetIsInTunnel(false);
 
 	// ===== RESTART STORM ===== //
 	pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
