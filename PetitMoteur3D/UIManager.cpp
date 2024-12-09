@@ -225,7 +225,7 @@ void UIManager::UpdateUI() {
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
-		UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
+		UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
 
 		UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
 		//UpdateMiniMap();
