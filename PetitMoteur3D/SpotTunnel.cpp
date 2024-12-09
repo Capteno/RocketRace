@@ -2,6 +2,7 @@
 #include "SpotTunnel.h"
 #include "CameraManager.h"
 #include "VehicleManager.h"
+#include "AudioManager.h"
 #include <DirectXMath.h>
 
 
@@ -30,10 +31,10 @@ void SpotTunnel::Init(Tunnel _type, float _angle, int timeInit)
 
 void SpotTunnel::Update()
 {
-	float angle = VehicleManager::GetInstance().GetVehicle()->GetAngle();
 	time++;
 
-	if ((angle > 2.90 || angle < -2.97) || (angle > -0.11 && angle < 0.10)) {
+	if (VehicleManager::GetInstance().IsInTunnel()) {
+
 		PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 		PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
 		PxVec3 forward = rot.getBasisVector2();

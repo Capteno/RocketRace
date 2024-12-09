@@ -97,6 +97,12 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicle_TriggChgBio  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
+        bool isVehicle_EntryTunnel  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerEntryTunnel) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerEntryTunnel);
+
+        bool isVehicle_ExitTunnel   =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerExitTunnel) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerExitTunnel);
+
         bool isVehicule_Boost       =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
@@ -106,8 +112,8 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicle_Storm        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
 
-        bool isVache_TriggGoalVache =   (filterData0.word0 == STypeObject::eVache && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
-                                        (filterData1.word0 == STypeObject::eVache && filterData0.word0 == STypeObject::eTriggerGoalVache);
+        bool isVache_TriggGoalVache =   (filterData0.word0 == STypeObject::eVache    && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
+                                        (filterData1.word0 == STypeObject::eVache    && filterData0.word0 == STypeObject::eTriggerGoalVache);
 
         if (isVehicle_TriggChgBio) {
             PlanetManager::GetInstance().SetIsChangingBiome(true);
@@ -125,6 +131,24 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicle_Storm && stormContact) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
             Chronometer::GetInstance().Pause();
+        }
+
+        if (isVehicle_EntryTunnel) {
+            if (!VehicleManager::GetInstance().IsInTunnel()) {
+                AudioManager::GetInstance().VehicleEntryTunnel();
+                VehicleManager::GetInstance().SetIsInTunnel(true);
+            }
+            else {
+                AudioManager::GetInstance().VehicleExitTunnel();
+                VehicleManager::GetInstance().SetIsInTunnel(false);
+            }
+        }
+
+        if (isVehicle_ExitTunnel) {
+            if (VehicleManager::GetInstance().IsInTunnel()) {
+                AudioManager::GetInstance().VehicleExitTunnel();
+                VehicleManager::GetInstance().SetIsInTunnel(false);
+            }
         }
 
         if (isVache_TriggGoalVache) {

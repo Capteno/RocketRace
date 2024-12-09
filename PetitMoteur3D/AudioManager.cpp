@@ -42,6 +42,9 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/ContactSounds/Cow");
     LoadEvent("event:/ContactSounds/Penguin");
     LoadEvent("event:/ContactSounds/GOAL");
+    LoadEvent("event:/ContactSounds/Spotlight");
+    LoadEvent("event:/ContactSounds/Spotlight Bad");
+    LoadEvent("event:/ContactSounds/Spotlight Good");
 
     LoadEvent("event:/DistanceSounds/Storm");
     LoadEvent("event:/DistanceSounds/Heart");
@@ -60,6 +63,9 @@ void AudioManager::SetVolumeEvents() {
     SetVolumeEvent("event:/ContactSounds/Cow", -20.0f);
     SetVolumeEvent("event:/ContactSounds/Penguin", -20.0f);
     SetVolumeEvent("event:/ContactSounds/GOAL", -15.0f);
+    SetVolumeEvent("event:/ContactSounds/Spotlight", -10.0f);
+    SetVolumeEvent("event:/ContactSounds/Spotlight Bad", -10.0f);
+    SetVolumeEvent("event:/ContactSounds/Spotlight Good", -10.0f);
 
     SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
     SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
@@ -390,8 +396,7 @@ void AudioManager::OnTitleScreen()
     PlaySound("Sons\\MP3\\TitleScreen_OST.mp3", { 0, 0, 0 }, -18.0f);
 }
 
-void AudioManager::OnPlay()
-{
+void AudioManager::OnPlay() {
     StopAllChannels();
 
     EntryBiomeWarm();
@@ -403,8 +408,7 @@ void AudioManager::OnPlay()
     PlayLoadedEvent("event:/DistanceSounds/Thunder");
 }
 
-void AudioManager::OnRetry()
-{
+void AudioManager::OnRetry() {
     EntryBiomeWarm();
 }
 
@@ -432,4 +436,20 @@ void AudioManager::EntryBiomeCold() {
     StopEvent("event:/FrequenceSounds/Birds", false);
     PlayLoadedEvent("event:/OST/OST Biome Froid");
     PlayLoadedEvent("event:/FrequenceSounds/OhOhOh");
+}
+
+void AudioManager::VehicleEntryTunnel() {
+    if (SpaceManager::GetInstance().GetPercent() > 0.2) {
+        PlayLoadedEvent("event:/ContactSounds/Spotlight Good");
+    }
+    else {
+        PlayLoadedEvent("event:/ContactSounds/Spotlight Bad");
+    }
+}
+
+void AudioManager::VehicleExitTunnel() {
+    StopEvent("event:/ContactSounds/Spotlight Good", false);
+    StopEvent("event:/ContactSounds/Spotlight Bad", false);
+
+    PlayLoadedEvent("event:/ContactSounds/Spotlight");
 }

@@ -14,6 +14,7 @@ private:
 	Vehicle* pVehicle;
 
     bool isTakingBoost = false;
+    bool isInTunnel = false;
 
 public:
     static VehicleManager& GetInstance() {
@@ -25,9 +26,12 @@ public:
     void HandleInput();
 
 	Vehicle* GetVehicle() { return pVehicle; }
-	bool IsTakingBoost() { return isTakingBoost; }
 
-    void SetIsTakingBoost(bool _bool) { isTakingBoost = _bool; }
+	bool const IsTakingBoost() { return isTakingBoost; }
+    void SetIsTakingBoost(const bool _bool) { isTakingBoost = _bool; }
+
+    bool const IsInTunnel() { return isInTunnel; }
+    void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
 
     void SideUpVehicle();
 

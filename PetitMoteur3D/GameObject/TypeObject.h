@@ -16,11 +16,13 @@ struct STypeObject
 
 		eTriggerStorm = 7,
 		eTriggerChangingBiome = 8,
-		eTriggerBoost = 9,
-		eTriggerMysterieBox = 10,
-		eTriggerGoalVache = 11,
+		eTriggerEntryTunnel = 9,
+		eTriggerExitTunnel = 10,
+		eTriggerBoost = 11,
+		eTriggerMysterieBox = 12,
+		eTriggerGoalVache = 13,
 
-		eVache = 12,
-		ePenguin = 13,
+		eVache = 14,
+		ePenguin = 15,
 	};
 };

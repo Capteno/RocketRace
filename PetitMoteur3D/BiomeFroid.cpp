@@ -78,17 +78,16 @@ void BiomeFroid::InitAnimals() {
 
 void BiomeFroid::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
-	InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	//InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	//InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }
 
 void BiomeFroid::InitTriggers() {
 	InitTriggChangementBiome();
 	InitBoostsMysteries();
+	InitTriggTunnel();
 }
-
-
 
 // ==================================================================================================================================================== //
 // ============================================================ INITIALISATION DES RELIEFS ============================================================ //
@@ -353,6 +352,24 @@ void BiomeFroid::InitTriggChangementBiome() {
 	if (pPhysXtriggChangBiome != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
 		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggChangBiome);
+		invTriggers.push_back(pObjectMur);
+	}
+}
+
+void BiomeFroid::InitTriggTunnel() {
+	PxRigidStatic* pPhysXtriggTunnel1 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_FROID_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerEntryTunnel);
+
+	if (pPhysXtriggTunnel1 != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggTunnel1);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggTunnel1);
+		invTriggers.push_back(pObjectMur);
+	}
+
+	PxRigidStatic* pPhysXtriggTunnel2 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_FROID_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerExitTunnel);
+
+	if (pPhysXtriggTunnel2 != nullptr) {
+		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggTunnel2);
+		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggTunnel2);
 		invTriggers.push_back(pObjectMur);
 	}
 }
