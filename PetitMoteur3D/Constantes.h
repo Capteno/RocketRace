@@ -156,6 +156,8 @@ constexpr float			X_TUNNEL			= 38.0f;						//
 constexpr float			Y_TUNNEL			= 280.0f;						//
 constexpr float			Z_TUNNEL			= 130.0f;						//
 																			//
+// ================================ TRIGGER ===============================	//
+																			//
 constexpr float			X_TRIGGER			= 30.0f;						//
 constexpr float			Y_TRIGGER			= 30.0f;						//
 constexpr float			Z_TRIGGER			= 0.1f;							//
@@ -191,6 +193,46 @@ const	  PxTransform	TRANSFORM_TRIGGER_GOAL_VACHE(						//
 						PxVec3(	X_POS_TRIGGER_GOAL_VACHE,					//
 								Y_POS_TRIGGER_GOAL_VACHE,					// 
 								Z_POS_TRIGGER_GOAL_VACHE),					//
+								ROT_TRIGGER);								//
+																			//
+constexpr float			X_POS_TRIGGER_TUNNEL_CHAUD_AB = 0.0f;				//
+constexpr float			Y_POS_TRIGGER_TUNNEL_CHAUD_AB = 145.0f;				//
+constexpr float			Z_POS_TRIGGER_TUNNEL_CHAUD_AB = -580.0f;			//
+																			//
+const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_CHAUD_AB(					//
+						PxVec3(	X_POS_TRIGGER_TUNNEL_CHAUD_AB,				//
+								Y_POS_TRIGGER_TUNNEL_CHAUD_AB,				// 
+								Z_POS_TRIGGER_TUNNEL_CHAUD_AB),				//
+								ROT_TRIGGER);								//
+																			//
+constexpr float			X_POS_TRIGGER_TUNNEL_CHAUD_BA = 0.0f;				//
+constexpr float			Y_POS_TRIGGER_TUNNEL_CHAUD_BA = 51.0f;				//
+constexpr float			Z_POS_TRIGGER_TUNNEL_CHAUD_BA = 598.0f;				//
+																			//	
+const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_CHAUD_BA(					//
+						PxVec3(	X_POS_TRIGGER_TUNNEL_CHAUD_BA,				//
+								Y_POS_TRIGGER_TUNNEL_CHAUD_BA,				// 
+								Z_POS_TRIGGER_TUNNEL_CHAUD_BA),				//
+								ROT_TRIGGER);								//
+																			//
+constexpr float			X_POS_TRIGGER_TUNNEL_FROID_BA = 0.0f;				//
+constexpr float			Y_POS_TRIGGER_TUNNEL_FROID_BA = -69.0f;				//
+constexpr float			Z_POS_TRIGGER_TUNNEL_FROID_BA = 596.0f;				//
+																			//
+const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_FROID_BA(					//
+						PxVec3(	X_POS_TRIGGER_TUNNEL_FROID_BA,				//
+								Y_POS_TRIGGER_TUNNEL_FROID_BA,				// 
+								Z_POS_TRIGGER_TUNNEL_FROID_BA),				//
+								ROT_TRIGGER);								//
+																			//
+constexpr float			X_POS_TRIGGER_TUNNEL_FROID_AB = 0.0f;				//
+constexpr float			Y_POS_TRIGGER_TUNNEL_FROID_AB = -98.0f;				//
+constexpr float			Z_POS_TRIGGER_TUNNEL_FROID_AB = -592.0f;			//
+																			//	
+const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_FROID_AB(					//
+						PxVec3(	X_POS_TRIGGER_TUNNEL_FROID_AB,				//
+								Y_POS_TRIGGER_TUNNEL_FROID_AB,				// 
+								Z_POS_TRIGGER_TUNNEL_FROID_AB),				//
 								ROT_TRIGGER);								//
 																			//
 // ================================ MAISON ================================	//

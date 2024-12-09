@@ -12,6 +12,7 @@ public:
 	void InitTriggers();
 	void InitTriggChangementBiome();
 	void InitTriggGoalVache();
+	void InitTriggTunnel();
 
 	void InitReliefs();
 	void InitMountains();
@@ -33,7 +34,6 @@ public:
 	void InitTrees();
 	void InitHaybales();
 	void InitBarriers();
-
 
 	void InitBoostsMysteries();
 	void EraseAllBoosts();
