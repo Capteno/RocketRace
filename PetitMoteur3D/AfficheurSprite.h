@@ -26,7 +26,7 @@ namespace PM3D
 	class AfficheurSprite : public Objet3D
 	{
 	public:
-		AfficheurSprite();
+		AfficheurSprite(std::string s = "Sprite1");
 		virtual ~AfficheurSprite();
 		virtual void Anime(float tempsEcoule) {};
 		virtual void Draw();
@@ -65,6 +65,7 @@ namespace PM3D
 		};
 		static CSommetSprite sommets[6];
 
+		std::string shaderName;
 		virtual void InitEffet();
 
 		std::vector<std::pair<std::unique_ptr<CSprite>, bool>> tabSprites;
@@ -72,6 +73,8 @@ namespace PM3D
 		struct ShadersParams
 		{
 			XMMATRIX matWVP; // la matrice totale
+			float percentage;
+			XMFLOAT3	remplissage;			// Ne sert à rien, garanti le multiple de 16
 		};
 
 	};

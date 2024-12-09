@@ -46,6 +46,7 @@ private:
     DirectXMeshObject* miniMapObject;
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
+    std::unique_ptr<AfficheurSprite> bar;
 
 
 public:
@@ -81,10 +82,12 @@ public:
     void AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, std::function<void()>& _f);
     void AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol);
     void AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f);
+    void AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f);
     void HandleInputs();
     void UpdateUI();
     void DetectClickOnButton(long x, long y);
     void DetectHoverOnButton(long x, long y);
+    void Render();
 
 
 };

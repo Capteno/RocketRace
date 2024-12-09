@@ -771,5 +771,8 @@
     <FxCompile Include="Shaders\BW.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
+    <FxCompile Include="Shaders\Bar.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

@@ -241,7 +241,7 @@ private:
 
 		EndRenderShadowMaps();
 
-		// ===== Post FX =====
+		// ===== Scene & Post FX =====
 		PostFXManager::GetInstance().BeginRenderPostFX();
 
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
@@ -251,11 +251,11 @@ private:
 
 		PostFXManager::GetInstance().EndRenderPostFX();
 
-		// ===== Scene & UI =====
+		// ===== UI =====
 		BeginRenderMiniMap();
 		UIManager::GetInstance().UpdateMiniMap();
 		EndRenderMiniMap();
-		UIManager::GetInstance().GetMesh()->Draw(); // On dessine l'interface utilisateur
+		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
 		EndRenderSceneSpecific();
 	}

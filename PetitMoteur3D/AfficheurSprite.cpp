@@ -23,8 +23,9 @@ namespace PM3D
 		CSommetSprite(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
 	};
 
-	AfficheurSprite::AfficheurSprite()
+	AfficheurSprite::AfficheurSprite(string s)
 	{
+		shaderName = s;
 		// Création du vertex buffer et copie des sommets
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
 		D3D11_BUFFER_DESC bd;
@@ -55,7 +56,7 @@ namespace PM3D
 		pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer);
 
 		// Pour l’effet
-		pEffet = ShaderManager::GetInstance().GetShader("Sprite1")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader(shaderName)->GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -120,6 +121,11 @@ namespace PM3D
 				// Initialiser et sélectionner les « constantes » de l’effet
 				ShadersParams sp;
 				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim);
+				sp.percentage = 0.0f;
+				if (MoteurWindows::GetInstance().GetGameState() == PAUSE || MoteurWindows::GetInstance().GetGameState() == GAME)
+				{
+					sp.percentage = SpaceManager::GetInstance().GetPercent();
+				}
 				if (tabSprites[i].first->bPanneau) {
 					const XMMATRIX& viewProj =
 						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
