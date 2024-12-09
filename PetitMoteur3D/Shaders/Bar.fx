@@ -28,11 +28,11 @@ float4 BarPS(VS_Sortie vs) : SV_Target
     {
         if (vs.coordTex.x < percentage)
         {
-            couleurTexture = float4(0, 1, 0, 1);
+            couleurTexture = float4(0.9, 0.1, 0.1, 1);
         }
         else
         {
-            couleurTexture = float4(1, 0, 0, 1);
+            couleurTexture = float4(0.1, 0.85, 1, 1);
         }
     }
     return couleurTexture;        

@@ -139,6 +139,7 @@ void UIManager::Init() {
 	AddUIImage("miniMap", XMINT2(width / 6-10, height / 6+10), XMINT2(20, 20), "Textures/upArrow.dds", f_void);
 	AddUIBar("bar", XMINT2(width/2-150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void);
 	AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), "Textures/skull.dds", f_void);
+	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(20, 20), "Textures/car.dds", f_void);
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
@@ -220,6 +221,7 @@ void UIManager::UpdateUI() {
 		ShowUIObject("miniMap");
 		ShowUIObject("bar");
 		ShowUIObject("skull");
+		ShowUIObject("car");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
@@ -232,6 +234,7 @@ void UIManager::UpdateUI() {
 		ShowUIObject("miniMap");
 		ShowUIObject("bar");
 		ShowUIObject("skull");
+		ShowUIObject("car");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
