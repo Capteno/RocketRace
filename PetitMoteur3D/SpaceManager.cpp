@@ -70,7 +70,7 @@ float SpaceManager::GetPercent() {
 
 	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
 
-	return percent;
+	return 1-percent;
 }
 
 void SpaceManager::SimulateGravity() {

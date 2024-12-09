@@ -94,12 +94,22 @@ void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::st
 		XMFLOAT2(static_cast<float>(position.x) / width, static_cast<float>(position.y) / height),
 		XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), key, _f) });
 }
+void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f) {
+	int key = bar->AjouterSprite(texture, position.x, position.y, size.x, size.y);
+
+	uiObjects.insert(std::pair{ id, new UIImage(
+		XMFLOAT2(static_cast<float>(position.x) / width, static_cast<float>(position.y) / height),
+		XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), key, _f) });
+}
 
 void UIManager::Init() {
 	//======================================================================= UI ==========================================================================
 	// Création d’un objet sprite
 	// Création de l’afficheur de sprites et ajout des sprites
 	std::unique_ptr<AfficheurSprite> pAfficheurSprite = std::make_unique<AfficheurSprite>();
+	// Creation de la barre
+	std::unique_ptr<AfficheurSprite> pAfficheurSprite2 = std::make_unique<AfficheurSprite>("Bar");
+	bar = std::move(pAfficheurSprite2);
 	/*pAfficheurSprite->AjouterSprite("Textures/Transparent.dds", 200, 400);
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
@@ -127,6 +137,9 @@ void UIManager::Init() {
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
 	UpdateUIText("miniMap", std::wstring(L"."));*/
 	AddUIImage("miniMap", XMINT2(width / 6-10, height / 6+10), XMINT2(20, 20), "Textures/upArrow.dds", f_void);
+	AddUIBar("bar", XMINT2(width/2-150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void);
+	AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), "Textures/skull.dds", f_void);
+	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(20, 20), "Textures/car.dds", f_void);
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
@@ -189,6 +202,9 @@ void UIManager::HandleInputs() {
 }
 
 void UIManager::UpdateUI() {
+	float skullX = width / 2 - 150 + SpaceManager::GetInstance().GetPercent()*300 -10;
+	float skullY = 30;
+	MoveUIObject("skull", skullX, skullY);
 	for (auto& pair : uiObjects) {
 		HideUIObject(pair.first);
 	}
@@ -203,16 +219,22 @@ void UIManager::UpdateUI() {
 		break;
 	case GAME:
 		ShowUIObject("miniMap");
+		ShowUIObject("bar");
+		ShowUIObject("skull");
+		ShowUIObject("car");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
-		UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed())) + L" km/h");
+		UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
 
 		UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
 		//UpdateMiniMap();
 		break;
 	case PAUSE:
 		ShowUIObject("miniMap");
+		ShowUIObject("bar");
+		ShowUIObject("skull");
+		ShowUIObject("car");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
@@ -271,4 +293,11 @@ void UIManager::UpdateMiniMap() {
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 
 	miniMapObject->GetMesh()->Draw();
+}
+
+void UIManager::Render(){
+	if (MoteurWindows::GetInstance().GetGameState() == PAUSE || MoteurWindows::GetInstance().GetGameState() == GAME)
+		bar->Draw();
+	mesh->Draw();
+
 }
