@@ -10,6 +10,9 @@
 
 class Biome
 {
+private:
+    static float time;
+
 protected:
     std::vector<PhysXStaticObject*> invTriggers;                                // Triggers invisibles
     std::vector<StaticMeshObject*>  visTriggers;                                // Triggers visibles
@@ -18,6 +21,7 @@ protected:
     std::unordered_map<StaticMeshObject*, std::pair<int, int>>  colliders;      // Obstacles
 
     unsigned int nbMysterieBoxTaken = 0;
+
 
 public:
     Biome() = default;

@@ -6,6 +6,7 @@
 #include "../PhysXManager.h"
 #include "../RenderManager.h"
 #include "../VehicleManager.h"
+#include "../AudioManager.h"
 #include "TypeObject.h"
 #include "../Constantes.h"
 
@@ -147,6 +148,7 @@ void Vehicle::stepPhysics(float timestep)
 		float speed = rigidDynamic->getLinearVelocity().magnitude();
 		
 		rigidDynamic->addForce(forward * (4'000+(40 - speed) / 40 *60'000), PxForceMode::eIMPULSE, true);
+		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Boost");
 
 		VehicleManager::GetInstance().SetIsTakingBoost(false);
 	}

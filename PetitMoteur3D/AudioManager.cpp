@@ -69,6 +69,7 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/ContactSounds/Animaux/Penguin");
 
     LoadEvent("event:/ContactSounds/GOAL");
+    LoadEvent("event:/ContactSounds/Boost");
 
     LoadEvent("event:/ContactSounds/Spotlight/Spotlight");
     LoadEvent("event:/ContactSounds/Spotlight/Spotlight Bad");
@@ -271,7 +272,7 @@ void AudioManager::StopAllChannels() {
 
 void AudioManager::Update() {
     if (!isMuted) {
-        float percent = SpaceManager::GetInstance().GetPercent();
+        float percent = 1 - SpaceManager::GetInstance().GetPercent();
 
         UpdateEngineSound();
 
