@@ -39,6 +39,11 @@ struct VS_Sortie
     float2 coordTex : TEXCOORD16;
 };
 
+float LinearizeDepth(float depth, float nearPlane, float farPlane)
+{
+    return nearPlane * farPlane / (farPlane + depth * (nearPlane - farPlane));
+}
+
 SamplerComparisonState cmpSampler
 {
    // sampler state
@@ -146,7 +151,28 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
  
     float shadowFactor = sum / 16.0;
 
-    return couleurAmbient + shadowFactor * couleurLight;
+    if (isSpot)
+    {
+      
+        PosLight.x = PosLight.x * 2.0f - 1.0f;
+        PosLight.y = -PosLight.y * 2.0f + 1.0f;
+        float d = saturate(length(PosLight.xy));
+        d = smoothstep(0.0, 1.0, d);
+        
+        float depth = LinearizeDepth(PosLight.z, 1.0, 200.0);
+        float distanceFactor = (200.0 - depth) / (200.0 - 1.0);
+        distanceFactor = smoothstep(0.0, 1.0, distanceFactor);
+        distanceFactor = distanceFactor * distanceFactor * distanceFactor;
+        
+        float factor = distanceFactor * (1 - d) * shadowFactor;
+        
+        return couleurAmbient + couleurLight * factor;
+    }
+    else
+    {
+        return couleurAmbient + shadowFactor * couleurLight;
+    }
+    
 }
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target

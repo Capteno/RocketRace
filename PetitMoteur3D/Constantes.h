@@ -280,7 +280,7 @@ constexpr float		SPOT_NEAR_PLANE = 1.0f;									//
 constexpr float		SPOT_FAR_PLANE = 20.0f;									//
 constexpr float		SPOT_FOV = XM_PI / 2.5f;								//
 																			//
-constexpr float		HEADLIGHT_NEAR_PLANE = 0.008f;							// Pour eclairer derriere le sol
+constexpr float		HEADLIGHT_NEAR_PLANE = 1.8f;							// Pour eclairer derriere le sol
 constexpr float		HEADLIGHT_FAR_PLANE = 200.0f;							//
 constexpr float		HEADLIGHT_FOV = XM_PI / 6.0f;							//
 																			//

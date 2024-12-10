@@ -32,17 +32,18 @@ void Headlight::Update()
 
 	if (type == Cote::DROITE) { lateral = -lateral; }
 
-	PxVec3 posHL = pos + 0.9f * lateral + 3.7f * forward + 0.45f * up;
+	PxVec3 posHL = pos + 0.9f * lateral + 3.7f * forward + 1.2f * up;
 
 	posLight = XMVectorSet(-posHL.x, posHL.y, posHL.z, 1.0f);
 	dirLight = XMVectorSet(-forward.x, forward.y, forward.z, 0.0f);
 	upLight = XMVectorSet(-up.x, up.y, up.z, 0.0f);
 
-	float angleDeviation = -0.1f;
+	float angleDeviation = -0.08f;
 	if (type == Cote::DROITE) { angleDeviation = -angleDeviation; }
 
 	XMMATRIX rotationMatrix = XMMatrixRotationAxis(upLight, angleDeviation);
 	dirLight = XMVector3Transform(dirLight, rotationMatrix);
+	dirLight = XMVectorAdd(dirLight, -0.15f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
 
 	lightParams.Position = posLight;
 	//dirLight = -dirLight;
