@@ -70,7 +70,7 @@ float SpaceManager::GetPercent() {
 
 	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
 
-	return percent;
+	return 1-percent;
 }
 
 void SpaceManager::SimulateGravity() {
@@ -147,6 +147,7 @@ void SpaceManager::RestartGame() {
 	VehicleManager::GetInstance().GetVehicle()->initVehicle();
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear	= 1;
 	VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.gearboxState.targetGear	= 1;
+	VehicleManager::GetInstance().SetIsInTunnel(false);
 
 	// ===== RESTART STORM ===== //
 	pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);

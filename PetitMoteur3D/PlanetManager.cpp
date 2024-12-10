@@ -106,8 +106,8 @@ void PlanetManager::UpdatePhysXActors() {
 }
 
 void PlanetManager::UpdateSoundsNewBiome() {
-	if (pCurrentBiome == pBiomeWarm) { AudioManager::GetInstance().EntryBiomeWarm(); }
-	else { AudioManager::GetInstance().EntryBiomeCold(); }
+	if (pCurrentBiome == pBiomeWarm) { AudioManager::GetInstance().OnEntryBiomeWarm(); }
+	else { AudioManager::GetInstance().OnEntryBiomeCold(); }
 }
 
 void PlanetManager::Anime(float tempsEcoule) {

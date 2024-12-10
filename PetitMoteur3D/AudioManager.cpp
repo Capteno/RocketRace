@@ -2,13 +2,17 @@
 #include "AudioManager.h"
 #include "VehicleManager.h"
 #include "SpaceManager.h"
+#include "InputManager.h"
+
+// ==================================================================================================================================================== //
+// ================================================================== INITIALISATION ================================================================== //
+// ==================================================================================================================================================== //
 
 void AudioManager::Init() {
     sgpImplementation = new Implementation;
 
     LoadBanks();
     LoadEvents();
-    SetVolumeEvents();
 
 	OnTitleScreen();
 
@@ -19,15 +23,31 @@ void AudioManager::Init() {
 #endif
 }
 
+// ==================================================================================================================================================== //
+// ==================================================================== CHARGEMENT ==================================================================== //
+// ==================================================================================================================================================== //
+
 void AudioManager::LoadBanks() {
     LoadBank("Sons\\Bank\\Desktop\\Vehicles.bank",          FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\FrequenceSounds.bank",   FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\OST.bank",               FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\ContactSounds.bank",     FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\DistanceSounds.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Radio.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
 
     LoadBank("Sons\\Bank\\Desktop\\Master.bank",            FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\Master.strings.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
+}
+
+void AudioManager::LoadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
+    auto tFoundIt = sgpImplementation->mBanks.find(strBankName);
+    if (tFoundIt != sgpImplementation->mBanks.end())
+        return;
+    FMOD::Studio::Bank* pBank;
+    AudioManager::ErrorCheck(sgpImplementation->mpStudioSystem->loadBankFile(strBankName.c_str(), flags, &pBank));
+    if (pBank) {
+        sgpImplementation->mBanks[strBankName] = pBank;
+    }
 }
 
 void AudioManager::LoadEvents() {
@@ -39,121 +59,43 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/FrequenceSounds/Birds");
     LoadEvent("event:/FrequenceSounds/OhOhOh");
 
-    LoadEvent("event:/ContactSounds/Cow");
-    LoadEvent("event:/ContactSounds/Penguin");
+    LoadEvent("event:/Radio/Changement");
+    LoadEvent("event:/Radio/Radio1");
+    LoadEvent("event:/Radio/Radio2");
+
+    LoadEvent("event:/ContactSounds/Statics/Hay");
+
+    LoadEvent("event:/ContactSounds/Animaux/Cow");
+    LoadEvent("event:/ContactSounds/Animaux/Penguin");
+
     LoadEvent("event:/ContactSounds/GOAL");
-    LoadEvent("event:/ContactSounds/Spotlight");
-    LoadEvent("event:/ContactSounds/Spotlight Bad");
-    LoadEvent("event:/ContactSounds/Spotlight Good");
+
+    LoadEvent("event:/ContactSounds/Spotlight/Spotlight");
+    LoadEvent("event:/ContactSounds/Spotlight/Spotlight Bad");
+    LoadEvent("event:/ContactSounds/Spotlight/Spotlight Good");
 
     LoadEvent("event:/DistanceSounds/Storm");
     LoadEvent("event:/DistanceSounds/Heart");
     LoadEvent("event:/DistanceSounds/Thunder");
 }
 
-void AudioManager::SetVolumeEvents() {
-    SetVolumeEvent("event:/Vehicles/Car Engine", 0.0f);
-
-    SetVolumeEvent("event:/OST/OST Biome Chaud", -20.0f);
-    SetVolumeEvent("event:/OST/OST Biome Froid", -20.0f);
-
-    SetVolumeEvent("event:/FrequenceSounds/Birds", -25.0f);
-    SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -25.0f);
-
-    SetVolumeEvent("event:/ContactSounds/Cow", -20.0f);
-    SetVolumeEvent("event:/ContactSounds/Penguin", -20.0f);
-    SetVolumeEvent("event:/ContactSounds/GOAL", -15.0f);
-    SetVolumeEvent("event:/ContactSounds/Spotlight", -10.0f);
-    SetVolumeEvent("event:/ContactSounds/Spotlight Bad", -10.0f);
-    SetVolumeEvent("event:/ContactSounds/Spotlight Good", -10.0f);
-
-    SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
-    SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
-    SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
-}
-
-float CalculateDistance(const FMOD_VECTOR& point1, const FMOD_VECTOR& point2) {
-    return std::sqrt(std::pow(point2.x - point1.x, 2) +
-        std::pow(point2.y - point1.y, 2) +
-        std::pow(point2.z - point1.z, 2));
-}
-
-void AudioManager::Update() {
-    if (!isMuted) {
-        float percent = SpaceManager::GetInstance().GetPercent();
-
-        UpdateEngineSound();
-
-        UpdateThunderSound(percent);
-        UpdateAmbientSound(percent);
-        UpdateHeartSound(percent);
-
-        sgpImplementation->Update();
+void AudioManager::LoadEvent(const std::string& strEventName) {
+    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundit != sgpImplementation->mEvents.end())
+        return;
+    FMOD::Studio::EventDescription* pEventDescription = NULL;
+    FMOD_RESULT result = sgpImplementation->mpStudioSystem->getEvent(strEventName.c_str(), &pEventDescription);
+    AudioManager::ErrorCheck(result);
+    if (pEventDescription) {
+        FMOD::Studio::EventInstance* pEventInstance = NULL;
+        AudioManager::ErrorCheck(pEventDescription->createInstance(&pEventInstance));
+        if (pEventInstance) {
+            sgpImplementation->mEvents[strEventName] = pEventInstance;
+        }
     }
 }
 
-void AudioManager::UpdateEngineSound() {
-    float rpmBrute = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
-
-    float rpm;
-
-    if (rpmBrute < 300) {
-        rpm = 1000.0f;
-    }
-    else if (rpmBrute > 420) {
-        rpm = 6000.0f;
-    }
-    else {
-        rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
-    }
-
-    SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);
-}
-
-void AudioManager::UpdateThunderSound(float percent) {
-    if (percent > 0.5) {
-        SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
-    }
-    else {
-        const float db = -40.0f * (percent / 0.2f);
-        SetVolumeEvent("event:/DistanceSounds/Thunder", db);
-    }
-}
-
-void AudioManager::UpdateAmbientSound(float percent) {
-    if (percent > 0.2) {
-        SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
-
-        SetVolumeEvent("event:/FrequenceSounds/Birds", -25.0f);
-        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -25.0f);
-
-        SetVolumeEvent("event:/OST/OST Biome Chaud", -20.0f);
-        SetVolumeEvent("event:/OST/OST Biome Froid", -20.0f);
-    }
-    else {
-        const float dB = -40.0f * (percent / 0.2f);
-        SetVolumeEvent("event:/DistanceSounds/Storm", dB);
-
-        SetVolumeEvent("event:/FrequenceSounds/Birds", -80.0f);
-        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
-
-        const float dbOST = -80.0f + (percent / 0.2f) * 55.0f;
-        SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
-        SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
-    }
-}
-
-void AudioManager::UpdateHeartSound(float percent) {
-    if (percent > 0.05) {
-        SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
-    }
-    else {
-        SetVolumeEvent("event:/DistanceSounds/Heart", 0.0f);
-    }
-}
-
-void AudioManager::LoadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream)
-{
+void AudioManager::LoadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream) {
     auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
     if (tFoundIt != sgpImplementation->mSounds.end())
         return;
@@ -171,8 +113,7 @@ void AudioManager::LoadSound(const std::string& strSoundName, bool b3d, bool bLo
 
 }
 
-void AudioManager::UnLoadSound(const std::string& strSoundName)
-{
+void AudioManager::UnLoadSound(const std::string& strSoundName) {
     auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
     if (tFoundIt == sgpImplementation->mSounds.end())
         return;
@@ -181,8 +122,100 @@ void AudioManager::UnLoadSound(const std::string& strSoundName)
     sgpImplementation->mSounds.erase(tFoundIt);
 }
 
-int AudioManager::PlaySound(const string& strSoundName, const Vector3& vPosition, float fVolumedB)
-{
+// ==================================================================================================================================================== //
+// ====================================================================== SETTERS ===================================================================== //
+// ==================================================================================================================================================== //
+
+void AudioManager::SetChannel3dPosition(int nChannelId, const Vector3& vPosition) {
+    auto tFoundIt = sgpImplementation->mChannels.find(nChannelId);
+    if (tFoundIt == sgpImplementation->mChannels.end())
+        return;
+
+    FMOD_VECTOR position = VectorToFmod(vPosition);
+    AudioManager::ErrorCheck(tFoundIt->second->set3DAttributes(&position, NULL));
+}
+
+void AudioManager::SetChannelVolume(int nChannelId, float fVolumedB) {
+    auto tFoundIt = sgpImplementation->mChannels.find(nChannelId);
+    if (tFoundIt == sgpImplementation->mChannels.end())
+        return;
+
+    AudioManager::ErrorCheck(tFoundIt->second->setVolume(dbToVolume(fVolumedB)));
+}
+
+void AudioManager::SetVolumeEvent(const std::string& strEventName, float fVolumedB) {
+    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundit == sgpImplementation->mEvents.end()) { return; }
+
+    AudioManager::ErrorCheck(tFoundit->second->setVolume(dbToVolume(fVolumedB)));
+}
+
+void AudioManager::SetVolumeAllEvents(float fVolumedB) {
+    for (auto& it : sgpImplementation->mEvents)
+    {
+        AudioManager::ErrorCheck(it.second->setVolume(dbToVolume(fVolumedB)));
+    }
+}
+
+void AudioManager::SetEventParameter(const string& strEventName, const string& strParameterName, float fValue) {
+    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundIt == sgpImplementation->mEvents.end()) {
+        return;
+    }
+
+    if (AudioManager::ErrorCheck(tFoundIt->second->setParameterByName(strParameterName.c_str(), fValue)) != FMOD_OK) {
+        return;
+    }
+}
+
+// ==================================================================================================================================================== //
+// ====================================================================== GETTERS ===================================================================== //
+// ==================================================================================================================================================== //
+
+FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const string& strEventName) const {
+    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundIt == sgpImplementation->mEvents.end())
+        return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
+
+    FMOD_STUDIO_PLAYBACK_STATE* state = new FMOD_STUDIO_PLAYBACK_STATE();
+    tFoundIt->second->getPlaybackState(state);
+
+    return *state;
+}
+
+void AudioManager::GetEventParameter(const string& strEventName, const string& strParameterName, float* parameter) {
+    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundIt == sgpImplementation->mEvents.end()) {
+        return;
+    }
+
+    if (AudioManager::ErrorCheck(tFoundIt->second->getParameterByName(strParameterName.c_str(), parameter)) != FMOD_OK) {
+        return;
+    }
+}
+
+// ==================================================================================================================================================== //
+// ======================================================================== PLAY ====================================================================== //
+// ==================================================================================================================================================== //
+
+void AudioManager::PlayEvent(const string& strEventName) {
+    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundit == sgpImplementation->mEvents.end()) {
+        LoadEvent(strEventName);
+        tFoundit = sgpImplementation->mEvents.find(strEventName);
+        if (tFoundit == sgpImplementation->mEvents.end())
+            return;
+    }
+    tFoundit->second->start();
+}
+
+void AudioManager::PlayLoadedEvent(const string& strEventName) {
+    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundit == sgpImplementation->mEvents.end()) { return; }
+    tFoundit->second->start();
+}
+
+int AudioManager::PlaySound(const string& strSoundName, const Vector3& vPosition, float fVolumedB) {
     int nChannelId = sgpImplementation->mnNextChannelId++;
     auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
     if (tFoundIt == sgpImplementation->mSounds.end())
@@ -211,83 +244,9 @@ int AudioManager::PlaySound(const string& strSoundName, const Vector3& vPosition
     return nChannelId;
 }
 
-void AudioManager::SetChannel3dPosition(int nChannelId, const Vector3& vPosition)
-{
-    auto tFoundIt = sgpImplementation->mChannels.find(nChannelId);
-    if (tFoundIt == sgpImplementation->mChannels.end())
-        return;
-
-    FMOD_VECTOR position = VectorToFmod(vPosition);
-    AudioManager::ErrorCheck(tFoundIt->second->set3DAttributes(&position, NULL));
-}
-
-void AudioManager::SetChannelVolume(int nChannelId, float fVolumedB)
-{
-    auto tFoundIt = sgpImplementation->mChannels.find(nChannelId);
-    if (tFoundIt == sgpImplementation->mChannels.end())
-        return;
-
-    AudioManager::ErrorCheck(tFoundIt->second->setVolume(dbToVolume(fVolumedB)));
-}
-
-void AudioManager::SetVolumeAllEvents(float fVolumedB)
-{
-	for (auto& it : sgpImplementation->mEvents)
-	{
-		AudioManager::ErrorCheck(it.second->setVolume(dbToVolume(fVolumedB)));
-	}
-}
-
-void AudioManager::SetVolumeEvent(const std::string& strEventName, float fVolumedB) {
-    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundit == sgpImplementation->mEvents.end()) { return; }
-    
-    AudioManager::ErrorCheck(tFoundit->second->setVolume(dbToVolume(fVolumedB)));
-}
-
-void AudioManager::LoadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
-    auto tFoundIt = sgpImplementation->mBanks.find(strBankName);
-    if (tFoundIt != sgpImplementation->mBanks.end())
-        return;
-    FMOD::Studio::Bank* pBank;
-    AudioManager::ErrorCheck(sgpImplementation->mpStudioSystem->loadBankFile(strBankName.c_str(), flags, &pBank));
-    if (pBank) {
-        sgpImplementation->mBanks[strBankName] = pBank;
-    }
-}
-
-void AudioManager::LoadEvent(const std::string& strEventName) {
-    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundit != sgpImplementation->mEvents.end())
-        return;
-    FMOD::Studio::EventDescription* pEventDescription = NULL;
-	FMOD_RESULT result = sgpImplementation->mpStudioSystem->getEvent(strEventName.c_str(), &pEventDescription);
-    AudioManager::ErrorCheck(result);
-    if (pEventDescription) {
-        FMOD::Studio::EventInstance* pEventInstance = NULL;
-        AudioManager::ErrorCheck(pEventDescription->createInstance(&pEventInstance));
-        if (pEventInstance) {
-            sgpImplementation->mEvents[strEventName] = pEventInstance;
-        }
-    }
-}
-
-void AudioManager::PlayEvent(const string& strEventName) {
-    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundit == sgpImplementation->mEvents.end()) {
-        LoadEvent(strEventName);
-        tFoundit = sgpImplementation->mEvents.find(strEventName);
-        if (tFoundit == sgpImplementation->mEvents.end())
-            return;
-    }
-    tFoundit->second->start();
-}
-
-void AudioManager::PlayLoadedEvent(const string& strEventName) {
-    auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundit == sgpImplementation->mEvents.end()) { return; }
-    tFoundit->second->start();
-}
+// ==================================================================================================================================================== //
+// ======================================================================== STOP ====================================================================== //
+// ==================================================================================================================================================== //
 
 void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
@@ -299,64 +258,217 @@ void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
     AudioManager::ErrorCheck(tFoundIt->second->stop(eMode));
 }
 
-bool AudioManager::IsEventPlaying(const string& strEventName) const {
-    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundIt == sgpImplementation->mEvents.end())
-        return false;
-
-	FMOD_STUDIO_PLAYBACK_STATE* state = new FMOD_STUDIO_PLAYBACK_STATE();
-    
-	FMOD_RESULT aaa = tFoundIt->second->getPlaybackState(state);
-
-    if ( *state == FMOD_STUDIO_PLAYBACK_PLAYING) {
-        return true;
-    }
-    return false;
-}
-
-FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const string& strEventName) const
-{
-	auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-	if (tFoundIt == sgpImplementation->mEvents.end())
-		return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
-
-	FMOD_STUDIO_PLAYBACK_STATE* state = new FMOD_STUDIO_PLAYBACK_STATE();
-	tFoundIt->second->getPlaybackState(state);
-
-	return *state;
-}
-
-void AudioManager::GetEventParameter(const string& strEventName, const string& strParameterName, float* parameter) {
-    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundIt == sgpImplementation->mEvents.end()) {
-        return;
-    }
-
-    if (AudioManager::ErrorCheck(tFoundIt->second->getParameterByName(strParameterName.c_str(), parameter)) != FMOD_OK) {
-        return;
+void AudioManager::StopAllChannels() {
+    for (auto& it : sgpImplementation->mChannels)
+    {
+        it.second->stop();
     }
 }
 
-void AudioManager::SetEventParameter(const string& strEventName, const string& strParameterName, float fValue) {
-    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-    if (tFoundIt == sgpImplementation->mEvents.end()) {
-        return;
-    }
+// ==================================================================================================================================================== //
+// ====================================================================== RUNNING ===================================================================== //
+// ==================================================================================================================================================== //
 
-    if (AudioManager::ErrorCheck(tFoundIt->second->setParameterByName(strParameterName.c_str(), fValue)) != FMOD_OK) {
-        return;
+void AudioManager::Update() {
+    if (!isMuted) {
+        float percent = SpaceManager::GetInstance().GetPercent();
+
+        UpdateEngineSound();
+
+        UpdateThunderSound(percent);
+        UpdateAmbientSound(percent);
+        UpdateHeartSound(percent);
+
+        UpdateRadio();
+
+        sgpImplementation->Update();
     }
 }
 
-void AudioManager::StopAllChannels()
-{
-	for (auto& it : sgpImplementation->mChannels)
-	{
-		it.second->stop();
+void AudioManager::UpdateEngineSound() {
+    float rpmBrute = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
+
+    float rpm;
+
+    if (rpmBrute < 300) {
+        rpm = 1000.0f;
+    }
+    else if (rpmBrute > 420) {
+        rpm = 6000.0f;
+    }
+    else {
+        rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
+    }
+
+    SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);
+}
+
+void AudioManager::UpdateThunderSound(float percent) {
+    if (percent > 0.5) {
+        SetVolumeEvent("event:/DistanceSounds/Thunder", -80.f);
+    }
+    else {
+        const float db = -40.0f * (percent / 0.2f);
+        SetVolumeEvent("event:/DistanceSounds/Thunder", db);
+    }
+}
+
+void AudioManager::UpdateAmbientSound(float percent) {
+    if (percent > 0.2) {
+        SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
+
+        SetVolumeEvent("event:/FrequenceSounds/Birds", 0.0f);
+        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", 0.0f);
+
+        if (!isRadioOn) {
+            SetVolumeEvent("event:/OST/OST Biome Chaud", 0.0f);
+            SetVolumeEvent("event:/OST/OST Biome Froid", 0.0f);
+        } 
+    }
+    else {
+        const float dB = -40.0f * (percent / 0.2f);
+
+        SetVolumeEvent("event:/DistanceSounds/Storm", dB);
+
+        SetVolumeEvent("event:/FrequenceSounds/Birds", -80.0f);
+        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
+
+        if (!isRadioOn) {
+            const float dbOST = -80.0f * (1.0f - (percent / 0.2f));
+            SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
+            SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
+        }
+    }
+
+    if (isRadioOn) {
+        SetVolumeEvent("event:/OST/OST Biome Chaud", -80.0f);
+        SetVolumeEvent("event:/OST/OST Biome Froid", -80.0f);
+    }
+}
+
+void AudioManager::UpdateHeartSound(float percent) {
+    if (percent > 0.05) {
+        SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
+    }
+    else {
+        SetVolumeEvent("event:/DistanceSounds/Heart", 0.0f);
+    }
+}
+
+void AudioManager::UpdateRadio() {
+    if (InputManager::GetInstance()->ToucheRelachee(DIK_R)) {
+        if (!isRadioOn) {
+            PlayLoadedEvent("event:/Radio/Changement");
+
+            if (currentRadio == 1)      { PlayLoadedEvent("event:/Radio/Radio1"); }
+            else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2"); }
+
+            SetVolumeEvent("event:/OST/OST Biome Chaud", -80.0f);
+            SetVolumeEvent("event:/OST/OST Biome Froid", -80.0f);
+        }
+        else {
+            if (currentRadio == 1)      { StopEvent("event:/Radio/Radio1"); }
+            else if (currentRadio == 2) { StopEvent("event:/Radio/Radio2"); }
+
+            PlayLoadedEvent("event:/Radio/Changement");
+
+            SetVolumeEvent("event:/OST/OST Biome Chaud", 0.0f);
+            SetVolumeEvent("event:/OST/OST Biome Froid", 0.0f);
+        }
+        isRadioOn = !isRadioOn;
+    }
+
+    if (InputManager::GetInstance()->ToucheRelachee(DIK_E) && isRadioOn) {
+        switch (currentRadio) {
+
+            case 1:
+                StopEvent("event:/Radio/Radio1");
+                PlayLoadedEvent("event:/Radio/Changement");
+                PlayLoadedEvent("event:/Radio/Radio2");
+                currentRadio = 2;
+                break;
+
+            case 2:
+                StopEvent("event:/Radio/Radio2");
+                PlayLoadedEvent("event:/Radio/Changement");
+                PlayLoadedEvent("event:/Radio/Radio1");
+                currentRadio = 1;
+                break;
+
+            default:
+                break;
+        }
+    }
+}
+
+// ==================================================================================================================================================== //
+// ===================================================================== ON ACTION ==================================================================== //
+// ==================================================================================================================================================== //
+
+void AudioManager::OnTitleScreen() {
+    PlaySound("Sons\\MP3\\TitleScreen_OST.mp3", { 0, 0, 0 }, -18.0f);
+}
+
+void AudioManager::OnPlay() {
+    StopAllChannels();
+
+    OnEntryBiomeWarm();
+
+    PlayLoadedEvent("event:/Vehicles/Car Engine");
+
+    PlayLoadedEvent("event:/DistanceSounds/Storm");
+    PlayLoadedEvent("event:/DistanceSounds/Heart");
+    PlayLoadedEvent("event:/DistanceSounds/Thunder");
+}
+
+void AudioManager::OnRetry() {
+    OnEntryBiomeWarm();
+}
+
+void AudioManager::OnMute() {
+	isMuted = !isMuted;
+	if (isMuted) {
+        AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
 	}
-
+	else {
+		AudioManager::GetInstance().SetVolumeAllEvents(0.0f);
+	}
+    sgpImplementation->Update();
 }
 
+void AudioManager::OnEntryBiomeWarm() {
+    StopEvent("event:/OST/OST Biome Froid", false);
+    StopEvent("event:/FrequenceSounds/OhOhOh", false);
+    PlayLoadedEvent("event:/OST/OST Biome Chaud");
+    PlayLoadedEvent("event:/FrequenceSounds/Birds");
+}
+
+void AudioManager::OnEntryBiomeCold() {
+    StopEvent("event:/OST/OST Biome Chaud", false);
+    StopEvent("event:/FrequenceSounds/Birds", false);
+    PlayLoadedEvent("event:/OST/OST Biome Froid");
+    PlayLoadedEvent("event:/FrequenceSounds/OhOhOh");
+}
+
+void AudioManager::OnVehicleEntryTunnel() {
+    if (SpaceManager::GetInstance().GetPercent() > 0.2) {
+        PlayLoadedEvent("event:/ContactSounds/Spotlight/Spotlight Good");
+    }
+    else {
+        PlayLoadedEvent("event:/ContactSounds/Spotlight/Spotlight Bad");
+    }
+}
+
+void AudioManager::OnVehicleExitTunnel() {
+    StopEvent("event:/ContactSounds/Spotlight/Spotlight Good", false);
+    StopEvent("event:/ContactSounds/Spotlight/Spotlight Bad", false);
+
+    PlayLoadedEvent("event:/ContactSounds/Spotlight/Spotlight");
+}
+
+// ==================================================================================================================================================== //
+// ======================================================================= UTILS ====================================================================== //
+// ==================================================================================================================================================== //
 
 FMOD_VECTOR AudioManager::VectorToFmod(const Vector3& vPosition) {
     FMOD_VECTOR fVec;
@@ -366,14 +478,27 @@ FMOD_VECTOR AudioManager::VectorToFmod(const Vector3& vPosition) {
     return fVec;
 }
 
-float AudioManager::dbToVolume(float dB)
-{
+float AudioManager::dbToVolume(float dB) {
     return powf(10.0f, 0.05f * dB);
 }
 
-float AudioManager::VolumeTodB(float volume)
-{
+float AudioManager::VolumeTodB(float volume) {
     return 20.0f * log10f(volume);
+}
+
+bool AudioManager::IsEventPlaying(const string& strEventName) const {
+    auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
+    if (tFoundIt == sgpImplementation->mEvents.end())
+        return false;
+
+    FMOD_STUDIO_PLAYBACK_STATE* state = new FMOD_STUDIO_PLAYBACK_STATE();
+
+    FMOD_RESULT aaa = tFoundIt->second->getPlaybackState(state);
+
+    if (*state == FMOD_STUDIO_PLAYBACK_PLAYING) {
+        return true;
+    }
+    return false;
 }
 
 int AudioManager::ErrorCheck(FMOD_RESULT result) {
@@ -387,69 +512,10 @@ int AudioManager::ErrorCheck(FMOD_RESULT result) {
     return 0;
 }
 
+// ==================================================================================================================================================== //
+// ====================================================================== CLEAN UP ==================================================================== //
+// ==================================================================================================================================================== //
+
 void AudioManager::Cleanup() {
     delete sgpImplementation;
-}
-
-void AudioManager::OnTitleScreen()
-{
-    PlaySound("Sons\\MP3\\TitleScreen_OST.mp3", { 0, 0, 0 }, -18.0f);
-}
-
-void AudioManager::OnPlay() {
-    StopAllChannels();
-
-    EntryBiomeWarm();
-
-    PlayLoadedEvent("event:/Vehicles/Car Engine");
-
-    PlayLoadedEvent("event:/DistanceSounds/Storm");
-    PlayLoadedEvent("event:/DistanceSounds/Heart");
-    PlayLoadedEvent("event:/DistanceSounds/Thunder");
-}
-
-void AudioManager::OnRetry() {
-    EntryBiomeWarm();
-}
-
-void AudioManager::OnMute()
-{
-	isMuted = !isMuted;
-	if (isMuted) {
-        AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
-	}
-	else {
-		AudioManager::GetInstance().SetVolumeAllEvents(0.0f);
-	}
-    sgpImplementation->Update();
-}
-
-void AudioManager::EntryBiomeWarm() {
-    StopEvent("event:/OST/OST Biome Froid", false);
-    StopEvent("event:/FrequenceSounds/OhOhOh", false);
-    PlayLoadedEvent("event:/OST/OST Biome Chaud");
-    PlayLoadedEvent("event:/FrequenceSounds/Birds");
-}
-
-void AudioManager::EntryBiomeCold() {
-    StopEvent("event:/OST/OST Biome Chaud", false);
-    StopEvent("event:/FrequenceSounds/Birds", false);
-    PlayLoadedEvent("event:/OST/OST Biome Froid");
-    PlayLoadedEvent("event:/FrequenceSounds/OhOhOh");
-}
-
-void AudioManager::VehicleEntryTunnel() {
-    if (SpaceManager::GetInstance().GetPercent() > 0.2) {
-        PlayLoadedEvent("event:/ContactSounds/Spotlight Good");
-    }
-    else {
-        PlayLoadedEvent("event:/ContactSounds/Spotlight Bad");
-    }
-}
-
-void AudioManager::VehicleExitTunnel() {
-    StopEvent("event:/ContactSounds/Spotlight Good", false);
-    StopEvent("event:/ContactSounds/Spotlight Bad", false);
-
-    PlayLoadedEvent("event:/ContactSounds/Spotlight");
 }

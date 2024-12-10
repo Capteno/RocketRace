@@ -4,13 +4,13 @@ struct STypeObject
 {
 	enum Enum
 	{
-		eGravityCenter = 0,
-		ePlanet = 1,
+		ePlanet = 0,
 
-		eVehicule = 2,
-		eCamera = 3,
+		eVehicule = 1,
+		eCamera = 2,
 
-		eHardObject = 4,
+		eHardObject = 3,
+		eHayBale = 4,
 		eDeadZone = 5,
 		eExitWall = 6,
 
