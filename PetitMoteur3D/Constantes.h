@@ -94,6 +94,11 @@ constexpr float			GRAVITY_VALUE		= 110.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 const	  PxTransform	INIT_TRANSFORM_PLANET(PxVec3(0.0f, 0.0f, 0.0f));	//
 																			//
+// ========================= BIOME FROID OBSTACLES ======================== //
+																			//
+constexpr int			END_TURN_ROCHE = 1;									//
+constexpr int			END_TURN_AVALANCHE = 3;								//
+																			//
 // =============================== TRIGGER ================================ //
 																			//
 constexpr float			X_BOX_TRIGGER		= 2.0f;							//

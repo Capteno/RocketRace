@@ -36,6 +36,7 @@ std::vector <DynamicMeshObject*> BiomeFroid::GetPenguins() {
 
 void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
+	InitMoon();
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
@@ -56,6 +57,15 @@ void BiomeFroid::InitReliefs() {
 	InitExitWall();
 }
 
+void BiomeFroid::InitMoon() {
+	ChargeurOBJ chargeurMoon;
+
+	chargeurMoon.Chargement(ParametresChargement{ "Moon.obj", ".\\modeles\\Global\\" });
+	std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
+	pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+	backSets.push_back(new DirectXMeshObject(std::move(pDirectXOBJ)));
+}
+
 void BiomeFroid::InitDeathZones() {
 	//InitWaterZones();
 }
@@ -67,9 +77,16 @@ void BiomeFroid::InitBuildings() {
 
 void BiomeFroid::InitProps() {
 	InitTrees();
-	InitBarriers();
-	InitPetitsCones();
-	InitGrandsCones();
+	
+	//=== Barrieres ===//
+	InitBarrieres("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_RocheBarriere.txt", END_TURN_ROCHE);
+	InitBarrieres("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_AvalancheBarriere.txt", END_TURN_AVALANCHE);
+	//=== Petit cônes ===//
+	InitPetitsCones("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_RochePetitCone.txt", END_TURN_ROCHE);
+	InitPetitsCones("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_AvalanchePetitCone.txt", END_TURN_AVALANCHE);
+	//=== Grands cônes ===//
+	InitGrandsCones("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_RocheGrandCone.txt", END_TURN_ROCHE);
+	InitGrandsCones("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_AvalancheGrandCone.txt", END_TURN_AVALANCHE);
 }
 
 void BiomeFroid::InitAnimals() {
@@ -111,11 +128,11 @@ void BiomeFroid::InitMountains() {
 void BiomeFroid::InitRocks() {
 	ChargeurOBJ chargeurRoche1;
 	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
-	CreateCollidersCookedBlender(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, END_TURN_ROCHE), STypeObject::eHardObject, true, false);
 
 	ChargeurOBJ chargeurRoche2;
 	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
-	CreateCollidersCookedBlender(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	CreateCollidersCookedBlender(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, END_TURN_AVALANCHE), STypeObject::eHardObject, true, false);
 }
 
 void BiomeFroid::InitExitWall() {
@@ -208,8 +225,8 @@ void BiomeFroid::InitTrees() {
 	file.close();
 }
 
-void BiomeFroid::InitBarriers() {
-	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Barriere.txt");
+void BiomeFroid::InitBarrieres(std::string filePath, std::string fileName, int endTurn) {
+	std::ifstream file(filePath + fileName);
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -221,7 +238,7 @@ void BiomeFroid::InitBarriers() {
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdBarriere(),
 				PxVec3(0.75f, 1.5f, 4.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
+				std::pair<int, int>(1, endTurn),
 				0.5f,
 				+0.0f,
 				STypeObject::eHardObject,
@@ -233,8 +250,8 @@ void BiomeFroid::InitBarriers() {
 	file.close();
 }
 
-void BiomeFroid::InitPetitsCones() {
-	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_PetitCone.txt");
+void BiomeFroid::InitPetitsCones(std::string filePath, std::string fileName, int endTurn) {
+	std::ifstream file(filePath+fileName);
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -246,7 +263,7 @@ void BiomeFroid::InitPetitsCones() {
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPetitCone(),
 				PxVec3(0.75f, 0.75f, 0.75f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
+				std::pair<int, int>(1, endTurn),
 				0.5f,
 				+0.0f,
 				STypeObject::eHardObject,
@@ -258,8 +275,8 @@ void BiomeFroid::InitPetitsCones() {
 	file.close();
 }
 
-void BiomeFroid::InitGrandsCones() {
-	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_GrandCone.txt");
+void BiomeFroid::InitGrandsCones(std::string filePath, std::string fileName, int endTurn) {
+	std::ifstream file(filePath + fileName);
 	if (!file.is_open()) { return; }
 
 	std::string line;
@@ -271,7 +288,7 @@ void BiomeFroid::InitGrandsCones() {
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGrandCone(),
 				PxVec3(1.0f, 1.0f, 1.0f),
 				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
+				std::pair<int, int>(1, endTurn),
 				0.5f,
 				+0.0f,
 				STypeObject::eHardObject,
@@ -476,8 +493,8 @@ void BiomeFroid::ReplacePenguins() {
 
 void BiomeFroid::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	//InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
 
-	AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	//AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
 	nbMysterieBoxTaken = 0;
 }
