@@ -30,9 +30,9 @@ public:
 
 	void InitProps();
 	void InitTrees();
-	void InitBarriers();
-	void InitPetitsCones();
-	void InitGrandsCones();
+	void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
+	void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);
+	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
 
 	void InitBoostsMysteries();
 	void EraseAllBoosts();
