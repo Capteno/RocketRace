@@ -127,11 +127,12 @@ void SpaceManager::Anime(float tempsEcoule) {
 }
 
 void SpaceManager::Draw() {
-	pObjectSkybox->GetMesh()->Draw();
+	
 	pStorm->GetMesh()->Draw();
-	pObjectBox->GetMesh()->Draw();
-	PlanetManager::GetInstance().Draw();
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
+	PlanetManager::GetInstance().Draw();
+	pObjectBox->GetMesh()->Draw(); // A SUPPRIMER
+	pObjectSkybox->GetMesh()->Draw();
 }
 
 void SpaceManager::DrawShadowMap(STypeLight::Enum typeLight) {

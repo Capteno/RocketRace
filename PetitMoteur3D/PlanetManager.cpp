@@ -115,18 +115,14 @@ void PlanetManager::Anime(float tempsEcoule) {
 }
 
 void PlanetManager::Draw() {
-	pMountains->GetMesh()->Draw();
-
 	pSphere->GetMesh()->Draw();
-
+	pMountains->GetMesh()->Draw();
 	pCurrentBiome->Draw();
 }
 
 void PlanetManager::DrawShadowMap(STypeLight::Enum typeLight) {
-	pMountains->GetMesh()->DrawShadowMap(typeLight);
-
 	pSphere->GetMesh()->DrawShadowMap(typeLight);
-
+	pMountains->GetMesh()->DrawShadowMap(typeLight);
 	pCurrentBiome->DrawShadowMap(typeLight);
 }
 
