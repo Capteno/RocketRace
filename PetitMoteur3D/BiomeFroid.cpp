@@ -36,6 +36,7 @@ std::vector <DynamicMeshObject*> BiomeFroid::GetPenguins() {
 
 void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
+	InitMoon();
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
@@ -54,6 +55,21 @@ void BiomeFroid::InitReliefs() {
 	InitMountains();
 	InitRocks();
 	InitExitWall();
+}
+
+void BiomeFroid::InitMoon() {
+	ChargeurOBJ chargeurMoon;
+
+	chargeurMoon.Chargement(ParametresChargement{ "Moon.obj", ".\\modeles\\Global\\" });
+
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "Moon.obj", ".\\modeles\\Global\\", true, STypeObject::eHardObject);
+
+	if (pPhysXOBJ != nullptr) {
+		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
+		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		std::pair<int, int> pairLevel( 1, INT_MAX);
+		colliders[new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ)] = pairLevel;
+	}
 }
 
 void BiomeFroid::InitDeathZones() {

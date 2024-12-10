@@ -19,6 +19,8 @@ public:
 	void InitRocks();
 	void InitExitWall();
 
+	void InitMoon();
+
 	void InitDeathZones();
 	void InitWaterZones();
 

@@ -94,6 +94,7 @@ constexpr float			GRAVITY_VALUE		= 110.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 const	  PxTransform	INIT_TRANSFORM_PLANET(PxVec3(0.0f, 0.0f, 0.0f));	//
 																			//
+
 // =============================== TRIGGER ================================ //
 																			//
 constexpr float			X_BOX_TRIGGER		= 2.0f;							//
