@@ -61,15 +61,9 @@ void BiomeFroid::InitMoon() {
 	ChargeurOBJ chargeurMoon;
 
 	chargeurMoon.Chargement(ParametresChargement{ "Moon.obj", ".\\modeles\\Global\\" });
-
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "Moon.obj", ".\\modeles\\Global\\", true, STypeObject::eHardObject);
-
-	if (pPhysXOBJ != nullptr) {
-		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
-		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		std::pair<int, int> pairLevel( 1, INT_MAX);
-		colliders[new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ)] = pairLevel;
-	}
+	std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
+	pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+	backSets.push_back(new DirectXMeshObject(std::move(pDirectXOBJ)));
 }
 
 void BiomeFroid::InitDeathZones() {
