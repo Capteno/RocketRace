@@ -37,9 +37,6 @@ public:
 	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
 
 	void InitBoostsMysteries();
-	void EraseAllBoosts();
-	void EraseAllMysteries();
-	void EraseAllBoostsMysteries();
 
 	void InitAnimals();
 	void InitPenguins();

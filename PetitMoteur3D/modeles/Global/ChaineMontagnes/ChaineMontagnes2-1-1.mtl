@@ -1,7 +1,7 @@
-# Blender 4.2.3 LTS MTL File: 'masterFroid.blend'
+# Blender 4.3.0 MTL File: 'masterChaud - Copie - Copie.blend'
 # www.blender.org
 
-newmtl Material.004
+newmtl Material.202
 Ns 250.000000
 Ka 0.144128 0.048172 0.020289
 Kd 0.144128 0.048172 0.020289
@@ -10,9 +10,8 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 2
-# map_Kd TextureMontagnesTunnels.dds
 
-newmtl Tunnel
+newmtl Material.207
 Ns 250.000000
 Ka 0.123509 0.123509 0.123509
 Kd 0.123509 0.123509 0.123509
@@ -21,4 +20,3 @@ Ke 0.000000 0.000000 0.000000
 Ni 1.500000
 d 1.000000
 illum 2
-# map_Kd TextureMontagnesTunnels.dds
