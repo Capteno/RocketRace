@@ -115,17 +115,27 @@ void UIManager::Init() {
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
 	AfficheurTexte::Init();
 	SetMesh(std::move(pAfficheurSprite));
-	const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
-	const Gdiplus::FontFamily oFamily2(L"Bauhaus 93", nullptr);
-	auto pPolice1 = std::make_unique<Gdiplus::Font>(&oFamily, 26.0f,
-		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-	AddFont("regular", std::move(pPolice1));
-	auto pPolice2 = std::make_unique<Gdiplus::Font>(&oFamily2, 40.0f,
-		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-	AddFont("big", std::move(pPolice2));
-	auto pPolice3 = std::make_unique<Gdiplus::Font>(&oFamily2, 60.0f,
-		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-	AddFont("verybig", std::move(pPolice3));
+	Gdiplus::FontFamily* pFontFamily;
+	int found;
+	Gdiplus::PrivateFontCollection privateFontCollection;
+	privateFontCollection.AddFontFile(L".\\Fonts\\BAUHS93.ttf");
+	pFontFamily = (Gdiplus::FontFamily*)malloc(sizeof(Gdiplus::FontFamily));
+	privateFontCollection.GetFamilies(1, pFontFamily, &found);
+	if (found > 0) {
+
+		auto pPolice1 = std::make_unique<Gdiplus::Font>(pFontFamily, 26.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("regular", std::move(pPolice1));
+		auto pPolice2 = std::make_unique<Gdiplus::Font>(pFontFamily, 40.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("big", std::move(pPolice2));
+		auto pPolice3 = std::make_unique<Gdiplus::Font>(pFontFamily, 60.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("verybig", std::move(pPolice3));
+	}
+	free(pFontFamily);
+	/*const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
+	const Gdiplus::FontFamily oFamily2(L"Bauhaus 93", nullptr);*/
 	
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
@@ -141,7 +151,7 @@ void UIManager::Init() {
 	AddUIImage("miniMap", XMINT2(width / 6-10, height / 6+10), XMINT2(20, 20), "Textures/upArrow.dds", f_void);
 	AddUIBar("bar", XMINT2(width/2-150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void);
 	AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), "Textures/skull.dds", f_void);
-	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(20, 20), "Textures/car.dds", f_void);
+	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), "Textures/car.dds", f_void);
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
