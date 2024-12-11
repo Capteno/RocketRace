@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include "PlanetManager.h"
 
+#include "CreationWithBlender.h"
+
 #include <memory>
 
 // ==================================================================================================================================================== //
@@ -46,22 +48,35 @@ void PlanetManager::InitSphere() {
 
 void PlanetManager::InitMountains() {
 
-	PxRigidStatic* pMontagnesPX = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "montagnesTunnels.obj", ".\\modeles\\Global\\ChaineMontagnes\\", true, STypeObject::eHardObject);
+	ChargeurOBJ chargeurMontagne111;
+	ChargeurOBJ chargeurMontagne112;
+	ChargeurOBJ chargeurMontagne121;
+	ChargeurOBJ chargeurMontagne122;
+	ChargeurOBJ chargeurMontagne211;
+	ChargeurOBJ chargeurMontagne212;
+	ChargeurOBJ chargeurMontagne221;
+	ChargeurOBJ chargeurMontagne222;
 
-	if (pMontagnesPX != nullptr) {
-		// Load le .obj 
-		ChargeurOBJ chargeurMontagnes;
-		chargeurMontagnes.Chargement(ParametresChargement{ "montagnesTunnels.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne111.Chargement(ParametresChargement{ "ChaineMontagnes1-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne112.Chargement(ParametresChargement{ "ChaineMontagnes1-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne121.Chargement(ParametresChargement{ "ChaineMontagnes1-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne122.Chargement(ParametresChargement{ "ChaineMontagnes1-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne211.Chargement(ParametresChargement{ "ChaineMontagnes2-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne212.Chargement(ParametresChargement{ "ChaineMontagnes2-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne221.Chargement(ParametresChargement{ "ChaineMontagnes2-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne222.Chargement(ParametresChargement{ "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 
-		PhysXManager::GetInstance().GetScene()->addActor(*pMontagnesPX);
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne111, "ChaineMontagnes1-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne112, "ChaineMontagnes1-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
 
-		// Création du mesh
-		std::unique_ptr<ObjetMesh> pMontagnesDX = std::make_unique<ObjetMesh>(chargeurMontagnes);
-		pMontagnesDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne121, "ChaineMontagnes1-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne122, "ChaineMontagnes1-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
 
-		// Création du StaticMeshObject
-		pMountains = new StaticMeshObject(std::move(pMontagnesDX), pMontagnesPX);
-	}
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne211, "ChaineMontagnes2-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne212, "ChaineMontagnes2-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
+
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne221, "ChaineMontagnes2-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
+	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne222, "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
 }
 
 // ==================================================================================================================================================== //
@@ -78,7 +93,7 @@ void PlanetManager::Update() {
 
 		UpdatePhysXActors();								// Mis à jour de tous les actors PhysX
 
-		UpdateSoundsNewBiome();										// Mis à jour des sons/OST du nouveau biome
+		UpdateSoundsNewBiome();								// Mis à jour des sons/OST du nouveau biome
 
 		SetIsChangingBiome(false);
 	}
@@ -115,7 +130,10 @@ void PlanetManager::Anime(float tempsEcoule) {
 }
 
 void PlanetManager::Draw() {
-	pMountains->GetMesh()->Draw();
+
+	for (auto& moutain : pMountains) {
+		moutain->GetMesh()->Draw();
+	}
 
 	pSphere->GetMesh()->Draw();
 
@@ -123,7 +141,10 @@ void PlanetManager::Draw() {
 }
 
 void PlanetManager::DrawShadowMap(STypeLight::Enum typeLight) {
-	pMountains->GetMesh()->DrawShadowMap(typeLight);
+
+	for (auto& moutain : pMountains) {
+		moutain->GetMesh()->DrawShadowMap(typeLight);
+	}
 
 	pSphere->GetMesh()->DrawShadowMap(typeLight);
 
@@ -135,19 +156,23 @@ void PlanetManager::DrawShadowMap(STypeLight::Enum typeLight) {
 // ==================================================================================================================================================== //
 
 void PlanetManager::Cleanup() {
-	if (pMountains) {
-		delete pMountains;
-		pMountains = nullptr;
+	for (auto& moutain : pMountains) {
+		delete moutain;
+		moutain = nullptr;
 	}
+	pMountains.clear();
+
 	if (pSphere) {
 		delete pSphere;
 		pSphere = nullptr;
 	}
+
 	if (pBiomeWarm) {
 		pBiomeWarm->Cleanup();
 		delete pBiomeWarm;
 		pBiomeWarm = nullptr;
 	}
+
 	if (pBiomeCold) {
 		pBiomeCold->Cleanup();
 		delete pBiomeCold;

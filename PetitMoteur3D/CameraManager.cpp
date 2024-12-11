@@ -123,7 +123,6 @@ void CameraManager::HandleContactsCamera() {
 				PxShape* pShape;
 				actor->getShapes(&pShape, 1);
 				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule			|| 
-					pShape->getSimulationFilterData().word0 == STypeObject::eTriggerStorm		||
 					pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalVache	||
 					pShape->getSimulationFilterData().word0 == STypeObject::eExitWall			){
 					return; 

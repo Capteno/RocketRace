@@ -17,71 +17,39 @@
 
 float Biome::time = 0;
 
-// ==================================================================================================================================================== //
-// =============================================================== CREATION AVEC BLENDER ============================================================== //
-// ==================================================================================================================================================== //
+void Biome::EraseAllBoostsMysteries() {
+	EraseAllMysteries();
+	EraseAllBoosts();
+}
 
-void Biome::CreateCollidersCookedBlender(ChargeurOBJ& chargeur,std::string fileName, std::string filePath, std::pair<int, int> pairLevel, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA) {
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, isSceneQueryNeeded, typeObject);
-
-	if (pPhysXOBJ != nullptr) {
-		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }
-
-		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
-		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
-
-		colliders[new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ)] = pairLevel;
+void Biome::EraseAllBoosts() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
+				}),
+			visTriggers.end()
+		);
 	}
 }
 
-void Biome::CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, std::pair<int, int> pairLevel, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
-
-	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
-	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-	PxTransform transform(positionOBJ, rotation);
-
-	if (needRotationRandom) {	// Rotation aléatoire pour plus de réalisme selon certain cas
-		float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
-		const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
-		transform.q = randomRotation * transform.q;
+void Biome::EraseAllMysteries() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+				}),
+			visTriggers.end()
+		);
 	}
-
-	CreateCollidersPhysXBlenderWithTransform(chargeur, transform, size, pairLevel, restitution, typeObject, isInBiomeA);
-}
-
-void Biome::CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, std::pair<int, int> pairLevel, float restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
-	PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-	if (pPhysX) {
-		PxShape* pShapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapePhysX) {
-			PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, restitution);
-			pShapePhysX->setMaterials(&wallMaterial, 1);
-			PxFilterData sphereRigidStaticFilterData;
-			sphereRigidStaticFilterData.word0 = typeObject;
-			pShapePhysX->setSimulationFilterData(sphereRigidStaticFilterData);
-			pPhysX->attachShape(*pShapePhysX);
-			pShapePhysX->release();
-		}
-
-		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
-
-		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur); 
-		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
-
-		colliders[new StaticMeshObject(std::move(pMesh), pPhysX)] = pairLevel;
-	}
-}
-
-void Biome::CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 pos) {
-	XMMATRIX matTranslation = XMMatrixTranslation(pos.x, pos.y, pos.z);
-
-	std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur);
-	pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET*100, RADIUS_PLANET * 100, RADIUS_PLANET * 100));
-	pMesh->UpdateMatTranslation(matTranslation);
-
-	backSets.push_back(new DirectXMeshObject(std::move(pMesh)));
 }
 
 // ==================================================================================================================================================== //
@@ -204,9 +172,14 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 	pScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
 
 	for (auto& actor : actors) {
+
+		bool isMoutains = false;
+		for (auto& moutain : PlanetManager::GetInstance().GetMountains()) {
+			if (actor == moutain->GetRigidStatic()) { isMoutains = true; }
+		}
+
 		if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
 			actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
-			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&	
 			actor != CameraManager::GetInstance().GetCameraToRemove()				&& 
 			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
@@ -234,8 +207,8 @@ void Biome::RemoveStaticActorsFromPhysXScene() {
 	pScene->getActors(PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
 
 	for (auto& actor : actors) {
+
 		if (actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&
-			actor != PlanetManager::GetInstance().GetMountains()->GetRigidStatic()	&&
 			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
 		}
@@ -264,6 +237,13 @@ void Biome::AddStaticActorsToPhysXScene() {
 			turnInfos.first  <= currentLevel &&
 			turnInfos.second >= currentLevel ){
 			PhysXManager::GetInstance().GetScene()->addActor(*gameObjet->GetRigidStatic());
+		}
+	});
+
+	std::vector<StaticMeshObject*> pMoutains = PlanetManager::GetInstance().GetMountains();
+	std::for_each(pMoutains.begin(), pMoutains.end(), [](auto& moutain) {
+		if (PhysXManager::GetInstance().isActorInAreaVehicule(moutain->GetRigidStatic())) {
+			PhysXManager::GetInstance().GetScene()->addActor(*moutain->GetRigidStatic());
 		}
 	});
 }
