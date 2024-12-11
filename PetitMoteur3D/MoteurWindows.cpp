@@ -270,6 +270,16 @@ void MoteurWindows::EndRenderMiniMap() {
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
 }
 
+void MoteurWindows::BeginRenderTransparent() {
+	pDispositif->ActiverMelangeAlpha();
+	pDispositif->DesactiverDepthBuffer();
+}
+
+void MoteurWindows::EndRenderTransparent() {
+	pDispositif->DesactiverMelangeAlpha();
+	pDispositif->ActiverDepthBuffer();
+}
+
 void MoteurWindows::BeginRenderShadowMaps() {
 	pDispositif->SetViewPort(2048, 2048);
 }

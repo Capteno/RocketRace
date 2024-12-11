@@ -91,6 +91,9 @@ protected:
 	virtual void BeginRenderMiniMap() = 0;
 	virtual void EndRenderMiniMap() = 0;
 
+	virtual void BeginRenderTransparent() = 0;
+	virtual void EndRenderTransparent() = 0;
+
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
 	GameState gameState = TITLESCREEN;
@@ -245,7 +248,11 @@ private:
 		PostFXManager::GetInstance().BeginRenderPostFX();
 
 		SpaceManager::GetInstance().Draw(); // On dessine la scène
+
+		BeginRenderTransparent();
+		SpaceManager::GetInstance().DrawTransparent();
 		ParticleManager::GetInstance().Render(); // On dessine les particules
+		EndRenderTransparent();
 
 		PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
 

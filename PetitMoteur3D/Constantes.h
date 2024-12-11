@@ -116,9 +116,9 @@ constexpr float			SPEED_OSCI			= 2.5f;							//
 																			// 
 // ================================ STORM ================================= //
 																			//
-constexpr float			SIZE_X_STORM = RADIUS_PLANET + 100.0f;				//
+constexpr float			SIZE_X_STORM = RADIUS_PLANET+400.0f + 100.0f;		//
 constexpr float			SIZE_Y_STORM = 0.1f;								//
-constexpr float			SIZE_Z_STORM = RADIUS_PLANET/2 + 100.0f;			//
+constexpr float			SIZE_Z_STORM = (RADIUS_PLANET+400.0f)/2 + 100.0f;	//
 																			//
 constexpr float			INIT_X_POS_STORM = 0.0f;							//
 constexpr float			INIT_Y_POS_STORM = 0.0f;							//

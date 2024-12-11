@@ -59,6 +59,9 @@ namespace PM3D
 		virtual void BeginRenderMiniMap() override;
 		virtual void EndRenderMiniMap() override;
 
+		virtual void BeginRenderTransparent() override;
+		virtual void EndRenderTransparent() override;
+
 	private:
 		bool windowHasFocus = true;
 

@@ -151,6 +151,7 @@ namespace PM3D
 		rsDesc.FrontCounterClockwise = false;
 		rsDesc.DepthClipEnable = true;
 		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
+
 		pImmediateContext->RSSetState(mSolidCullBackRS);
 
 		pD3DDevice->QueryInterface(__uuidof(ID3D11Debug), reinterpret_cast<void**>(&debug));
