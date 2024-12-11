@@ -38,6 +38,7 @@ void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
 	InitMoon();
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	InitIcyTerrain();
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
@@ -68,6 +69,13 @@ void BiomeFroid::InitMoon() {
 
 void BiomeFroid::InitDeathZones() {
 	//InitWaterZones();
+}
+
+void BiomeFroid::InitIcyTerrain() {
+	//ChargeurOBJ chargeurGlace;
+	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIce);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pPhysXOBJ)));
 }
 
 void BiomeFroid::InitBuildings() {

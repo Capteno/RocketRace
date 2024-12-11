@@ -24,6 +24,8 @@ public:
 	void InitDeathZones();
 	void InitWaterZones();
 
+	void InitIcyTerrain();
+
 	void InitBuildings();
 	void InitHouses();
 	void InitCastle();

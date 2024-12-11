@@ -66,6 +66,21 @@ void Vehicle::initMaterialFrictionTable()
 	gNbPhysXMaterialFrictions = 1;
 }
 
+void Vehicle::SetMaterialFrictionTable(bool isOnIce) {
+	if (isOnIce) {
+		gVehicle.mPhysXParams.physxMaterialFrictionParams->defaultFriction = 0.5f;
+
+		//gVehicle.mPhysXState.create(gVehicle.mBaseParams, gVehicle.mPhysXParams, *PhysXManager::GetInstance().GetPhysics(), PxCookingParams(PxTolerancesScale()), *PhysXManager::GetInstance().GetMaterial());
+		//gPhysXMaterialFrictions[0].friction = 0.1f;
+	}
+	else {
+		gVehicle.mPhysXParams.physxMaterialFrictionParams->defaultFriction = 1.0f;
+		//gVehicle.mPhysXState.create(gVehicle.mBaseParams, gVehicle.mPhysXParams, *PhysXManager::GetInstance().GetPhysics(), PxCookingParams(PxTolerancesScale()), *PhysXManager::GetInstance().GetMaterial());
+		//gPhysXMaterialFrictions[0].friction = gPhysXDefaultMaterialFriction;
+	}
+	return;
+}
+
 bool Vehicle::initVehicle()
 {
 	gVehicle = EngineDriveVehicle();
@@ -151,6 +166,13 @@ void Vehicle::stepPhysics(float timestep)
 		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Boost");
 
 		VehicleManager::GetInstance().SetIsTakingBoost(false);
+	}
+
+	if (VehicleManager::GetInstance().IsOnIce()) {
+		VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(true);
+	}
+	else {
+		VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(false);
 	}
 
 	//Apply the brake, throttle and steer to the command state of the vehicle.
