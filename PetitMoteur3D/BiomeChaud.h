@@ -36,9 +36,6 @@ public:
 	void InitBarriers();
 
 	void InitBoostsMysteries();
-	void EraseAllBoosts();
-	void EraseAllMysteries();
-	void EraseAllBoostsMysteries();
 
 	void InitAnimals();
 	void InitCows();

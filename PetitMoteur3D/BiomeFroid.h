@@ -24,6 +24,8 @@ public:
 	void InitDeathZones();
 	void InitWaterZones();
 
+	void InitIcyTerrain();
+
 	void InitBuildings();
 	void InitHouses();
 	void InitCastle();
@@ -35,9 +37,6 @@ public:
 	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
 
 	void InitBoostsMysteries();
-	void EraseAllBoosts();
-	void EraseAllMysteries();
-	void EraseAllBoostsMysteries();
 
 	void InitAnimals();
 	void InitPenguins();

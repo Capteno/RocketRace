@@ -9,6 +9,7 @@
 #include "PlanetManager.h"
 #include "TextureManager.h"
 #include "ChargeurOBJManager.h"
+#include "CreationWithBlender.h"
 #include "MoteurWindows.h"
 
 #include "Vache.h"
@@ -104,19 +105,24 @@ void BiomeChaud::InitMountains() {
 	ChargeurOBJ chargeurMontagne5;
 
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne1, "BiomeChaud_Montagne1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne2, "BiomeChaud_Montagne2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne3, "BiomeChaud_Montagne3.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject3] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurMontagne4.Chargement(ParametresChargement{ "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne4, "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne4, "BiomeChaud_Montagne4.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurMontagne5.Chargement(ParametresChargement{ "BiomeChaud_Montagne5.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\" });
-	CreateCollidersCookedBlender(chargeurMontagne5, "BiomeChaud_Montagne5.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne5, "BiomeChaud_Montagne5.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Montagnes\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject5] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeChaud::InitMountainsArches() {
@@ -124,10 +130,12 @@ void BiomeChaud::InitMountainsArches() {
 	ChargeurOBJ chargeurArche2;
 
 	chargeurArche1.Chargement(ParametresChargement{ "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Arches\\" });
-	CreateCollidersCookedBlender(chargeurArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Arches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurArche1, "BiomeChaud_Arche1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Arches\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurArche2.Chargement(ParametresChargement{ "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Arches\\" });
-	CreateCollidersCookedBlender(chargeurArche2, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Arches\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurArche1, "BiomeChaud_Arche2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Arches\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeChaud::InitBridges() {
@@ -135,23 +143,27 @@ void BiomeChaud::InitBridges() {
 	ChargeurOBJ chargeurPont2;
 
 	chargeurPont1.Chargement(ParametresChargement{ "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Ponts\\" });
-	CreateCollidersCookedBlender(chargeurPont1, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Ponts\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPont1, "BiomeChaud_Pont1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Ponts\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurPont2.Chargement(ParametresChargement{ "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Ponts\\" });
-	CreateCollidersCookedBlender(chargeurPont2, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Ponts\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPont2, "BiomeChaud_Pont2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Ponts\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeChaud::InitJumps() {
 	ChargeurOBJ chargeurSaut1;
 
 	chargeurSaut1.Chargement(ParametresChargement{ "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\" });
-	CreateCollidersCookedBlender(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurSaut1, "BiomeChaud_Saut1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\Jumps\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeChaud::InitExitWall() {
 	ChargeurOBJ chargeurExitWall;
 	chargeurExitWall.Chargement(ParametresChargement{ "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\" });
-	CreateCollidersCookedBlender(chargeurExitWall, "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurExitWall, "BiomeChaud_ExitWall.obj", ".\\modeles\\BiomeChaud\\Reliefs\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ==================================================================================================================================================== //
@@ -161,7 +173,8 @@ void BiomeChaud::InitExitWall() {
 void BiomeChaud::InitLava() {
 	ChargeurOBJ chargeurLave;
 	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lave\\" });
-	CreateCollidersCookedBlender(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lave\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, false);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lave\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeChaud::InitWaterZones() {
@@ -173,22 +186,28 @@ void BiomeChaud::InitWaterZones() {
 	ChargeurOBJ chargeurRiviere22;
 
 	chargeurLac1.Chargement(ParametresChargement{ "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lac\\" });
-	CreateCollidersCookedBlender(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lac\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurLac1, "BiomeChaud_Lac1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lac\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurLac2.Chargement(ParametresChargement{ "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lac\\" });
-	CreateCollidersCookedBlender(chargeurLac2, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lac\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, true);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurLac2, "BiomeChaud_Lac2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lac\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurRiviere11.Chargement(ParametresChargement{ "BiomeChaud_Riviere1-1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\" });
-	CreateCollidersCookedBlender(chargeurRiviere11, "BiomeChaud_Riviere1-1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, true);
+	StaticMeshObject* pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRiviere11, "BiomeChaud_Riviere1-1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject3] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurRiviere12.Chargement(ParametresChargement{ "BiomeChaud_Riviere1-2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\" });
-	CreateCollidersCookedBlender(chargeurRiviere12, "BiomeChaud_Riviere1-2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, true);
+	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRiviere12, "BiomeChaud_Riviere1-2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurRiviere21.Chargement(ParametresChargement{ "BiomeChaud_Riviere2-1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\" });
-	CreateCollidersCookedBlender(chargeurRiviere21, "BiomeChaud_Riviere2-1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, true);
+	StaticMeshObject* pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRiviere21, "BiomeChaud_Riviere2-1.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject5] = std::pair<int, int>(1, INT_MAX);
 
 	chargeurRiviere22.Chargement(ParametresChargement{ "BiomeChaud_Riviere2-2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\" });
-	CreateCollidersCookedBlender(chargeurRiviere22, "BiomeChaud_Riviere2-2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", std::pair<int, int>(1, INT_MAX), STypeObject::eDeadZone, false, true);
+	StaticMeshObject* pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRiviere21, "BiomeChaud_Riviere2-2.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Riviere\\", STypeObject::eDeadZone, false, true);
+	colliders[pGameObject6] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ==================================================================================================================================================== //
@@ -255,17 +274,18 @@ void BiomeChaud::InitBarriers() {
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ;
 		if (lineStream >> rotX >> rotY) {
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
-				PxVec3(0.75f, 4.0f, 10.0f),
-				PxQuat(rotX, rotY, 0.0f, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
-				0.5f,
-				+2.0f,
-				STypeObject::eHardObject,
-				true,
-				false
-			);
+			StaticMeshObject* pGameObject = 
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBarriere(),
+					PxVec3(0.75f, 4.0f, 10.0f),
+					PxQuat(rotX, rotY, 0.0f, 1.0f),
+					0.5f,
+					+2.0f,
+					STypeObject::eHardObject,
+					true,
+					false
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 		}
 	}
 	file.close();
@@ -281,17 +301,18 @@ void BiomeChaud::InitHaybales() {
 		float rotX, rotY, rotZ, rotW;
 
 		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot(),
-				PxVec3(2.0f, 2.0f, 3.85f),
-				PxQuat(rotX, rotY, 0.0f, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
-				0.5f,
-				1.5f,
-				STypeObject::eHayBale,
-				true,
-				true
-			);
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmBallot(),
+					PxVec3(2.0f, 2.0f, 3.85f),
+					PxQuat(rotX, rotY, 0.0f, 1.0f),
+					0.5f,
+					1.5f,
+					STypeObject::eHayBale,
+					true,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 		}
 	}
 	file.close();
@@ -300,11 +321,13 @@ void BiomeChaud::InitHaybales() {
 void BiomeChaud::InitFlags() {
 	ChargeurOBJ chargeuDrapeauFrance1;
 	chargeuDrapeauFrance1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\Props\\" });
-	CreateCollidersCookedBlender(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\Props\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance1.obj", ".\\modeles\\BiomeChaud\\Props\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 
 	ChargeurOBJ chargeuDrapeauFrance2;
 	chargeuDrapeauFrance2.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\Props\\" });
-	CreateCollidersCookedBlender(chargeuDrapeauFrance2, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\Props\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\Props\\", STypeObject::eHardObject, true, true);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ==================================================================================================================================================== //
@@ -325,45 +348,6 @@ void BiomeChaud::InitCows() {
 		}
 	}
 	file.close();
-}
-
-// ==================================================================================================================================================== //
-// ========================================================= INITIALISATION DES BONUS / MALUS ========================================================= //
-// ==================================================================================================================================================== //
-
-void BiomeChaud::EraseAllBoostsMysteries() {
-	EraseAllMysteries();
-	EraseAllBoosts();
-}
-
-void BiomeChaud::EraseAllBoosts() {
-	if (visTriggers.size() > 0) {
-		visTriggers.erase(
-			std::remove_if(visTriggers.begin(), visTriggers.end(),
-				[](const auto& visTrigger) {
-					PxShape* pShape;
-					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
-				}),
-			visTriggers.end()
-		);
-	}
-}
-
-void BiomeChaud::EraseAllMysteries() {
-	if (visTriggers.size() > 0) {
-		visTriggers.erase(
-			std::remove_if(visTriggers.begin(), visTriggers.end(),
-				[](const auto& visTrigger) {
-					PxShape* pShape;
-					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
-				}),
-			visTriggers.end()
-		);
-	}
 }
 
 // ==================================================================================================================================================== //
@@ -427,47 +411,50 @@ void BiomeChaud::CreateHouse(PxQuat quat) {
 }
 
 void BiomeChaud::CreateHouse1(PxQuat quat) {
-	CreateCollidersPhysXBlenderWithQuat(
-		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse(),
-		HITBOX_SIZE_HOUSE_1,
-		PxQuat(quat.x, quat.y, quat.z, quat.w),
-		std::pair<int, int>(1, INT_MAX),
-		0.5f,
-		DIFF_RADIUS_HOUSE_1,
-		STypeObject::eHardObject,
-		true,
-		true
-	);
+	StaticMeshObject* pGameObject =
+		CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+			*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse(),
+			HITBOX_SIZE_HOUSE_1,
+			PxQuat(quat.x, quat.y, quat.z, quat.w),
+			0.5f,
+			DIFF_RADIUS_HOUSE_1,
+			STypeObject::eHardObject,
+			true,
+			true
+		);
+	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeChaud::CreateHouse2(PxQuat quat) {
-	CreateCollidersPhysXBlenderWithQuat(
-		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2(),
-		HITBOX_SIZE_HOUSE_2,
-		PxQuat(quat.x, quat.y, quat.z, quat.w),
-		std::pair<int, int>(1, INT_MAX),
-		0.5f,
-		DIFF_RADIUS_HOUSE_2,
-		STypeObject::eHardObject,
-		true,
-		true
-	);
+	StaticMeshObject* pGameObject =
+		CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+			*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmHouse2(),
+			HITBOX_SIZE_HOUSE_2,
+			PxQuat(quat.x, quat.y, quat.z, quat.w),
+			0.5f,
+			DIFF_RADIUS_HOUSE_2,
+			STypeObject::eHardObject,
+			true,
+			true
+		);
+	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ============================= STORE ============================= //
 
 void BiomeChaud::CreateStore(PxQuat quat) {
-	CreateCollidersPhysXBlenderWithQuat(
-		*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
-		PxVec3(9.0f, 4.0f, 7.0f),
-		PxQuat(quat.x, quat.y, quat.z, quat.w),
-		std::pair<int, int>(1, INT_MAX),
-		0.5f,
-		-0.7f,
-		STypeObject::eHardObject,
-		true,
-		true
-	);
+	StaticMeshObject* pGameObject =
+		CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+			*ChargeurOBJManager::GetInstance().GetchargeurBiomeWarmStore(),
+			PxVec3(9.0f, 4.0f, 7.0f),
+			PxQuat(quat.x, quat.y, quat.z, quat.w),
+			0.5f,
+			-0.7f,
+			STypeObject::eHardObject,
+			true,
+			true
+		);
+	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ============================= ARBRE ============================= //
@@ -478,19 +465,20 @@ void BiomeChaud::CreateTree(PxQuat quat) {
 
 	chargeur = (nbRandom == 0
 		? *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre1()
-		: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre2()); // Génération aléatoire pour le choix de l'obj de l'arbre
+		: *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmArbre2());
 
-	CreateCollidersPhysXBlenderWithQuat(
-		chargeur,
-		PxVec3(1.1f, 4.0f, 1.1f),
-		PxQuat(quat.x, quat.y, quat.z, quat.w),
-		std::pair<int, int>(1, INT_MAX),
-		0.5f,
-		-1.0f,
-		STypeObject::eHardObject,
-		true,
-		true
-	);
+	StaticMeshObject* pGameObject =
+		CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+			chargeur,
+			PxVec3(1.1f, 4.0f, 1.1f),
+			PxQuat(quat.x, quat.y, quat.z, quat.w),
+			0.5f,
+			-1.0f,
+			STypeObject::eHardObject,
+			true,
+			true
+		);
+	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ============================= VACHE ============================= //

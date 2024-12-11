@@ -87,7 +87,7 @@ public:
     PxTriangleMesh* CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath);
     PxTriangleMesh* LoadCookedMesh(std::string& savePath);
 
-    PxRigidStatic* CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
+    PxRigidStatic* CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
     PxConvexMesh*  CookHullToShape(ChargeurOBJ chargeur, const std::string& savePath);
     PxConvexMesh*  LoadCookedHull(std::string& savePath);
 };

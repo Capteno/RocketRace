@@ -20,7 +20,7 @@ private:
     PlanetManager(const PlanetManager&) = delete;
     PlanetManager& operator=(const PlanetManager&) = delete;
 
-    StaticMeshObject* pMountains = nullptr;
+    std::vector<StaticMeshObject*> pMountains;
     StaticMeshObject* pSphere = nullptr;
 
     BiomeChaud* pBiomeWarm = new BiomeChaud();      // Biome A
@@ -37,11 +37,11 @@ public:
     }
 
 	// Getters
-    StaticMeshObject*   GetMountains()    { return pMountains; }
-    StaticMeshObject*   GetSphere()       { return pSphere; }
-    BiomeChaud*         GetBiomeWarm()    { return pBiomeWarm; }
-    BiomeFroid*         GetBiomeCold()    { return pBiomeCold; }
-    Biome*              GetCurrentBiome() { return pCurrentBiome; }
+    std::vector<StaticMeshObject*>  GetMountains()&    { return pMountains; }
+    StaticMeshObject*               GetSphere()         { return pSphere; }
+    BiomeChaud*                     GetBiomeWarm()      { return pBiomeWarm; }
+    BiomeFroid*                     GetBiomeCold()      { return pBiomeCold; }
+    Biome*                          GetCurrentBiome()   { return pCurrentBiome; }
 
     void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
 

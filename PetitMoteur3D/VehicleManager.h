@@ -15,6 +15,7 @@ private:
 
     bool isTakingBoost = false;
     bool isInTunnel = false;
+    bool isOnIce = false;
 
 public:
     static VehicleManager& GetInstance() {
@@ -32,6 +33,9 @@ public:
 
     bool const IsInTunnel() { return isInTunnel; }
     void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
+
+    bool const IsOnIce() { return isOnIce; }
+    void SetIsOnIce(const bool _bool) { isOnIce = _bool; }
 
     void SideUpVehicle();
 

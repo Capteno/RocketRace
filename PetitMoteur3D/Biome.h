@@ -22,7 +22,6 @@ protected:
 
     unsigned int nbMysterieBoxTaken = 0;
 
-
 public:
     Biome() = default;
     ~Biome() = default;
@@ -38,11 +37,9 @@ public:
     virtual void ReplaceAnimals() = 0;
     virtual void ReplaceBonusMalus() = 0;
 
-    // === DANS UNE AUTRE CLASSE ? === //
-    void CreateCollidersCookedBlender(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, std::pair<int, int> pairLevel, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA);                                                        // Ici on prends la forme cooké
-    void CreateCollidersPhysXBlenderWithQuat(ChargeurOBJ& chargeur, PxVec3 size, PxQuat quat, std::pair<int,int> pairLevel, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom);   // Ici on fait nous mêmes la forme avec une box
-    void CreateCollidersPhysXBlenderWithTransform(ChargeurOBJ& chargeur, PxTransform transform, PxVec3 size, std::pair<int, int> pairLevel, float restitution, STypeObject::Enum typeObject, bool isInBiomeA);
-    void CreateBackSetBlender(ChargeurOBJ& chargeur, PxVec3 po);
+    void EraseAllBoostsMysteries();
+    void EraseAllMysteries();
+    void EraseAllBoosts();
 
     void InitBoosts(std::string cheminFichier);
     void InitMysteriesBox(std::string cheminFichier);

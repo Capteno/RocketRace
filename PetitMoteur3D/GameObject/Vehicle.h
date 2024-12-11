@@ -19,6 +19,7 @@ public:
 	void Update(float deltaTime);
 
 	void initMaterialFrictionTable();
+	void SetMaterialFrictionTable(bool isOnIce);
 	bool initVehicle();
 
 	void cleanupVehicle();
