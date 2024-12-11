@@ -115,17 +115,27 @@ void UIManager::Init() {
 	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
 	AfficheurTexte::Init();
 	SetMesh(std::move(pAfficheurSprite));
-	const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
-	const Gdiplus::FontFamily oFamily2(L"Bauhaus 93", nullptr);
-	auto pPolice1 = std::make_unique<Gdiplus::Font>(&oFamily, 26.0f,
-		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-	AddFont("regular", std::move(pPolice1));
-	auto pPolice2 = std::make_unique<Gdiplus::Font>(&oFamily2, 40.0f,
-		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-	AddFont("big", std::move(pPolice2));
-	auto pPolice3 = std::make_unique<Gdiplus::Font>(&oFamily2, 60.0f,
-		Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-	AddFont("verybig", std::move(pPolice3));
+	Gdiplus::FontFamily* pFontFamily;
+	int found;
+	Gdiplus::PrivateFontCollection privateFontCollection;
+	privateFontCollection.AddFontFile(L".\\Fonts\\BAUHS93.ttf");
+	pFontFamily = (Gdiplus::FontFamily*)malloc(sizeof(Gdiplus::FontFamily));
+	privateFontCollection.GetFamilies(1, pFontFamily, &found);
+	if (found > 0) {
+
+		auto pPolice1 = std::make_unique<Gdiplus::Font>(pFontFamily, 26.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("regular", std::move(pPolice1));
+		auto pPolice2 = std::make_unique<Gdiplus::Font>(pFontFamily, 40.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("big", std::move(pPolice2));
+		auto pPolice3 = std::make_unique<Gdiplus::Font>(pFontFamily, 60.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("verybig", std::move(pPolice3));
+	}
+	free(pFontFamily);
+	/*const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
+	const Gdiplus::FontFamily oFamily2(L"Bauhaus 93", nullptr);*/
 	
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
