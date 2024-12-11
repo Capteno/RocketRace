@@ -129,6 +129,8 @@ void UIManager::Init() {
 	
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
+	originalHeight = height;
+	originalWidth = width;
 	UpdateSize(width, height);
 	/*mesh->AjouterPanneau("Textures/UneTexture.dds",
 		XMFLOAT3(20.0f,	RADIUS_PLANET + 1, 0.0f), 100, 100);*/
@@ -202,8 +204,8 @@ void UIManager::HandleInputs() {
 }
 
 void UIManager::UpdateUI() {
-	float skullX = width / 2 - 150 + SpaceManager::GetInstance().GetPercent()*300 -10;
-	float skullY = 30;
+	float skullX = width / 2 - 150*width/originalWidth + SpaceManager::GetInstance().GetPercent()*300 * width / originalWidth -10 * width / originalWidth;
+	float skullY = 30*height/originalHeight;
 	MoveUIObject("skull", skullX, skullY);
 	for (auto& pair : uiObjects) {
 		HideUIObject(pair.first);

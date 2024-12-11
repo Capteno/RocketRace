@@ -31,6 +31,7 @@ private:
 			delete miniMapObject;
 			miniMapObject = nullptr;
 		}
+        bar->~AfficheurSprite();
     }
 
     UIManager(const UIManager&) = delete;
@@ -43,6 +44,8 @@ private:
     std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
     int width;
     int height;
+    int originalWidth;
+    int originalHeight;
     DirectXMeshObject* miniMapObject;
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
