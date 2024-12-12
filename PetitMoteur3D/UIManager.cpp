@@ -257,6 +257,9 @@ void UIManager::UpdateUI() {
 		ShowUIObject("titlescreenButton");
 		break;
 	case GAME:
+
+		firstCallEndscreen = true;
+
 		ShowUIObject("miniMap");
 		ShowUIObject("bar");
 		ShowUIObject("skull");
@@ -272,6 +275,9 @@ void UIManager::UpdateUI() {
 		//UpdateMiniMap();
 		break;
 	case PAUSE:
+
+		firstCallEndscreen = true;
+
 		ShowUIObject("miniMap");
 		ShowUIObject("bar");
 		ShowUIObject("skull");
@@ -301,16 +307,35 @@ void UIManager::UpdateUI() {
 		}
 		break;
 	case ENDSCREEN:
+
 		ShowUIObject("victoryscreen");
 		ShowUIObject("victoryscreenButton");
 		ShowUIObject("victoryscreenTimer");
 		UpdateUIText("victoryscreenTimer", L"Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+
 		if (Chronometer::GetInstance().Elapsed() < MoteurWindows::GetInstance().GetBestScore()) {
 			ShowUIObject("victoryscreenBestScore");
 			UpdateUIText("victoryscreenBestScore", L"Personal Best : " + std::wstring(s0.begin(), s0.end()) + L" sec");
+
+			if (firstCallEndscreen) { 
+				AudioManager::GetInstance().StopAllEvents();	
+				firstCallEndscreen = false; 
+
+				AudioManager::GetInstance().PlayLoadedEvent("event:/OST/Defeat");
+				AudioManager::GetInstance().SetVolumeEvent("event:/OST/Defeat", AudioManager::GetInstance().PercentagetodB(AudioManager::GetInstance().GetCurrentVolume()));
+			}
+
 		}
 		else {
 			ShowUIObject("victoryscreenNewBestScore");
+
+			if (firstCallEndscreen) { 
+				AudioManager::GetInstance().StopAllEvents(); 
+				firstCallEndscreen = false; 
+
+				AudioManager::GetInstance().PlayLoadedEvent("event:/OST/NewRecord");
+				AudioManager::GetInstance().SetVolumeEvent("event:/OST/NewRecord", AudioManager::GetInstance().PercentagetodB(AudioManager::GetInstance().GetCurrentVolume()));
+			}
 		}
 		break;
 	default:

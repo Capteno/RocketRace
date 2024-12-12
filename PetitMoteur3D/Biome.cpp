@@ -355,7 +355,7 @@ void Biome::DrawShadowMap(STypeLight::Enum typeLight) {
 void Biome::CreateVisTrigger(PxQuat quat, ChargeurOBJ& chargeur, bool isInBiomeA, STypeObject::Enum typeObject) {
 
 	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 4.0f);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 3.2f);
 	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 	PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, typeObject);

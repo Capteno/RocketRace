@@ -111,7 +111,7 @@ constexpr int			NB_POS_MYSTERIES_BOX= 43;							//
 constexpr int			NB_MYSTERIES_BOX	= 25;							//
 																			//
 const float				ANGLE_ROTATION		= PxPi / 100.0f;				//
-constexpr float			AMPLITUDE_OSCI		= 0.02f;						//
+constexpr float			AMPLITUDE_OSCI		= 0.01f;						//
 constexpr float			SPEED_OSCI			= 2.5f;							//
 																			// 
 // ================================ STORM ================================= //
