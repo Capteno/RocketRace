@@ -206,6 +206,9 @@ void UIManager::Init() {
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	AddUIText("victoryscreenBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
 		XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	AddUIText("victoryscreenNewBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+		XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
 	UpdateUI();
 
 	// Création de la minimap
@@ -302,12 +305,12 @@ void UIManager::UpdateUI() {
 		ShowUIObject("victoryscreenButton");
 		ShowUIObject("victoryscreenTimer");
 		UpdateUIText("victoryscreenTimer", L"Time : " + std::wstring(s.begin(), s.end()) + L" sec");
-		ShowUIObject("victoryscreenBestScore");
 		if (Chronometer::GetInstance().Elapsed() < MoteurWindows::GetInstance().GetBestScore()) {
+			ShowUIObject("victoryscreenBestScore");
 			UpdateUIText("victoryscreenBestScore", L"Personal Best : " + std::wstring(s0.begin(), s0.end()) + L" sec");
 		}
 		else {
-			UpdateUIText("victoryscreenBestScore", std::wstring(L"New Best Score !"));
+			ShowUIObject("victoryscreenNewBestScore");
 		}
 		break;
 	default:
