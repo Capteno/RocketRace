@@ -45,7 +45,7 @@ void SpaceManager::InitStorm() {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);
 
 		std::unique_ptr<Objet3D> pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
-		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/Lignearrivee.dds"));
+		pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(L"Textures/storm.dds"));
 
 		StaticMeshObject* pObjectMur = new StaticMeshObject(std::move(pMeshStorm), pPhysXStorm);
 		pStorm = pObjectMur;
@@ -127,11 +127,16 @@ void SpaceManager::Anime(float tempsEcoule) {
 }
 
 void SpaceManager::Draw() {
-	pObjectSkybox->GetMesh()->Draw();
-	pStorm->GetMesh()->Draw();
-	pObjectBox->GetMesh()->Draw();
-	PlanetManager::GetInstance().Draw();
+	
+	//pStorm->GetMesh()->Draw();
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
+	PlanetManager::GetInstance().Draw();
+	pObjectBox->GetMesh()->Draw(); // A SUPPRIMER
+	pObjectSkybox->GetMesh()->Draw();
+}
+
+void SpaceManager::DrawTransparent() {
+	pStorm->GetMesh()->Draw();
 }
 
 void SpaceManager::DrawShadowMap(STypeLight::Enum typeLight) {

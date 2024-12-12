@@ -314,6 +314,7 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 			else {
 				flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
 			}
+
 			pShapeRigidCookedStatic->setFlags(flags);
 
 			PxFilterData rigidStaticFilterData;
@@ -396,8 +397,9 @@ PxTriangleMesh* PhysXManager::LoadCookedMesh(std::string& savePath) {
 	return triangleMesh;
 }
 
-PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
-		// Define the path to the cached cooked mesh file
+PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject) {
+
+	// Define the path to the cached cooked mesh file
 	std::string savePath = filePath + fileName + "_Cooked.bin";
 
 	PxConvexMesh* convexMesh = nullptr;
@@ -430,6 +432,19 @@ PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, 
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
 		if (pShapeRigidCookedStatic) {
+			PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+			if (!isSceneQueryNeeded) {
+				flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
+			}
+			else {
+				flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
+			}
+			if (typeObject == STypeObject::eIce) {
+				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+				flags |= PxShapeFlag::eTRIGGER_SHAPE;
+			}
+			pShapeRigidCookedStatic->setFlags(flags);
+
 			PxFilterData rigidStaticFilterData;
 			rigidStaticFilterData.word0 = typeObject;
 			pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);

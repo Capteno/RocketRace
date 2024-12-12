@@ -156,6 +156,9 @@ void UIManager::Init() {
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
+	AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/speed.dds", f_void);
+	AddUIImage("speedArrow", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/speedArrow.dds", f_void);
+	//AddUIImage("speedArrow", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/uneTexture.dds", f_void);
 	AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
 	UpdateUIText("pauseButton", std::wstring(L"||"));
@@ -176,6 +179,20 @@ void UIManager::Init() {
 	AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 170), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
+	AddUIImage("soundBG", XMINT2(20, height / 2 + 100), XMINT2(50, 200), "Textures/soundBG.dds", f_void);
+	AddUIText("soundPlus", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
+	UpdateUIText("soundPlus", std::wstring(L"+"));
+	AddUIText("soundPlusDisabled", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
+	AddUIImage("sound", XMINT2(25, height/2+20), XMINT2(40, 40), "Textures/sound.dds", f_void);
+	AddUIText("soundMinus", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeDown);
+	UpdateUIText("soundMinus", std::wstring(L"-"));
+	AddUIText("soundMinusDisabled", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 	//AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
 	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
 	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 125), XMINT2(150, 100),
@@ -185,8 +202,13 @@ void UIManager::Init() {
 	AddUIText("victoryscreenButton", XMINT2(width / 2 - 100, height / 2 + 175), XMINT2(200, 150),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
-	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height - 50), XMINT2(500, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	AddUIText("victoryscreenBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+		XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	AddUIText("victoryscreenNewBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+		XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
 	UpdateUI();
 
 	// Création de la minimap
@@ -217,12 +239,17 @@ void UIManager::UpdateUI() {
 	float skullX = width / 2 - 150*width/originalWidth + SpaceManager::GetInstance().GetPercent()*300 * width / originalWidth -10 * width / originalWidth;
 	float skullY = 30*height/originalHeight;
 	MoveUIObject("skull", skullX, skullY);
+	float angle = -VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed()/50* 3*XM_PI/2 - 5*XM_PI/4;
+	RotateUIObject("speedArrow", angle);
 	for (auto& pair : uiObjects) {
 		HideUIObject(pair.first);
 	}
 	std::stringstream stream;
 	stream << std::fixed << std::setprecision(3) << Chronometer::GetInstance().Elapsed();
 	std::string s = stream.str();
+	std::stringstream stream2;
+	stream2 << std::fixed << std::setprecision(3) << MoteurWindows::GetInstance().GetBestScore();
+	std::string s0 = stream2.str();
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
 	case TITLESCREEN:
@@ -234,6 +261,8 @@ void UIManager::UpdateUI() {
 		ShowUIObject("bar");
 		ShowUIObject("skull");
 		ShowUIObject("car");
+		ShowUIObject("speedPanel");
+		ShowUIObject("speedArrow");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
@@ -247,12 +276,20 @@ void UIManager::UpdateUI() {
 		ShowUIObject("bar");
 		ShowUIObject("skull");
 		ShowUIObject("car");
+		ShowUIObject("speedPanel");
+		ShowUIObject("speedArrow");
 		ShowUIObject("pauseButton");
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
 		ShowUIObject("pauseMenu");
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
+		ShowUIObject("soundBG");
+		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
+		else { ShowUIObject("soundPlus"); }
+		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
+		else { ShowUIObject("soundMinus"); }
+		ShowUIObject("sound");
 		ShowUIObject("quitButton");
 		ShowUIObject("backgroundPause");
 		ShowUIObject("fullscreenButton");
@@ -268,6 +305,13 @@ void UIManager::UpdateUI() {
 		ShowUIObject("victoryscreenButton");
 		ShowUIObject("victoryscreenTimer");
 		UpdateUIText("victoryscreenTimer", L"Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+		if (Chronometer::GetInstance().Elapsed() < MoteurWindows::GetInstance().GetBestScore()) {
+			ShowUIObject("victoryscreenBestScore");
+			UpdateUIText("victoryscreenBestScore", L"Personal Best : " + std::wstring(s0.begin(), s0.end()) + L" sec");
+		}
+		else {
+			ShowUIObject("victoryscreenNewBestScore");
+		}
 		break;
 	default:
 		break;

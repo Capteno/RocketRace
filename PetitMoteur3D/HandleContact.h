@@ -25,9 +25,12 @@ public:
 
 	void onTrigger(PxTriggerPair* pairs, PxU32 count) override;
 	void onTriggerMysterieBox(PxShape* triggerShape);
+	void onTriggerIceZone(const PxTriggerPair* pairs, PxU32 indicePair);
 
 	void onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs);
 	void onContactDeadZone(const PxContactPair* pairs, PxU32 indicePair);
+
+
 
 	void onWake(PxActor** actors, PxU32 count) override {}
 	void onSleep(PxActor** actors, PxU32 count) override {}

@@ -13,8 +13,8 @@ void AudioManager::Init() {
 
     LoadBanks();
     LoadEvents();
-
 	OnTitleScreen();
+    SetVolumeAllEvents(PercentagetodB(currentVolume));
 
 #ifdef _DEBUG
     FMOD::System* system;
@@ -159,7 +159,10 @@ void AudioManager::SetVolumeEvent(const std::string& strEventName, float fVolume
 void AudioManager::SetVolumeAllEvents(float fVolumedB) {
     for (auto& it : sgpImplementation->mEvents)
     {
-        AudioManager::ErrorCheck(it.second->setVolume(dbToVolume(fVolumedB)));
+        float v;
+        it.second->getVolume(&v);
+        if (VolumeTodB(v) > -80)
+            AudioManager::ErrorCheck(it.second->setVolume(dbToVolume(fVolumedB)));
     }
 }
 
@@ -314,8 +317,8 @@ void AudioManager::UpdateThunderSound(float percent) {
         SetVolumeEvent("event:/DistanceSounds/Thunder", -80.f);
     }
     else {
-        const float db = -40.0f * (percent / 0.2f);
-        SetVolumeEvent("event:/DistanceSounds/Thunder", db);
+        const float dB = PercentagetodB(currentVolume * (1.0f - percent / 0.5));
+        SetVolumeEvent("event:/DistanceSounds/Thunder", dB);
     }
 }
 
@@ -323,16 +326,17 @@ void AudioManager::UpdateAmbientSound(float percent) {
     if (percent > 0.2) {
         SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
 
-        SetVolumeEvent("event:/FrequenceSounds/Birds", 0.0f);
-        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", 0.0f);
+        SetVolumeEvent("event:/FrequenceSounds/Birds", PercentagetodB(currentVolume));
+        SetVolumeEvent("event:/FrequenceSounds/OhOhOh", PercentagetodB(currentVolume));
 
         if (!isRadioOn) {
-            SetVolumeEvent("event:/OST/OST Biome Chaud", 0.0f);
-            SetVolumeEvent("event:/OST/OST Biome Froid", 0.0f);
+            SetVolumeEvent("event:/OST/OST Biome Chaud", PercentagetodB(currentVolume));
+            SetVolumeEvent("event:/OST/OST Biome Froid", PercentagetodB(currentVolume));
         } 
     }
     else {
-        const float dB = -40.0f * (percent / 0.2f);
+        //const float dB = -40.0f * (percent / 0.2f);
+        const float dB = PercentagetodB(currentVolume * (1.0f - percent/0.2));
 
         SetVolumeEvent("event:/DistanceSounds/Storm", dB);
 
@@ -340,7 +344,8 @@ void AudioManager::UpdateAmbientSound(float percent) {
         SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
 
         if (!isRadioOn) {
-            const float dbOST = -80.0f * (1.0f - (percent / 0.2f));
+            //const float dbOST = -80.0f * (1.0f - (percent / 0.2f));
+            const float dbOST = PercentagetodB(currentVolume*percent);
             SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
             SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
         }
@@ -357,7 +362,7 @@ void AudioManager::UpdateHeartSound(float percent) {
         SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
     }
     else {
-        SetVolumeEvent("event:/DistanceSounds/Heart", 0.0f);
+        SetVolumeEvent("event:/DistanceSounds/Heart", PercentagetodB(currentVolume));
     }
 }
 
@@ -380,8 +385,8 @@ void AudioManager::UpdateRadio() {
 
             PlayLoadedEvent("event:/Radio/Changement");
 
-            SetVolumeEvent("event:/OST/OST Biome Chaud", 0.0f);
-            SetVolumeEvent("event:/OST/OST Biome Froid", 0.0f);
+            SetVolumeEvent("event:/OST/OST Biome Chaud", PercentagetodB(currentVolume));
+            SetVolumeEvent("event:/OST/OST Biome Froid", PercentagetodB(currentVolume));
         }
         isRadioOn = !isRadioOn;
     }
@@ -446,7 +451,7 @@ void AudioManager::OnMute() {
         AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
 	}
 	else {
-		AudioManager::GetInstance().SetVolumeAllEvents(0.0f);
+		AudioManager::GetInstance().SetVolumeAllEvents(PercentagetodB(currentVolume));
 	}
     sgpImplementation->Update();
 }
@@ -498,7 +503,7 @@ float AudioManager::dbToVolume(float dB) {
 }
 
 float AudioManager::VolumeTodB(float volume) {
-    return 20.0f * log10f(volume);
+        return 20.0f * log10f(volume);
 }
 
 bool AudioManager::IsEventPlaying(const string& strEventName) const {

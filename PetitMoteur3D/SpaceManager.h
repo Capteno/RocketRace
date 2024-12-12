@@ -48,6 +48,7 @@ public:
 	void Anime(float tempsEcoule);
 
 	void Draw();
+	void DrawTransparent();
 
 	void DrawShadowMap(STypeLight::Enum typeLight);
 

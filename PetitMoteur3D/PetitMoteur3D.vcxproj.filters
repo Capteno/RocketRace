@@ -780,5 +780,8 @@
     <FxCompile Include="Shaders\Bar.fx">
       <Filter>Shader</Filter>
     </FxCompile>
+    <FxCompile Include="Shaders\Storm.fx">
+      <Filter>Shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>

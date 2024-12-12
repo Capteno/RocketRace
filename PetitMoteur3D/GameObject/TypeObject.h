@@ -25,5 +25,6 @@ struct STypeObject
 
 		eVache = 15,
 		ePenguin = 16,
+		eIce = 17
 	};
 };

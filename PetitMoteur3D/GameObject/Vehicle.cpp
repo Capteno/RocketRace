@@ -66,6 +66,23 @@ void Vehicle::initMaterialFrictionTable()
 	gNbPhysXMaterialFrictions = 1;
 }
 
+void Vehicle::UpdateMaterialFrictionTable() {
+	
+	isOnIce = !isOnIce;
+
+	if (isOnIce) {
+		gPhysXDefaultMaterialFriction = 0.4f;
+
+	}
+	else {
+		gPhysXDefaultMaterialFriction = 1.0f;
+	}
+
+	setPhysXIntegrationParams(gVehicle.mBaseParams.axleDescription,
+		gPhysXMaterialFrictions, gNbPhysXMaterialFrictions, gPhysXDefaultMaterialFriction,
+		gVehicle.mPhysXParams);
+}
+
 bool Vehicle::initVehicle()
 {
 	gVehicle = EngineDriveVehicle();
@@ -152,6 +169,9 @@ void Vehicle::stepPhysics(float timestep)
 
 		VehicleManager::GetInstance().SetIsTakingBoost(false);
 	}
+
+	if (false)
+		UpdateMaterialFrictionTable();
 
 	//Apply the brake, throttle and steer to the command state of the vehicle.
 	if (GetPressKeyAccel()) {

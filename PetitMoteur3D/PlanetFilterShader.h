@@ -32,12 +32,18 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_Haybale		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
 
+	bool isVehicle_IceZone		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIce) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIce);
+
+	bool isPenguin_Ice			=	(filterData0.word0 == STypeObject::ePenguin && filterData1.word0 == STypeObject::eIce) ||
+									(filterData1.word0 == STypeObject::ePenguin && filterData0.word0 == STypeObject::eIce);
+
 	if (PxFilterObjectIsTrigger(attributes0) || PxFilterObjectIsTrigger(attributes1)) {
 		pairFlags = PxPairFlag::eTRIGGER_DEFAULT | PxPairFlag::eNOTIFY_TOUCH_FOUND;
 		return PxFilterFlag::eDEFAULT;
 	}
 
-	if (isVehicle_Camera || isPlanet_Camera) {
+	if (isVehicle_Camera || isPlanet_Camera || isPenguin_Ice) {
 		return PxFilterFlag::eKILL;
 	}
 
@@ -47,8 +53,13 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		pairFlags |= PxPairFlag::eMODIFY_CONTACTS;
 	}
 
-	if (isVehicle_DeadZone) {
+	if (isVehicle_DeadZone /* || isVehicle_IceZone*/) {
 		pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_CONTACT_POINTS;
+	}
+
+	if (isVehicle_IceZone) {
+		pairFlags = PxPairFlag::eTRIGGER_DEFAULT | PxPairFlag::eNOTIFY_TOUCH_FOUND;
+		return PxFilterFlag::eDEFAULT;
 	}
 
 	return PxFilterFlag::eDEFAULT;
