@@ -71,7 +71,7 @@ void Vehicle::UpdateMaterialFrictionTable() {
 	isOnIce = !isOnIce;
 
 	if (isOnIce) {
-		gPhysXDefaultMaterialFriction = 0.5f;
+		gPhysXDefaultMaterialFriction = 0.4f;
 
 	}
 	else {

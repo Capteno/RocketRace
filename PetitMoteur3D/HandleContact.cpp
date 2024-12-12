@@ -164,7 +164,6 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
 		if (isVehicle_IceZone && !VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
-            //VehicleManager::GetInstance().GetVehicle()->SetIsOnIce(true);
             VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
         }
     }
@@ -179,7 +178,6 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIce);
         
         if (isVehicle_IceZone && VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
-            //VehicleManager::GetInstance().GetVehicle()->SetIsOnIce(true);
             VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
         }
     }

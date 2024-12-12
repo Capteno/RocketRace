@@ -15,7 +15,6 @@ private:
 
     bool isTakingBoost = false;
     bool isInTunnel = false;
-    bool isOnIce = false;
 
 public:
     static VehicleManager& GetInstance() {

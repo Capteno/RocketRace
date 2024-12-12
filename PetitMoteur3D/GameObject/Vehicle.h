@@ -46,7 +46,6 @@ public:
 	bool IsOnIce() {
 		return isOnIce; 
 	}
-	void SetIsOnIce(const bool _bool) { isOnIce = _bool; }
 
 	void Update();
 
