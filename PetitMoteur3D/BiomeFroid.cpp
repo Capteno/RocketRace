@@ -11,6 +11,7 @@
 #include "PlanetManager.h"
 #include "TextureManager.h"
 #include "ChargeurOBJManager.h"
+#include "CreationWithBlender.h"
 #include "MoteurWindows.h"
 
 #include "Penguin.h"
@@ -38,6 +39,7 @@ void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
 	InitMoon();
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	InitIcyTerrain();
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
@@ -68,6 +70,13 @@ void BiomeFroid::InitMoon() {
 
 void BiomeFroid::InitDeathZones() {
 	//InitWaterZones();
+}
+
+void BiomeFroid::InitIcyTerrain() {
+	//ChargeurOBJ chargeurGlace;
+	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIce);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pPhysXOBJ)));
 }
 
 void BiomeFroid::InitBuildings() {
@@ -111,34 +120,42 @@ void BiomeFroid::InitTriggers() {
 // ==================================================================================================================================================== //
 
 void BiomeFroid::InitMountains() {
-	ChargeurOBJ chargeurMontagne1; 
+	ChargeurOBJ chargeurMontagne1;
+	ChargeurOBJ chargeurMontagne2;
+	ChargeurOBJ chargeurMontagne3;
 
 	chargeurMontagne1.Chargement(ParametresChargement{ "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne1, "BiomeFroid_Montagne1.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 
-	ChargeurOBJ chargeurMontagne2;
 	chargeurMontagne2.Chargement(ParametresChargement{ "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne2, "BiomeFroid_Montagne2.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 
-	ChargeurOBJ chargeurMontagne3;
 	chargeurMontagne3.Chargement(ParametresChargement{ "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\"});
-	CreateCollidersCookedBlender(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	StaticMeshObject* pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMontagne3, "BiomeFroid_Montagne3.obj", ".\\modeles\\BiomeFroid\\Montagnes\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject3] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeFroid::InitRocks() {
 	ChargeurOBJ chargeurRoche1;
-	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
-	CreateCollidersCookedBlender(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, END_TURN_ROCHE), STypeObject::eHardObject, true, false);
-
 	ChargeurOBJ chargeurRoche2;
+
+	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRoche1, "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, END_TURN_ROCHE);
+
 	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
-	CreateCollidersCookedBlender(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", std::pair<int, int>(1, END_TURN_AVALANCHE), STypeObject::eHardObject, true, false);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject2] = std::pair<int, int>(1, END_TURN_AVALANCHE);
 }
 
 void BiomeFroid::InitExitWall() {
 	ChargeurOBJ chargeurExitWall;
+
 	chargeurExitWall.Chargement(ParametresChargement{ "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\" });
-	CreateCollidersCookedBlender(chargeurExitWall, "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurExitWall, "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ==================================================================================================================================================== //
@@ -167,17 +184,18 @@ void BiomeFroid::InitHouses() {
 			ChargeurOBJ chargeur;
 			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
 
-			CreateCollidersPhysXBlenderWithQuat(
-				chargeur,
-				PxVec3(5.9f, 4.0f, 6.0f),
-				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
-				0.5f,
-				-0.3f,
-				STypeObject::eHardObject,
-				false,
-				true
-			);
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(5.9f, 4.0f, 6.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 		}
 	}
 	file.close();
@@ -186,7 +204,8 @@ void BiomeFroid::InitHouses() {
 void BiomeFroid::InitCastle() {
 	ChargeurOBJ chargeurChateau;
 	chargeurChateau.Chargement(ParametresChargement{ "BiomeFroid_Chateau.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
-	CreateCollidersCookedBlender(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", std::pair<int, int>(1, INT_MAX), STypeObject::eHardObject, true, false);
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurChateau, "BiomeFroid_Chateau_collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 // ==================================================================================================================================================== //
 // ============================================================= INITIALISATION DES PROPS ============================================================= //
@@ -209,17 +228,19 @@ void BiomeFroid::InitTrees() {
 			std::vector<PM3D::ChargeurOBJ*> vecArbres = ChargeurOBJManager::GetInstance().GetChargeursArbres();			
 			int nbRandom = std::rand() % vecArbres.size();
 			PM3D::ChargeurOBJ chargeur = *vecArbres[nbRandom];
-			CreateCollidersPhysXBlenderWithQuat(
-				chargeur,
-				PxVec3(1.1f, 4.0f, 1.1f),
-				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, INT_MAX),
-				0.5f,
-				-0.3f,
-				STypeObject::eHardObject,
-				false,
-				true
-			);
+
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(1.1f, 4.0f, 1.1f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 		}
 	}
 	file.close();
@@ -234,17 +255,18 @@ void BiomeFroid::InitBarrieres(std::string filePath, std::string fileName, int e
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ;
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdBarriere(),
-				PxVec3(0.75f, 1.5f, 4.0f),
-				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, endTurn),
-				0.5f,
-				+0.0f,
-				STypeObject::eHardObject,
-				true,
-				false
-			);
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdBarriere(),
+					PxVec3(0.75f, 1.5f, 4.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					+0.0f,
+					STypeObject::eHardObject,
+					false,
+					false
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, endTurn);
 		}
 	}
 	file.close();
@@ -259,17 +281,18 @@ void BiomeFroid::InitPetitsCones(std::string filePath, std::string fileName, int
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ;
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPetitCone(),
-				PxVec3(0.75f, 0.75f, 0.75f),
-				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, endTurn),
-				0.5f,
-				+0.0f,
-				STypeObject::eHardObject,
-				true,
-				false
-			);
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPetitCone(),
+					PxVec3(0.75f, 0.75f, 0.75f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					+0.0f,
+					STypeObject::eHardObject,
+					false,
+					false
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, endTurn);
 		}
 	}
 	file.close();
@@ -284,17 +307,18 @@ void BiomeFroid::InitGrandsCones(std::string filePath, std::string fileName, int
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ;
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			CreateCollidersPhysXBlenderWithQuat(
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGrandCone(),
-				PxVec3(1.0f, 1.0f, 1.0f),
-				PxQuat(rotX, rotY, rotZ, 1.0f),
-				std::pair<int, int>(1, endTurn),
-				0.5f,
-				+0.0f,
-				STypeObject::eHardObject,
-				true,
-				false
-			);
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGrandCone(),
+					PxVec3(1.0f, 1.0f, 1.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					+0.0f,
+					STypeObject::eHardObject,
+					false,
+					false
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, endTurn);
 		}
 	}
 	file.close();
@@ -318,45 +342,6 @@ void BiomeFroid::InitPenguins() {
 		}
 	}
 	file.close();
-}
-
-// ==================================================================================================================================================== //
-// ========================================================= INITIALISATION DES BONUS / MALUS ========================================================= //
-// ==================================================================================================================================================== //
-
-void BiomeFroid::EraseAllBoostsMysteries() {
-	EraseAllMysteries();
-	EraseAllBoosts();
-}
-
-void BiomeFroid::EraseAllBoosts() {
-	if (visTriggers.size() > 0) {
-		visTriggers.erase(
-			std::remove_if(visTriggers.begin(), visTriggers.end(),
-				[](const auto& visTrigger) {
-					PxShape* pShape;
-					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
-				}),
-			visTriggers.end()
-		);
-	}
-}
-
-void BiomeFroid::EraseAllMysteries() {
-	if (visTriggers.size() > 0) {
-		visTriggers.erase(
-			std::remove_if(visTriggers.begin(), visTriggers.end(),
-				[](const auto& visTrigger) {
-					PxShape* pShape;
-					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
-				}),
-			visTriggers.end()
-		);
-	}
 }
 
 // ==================================================================================================================================================== //
@@ -409,31 +394,33 @@ void BiomeFroid::CreateHouse(PxQuat quat) {
 }
 
 void BiomeFroid::CreateHouse1(PxQuat quat) {
-	CreateCollidersPhysXBlenderWithQuat(
-		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse(),
-		HITBOX_SIZE_HOUSE_1,
-		PxQuat(quat.x, quat.y, quat.z, quat.w),
-		std::pair<int, int>(1, INT_MAX),
-		0.5f,
-		DIFF_RADIUS_HOUSE_1,
-		STypeObject::eHardObject,
-		true,
-		true
-	);
+	StaticMeshObject* pGameObject =
+		CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+			*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse(),
+			HITBOX_SIZE_HOUSE_1,
+			PxQuat(quat.x, quat.y, quat.z, quat.w),
+			0.5f,
+			DIFF_RADIUS_HOUSE_1,
+			STypeObject::eHardObject,
+			false,
+			true
+		);
+	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeFroid::CreateHouse2(PxQuat quat) {
-	CreateCollidersPhysXBlenderWithQuat(
-		*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse(),
-		HITBOX_SIZE_HOUSE_2,
-		PxQuat(quat.x, quat.y, -quat.z, quat.w),
-		std::pair<int, int>(1, INT_MAX),
-		0.5f,
-		DIFF_RADIUS_HOUSE_2,
-		STypeObject::eHardObject,
-		true,
-		true
-	);
+	StaticMeshObject* pGameObject =
+		CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+			*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse(),
+			HITBOX_SIZE_HOUSE_2,
+			PxQuat(quat.x, quat.y, -quat.z, quat.w),
+			0.5f,
+			DIFF_RADIUS_HOUSE_2,
+			STypeObject::eHardObject,
+			false,
+			true
+		);
+	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ======================== PENGUIN =========================//

@@ -120,6 +120,9 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVache_TriggGoalVache =   (filterData0.word0 == STypeObject::eVache    && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
                                         (filterData1.word0 == STypeObject::eVache    && filterData0.word0 == STypeObject::eTriggerGoalVache);
 
+        bool isVehicle_IceZone      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIce) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIce);
+
         if (isVehicle_TriggChgBio) {
             PlanetManager::GetInstance().SetIsChangingBiome(true);
         }
@@ -158,6 +161,17 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
         if (isVache_TriggGoalVache) {
             AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
+        }
+
+        if (isVehicle_IceZone) {
+            if (VehicleManager::GetInstance().IsOnIce()) {
+                //gVehicle.mPhysXParams.physxMaterialFrictionParams->defaultFriction = 1.0f;
+                //VehicleManager::GetInstance().SetIsOnIce(false);
+            }
+            else {
+                VehicleManager::GetInstance().SetIsOnIce(true);
+            }
+
         }
     }
 }
@@ -212,11 +226,17 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         bool isVehicle_DeadZone  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eDeadZone) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eDeadZone);
 
+        bool isVehicle_IceZone  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIce) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIce);
+
         bool isVehicle_Vache     =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
         bool isVehicle_Penguin   =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
         if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
+        if (isVehicle_IceZone) {
+            //onContactIceZone(pairs, indicePair);
+        }
     }
 }
 
@@ -226,4 +246,25 @@ void HandleContact::onContactDeadZone(const PxContactPair* pairs, PxU32 indicePa
         MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
         Chronometer::GetInstance().Pause();
     }
+}
+
+void HandleContact::onTriggerIceZone(const PxTriggerPair* pairs, PxU32 indicePair) {
+    const PxTriggerPair& pair = pairs[indicePair];
+
+    //if () {}
+    //if (pair.status == PxPairFlag::eNOTIFY_TOUCH_FOUND) {
+    //    // C'est le premier contact du trigger, vous pouvez modifier les propriétés des matériaux
+    //    VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(true);
+    //}
+    //else if (pair.status == PxPairFlag::eNOTIFY_TOUCH_LOST) {
+    //    // Perte du contact du trigger, vous pouvez revenir aux paramètres par défaut
+    //    VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(false);
+    //}
+    //else {
+    //    // Ignorer tous les autres contacts (ceux qui ne sont ni le premier ni le dernier)
+    //    // Cela empêche PhysX d'appliquer des forces physiques sur ces contacts
+    //    //PxContactPair& mutablePair = const_cast<PxContactPair&>(pair); // Faire une copie modifiable
+    //    //mutablePair.setFlags(PxPairFlag::eIGNORE_PAIR);  // Ignorer cette paire de contacts
+    //}
+
 }
