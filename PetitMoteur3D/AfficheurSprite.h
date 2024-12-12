@@ -38,20 +38,28 @@ namespace PM3D
 		void Hide(int key) override { tabSprites[key].second = false; }
 		void Show(int key) override { tabSprites[key].second = true; }
 		void Move(int key, float newX, float newY) override {
-			tabSprites[key].first->matPosDim *= XMMatrixTranslation(-tabSprites[key].first->posX, -tabSprites[key].first->posY, 0.0f);
 			float x = newX * 2.0f / pDispositif->GetLargeur() - 1.0f;
 			float y = 1.0f - newY * 2.0f / pDispositif->GetHauteur();
-			tabSprites[key].first->matPosDim *= XMMatrixTranslation(x, y, 0.0f);
-			tabSprites[key].first->posX = x;
-			tabSprites[key].first->posY = y;
+			tabSprites[key].first->matTranslation = XMMatrixTranslation(x, y, 0.0f);
+		}
+		void Rotate(int key, float angle) override {
+			/*float x = abs(sin(angle) * 200.0f);
+			float y = abs(cos(angle) * 200.0f);
+			tabSprites[key].first->matScaling = XMMatrixScaling((x + y) * 2.0f / pDispositif->GetLargeur(), (x + y) * 2.0f / pDispositif->GetHauteur(), 1);*/
+
+			float scaleX = tabSprites[key].first->matScaling._11 / 2;
+			float scaleY = tabSprites[key].first->matScaling._22 / 2;
+			tabSprites[key].first->matRotation = XMMatrixTranslation(-scaleX, -scaleY, 0.0f) *XMMatrixRotationZ(angle)* XMMatrixTranslation(scaleX, scaleY, 0.0f);
+
 		}
 	private:
 		class CSprite
 		{
 		public:
 			ID3D11ShaderResourceView* pTextureD3D = nullptr;
-			XMMATRIX matPosDim;
-			float posX, posY;
+			XMMATRIX matScaling;
+			XMMATRIX matRotation;
+			XMMATRIX matTranslation;
 			bool bPanneau;
 			//Attributs pertinents uniquement pout les panneaux
 			/*XMFLOAT3 position;

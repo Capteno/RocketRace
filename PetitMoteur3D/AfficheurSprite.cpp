@@ -120,7 +120,8 @@ namespace PM3D
 			if (tabSprites[i].second) {//On regarde si le sprite doit être affiché
 				// Initialiser et sélectionner les « constantes » de l’effet
 				ShadersParams sp;
-				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim);
+				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matScaling * tabSprites[i].first->matRotation *
+					tabSprites[i].first->matTranslation);
 				sp.percentage = 0.0f;
 				if (MoteurWindows::GetInstance().GetGameState() == PAUSE || MoteurWindows::GetInstance().GetGameState() == GAME)
 				{
@@ -129,7 +130,7 @@ namespace PM3D
 				if (tabSprites[i].first->bPanneau) {
 					const XMMATRIX& viewProj =
 						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
-					sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim * viewProj);
+					sp.matWVP *= viewProj;
 				}
 				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr,
 					&sp, 0, 0);
@@ -182,10 +183,11 @@ namespace PM3D
 		// 0,0 pixel = -1,1
 		x = float(_x);
 		y = float(_y);
-		pSprite->posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
-		pSprite->posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
-		pSprite->matPosDim = XMMatrixScaling(facteurX, facteurY, 1.0f) *
-			XMMatrixTranslation(pSprite->posX, pSprite->posY, 0.0f);
+		float posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
+		float posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
+		pSprite->matScaling = XMMatrixScaling(facteurX, facteurY, 1.0f);
+		pSprite->matRotation = XMMatrixIdentity();
+		pSprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
 		int n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pSprite), true });
@@ -224,10 +226,9 @@ namespace PM3D
 		}
 		// Position en coordonnées du monde
 		pPanneau->position = _position;
-		pPanneau->matPosDim = XMMatrixScaling(pPanneau->dimension.x,
-			pPanneau->dimension.y, 1.0f) *
-			XMMatrixTranslation(pPanneau->position.x,
-				pPanneau->position.y, pPanneau->position.z);
+		pPanneau->matScaling = XMMatrixScaling(pPanneau->dimension.x, pPanneau->dimension.y, 1.0f);
+		pPanneau->matRotation = XMMatrixIdentity();
+		pPanneau->matTranslation = XMMatrixTranslation(pPanneau->position.x, pPanneau->position.y, pPanneau->position.z);
 		// On l’ajoute à notre vecteur
 		int n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pPanneau), true });
@@ -257,8 +258,9 @@ namespace PM3D
 		const float y = float(_y);
 		const float posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
 		const float posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
-		pSprite->matPosDim = XMMatrixScaling(facteurX, facteurY, 1.0f) *
-			XMMatrixTranslation(posX, posY, 0.0f);
+		pSprite->matScaling = XMMatrixScaling(facteurX, facteurY, 1.0f);
+		pSprite->matRotation = XMMatrixIdentity();
+		pSprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
 		int n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pSprite), true });

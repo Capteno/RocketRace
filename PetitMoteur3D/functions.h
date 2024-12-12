@@ -35,3 +35,9 @@ static std::function<void()> f_play = []() {
 	Chronometer::GetInstance().Start();
 	AudioManager::GetInstance().OnPlay();
 	};
+static std::function<void()> f_volumeUp = []() {
+	AudioManager::GetInstance().RaiseVolume();
+	};
+static std::function<void()> f_volumeDown = []() {
+	AudioManager::GetInstance().DecreaseVolume();
+	};
