@@ -163,10 +163,27 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
             AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
         }
 
-		if (isVehicle_IceZone != VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
+		if (isVehicle_IceZone && !VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
+            //VehicleManager::GetInstance().GetVehicle()->SetIsOnIce(true);
             VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
         }
     }
+    else if (current.status & PxPairFlag::eNOTIFY_TOUCH_LOST) {
+        PxShape* triggerShape = current.triggerShape;
+        PxShape* otherShape = current.otherShape;
+
+        const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
+        const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
+
+        bool isVehicle_IceZone  =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIce) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIce);
+        
+        if (isVehicle_IceZone && VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
+            //VehicleManager::GetInstance().GetVehicle()->SetIsOnIce(true);
+            VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
+        }
+    }
+
 }
 
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
