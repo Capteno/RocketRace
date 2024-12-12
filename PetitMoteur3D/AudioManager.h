@@ -32,6 +32,7 @@ public:
 	}
 
 	bool GetMute() { return isMuted; }
+    int GetCurrentVolume() { return currentVolume; }
     void SetMute(bool mute) { isMuted = mute; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
 
     Implementation* sgpImplementation = nullptr;
@@ -83,10 +84,10 @@ public:
     float PercentagetodB(float percentage) {
         //return pow(10, percentage) * 60/ pow(10, 5) - 60;
         //return -50 + 10 * percentage;
-        return -40 + log10f(percentage+1)*40/ log10f(6);
+        return -40 + log10f(percentage+1)*40/ log10f(7);
     }
 
-    void RaiseVolume() { if (currentVolume >= 5) return;
+    void RaiseVolume() { if (currentVolume >= 6) return;
         currentVolume++;
         SetVolumeEvent("event:/Vehicles/Car Engine", PercentagetodB(max(0,currentVolume-1)));
         SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));

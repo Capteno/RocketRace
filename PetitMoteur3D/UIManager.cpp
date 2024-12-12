@@ -183,10 +183,16 @@ void UIManager::Init() {
 	AddUIText("soundPlus", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
 	UpdateUIText("soundPlus", std::wstring(L"+"));
+	AddUIText("soundPlusDisabled", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
 	AddUIImage("sound", XMINT2(25, height/2+20), XMINT2(40, 40), "Textures/sound.dds", f_void);
 	AddUIText("soundMinus", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeDown);
 	UpdateUIText("soundMinus", std::wstring(L"-"));
+	AddUIText("soundMinusDisabled", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 	//AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
 	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
 	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 125), XMINT2(150, 100),
@@ -271,9 +277,11 @@ void UIManager::UpdateUI() {
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
 		ShowUIObject("soundBG");
-		ShowUIObject("soundPlus");
+		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
+		else { ShowUIObject("soundPlus"); }
+		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
+		else { ShowUIObject("soundMinus"); }
 		ShowUIObject("sound");
-		ShowUIObject("soundMinus");
 		ShowUIObject("quitButton");
 		ShowUIObject("backgroundPause");
 		ShowUIObject("fullscreenButton");
