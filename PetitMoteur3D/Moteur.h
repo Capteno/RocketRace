@@ -203,7 +203,7 @@ private:
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 			LightManager::GetInstance().Update();				// On met à jour les lumières
-			ParticleManager::GetInstance().Update();				// On met à jour les particules
+			ParticleManager::GetInstance().Update();			// On met à jour les particules
 		}
 		UIManager::GetInstance().UpdateUI();
 	}

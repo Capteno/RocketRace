@@ -22,36 +22,6 @@ void Biome::EraseAllBoostsMysteries() {
 	EraseAllBoosts();
 }
 
-void Biome::EraseAllBoosts() {
-	if (visTriggers.size() > 0) {
-		visTriggers.erase(
-			std::remove_if(visTriggers.begin(), visTriggers.end(),
-				[](const auto& visTrigger) {
-					PxShape* pShape;
-					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
-				}),
-			visTriggers.end()
-		);
-	}
-}
-
-void Biome::EraseAllMysteries() {
-	if (visTriggers.size() > 0) {
-		visTriggers.erase(
-			std::remove_if(visTriggers.begin(), visTriggers.end(),
-				[](const auto& visTrigger) {
-					PxShape* pShape;
-					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
-				}),
-			visTriggers.end()
-		);
-	}
-}
-
 // ==================================================================================================================================================== //
 // ======================================================================= BOOSTS ===================================================================== //
 // ==================================================================================================================================================== //
@@ -73,6 +43,21 @@ void Biome::InitBoosts(std::string cheminFichier) {
 		}
 	}
 	file.close();
+}
+
+void Biome::EraseAllBoosts() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
+				}),
+			visTriggers.end()
+		);
+	}
 }
 
 // ==================================================================================================================================================== //
@@ -151,6 +136,21 @@ void Biome::AddMysteriesBox(std::string cheminFichier) {
 				true, 
 				STypeObject::eTriggerMysterieBox);
 		}
+	}
+}
+
+void Biome::EraseAllMysteries() {
+	if (visTriggers.size() > 0) {
+		visTriggers.erase(
+			std::remove_if(visTriggers.begin(), visTriggers.end(),
+				[](const auto& visTrigger) {
+					PxShape* pShape;
+					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+					if (!pShape) return false;
+					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+				}),
+			visTriggers.end()
+		);
 	}
 }
 
@@ -355,10 +355,10 @@ void Biome::DrawShadowMap(STypeLight::Enum typeLight) {
 void Biome::CreateVisTrigger(PxQuat quat, ChargeurOBJ& chargeur, bool isInBiomeA, STypeObject::Enum typeObject) {
 
 	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 3.0f);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 4.0f);
 	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
-	PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, typeObject); // (1.0f, 1.0f, 1.0f) sinon petit bug dans le sol
+	PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, typeObject);
 
 	if (pPhysX != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }

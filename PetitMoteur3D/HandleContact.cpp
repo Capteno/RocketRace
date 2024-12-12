@@ -29,6 +29,8 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
         bool isVehicle_Haybale      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
+        bool isVehicle_HardObject   =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHardObject);
 
         if (isVehicle_Penguin) {
             onContactModifyPenguin(shape0, shape1);
@@ -38,6 +40,9 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
         }
         else if (isVehicle_Haybale) {
             AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
+        }
+        else if (isVehicle_HardObject) {
+            AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/HardObject");
         }
     }
 }
@@ -126,7 +131,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
         if (isVehicule_Boost) {
             VehicleManager::GetInstance().SetIsTakingBoost(true);
-            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
         }
 
         if (isVehicule_MysterieBox) {
@@ -167,6 +172,8 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
 
     if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().SetIsTakingBoost(true); }
     else {
+        AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
+
         const int nbRandomMalus = std::rand() % 100;
 
         // -- Else if pour le moment peut changer -- //

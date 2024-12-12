@@ -10,19 +10,20 @@ struct STypeObject
 		eCamera = 2,
 
 		eHardObject = 3,
-		eHayBale = 4,
-		eDeadZone = 5,
-		eExitWall = 6,
+		eRelief = 4,
+		eHayBale = 5,
+		eDeadZone = 6,
+		eExitWall = 7,
 
-		eTriggerStorm = 7,
-		eTriggerChangingBiome = 8,
-		eTriggerEntryTunnel = 9,
-		eTriggerExitTunnel = 10,
-		eTriggerBoost = 11,
-		eTriggerMysterieBox = 12,
-		eTriggerGoalVache = 13,
+		eTriggerStorm = 8,
+		eTriggerChangingBiome = 9,
+		eTriggerEntryTunnel = 10,
+		eTriggerExitTunnel = 11,
+		eTriggerBoost = 12,
+		eTriggerMysterieBox = 13,
+		eTriggerGoalVache = 14,
 
-		eVache = 14,
-		ePenguin = 15,
+		eVache = 15,
+		ePenguin = 16,
 	};
 };

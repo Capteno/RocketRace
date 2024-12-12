@@ -58,18 +58,23 @@ void AudioManager::LoadEvents() {
 
     LoadEvent("event:/FrequenceSounds/Birds");
     LoadEvent("event:/FrequenceSounds/OhOhOh");
+    LoadEvent("event:/FrequenceSounds/NewRecord");
+    LoadEvent("event:/FrequenceSounds/Defeat");
 
     LoadEvent("event:/Radio/Changement");
     LoadEvent("event:/Radio/Radio1");
     LoadEvent("event:/Radio/Radio2");
+    LoadEvent("event:/Radio/Radio3");
 
     LoadEvent("event:/ContactSounds/Statics/Hay");
+    LoadEvent("event:/ContactSounds/Statics/HardObject");
 
     LoadEvent("event:/ContactSounds/Animaux/Cow");
     LoadEvent("event:/ContactSounds/Animaux/Penguin");
 
     LoadEvent("event:/ContactSounds/GOAL");
     LoadEvent("event:/ContactSounds/Boost");
+    LoadEvent("event:/ContactSounds/Malus");
 
     LoadEvent("event:/ContactSounds/Spotlight/Spotlight");
     LoadEvent("event:/ContactSounds/Spotlight/Spotlight Bad");
@@ -363,6 +368,7 @@ void AudioManager::UpdateRadio() {
 
             if (currentRadio == 1)      { PlayLoadedEvent("event:/Radio/Radio1"); }
             else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2"); }
+            else if (currentRadio == 3) { PlayLoadedEvent("event:/Radio/Radio3"); }
 
             SetVolumeEvent("event:/OST/OST Biome Chaud", -80.0f);
             SetVolumeEvent("event:/OST/OST Biome Froid", -80.0f);
@@ -370,6 +376,7 @@ void AudioManager::UpdateRadio() {
         else {
             if (currentRadio == 1)      { StopEvent("event:/Radio/Radio1"); }
             else if (currentRadio == 2) { StopEvent("event:/Radio/Radio2"); }
+            else if (currentRadio == 3) { StopEvent("event:/Radio/Radio3"); }
 
             PlayLoadedEvent("event:/Radio/Changement");
 
@@ -391,6 +398,13 @@ void AudioManager::UpdateRadio() {
 
             case 2:
                 StopEvent("event:/Radio/Radio2");
+                PlayLoadedEvent("event:/Radio/Changement");
+                PlayLoadedEvent("event:/Radio/Radio3");
+                currentRadio = 3;
+                break;
+
+            case 3:
+                StopEvent("event:/Radio/Radio3");
                 PlayLoadedEvent("event:/Radio/Changement");
                 PlayLoadedEvent("event:/Radio/Radio1");
                 currentRadio = 1;
@@ -452,7 +466,7 @@ void AudioManager::OnEntryBiomeCold() {
 }
 
 void AudioManager::OnVehicleEntryTunnel() {
-    if (SpaceManager::GetInstance().GetPercent() > 0.2) {
+    if (1 - SpaceManager::GetInstance().GetPercent() > 0.2) {
         PlayLoadedEvent("event:/ContactSounds/Spotlight/Spotlight Good");
     }
     else {
