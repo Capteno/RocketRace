@@ -7,7 +7,7 @@ PetitMoteur3D/log.txt
 /PetitMoteur3D/logHouseCold.txt
 *.obj_Mesh.cache
 *.obj_Cooked.bin
- PetitMoteur3D/save.bin
+PetitMoteur3D/save.bin
 
 PetitMoteur3D/x64/Debug/*
 !PetitMoteur3D/x64/Debug/*.dll
