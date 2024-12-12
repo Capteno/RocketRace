@@ -51,7 +51,7 @@ private:
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
     std::unique_ptr<AfficheurSprite> bar;
-
+    bool firstCallEndscreen = true;
 
 public:
     static UIManager& GetInstance() {
