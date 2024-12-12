@@ -34,9 +34,6 @@ public:
     bool const IsInTunnel() { return isInTunnel; }
     void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
 
-    bool const IsOnIce() { return isOnIce; }
-    void SetIsOnIce(const bool _bool) { isOnIce = _bool; }
-
     void SideUpVehicle();
 
 	XMMATRIX GetFrontLeftWheelRotation();

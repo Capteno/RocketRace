@@ -19,7 +19,7 @@ public:
 	void Update(float deltaTime);
 
 	void initMaterialFrictionTable();
-	void SetMaterialFrictionTable(bool isOnIce);
+	void UpdateMaterialFrictionTable();
 	bool initVehicle();
 
 	void cleanupVehicle();
@@ -42,6 +42,8 @@ public:
 	void SetPressKeyRight(bool value) { pressKeyRight = value; }
 
 	float GetCurrentSpeed();
+
+	bool IsOnIce() { return isOnIce; }
 
 	void Update();
 
@@ -77,4 +79,6 @@ private:
 	bool pressKeyBrake = false;
 	bool pressKeyLeft = false;
 	bool pressKeyRight = false;
+
+	bool isOnIce = false;
 };

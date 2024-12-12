@@ -136,7 +136,6 @@ void PlanetManager::Draw() {
 	}
 
 	pSphere->GetMesh()->Draw();
-	pMountains->GetMesh()->Draw();
 	pCurrentBiome->Draw();
 }
 

@@ -66,19 +66,21 @@ void Vehicle::initMaterialFrictionTable()
 	gNbPhysXMaterialFrictions = 1;
 }
 
-void Vehicle::SetMaterialFrictionTable(bool isOnIce) {
-	if (isOnIce) {
-		gVehicle.mPhysXParams.physxMaterialFrictionParams->defaultFriction = 0.5f;
+void Vehicle::UpdateMaterialFrictionTable() {
+	
+	isOnIce = !isOnIce;
 
-		//gVehicle.mPhysXState.create(gVehicle.mBaseParams, gVehicle.mPhysXParams, *PhysXManager::GetInstance().GetPhysics(), PxCookingParams(PxTolerancesScale()), *PhysXManager::GetInstance().GetMaterial());
-		//gPhysXMaterialFrictions[0].friction = 0.1f;
+	if (isOnIce) {
+		gPhysXDefaultMaterialFriction = 0.5f;
+
 	}
 	else {
-		gVehicle.mPhysXParams.physxMaterialFrictionParams->defaultFriction = 1.0f;
-		//gVehicle.mPhysXState.create(gVehicle.mBaseParams, gVehicle.mPhysXParams, *PhysXManager::GetInstance().GetPhysics(), PxCookingParams(PxTolerancesScale()), *PhysXManager::GetInstance().GetMaterial());
-		//gPhysXMaterialFrictions[0].friction = gPhysXDefaultMaterialFriction;
+		gPhysXDefaultMaterialFriction = 1.0f;
 	}
-	return;
+
+	setPhysXIntegrationParams(gVehicle.mBaseParams.axleDescription,
+		gPhysXMaterialFrictions, gNbPhysXMaterialFrictions, gPhysXDefaultMaterialFriction,
+		gVehicle.mPhysXParams);
 }
 
 bool Vehicle::initVehicle()
@@ -168,12 +170,8 @@ void Vehicle::stepPhysics(float timestep)
 		VehicleManager::GetInstance().SetIsTakingBoost(false);
 	}
 
-	if (VehicleManager::GetInstance().IsOnIce()) {
-		VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(true);
-	}
-	else {
-		VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(false);
-	}
+	if (false)
+		UpdateMaterialFrictionTable();
 
 	//Apply the brake, throttle and steer to the command state of the vehicle.
 	if (GetPressKeyAccel()) {

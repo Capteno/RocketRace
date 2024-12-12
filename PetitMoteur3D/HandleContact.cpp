@@ -163,15 +163,8 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
             AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
         }
 
-        if (isVehicle_IceZone) {
-            if (VehicleManager::GetInstance().IsOnIce()) {
-                //gVehicle.mPhysXParams.physxMaterialFrictionParams->defaultFriction = 1.0f;
-                //VehicleManager::GetInstance().SetIsOnIce(false);
-            }
-            else {
-                VehicleManager::GetInstance().SetIsOnIce(true);
-            }
-
+		if (isVehicle_IceZone != VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
+            VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
         }
     }
 }
