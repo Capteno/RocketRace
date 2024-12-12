@@ -26,11 +26,12 @@ private:
             }
         }
         uiObjects.clear();
-
-		if (miniMapObject != nullptr) {
-			delete miniMapObject;
-			miniMapObject = nullptr;
-		}
+        for (auto& miniMapObject : miniMapObjects) {
+            if (miniMapObject != nullptr) {
+                delete miniMapObject;
+                miniMapObject = nullptr;
+            }
+        }
         bar->~AfficheurSprite();
     }
 
@@ -46,7 +47,7 @@ private:
     int height;
     int originalWidth;
     int originalHeight;
-    DirectXMeshObject* miniMapObject;
+    std::vector<DirectXMeshObject*> miniMapObjects;
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
     std::unique_ptr<AfficheurSprite> bar;
