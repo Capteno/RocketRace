@@ -139,6 +139,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicle_Storm && stormContact) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
             Chronometer::GetInstance().Pause();
+            MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
         }
 
         if (isVehicle_EntryTunnel) {
@@ -253,6 +254,7 @@ void HandleContact::onContactDeadZone(const PxContactPair* pairs, PxU32 indicePa
     if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
         MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
         Chronometer::GetInstance().Pause();
+        MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
     }
 }
 

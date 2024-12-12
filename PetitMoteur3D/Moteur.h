@@ -98,7 +98,7 @@ protected:
 
 	GameState gameState = TITLESCREEN;
 	bool bBoucle = true;
-
+	double bestScore =0 ;
 public:
 
 // ==================================================================================================================================================== //
@@ -116,7 +116,7 @@ public:
 		LoadingScreen::GetInstance().Init();
 
 		pDispositif->Present();
-		
+		ReadScore();
 		ChargeurOBJManager::GetInstance().InitChargeurs();			// Initialisation de tous les chargeurs OBJ redondant
 		
 		PhysXManager::GetInstance().InitPhysics(true);				// Initialisation de PhysX
@@ -160,6 +160,28 @@ public:
 			UpdateFrame();
 		}
 	}
+	void SaveScore(double score) {
+		if (score > bestScore) {
+			std::ofstream fs("save.bin", std::ios::out | std::ios::binary | std::ios::trunc);
+			fs.write(reinterpret_cast<const char*>(&score), sizeof score);
+			fs.close();
+			bestScore = score;
+		}
+	}
+
+	void ReadScore() {
+
+		std::ifstream inFile("save.bin", std::ios::binary);
+		if (!inFile) {
+			bestScore = 0;
+			return ;  // Binary file doesn't exist
+		}
+
+		// Deserialize positions
+		inFile.read(reinterpret_cast<char*>(&bestScore), sizeof(bestScore));
+	}
+
+	double GetBestScore() { return bestScore; }
 
 protected:
 	void UpdateFrame(bool earlyPresent = true) {
@@ -278,6 +300,7 @@ private:
 		RenderManager::GetInstance().AnimeScene(tempsEcoule);
 		return true;
 	}
+
 
 // ==================================================================================================================================================== //
 // ====================================================================== CLEANUP ===================================================================== //

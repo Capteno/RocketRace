@@ -202,8 +202,10 @@ void UIManager::Init() {
 	AddUIText("victoryscreenButton", XMINT2(width / 2 - 100, height / 2 + 175), XMINT2(200, 150),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
-	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height - 50), XMINT2(500, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	AddUIText("victoryscreenBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+		XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUI();
 
 	// Création de la minimap
@@ -242,6 +244,9 @@ void UIManager::UpdateUI() {
 	std::stringstream stream;
 	stream << std::fixed << std::setprecision(3) << Chronometer::GetInstance().Elapsed();
 	std::string s = stream.str();
+	std::stringstream stream2;
+	stream2 << std::fixed << std::setprecision(3) << MoteurWindows::GetInstance().GetBestScore();
+	std::string s0 = stream2.str();
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
 	case TITLESCREEN:
@@ -297,6 +302,13 @@ void UIManager::UpdateUI() {
 		ShowUIObject("victoryscreenButton");
 		ShowUIObject("victoryscreenTimer");
 		UpdateUIText("victoryscreenTimer", L"Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+		ShowUIObject("victoryscreenBestScore");
+		if (Chronometer::GetInstance().Elapsed() < MoteurWindows::GetInstance().GetBestScore()) {
+			UpdateUIText("victoryscreenBestScore", L"Personal Best : " + std::wstring(s0.begin(), s0.end()) + L" sec");
+		}
+		else {
+			UpdateUIText("victoryscreenBestScore", std::wstring(L"New Best Score !"));
+		}
 		break;
 	default:
 		break;
