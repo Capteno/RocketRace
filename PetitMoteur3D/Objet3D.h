@@ -139,6 +139,7 @@ namespace PM3D
 		virtual void Hide(int key) {}
 		virtual void Show(int key) {}
 		virtual void Move(int key, float newX, float newY){}
+		virtual void Rotate(int key, float angle){}
 		virtual void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize) {}
 	};
 } // namespace PM3D

@@ -80,6 +80,7 @@ public:
     void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }
     void MoveUIObject(std::string id, int newX, int newY) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Move(uiObjects[id]->GetKey(), newX, newY); } }
+    void RotateUIObject(std::string id, float angle) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Rotate(uiObjects[id]->GetKey(), angle); } }
     void UpdateMiniMap();
 
     void Init();
