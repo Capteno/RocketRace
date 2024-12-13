@@ -30,12 +30,7 @@ private:
 	Camera*         pLastCamera = pThirdPersonCamera;
 
     bool isVKeyPreviouslyPressed = false;
-    bool hasThirdCameraContact = false;
-    bool hasBackCameraContact = false;
     bool seeFrustrumCulling = false;
-
-    PxVec3 updatedThirdCamPose = { 0.0f, 0.0f, 0.0f };
-    PxVec3 updatedBackCamPose = { 0.0f, 0.0f, 0.0f };
 
     std::vector<XMFLOAT4> planes;
 
@@ -63,16 +58,6 @@ public:
 	void SetSelectedView(SSelectedView::Enum view) { SelectedView = view; }
 
     PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
-
-    bool IsContactThirdCam() { return hasThirdCameraContact; }
-    void SetStateContactThirdCam(bool _boolean) { hasThirdCameraContact = _boolean; }
-    bool IsContactBackCam() { return hasBackCameraContact; }
-    void SetStateContactBackCam(bool _boolean) { hasBackCameraContact = _boolean; }
-
-    PxVec3 GetUpdatedThirdCamPose() { return updatedThirdCamPose; }
-    void SetUpdatedThirdCamPose(PxVec3 pose) { updatedThirdCamPose = pose; }
-    PxVec3 GetUpdatedBackCamPose() { return updatedBackCamPose; }
-    void SetUpdatedBackCamPose(PxVec3 pose) { updatedBackCamPose = pose; }
 
     float GetWidth() { return width; }
     float GetHeight() { return height; }

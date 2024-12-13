@@ -128,7 +128,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVehicule_Boost) {
-            VehicleManager::GetInstance().SetIsTakingBoost(true);
+            VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
         }
 
@@ -143,20 +143,20 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVehicle_EntryTunnel) {
-            if (!VehicleManager::GetInstance().IsInTunnel()) {
+            if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleEntryTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(true);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(true);
             }
             else {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(false);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
             }
         }
 
         if (isVehicle_ExitTunnel) {
-            if (VehicleManager::GetInstance().IsInTunnel()) {
+            if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(false);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
             }
         }
 
@@ -188,7 +188,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().SetIsTakingBoost(true); }
+    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
     else {
         const int nbRandomMalus = std::rand() % 100;
 

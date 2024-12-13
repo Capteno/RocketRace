@@ -80,22 +80,22 @@ namespace PM3D
 				XMMATRIX matTranslationInv = XMMatrixIdentity();
 
 				if (i == 0 || i == 1 || i == 2) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetFrontLeftWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontLeft);
 					matTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontLeft.x, -posWheelFrontLeft.y, -posWheelFrontLeft.z);
 				}
 				else if (i == 3 || i == 4 || i == 5) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetBackLeftWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackLeft);
 					matTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackLeft.x, -posWheelBackLeft.y, -posWheelBackLeft.z);
 				}
 				else if (i == 14 || i == 15 || i == 16) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetFrontRightWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontRight);
 					matTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontRight.x, -posWheelFrontRight.y, -posWheelFrontRight.z);
 				}
 				else if (i == 17 || i == 18 || i == 19) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetBackRightWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackRight);
 					matTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 				}
@@ -177,22 +177,22 @@ namespace PM3D
 				XMMATRIX matTranslationInv = XMMatrixIdentity();
 
 				if (i == 0 || i == 1 || i == 2) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetFrontLeftWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontLeft);
 					matTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontLeft.x, -posWheelFrontLeft.y, -posWheelFrontLeft.z);
 				}
 				else if (i == 3 || i == 4 || i == 5) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetBackLeftWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackLeft);
 					matTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackLeft.x, -posWheelBackLeft.y, -posWheelBackLeft.z);
 				}
 				else if (i == 14 || i == 15 || i == 16) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetFrontRightWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontRight);
 					matTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontRight.x, -posWheelFrontRight.y, -posWheelFrontRight.z);
 				}
 				else if (i == 17 || i == 18 || i == 19) {
-					frontWheelsRotation = VehicleManager::GetInstance().GetBackRightWheelRotation();
+					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackRight);
 					matTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 				}

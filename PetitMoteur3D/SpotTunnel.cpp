@@ -33,7 +33,7 @@ void SpotTunnel::Update()
 {
 	time++;
 
-	if (VehicleManager::GetInstance().IsInTunnel()) {
+	if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
 
 		PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 		PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();

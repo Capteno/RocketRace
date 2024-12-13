@@ -11,10 +11,10 @@ void Headlight::Init(Cote _type)
 {
 	type = _type;
 
-	lightParams.Ambient = INIT_HEADLIGHT_AMBIENT;
-	lightParams.Diffuse = INIT_HEADLIGHT_DIFFUSE;
-	lightParams.Specular = INIT_HEADLIGHT_SPECULAR;
-	lightParams.isSpot = true;
+	lightParams.Ambient		= HEADLIGHT_AMBIENT;
+	lightParams.Diffuse		= HEADLIGHT_DIFFUSE;
+	lightParams.Specular	= HEADLIGHT_SPECULAR;
+	lightParams.isSpot		= true;
 
 	matProj = XMMatrixPerspectiveFovLH(HEADLIGHT_FOV, 1.0f, HEADLIGHT_NEAR_PLANE, HEADLIGHT_FAR_PLANE);
 
@@ -23,30 +23,26 @@ void Headlight::Init(Cote _type)
 
 void Headlight::Update()
 {
-	PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
-	PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
+	const PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
+	const PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
 
-	PxVec3 lateral = rot.getBasisVector0();
-	PxVec3 up = rot.getBasisVector1();
-	PxVec3 forward = rot.getBasisVector2();
+	const PxVec3 lateral = (type == Cote::DROITE) ? -rot.getBasisVector0() : rot.getBasisVector0();
+	const PxVec3 up = rot.getBasisVector1();
+	const PxVec3 forward = rot.getBasisVector2();
 
-	if (type == Cote::DROITE) { lateral = -lateral; }
+	const PxVec3 posHL = pos + 0.9f * lateral + 3.7f * forward + 1.2f * up;
 
-	PxVec3 posHL = pos + 0.9f * lateral + 3.7f * forward + 1.2f * up;
+	posLight	= PxVec3ToXMVECTOR(PXtoDX(posHL));
+	dirLight	= PxVec3ToXMVECTOR(PXtoDX(forward));
+	upLight		= PxVec3ToXMVECTOR(PXtoDX(up));
 
-	posLight = XMVectorSet(-posHL.x, posHL.y, posHL.z, 1.0f);
-	dirLight = XMVectorSet(-forward.x, forward.y, forward.z, 0.0f);
-	upLight = XMVectorSet(-up.x, up.y, up.z, 0.0f);
+	const float angleDeviation = (type == Cote::DROITE) ? HEADLIGHT_ANGLE_DEV : -HEADLIGHT_ANGLE_DEV;
 
-	float angleDeviation = -0.08f;
-	if (type == Cote::DROITE) { angleDeviation = -angleDeviation; }
-
-	XMMATRIX rotationMatrix = XMMatrixRotationAxis(upLight, angleDeviation);
+	const XMMATRIX rotationMatrix = XMMatrixRotationAxis(upLight, angleDeviation);
 	dirLight = XMVector3Transform(dirLight, rotationMatrix);
 	dirLight = XMVectorAdd(dirLight, -0.15f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
 
 	lightParams.Position = posLight;
-	//dirLight = -dirLight;
 	matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 
 	matViewProj = matView * matProj;
