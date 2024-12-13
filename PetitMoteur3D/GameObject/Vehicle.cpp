@@ -60,9 +60,9 @@ void Vehicle::initMaterialFrictionTable()
 	gNbPhysXMaterialFrictions = 1;
 }
 
-void Vehicle::UpdateMaterialFrictionTable() {
+void Vehicle::UpdateMaterialFrictionTable(bool isOnIce) {
 	
-	isOnIce = !isOnIce;
+	//isOnIce = !isOnIce;
 
 	if (isOnIce) {
 		gPhysXDefaultMaterialFriction = 0.4f;
@@ -173,7 +173,7 @@ void Vehicle::stepPhysics(float timestep)
 	}
 
 	if (false)
-		UpdateMaterialFrictionTable();
+		UpdateMaterialFrictionTable(false);
 
 	//Apply the brake, throttle and steer to the command state of the vehicle.
 	HandleInput();

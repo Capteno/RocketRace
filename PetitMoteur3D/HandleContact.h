@@ -11,13 +11,16 @@ class HandleContact : public PxSimulationEventCallback, public PxContactModifyCa
 private:
 	bool stormContact = false;
 	bool deadZoneContact = false;
+	bool isInIceZone = false;
 
 public:
 	bool GetStormContact() { return stormContact; }
 	bool GetDeadZoneContact() { return deadZoneContact; }
+	bool GetIceZoneTrigger() { return isInIceZone; }
 
 	void SetStormContact(bool _stormContact) { stormContact = _stormContact; }
 	void SetDeadZoneContact(bool _deadZoneContact) { deadZoneContact = _deadZoneContact; }
+	void SetIceZoneTrigger(bool _deadZoneContact) { isInIceZone = _deadZoneContact; }
 
 	void onContactModify(PxContactModifyPair* const pairs, PxU32 nbPairs); 
 	void onContactModifyCow(const PxShape* shape0, const PxShape* shape1);

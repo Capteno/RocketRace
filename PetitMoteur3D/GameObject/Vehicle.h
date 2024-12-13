@@ -23,7 +23,7 @@ public:
 	void cleanupVehicle();
 
 	void initMaterialFrictionTable();
-	void UpdateMaterialFrictionTable();
+	void UpdateMaterialFrictionTable(bool isOnIce);
 	
 
 	EngineDriveVehicle* GetVehiclePX() { return &gVehicle; }
@@ -39,7 +39,7 @@ public:
 
 	float Vehicle::GetCurrentSpeed() { return speed; }
 
-	bool IsOnIce() { return isOnIce; }
+	//bool IsOnIce() { return isOnIce; }
 
 	bool const IsTakingBoost() { return isTakingBoost; }
 	void SetIsTakingBoost(const bool _bool) { isTakingBoost = _bool; }
@@ -89,7 +89,7 @@ private:
 	bool pressKeyLeft	= false;
 	bool pressKeyRight	= false;
 
-	bool isOnIce = false;
+	//bool isOnIce = false;
 	bool isTakingBoost = false;
 	bool isTakingSuperBoost = false;
 	bool isInTunnel = false;

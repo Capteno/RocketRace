@@ -27,6 +27,7 @@ struct STypeObject
 		ePenguin = 16,
 		ePolarBear =17,
 
-		eIce = 18
+		eIceIn = 18,
+		eIceOut = 19,
 	};
 };
