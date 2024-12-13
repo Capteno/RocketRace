@@ -226,7 +226,10 @@ private:
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 			LightManager::GetInstance().Update();				// On met à jour les lumières
-			ParticleManager::GetInstance().Update();				// On met à jour les particules
+			ParticleManager::GetInstance().Update();			// On met à jour les particules
+		}
+		else if (gameState == ENDSCREEN) {
+			AudioManager::GetInstance().Update();
 		}
 		UIManager::GetInstance().UpdateUI();
 	}
@@ -238,50 +241,53 @@ private:
 			return;
 		}
 
-		// ===== Shadow Maps =====
-		BeginRenderShadowMaps();
+		if (gameState == GAME || gameState == PAUSE) {
 
-		MidRenderShadowMaps(STypeLight::SUN);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
+			// ===== Shadow Maps =====
+			BeginRenderShadowMaps();
 
-		MidRenderShadowMaps(STypeLight::MOON);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
+			MidRenderShadowMaps(STypeLight::SUN);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
 
-		MidRenderShadowMaps(STypeLight::SPOT1);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT1); // On dessine la scène
+			MidRenderShadowMaps(STypeLight::MOON);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
 
-		MidRenderShadowMaps(STypeLight::SPOT2);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT2); // On dessine la scène
+			MidRenderShadowMaps(STypeLight::SPOT1);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT1); // On dessine la scène
 
-		MidRenderShadowMaps(STypeLight::SPOT3);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
+			MidRenderShadowMaps(STypeLight::SPOT2);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT2); // On dessine la scène
 
-		MidRenderShadowMaps(STypeLight::HEADLIGHT_G);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
+			MidRenderShadowMaps(STypeLight::SPOT3);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
 
-		MidRenderShadowMaps(STypeLight::HEADLIGHT_D);
-		SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
+			MidRenderShadowMaps(STypeLight::HEADLIGHT_G);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
 
-		EndRenderShadowMaps();
+			MidRenderShadowMaps(STypeLight::HEADLIGHT_D);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
 
-		// ===== Scene & Post FX =====
-		PostFXManager::GetInstance().BeginRenderPostFX();
+			EndRenderShadowMaps();
 
-		SpaceManager::GetInstance().Draw(); // On dessine la scène
+			// ===== Scene & Post FX =====
+			PostFXManager::GetInstance().BeginRenderPostFX();
 
-		BeginRenderTransparent();
-		SpaceManager::GetInstance().DrawTransparent();
-		ParticleManager::GetInstance().Render(); // On dessine les particules
-		EndRenderTransparent();
+			SpaceManager::GetInstance().Draw(); // On dessine la scène
 
-		PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
+			BeginRenderTransparent();
+			SpaceManager::GetInstance().DrawTransparent();
+			ParticleManager::GetInstance().Render(); // On dessine les particules
+			EndRenderTransparent();
 
-		PostFXManager::GetInstance().EndRenderPostFX();
+			PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
 
-		// ===== UI =====
-		BeginRenderMiniMap();
-		UIManager::GetInstance().UpdateMiniMap();
-		EndRenderMiniMap();
+			PostFXManager::GetInstance().EndRenderPostFX();
+
+			// ===== UI =====
+			BeginRenderMiniMap();
+			UIManager::GetInstance().UpdateMiniMap();
+			EndRenderMiniMap();
+		}
 		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
 		EndRenderSceneSpecific();

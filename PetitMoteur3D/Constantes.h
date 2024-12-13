@@ -14,7 +14,7 @@ using namespace DirectX;
 constexpr int	 IMAGES_PAR_SECONDE = 60;																												
 constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);	
 
-constexpr float COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
+constexpr float  COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 
 // ====================================================================== CAMERA ====================================================================== //
 
@@ -111,7 +111,7 @@ constexpr int			NB_POS_MYSTERIES_BOX= 43;							//
 constexpr int			NB_MYSTERIES_BOX	= 25;							//
 																			//
 const float				ANGLE_ROTATION		= PxPi / 100.0f;				//
-constexpr float			AMPLITUDE_OSCI		= 0.02f;						//
+constexpr float			AMPLITUDE_OSCI		= 0.01f;						//
 constexpr float			SPEED_OSCI			= 2.5f;							//
 																			// 
 // ================================ STORM ================================= //

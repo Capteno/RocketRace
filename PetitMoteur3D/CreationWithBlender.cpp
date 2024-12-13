@@ -5,7 +5,7 @@
 #include "ObjetMesh.h"
 
 StaticMeshObject* CreationWithBlender::CreateGlobalCollidersCooked(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isSceneQueryNeeded) {
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, isSceneQueryNeeded, typeObject);
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, 0.3f, isSceneQueryNeeded, typeObject);
 
 	if (pPhysXOBJ != nullptr) {
 
@@ -19,15 +19,14 @@ StaticMeshObject* CreationWithBlender::CreateGlobalCollidersCooked(ChargeurOBJ& 
 	return nullptr;
 }
 
-StaticMeshObject* CreationWithBlender::CreateBiomeCollidersCooked(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA) {
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, isSceneQueryNeeded, typeObject);
+StaticMeshObject* CreationWithBlender::CreateBiomeCollidersCooked(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, float diffScale, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA) {
+	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, diffScale, isSceneQueryNeeded, typeObject);
 
 	if (pPhysXOBJ != nullptr) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }
 
 		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
-		//pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
-		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET ));
+		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale));
 
 		return new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ);
 	}
