@@ -93,7 +93,8 @@ constexpr float			RADIUS_PLANET		= 600.0f;						//
 constexpr float			GRAVITY_VALUE		= 110.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 const	  PxTransform	INIT_TRANSFORM_PLANET(PxVec3(0.0f, 0.0f, 0.0f));	//
-																			//
+const	  PxTransform	INIT_TRANSFORM_GLACE(PxVec3(0.340436f, -0.613116f, +0.688868f) * RADIUS_PLANET);	//
+constexpr float			RADIUS_GLACE = 200.0f;//0.167587f* RADIUS_PLANET;   //
 // ========================= BIOME FROID OBSTACLES ======================== //
 																			//
 constexpr int			END_TURN_ROCHE = 1;									//
@@ -153,6 +154,12 @@ constexpr float			FORCE_PENGUIN = 80000.0f;							//
 constexpr float			DENSITY_PENGUIN = 80.0f;							//
 constexpr float			DIFF_RADIUS_PENGUIN = -2.0f;						//
 																			// 
+// ================================ POLAR BEAR ============================ //  
+																			//
+constexpr float			FORCE_POLARBEAR = 80000.0f;							//
+constexpr float			DENSITY_POLARBEAR = 200.0f;							//
+constexpr float			DIFF_RADIUS_POLARBEAR = -2.0f;						//
+// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
