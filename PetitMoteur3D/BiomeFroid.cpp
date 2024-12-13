@@ -87,8 +87,11 @@ void BiomeFroid::InitDeathZones() {
 void BiomeFroid::InitIcyTerrain() {
 	//ChargeurOBJ chargeurGlace;
 	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
-	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIce);
-	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
+	PxRigidStatic* pLac1RigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIceIn);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pLac1RigidStatic)));
+
+	//PxRigidStatic* pLac2RigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2Inverse.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIceOut);
+	//invTriggers.push_back(new PhysXStaticObject(std::move(pLac2RigidStatic)));
 	//PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_GLACE);
 	//if (pSphereRigidStatic) {
 	//	PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_GLACE), *PhysXManager::GetInstance().GetMaterial());

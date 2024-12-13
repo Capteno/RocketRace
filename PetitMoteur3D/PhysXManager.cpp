@@ -439,7 +439,7 @@ PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, 
 			else {
 				flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
 			}
-			if (typeObject == STypeObject::eIce) {
+			if (typeObject == STypeObject::eIceIn || typeObject == STypeObject::eIceOut) {
 				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
 				flags |= PxShapeFlag::eTRIGGER_SHAPE;
 			}
