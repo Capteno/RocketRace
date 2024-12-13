@@ -106,11 +106,13 @@ void PostFXManager::EndRenderPostFX()
 
 	// On efface la surface de rendu 
 	pImmediateContext->ClearRenderTargetView(pRenderTargetView, COULEUR);
+	ID3D11DepthStencilView* pDepthStencilView = pDispositif->GetDepthStencilView();
 
-
-	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, nullptr);
+	//pDispositif->ActiverDepthBuffer();
+	pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
 
 	pFinishingPostFX->Draw();
+	pImmediateContext->ClearDepthStencilView(pDepthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 }
 
 void PostFXManager::Apply()

@@ -26,11 +26,11 @@ private:
             }
         }
         uiObjects.clear();
-
-		if (miniMapObject != nullptr) {
-			delete miniMapObject;
-			miniMapObject = nullptr;
-		}
+        for (auto& miniMapObject : obstaclesMiniMap) {
+            if (miniMapObject.first != nullptr) {
+                delete miniMapObject.first;
+            }
+        }
         bar->~AfficheurSprite();
     }
 
@@ -46,11 +46,11 @@ private:
     int height;
     int originalWidth;
     int originalHeight;
-    DirectXMeshObject* miniMapObject;
     XMVECTOR camPosition;
     XMMATRIX matViewProj;
     std::unique_ptr<AfficheurSprite> bar;
     bool firstCallEndscreen = true;
+    std::unordered_map<DirectXMeshObject*, std::pair<int, int>>  obstaclesMiniMap;      // Obstacles
 
 public:
     static UIManager& GetInstance() {

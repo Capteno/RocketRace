@@ -158,7 +158,7 @@ constexpr float			DIFF_RADIUS_PENGUIN = -2.0f;						//
 																			//
 constexpr float			FORCE_POLARBEAR = 80000.0f;							//
 constexpr float			DENSITY_POLARBEAR = 200.0f;							//
-constexpr float			DIFF_RADIUS_POLARBEAR = -2.0f;						//
+constexpr float			DIFF_RADIUS_POLARBEAR = -20.0f;						//
 // 
 // ================================ TUNNEL ================================	// 
 																			//
