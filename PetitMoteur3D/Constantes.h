@@ -93,7 +93,8 @@ constexpr float			RADIUS_PLANET		= 600.0f;						//
 constexpr float			GRAVITY_VALUE		= 110.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 const	  PxTransform	INIT_TRANSFORM_PLANET(PxVec3(0.0f, 0.0f, 0.0f));	//
-																			//
+const	  PxTransform	INIT_TRANSFORM_GLACE(PxVec3(0.340436f, -0.613116f, +0.688868f) * RADIUS_PLANET);	//
+constexpr float			RADIUS_GLACE = 200.0f;//0.167587f* RADIUS_PLANET;   //
 // ========================= BIOME FROID OBSTACLES ======================== //
 																			//
 constexpr int			END_TURN_ROCHE = 1;									//
@@ -153,6 +154,12 @@ constexpr float			FORCE_PENGUIN = 80000.0f;							//
 constexpr float			DENSITY_PENGUIN = 80.0f;							//
 constexpr float			DIFF_RADIUS_PENGUIN = -2.0f;						//
 																			// 
+// ================================ POLAR BEAR ============================ //  
+																			//
+constexpr float			FORCE_POLARBEAR = 80000.0f;							//
+constexpr float			DENSITY_POLARBEAR = 200.0f;							//
+constexpr float			DIFF_RADIUS_POLARBEAR = -2.0f;						//
+// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//
@@ -257,38 +264,45 @@ constexpr int		MAX_PARTICLES = 1000;									//
 // ==================================================================== DIRECTX11 ===================================================================== //
 																			//
 // =============================== LUMIERE ================================ //
-																			//		
+																			//	
+constexpr int		NB_LIGHTS = 7;											//
+																			//	
+// ---------------------------- Directionnelle ---------------------------- //
+																			// 	
 constexpr XMVECTOR	INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//
 																			//
-constexpr XMVECTOR	INIT_SUN_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
-constexpr XMVECTOR	INIT_SUN_DIFFUSE	{ 1.0f, 1.0f, 1.0f, 1.0f };			//
-constexpr XMVECTOR	INIT_SUN_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
+constexpr XMVECTOR	SUN_AMBIENT		{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR	SUN_DIFFUSE		{ 1.0f, 1.0f, 1.0f, 1.0f };				//
+constexpr XMVECTOR	SUN_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
 																			//
 constexpr XMVECTOR	INIT_POS_MOONLIGHT	{ 0.0f, -1000000.0f, 0.0f, 1.0f };	//
 																			//		
-constexpr XMVECTOR	INIT_MOON_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
-constexpr XMVECTOR	INIT_MOON_DIFFUSE	{ 0.4f, 0.4f, 1.0f, 1.0f };			//
-constexpr XMVECTOR	INIT_MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };			//
-																			//		
-constexpr XMVECTOR	INIT_HEADLIGHT_AMBIENT{ 0.0f, 0.0f, 0.0f, 1.0f };		//
-constexpr XMVECTOR	INIT_HEADLIGHT_DIFFUSE{ 1.0f, 1.0f, 0.0f, 1.0f };		//
-constexpr XMVECTOR	INIT_HEADLIGHT_SPECULAR{ 0.0f, 0.0f, 0.0f, 1.0f };		//
+constexpr XMVECTOR	MOON_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
+constexpr XMVECTOR	MOON_DIFFUSE	{ 0.4f, 0.4f, 1.0f, 1.0f };				//
+constexpr XMVECTOR	MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
 																			//
-constexpr float		LIGHT_FRUSTUM_HEIGHT	= 750.0f;						//
-constexpr float		LIGHT_NEAR_PLANE		= 0.1f;							//
-constexpr float		LIGHT_FAR_PLANE			= 750.0f;						//
+constexpr float		DIREC_FRUSTUM_HEIGHT	= 750.0f;						//
+constexpr float		DIREC_NEAR_PLANE		= 0.1f;							//
+constexpr float		DIREC_FAR_PLANE			= 750.0f;						//
 																			//
-constexpr float		LIGHT_HALF_SIZE			= 100.0f;						//
-constexpr float		LIGHT_MAX_ADD_HALF_SIZE	= 200.0f;						//
+constexpr float		DIREC_HALF_SIZE			= 100.0f;						//
+constexpr float		DIREC_MAX_ADD_HALF_SIZE = 200.0f;						//
+																			// 
+// ------------------------------ Headlight ------------------------------- //
+																			// 	
+constexpr XMVECTOR	HEADLIGHT_AMBIENT{ 0.0f, 0.0f, 0.0f, 1.0f };			//
+constexpr XMVECTOR	HEADLIGHT_DIFFUSE{ 1.0f, 1.0f, 0.0f, 1.0f };			//
+constexpr XMVECTOR	HEADLIGHT_SPECULAR{ 0.0f, 0.0f, 0.0f, 1.0f };			//
+																			//
+constexpr float		HEADLIGHT_NEAR_PLANE = 1.8f;							//
+constexpr float		HEADLIGHT_FAR_PLANE = 200.0f;							//
+constexpr float		HEADLIGHT_FOV = XM_PI / 6.0f;							//
+constexpr float		HEADLIGHT_ANGLE_DEV = 0.08f;							//
+																			//
+// --------------------------------- Spot --------------------------------- //
 																			//
 constexpr float		SPOT_NEAR_PLANE = 1.0f;									//
 constexpr float		SPOT_FAR_PLANE = 20.0f;									//
 constexpr float		SPOT_FOV = XM_PI / 2.5f;								//
-																			//
-constexpr float		HEADLIGHT_NEAR_PLANE = 1.8f;							// Pour eclairer derriere le sol
-constexpr float		HEADLIGHT_FAR_PLANE = 200.0f;							//
-constexpr float		HEADLIGHT_FOV = XM_PI / 6.0f;							//
-																			//
-constexpr int		NB_LIGHTS = 7;											//
 																			// 
 // ========================================================================	// 

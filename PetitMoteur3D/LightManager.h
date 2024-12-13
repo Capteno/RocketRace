@@ -39,15 +39,15 @@ public:
 	}
 
 	void Init() {
-		sun.Init(XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, INIT_SUN_AMBIENT, INIT_SUN_DIFFUSE, INIT_SUN_SPECULAR);
-		moon.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, INIT_MOON_AMBIENT, INIT_MOON_DIFFUSE, INIT_MOON_SPECULAR);
+		sun.Init(XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, SUN_AMBIENT, SUN_DIFFUSE, SUN_SPECULAR);
+		moon.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, MOON_AMBIENT, MOON_DIFFUSE, MOON_SPECULAR);
 
-		spot1.Init(SpotTunnel::Tunnel::FRQC, 0.4f, 0);
-		spot2.Init(SpotTunnel::Tunnel::FRQC, 0.0f, 10);
-		spot3.Init(SpotTunnel::Tunnel::FRQC, -0.4f, 20);
+		spot1.Init(SpotTunnel::FRQC, 0.4f, 0);
+		spot2.Init(SpotTunnel::FRQC, 0.0f, 10);
+		spot3.Init(SpotTunnel::FRQC, -0.4f, 20);
 
-		headlightG.Init(Headlight::Cote::GAUCHE);
-		headlightD.Init(Headlight::Cote::DROITE);
+		headlightG.Init(Headlight::GAUCHE);
+		headlightD.Init(Headlight::DROITE);
 	}
 
 	void Update();

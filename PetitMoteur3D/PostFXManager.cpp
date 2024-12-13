@@ -33,7 +33,6 @@ void PostFXManager::UpdateSize(int width, int height)
 	DXRelacher(pPostFXRTVB);
 	DXRelacher(pPostFXSRVB);
 
-
 	D3D11_TEXTURE2D_DESC postFXDesc;
 	ZeroMemory(&postFXDesc, sizeof(postFXDesc));
 	postFXDesc.Width = width;

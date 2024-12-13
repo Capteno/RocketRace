@@ -25,15 +25,15 @@ void Directionnelle::Update(XMVECTOR cameraPos, XMVECTOR cameraDir)
 
 	if (hauteur < RADIUS_PLANET || currentHauteur < RADIUS_PLANET) {
 		currentHauteur = hauteur;
-		halfSize = LIGHT_HALF_SIZE + LIGHT_MAX_ADD_HALF_SIZE * hauteur/ RADIUS_PLANET;
-		matProj = XMMatrixOrthographicOffCenterLH(-halfSize, halfSize, -halfSize, halfSize, LIGHT_NEAR_PLANE, LIGHT_FAR_PLANE);
+		halfSize = DIREC_HALF_SIZE + DIREC_MAX_ADD_HALF_SIZE * hauteur/ RADIUS_PLANET;
+		matProj = XMMatrixOrthographicOffCenterLH(-halfSize, halfSize, -halfSize, halfSize, DIREC_NEAR_PLANE, DIREC_FAR_PLANE);
 	}
 	else {
-		halfSize = LIGHT_HALF_SIZE + LIGHT_MAX_ADD_HALF_SIZE;
+		halfSize = DIREC_HALF_SIZE + DIREC_MAX_ADD_HALF_SIZE;
 	}
 
 	posLight = XMVectorAdd(cameraPos, XMVectorScale(cameraDir, sqrt(2) * halfSize));
-	posLight = XMVectorSet(XMVectorGetX(posLight), -1.0f * XMVectorGetY(dirLight) * LIGHT_FRUSTUM_HEIGHT, XMVectorGetZ(posLight), 1.0f);
+	posLight = XMVectorSet(XMVectorGetX(posLight), -1.0f * XMVectorGetY(dirLight) * DIREC_FRUSTUM_HEIGHT, XMVectorGetZ(posLight), 1.0f);
 
 	upLight = XMVectorSet(XMVectorGetX(cameraDir), 0.0f, XMVectorGetZ(cameraDir), 1.0f);
 	upLight = XMVector3Transform(upLight, XMMatrixRotationY(XM_PI / 4.0f));

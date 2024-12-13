@@ -129,25 +129,19 @@ void CameraManager::HandleContactsCamera() {
 				}
 			}
 
-			// === On mets à jour la position de la caméra updated === //
-			if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
-				CameraManager::GetInstance().SetUpdatedThirdCamPose(newPositionCamera);
+			// === On indique et on met à jour la position de la caméra === //
+			if (currentTypeCamera == THIRD_PERSON) {
+				pThirdPersonCamera->SetUpdatedPosition(PXtoDX(newPositionCamera));
+				pThirdPersonCamera->SetIsContact(true);
 			}
-			else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
-				CameraManager::GetInstance().SetUpdatedBackCamPose(newPositionCamera);
-			}
-
-			// === On indique qu'il y a eu un contact avec la caméra === ///
-			if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
-				CameraManager::GetInstance().SetStateContactThirdCam(true);
-			}
-			else if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
-				CameraManager::GetInstance().SetStateContactBackCam(true);
+			else if (currentTypeCamera == BACK) {
+				pBackCamera->SetUpdatedPosition(PXtoDX(newPositionCamera));
+				pBackCamera->SetIsContact(true);
 			}
 		}
 		else {		// Aucun contact détecté
-			CameraManager::GetInstance().SetStateContactThirdCam(false);
-			CameraManager::GetInstance().SetStateContactBackCam(false);
+			pThirdPersonCamera->SetIsContact(false);
+			pBackCamera->SetIsContact(false);
 		}
 	}
 }

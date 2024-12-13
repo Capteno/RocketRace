@@ -52,7 +52,5 @@ public:
 
 	void DrawShadowMap(STypeLight::Enum typeLight);
 
-
-
 	void Cleanup();
 };

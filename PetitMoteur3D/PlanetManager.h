@@ -15,7 +15,13 @@ class PlanetManager
 {
 private:
     PlanetManager() = default;
-    ~PlanetManager() = default;
+    ~PlanetManager() {
+        for (auto& moutain : pMountains) {
+            delete moutain;
+            moutain = nullptr;
+        }
+        pMountains.clear();
+    }
 
     PlanetManager(const PlanetManager&) = delete;
     PlanetManager& operator=(const PlanetManager&) = delete;

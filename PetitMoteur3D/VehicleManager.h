@@ -13,9 +13,6 @@ private:
 
 	Vehicle* pVehicle;
 
-    bool isTakingBoost = false;
-    bool isInTunnel = false;
-
 public:
     static VehicleManager& GetInstance() {
         static VehicleManager instance;
@@ -23,22 +20,20 @@ public:
     }
 
     void Init();
+    void CleanUp();
+
     void HandleInput();
-
-	Vehicle* GetVehicle() { return pVehicle; }
-
-	bool const IsTakingBoost() { return isTakingBoost; }
-    void SetIsTakingBoost(const bool _bool) { isTakingBoost = _bool; }
-
-    bool const IsInTunnel() { return isInTunnel; }
-    void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
-
     void SideUpVehicle();
 
-	XMMATRIX GetFrontLeftWheelRotation();
-	XMMATRIX GetFrontRightWheelRotation();
-	XMMATRIX GetBackLeftWheelRotation();
-	XMMATRIX GetBackRightWheelRotation();
+	Vehicle* GetVehicle() { return pVehicle; } 
 
-    void CleanUp();
+	enum Wheel
+	{
+		FrontRight = 1,
+		FrontLeft = 2,
+		BackRight = 3,
+		BackLeft = 4
+	};
+
+	XMMATRIX GetWheelRotation(Wheel wheel);
 };

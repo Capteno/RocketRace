@@ -9,6 +9,7 @@
 
 #include "Vache.h"
 #include "Penguin.h"
+#include "PolarBear.h"
 #include "MoteurWindows.h"
 
 // ==================================================================================================================================================== //
@@ -27,6 +28,9 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
         bool isVehicle_Penguin      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
+        bool isVehicle_PolarBear    =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePolarBear) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePolarBear);
+        
         bool isVehicle_Haybale      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
         bool isVehicle_HardObject   =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
@@ -37,6 +41,9 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
         }
         else if (isVehicle_Vache) {
             onContactModifyCow(shape0, shape1);
+        }
+        else if (isVehicle_PolarBear) {
+            onContactModifyPolarBear(shape0, shape1);
         }
         else if (isVehicle_Haybale) {
             AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
@@ -89,6 +96,27 @@ void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape*
     AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Penguin");
 }
 
+void HandleContact::onContactModifyPolarBear(const PxShape* shape0, const PxShape* shape1) {
+    PxActor* actor0 = shape0->getActor();
+
+    if (actor0) {
+        PolarBear* polarBear = static_cast<PolarBear*>(actor0->userData);
+
+        if (polarBear) {      // Si l'actor 0 est l'ours
+            polarBear->SetIsHit(true);
+        }
+        else {              // Si l'actor 1 est l'ours
+            PxActor* actor1 = shape1->getActor();
+
+            if (actor1) {
+                polarBear = static_cast<PolarBear*>(actor1->userData);
+                if (polarBear) { polarBear->SetIsHit(true); }
+            }
+        }
+    }
+    //AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/PolarBear");
+}
+
 // ==================================================================================================================================================== //
 // ==================================================================== ON TRIGGER ==================================================================== //
 // ==================================================================================================================================================== //
@@ -133,7 +161,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVehicule_Boost) {
-            VehicleManager::GetInstance().SetIsTakingBoost(true);
+            VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
         }
 
@@ -148,20 +176,20 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVehicle_EntryTunnel) {
-            if (!VehicleManager::GetInstance().IsInTunnel()) {
+            if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleEntryTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(true);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(true);
             }
             else {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(false);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
             }
         }
 
         if (isVehicle_ExitTunnel) {
-            if (VehicleManager::GetInstance().IsInTunnel()) {
+            if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(false);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
             }
         }
 
@@ -193,7 +221,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().SetIsTakingBoost(true); }
+    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
     else {
         AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 
@@ -247,8 +275,12 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
 
         bool isVehicle_Vache     =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
+        
         bool isVehicle_Penguin   =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
+
+        bool isVehicle_PolarBear = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePolarBear) ||
+                                   (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePolarBear);
         if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
         if (isVehicle_IceZone) {
             //onContactIceZone(pairs, indicePair);

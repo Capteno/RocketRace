@@ -270,7 +270,7 @@ PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, st
 	return pRigidCookedDynamic;
 }
 
-PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject) {
+PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, float diffScale, bool isSceneQueryNeeded, STypeObject::Enum typeObject) {
 	// Define the path to the cached cooked mesh file
 	std::string savePath = filePath + fileName + "_Cooked.bin";
 
@@ -297,7 +297,7 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	// Create a static actor with the triangle mesh
 	PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pRigidCookedStatic) {
-		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
+		PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale), PxQuat(PxIdentity)); // scaling
 		PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 		PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
@@ -474,7 +474,9 @@ PxConvexMesh* PhysXManager::CookHullToShape(ChargeurOBJ chargeur, const std::str
 
 	PxTolerancesScale scaleCooking;
 	PxCookingParams params(scaleCooking);
-	params.convexMeshCookingType = PxConvexMeshCookingType::eQUICKHULL; // Use QuickHull for performance
+	params.meshPreprocessParams = PxMeshPreprocessingFlag::eWELD_VERTICES;
+
+	//params.convexMeshCookingType = PxConvexMeshCookingType::eQUICKHULL; // Use QuickHull for performance
 
 	// Cook the convex hull and save it to a file
 	PxDefaultFileOutputStream outputStream(savePath.c_str());

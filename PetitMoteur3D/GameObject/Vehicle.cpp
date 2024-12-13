@@ -44,15 +44,9 @@ Vehicle::Vehicle(std::unique_ptr<Objet3D> _mesh) {
 	gFoundation = PhysXManager::GetInstance().GetFoundation();
 
 	initVehicle();
-
-	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
 }
 
 Vehicle::~Vehicle() = default;
-
-void Vehicle::Update(float deltaTime)
-{
-}
 
 void Vehicle::initMaterialFrictionTable()
 {
@@ -107,13 +101,15 @@ bool Vehicle::initVehicle()
 		return false;
 	}
 
+	rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
+
 	for (PxU32 i = 0; i < 1; i++) // il faut laisser 1 pour le vehicule
 	{
 		PxFilterData vehiculeFilterData;
 		vehiculeFilterData.word0 = STypeObject::eVehicule;
 		//vehiculeFilterData.word1 = STypeObject::eHardObject;
 		PxShape* shape = NULL;
-		gVehicle.mPhysXState.physxActor.rigidBody->getShapes(&shape, 1, i);
+		rigidDynamic->getShapes(&shape, 1, i);
 
 		shape->setGeometry(PxBoxGeometry(0.841f/0.9f, 0.9f, 2.55f/1.3f));
 		// 0.841, 0.655, 2.470 - Dimensions par défaut
@@ -160,43 +156,30 @@ void Vehicle::cleanupVehicle()
 
 void Vehicle::stepPhysics(float timestep)
 {
-	if (VehicleManager::GetInstance().IsTakingBoost()) {
-		PxVec3 forward = rigidDynamic->getGlobalPose().q.getBasisVector2().getNormalized();
-		float speed = rigidDynamic->getLinearVelocity().magnitude();
-		
-		rigidDynamic->addForce(forward * (4'000+(40 - speed) / 40 *60'000), PxForceMode::eIMPULSE, true);
-		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Boost");
+	linearVelocity		= rigidDynamic->getLinearVelocity();
+	angularVelocity		= rigidDynamic->getAngularVelocity();
+	forwardVector		= rigidDynamic->getGlobalPose().q.getBasisVector2();
+	speed				= linearVelocity.magnitude();
+	forwardSpeed		= linearVelocity.dot(forwardVector);
 
-		VehicleManager::GetInstance().SetIsTakingBoost(false);
+	if (isTakingBoost) {
+		Boost(40);
+		isTakingBoost = false;
+	}
+
+	if (isTakingSuperBoost) {
+		Boost(60);
+		isTakingSuperBoost = false;
 	}
 
 	if (false)
 		UpdateMaterialFrictionTable();
 
 	//Apply the brake, throttle and steer to the command state of the vehicle.
-	if (GetPressKeyAccel()) {
-		gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
-		gVehicle.mCommandState.throttle = 1.0f;
-	}
-	else if (GetPressKeyBrake()) {
-		gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
-		gVehicle.mCommandState.throttle = 1.0f;
-	}
-	else
-		gVehicle.mCommandState.throttle = 0.0f;
-
-	if (GetPressKeyLeft())
-		gVehicle.mCommandState.steer = 1.0f;
-	else if (GetPressKeyRight())
-		gVehicle.mCommandState.steer = -1.0f;
-	else
-		gVehicle.mCommandState.steer = 0.0f;
+	HandleInput();
 
 	//Forward integrate the vehicle by a single timestep.
 	//Apply substepping at low forward speed to improve simulation fidelity.
-	const PxVec3 linVel = gVehicle.mPhysXState.physxActor.rigidBody->getLinearVelocity();
-	const PxVec3 forwardDir = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose().q.getBasisVector2();
-	const PxReal forwardSpeed = linVel.dot(forwardDir);
 	const PxU8 nbSubsteps = (forwardSpeed < 5.0f ? 3 : 1);
 	gVehicle.mComponentSequence.setSubsteps(gVehicle.mComponentSequenceSubstepGroupHandle, nbSubsteps);
 	gVehicle.step(timestep, gVehicleSimulationContext);
@@ -206,19 +189,39 @@ void Vehicle::stepPhysics(float timestep)
 	gScene->fetchResults(true);
 }
 
-float Vehicle::GetCurrentSpeed() {
-	const PxVec3 linVel = gVehicle.mPhysXState.physxActor.rigidBody->getLinearVelocity();
-	const PxVec3 forwardDir = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose().q.getBasisVector2();
-	float linVelMagnitude = linVel.magnitude();
-	return linVelMagnitude;
-}
+
 
 void Vehicle::Update() {
-	PxTransform transform = gVehicle.mPhysXState.physxActor.rigidBody->getGlobalPose();
+	PxTransform transform = rigidDynamic->getGlobalPose();
 
 	XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 	XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Conversion main droite à main gauche
 
 	mesh->UpdateMatTranslation(matTrans);
 	mesh->UpdateMatRotation(matRotation);
+}
+
+void Vehicle::Boost(int maxSpeed) {
+	rigidDynamic->addForce(forwardVector * (4'000 + (maxSpeed - speed) / maxSpeed * 60'000), PxForceMode::eIMPULSE, true);
+	AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Boost");
+}
+
+void Vehicle::HandleInput() {
+	if (pressKeyAccel) {
+		gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
+		gVehicle.mCommandState.throttle = 1.0f;
+	}
+	else if (pressKeyBrake) {
+		gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
+		gVehicle.mCommandState.throttle = 1.0f;
+	}
+	else
+		gVehicle.mCommandState.throttle = 0.0f;
+
+	if (pressKeyLeft)
+		gVehicle.mCommandState.steer = 1.0f;
+	else if (pressKeyRight)
+		gVehicle.mCommandState.steer = -1.0f;
+	else
+		gVehicle.mCommandState.steer = 0.0f;
 }

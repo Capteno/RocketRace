@@ -414,6 +414,12 @@
     <ClCompile Include="CreationWithBlender.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="PolarBear.cpp">
+      <Filter>Fichiers sources\Space\Animaux</Filter>
+    </ClCompile>
+    <ClCompile Include="util.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -712,6 +718,9 @@
     </ClInclude>
     <ClInclude Include="CreationWithBlender.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="PolarBear.h">
+      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

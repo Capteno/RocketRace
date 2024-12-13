@@ -74,6 +74,7 @@ void AudioManager::LoadEvents() {
 
     LoadEvent("event:/ContactSounds/Animaux/Cow");
     LoadEvent("event:/ContactSounds/Animaux/Penguin");
+    LoadEvent("event:/ContactSounds/Animaux/PolarBear");
 
     LoadEvent("event:/ContactSounds/GOAL");
     LoadEvent("event:/ContactSounds/Boost");

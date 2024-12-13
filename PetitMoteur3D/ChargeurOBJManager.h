@@ -48,11 +48,13 @@ private:
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdArbre15;
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdArbre16;
 
-    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdHouse;
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdHouse; 
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdIgloo;
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdCastle;
 
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdPenguin;
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdPenguinWithHat;
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdPolarBear;
 
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdBarriere;
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdPetitCone;
@@ -105,10 +107,12 @@ public:
     std::vector<PM3D::ChargeurOBJ*> GetChargeursArbres() { return chargeursArbres; }
 
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdHouse() { return chargeurBiomeColdHouse.get(); }
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdIgloo() { return chargeurBiomeColdIgloo.get(); }
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdCastle() { return chargeurBiomeColdCastle.get(); }
 
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdPenguin() { return chargeurBiomeColdPenguin.get(); }
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdPenguinWithHat() { return chargeurBiomeColdPenguinWithHat.get(); }
+    PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdPolarBear() { return chargeurBiomeColdPolarBear.get(); }
 
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdBarriere() { return chargeurBiomeColdBarriere.get(); }
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdPetitCone() { return chargeurBiomeColdPetitCone.get(); }

@@ -73,48 +73,10 @@ void VehicleManager::SideUpVehicle() {
 	}
 }
 
-XMMATRIX VehicleManager::GetFrontLeftWheelRotation() {
+XMMATRIX VehicleManager::GetWheelRotation(Wheel wheel)
+{
 	PxShape* shape;
-	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 2);
-
-	PxQuat wheelQuat = shape->getLocalPose().q;
-
-	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
-
-	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
-
-	return matRotation;
-}
-
-XMMATRIX VehicleManager::GetFrontRightWheelRotation() {
-	PxShape* shape;
-	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 1);
-
-	PxQuat wheelQuat = shape->getLocalPose().q;
-
-	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
-
-	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
-
-	return matRotation;
-}
-
-XMMATRIX VehicleManager::GetBackLeftWheelRotation() {
-	PxShape* shape;
-	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 4);
-
-	PxQuat wheelQuat = shape->getLocalPose().q;
-
-	XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
-
-	XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
-
-	return matRotation;
-}
-
-XMMATRIX VehicleManager::GetBackRightWheelRotation() {
-	PxShape* shape;
-	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, 3);
+	pVehicle->GetRigidDynamic()->getShapes(&shape, 1, wheel);
 
 	PxQuat wheelQuat = shape->getLocalPose().q;
 

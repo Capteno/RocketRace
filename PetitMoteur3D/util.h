@@ -1,7 +1,10 @@
 #pragma once
+#include "PxPhysicsAPI.h"
 #include <DirectXMath.h>
 
+
 using namespace DirectX;
+using namespace physx;
 
 // Essayer en envoyant le code d'erreur comme résultat 
 // Il ne faut pas oublier de "rattraper" le code... 
@@ -68,3 +71,11 @@ inline void GetFrustumCorners(XMMATRIX matViewProj, XMVECTOR* outCorners)
 		outCorners[i] /= outCorners[i].vector4_f32[3];
 	}
 }
+
+PxVec3 XMVECTORToPxVec3(XMVECTOR vector);
+
+XMVECTOR PxVec3ToXMVECTOR(PxVec3 vector);
+
+PxVec3 PXtoDX(PxVec3 vector);
+
+XMVECTOR PXtoDX(XMVECTOR vector);
