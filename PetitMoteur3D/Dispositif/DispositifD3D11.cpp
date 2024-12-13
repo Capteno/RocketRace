@@ -131,7 +131,6 @@ namespace PM3D
 		CreateRenderTarget();
 		
 		CreateShadowMap(widthWindow, heightWindow);
-		CreatePostFX(widthWindow, heightWindow);
 		
 		InitDepthBuffer();
 
@@ -185,10 +184,6 @@ namespace PM3D
 		DXRelacher(pShadowMapDSVHeadlightD);
 		DXRelacher(pShadowMapsSRV);
 		DXRelacher(pShadowMaps);
-
-		DXRelacher(pPostFXRTV);
-		DXRelacher(pPostFXSRV);
-		DXRelacher(pPostFXTexture);
 		
 		if (debug) {
 			HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
@@ -230,8 +225,7 @@ namespace PM3D
 
 		CreateRenderTarget();
 		CreateDepthStencil(width, height);
-		CreatePostFX(width, height);
-		CreateShadowMap(width, height);
+		
 		PostFXManager::GetInstance().UpdateSize(width, height);
 
 		SetViewPort(width, height);
@@ -387,50 +381,6 @@ namespace PM3D
 			&descShadowMapDSView,
 			&pShadowMapDSVHeadlightD),
 			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-	}
-
-	void DispositifD3D11::CreatePostFX(int width, int height)
-	{
-		D3D11_TEXTURE2D_DESC postFXDesc;
-		ZeroMemory(&postFXDesc, sizeof(postFXDesc));
-		postFXDesc.Width = width;
-		postFXDesc.Height = height;
-		postFXDesc.MipLevels = 1;
-		postFXDesc.ArraySize = 1;
-		postFXDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		postFXDesc.SampleDesc.Count = 1;
-		postFXDesc.SampleDesc.Quality = 0;
-		postFXDesc.Usage = D3D11_USAGE_DEFAULT;
-		postFXDesc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
-		postFXDesc.CPUAccessFlags = 0;
-		postFXDesc.MiscFlags = 0;
-
-		D3D11_RENDER_TARGET_VIEW_DESC descPostFXRTV;
-		ZeroMemory(&descPostFXRTV, sizeof(descPostFXRTV));
-		descPostFXRTV.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		descPostFXRTV.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
-		descPostFXRTV.Texture2D.MipSlice = 0;
-
-		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
-		ZeroMemory(&srvDesc, sizeof(srvDesc));
-		srvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
-		srvDesc.Texture2D.MipLevels = 1;
-		srvDesc.Texture2D.MostDetailedMip = 0;
-
-		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc,
-			nullptr, &pPostFXTexture),
-			DXE_ERREURCREATIONTEXTURE);
-
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture,
-			&descPostFXRTV,
-			&pPostFXRTV),
-			DXE_ERREURCREATIONRENDERTARGET);
-
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture,
-			&srvDesc,
-			&pPostFXSRV),
-			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 	}
 
 	void DispositifD3D11::SetViewPort(int width, int height) {

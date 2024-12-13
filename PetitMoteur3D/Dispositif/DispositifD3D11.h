@@ -35,10 +35,6 @@ namespace PM3D
 		ID3D11DepthStencilView* pShadowMapDSVHeadlightG;
 		ID3D11DepthStencilView* pShadowMapDSVHeadlightD;
 
-		ID3D11Texture2D* pPostFXTexture;
-		ID3D11ShaderResourceView* pPostFXSRV;
-		ID3D11RenderTargetView* pPostFXRTV;
-
 		ID3D11RasterizerState* mSolidCullBackRS;
 
 		// Pour le mélange alpha (transparence)
@@ -52,6 +48,10 @@ namespace PM3D
 		DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd);
 		~DispositifD3D11();
 
+		void DebugInfo() {
+			debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
+		}
+
 		ID3D11Device* GetD3DDevice() { return pD3DDevice; }
 		ID3D11DeviceContext* GetImmediateContext() { return pImmediateContext; }
 		IDXGISwapChain* GetSwapChain() { return pSwapChain; }
@@ -62,10 +62,6 @@ namespace PM3D
 		ID3D11Texture2D* GetShadowMaps();
 		ID3D11DepthStencilView* GetShadowMapDSV(STypeLight::Enum typeLight);
 		ID3D11ShaderResourceView* GetShadowMapsSRV();
-
-		ID3D11Texture2D* GetPostFXTexture() { return pPostFXTexture; }
-		ID3D11ShaderResourceView* GetPostFXSRV() { return pPostFXSRV; }
-		ID3D11RenderTargetView* GetPostFXRTV() { return pPostFXRTV; }
 
 		virtual void PresentSpecific() override;
 
@@ -78,8 +74,6 @@ namespace PM3D
 		void CreateDepthStencil(int width, int height);
 
 		void CreateShadowMap(int width, int height);
-
-		void CreatePostFX(int width, int height);
 
 		void SetViewPort(int width, int height);
 		
