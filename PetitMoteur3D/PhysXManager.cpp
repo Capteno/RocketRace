@@ -7,6 +7,7 @@
 #include "Chronometer.h"
 #include "MoteurWindows.h"
 #include "ChargeurOBJ.h" 
+#include "util.h"
 
 #include "PxPhysicsAPI.h"
 
@@ -101,8 +102,7 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	{
 		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
 		VehiculeCamera* vehiculeCamera = static_cast<VehiculeCamera*>(camera);
-		const PxVec3 cameraPosition = vehiculeCamera->GetRigidDynamic()->getGlobalPose().p;
-		const PxBounds3 boundsCamera = vehiculeCamera->GetRigidDynamic()->getWorldBounds(); // On récupère la bounding box de l'actor
+		const PxVec3 cameraPosition = GetTransformCamera(VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic(), CameraManager::GetInstance().GetCurrentCameraType()).p;
 
 		PxVec3 closestPointCamera(
 			PxClamp(cameraPosition.x, bounds.minimum.x, bounds.maximum.x),
@@ -114,7 +114,7 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 	}
 
 	if (distanceSquaredVehicule <= (5.0f) * (5.0f) || 
-		distanceSquaredCamera	<= (1.0f) * (1.0f)) { 
+		distanceSquaredCamera	<= (0.1f) * (0.1f)) { 
 		return true; 
 	}
 

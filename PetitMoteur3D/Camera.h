@@ -1,17 +1,11 @@
 #pragma once
 
 #include "Constantes.h"
+#include "CameraType.h"
 
 #include <DirectXMath.h>
 
 using namespace DirectX;
-enum ECameraType {
-	FREE,
-	LEVEL,
-	FIRST_PERSON,
-	THIRD_PERSON,
-	BACK
-};
 
 class Camera {
 protected:

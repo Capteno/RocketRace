@@ -2,6 +2,7 @@
 #include "PxPhysicsAPI.h"
 #include <DirectXMath.h>
 
+#include "CameraType.h"
 
 using namespace DirectX;
 using namespace physx;
@@ -79,3 +80,5 @@ XMVECTOR PxVec3ToXMVECTOR(PxVec3 vector);
 PxVec3 PXtoDX(PxVec3 vector);
 
 XMVECTOR PXtoDX(XMVECTOR vector);
+
+PxTransform GetTransformCamera(PxRigidActor* vehicule, ECameraType camType);
