@@ -69,13 +69,20 @@ namespace PM3D
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
 		variableSampler->SetSampler(0, pSampleState);
 
-		pDispositif->ActiverMelangeAlpha();
+		/*pDispositif->ActiverMelangeAlpha();
+		pDispositif->DesactiverDepthBuffer();*/
+		pDispositif->DesactiverMelangeAlpha();
+		pDispositif->ActiverDepthBuffer();
 		for (int i = 0; i < NombreSubmesh; ++i)
 		{
 			int indexStart = SubsetIndex[i];
 			int indexDrawAmount = SubsetIndex[i + 1] - SubsetIndex[i];
 			if (indexDrawAmount)
 			{
+				sp.vAMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Ambient);
+				sp.vDMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Diffuse);
+				sp.vSMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Specular);
+				sp.puissance = Material[SubsetMaterialIndex[i]].Puissance;
 				// Activation de la texture ou non
 				if (Material[SubsetMaterialIndex[i]].pTextureD3D != nullptr)
 				{
@@ -102,6 +109,8 @@ namespace PM3D
 				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
 			}
 		}
+		/*pDispositif->DesactiverMelangeAlpha();
+		pDispositif->ActiverDepthBuffer();*/
 	}
 
 	MiniMapMesh::MiniMapMesh(const IChargeur& chargeur)

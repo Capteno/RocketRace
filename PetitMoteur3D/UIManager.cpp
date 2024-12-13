@@ -202,22 +202,65 @@ void UIManager::Init() {
 	AddUIText("victoryscreenButton", XMINT2(width / 2 - 100, height / 2 + 175), XMINT2(200, 150),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
-	AddUIText("victoryscreenTimer", XMINT2(width / 2 - 250, height - 50), XMINT2(500, 100),
+	AddUIText("victoryscreenTimer", XMINT2(0, height - 50), XMINT2(width, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
-	AddUIText("victoryscreenBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+	AddUIText("victoryscreenBestScore", XMINT2(0, height), XMINT2(width, 100),
 		XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
-	AddUIText("victoryscreenNewBestScore", XMINT2(width / 2 - 250, height), XMINT2(500, 100),
+	AddUIText("victoryscreenNewBestScore", XMINT2(0, height), XMINT2(width, 100),
 		XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
 	UpdateUI();
 
+
 	// Création de la minimap
 	ChargeurOBJ chargeurPlanet;
+	ChargeurOBJ chargeurMontagne111;
+	ChargeurOBJ chargeurMontagne112;
+	ChargeurOBJ chargeurMontagne121;
+	ChargeurOBJ chargeurMontagne122;
+	ChargeurOBJ chargeurMontagne211;
+	ChargeurOBJ chargeurMontagne212;
+	ChargeurOBJ chargeurMontagne221;
+	ChargeurOBJ chargeurMontagne222;
+
 	chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
+	chargeurMontagne111.Chargement(ParametresChargement{ "ChaineMontagnes1-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne112.Chargement(ParametresChargement{ "ChaineMontagnes1-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne121.Chargement(ParametresChargement{ "ChaineMontagnes1-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne122.Chargement(ParametresChargement{ "ChaineMontagnes1-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne211.Chargement(ParametresChargement{ "ChaineMontagnes2-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne212.Chargement(ParametresChargement{ "ChaineMontagnes2-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne221.Chargement(ParametresChargement{ "ChaineMontagnes2-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurMontagne222.Chargement(ParametresChargement{ "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 
 	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
 	pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f) / 5.0f, (RADIUS_PLANET - 0.2f)/5.0f));
-	miniMapObject = new DirectXMeshObject(std::move(pPlanetDX));
+	std::unique_ptr<MiniMapMesh> pMontagne111 = std::make_unique<MiniMapMesh>(chargeurMontagne111);
+	pMontagne111->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne112 = std::make_unique<MiniMapMesh>(chargeurMontagne112);
+	pMontagne112->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne121 = std::make_unique<MiniMapMesh>(chargeurMontagne121);
+	pMontagne121->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne122 = std::make_unique<MiniMapMesh>(chargeurMontagne122);
+	pMontagne122->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne211 = std::make_unique<MiniMapMesh>(chargeurMontagne211);
+	pMontagne211->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne212 = std::make_unique<MiniMapMesh>(chargeurMontagne212);
+	pMontagne212->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne221 = std::make_unique<MiniMapMesh>(chargeurMontagne221);
+	pMontagne221->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	std::unique_ptr<MiniMapMesh> pMontagne222 = std::make_unique<MiniMapMesh>(chargeurMontagne222);
+	pMontagne222->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f, RADIUS_PLANET / 5.0f));
+	miniMapObjects = std::vector <DirectXMeshObject*>();
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pPlanetDX)));
+	/*miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne111)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne112)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne121)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne122)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne211)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne212)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne221)));
+	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne222)));*/
 }
 
 void UIManager::HandleInputs() {
@@ -372,8 +415,8 @@ void UIManager::UpdateMiniMap() {
 	CameraManager::GetInstance().GetLevelCamera()->Update();
 	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
-
-	miniMapObject->GetMesh()->Draw();
+	for(auto& object : miniMapObjects)
+		object->GetMesh()->Draw();
 }
 
 void UIManager::Render(){
