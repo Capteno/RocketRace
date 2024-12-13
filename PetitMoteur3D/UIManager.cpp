@@ -222,6 +222,8 @@ void UIManager::Init() {
 	ChargeurOBJ chargeurMontagne212;
 	ChargeurOBJ chargeurMontagne221;
 	ChargeurOBJ chargeurMontagne222;
+	ChargeurOBJ chargeurRoche1;
+	ChargeurOBJ chargeurRoche2;
 
 	chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
 	chargeurMontagne111.Chargement(ParametresChargement{ "ChaineMontagnes1-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
@@ -232,6 +234,8 @@ void UIManager::Init() {
 	chargeurMontagne212.Chargement(ParametresChargement{ "ChaineMontagnes2-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 	chargeurMontagne221.Chargement(ParametresChargement{ "ChaineMontagnes2-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 	chargeurMontagne222.Chargement(ParametresChargement{ "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
+	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 
 	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
 	pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f)/ 6.5f));
@@ -251,16 +255,21 @@ void UIManager::Init() {
 	pMontagne221->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
 	std::unique_ptr<MiniMapMesh> pMontagne222 = std::make_unique<MiniMapMesh>(chargeurMontagne222);
 	pMontagne222->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-	miniMapObjects = std::vector <DirectXMeshObject*>();
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne111)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne112)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne121)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne122)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne211)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne212)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne221)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pMontagne222)));
-	miniMapObjects.push_back(new DirectXMeshObject(std::move(pPlanetDX)));
+	std::unique_ptr<MiniMapMesh> pRoche1 = std::make_unique<MiniMapMesh>(chargeurRoche1);
+	pRoche1->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+	std::unique_ptr<MiniMapMesh> pRoche2 = std::make_unique<MiniMapMesh>(chargeurRoche2);
+	pRoche2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne111))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne112))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne121))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne122))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne211))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne212))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne221))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne222))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pPlanetDX))] = std::pair<int, int>(0, INT_MAX);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pRoche1))] = std::pair<int, int>(1, END_TURN_ROCHE);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pRoche2))] = std::pair<int, int>(1, END_TURN_AVALANCHE);
 }
 
 void UIManager::HandleInputs() {
@@ -418,8 +427,15 @@ void UIManager::UpdateMiniMap() {
 	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 	//MoteurWindows::GetInstance().GetDispositif()->ActiverDepthBuffer();
-	for(auto& object : miniMapObjects)
-		object->GetMesh()->Draw();
+	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+	for (auto& obstacle : obstaclesMiniMap) {
+		auto gameObjet = obstacle.first;
+		std::pair<int, int> turnInfos = obstacle.second;
+
+		if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
+			gameObjet->GetMesh()->Draw();
+		}
+	}
 }
 
 void UIManager::Render(){
