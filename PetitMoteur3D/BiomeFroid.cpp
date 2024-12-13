@@ -15,6 +15,7 @@
 #include "MoteurWindows.h"
 
 #include "Penguin.h"
+#include "PolarBear.h"
 
 
 // ==================================================================================================================================================== //
@@ -28,6 +29,16 @@ std::vector <DynamicMeshObject*> BiomeFroid::GetPenguins() {
 		}
 	}
 	return penguins;
+}
+
+std::vector <DynamicMeshObject*> BiomeFroid::GetPolarBears() {
+	std::vector <DynamicMeshObject*> bears;
+	for (auto& animal : animals) {
+		if (auto* bear = dynamic_cast<PolarBear*>(animal)) {
+			bears.push_back(bear);
+		}
+	}
+	return bears;
 }
 
 // ==================================================================================================================================================== //
@@ -48,6 +59,7 @@ void BiomeFroid::Init() {
 
 void BiomeFroid::ReplaceAnimals() {
 	ReplacePenguins();
+	ReplacePolarBears();
 }
 
 // ==================================================================================================================================================== //
@@ -75,12 +87,30 @@ void BiomeFroid::InitDeathZones() {
 void BiomeFroid::InitIcyTerrain() {
 	//ChargeurOBJ chargeurGlace;
 	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
-	PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIce);
-	invTriggers.push_back(new PhysXStaticObject(std::move(pPhysXOBJ)));
+	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIce);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
+	//PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_GLACE);
+	//if (pSphereRigidStatic) {
+	//	PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_GLACE), *PhysXManager::GetInstance().GetMaterial());
+	//	if (pShapeSphereRigidStatic) {
+	//		PxShapeFlags flags = pShapeSphereRigidStatic->getFlags();
+	//		flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
+	//		flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
+	//		flags |= PxShapeFlag::eTRIGGER_SHAPE;
+	//		pShapeSphereRigidStatic->setFlags(flags);
+	//		PxFilterData sphereRigidStaticFilterData;
+	//		sphereRigidStaticFilterData.word0 = STypeObject::eIce;
+	//		pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
+	//		pSphereRigidStatic->attachShape(*pShapeSphereRigidStatic);
+	//		pShapeSphereRigidStatic->release();
+	//	}
+	//}
+	//invTriggers.push_back(new PhysXStaticObject(std::move(pSphereRigidStatic)));
 }
 
 void BiomeFroid::InitBuildings() {
 	InitHouses();
+	InitIgloos();
 	InitCastle();
 }
 
@@ -100,6 +130,7 @@ void BiomeFroid::InitProps() {
 
 void BiomeFroid::InitAnimals() {
 	InitPenguins();
+	InitBears();
 }
 
 void BiomeFroid::InitBoostsMysteries() {
@@ -183,6 +214,38 @@ void BiomeFroid::InitHouses() {
 			int nbRandom = std::rand() % 3;
 			ChargeurOBJ chargeur;
 			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
+
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(5.9f, 4.0f, 6.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitIgloos() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Igloo.txt");
+
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			int nbRandom = std::rand() % 3;
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdIgloo();
 
 			StaticMeshObject* pGameObject =
 				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
@@ -344,6 +407,22 @@ void BiomeFroid::InitPenguins() {
 	file.close();
 }
 
+void BiomeFroid::InitBears() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_PolarBear.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			CreateBear(PxQuat(rotX, rotY, rotZ, 1.0f));
+		}
+	}
+	file.close();
+}
+
 // ==================================================================================================================================================== //
 // ============================================================ INITIALISATION DES TRIGGERS =========================================================== //
 // ==================================================================================================================================================== //
@@ -440,6 +519,15 @@ void BiomeFroid::CreatePenguin(PxQuat quat) {
 	}
 }
 
+void BiomeFroid::CreateBear(PxQuat quat) {
+	const PxVec3 centerToPosBear = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionBear = centerToPosBear * (RADIUS_PLANET + DIFF_RADIUS_POLARBEAR);
+	const PxQuat rotationBear = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosBear);
+
+	PolarBear* pBear = new PolarBear(PxTransform(positionBear, rotationBear), false);
+	animals.push_back(pBear);
+}
+
 
 // ==================================================================================================================================================== //
 // =================================================================== REPLACEMENT ==================================================================== //
@@ -467,6 +555,39 @@ void BiomeFroid::ReplacePenguins() {
 			penguins[indice]->GetRigidDynamic()->setGlobalPose(transform);
 
 			PxRigidDynamic* dynamicActor = penguins[indice]->GetRigidDynamic()->is<PxRigidDynamic>();
+
+			if (dynamicActor) {
+				dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+				dynamicActor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+			}
+		}
+		++indice;
+	}
+	file.close();
+}
+
+void BiomeFroid::ReplacePolarBears() {
+	std::vector<DynamicMeshObject*> bears = GetPolarBears();
+
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_PolarBear.txt");
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	unsigned int indice = 0;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+
+			const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, rotZ, 1.0f));
+			const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
+			const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
+
+			PxTransform transform(positionOBJ, rotation);
+			bears[indice]->GetRigidDynamic()->setGlobalPose(transform);
+
+			PxRigidDynamic* dynamicActor = bears[indice]->GetRigidDynamic()->is<PxRigidDynamic>();
 
 			if (dynamicActor) {
 				dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));

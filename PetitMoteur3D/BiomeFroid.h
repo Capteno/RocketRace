@@ -6,6 +6,7 @@ class BiomeFroid : public Biome
 {
 public:
 	std::vector< DynamicMeshObject*> GetPenguins();
+	std::vector< DynamicMeshObject*> GetPolarBears();
 
 	virtual void Init() override;
 
@@ -28,6 +29,7 @@ public:
 
 	void InitBuildings();
 	void InitHouses();
+	void InitIgloos();
 	void InitCastle();
 
 	void InitProps();
@@ -40,6 +42,9 @@ public:
 
 	void InitAnimals();
 	void InitPenguins();
+	void InitBears();
+
+	void CreateBear(PxQuat quat);
 
 	void CreatePenguin(PxQuat quat);
 	void CreatePenguin1(PxQuat quat);
@@ -49,8 +54,11 @@ public:
 	void CreateHouse1(PxQuat quat);
 	void CreateHouse2(PxQuat quat);
 
+	void CreateIgloo(PxQuat quat);
+
 	virtual void ReplaceBonusMalus() override;
 	virtual void ReplaceAnimals() override;
 	void ReplacePenguins();
+	void ReplacePolarBears();
 };
 

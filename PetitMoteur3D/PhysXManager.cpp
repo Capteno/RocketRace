@@ -474,7 +474,9 @@ PxConvexMesh* PhysXManager::CookHullToShape(ChargeurOBJ chargeur, const std::str
 
 	PxTolerancesScale scaleCooking;
 	PxCookingParams params(scaleCooking);
-	params.convexMeshCookingType = PxConvexMeshCookingType::eQUICKHULL; // Use QuickHull for performance
+	params.meshPreprocessParams = PxMeshPreprocessingFlag::eWELD_VERTICES;
+
+	//params.convexMeshCookingType = PxConvexMeshCookingType::eQUICKHULL; // Use QuickHull for performance
 
 	// Cook the convex hull and save it to a file
 	PxDefaultFileOutputStream outputStream(savePath.c_str());

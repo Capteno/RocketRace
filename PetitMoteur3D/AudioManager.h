@@ -92,6 +92,7 @@ public:
         SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Animaux/Cow", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Animaux/Penguin", PercentagetodB(currentVolume));
+        //SetVolumeEvent("event:/ContactSounds/Animaux/PolarBear", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/GOAL", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight", PercentagetodB(currentVolume));
@@ -106,6 +107,7 @@ public:
         SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Animaux/Cow", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Animaux/Penguin", PercentagetodB(currentVolume));
+        //SetVolumeEvent("event:/ContactSounds/Animaux/PolarBear", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/GOAL", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
         SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight", PercentagetodB(currentVolume));
