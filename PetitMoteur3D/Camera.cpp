@@ -65,7 +65,7 @@ void Camera::UpdateSize(float width, float height) {
 		else {
 			float halfWidth = width / RATIO_WIDTH;
 			float halfHeight = height / RATIO_HEIGHT;
-			pMatProj = XMMatrixOrthographicOffCenterLH(-halfWidth, halfWidth, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE_FREE);
+			pMatProj = XMMatrixOrthographicOffCenterLH(-halfHeight, halfHeight, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE_FREE);
 		}
 	}
 

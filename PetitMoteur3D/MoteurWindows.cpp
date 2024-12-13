@@ -264,7 +264,7 @@ void MoteurWindows::EndRenderSceneSpecific()
 }
 
 void MoteurWindows::BeginRenderMiniMap() {
-	pDispositif->SetViewPort(pDispositif->GetLargeur()/3, pDispositif->GetHauteur()/3);
+	pDispositif->SetViewPort(pDispositif->GetHauteur()/2.75, pDispositif->GetHauteur()/ 2.75);
 }
 void MoteurWindows::EndRenderMiniMap() {
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());

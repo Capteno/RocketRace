@@ -44,6 +44,7 @@ namespace PM3D
 
 	void MiniMapMesh::Draw() {
 
+		//pDispositif->ActiverDepthBuffer();
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		// Choisir la topologie des primitives
@@ -71,8 +72,7 @@ namespace PM3D
 
 		/*pDispositif->ActiverMelangeAlpha();
 		pDispositif->DesactiverDepthBuffer();*/
-		pDispositif->DesactiverMelangeAlpha();
-		pDispositif->ActiverDepthBuffer();
+		//pDispositif->DesactiverMelangeAlpha();
 		for (int i = 0; i < NombreSubmesh; ++i)
 		{
 			int indexStart = SubsetIndex[i];
@@ -83,6 +83,7 @@ namespace PM3D
 				sp.vDMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Diffuse);
 				sp.vSMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Specular);
 				sp.puissance = Material[SubsetMaterialIndex[i]].Puissance;
+				sp.lights[0] = LightParams();
 				// Activation de la texture ou non
 				if (Material[SubsetMaterialIndex[i]].pTextureD3D != nullptr)
 				{
