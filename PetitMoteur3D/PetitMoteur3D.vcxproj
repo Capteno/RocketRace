@@ -237,6 +237,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="UIImage.cpp" />
     <ClCompile Include="UIManager.cpp" />
     <ClCompile Include="UITexte.cpp" />
+    <ClCompile Include="util.cpp" />
     <ClCompile Include="Vache.cpp" />
     <ClCompile Include="VehicleManager.cpp" />
     <ClCompile Include="VehicleMesh.cpp" />

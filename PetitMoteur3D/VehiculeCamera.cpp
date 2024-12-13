@@ -4,10 +4,6 @@
 #include "VehicleManager.h"
 #include "GameObject/TypeObject.h"
 
-VehiculeCamera::VehiculeCamera(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule) {
-	if (_vehicule != nullptr) { Init(largeur, hauteur, camType, _vehicule); }
-}
-
 void VehiculeCamera::Init(float largeur, float hauteur, ECameraType _camType, PxRigidBody* _vehicule) {
 	if (_vehicule != nullptr) {
 		vehicule = _vehicule;
@@ -54,8 +50,7 @@ void VehiculeCamera::Update() {
 
 		const PxReal AngularVeloM = vehicule->getAngularVelocity().magnitude();
 
-
-		if (AngularVeloM < 2.2f) {
+		if (AngularVeloM < 2.2f || camType == LEVEL) {
 			transformCamera = GetTransformCamera();
 		}
 		else {
@@ -63,47 +58,21 @@ void VehiculeCamera::Update() {
 		}
 
 		rigidDynamic->setGlobalPose(transformCamera);
-		if (camType == LEVEL) {
-			float xPos = -rigidDynamic->getGlobalPose().p.x, yPos = rigidDynamic->getGlobalPose().p.y, zPos = rigidDynamic->getGlobalPose().p.z;
-			float xDir = -xPos, yDir = -yPos, zDir = -zPos;
 
-			position = XMVectorSet(xPos, yPos, zPos, 1.0f);
-			up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
-			direction = XMVectorSet(xDir, yDir, zDir, 1.0f);
-
-			pMatView = XMMatrixLookAtLH(position, position + direction, up);
-			pMatViewProj = (pMatView) * (pMatProj);
-			return;
-		}
 		// ==================== DirectX ====================
-		float xPos = -rigidDynamic->getGlobalPose().p.x, yPos = rigidDynamic->getGlobalPose().p.y, zPos = rigidDynamic->getGlobalPose().p.z;
-		float xDir = -rigidDynamic->getGlobalPose().q.getBasisVector2().x, yDir = rigidDynamic->getGlobalPose().q.getBasisVector2().y, zDir = rigidDynamic->getGlobalPose().q.getBasisVector2().z;
-
-		if (CameraManager::GetInstance().IsContactThirdCam()) {
-			xPos = -CameraManager::GetInstance().GetUpdatedThirdCamPose().x;
-			yPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().y;
-			zPos = CameraManager::GetInstance().GetUpdatedThirdCamPose().z;
-
-			xDir = (-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
-			yDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
-			zDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
+		if (isContact) {
+			position		= PxVec3ToXMVECTOR( updatedPosition );
+			direction		= PxVec3ToXMVECTOR( (PXtoDX(vehicule->getGlobalPose().p) - updatedPosition).getNormalized() );
 		}
-		else if (CameraManager::GetInstance().IsContactBackCam()) {
-			xPos = -CameraManager::GetInstance().GetUpdatedBackCamPose().x;
-			yPos = CameraManager::GetInstance().GetUpdatedBackCamPose().y;
-			zPos = CameraManager::GetInstance().GetUpdatedBackCamPose().z;
-
-			xDir = (-VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.x) - xPos;
-			yDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.y) - yPos;
-			zDir = (VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p.z) - zPos;
+		else {
+			position		= PxVec3ToXMVECTOR( PXtoDX(transformCamera.p) );
+			direction		= PxVec3ToXMVECTOR( PXtoDX(transformCamera.q.getBasisVector2()) );
 		}
 
-		position = XMVectorSet(xPos, yPos, zPos, 1.0f);
-		up = XMVectorSet(-rigidDynamic->getGlobalPose().q.getBasisVector1().x, rigidDynamic->getGlobalPose().q.getBasisVector1().y, rigidDynamic->getGlobalPose().q.getBasisVector1().z, 1.0f);
-		direction = XMVector3Normalize(XMVectorSet(xDir, yDir, zDir, 1.0f));
+		up				= PxVec3ToXMVECTOR( PXtoDX(transformCamera.q.getBasisVector1()) );
 
-		pMatView = XMMatrixLookAtLH(position, position + direction, up);
-		pMatViewProj = (pMatView) * (pMatProj);
+		pMatView		= XMMatrixLookAtLH(position, position + direction, up);
+		pMatViewProj	= (pMatView) * (pMatProj);
 	}
 }
 
@@ -137,16 +106,17 @@ PxTransform VehiculeCamera::GetTransformCamera() {
 			mat = mat * PxMat33(rotationX);
 			break;
 		case LEVEL:
-			//vecPos = vehicule->getGlobalPose().p + vehicule->getGlobalPose().q.rotate(PxVec3(0.0f, Y_DIFF_LEVEL, Z_DIFF_LEVEL));
-			vecPos = vehicule->getGlobalPose().p.getNormalized()* (RADIUS_PLANET + Y_DIFF_LEVEL);
-			mat = PxMat33(b0, b2, -b1);
+		{
+			vecPos = vehicule->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + Y_DIFF_LEVEL);
+			const PxVec3 dir = -vecPos.getNormalized();
+			const PxVec3 b2bis = (b2 - b2.dot(dir) * dir).getNormalized();
+			const PxVec3 gauche = b2bis.cross(dir).getNormalized();
+			mat = PxMat33(gauche, b2bis, dir);
 			break;
-
+		}
 		default:
 			break;
 		}
-		
-		return PxTransform(vecPos, PxQuat(mat));
 	}
 	return PxTransform(vecPos, PxQuat(mat));
 }
@@ -157,29 +127,19 @@ PxTransform VehiculeCamera::GetTransformCameraBrusque() {
 	}
 
 	PxVec3 cameraPosition = rigidDynamic->getGlobalPose().p;
-	PxVec3 vehiclePosition = vehicule->getGlobalPose().p;
-
-	PxVec3 upVector = cameraPosition - PxVec3(0, 0, 0);
-	upVector.normalize();
+	const PxVec3 vehiclePosition = vehicule->getGlobalPose().p;
+	const PxVec3 upVector = cameraPosition.getNormalized();
 
 	if ((vehiclePosition - cameraPosition).normalize() > 36.0f) {
 		cameraPosition += (vehiclePosition - cameraPosition) * 0.00001f;
 		cameraPosition += upVector * 0.0001f;
 	}
-	
 
+	const PxVec3 directionToVehicle = (vehiclePosition - cameraPosition).getNormalized();
+	const PxVec3 rightVector = directionToVehicle.cross(upVector).getNormalized();
+	const PxVec3 adjustedUpVector = rightVector.cross(directionToVehicle).getNormalized();
 
-	PxVec3 directionToVehicle = (vehiclePosition - cameraPosition).getNormalized();
+	const PxMat33 rotationMatrix(-rightVector, adjustedUpVector, directionToVehicle);
 
-	
-
-	PxVec3 rightVector = directionToVehicle.cross(upVector).getNormalized();
-	PxVec3 adjustedUpVector = rightVector.cross(directionToVehicle).getNormalized();
-
-	PxMat33 rotationMatrix(-rightVector, adjustedUpVector, directionToVehicle);
-	PxQuat orientation(rotationMatrix);
-
-	
-
-	return PxTransform(cameraPosition, orientation);
+	return PxTransform(cameraPosition, PxQuat(rotationMatrix));
 }

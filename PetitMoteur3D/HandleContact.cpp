@@ -33,6 +33,8 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
         
         bool isVehicle_Haybale      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
+        bool isVehicle_HardObject   =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
+                                        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHardObject);
 
         if (isVehicle_Penguin) {
             onContactModifyPenguin(shape0, shape1);
@@ -45,6 +47,9 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
         }
         else if (isVehicle_Haybale) {
             AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
+        }
+        else if (isVehicle_HardObject) {
+            AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/HardObject");
         }
     }
 }
@@ -156,8 +161,8 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVehicule_Boost) {
-            VehicleManager::GetInstance().SetIsTakingBoost(true);
-            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
+            VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
         }
 
         if (isVehicule_MysterieBox) {
@@ -167,23 +172,24 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicle_Storm && stormContact) {
             MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
             Chronometer::GetInstance().Pause();
+            MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
         }
 
         if (isVehicle_EntryTunnel) {
-            if (!VehicleManager::GetInstance().IsInTunnel()) {
+            if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleEntryTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(true);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(true);
             }
             else {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(false);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
             }
         }
 
         if (isVehicle_ExitTunnel) {
-            if (VehicleManager::GetInstance().IsInTunnel()) {
+            if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
-                VehicleManager::GetInstance().SetIsInTunnel(false);
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
             }
         }
 
@@ -215,8 +221,10 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().SetIsTakingBoost(true); }
+    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
     else {
+        AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
+
         const int nbRandomMalus = std::rand() % 100;
 
         // -- Else if pour le moment peut changer -- //
@@ -285,6 +293,7 @@ void HandleContact::onContactDeadZone(const PxContactPair* pairs, PxU32 indicePa
     if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
         MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
         Chronometer::GetInstance().Pause();
+        MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
     }
 }
 

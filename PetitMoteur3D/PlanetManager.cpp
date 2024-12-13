@@ -115,7 +115,7 @@ void PlanetManager::UpdatePhysXActors() {
 	pCurrentBiome->AddStaticActorsToPhysXScene();			// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
 
 	if (pCurrentBiome->GetAnimals().size() > 0)
-		pCurrentBiome->ReplaceAnimals();					// On replace les animals qu'on a envoyé dans l'espace intergalactique (pauvre vache)
+		pCurrentBiome->ReplaceAnimals();					// On replace les animaus qu'on a envoyé dans l'espace intergalactique (pauvre vache)
 
 	pCurrentBiome->ReplaceBonusMalus();						// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
 }

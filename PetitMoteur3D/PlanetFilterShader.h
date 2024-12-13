@@ -26,6 +26,9 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 	bool isVehicle_Penguin		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
 
+	bool isVehicle_HardObject	=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
+									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHardObject);
+
 	bool isVehicle_Haybale		=	(filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
 									(filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
 
@@ -46,7 +49,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 
 	pairFlags |= PxPairFlag::eCONTACT_DEFAULT;
 
-	if (isVehicle_Vache || isVehicle_Penguin || isVehicle_Haybale){
+	if (isVehicle_Vache || isVehicle_Penguin || isVehicle_Haybale || isVehicle_HardObject){
 		pairFlags |= PxPairFlag::eMODIFY_CONTACTS;
 	}
 

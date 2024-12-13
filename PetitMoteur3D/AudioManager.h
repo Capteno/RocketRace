@@ -14,10 +14,11 @@ using namespace std;
 class AudioManager {
 private:
     
-	bool isMuted = false;
-    bool isRadioOn = false;
-    int  currentRadio = 1;
-    int currentVolume = 3;
+	bool isMuted        = false;
+    bool isRadioOn      = false;
+    bool needUpdate        = true;
+    int  currentRadio   = 1;
+    int  currentVolume  = 3;
 
 	AudioManager() = default;
 	~AudioManager() = default;
@@ -32,6 +33,7 @@ public:
 	}
 
 	bool GetMute() { return isMuted; }
+    int  GetCurrentVolume() { return currentVolume; }
     void SetMute(bool mute) { isMuted = mute; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
 
     Implementation* sgpImplementation = nullptr;
@@ -56,6 +58,7 @@ public:
     void PlayLoadedEvent(const string& strEventName);
     int  PlaySound(const string& strSoundName, const Vector3& vPos = Vector3{ 0, 0, 0 }, float fVolumedB = 0.0f);
 
+    void StopAllEvents();
     void StopEvent(const string& strEventName, bool bImmediate = false);
     void StopAllChannels();
 
@@ -65,6 +68,7 @@ public:
     void UpdateAmbientSound(float percent);
     void UpdateHeartSound(float percent);
     void UpdateRadio();
+    void UpdateDB();
 
     void OnTitleScreen();
     void OnPlay();
@@ -80,42 +84,11 @@ public:
     float VolumeTodB(float volume);
     bool IsEventPlaying(const string& strEventName) const;
     int ErrorCheck(FMOD_RESULT result);
-    float PercentagetodB(float percentage) {
-        //return pow(10, percentage) * 60/ pow(10, 5) - 60;
-        //return -50 + 10 * percentage;
-        return -40 + log10f(percentage+1)*40/ log10f(6);
-    }
 
-    void RaiseVolume() { if (currentVolume >= 5) return;
-        currentVolume++;
-        SetVolumeEvent("event:/Vehicles/Car Engine", PercentagetodB(max(0,currentVolume-1)));
-        SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Animaux/Cow", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Animaux/Penguin", PercentagetodB(currentVolume));
-        //SetVolumeEvent("event:/ContactSounds/Animaux/PolarBear", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/GOAL", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight good", PercentagetodB(currentVolume));
-        Update();
-        //if (!isMuted) { SetVolumeAllEvents(PercentagetodB(currentVolume)); sgpImplementation->Update(); }
-    }
-    void DecreaseVolume() { if (currentVolume <= 0) return; 
-        currentVolume--;
-        SetVolumeEvent("event:/Vehicles/Car Engine", PercentagetodB(max(0, currentVolume - 1)));
-        SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Animaux/Cow", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Animaux/Penguin", PercentagetodB(currentVolume));
-        //SetVolumeEvent("event:/ContactSounds/Animaux/PolarBear", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/GOAL", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad", PercentagetodB(currentVolume));
-        SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Good", PercentagetodB(currentVolume));
-        Update();
-        //if (!isMuted) { SetVolumeAllEvents(PercentagetodB(currentVolume)); sgpImplementation->Update();} 
-    }
+    float PercentagetodB(float percentage);
+    void RaiseVolume();
+    void DecreaseVolume();
+
     void Cleanup();
 
     //void Set3dListenerAndOrientation(const Vector3& vPos = Vector3{ 0, 0, 0 }, float fVolumedB = 0.0f);

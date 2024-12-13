@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "AudioManager.h"
+
 #include "VehicleManager.h"
 #include "SpaceManager.h"
 #include "InputManager.h"
@@ -55,15 +56,21 @@ void AudioManager::LoadEvents() {
 
     LoadEvent("event:/OST/OST Biome Chaud");
     LoadEvent("event:/OST/OST Biome Froid");
+    LoadEvent("event:/OST/Defeat");
+    LoadEvent("event:/OST/NewRecord");
 
     LoadEvent("event:/FrequenceSounds/Birds");
     LoadEvent("event:/FrequenceSounds/OhOhOh");
+    LoadEvent("event:/FrequenceSounds/NewRecord");
+    LoadEvent("event:/FrequenceSounds/Defeat");
 
     LoadEvent("event:/Radio/Changement");
     LoadEvent("event:/Radio/Radio1");
     LoadEvent("event:/Radio/Radio2");
+    LoadEvent("event:/Radio/Radio3");
 
     LoadEvent("event:/ContactSounds/Statics/Hay");
+    LoadEvent("event:/ContactSounds/Statics/HardObject");
 
     LoadEvent("event:/ContactSounds/Animaux/Cow");
     LoadEvent("event:/ContactSounds/Animaux/Penguin");
@@ -71,6 +78,7 @@ void AudioManager::LoadEvents() {
 
     LoadEvent("event:/ContactSounds/GOAL");
     LoadEvent("event:/ContactSounds/Boost");
+    LoadEvent("event:/ContactSounds/Malus");
 
     LoadEvent("event:/ContactSounds/Spotlight/Spotlight");
     LoadEvent("event:/ContactSounds/Spotlight/Spotlight Bad");
@@ -253,6 +261,13 @@ int AudioManager::PlaySound(const string& strSoundName, const Vector3& vPosition
 // ======================================================================== STOP ====================================================================== //
 // ==================================================================================================================================================== //
 
+void AudioManager::StopAllEvents() {
+    for (auto& it : sgpImplementation->mEvents) {
+        ErrorCheck(it.second->stop(FMOD_STUDIO_STOP_ALLOWFADEOUT));
+        it.second->setVolume(-80.0f);
+    }
+}
+
 void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
     if (tFoundIt == sgpImplementation->mEvents.end())
@@ -260,12 +275,11 @@ void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
 
     FMOD_STUDIO_STOP_MODE eMode;
     eMode = bImmediate ? FMOD_STUDIO_STOP_IMMEDIATE : FMOD_STUDIO_STOP_ALLOWFADEOUT;
-    AudioManager::ErrorCheck(tFoundIt->second->stop(eMode));
+    ErrorCheck(tFoundIt->second->stop(eMode));
 }
 
 void AudioManager::StopAllChannels() {
-    for (auto& it : sgpImplementation->mChannels)
-    {
+    for (auto& it : sgpImplementation->mChannels) {
         it.second->stop();
     }
 }
@@ -285,6 +299,8 @@ void AudioManager::Update() {
         UpdateHeartSound(percent);
 
         UpdateRadio();
+
+        UpdateDB();
 
         sgpImplementation->Update();
     }
@@ -313,7 +329,7 @@ void AudioManager::UpdateThunderSound(float percent) {
         SetVolumeEvent("event:/DistanceSounds/Thunder", -80.f);
     }
     else {
-        const float dB = PercentagetodB(currentVolume * (1.0f - percent / 0.5));
+        const float dB = PercentagetodB(currentVolume);
         SetVolumeEvent("event:/DistanceSounds/Thunder", dB);
     }
 }
@@ -367,8 +383,10 @@ void AudioManager::UpdateRadio() {
         if (!isRadioOn) {
             PlayLoadedEvent("event:/Radio/Changement");
 
-            if (currentRadio == 1)      { PlayLoadedEvent("event:/Radio/Radio1"); }
-            else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2"); }
+            if (currentRadio == 1) { PlayLoadedEvent("event:/Radio/Radio1");        SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume)); }
+            else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2");   SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume)); }
+            else if (currentRadio == 3) { PlayLoadedEvent("event:/Radio/Radio3");   SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume)); }
+
 
             SetVolumeEvent("event:/OST/OST Biome Chaud", -80.0f);
             SetVolumeEvent("event:/OST/OST Biome Froid", -80.0f);
@@ -376,6 +394,7 @@ void AudioManager::UpdateRadio() {
         else {
             if (currentRadio == 1)      { StopEvent("event:/Radio/Radio1"); }
             else if (currentRadio == 2) { StopEvent("event:/Radio/Radio2"); }
+            else if (currentRadio == 3) { StopEvent("event:/Radio/Radio3"); }
 
             PlayLoadedEvent("event:/Radio/Changement");
 
@@ -388,17 +407,40 @@ void AudioManager::UpdateRadio() {
     if (InputManager::GetInstance()->ToucheRelachee(DIK_E) && isRadioOn) {
         switch (currentRadio) {
 
+
             case 1:
                 StopEvent("event:/Radio/Radio1");
+
                 PlayLoadedEvent("event:/Radio/Changement");
                 PlayLoadedEvent("event:/Radio/Radio2");
+
+                SetVolumeEvent("event:/Radio/Changement", PercentagetodB(currentVolume));
+                SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume));
+
                 currentRadio = 2;
                 break;
 
             case 2:
                 StopEvent("event:/Radio/Radio2");
+
+                PlayLoadedEvent("event:/Radio/Changement");
+                PlayLoadedEvent("event:/Radio/Radio3");
+
+                SetVolumeEvent("event:/Radio/Changement", PercentagetodB(currentVolume));
+                SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume));
+
+                currentRadio = 3;
+                break;
+
+            case 3:
+                StopEvent("event:/Radio/Radio3");
+
                 PlayLoadedEvent("event:/Radio/Changement");
                 PlayLoadedEvent("event:/Radio/Radio1");
+
+                SetVolumeEvent("event:/Radio/Changement", PercentagetodB(currentVolume));
+                SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume));
+
                 currentRadio = 1;
                 break;
 
@@ -406,6 +448,31 @@ void AudioManager::UpdateRadio() {
                 break;
         }
     }
+}
+
+void AudioManager::UpdateDB() {
+    SetVolumeEvent("event:/Vehicles/Car Engine", PercentagetodB(currentVolume));
+
+    SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Statics/HardObject", PercentagetodB(currentVolume));
+
+    SetVolumeEvent("event:/ContactSounds/Animaux/Cow", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Animaux/Penguin", PercentagetodB(currentVolume));
+
+    SetVolumeEvent("event:/ContactSounds/GOAL", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Malus", PercentagetodB(currentVolume));
+
+    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight good", PercentagetodB(currentVolume));
+
+    SetVolumeEvent("event:/OST/Defeat", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/OST/NewRecord", PercentagetodB(currentVolume));
+
+    if (currentRadio == 1) { SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume)); }
+    else if (currentRadio == 2) { SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume)); }
+    else if (currentRadio == 3) { SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume)); }
 }
 
 // ==================================================================================================================================================== //
@@ -418,6 +485,7 @@ void AudioManager::OnTitleScreen() {
 
 void AudioManager::OnPlay() {
     StopAllChannels();
+    StopAllEvents();
 
     OnEntryBiomeWarm();
 
@@ -429,7 +497,7 @@ void AudioManager::OnPlay() {
 }
 
 void AudioManager::OnRetry() {
-    OnEntryBiomeWarm();
+    OnPlay();
 }
 
 void AudioManager::OnMute() {
@@ -458,7 +526,7 @@ void AudioManager::OnEntryBiomeCold() {
 }
 
 void AudioManager::OnVehicleEntryTunnel() {
-    if (SpaceManager::GetInstance().GetPercent() > 0.2) {
+    if (1 - SpaceManager::GetInstance().GetPercent() > 0.2) {
         PlayLoadedEvent("event:/ContactSounds/Spotlight/Spotlight Good");
     }
     else {
@@ -517,6 +585,21 @@ int AudioManager::ErrorCheck(FMOD_RESULT result) {
     // cout << "FMOD all good" << endl;
 
     return 0;
+}
+
+float AudioManager::PercentagetodB(float percentage) {
+    return -40 + log10f(percentage + 1) * 40 / log10f(7);
+}
+
+void AudioManager::RaiseVolume() {
+    if (currentVolume >= 6) return;
+    currentVolume++;
+    Update();
+}
+void AudioManager::DecreaseVolume() {
+    if (currentVolume <= 0) return;
+    currentVolume--;
+    Update();
 }
 
 // ==================================================================================================================================================== //

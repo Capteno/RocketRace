@@ -37,22 +37,17 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
-	PxTransform transform = SpaceManager::GetInstance().GetStorm()->GetRigidStatic()->getGlobalPose();
-	float angleStorm = atan2(transform.p.y, transform.p.z);
-	ImGui::Text("Angle Storm : %.2f", angleStorm);
-
-	PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
-	float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
-	ImGui::Text("Angle Vehicle : %.2f", angleVehicle);
-
-	if (angleStorm > angleVehicle)
-		angleStorm -= 2*PxPi;
-
-	float percent = (angleVehicle - angleStorm) / (2 * PxPi);
+	const float percent = 1 - SpaceManager::GetInstance().GetPercent();
 	ImGui::Text("Percent : %.2f", percent);
 
+	const PxReal friction = VehicleManager::GetInstance().GetVehicle()->GetDefaultMaterialFriction();
+	ImGui::Text("Friction : %.2f", friction);
+
 	if (ImGui::Button("Boost"))
-		VehicleManager::GetInstance().SetIsTakingBoost(true);
+		VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+
+	if (ImGui::Button("SuperBoost"))
+		VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
 
 	bool bMute = AudioManager::GetInstance().GetMute();
 	if (ImGui::Checkbox("Mute", &bMute))

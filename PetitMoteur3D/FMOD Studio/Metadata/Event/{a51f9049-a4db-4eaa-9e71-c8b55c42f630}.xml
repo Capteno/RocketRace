@@ -2,10 +2,10 @@
 <objects serializationModel="Studio.02.02.00">
 	<object class="Event" id="{a51f9049-a4db-4eaa-9e71-c8b55c42f630}">
 		<property name="name">
-			<value>Hay</value>
+			<value>HardObject</value>
 		</property>
 		<property name="outputFormat">
-			<value>0</value>
+			<value>1</value>
 		</property>
 		<relationship name="folder">
 			<destination>{26884a22-08c0-49c1-83dc-26166b18100a}</destination>
@@ -39,7 +39,7 @@
 	</object>
 	<object class="MasterTrack" id="{af1a64be-6b3e-4733-80c7-aa9d22721147}">
 		<relationship name="modules">
-			<destination>{c03f9ea2-e322-4012-b06a-76a4f15cbbae}</destination>
+			<destination>{f3eb83d6-8f69-4602-ba1e-d043659a7f9f}</destination>
 		</relationship>
 		<relationship name="mixerGroup">
 			<destination>{9c4c39d7-be7d-456b-8b47-49c9b3c0f643}</destination>
@@ -60,10 +60,13 @@
 	<object class="MarkerTrack" id="{e64d5568-e4fd-4967-9700-aa923b4d2de5}" />
 	<object class="Timeline" id="{551a3679-70e0-449b-a471-28be3e3403a6}">
 		<relationship name="modules">
-			<destination>{c03f9ea2-e322-4012-b06a-76a4f15cbbae}</destination>
+			<destination>{f3eb83d6-8f69-4602-ba1e-d043659a7f9f}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{9c4c39d7-be7d-456b-8b47-49c9b3c0f643}">
+		<property name="volume">
+			<value>-10</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{f05faf7e-dd06-4625-89d8-fe5ff241068c}</destination>
 		</relationship>
@@ -74,15 +77,15 @@
 			<destination>{990c0232-d97d-4c42-903e-8f89faf336f2}</destination>
 		</relationship>
 	</object>
-	<object class="SingleSound" id="{c03f9ea2-e322-4012-b06a-76a4f15cbbae}">
+	<object class="SingleSound" id="{f3eb83d6-8f69-4602-ba1e-d043659a7f9f}">
 		<property name="length">
-			<value>0.5</value>
+			<value>1.25</value>
 		</property>
 		<property name="timelockedOffset">
-			<value>0.18622916666666658</value>
+			<value>2.3749999999999982</value>
 		</property>
 		<relationship name="audioFile">
-			<destination>{8c06e61f-d8c1-4e21-8b1c-56243df06cb6}</destination>
+			<destination>{7912f04e-d4d5-4e24-baaf-7cdb47972cd5}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{c9dfcb95-c254-4d42-b573-3360bd4940d0}">

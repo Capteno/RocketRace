@@ -417,6 +417,9 @@
     <ClCompile Include="PolarBear.cpp">
       <Filter>Fichiers sources\Space\Animaux</Filter>
     </ClCompile>
+    <ClCompile Include="util.cpp">
+      <Filter>Fichiers sources\Ressource</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">

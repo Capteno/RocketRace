@@ -16,38 +16,39 @@ public:
 	Vehicle(std::unique_ptr<Objet3D> _mesh);
 	~Vehicle();
 
-	void Update(float deltaTime);
+	
+	bool initVehicle();
+	void stepPhysics(float timestep);
+	void Update();
+	void cleanupVehicle();
 
 	void initMaterialFrictionTable();
 	void UpdateMaterialFrictionTable();
-	bool initVehicle();
-
-	void cleanupVehicle();
-
-	void stepPhysics(float timestep);
+	
 
 	EngineDriveVehicle* GetVehiclePX() { return &gVehicle; }
 	PxVec3 GetPosition() { return rigidDynamic->getGlobalPose().p; }
 	PxQuat GetRotation() { return rigidDynamic->getGlobalPose().q; }
 	float GetAngle() { return atan2(rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z); }
-
-	bool GetPressKeyAccel() { return pressKeyAccel; }
-	bool GetPressKeyBrake() { return pressKeyBrake; }
-	bool GetPressKeyLeft() { return pressKeyLeft; }
-	bool GetPressKeyRight() { return pressKeyRight; }
+	PxReal GetDefaultMaterialFriction() { return gPhysXDefaultMaterialFriction; }
 
 	void SetPressKeyAccel(bool value) { pressKeyAccel = value; }
 	void SetPressKeyBrake(bool value) { pressKeyBrake = value; }
 	void SetPressKeyLeft(bool value) { pressKeyLeft = value; }
 	void SetPressKeyRight(bool value) { pressKeyRight = value; }
 
-	float GetCurrentSpeed();
+	float Vehicle::GetCurrentSpeed() { return speed; }
 
-	bool IsOnIce() {
-		return isOnIce; 
-	}
+	bool IsOnIce() { return isOnIce; }
 
-	void Update();
+	bool const IsTakingBoost() { return isTakingBoost; }
+	void SetIsTakingBoost(const bool _bool) { isTakingBoost = _bool; }
+
+	bool const IsTakingSuperBoost() { return isTakingSuperBoost; }
+	void SetIsTakingSuperBoost(const bool _bool) { isTakingSuperBoost = _bool; }
+
+	bool const IsInTunnel() { return isInTunnel; }
+	void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
 
 private:
 
@@ -77,10 +78,22 @@ private:
 	//Give the vehicle a name so it can be identified in PVD.
 	const char* gVehicleName = "engineDrive";
 
-	bool pressKeyAccel = false;
-	bool pressKeyBrake = false;
-	bool pressKeyLeft = false;
-	bool pressKeyRight = false;
+	PxVec3 linearVelocity	= PxVec3(0.0f, 0.0f, 0.0f);
+	PxVec3 angularVelocity	= PxVec3(0.0f, 0.0f, 0.0f);
+	PxVec3 forwardVector	= PxVec3(0.0f, 0.0f, 1.0f);
+	float speed				= 0.0f;
+	float forwardSpeed		= 0.0f;
+
+	bool pressKeyAccel	= false;
+	bool pressKeyBrake	= false;
+	bool pressKeyLeft	= false;
+	bool pressKeyRight	= false;
 
 	bool isOnIce = false;
+	bool isTakingBoost = false;
+	bool isTakingSuperBoost = false;
+	bool isInTunnel = false;
+
+	void Boost(int maxSpeed);
+	void HandleInput();
 };
