@@ -297,7 +297,7 @@ void UIManager::UpdateUI() {
 		HideUIObject(pair.first);
 	}
 	int height = MoteurWindows::GetInstance().GetDispositif()->GetHauteur();
-	MoveUIObject("miniMap", height / 5.5f - 8, height / 5.5f + 8);
+	MoveUIObject("miniMap", height / 5.5f - 8* (float)width/originalWidth, height / 5.5f + 8*(float)height/originalHeight);
 	std::stringstream stream;
 	stream << std::fixed << std::setprecision(3) << Chronometer::GetInstance().Elapsed();
 	std::string s = stream.str();
