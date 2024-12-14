@@ -30,10 +30,6 @@ constexpr float SPEED				= 140.25f;								//
 constexpr float SENSIBILITY_X		= 0.0001f;								//	
 constexpr float SENSIBILITY_Y		= 0.0001f;								//
 																			//
-constexpr float X_PHYSX_CAMERA		= 0.25f;								//
-constexpr float Y_PHYSX_CAMERA		= 0.25f;								//
-constexpr float Z_PHYSX_CAMERA		= 0.5f;									//
-																			//
 // =============================== FREE CAM =============================== //
 																			//
 constexpr float INIT_POS_X_FREE		= 0.0f;									//
@@ -93,8 +89,12 @@ constexpr float			RADIUS_PLANET		= 600.0f;						//
 constexpr float			GRAVITY_VALUE		= 110.0f;						//
 constexpr float			SIZE_GRAVITY_CENTER	= 10.0f;						//
 const	  PxTransform	INIT_TRANSFORM_PLANET(PxVec3(0.0f, 0.0f, 0.0f));	//
-//const	  PxTransform	INIT_TRANSFORM_GLACE(PxVec3(0.340436f, -0.613116f, +0.688868f) * RADIUS_PLANET);	//
-//constexpr float			RADIUS_GLACE = 200.0f;//0.167587f* RADIUS_PLANET;   //
+const	  PxTransform	INIT_TRANSFORM_GLACE(								//
+						PxVec3(	0.340436f,									//
+								-0.613116f,									//
+								+0.688868f) * RADIUS_PLANET);				//
+constexpr float			RADIUS_GLACE = 200.0f;//0.167587f* RADIUS_PLANET;   //
+																			//
 // ========================= BIOME FROID OBSTACLES ======================== //
 																			//
 constexpr int			END_TURN_ROCHE = 1;									//

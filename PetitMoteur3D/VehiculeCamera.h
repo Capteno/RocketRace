@@ -11,7 +11,7 @@
 
 using namespace physx;
 
-class VehiculeCamera : public Camera, public PhysXDynamicObject
+class VehiculeCamera : public Camera
 {
 private:
 	PxRigidBody* vehicule;
@@ -28,15 +28,9 @@ public:
 	
 	void Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
 
-	void InitPhysXCamera();
-
 	void Update();
 
-	PxTransform GetTransformCamera();
 	PxTransform GetTransformCameraBrusque();
-
-	bool IsContact() { return isContact; }
-	PxVec3 GetUpdatedPosition() { return updatedPosition; }
 
 	void SetIsContact(bool value) { isContact = value; }
 	void SetUpdatedPosition(PxVec3 value) { updatedPosition = value; }

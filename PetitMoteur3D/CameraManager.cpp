@@ -5,6 +5,8 @@
 #include "TypeLight.h"
 #include "GameObject/TypeObject.h"
 
+#include "util.h"
+
 void CameraManager::HandleChangementCamera() {
 	if (MoteurWindows::GetInstance().GetGameState() != GAME) return;
 	PxRigidActor* pCameraToRemove = GetCameraToRemove();
@@ -16,8 +18,6 @@ void CameraManager::HandleChangementCamera() {
 
 		if(pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-
-		PhysXManager::GetInstance().GetScene()->addActor(*pLevelCamera->GetRigidDynamic());
 	}
 	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
 		currentTypeCamera = FREE;
@@ -34,7 +34,6 @@ void CameraManager::HandleChangementCamera() {
 
 			if (pCameraToRemove != nullptr)
 				PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-			PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
 		}
 		else { // Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
@@ -45,15 +44,11 @@ void CameraManager::HandleChangementCamera() {
 					currentTypeCamera = THIRD_PERSON;
 					pCurrentCamera = pThirdPersonCamera;
 					pCurrentVehiculeCamera = pThirdPersonCamera;
-
-					PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
 				}
 				else {
 					currentTypeCamera = FIRST_PERSON;
 					pCurrentCamera = pFirstPersonCamera;
 					pCurrentVehiculeCamera = pFirstPersonCamera;
-
-					PhysXManager::GetInstance().GetScene()->addActor(*pFirstPersonCamera->GetRigidDynamic());
 				}
 				isVKeyPreviouslyPressed = true;
 			}
@@ -72,7 +67,6 @@ void CameraManager::HandleChangementCamera() {
 
 		if (pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-		PhysXManager::GetInstance().GetScene()->addActor(*pBackCamera->GetRigidDynamic());
 	}
 
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_B) && currentTypeCamera == BACK) {
@@ -82,7 +76,6 @@ void CameraManager::HandleChangementCamera() {
 
 		if (pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-		PhysXManager::GetInstance().GetScene()->addActor(*static_cast<VehiculeCamera*>(pCurrentCamera)->GetRigidDynamic());
 	}
 }
 
@@ -91,7 +84,7 @@ void CameraManager::HandleContactsCamera() {
 		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
 		VehiculeCamera* vehicleCamera = dynamic_cast<VehiculeCamera*>(camera);
 
-		PxVec3 origin = vehicleCamera->GetRigidDynamic()->getGlobalPose().p;
+		PxVec3 origin = GetTransformCamera(VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic(), currentTypeCamera).p;
 		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
 		// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //
@@ -105,7 +98,6 @@ void CameraManager::HandleContactsCamera() {
 		}
 
 		const PxVec3 unitDir = (dest - origin).getNormalized();
-		origin += unitDir * (Z_PHYSX_CAMERA + 0.1f);			// Repositionnement du point de départ pour éviter le contact avec la caméra
 		const PxReal maxDistance = (dest - origin).magnitude();
 		PxRaycastBuffer hit;
 
@@ -115,7 +107,7 @@ void CameraManager::HandleContactsCamera() {
 		if (status) {	// Contact détecté
 			const PxVec3 hitPosition = hit.block.position;
 			const PxVec3 hitNormal = hit.block.normal;
-			const PxVec3 newPositionCamera = hitPosition + hitNormal.getNormalized() * 0.1f;
+			const PxVec3 newPositionCamera = hitPosition + hitNormal.getNormalized() * 0.5f;
 
 			// === On vérifie que le hit n'est pas avec un objet que l'on ne veut pas gérer === //
 			const PxRigidActor* actor = hit.block.shape->getActor(); 
@@ -353,13 +345,10 @@ void CameraManager::ResetToThirdPersonCamera() {
 		pCurrentCamera = pThirdPersonCamera;
 		if (pCameraToRemove != nullptr)
 			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
-		PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
 	}
 	else { // Passage de 3ème à 1ère OU 1ère à 3ème
-
 		currentTypeCamera = THIRD_PERSON;
 		pCurrentCamera = pThirdPersonCamera;
-		PhysXManager::GetInstance().GetScene()->addActor(*pThirdPersonCamera->GetRigidDynamic());
 	}
 }
 
