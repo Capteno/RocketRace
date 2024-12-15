@@ -125,6 +125,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
     //for (PxU32 i = 0; i < count; ++i) {
         //const PxTriggerPair& current = pairs[i];
         const PxTriggerPair& current = *pairs++;
+
         if (current.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) {
 
             PxShape* triggerShape = current.triggerShape;
@@ -206,9 +207,10 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
                 return;
             }
 
-            if (isVehicle_IceZoneIn && !GetIceZoneTrigger()) {
+            if (isVehicle_IceZoneIn && !GetIceZoneTrigger() && !wasTouchingIceZone) {
                 SetIceZoneTrigger(true);
                 VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(true);
+                wasTouchingIceZone = true;
                 return;
             }
             
@@ -221,28 +223,30 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
                 VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
             }*/
         }
-        else if (current.status & PxPairFlag::eNOTIFY_TOUCH_LOST) {
-            PxShape* triggerShape = current.triggerShape;
-            PxShape* otherShape = current.otherShape;
+        //else if (current.status & PxPairFlag::eNOTIFY_TOUCH_LOST) {
+        //    PxShape* triggerShape = current.triggerShape;
+        //    PxShape* otherShape = current.otherShape;
 
-            const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
-            const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
+        //    const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
+        //    const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
-            //bool isVehicle_IceZoneOut  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceOut) ||
-            //                                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceOut);
-            //
-            //if (isVehicle_IceZoneOut && VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
-            //    VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
-            //}
-            bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceIn) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceIn);
+        //    //bool isVehicle_IceZoneOut  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceOut) ||
+        //    //                                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceOut);
+        //    //
+        //    //if (isVehicle_IceZoneOut && VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
+        //    //    VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
+        //    //}
+        //    bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceIn) ||
+        //        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceIn);
 
-            if (isVehicle_IceZoneIn  && GetIceZoneTrigger()) { //&& VehicleManager::GetInstance().GetVehicle()->IsOnIce()
-                SetIceZoneTrigger(false);
-                VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
-                return;
-            }
-        }
+        //    if (isVehicle_IceZoneIn && GetIceZoneTrigger() && wasTouchingIceZone) { //&& VehicleManager::GetInstance().GetVehicle()->IsOnIce()
+        //        SetIceZoneTrigger(false);
+
+        //        VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
+        //        wasTouchingIceZone = false;
+        //    }
+        //}
+
     //}
 
 }
