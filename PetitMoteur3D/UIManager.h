@@ -51,6 +51,7 @@ private:
     std::unique_ptr<AfficheurSprite> bar;
     bool firstCallEndscreen = true;
     std::unordered_map<DirectXMeshObject*, std::pair<int, int>>  obstaclesMiniMap;      // Obstacles
+    bool isDisplayed = true;
 
 public:
     static UIManager& GetInstance() {
@@ -76,6 +77,9 @@ public:
         width = w;
         height = h;
     }
+    void HideAllUI() { isDisplayed = false; }
+    void ShowAllUI() { isDisplayed = true; }
+
     void UpdateUIText(std::string id, std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
     void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }

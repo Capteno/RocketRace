@@ -12,7 +12,6 @@
 
 void SpaceManager::Init() {
 	InitSkybox();
-	InitBox();
 	InitStorm();
 
 	PlanetManager::GetInstance().InitAllObjects();
@@ -27,15 +26,6 @@ void SpaceManager::InitSkybox() {
 
 	// Création de l'objet DirectXMeshObject
 	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
-}
-
-void SpaceManager::InitBox() {
-	// Création du mesh
-	auto pBox = std::make_unique<Box>(5.0f, 5.0f, 5.0f);
-	pBox.get()->UpdateMatTranslation(XMMatrixTranslation(0, 580, 200));
-
-	// Création de l'objet DirectXMeshObject
-	pObjectBox = new DirectXMeshObject(std::move(pBox));
 }
 
 void SpaceManager::InitStorm() {
@@ -131,7 +121,6 @@ void SpaceManager::Draw() {
 	//pStorm->GetMesh()->Draw();
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
 	PlanetManager::GetInstance().Draw();
-	pObjectBox->GetMesh()->Draw(); // A SUPPRIMER
 	pObjectSkybox->GetMesh()->Draw();
 }
 
@@ -140,7 +129,6 @@ void SpaceManager::DrawTransparent() {
 }
 
 void SpaceManager::DrawShadowMap(STypeLight::Enum typeLight) {
-	pObjectBox->GetMesh()->DrawShadowMap(typeLight);
 	VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap(typeLight);
 	PlanetManager::GetInstance().DrawShadowMap(typeLight);
 }
@@ -185,9 +173,5 @@ void SpaceManager::Cleanup() {
 	if (pStorm) {
 		delete pStorm;
 		pStorm = nullptr;
-	}
-	if (pObjectBox) {
-		delete pObjectBox;
-		pObjectBox = nullptr;
 	}
 }

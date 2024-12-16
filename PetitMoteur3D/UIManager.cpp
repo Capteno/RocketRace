@@ -106,15 +106,12 @@ void UIManager::Init() {
 	//======================================================================= UI ==========================================================================
 	// Création d’un objet sprite
 	// Création de l’afficheur de sprites et ajout des sprites
+	// Initialisation de l'afficheur de texte
 	std::unique_ptr<AfficheurSprite> pAfficheurSprite = std::make_unique<AfficheurSprite>();
-	// Creation de la barre
-	std::unique_ptr<AfficheurSprite> pAfficheurSprite2 = std::make_unique<AfficheurSprite>("Bar");
-	bar = std::move(pAfficheurSprite2);
-	/*pAfficheurSprite->AjouterSprite("Textures/Transparent.dds", 200, 400);
-	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 500, 500, 100, 100);
-	pAfficheurSprite->AjouterSprite("Textures/uneTexture.dds", 800, 200, 100, 100);*/
 	AfficheurTexte::Init();
 	SetMesh(std::move(pAfficheurSprite));
+
+	// Récupération de la police
 	Gdiplus::FontFamily* pFontFamily;
 	int found;
 	Gdiplus::PrivateFontCollection privateFontCollection;
@@ -134,36 +131,45 @@ void UIManager::Init() {
 		AddFont("verybig", std::move(pPolice3));
 	}
 	free(pFontFamily);
-	/*const Gdiplus::FontFamily oFamily(L"Bauhaus 93", nullptr);
-	const Gdiplus::FontFamily oFamily2(L"Bauhaus 93", nullptr);*/
-	
+
+	// Initialisation de la taille de la fenêtre
 	const float width = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetLargeur());
 	const float height = static_cast<float>(MoteurWindows::GetInstance().GetDispositif()->GetHauteur());
 	originalHeight = height;
 	originalWidth = width;
 	UpdateSize(width, height);
-	/*mesh->AjouterPanneau("Textures/UneTexture.dds",
-		XMFLOAT3(20.0f,	RADIUS_PLANET + 1, 0.0f), 100, 100);*/
 
-	/*AddUIText("miniMap", XMINT2(0, height / 3), XMINT2(width / 3, height / 3),
-		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_void);
-	UpdateUIText("miniMap", std::wstring(L"."));*/
-	AddUIImage("miniMap", XMINT2(height / 5.5-8, height / 5.5+8), XMINT2(16, 16), "Textures/upArrow.dds", f_void);
-	AddUIBar("bar", XMINT2(width/2-150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void);
+	// Creation de la barre
+	std::unique_ptr<AfficheurSprite> pAfficheurSprite2 = std::make_unique<AfficheurSprite>("Bar");
+	bar = std::move(pAfficheurSprite2);
+	AddUIBar("bar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void); 
 	AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), "Textures/skull.dds", f_void);
 	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), "Textures/car.dds", f_void);
+
+	// Flèche sur la minimap
+	AddUIImage("miniMap", XMINT2(height / 5.5-8, height / 5.5+8), XMINT2(16, 16), "Textures/upArrow.dds", f_void);
+
+	// Informations
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
+
+	// Compteur de vitesse - Dysfonctionnel
 	AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/speed.dds", f_void);
 	AddUIImage("speedArrow", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/speedArrow.dds", f_void);
-	//AddUIImage("speedArrow", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/uneTexture.dds", f_void);
+
+	// **** PAUSE ****
+	// Bouton pause
 	AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
 	UpdateUIText("pauseButton", std::wstring(L"||"));
+
+	// Fond semi transparent
 	AddUIText("backgroundPause", XMINT2(0, height), XMINT2(width, height),
 		XMINT4(0, 255, 255, 255), XMINT4(64, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+
+	// Menu pause
 	AddUIText("pauseMenu", XMINT2(width / 2 - 75, height / 2-100), XMINT2(150, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("pauseMenu", std::wstring(L"Pause"));
@@ -179,6 +185,8 @@ void UIManager::Init() {
 	AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 170), XMINT2(150, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
+
+	// Réglages son
 	AddUIImage("soundBG", XMINT2(20, height / 2 + 100), XMINT2(50, 200), "Textures/soundBG.dds", f_void);
 	AddUIText("soundPlus", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
@@ -193,11 +201,14 @@ void UIManager::Init() {
 	AddUIText("soundMinusDisabled", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
 		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
-	//AddUIImage("patrice", XMINT2(width - 40, 40), XMINT2(40, 40), "Textures/uneTexture.dds", f_pause);
+
+	//Ecran titre
 	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
 	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 125), XMINT2(150, 100),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
+
+	//Ecran de fin
 	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
 	AddUIText("victoryscreenButton", XMINT2(width / 2 - 100, height / 2 + 175), XMINT2(200, 150),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
@@ -209,6 +220,8 @@ void UIManager::Init() {
 	AddUIText("victoryscreenNewBestScore", XMINT2(0, height), XMINT2(width, 100),
 		XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
+
+
 	UpdateUI();
 
 
@@ -225,6 +238,7 @@ void UIManager::Init() {
 	ChargeurOBJ chargeurRoche1;
 	ChargeurOBJ chargeurRoche2;
 
+	//Importation des montagnes, de la planète et des objets temporaires
 	chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
 	chargeurMontagne111.Chargement(ParametresChargement{ "ChaineMontagnes1-1-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 	chargeurMontagne112.Chargement(ParametresChargement{ "ChaineMontagnes1-1-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
@@ -237,6 +251,7 @@ void UIManager::Init() {
 	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 
+	// Mise à jour de la scale des objets de la minimap
 	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
 	pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f)/ 6.5f));
 	std::unique_ptr<MiniMapMesh> pMontagne111 = std::make_unique<MiniMapMesh>(chargeurMontagne111);
@@ -259,6 +274,8 @@ void UIManager::Init() {
 	pRoche1->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
 	std::unique_ptr<MiniMapMesh> pRoche2 = std::make_unique<MiniMapMesh>(chargeurRoche2);
 	pRoche2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+
+	// Ajout des tours ou l'objet est présent
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne111))] = std::pair<int, int>(0, INT_MAX);
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne112))] = std::pair<int, int>(0, INT_MAX);
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne121))] = std::pair<int, int>(0, INT_MAX);
@@ -288,29 +305,38 @@ void UIManager::HandleInputs() {
 }
 
 void UIManager::UpdateUI() {
+	//Coordonées du crâne sur la barre
 	float skullX = width / 2 - 150*width/originalWidth + SpaceManager::GetInstance().GetPercent()*300 * width / originalWidth -10 * width / originalWidth;
 	float skullY = 30*height/originalHeight;
 	MoveUIObject("skull", skullX, skullY);
+
+	//Rotation de l'aguille du compteur de vitesse
 	float angle = -VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed()/50* 3*XM_PI/2 - 5*XM_PI/4;
 	RotateUIObject("speedArrow", angle);
 	for (auto& pair : uiObjects) {
 		HideUIObject(pair.first);
 	}
+
+	//Coordonées de la flèche sur la minimap
 	int height = MoteurWindows::GetInstance().GetDispositif()->GetHauteur();
 	MoveUIObject("miniMap", height / 5.5f - 8* (float)width/originalWidth, height / 5.5f + 8*(float)height/originalHeight);
+
+	//Récupération du timer et du meilleur score
 	std::stringstream stream;
 	stream << std::fixed << std::setprecision(3) << Chronometer::GetInstance().Elapsed();
 	std::string s = stream.str();
 	std::stringstream stream2;
 	stream2 << std::fixed << std::setprecision(3) << MoteurWindows::GetInstance().GetBestScore();
 	std::string s0 = stream2.str();
+
+
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
-	case TITLESCREEN:
+	case TITLESCREEN: //Affichage de l'écran titre
 		ShowUIObject("titlescreen");
 		ShowUIObject("titlescreenButton");
 		break;
-	case GAME:
+	case GAME: //Affichage de l'UI en jeu
 
 		firstCallEndscreen = true;
 
@@ -328,7 +354,7 @@ void UIManager::UpdateUI() {
 		UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
 		//UpdateMiniMap();
 		break;
-	case PAUSE:
+	case PAUSE: //Affichage de l'UI de pause et de l'UI en jeu
 
 		firstCallEndscreen = true;
 
@@ -360,7 +386,7 @@ void UIManager::UpdateUI() {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
 		break;
-	case ENDSCREEN:
+	case ENDSCREEN: //Affichage de l'écran de fin
 
 		ShowUIObject("victoryscreen");
 		ShowUIObject("victoryscreenButton");
@@ -427,6 +453,7 @@ void UIManager::UpdateMiniMap() {
 	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 	//MoteurWindows::GetInstance().GetDispositif()->ActiverDepthBuffer();
+	if (!isDisplayed) return;
 	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
 	for (auto& obstacle : obstaclesMiniMap) {
 		auto gameObjet = obstacle.first;
@@ -439,6 +466,7 @@ void UIManager::UpdateMiniMap() {
 }
 
 void UIManager::Render(){
+	if (!isDisplayed) return;
 	if (MoteurWindows::GetInstance().GetGameState() == PAUSE || MoteurWindows::GetInstance().GetGameState() == GAME)
 		bar->Draw();
 	mesh->Draw();

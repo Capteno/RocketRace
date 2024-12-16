@@ -123,133 +123,86 @@ void HandleContact::onContactModifyPolarBear(const PxShape* shape0, const PxShap
 // ==================================================================================================================================================== //
 
 void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
-    //for (PxU32 i = 0; i < count; ++i) {
-        //const PxTriggerPair& current = pairs[i];
-        const PxTriggerPair& current = *pairs++;
+    const PxTriggerPair& current = *pairs++;
 
-        if (current.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) {
+    if (current.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) {
 
-            PxShape* triggerShape = current.triggerShape;
-            PxShape* otherShape = current.otherShape;
+        PxShape* triggerShape = current.triggerShape;
+        PxShape* otherShape = current.otherShape;
 
-            const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
-            const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
+        const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
+        const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
-            bool isVehicle_TriggChgBio = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
+        bool isVehicle_TriggChgBio = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
-            bool isVehicle_EntryTunnel = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerEntryTunnel) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerEntryTunnel);
+        bool isVehicle_EntryTunnel = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerEntryTunnel) ||
+            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerEntryTunnel);
 
-            bool isVehicle_ExitTunnel = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerExitTunnel) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerExitTunnel);
+        bool isVehicle_ExitTunnel = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerExitTunnel) ||
+            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerExitTunnel);
 
-            bool isVehicule_Boost = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
+        bool isVehicule_Boost = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
+            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
-            bool isVehicule_MysterieBox = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerMysterieBox);
+        bool isVehicule_MysterieBox = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
+            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerMysterieBox);
 
-            bool isVehicle_Storm = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
+        bool isVehicle_Storm = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
+            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
 
-            bool isVache_TriggGoalVache = (filterData0.word0 == STypeObject::eVache && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
-                (filterData1.word0 == STypeObject::eVache && filterData0.word0 == STypeObject::eTriggerGoalVache);
-
-            bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceIn) ||
-                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceIn);
+        bool isVache_TriggGoalVache = (filterData0.word0 == STypeObject::eVache && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
+            (filterData1.word0 == STypeObject::eVache && filterData0.word0 == STypeObject::eTriggerGoalVache);
 
 
-            if (isVehicle_TriggChgBio) {
-                PlanetManager::GetInstance().SetIsChangingBiome(true);
-                return;
-            }
-
-            if (isVehicule_Boost) {
-                VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
-                PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
-                return;
-            }
-
-            if (isVehicule_MysterieBox) {
-                onTriggerMysterieBox(triggerShape);
-                return;
-            }
-
-            if (isVehicle_Storm && stormContact) {
-                MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
-                Chronometer::GetInstance().Pause();
-                MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
-                return;
-            }
-
-            if (isVehicle_EntryTunnel) {
-                if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
-                    AudioManager::GetInstance().OnVehicleEntryTunnel();
-                    VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(true);
-                }
-                else {
-                    AudioManager::GetInstance().OnVehicleExitTunnel();
-                    VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
-                }
-                return;
-            }
-
-            if (isVehicle_ExitTunnel) {
-                if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
-                    AudioManager::GetInstance().OnVehicleExitTunnel();
-                    VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
-                }
-                return;
-            }
-
-            if (isVache_TriggGoalVache) {
-                AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
-                return;
-            }
-
-            if (isVehicle_IceZoneIn && !GetIceZoneTrigger() && !wasTouchingIceZone) {
-                SetIceZoneTrigger(true);
-                VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(true);
-                wasTouchingIceZone = true;
-                return;
-            }
-            
-            //else if (!isVehicle_IceZoneIn && VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
-            //    VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
-            //}
-
-            /*else if (isVehicle_IceZone && GetIceZoneContact()) {
-                SetIceZoneContact(false);
-                VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
-            }*/
+        if (isVehicle_TriggChgBio) {
+            PlanetManager::GetInstance().SetIsChangingBiome(true);
+            return;
         }
-        //else if (current.status & PxPairFlag::eNOTIFY_TOUCH_LOST) {
-        //    PxShape* triggerShape = current.triggerShape;
-        //    PxShape* otherShape = current.otherShape;
 
-        //    const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
-        //    const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
+        if (isVehicule_Boost) {
+            VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
+            return;
+        }
 
-        //    //bool isVehicle_IceZoneOut  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceOut) ||
-        //    //                                (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceOut);
-        //    //
-        //    //if (isVehicle_IceZoneOut && VehicleManager::GetInstance().GetVehicle()->IsOnIce()) {
-        //    //    VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable();
-        //    //}
-        //    bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceIn) ||
-        //        (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceIn);
+        if (isVehicule_MysterieBox) {
+            onTriggerMysterieBox(triggerShape);
+            return;
+        }
 
-        //    if (isVehicle_IceZoneIn && GetIceZoneTrigger() && wasTouchingIceZone) { //&& VehicleManager::GetInstance().GetVehicle()->IsOnIce()
-        //        SetIceZoneTrigger(false);
+        if (isVehicle_Storm && stormContact) {
+            MoteurWindows::GetInstance().SetGameState(ENDSCREEN);
+            Chronometer::GetInstance().Pause();
+            MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
+            return;
+        }
 
-        //        VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
-        //        wasTouchingIceZone = false;
-        //    }
-        //}
+        if (isVehicle_EntryTunnel) {
+            if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
+                AudioManager::GetInstance().OnVehicleEntryTunnel();
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(true);
+            }
+            else {
+                AudioManager::GetInstance().OnVehicleExitTunnel();
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
+            }
+            return;
+        }
 
-    //}
+        if (isVehicle_ExitTunnel) {
+            if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
+                AudioManager::GetInstance().OnVehicleExitTunnel();
+                VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
+            }
+            return;
+        }
 
+        if (isVache_TriggGoalVache) {
+            AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
+            return;
+        }
+    }
 }
 
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
@@ -291,7 +244,7 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
 void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxContactPair* pairs, PxU32 nbPairs) {
     const PxVec3 vehiclePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
-    for (PxU32 indicePair = 0; indicePair < nbPairs; ++indicePair) {
+    for (PxU32 indicePair = 0; indicePair < 1; ++indicePair) {
 
         const PxShape* shape0 = pairs[indicePair].shapes[0];
         const PxShape* shape1 = pairs[indicePair].shapes[1];
@@ -313,7 +266,38 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         bool isVehicle_PolarBear = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePolarBear) ||
                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePolarBear);
 
+        bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceIn) ||
+                                   (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceIn);
+        bool isVehicle_IceZoneOut = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceOut) ||
+                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceOut);
+
         if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indicePair); }
+
+        if (isVehicle_IceZoneIn) {
+            const PxContactPair& cp = pairs[indicePair];
+
+            if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
+                PxContactPairPoint contactPoints[16];
+                const PxU32 contactCount = cp.extractContacts(contactPoints, 5);
+                if (!GetIceZoneTrigger()) {
+                    SetIceZoneTrigger(true);
+                    VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(true);
+                }
+            }
+        }
+
+        if (isVehicle_IceZoneOut) {
+            const PxContactPair& cp = pairs[indicePair];
+
+            if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
+                PxContactPairPoint contactPoints[16];
+                const PxU32 contactCount = cp.extractContacts(contactPoints, 5);
+                if (GetIceZoneTrigger()) {
+                    SetIceZoneTrigger(false);
+                    VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
+                }
+            }
+        }
     }
 }
 
@@ -324,25 +308,4 @@ void HandleContact::onContactDeadZone(const PxContactPair* pairs, PxU32 indicePa
         Chronometer::GetInstance().Pause();
         MoteurWindows::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
     }
-}
-
-void HandleContact::onTriggerIceZone(const PxTriggerPair* pairs, PxU32 indicePair) {
-    const PxTriggerPair& pair = pairs[indicePair];
-
-    //if () {}
-    //if (pair.status == PxPairFlag::eNOTIFY_TOUCH_FOUND) {
-    //    // C'est le premier contact du trigger, vous pouvez modifier les propriétés des matériaux
-    //    VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(true);
-    //}
-    //else if (pair.status == PxPairFlag::eNOTIFY_TOUCH_LOST) {
-    //    // Perte du contact du trigger, vous pouvez revenir aux paramètres par défaut
-    //    VehicleManager::GetInstance().GetVehicle()->SetMaterialFrictionTable(false);
-    //}
-    //else {
-    //    // Ignorer tous les autres contacts (ceux qui ne sont ni le premier ni le dernier)
-    //    // Cela empêche PhysX d'appliquer des forces physiques sur ces contacts
-    //    //PxContactPair& mutablePair = const_cast<PxContactPair&>(pair); // Faire une copie modifiable
-    //    //mutablePair.setFlags(PxPairFlag::eIGNORE_PAIR);  // Ignorer cette paire de contacts
-    //}
-
 }
