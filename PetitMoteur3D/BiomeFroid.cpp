@@ -87,8 +87,11 @@ void BiomeFroid::InitDeathZones() {
 void BiomeFroid::InitIcyTerrain() {
 	//ChargeurOBJ chargeurGlace;
 	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
-	PxRigidStatic* pLac1RigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIceIn);
-	invTriggers.push_back(new PhysXStaticObject(std::move(pLac1RigidStatic)));
+	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceIn);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
+
+	PxRigidStatic* pLacBordureRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceOut);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pLacBordureRigidStatic)));
 
 	//PxRigidStatic* pLac2RigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2Inverse.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIceOut);
 	//invTriggers.push_back(new PhysXStaticObject(std::move(pLac2RigidStatic)));
