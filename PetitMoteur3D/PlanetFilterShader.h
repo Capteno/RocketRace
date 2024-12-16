@@ -57,7 +57,8 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 
 
 	if (isVehicle_IceZoneIn) {
-		pairFlags = PxPairFlag::eTRIGGER_DEFAULT | PxPairFlag::eNOTIFY_TOUCH_FOUND;
+		pairFlags = PxPairFlag::eTRIGGER_DEFAULT;
+		pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_LOST;
 		return PxFilterFlag::eDEFAULT;
 	}
 
@@ -77,7 +78,7 @@ PxFilterFlags PlanetFilterShader(PxFilterObjectAttributes attributes0, PxFilterD
 		pairFlags |= PxPairFlag::eMODIFY_CONTACTS;
 	}
 
-	if (isVehicle_DeadZone /* || isVehicle_IceZone*/) {
+	if (isVehicle_DeadZone) {
 		pairFlags |= PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_CONTACT_POINTS;
 	}
 

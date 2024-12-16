@@ -140,6 +140,38 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeColdCastle = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdCastle->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Chateau.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
 
+    // ========== TOUR 1 BIOME FROID ========== //
+    chargeurBiomeColdTour1 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdTour1->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Tour1.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== TOUR 2 BIOME FROID ========== //
+    chargeurBiomeColdTour2 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdTour2->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Tour2.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== TOUR 3 BIOME FROID ========== //
+    chargeurBiomeColdTour3 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdTour3->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Tour3.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== MUR 1 BIOME FROID ========== //
+    chargeurBiomeColdMur1 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdMur1->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Mur1.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== MUR 2 BIOME FROID ========== //
+    chargeurBiomeColdMur2 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdMur2->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Mur2.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== MUR 3 BIOME FROID ========== //
+    chargeurBiomeColdMur3 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdMur3->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Mur3.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== MUR 4 BIOME FROID ========== //
+    chargeurBiomeColdMur4 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdMur4->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Mur4.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
+    // ========== MUR 5 BIOME FROID ========== //
+    chargeurBiomeColdMur5 = std::make_unique<PM3D::ChargeurOBJ>();
+    chargeurBiomeColdMur5->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Mur5.obj", ".\\modeles\\BiomeFroid\\Murs\\" });
+
     // ========== PENGUIN BIOME FROID ========= //
     chargeurBiomeColdPenguin = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdPenguin->Chargement(PM3D::ParametresChargement{ "BiomeFroid_Penguin.obj", ".\\modeles\\BiomeFroid\\Animaux\\" });

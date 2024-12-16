@@ -82,3 +82,32 @@ DirectXMeshObject* CreationWithBlender::CreateBackSetBlender(ChargeurOBJ& charge
 
 	return new DirectXMeshObject(std::move(pMesh));
 }
+
+
+
+
+StaticMeshObject* CreationWithBlender::CreateBiomeCollidersCookedWithQuat(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA) {
+	const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+	const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
+	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
+
+	PxTransform transform(positionOBJ, rotation);
+
+	return CreateBiomeCollidersCookedWithTransform(chargeur, fileName, filePath, transform, typeObject, isInBiomeA);
+}
+
+StaticMeshObject* CreationWithBlender::CreateBiomeCollidersCookedWithTransform(ChargeurOBJ& chargeur, std::string fileName, std::string filePath, PxTransform transform, STypeObject::Enum typeObject, bool isInBiomeA) {
+	PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateStaticWithCooking(transform, fileName, filePath, 0.3f, true, typeObject);
+	//PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+	if (pPhysX) {
+
+		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
+
+		std::unique_ptr<ObjetMesh> pMesh = std::make_unique<ObjetMesh>(chargeur);
+		//pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
+		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+
+		return new StaticMeshObject(std::move(pMesh), pPhysX);
+	}
+	return nullptr;
+}
