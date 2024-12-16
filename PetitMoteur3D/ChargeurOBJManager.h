@@ -68,6 +68,7 @@ private:
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdPetitCone;
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeColdGrandCone;
 
+    std::vector<PM3D::ChargeurOBJ*> chargeursForet;
     std::vector<PM3D::ChargeurOBJ*> chargeursArbres;
 
 public:
@@ -112,6 +113,7 @@ public:
     PM3D::ChargeurOBJ* GetChargeurBiomeColdArbre15() { return chargeurBiomeColdArbre15.get(); }
     PM3D::ChargeurOBJ* GetChargeurBiomeColdArbre16() { return chargeurBiomeColdArbre16.get(); }
 
+    std::vector<PM3D::ChargeurOBJ*> GetChargeursForet() { return chargeursForet; }
     std::vector<PM3D::ChargeurOBJ*> GetChargeursArbres() { return chargeursArbres; }
 
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeColdHouse() { return chargeurBiomeColdHouse.get(); }

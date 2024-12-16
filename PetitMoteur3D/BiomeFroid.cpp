@@ -119,8 +119,9 @@ void BiomeFroid::InitBuildings() {
 }
 
 void BiomeFroid::InitProps() {
+	InitForest();
 	InitTrees();
-	
+
 	//=== Barrieres ===//
 	InitBarrieres("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_RocheBarriere.txt", END_TURN_ROCHE);
 	InitBarrieres("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_AvalancheBarriere.txt", END_TURN_AVALANCHE);
@@ -130,6 +131,26 @@ void BiomeFroid::InitProps() {
 	//=== Grands cônes ===//
 	InitGrandsCones("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_RocheGrandCone.txt", END_TURN_ROCHE);
 	InitGrandsCones("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_AvalancheGrandCone.txt", END_TURN_AVALANCHE);
+
+	ChargeurOBJ chargeurSnowmanSki1;
+	chargeurSnowmanSki1.Chargement(ParametresChargement{ "BiomeFroid_SnowmanSki1.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurSnowmanSki1, "BiomeFroid_SnowmanSki1.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+	
+	ChargeurOBJ chargeurSnowmanSki2;
+	chargeurSnowmanSki2.Chargement(ParametresChargement{ "BiomeFroid_SnowmanSki2.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurSnowmanSki2, "BiomeFroid_SnowmanSki2.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurPilarSki1;
+	chargeurPilarSki1.Chargement(ParametresChargement{ "BiomeFroid_PilarSki1.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPilarSki1, "BiomeFroid_PilarSki1.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject3] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurPilarSki2;
+	chargeurPilarSki2.Chargement(ParametresChargement{ "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPilarSki2, "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeFroid::InitAnimals() {
@@ -205,35 +226,80 @@ void BiomeFroid::InitWaterZones() {
 // =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
 // ==================================================================================================================================================== //
 void BiomeFroid::InitHouses() {
-	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_House.txt");
+	//std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_House.txt");
 
-	if (!file.is_open()) { return; }
+	//if (!file.is_open()) { return; }
 
-	std::string line;
-	while (std::getline(file, line)) {
-		std::istringstream lineStream(line);
-		float rotX, rotY, rotZ;
+	//std::string line;
+	//while (std::getline(file, line)) {
+	//	std::istringstream lineStream(line);
+	//	float rotX, rotY, rotZ;
 
-		if (lineStream >> rotX >> rotY >> rotZ) {
-			int nbRandom = std::rand() % 3;
-			ChargeurOBJ chargeur;
-			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
+	//	if (lineStream >> rotX >> rotY >> rotZ) {
+	//		int nbRandom = std::rand() % 3;
+	//		ChargeurOBJ chargeur;
+	//		chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
 
-			StaticMeshObject* pGameObject =
-				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-					chargeur,
-					PxVec3(5.9f, 4.0f, 6.0f),
-					PxQuat(rotX, rotY, rotZ, 1.0f),
-					0.5f,
-					-0.3f,
-					STypeObject::eHardObject,
-					false,
-					true
-				);
-			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
-		}
-	}
-	file.close();
+	//		StaticMeshObject* pGameObject =
+	//			CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+	//				chargeur,
+	//				PxVec3(5.9f, 4.0f, 6.0f),
+	//				PxQuat(rotX, rotY, rotZ, 1.0f),
+	//				0.5f,
+	//				-0.3f,
+	//				STypeObject::eHardObject,
+	//				false,
+	//				true
+	//			);
+	//		colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+	//	}
+	//}
+	//file.close();
+	ChargeurOBJ chargeurHouse1;
+	chargeurHouse1.Chargement(ParametresChargement{ "BiomeFroid_House1.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurHouse1, "BiomeFroid_House1_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurHouse2;
+	chargeurHouse2.Chargement(ParametresChargement{ "BiomeFroid_House2.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurHouse2, "BiomeFroid_House2_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurHouse3;
+	chargeurHouse3.Chargement(ParametresChargement{ "BiomeFroid_House3.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurHouse3, "BiomeFroid_House3_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject3] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurHouse4;
+	chargeurHouse4.Chargement(ParametresChargement{ "BiomeFroid_House4.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurHouse4, "BiomeFroid_House4_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurHouse5;
+	chargeurHouse5.Chargement(ParametresChargement{ "BiomeFroid_House5.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurHouse5, "BiomeFroid_House5_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject5] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurMoulin;
+	chargeurMoulin.Chargement(ParametresChargement{ "BiomeFroid_Moulin.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurMoulin, "BiomeFroid_Moulin_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject6] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurChurch;
+	chargeurChurch.Chargement(ParametresChargement{ "BiomeFroid_Church.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject7 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurChurch, "BiomeFroid_Church_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject7] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurPuit1;
+	chargeurPuit1.Chargement(ParametresChargement{ "BiomeFroid_Puit1.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject8 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPuit1, "BiomeFroid_Puit1_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject8] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurPuit2;
+	chargeurPuit2.Chargement(ParametresChargement{ "BiomeFroid_Puit2.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
+	StaticMeshObject* pGameObject9 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPuit2, "BiomeFroid_Puit2_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject9] = std::pair<int, int>(1, INT_MAX);
+
 }
 
 void BiomeFroid::InitIgloos() {
@@ -435,7 +501,7 @@ void BiomeFroid::InitTower3() {
 // ==================================================================================================================================================== //
 
 
-void BiomeFroid::InitTrees() {
+void BiomeFroid::InitForest() {
 	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Sapin.txt");
 
 	if (!file.is_open()) {
@@ -448,7 +514,41 @@ void BiomeFroid::InitTrees() {
 		float rotX, rotY, rotZ;
 
 		if (lineStream >> rotX >> rotY >> rotZ) {
-			std::vector<PM3D::ChargeurOBJ*> vecArbres = ChargeurOBJManager::GetInstance().GetChargeursArbres();			
+			std::vector<PM3D::ChargeurOBJ*> vecArbres = ChargeurOBJManager::GetInstance().GetChargeursForet();
+			int nbRandom = std::rand() % vecArbres.size();
+			PM3D::ChargeurOBJ chargeur = *vecArbres[nbRandom];
+
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(1.1f, 4.0f, 1.1f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitTrees() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Rowtree.txt");
+
+	if (!file.is_open()) {
+		return;
+	}
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			std::vector<PM3D::ChargeurOBJ*> vecArbres = ChargeurOBJManager::GetInstance().GetChargeursArbres();
 			int nbRandom = std::rand() % vecArbres.size();
 			PM3D::ChargeurOBJ chargeur = *vecArbres[nbRandom];
 
