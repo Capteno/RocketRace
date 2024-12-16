@@ -21,7 +21,7 @@ constexpr float  COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 // ================================ GLOBAL ================================ //
 																			//
 constexpr float PLAN_RAPPROCHE		= 0.1;									//
-constexpr float PLAN_ELOIGNE		= 600.0;								//
+constexpr float PLAN_ELOIGNE		= 800.0;								//
 constexpr float PLAN_ELOIGNE_FREE	= 2000.0;								//
 constexpr float RATIO_WIDTH			= 5.0f;									//
 constexpr float RATIO_HEIGHT		= 5.0f;									//

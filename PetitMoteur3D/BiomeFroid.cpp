@@ -74,7 +74,7 @@ void BiomeFroid::InitReliefs() {
 void BiomeFroid::InitMoon() {
 	ChargeurOBJ chargeurMoon;
 
-	chargeurMoon.Chargement(ParametresChargement{ "Moon.obj", ".\\modeles\\Global\\" });
+	chargeurMoon.Chargement(ParametresChargement{ "Moon2.obj", ".\\modeles\\Global\\" });
 	std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
 	pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 	backSets.push_back(new DirectXMeshObject(std::move(pDirectXOBJ)));
