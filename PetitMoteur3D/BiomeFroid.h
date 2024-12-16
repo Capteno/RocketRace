@@ -44,6 +44,9 @@ public:
 	void InitProps();
 	void InitForest();
 	void InitTrees();
+	void InitArbresNoel();
+	void InitGifts();
+	void InitSnowman();
 	void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
 	void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);
 	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);

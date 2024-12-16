@@ -121,6 +121,9 @@ void BiomeFroid::InitBuildings() {
 void BiomeFroid::InitProps() {
 	InitForest();
 	InitTrees();
+	InitArbresNoel();
+	InitGifts();
+	InitSnowman();
 
 	//=== Barrieres ===//
 	InitBarrieres("modeles\\BlenderData\\BiomeFroid\\", "BiomeFroid_RocheBarriere.txt", END_TURN_ROCHE);
@@ -226,35 +229,36 @@ void BiomeFroid::InitWaterZones() {
 // =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
 // ==================================================================================================================================================== //
 void BiomeFroid::InitHouses() {
-	//std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_House.txt");
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_House.txt");
 
-	//if (!file.is_open()) { return; }
+	if (!file.is_open()) { return; }
 
-	//std::string line;
-	//while (std::getline(file, line)) {
-	//	std::istringstream lineStream(line);
-	//	float rotX, rotY, rotZ;
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
 
-	//	if (lineStream >> rotX >> rotY >> rotZ) {
-	//		int nbRandom = std::rand() % 3;
-	//		ChargeurOBJ chargeur;
-	//		chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			int nbRandom = std::rand() % 3;
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdHouse();
 
-	//		StaticMeshObject* pGameObject =
-	//			CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-	//				chargeur,
-	//				PxVec3(5.9f, 4.0f, 6.0f),
-	//				PxQuat(rotX, rotY, rotZ, 1.0f),
-	//				0.5f,
-	//				-0.3f,
-	//				STypeObject::eHardObject,
-	//				false,
-	//				true
-	//			);
-	//		colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
-	//	}
-	//}
-	//file.close();
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(5.9f, 4.0f, 6.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+		}
+	}
+	file.close();
+
 	ChargeurOBJ chargeurHouse1;
 	chargeurHouse1.Chargement(ParametresChargement{ "BiomeFroid_House1.obj", ".\\modeles\\BiomeFroid\\Maison\\" });
 	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurHouse1, "BiomeFroid_House1_Collider.obj", ".\\modeles\\BiomeFroid\\Maison\\", 0.3f, STypeObject::eHardObject, true, false);
@@ -556,6 +560,99 @@ void BiomeFroid::InitTrees() {
 				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
 					chargeur,
 					PxVec3(1.1f, 4.0f, 1.1f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitArbresNoel() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_ArbreNoel.txt");
+
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurBiomeColdArbreNoel();
+
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(4.0f, 4.0f, 4.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitGifts() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Gift.txt");
+
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdGift();
+
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(1.0f, 1.0f, 1.0f),
+					PxQuat(rotX, rotY, rotZ, 1.0f),
+					0.5f,
+					-0.3f,
+					STypeObject::eHardObject,
+					false,
+					true
+				);
+			colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+		}
+	}
+	file.close();
+}
+
+void BiomeFroid::InitSnowman() {
+	std::ifstream file("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Snowman.txt");
+
+	if (!file.is_open()) { return; }
+
+	std::string line;
+	while (std::getline(file, line)) {
+		std::istringstream lineStream(line);
+		float rotX, rotY, rotZ;
+
+		if (lineStream >> rotX >> rotY >> rotZ) {
+			ChargeurOBJ chargeur;
+			chargeur = *ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdSnowman();
+
+			StaticMeshObject* pGameObject =
+				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					chargeur,
+					PxVec3(1.2f, 1.2f, 1.2f),
 					PxQuat(rotX, rotY, rotZ, 1.0f),
 					0.5f,
 					-0.3f,
