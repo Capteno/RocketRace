@@ -197,9 +197,9 @@ const	  PxTransform	TRANSFORM_TRIGGER_BA(								//
 								Z_POS_TRIGGER_BA),							//
 								ROT_TRIGGER);								//
 																			//
-constexpr float			X_POS_TRIGGER_GOAL_VACHE = 0.0f;					//
+constexpr float			X_POS_TRIGGER_GOAL_VACHE = -5.0f;					//
 constexpr float			Y_POS_TRIGGER_GOAL_VACHE = 200.0f;					//
-constexpr float			Z_POS_TRIGGER_GOAL_VACHE = -565.0f;					//
+constexpr float			Z_POS_TRIGGER_GOAL_VACHE = -600.0f;					//
 																			//
 const	  PxTransform	TRANSFORM_TRIGGER_GOAL_VACHE(						//
 						PxVec3(	X_POS_TRIGGER_GOAL_VACHE,					//

@@ -277,10 +277,12 @@ private:
 			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
 
 			EndRenderShadowMaps();
+		}
 
-			// ===== Scene & Post FX =====
-			PostFXManager::GetInstance().BeginRenderPostFX();
+		// ===== Scene & Post FX =====
+		PostFXManager::GetInstance().BeginRenderPostFX();
 
+		if (gameState == GAME || gameState == PAUSE) {
 			SpaceManager::GetInstance().Draw(); // On dessine la scène
 
 			BeginRenderTransparent();
@@ -289,14 +291,17 @@ private:
 			EndRenderTransparent();
 
 			PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
+		}
 
-			PostFXManager::GetInstance().EndRenderPostFX();
+		PostFXManager::GetInstance().EndRenderPostFX();
 
+		if (gameState == GAME || gameState == PAUSE) {
 			// ===== UI =====
 			BeginRenderMiniMap();
 			UIManager::GetInstance().UpdateMiniMap();
 			EndRenderMiniMap();
 		}
+		
 		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
 		EndRenderSceneSpecific();
