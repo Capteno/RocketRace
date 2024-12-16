@@ -42,6 +42,7 @@ public:
 	void InitTower3();
 
 	void InitProps();
+	void InitForest();
 	void InitTrees();
 	void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
 	void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);

@@ -196,23 +196,28 @@ void ChargeurOBJManager::InitChargeurs() {
     chargeurBiomeColdGrandCone = std::make_unique<PM3D::ChargeurOBJ>();
     chargeurBiomeColdGrandCone->Chargement(PM3D::ParametresChargement{ "BiomeFroid_GrandCone.obj", ".\\modeles\\BiomeFroid\\Travaux\\" });
 
-    chargeursArbres.push_back(GetChargeurBiomeColdSapin());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbreSansFeuilles());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbreSpruce());
+    chargeursForet.push_back(GetChargeurBiomeColdSapin());
+    chargeursForet.push_back(GetChargeurBiomeColdArbreSansFeuilles());
+    chargeursForet.push_back(GetChargeurBiomeColdArbreSpruce());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre1());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre2());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre3());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre4());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre5());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre6());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre7());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre8());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre9());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre10());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre11());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre12());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre13());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre14());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre15());
+    chargeursForet.push_back(GetChargeurBiomeColdArbre16());
+
     chargeursArbres.push_back(GetChargeurBiomeColdArbre1());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre2());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre3());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre4());
     chargeursArbres.push_back(GetChargeurBiomeColdArbre5());
     chargeursArbres.push_back(GetChargeurBiomeColdArbre6());
     chargeursArbres.push_back(GetChargeurBiomeColdArbre7());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre8());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre9());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre10());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre11());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre12());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre13());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre14());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre15());
-    chargeursArbres.push_back(GetChargeurBiomeColdArbre16());
 }
