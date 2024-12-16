@@ -185,8 +185,8 @@ void Vehicle::stepPhysics(float timestep)
 	gVehicle.step(timestep, gVehicleSimulationContext);
 
 	//Forward integrate the phsyx scene by a single timestep.
-	//gScene->simulate(timestep);
-	//gScene->fetchResults(true);
+	gScene->simulate(timestep);
+	gScene->fetchResults(true);
 }
 
 
