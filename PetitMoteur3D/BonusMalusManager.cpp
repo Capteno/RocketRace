@@ -23,6 +23,8 @@ void BonusMalusManager::resize()
 		previousPosY = rc.top;
 		previousWidth = rc.right - rc.left;
 		previousHeight = rc.bottom - rc.top;
+
+		UIManager::GetInstance().HideAllUI();
 	}
 	timeResize = BONUS_MALUS_DURATION;
 	MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
@@ -64,6 +66,7 @@ void BonusMalusManager::update()
 			else {
 				MoteurWindows::GetInstance().SetResize(previousPosX, previousPosY, previousWidth, previousHeight);
 			}
+			UIManager::GetInstance().ShowAllUI();
 		}
 		else if (timeResize % RESIZE_INTERVAL == 0)
 		{
