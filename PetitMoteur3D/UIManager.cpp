@@ -427,6 +427,7 @@ void UIManager::UpdateMiniMap() {
 	matViewProj = CameraManager::GetInstance().GetLevelCamera()->GetMatViewProj();
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 	//MoteurWindows::GetInstance().GetDispositif()->ActiverDepthBuffer();
+	if (!isDisplayed) return;
 	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
 	for (auto& obstacle : obstaclesMiniMap) {
 		auto gameObjet = obstacle.first;
@@ -439,6 +440,7 @@ void UIManager::UpdateMiniMap() {
 }
 
 void UIManager::Render(){
+	if (!isDisplayed) return;
 	if (MoteurWindows::GetInstance().GetGameState() == PAUSE || MoteurWindows::GetInstance().GetGameState() == GAME)
 		bar->Draw();
 	mesh->Draw();
