@@ -6,6 +6,7 @@
 #include "InputManager.h"
 #include "VehicleManager.h"
 #include "PostFXManager.h"
+#include "BonusMalusManager.h"
 
 #include "Vache.h"
 #include "Penguin.h"
@@ -250,7 +251,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
+    if (nbRandom > 100/*PROBA_BOOST*/) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
     else {
         AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 
@@ -259,13 +260,13 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
         // -- Else if pour le moment peut changer -- //
 
         if (nbRandomMalus < 20) {
-            PostFXManager::GetInstance().SetPixelisation(!PostFXManager::GetInstance().GetPixelisation());
+			BonusMalusManager::GetInstance().resize();
         }
         else if (nbRandomMalus < 40) {
-            // Malus 2
+            BonusMalusManager::GetInstance().colorEffect();
         }
         else if (nbRandomMalus < 60) {
-            // Malus 3
+			BonusMalusManager::GetInstance().pixelisation();
         }
         else if (nbRandomMalus < 80) {
             // Malus 4

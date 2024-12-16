@@ -36,6 +36,7 @@
 #include "AudioManager.h"
 #include "ShaderManager.h"
 #include "PostFXManager.h"
+#include "BonusMalusManager.h"
 
 #include "ImGui/imgui.h"
 #include "ImGui/imgui_impl_dx11.h"
@@ -94,6 +95,8 @@ protected:
 	virtual void BeginRenderTransparent() = 0;
 	virtual void EndRenderTransparent() = 0;
 
+	virtual void InitRandom() = 0;
+
 	TClasseDispositif* pDispositif = nullptr;			// Le dispositif de rendu
 
 	GameState gameState = TITLESCREEN;
@@ -113,6 +116,8 @@ public:
 
 		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
 
+		InitRandom();
+
 		LoadingScreen::GetInstance().Init();
 
 		pDispositif->Present();
@@ -131,6 +136,8 @@ public:
 
 		ParticleManager::GetInstance().Init();						// Initialisation des systemes de particules
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
+
+		BonusMalusManager::GetInstance().init();					// Initialisation des bonus/malus
 
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
 
@@ -227,6 +234,8 @@ private:
 			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
+
+			BonusMalusManager::GetInstance().update();
 		}
 		else if (gameState == ENDSCREEN) {
 			AudioManager::GetInstance().Update();

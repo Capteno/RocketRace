@@ -1,14 +1,10 @@
 #pragma once
-#include <d3d11.h>
-#include "Dispositif/Dispositif.h"
-#include "Dispositif/DispositifD3D11.h"
 
 #include "NoParamPostFX.h"
 #include "Bloom.h"
 #include "FXAA.h"
 
-class PostFX;
-
+using namespace PM3D;
 
 class PostFXManager
 {

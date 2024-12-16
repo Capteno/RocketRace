@@ -2,6 +2,7 @@
 
 #include "Moteur.h"
 #include "Horloge.h"
+#include <random>
 #include "./Dispositif/DispositifD3D11.h"
 
 
@@ -65,9 +66,21 @@ namespace PM3D
 	private:
 		bool windowHasFocus = true;
 
+		std::random_device rd;
+		std::mt19937 gen;
+		std::uniform_int_distribution<> disPosX;
+		std::uniform_int_distribution<> disPosY;
+		std::uniform_int_distribution<> disWidth;
+		std::uniform_int_distribution<> disHeight;
+
+
+
 	public:
 		bool HasFocus() const { return windowHasFocus;}
 		void SetFocus(bool focus) { windowHasFocus = focus; }
+
+		void RandomResize();
+		void InitRandom();
 
 	};
 

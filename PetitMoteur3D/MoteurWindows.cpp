@@ -312,6 +312,36 @@ double MoteurWindows::GetTimeIntervalsInSec(int64_t start,
 	return m_Horloge.GetTimeBetweenCounts(start, stop);
 }
 
+void MoteurWindows::RandomResize() {
+	const int posX = disPosX(gen);
+	const int posY = disPosY(gen);
+
+	const int minWidth = 0.2 * pDispositif->GetLargeurEcran();
+	const int minHeight = 0.2 * pDispositif->GetHauteurEcran();
+
+	const int maxWidth = pDispositif->GetLargeurEcran() - posX;
+	const int maxHeight = pDispositif->GetHauteurEcran() - posY;
+
+	disWidth = std::uniform_int_distribution<>(minWidth, maxWidth);
+	disHeight = std::uniform_int_distribution<>(minHeight, maxHeight);
+
+	const int width = disWidth(gen);
+	const int height = disHeight(gen);
+
+	MoveWindow(hMainWnd, posX, posY, width, height, TRUE);
+	SendMessage(hMainWnd, WM_TIMER, TIMER, 0);
+}
+
+void MoteurWindows::InitRandom() {
+	gen = std::mt19937(rd());
+
+	const int maxLargeur = 0.7 * pDispositif->GetLargeurEcran();
+	const int maxHauteur = 0.7 * pDispositif->GetHauteurEcran();
+
+	disPosX = std::uniform_int_distribution<>(0, maxLargeur);
+	disPosY = std::uniform_int_distribution<>(0, maxHauteur);
+}
+
 } // namespace PM3D
 
 

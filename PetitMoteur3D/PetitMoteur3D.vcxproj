@@ -141,6 +141,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="BiomeChaud.cpp" />
     <ClCompile Include="BiomeFroid.cpp" />
     <ClCompile Include="Bloom.cpp" />
+    <ClCompile Include="BonusMalusManager.cpp" />
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
@@ -261,6 +262,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="BiomeChaud.h" />
     <ClInclude Include="BiomeFroid.h" />
     <ClInclude Include="Bloom.h" />
+    <ClInclude Include="BonusMalusManager.h" />
     <ClInclude Include="Box.h" />
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CameraType.h" />

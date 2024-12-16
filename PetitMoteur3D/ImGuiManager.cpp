@@ -55,6 +55,9 @@ void ImGuiManager::Draw()
 		AudioManager::GetInstance().OnMute();
 	}
 
+	bool bFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
+	ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
+
 	ShowContactInfo();
 	ShowProfilerInfo();
 	ShowCameraInfo();
