@@ -16,6 +16,12 @@ constexpr double ECART_TEMPS		= 1.0 / static_cast<double>(IMAGES_PAR_SECONDE);
 
 constexpr float  COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 
+// ====================================================================== MOTEUR ====================================================================== //
+
+constexpr int BONUS_MALUS_DURATION = 361;
+
+constexpr int RESIZE_INTERVAL = 30;
+
 // ====================================================================== CAMERA ====================================================================== //
 
 // ================================ GLOBAL ================================ //
@@ -81,6 +87,7 @@ constexpr float ORIENTATION_BACK	= -0.15f * XM_PI / 2;					//
 // ======================================================================== //
 																			//
 const	  PxVec3		UP_PHYSX			(0, 1, 0);						//
+constexpr float			TIME_STEP_FACTOR = 2.0f;							//
 																			//
 // ================================ PLANET ================================ //
 																			//
@@ -159,7 +166,7 @@ constexpr float			DIFF_RADIUS_PENGUIN = -2.0f;						//
 constexpr float			FORCE_POLARBEAR = 80000.0f;							//
 constexpr float			DENSITY_POLARBEAR = 200.0f;							//
 constexpr float			DIFF_RADIUS_POLARBEAR = -20.0f;						//
-// 
+																			// 
 // ================================ TUNNEL ================================	// 
 																			//
 const	  PxTransform	INIT_TRANSFORM_TUNNEL(								//

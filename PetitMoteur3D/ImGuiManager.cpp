@@ -107,6 +107,9 @@ void ImGuiManager::ShowVehicleInfo()
 		PxVec3 velo = pVehicle->GetRigidDynamic()->getLinearVelocity();
 		ImGui::Text("Linear Velocity : %.2f %.2f %.2f", velo.x, velo.y, velo.z);
 
+		float speed = pVehicle->GetCurrentSpeed();
+		ImGui::Text("Speed : %.2f", speed);
+
 		PxVec3 veloAngleA = pVehicle->GetRigidDynamic()->getAngularAcceleration();
 		ImGui::Text("Angular Acceleration : %.2f %.2f %.2f", veloAngleA.x, veloAngleA.y, veloAngleA.z);
 
