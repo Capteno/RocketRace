@@ -8,6 +8,10 @@ private:
 	int timeColorEffect;
 
 	bool isFullScreen;
+	int previousPosX;
+	int previousPosY;
+	int previousWidth;
+	int previousHeight;
 
 	BonusMalusManager() = default;
 	~BonusMalusManager() = default;
