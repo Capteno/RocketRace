@@ -194,7 +194,9 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
         couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], lights[i].isSpot, i);
     }
     
-    return float4(couleurFinale, 1.0f);
+    bool isHeadlight = abs(vAMat.r - 1.0) < 0.01 && abs(vAMat.g - 0.886850) < 0.01 && abs(vAMat.b) < 0.01;
+    
+    return float4(couleurFinale, isHeadlight);
 }
 
 technique11 MiniPhong

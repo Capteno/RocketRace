@@ -777,9 +777,6 @@
     <FxCompile Include="Shaders\MiniPhong.fx">
       <Filter>Shader</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\MiniPhongSM.fx">
-      <Filter>Shader</Filter>
-    </FxCompile>
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx">
       <Filter>Shader</Filter>
     </FxCompile>
