@@ -50,7 +50,7 @@ void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
 	InitMoon();
 	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	InitIcyTerrain();
+	//InitIcyTerrain();
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
@@ -157,6 +157,7 @@ void BiomeFroid::InitProps() {
 	chargeurPilarSki2.Chargement(ParametresChargement{ "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\" });
 	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPilarSki2, "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
 	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
+	InitFlags();
 }
 
 void BiomeFroid::InitAnimals() {
@@ -747,6 +748,13 @@ void BiomeFroid::InitGrandsCones(std::string filePath, std::string fileName, int
 	file.close();
 }
 
+void BiomeFroid::InitFlags() {
+	//ChargeurOBJ chargeuDrapeauQuebec1;
+	//chargeuDrapeauQuebec1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\" });
+	//StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauQuebec1, "BiomeChaud_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\", 0.3f, STypeObject::eHardObject, true, true);
+	//colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+}
+
 // ==================================================================================================================================================== //
 // ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
 // ==================================================================================================================================================== //
@@ -798,6 +806,7 @@ void BiomeFroid::InitTriggChangementBiome() {
 }
 
 void BiomeFroid::InitTriggTunnel() {
+	//***
 	PxRigidStatic* pPhysXtriggTunnel1 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_FROID_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerEntryTunnel);
 
 	if (pPhysXtriggTunnel1 != nullptr) {

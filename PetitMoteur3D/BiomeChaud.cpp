@@ -88,7 +88,7 @@ void BiomeChaud::InitBoostsMysteries() {
 
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
-	InitBoostsMysteries();
+	//InitBoostsMysteries();
 	InitTriggGoalVache();
 	InitTriggTunnel();
 }
@@ -380,16 +380,16 @@ void BiomeChaud::InitTriggTunnel() {
 
 	if (pPhysXtriggTunnel1 != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggTunnel1);
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggTunnel1);
-		invTriggers.push_back(pObjectMur);
+		PhysXStaticObject* pObjectMur1 = new PhysXStaticObject(pPhysXtriggTunnel1);
+		invTriggers.push_back(pObjectMur1);
 	}
 
 	PxRigidStatic* pPhysXtriggTunnel2 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_CHAUD_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerExitTunnel);
 
 	if (pPhysXtriggTunnel2 != nullptr) {
 		PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggTunnel2);
-		PhysXStaticObject* pObjectMur = new PhysXStaticObject(pPhysXtriggTunnel2);
-		invTriggers.push_back(pObjectMur);
+		PhysXStaticObject* pObjectMur2 = new PhysXStaticObject(pPhysXtriggTunnel2);
+		invTriggers.push_back(pObjectMur2);
 	}
 }
 

@@ -50,6 +50,7 @@ public:
 	void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
 	void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);
 	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
+	void InitFlags();
 
 	void InitBoostsMysteries();
 
