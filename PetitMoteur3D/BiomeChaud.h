@@ -50,7 +50,7 @@ public:
 
 	void CreateStore(PxQuat quat);
 
-	void CreateTree(PxQuat quat);
+	void CreateTree(PxQuat quat, std::pair <int, int> pair);
 
 	virtual void ReplaceBonusMalus() override;
 	virtual void ReplaceAnimals() override;

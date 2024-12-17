@@ -28,7 +28,7 @@ public:
     StaticMeshObject* GetStorm() { return pStorm; }
     bool GetIsStormHemisphereTop() { return isStormHemisphereTop; }
 
-    int GetCurrentLevel() { return level; }
+    int  GetCurrentLevel() { return level; }
     void RestartLevel() { level = 1; }
     void RestartGame();
 
