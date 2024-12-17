@@ -6,6 +6,7 @@
 #include "UITexte.h"
 #include "UIImage.h"
 #include "AudioManager.h"
+#include "BonusMalusManager.h"
 #include "MiniMapMesh.h"
 #include "functions.h"
 
@@ -97,7 +98,7 @@ void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::st
 void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f) {
 	int key = bar->AjouterSprite(texture, position.x, position.y, size.x, size.y);
 
-	uiObjects.insert(std::pair{ id, new UIImage(
+	uiBars.insert(std::pair{ id, new UIImage(
 		XMFLOAT2(static_cast<float>(position.x) / width, static_cast<float>(position.y) / height),
 		XMFLOAT2(static_cast<float>(size.x) / width, static_cast<float>(size.y) / height), key, _f) });
 }
@@ -145,6 +146,14 @@ void UIManager::Init() {
 	AddUIBar("stormBar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void); 
 	AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), "Textures/skull.dds", f_void);
 	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), "Textures/car.dds", f_void);
+
+	//Affichage des Bonus/Malus
+	AddUIBar("resizeBar", XMINT2(width - 220, 95), XMINT2(200, 20), "Textures/barSmall.dds", f_void);
+	AddUIImage("resize", XMINT2(width - 260, 100), XMINT2(30, 30), "Textures/resize.dds", f_void);
+	AddUIBar("pixelisationBar", XMINT2(width - 220, 135), XMINT2(200, 20), "Textures/barSmall.dds", f_void);
+	AddUIImage("pixelisation", XMINT2(width - 260, 140), XMINT2(30, 30), "Textures/pixelize.dds", f_void);
+	AddUIBar("colorEffectBar", XMINT2(width - 220, 175), XMINT2(200, 20), "Textures/barSmall.dds", f_void);
+	AddUIImage("colorEffect", XMINT2(width - 260, 180), XMINT2(30, 30), "Textures/colorDark.dds", f_void);
 
 	// Flèche sur la minimap
 	AddUIImage("miniMap", XMINT2(height / 5.5-8, height / 5.5+8), XMINT2(16, 16), "Textures/upArrow.dds", f_void);
@@ -309,6 +318,33 @@ void UIManager::HandleInputs() {
 	}	// Est-il temps de rendre l’image ?
 }
 
+void UIManager::UpdateBonusMalusUI() {
+	std::multimap<int, std::string> map;
+	if (BonusMalusManager::GetInstance().GetResizeTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetResizeTime(), "resize" });
+	if (BonusMalusManager::GetInstance().GetPixelisationTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetPixelisationTime(), "pixelisation" });
+	if (BonusMalusManager::GetInstance().GetColorEffectTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetColorEffectTime(), "colorEffect" });
+
+	int n = 0;
+	for (auto& pair : map) {
+		MoveUIObject(pair.second, width - 260*width/originalWidth, (100 + n * 40) * height / originalHeight);
+		MoveUIBar(pair.second+"Bar", width - 220 * width / originalWidth, (95 + n * 40) * height / originalHeight);
+		n++;
+		UpdateUIBar(pair.second + "Bar", (float)pair.first / BONUS_MALUS_DURATION);
+		ShowUIBar(pair.second + "Bar");
+		ShowUIObject(pair.second);
+
+	}/*
+	UpdateUIBar("resizeBar", (float)BonusMalusManager::GetInstance().GetResizeTime() / BONUS_MALUS_DURATION);
+	ShowUIObject("resizeBar");
+	ShowUIObject("resize");
+	UpdateUIBar("pixelisationBar", (float)BonusMalusManager::GetInstance().GetPixelisationTime() / BONUS_MALUS_DURATION);
+	ShowUIObject("pixelisationBar");
+	ShowUIObject("pixelisation");
+	UpdateUIBar("colorEffectBar", (float)BonusMalusManager::GetInstance().GetColorEffectTime() / BONUS_MALUS_DURATION);
+	ShowUIObject("colorEffectBar");
+	ShowUIObject("colorEffect");*/
+}
+
 void UIManager::UpdateUI() {
 	//Coordonées du crâne sur la barre
 	float skullX = width / 2 - 150*width/originalWidth + SpaceManager::GetInstance().GetPercent()*300 * width / originalWidth -10 * width / originalWidth;
@@ -320,6 +356,9 @@ void UIManager::UpdateUI() {
 	RotateUIObject("speedArrow", angle);
 	for (auto& pair : uiObjects) {
 		HideUIObject(pair.first);
+	}
+	for (auto& pair : uiBars) {
+		HideUIBar(pair.first);
 	}
 
 	//Coordonées de la flèche sur la minimap
@@ -346,13 +385,19 @@ void UIManager::UpdateUI() {
 		firstCallEndscreen = true;
 
 		ShowUIObject("miniMap");
+
 		UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
-		ShowUIObject("stormBar");
+		ShowUIBar("stormBar");
 		ShowUIObject("skull");
 		ShowUIObject("car");
+
+		UpdateBonusMalusUI();
+
 		ShowUIObject("speedPanel");
 		ShowUIObject("speedArrow");
+
 		ShowUIObject("pauseButton");
+
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
 		UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
@@ -365,24 +410,25 @@ void UIManager::UpdateUI() {
 		firstCallEndscreen = true;
 
 		ShowUIObject("miniMap");
+
 		UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
-		ShowUIObject("stormBar");
+		ShowUIBar("stormBar");
 		ShowUIObject("skull");
 		ShowUIObject("car");
+
+		UpdateBonusMalusUI();
+
 		ShowUIObject("speedPanel");
 		ShowUIObject("speedArrow");
+
 		ShowUIObject("pauseButton");
+
 		ShowUIObject("speed");
 		ShowUIObject("chrono");
+
 		ShowUIObject("pauseMenu");
 		ShowUIObject("resumeButton");
 		ShowUIObject("restartButton");
-		ShowUIObject("soundBG");
-		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
-		else { ShowUIObject("soundPlus"); }
-		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
-		else { ShowUIObject("soundMinus"); }
-		ShowUIObject("sound");
 		ShowUIObject("quitButton");
 		ShowUIObject("backgroundPause");
 		ShowUIObject("fullscreenButton");
@@ -392,6 +438,14 @@ void UIManager::UpdateUI() {
 		else {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
+
+		ShowUIObject("soundBG");
+		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
+		else { ShowUIObject("soundPlus"); }
+		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
+		else { ShowUIObject("soundMinus"); }
+		ShowUIObject("sound");
+
 		break;
 	case ENDSCREEN: //Affichage de l'écran de fin
 
