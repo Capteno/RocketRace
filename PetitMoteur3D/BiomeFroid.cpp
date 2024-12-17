@@ -84,6 +84,9 @@ void BiomeFroid::InitMoon() {
 void BiomeFroid::InitDeathZones() {
 	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
+
+	PxRigidStatic* pPetitLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pPetitLacRigidStatic)));
 }
 
 void BiomeFroid::InitIcyTerrain() {
