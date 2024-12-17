@@ -14,6 +14,7 @@ private:
     ChargeurOBJManager& operator=(const ChargeurOBJManager&) = delete;
 
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBoost;
+    std::unique_ptr<PM3D::ChargeurOBJ> chargeurMalus;
 
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmArbre1;
     std::unique_ptr<PM3D::ChargeurOBJ> chargeurBiomeWarmArbre2;
@@ -84,6 +85,7 @@ public:
     void InitChargeurs();
 
     PM3D::ChargeurOBJ* GetChargeurOBJBoost() { return chargeurBoost.get(); }
+    PM3D::ChargeurOBJ* GetChargeurOBJMalus() { return chargeurMalus.get(); }
 
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmArbre1() { return chargeurBiomeWarmArbre1.get(); }
     PM3D::ChargeurOBJ* GetChargeurOBJBiomeWarmArbre2() { return chargeurBiomeWarmArbre2.get(); }
