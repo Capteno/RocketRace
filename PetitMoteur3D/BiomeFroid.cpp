@@ -49,8 +49,8 @@ std::vector <DynamicMeshObject*> BiomeFroid::GetPolarBears() {
 void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
 	InitMoon();
-	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-	//InitIcyTerrain();
+	InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	InitIcyTerrain();
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
 	InitAnimals();				// Initialisation des animaux
@@ -68,6 +68,7 @@ void BiomeFroid::ReplaceAnimals() {
 void BiomeFroid::InitReliefs() {
 	InitMountains();
 	InitRocks();
+	InitJump();
 	InitExitWall();
 }
 
@@ -81,37 +82,16 @@ void BiomeFroid::InitMoon() {
 }
 
 void BiomeFroid::InitDeathZones() {
-	//InitWaterZones();
+	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
 }
 
 void BiomeFroid::InitIcyTerrain() {
-	//ChargeurOBJ chargeurGlace;
-	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
 	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceIn);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
 
 	PxRigidStatic* pLacBordureRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceOut);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacBordureRigidStatic)));
-
-	//PxRigidStatic* pLac2RigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2Inverse.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIceOut);
-	//invTriggers.push_back(new PhysXStaticObject(std::move(pLac2RigidStatic)));
-	//PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_GLACE);
-	//if (pSphereRigidStatic) {
-	//	PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_GLACE), *PhysXManager::GetInstance().GetMaterial());
-	//	if (pShapeSphereRigidStatic) {
-	//		PxShapeFlags flags = pShapeSphereRigidStatic->getFlags();
-	//		flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
-	//		flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
-	//		flags |= PxShapeFlag::eTRIGGER_SHAPE;
-	//		pShapeSphereRigidStatic->setFlags(flags);
-	//		PxFilterData sphereRigidStaticFilterData;
-	//		sphereRigidStaticFilterData.word0 = STypeObject::eIceIn;
-	//		pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
-	//		pSphereRigidStatic->attachShape(*pShapeSphereRigidStatic);
-	//		pShapeSphereRigidStatic->release();
-	//	}
-	//}
-	//invTriggers.push_back(new PhysXStaticObject(std::move(pSphereRigidStatic)));
 }
 
 void BiomeFroid::InitBuildings() {
@@ -211,6 +191,13 @@ void BiomeFroid::InitRocks() {
 	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", 0.3f, STypeObject::eRelief, true, false);
 	colliders[pGameObject2] = std::pair<int, int>(1, END_TURN_AVALANCHE);
+}
+
+void BiomeFroid::InitJump() {
+	ChargeurOBJ chargeurJump;
+	chargeurJump.Chargement(ParametresChargement{ "BiomeFroid_Saut.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurJump, "BiomeFroid_Saut.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.0f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeFroid::InitExitWall() {

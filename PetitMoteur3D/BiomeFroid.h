@@ -18,6 +18,7 @@ public:
 	
 	void InitMountains();
 	void InitRocks();
+	void InitJump();
 	void InitExitWall();
 
 	void InitMoon();
