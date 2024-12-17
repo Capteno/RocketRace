@@ -122,11 +122,7 @@ namespace PM3D
 				ShadersParams sp;
 				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matScaling * tabSprites[i].first->matRotation *
 					tabSprites[i].first->matTranslation);
-				sp.percentage = 0.0f;
-				if (MoteurWindows::GetInstance().GetGameState() == PAUSE || MoteurWindows::GetInstance().GetGameState() == GAME)
-				{
-					sp.percentage = SpaceManager::GetInstance().GetPercent();
-				}
+				sp.percentage = tabSprites[i].first->val;
 				if (tabSprites[i].first->bPanneau) {
 					const XMMATRIX& viewProj =
 						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
