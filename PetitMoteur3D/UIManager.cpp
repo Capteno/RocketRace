@@ -162,7 +162,7 @@ void UIManager::Init() {
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
+		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 
 	// Compteur de vitesse - Dysfonctionnel
 	AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/speed.dds", f_void);
@@ -326,8 +326,8 @@ void UIManager::UpdateBonusMalusUI() {
 
 	int n = 0;
 	for (auto& pair : map) {
-		MoveUIObject(pair.second, width - 260*width/originalWidth, (100 + n * 40) * height / originalHeight);
-		MoveUIBar(pair.second+"Bar", width - 220 * width / originalWidth, (95 + n * 40) * height / originalHeight);
+		MoveUIObject(pair.second, width - 50*width/originalWidth, (100 + n * 40) * height / originalHeight);
+		MoveUIBar(pair.second+"Bar", width - 260 * width / originalWidth, (95 + n * 40) * height / originalHeight);
 		n++;
 		UpdateUIBar(pair.second + "Bar", (float)pair.first / BONUS_MALUS_DURATION);
 		ShowUIBar(pair.second + "Bar");
