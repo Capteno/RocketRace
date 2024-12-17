@@ -49,7 +49,7 @@ std::vector <DynamicMeshObject*> BiomeFroid::GetPolarBears() {
 void BiomeFroid::Init() {
 	InitReliefs();				// Initialisation des reliefs
 	InitMoon();
-	//InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+	InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
 	InitIcyTerrain();
 	InitBuildings();			// Initialisation des batîments
 	InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
@@ -68,50 +68,30 @@ void BiomeFroid::ReplaceAnimals() {
 void BiomeFroid::InitReliefs() {
 	InitMountains();
 	InitRocks();
+	InitJump();
 	InitExitWall();
 }
 
 void BiomeFroid::InitMoon() {
 	ChargeurOBJ chargeurMoon;
 
-	chargeurMoon.Chargement(ParametresChargement{ "Moon.obj", ".\\modeles\\Global\\" });
+	chargeurMoon.Chargement(ParametresChargement{ "Moon2.obj", ".\\modeles\\Global\\" });
 	std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
 	pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 	backSets.push_back(new DirectXMeshObject(std::move(pDirectXOBJ)));
 }
 
 void BiomeFroid::InitDeathZones() {
-	//InitWaterZones();
+	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
 }
 
 void BiomeFroid::InitIcyTerrain() {
-	//ChargeurOBJ chargeurGlace;
-	//chargeurGlace.Chargement(ParametresChargement{ "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\" });
 	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceIn);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
 
 	PxRigidStatic* pLacBordureRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceOut);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacBordureRigidStatic)));
-
-	//PxRigidStatic* pLac2RigidStatic = PhysXManager::GetInstance().CreateStaticHullWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace2Inverse.obj", ".\\modeles\\BiomeFroid\\", false, STypeObject::eIceOut);
-	//invTriggers.push_back(new PhysXStaticObject(std::move(pLac2RigidStatic)));
-	//PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(INIT_TRANSFORM_GLACE);
-	//if (pSphereRigidStatic) {
-	//	PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(RADIUS_GLACE), *PhysXManager::GetInstance().GetMaterial());
-	//	if (pShapeSphereRigidStatic) {
-	//		PxShapeFlags flags = pShapeSphereRigidStatic->getFlags();
-	//		flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
-	//		flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
-	//		flags |= PxShapeFlag::eTRIGGER_SHAPE;
-	//		pShapeSphereRigidStatic->setFlags(flags);
-	//		PxFilterData sphereRigidStaticFilterData;
-	//		sphereRigidStaticFilterData.word0 = STypeObject::eIceIn;
-	//		pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
-	//		pSphereRigidStatic->attachShape(*pShapeSphereRigidStatic);
-	//		pShapeSphereRigidStatic->release();
-	//	}
-	//}
-	//invTriggers.push_back(new PhysXStaticObject(std::move(pSphereRigidStatic)));
 }
 
 void BiomeFroid::InitBuildings() {
@@ -157,6 +137,7 @@ void BiomeFroid::InitProps() {
 	chargeurPilarSki2.Chargement(ParametresChargement{ "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\" });
 	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPilarSki2, "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
 	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
+	InitFlags();
 }
 
 void BiomeFroid::InitAnimals() {
@@ -210,6 +191,13 @@ void BiomeFroid::InitRocks() {
 	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurRoche2, "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\", 0.3f, STypeObject::eRelief, true, false);
 	colliders[pGameObject2] = std::pair<int, int>(1, END_TURN_AVALANCHE);
+}
+
+void BiomeFroid::InitJump() {
+	ChargeurOBJ chargeurJump;
+	chargeurJump.Chargement(ParametresChargement{ "BiomeFroid_Saut.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurJump, "BiomeFroid_Saut.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.0f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
 
 void BiomeFroid::InitExitWall() {
@@ -747,6 +735,13 @@ void BiomeFroid::InitGrandsCones(std::string filePath, std::string fileName, int
 	file.close();
 }
 
+void BiomeFroid::InitFlags() {
+	//ChargeurOBJ chargeuDrapeauQuebec1;
+	//chargeuDrapeauQuebec1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\" });
+	//StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauQuebec1, "BiomeChaud_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\", 0.3f, STypeObject::eHardObject, true, true);
+	//colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+}
+
 // ==================================================================================================================================================== //
 // ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
 // ==================================================================================================================================================== //
@@ -798,6 +793,7 @@ void BiomeFroid::InitTriggChangementBiome() {
 }
 
 void BiomeFroid::InitTriggTunnel() {
+	//***
 	PxRigidStatic* pPhysXtriggTunnel1 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_FROID_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerEntryTunnel);
 
 	if (pPhysXtriggTunnel1 != nullptr) {

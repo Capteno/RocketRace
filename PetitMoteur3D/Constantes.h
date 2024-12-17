@@ -27,7 +27,7 @@ constexpr int RESIZE_INTERVAL = 30;
 // ================================ GLOBAL ================================ //
 																			//
 constexpr float PLAN_RAPPROCHE		= 0.1;									//
-constexpr float PLAN_ELOIGNE		= 600.0;								//
+constexpr float PLAN_ELOIGNE		= 800.0;								//
 constexpr float PLAN_ELOIGNE_FREE	= 2000.0;								//
 constexpr float RATIO_WIDTH			= 5.0f;									//
 constexpr float RATIO_HEIGHT		= 5.0f;									//
@@ -142,11 +142,12 @@ const	  PxTransform	INIT_TRANSFORM_STORM(								//
 // =============================== VEHICULE =============================== //
 																			//
 const     PxQuat		INIT_ROT_VEHICLE =									//
-						PxQuat(90 * PxPi / 2, PxVec3(0, 1, 0));				//	A AJUSTER
+						PxQuat(PxPi, PxVec3(0, 1, 0)) *						//
+						PxQuat(-2.4*PxPi/6, PxVec3(1, 0, 0));				//
 const	  PxTransform	INIT_TRANSFORM_VEHICLE(								//
-						PxVec3(	20.0f,										//
-								RADIUS_PLANET+1,							// 
-								0.0f),										//
+						PxVec3(	0.0f,										//
+								210.0f,										// 
+								563.0f),									//
 								INIT_ROT_VEHICLE);							//
 																			//
 // ================================= VACHE ================================	//  
@@ -186,7 +187,7 @@ constexpr float			Y_POS_TRIGGER_AB	= 75.0f;						//
 constexpr float			Z_POS_TRIGGER_AB	= -RADIUS_PLANET;				//
 																			//
 constexpr float			X_POS_TRIGGER_BA	= 0.0f;							//
-constexpr float			Y_POS_TRIGGER_BA	= -75.0f;						//
+constexpr float			Y_POS_TRIGGER_BA	= 0.0f;							//
 constexpr float			Z_POS_TRIGGER_BA	= RADIUS_PLANET;				//
 																			//
 const     PxQuat		ROT_TRIGGER			=								//
@@ -227,17 +228,18 @@ const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_CHAUD_AB(					//
 constexpr float			X_POS_TRIGGER_TUNNEL_CHAUD_BA = 0.0f;				//
 constexpr float			Y_POS_TRIGGER_TUNNEL_CHAUD_BA = 51.0f;				//
 constexpr float			Z_POS_TRIGGER_TUNNEL_CHAUD_BA = 598.0f;				//
-																			//	
+																			//
+																			// 	
 const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_CHAUD_BA(					//
 						PxVec3(	X_POS_TRIGGER_TUNNEL_CHAUD_BA,				//
 								Y_POS_TRIGGER_TUNNEL_CHAUD_BA,				// 
 								Z_POS_TRIGGER_TUNNEL_CHAUD_BA),				//
 								ROT_TRIGGER);								//
-																			//
+//
 constexpr float			X_POS_TRIGGER_TUNNEL_FROID_BA = 0.0f;				//
-constexpr float			Y_POS_TRIGGER_TUNNEL_FROID_BA = -69.0f;				//
+constexpr float			Y_POS_TRIGGER_TUNNEL_FROID_BA = -73.0f;				//
 constexpr float			Z_POS_TRIGGER_TUNNEL_FROID_BA = 596.0f;				//
-																			//
+//
 const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_FROID_BA(					//
 						PxVec3(	X_POS_TRIGGER_TUNNEL_FROID_BA,				//
 								Y_POS_TRIGGER_TUNNEL_FROID_BA,				// 

@@ -18,6 +18,7 @@ public:
 	
 	void InitMountains();
 	void InitRocks();
+	void InitJump();
 	void InitExitWall();
 
 	void InitMoon();
@@ -50,6 +51,7 @@ public:
 	void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
 	void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);
 	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
+	void InitFlags();
 
 	void InitBoostsMysteries();
 

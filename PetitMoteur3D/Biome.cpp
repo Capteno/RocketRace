@@ -94,7 +94,7 @@ void Biome::InitMysteriesBox(std::string cheminFichier) {
 		if (index < allQuatXY.size()) {
 			CreateVisTrigger(
 				PxQuat(allQuatXY[index].x, allQuatXY[index].y, allQuatXY[index].z, allQuatXY[index].w), 
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJMalus(),
 				true, 
 				STypeObject::eTriggerMysterieBox);
 		}
@@ -132,7 +132,7 @@ void Biome::AddMysteriesBox(std::string cheminFichier) {
 		if (index < freeQuatXY.size()) {
 			CreateVisTrigger(
 				PxQuat(freeQuatXY[index].x, freeQuatXY[index].y, freeQuatXY[index].z, freeQuatXY[index].w), 
-				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
+				*ChargeurOBJManager::GetInstance().GetChargeurOBJMalus(),
 				true, 
 				STypeObject::eTriggerMysterieBox);
 		}
