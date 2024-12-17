@@ -26,7 +26,9 @@ public:
 		return instance;
 	}
 
-	
+	int GetResizeTime() { return timeResize; }
+	int GetPixelisationTime() { return timePixelisation; }
+	int GetColorEffectTime() { return timeColorEffect; }
 
 	void init();
 

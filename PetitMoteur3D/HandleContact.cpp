@@ -115,7 +115,7 @@ void HandleContact::onContactModifyPolarBear(const PxShape* shape0, const PxShap
             }
         }
     }
-    //AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/PolarBear");
+    AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Bear");
 }
 
 // ==================================================================================================================================================== //
@@ -133,30 +133,31 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
         const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
-        bool isVehicle_TriggChgBio = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
-            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
+        bool isVehicle_TriggChgBio      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerChangingBiome);
 
-        bool isVehicle_EntryTunnel = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerEntryTunnel) ||
-            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerEntryTunnel);
+        bool isVehicle_EntryTunnel      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerEntryTunnel) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerEntryTunnel);
 
-        bool isVehicle_ExitTunnel = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerExitTunnel) ||
-            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerExitTunnel);
+        bool isVehicle_ExitTunnel        =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerExitTunnel) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerExitTunnel);
 
-        bool isVehicule_Boost = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
-            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
+        bool isVehicule_Boost           =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerBoost) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerBoost);
 
-        bool isVehicule_MysterieBox = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
-            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerMysterieBox);
+        bool isVehicule_MysterieBox     =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerMysterieBox);
 
-        bool isVehicle_Storm = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
-            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
+        bool isVehicle_Storm            =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerStorm) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerStorm);
 
-        bool isVache_TriggGoalVache = (filterData0.word0 == STypeObject::eVache && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
-            (filterData1.word0 == STypeObject::eVache && filterData0.word0 == STypeObject::eTriggerGoalVache);
+        bool isVache_TriggGoalVache     =   (filterData0.word0 == STypeObject::eVache && filterData1.word0 == STypeObject::eTriggerGoalVache) ||
+                                            (filterData1.word0 == STypeObject::eVache && filterData0.word0 == STypeObject::eTriggerGoalVache);
 
 
         if (isVehicle_TriggChgBio) {
             PlanetManager::GetInstance().SetIsChangingBiome(true);
+            VehicleManager::GetInstance().GetVehicle()->LevelUp();
             return;
         }
 
@@ -194,6 +195,9 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
             if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleExitTunnel();
                 VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
+            }
+            if (VehicleManager::GetInstance().GetVehicle()->GetLevel() == 3) {
+                AudioManager::GetInstance().PlayLoadedEvent("event:/Event/EruptionVolcan");
             }
             return;
         }
@@ -234,7 +238,7 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     }
 
     PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
-    PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrmentation du nombre de mysterie box prises
+    PlanetManager::GetInstance().GetCurrentBiome()->MysterieBoxTaken();                                     // Incrémentation du nombre de mysterie box prises
 }
 
 // ==================================================================================================================================================== //
