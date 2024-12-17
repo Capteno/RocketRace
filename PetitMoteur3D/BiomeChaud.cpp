@@ -174,7 +174,7 @@ void BiomeChaud::InitLava() {
 	ChargeurOBJ chargeurLave;
 	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lave\\" });
 	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurLave, "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lave\\", 4.3f, STypeObject::eDeadZone, false, true);
-	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+	colliders[pGameObject1] = std::pair<int, int>(3, INT_MAX);
 }
 
 void BiomeChaud::InitWaterZones() {
@@ -259,10 +259,24 @@ void BiomeChaud::InitTrees() {
 		float rotX, rotY;
 
 		if (lineStream >> rotX >> rotY) {
-			CreateTree(PxQuat(rotX, rotY, 0.0f, 1.0f));
+			CreateTree(PxQuat(rotX, rotY, 0.0f, 1.0f), std::pair<int, int>(1, INT_MAX));
 		}
 	}
 	file.close();
+
+	std::ifstream fileTemp("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_ArbreTemp.txt");
+	if (!fileTemp.is_open()) { return; }
+
+	std::string lineTemp;
+	while (std::getline(fileTemp, lineTemp)) {
+		std::istringstream lineStream(lineTemp);
+		float rotX, rotY;
+
+		if (lineStream >> rotX >> rotY) {
+			CreateTree(PxQuat(rotX, rotY, 0.0f, 1.0f), std::pair<int, int>(1, 1));
+		}
+	}
+	fileTemp.close();
 }
 
 void BiomeChaud::InitBarriers() {
@@ -289,6 +303,17 @@ void BiomeChaud::InitBarriers() {
 		}
 	}
 	file.close();
+
+	ChargeurOBJ chargeurBarriere1;
+	ChargeurOBJ chargeurBarriere2;
+
+	chargeurBarriere1.Chargement(ParametresChargement{ "BiomeChaud_Barriere1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurBarriere1, "BiomeChaud_Barriere1.obj", ".\\modeles\\BiomeChaud\\Reliefs\\", 2.0f, STypeObject::eHardObject, false, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, 1);
+
+	chargeurBarriere2.Chargement(ParametresChargement{ "BiomeChaud_Barriere2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\" });
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurBarriere2, "BiomeChaud_Barriere2.obj", ".\\modeles\\BiomeChaud\\Reliefs\\", 2.0f, STypeObject::eHardObject, false, true);
+	colliders[pGameObject2] = std::pair<int, int>(1, 1);
 }
 
 void BiomeChaud::InitHaybales() {
@@ -459,7 +484,7 @@ void BiomeChaud::CreateStore(PxQuat quat) {
 
 // ============================= ARBRE ============================= //
 
-void BiomeChaud::CreateTree(PxQuat quat) {
+void BiomeChaud::CreateTree(PxQuat quat, std::pair <int, int> pair) {
 	int nbRandom = std::rand() % 2;
 	ChargeurOBJ chargeur;
 
@@ -478,7 +503,7 @@ void BiomeChaud::CreateTree(PxQuat quat) {
 			true,
 			true
 		);
-	colliders[pGameObject] = std::pair<int, int>(1, INT_MAX);
+	colliders[pGameObject] = pair;
 }
 
 // ============================= VACHE ============================= //
