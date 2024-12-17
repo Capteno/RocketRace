@@ -52,6 +52,7 @@ namespace PM3D
 			tabSprites[key].first->matRotation = XMMatrixTranslation(-scaleX, -scaleY, 0.0f) *XMMatrixRotationZ(angle)* XMMatrixTranslation(scaleX, scaleY, 0.0f);
 
 		}
+		void Update(int key, float val) override { tabSprites[key].first->val = val; }
 	private:
 		class CSprite
 		{
@@ -61,12 +62,14 @@ namespace PM3D
 			XMMATRIX matRotation;
 			XMMATRIX matTranslation;
 			bool bPanneau;
+			float val;
 			//Attributs pertinents uniquement pout les panneaux
 			/*XMFLOAT3 position;
 			XMFLOAT2 dimension;*/
 			CSprite()
 				: bPanneau(false)
 				, pTextureD3D(nullptr)
+				, val(0)
 			{
 			}
 		}; 

@@ -141,5 +141,6 @@ namespace PM3D
 		virtual void Move(int key, float newX, float newY){}
 		virtual void Rotate(int key, float angle){}
 		virtual void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize) {}
+		virtual void Update(int key, float val) {}
 	};
 } // namespace PM3D

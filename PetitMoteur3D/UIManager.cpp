@@ -142,7 +142,7 @@ void UIManager::Init() {
 	// Creation de la barre
 	std::unique_ptr<AfficheurSprite> pAfficheurSprite2 = std::make_unique<AfficheurSprite>("Bar");
 	bar = std::move(pAfficheurSprite2);
-	AddUIBar("bar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void); 
+	AddUIBar("stormBar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), "Textures/bar.dds", f_void); 
 	AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), "Textures/skull.dds", f_void);
 	AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), "Textures/car.dds", f_void);
 
@@ -341,7 +341,8 @@ void UIManager::UpdateUI() {
 		firstCallEndscreen = true;
 
 		ShowUIObject("miniMap");
-		ShowUIObject("bar");
+		UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
+		ShowUIObject("stormBar");
 		ShowUIObject("skull");
 		ShowUIObject("car");
 		ShowUIObject("speedPanel");
@@ -359,7 +360,8 @@ void UIManager::UpdateUI() {
 		firstCallEndscreen = true;
 
 		ShowUIObject("miniMap");
-		ShowUIObject("bar");
+		UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
+		ShowUIObject("stormBar");
 		ShowUIObject("skull");
 		ShowUIObject("car");
 		ShowUIObject("speedPanel");
