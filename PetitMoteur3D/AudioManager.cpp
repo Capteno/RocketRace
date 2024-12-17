@@ -34,7 +34,9 @@ void AudioManager::LoadBanks() {
     LoadBank("Sons\\Bank\\Desktop\\OST.bank",               FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\ContactSounds.bank",     FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\DistanceSounds.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
-    LoadBank("Sons\\Bank\\Desktop\\Radio.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Radio.bank",             FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Menu.bank",              FMOD_STUDIO_LOAD_BANK_NORMAL);
+    LoadBank("Sons\\Bank\\Desktop\\Event.bank",             FMOD_STUDIO_LOAD_BANK_NORMAL);
 
     LoadBank("Sons\\Bank\\Desktop\\Master.bank",            FMOD_STUDIO_LOAD_BANK_NORMAL);
     LoadBank("Sons\\Bank\\Desktop\\Master.strings.bank",    FMOD_STUDIO_LOAD_BANK_NORMAL);
@@ -74,7 +76,7 @@ void AudioManager::LoadEvents() {
 
     LoadEvent("event:/ContactSounds/Animaux/Cow");
     LoadEvent("event:/ContactSounds/Animaux/Penguin");
-    LoadEvent("event:/ContactSounds/Animaux/PolarBear");
+    LoadEvent("event:/ContactSounds/Animaux/Bear");
 
     LoadEvent("event:/ContactSounds/GOAL");
     LoadEvent("event:/ContactSounds/Boost");
@@ -87,6 +89,10 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/DistanceSounds/Storm");
     LoadEvent("event:/DistanceSounds/Heart");
     LoadEvent("event:/DistanceSounds/Thunder");
+
+    LoadEvent("event:/Menu/Click");
+
+    LoadEvent("event:/Event/EruptionVolcan");
 }
 
 void AudioManager::LoadEvent(const std::string& strEventName) {

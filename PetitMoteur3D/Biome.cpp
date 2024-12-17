@@ -228,7 +228,7 @@ void Biome::AddStaticActorsToPhysXScene() {
 		}
 	});
 
-	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+	const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 	std::for_each(colliders.begin(), colliders.end(), [currentLevel](auto& collider) {
 		StaticMeshObject* gameObjet = collider.first;
@@ -283,7 +283,7 @@ void Biome::Anime(float tempsEcoule) {
 
 void Biome::Draw() {
 
-	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+	const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 	for (auto& pCollider : colliders) {
 		StaticMeshObject* gameObjet = pCollider.first;
@@ -325,7 +325,7 @@ void Biome::Draw() {
 
 void Biome::DrawShadowMap(STypeLight::Enum typeLight) {
 
-	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+	const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 	for (auto& pCollider : colliders) {
 		StaticMeshObject* gameObjet = pCollider.first;

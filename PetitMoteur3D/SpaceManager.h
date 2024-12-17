@@ -29,7 +29,7 @@ public:
     bool GetIsStormHemisphereTop() { return isStormHemisphereTop; }
 
     int  GetCurrentLevel() { return level; }
-    void RestartLevel() { level = 1; }
+    void RestartLevel() { level = 1; VehicleManager::GetInstance().GetVehicle()->RestartLevel(); }
     void RestartGame();
 
     void Init();
