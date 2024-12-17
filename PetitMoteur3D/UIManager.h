@@ -54,6 +54,8 @@ private:
     std::unordered_map<DirectXMeshObject*, std::pair<int, int>>  obstaclesMiniMap;      // Obstacles
     bool isDisplayed = true;
 
+    bool isFirstHover = true;
+
 public:
     static UIManager& GetInstance() {
         static UIManager instance;

@@ -16,7 +16,8 @@ private:
     
 	bool isMuted        = false;
     bool isRadioOn      = false;
-    bool needUpdate        = true;
+    bool needUpdate     = true;
+    bool isGameScreen   = false; // Besoin de ça car MoteurWindows.h dans le AudioManager.cpp -> conflit ambigu "byte" 
     int  currentRadio   = 1;
     int  currentVolume  = 3;
 
@@ -35,6 +36,7 @@ public:
 	bool GetMute() { return isMuted; }
     int  GetCurrentVolume() { return currentVolume; }
     void SetMute(bool mute) { isMuted = mute; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
+    void SetIsGameScreen(bool _bool) { isGameScreen = _bool; }
 
     Implementation* sgpImplementation = nullptr;
 

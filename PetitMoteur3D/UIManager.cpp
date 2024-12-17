@@ -379,6 +379,9 @@ void UIManager::UpdateUI() {
 	case TITLESCREEN: //Affichage de l'écran titre
 		ShowUIObject("titlescreen");
 		ShowUIObject("titlescreenButton");
+
+		AudioManager::GetInstance().SetIsGameScreen(false);
+
 		break;
 	case GAME: //Affichage de l'UI en jeu
 
@@ -404,6 +407,9 @@ void UIManager::UpdateUI() {
 
 		UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
 		//UpdateMiniMap();
+
+		AudioManager::GetInstance().SetIsGameScreen(true);
+
 		break;
 	case PAUSE: //Affichage de l'UI de pause et de l'UI en jeu
 
@@ -439,12 +445,10 @@ void UIManager::UpdateUI() {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
 
-		ShowUIObject("soundBG");
-		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
-		else { ShowUIObject("soundPlus"); }
-		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
-		else { ShowUIObject("soundMinus"); }
-		ShowUIObject("sound");
+		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
+		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
+		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
+		AudioManager::GetInstance().SetIsGameScreen(false);
 
 		break;
 	case ENDSCREEN: //Affichage de l'écran de fin
@@ -478,6 +482,9 @@ void UIManager::UpdateUI() {
 				AudioManager::GetInstance().SetVolumeEvent("event:/OST/NewRecord", AudioManager::GetInstance().PercentagetodB(AudioManager::GetInstance().GetCurrentVolume()));
 			}
 		}
+
+		AudioManager::GetInstance().SetIsGameScreen(false);
+
 		break;
 	default:
 		break;
@@ -498,13 +505,17 @@ void UIManager::DetectHoverOnButton(long x, long y) {
 	auto h = height;
 	for (auto& pair : uiObjects) {
 		if (pair.second->IsPressed(static_cast<float>(x) / w, static_cast<float>(y) / h)) {
-			if (!pair.second->IsHovered() && pair.second->IsButton())
+			if (!pair.second->IsHovered() && pair.second->IsButton()) {
 				pair.second->HoverAnimation();
-
+				if (isFirstHover) {
+					isFirstHover = false;
+					AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Hover");
+				}
+			}
 		}
 		else if (pair.second->IsHovered() && pair.second->IsButton()) {
 			pair.second->RemoveHoverAnimation();
-
+			isFirstHover = true;
 		}
 	}
 }

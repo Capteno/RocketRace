@@ -36,8 +36,10 @@ static std::function<void()> f_play = []() {
 	AudioManager::GetInstance().OnPlay();
 	};
 static std::function<void()> f_volumeUp = []() {
+	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 	AudioManager::GetInstance().RaiseVolume();
 	};
 static std::function<void()> f_volumeDown = []() {
+	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 	AudioManager::GetInstance().DecreaseVolume();
 	};
