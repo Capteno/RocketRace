@@ -84,6 +84,12 @@ void BiomeFroid::InitMoon() {
 void BiomeFroid::InitDeathZones() {
 	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
+
+	PxRigidStatic* pPetitLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pPetitLacRigidStatic)));
+
+	PxRigidStatic* pMiniLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eDeadZone);
+	invTriggers.push_back(new PhysXStaticObject(std::move(pMiniLacRigidStatic)));
 }
 
 void BiomeFroid::InitIcyTerrain() {
@@ -137,6 +143,17 @@ void BiomeFroid::InitProps() {
 	chargeurPilarSki2.Chargement(ParametresChargement{ "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\" });
 	StaticMeshObject* pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPilarSki2, "BiomeFroid_PilarSki2.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
 	colliders[pGameObject4] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurPingouinPeche;
+	chargeurPingouinPeche.Chargement(ParametresChargement{ "BiomeFroid_PenguinPeche.obj", ".\\modeles\\BiomeFroid\\Animaux\\" });
+	StaticMeshObject* pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurPingouinPeche, "BiomeFroid_PenguinPeche.obj", ".\\modeles\\BiomeFroid\\Animaux\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject5] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeurWalrus;
+	chargeurWalrus.Chargement(ParametresChargement{ "BiomeFroid_Walrus.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	StaticMeshObject* pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurWalrus, "BiomeFroid_Walrus.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject6] = std::pair<int, int>(1, INT_MAX);
+
 	InitFlags();
 }
 

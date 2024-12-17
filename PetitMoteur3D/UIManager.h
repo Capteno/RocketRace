@@ -39,6 +39,7 @@ private:
 
     // Stockage des objets mesh
     std::map<std::string, UIElement*> uiObjects;
+    std::map<std::string, UIElement*> uiBars;
 
     std::unique_ptr<Gdiplus::Font> font;
     std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
@@ -87,7 +88,11 @@ public:
     void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }
     void MoveUIObject(std::string id, int newX, int newY) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Move(uiObjects[id]->GetKey(), newX, newY); } }
     void RotateUIObject(std::string id, float angle) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Rotate(uiObjects[id]->GetKey(), angle); } }
-    void UpdateUIBar(std::string id, float val) { if (uiObjects.find(id) != uiObjects.end())  bar->Update(uiObjects[id]->GetKey(), val); }
+    void HideUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { bar->Hide(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = false; } }
+    void ShowUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { bar->Show(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = true; } }
+    void MoveUIBar(std::string id, int newX, int newY) { if (uiBars.find(id) != uiBars.end()) { bar->Move(uiBars[id]->GetKey(), newX, newY); } }
+    void UpdateUIBar(std::string id, float val) { if (uiBars.find(id) != uiBars.end())
+        bar->Update(uiBars[id]->GetKey(), val); }
     void UpdateMiniMap();
 
     void Init();
@@ -100,6 +105,7 @@ public:
     void DetectClickOnButton(long x, long y);
     void DetectHoverOnButton(long x, long y);
     void Render();
+    void UpdateBonusMalusUI();
 
 
 };
