@@ -14,20 +14,31 @@ void BonusMalusManager::init()
 
 void BonusMalusManager::resize()
 {
-	timeResize = 361;
-	isFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
+	if (timeResize == -1) {
+		isFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
+
+		RECT rc;
+		GetWindowRect(MoteurWindows::GetInstance().GetHWND(), &rc);
+		previousPosX = rc.left;
+		previousPosY = rc.top;
+		previousWidth = rc.right - rc.left;
+		previousHeight = rc.bottom - rc.top;
+
+		UIManager::GetInstance().HideAllUI();
+	}
+	timeResize = BONUS_MALUS_DURATION;
 	MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
 }
 
 void BonusMalusManager::pixelisation()
 {
-	timePixelisation = 60;
+	timePixelisation = BONUS_MALUS_DURATION;
 	PostFXManager::GetInstance().SetPixelisation(true);
 }
 
 void BonusMalusManager::colorEffect()
 {
-	timeColorEffect = 60;
+	timeColorEffect = BONUS_MALUS_DURATION;
 	PostFXManager::GetInstance().SetInvColor(true);
 }
 
@@ -50,15 +61,14 @@ void BonusMalusManager::update()
 		timeResize--;
 		if (timeResize == 0) {
 			if (isFullScreen) {
-				int aaa = 0;
-			}
-
-
-			if (isFullScreen) {
 				MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(true, nullptr);
 			}
+			else {
+				MoteurWindows::GetInstance().SetResize(previousPosX, previousPosY, previousWidth, previousHeight);
+			}
+			UIManager::GetInstance().ShowAllUI();
 		}
-		else if (timeResize % 60 == 0)
+		else if (timeResize % RESIZE_INTERVAL == 0)
 		{
 			MoteurWindows::GetInstance().RandomResize();
 		}

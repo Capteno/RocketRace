@@ -49,9 +49,9 @@ void PhysXManager::InitPhysics(bool interactive) {
 void PhysXManager::StepPhysics(bool /*interactive*/) {
 
 	SpaceManager::GetInstance().SimulateGravity();
-	VehicleManager::GetInstance().GetVehicle()->stepPhysics(ECART_TEMPS);
+	VehicleManager::GetInstance().GetVehicle()->stepPhysics(TIME_STEP_FACTOR * ECART_TEMPS);
 
-	pxScene->simulate(ECART_TEMPS);
+	pxScene->simulate(TIME_STEP_FACTOR * ECART_TEMPS);
 	pxScene->fetchResults(true);
 }
 
