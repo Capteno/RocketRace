@@ -237,6 +237,7 @@ void UIManager::Init() {
 	ChargeurOBJ chargeurMontagne222;
 	ChargeurOBJ chargeurRoche1;
 	ChargeurOBJ chargeurRoche2;
+	ChargeurOBJ chargeurLave;
 
 	//Importation des montagnes, de la planète et des objets temporaires
 	chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
@@ -250,6 +251,7 @@ void UIManager::Init() {
 	chargeurMontagne222.Chargement(ParametresChargement{ "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\" });
 	chargeurRoche1.Chargement(ParametresChargement{ "BiomeFroid_BigRock.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
 	chargeurRoche2.Chargement(ParametresChargement{ "BiomeFroid_Avalanche.obj", ".\\modeles\\BiomeFroid\\Roches\\" });
+	chargeurLave.Chargement(ParametresChargement{ "BiomeChaud_Lave.obj", ".\\modeles\\BiomeChaud\\DeathZones\\Lave\\" });
 
 	// Mise à jour de la scale des objets de la minimap
 	std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(chargeurPlanet);
@@ -274,6 +276,8 @@ void UIManager::Init() {
 	pRoche1->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
 	std::unique_ptr<MiniMapMesh> pRoche2 = std::make_unique<MiniMapMesh>(chargeurRoche2);
 	pRoche2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+	std::unique_ptr<MiniMapMesh> pLave = std::make_unique<MiniMapMesh>(chargeurLave);
+	pLave->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
 
 	// Ajout des tours ou l'objet est présent
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pMontagne111))] = std::pair<int, int>(0, INT_MAX);
@@ -287,6 +291,7 @@ void UIManager::Init() {
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pPlanetDX))] = std::pair<int, int>(0, INT_MAX);
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pRoche1))] = std::pair<int, int>(1, END_TURN_ROCHE);
 	obstaclesMiniMap[new DirectXMeshObject(std::move(pRoche2))] = std::pair<int, int>(1, END_TURN_AVALANCHE);
+	obstaclesMiniMap[new DirectXMeshObject(std::move(pLave))] = std::pair<int, int>(3, INT_MAX);
 }
 
 void UIManager::HandleInputs() {
