@@ -237,9 +237,10 @@ private:
 
 			BonusMalusManager::GetInstance().update();
 		}
-		else if (gameState == ENDSCREEN) {
+		else {
 			AudioManager::GetInstance().Update();
 		}
+
 		UIManager::GetInstance().UpdateUI();
 	}
 

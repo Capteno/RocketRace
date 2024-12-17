@@ -90,9 +90,10 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/DistanceSounds/Heart");
     LoadEvent("event:/DistanceSounds/Thunder");
 
-    LoadEvent("event:/Menu/Click");
-
     LoadEvent("event:/Event/EruptionVolcan");
+
+    LoadEvent("event:/Menu/Volume");
+    LoadEvent("event:/Menu/Hover");
 }
 
 void AudioManager::LoadEvent(const std::string& strEventName) {
@@ -331,7 +332,7 @@ void AudioManager::UpdateEngineSound() {
 }
 
 void AudioManager::UpdateThunderSound(float percent) {
-    if (percent > 0.5) {
+    if (percent > 0.5 || !isGameScreen) {
         SetVolumeEvent("event:/DistanceSounds/Thunder", -80.f);
     }
     else {
@@ -341,7 +342,7 @@ void AudioManager::UpdateThunderSound(float percent) {
 }
 
 void AudioManager::UpdateAmbientSound(float percent) {
-    if (percent > 0.2) {
+    if (percent > 0.2 || !isGameScreen) {
         SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
 
         SetVolumeEvent("event:/FrequenceSounds/Birds", PercentagetodB(currentVolume));
@@ -353,7 +354,6 @@ void AudioManager::UpdateAmbientSound(float percent) {
         } 
     }
     else {
-        //const float dB = -40.0f * (percent / 0.2f);
         const float dB = PercentagetodB(currentVolume * (1.0f - percent/0.2));
 
         SetVolumeEvent("event:/DistanceSounds/Storm", dB);
@@ -362,7 +362,6 @@ void AudioManager::UpdateAmbientSound(float percent) {
         SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
 
         if (!isRadioOn) {
-            //const float dbOST = -80.0f * (1.0f - (percent / 0.2f));
             const float dbOST = PercentagetodB(currentVolume*percent);
             SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
             SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
@@ -376,7 +375,7 @@ void AudioManager::UpdateAmbientSound(float percent) {
 }
 
 void AudioManager::UpdateHeartSound(float percent) {
-    if (percent > 0.05) {
+    if (percent > 0.05 || !isGameScreen) {
         SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
     }
     else {
@@ -459,26 +458,32 @@ void AudioManager::UpdateRadio() {
 void AudioManager::UpdateDB() {
     SetVolumeEvent("event:/Vehicles/Car Engine", PercentagetodB(currentVolume));
 
-    SetVolumeEvent("event:/ContactSounds/Statics/Hay", PercentagetodB(currentVolume));
-    SetVolumeEvent("event:/ContactSounds/Statics/HardObject", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Statics/Hay",          PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Statics/HardObject",   PercentagetodB(currentVolume));
 
-    SetVolumeEvent("event:/ContactSounds/Animaux/Cow", PercentagetodB(currentVolume));
-    SetVolumeEvent("event:/ContactSounds/Animaux/Penguin", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Animaux/Cow",      PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Animaux/Penguin",  PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Animaux/Bear",     PercentagetodB(currentVolume));
 
-    SetVolumeEvent("event:/ContactSounds/GOAL", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/GOAL",  PercentagetodB(currentVolume));
     SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
     SetVolumeEvent("event:/ContactSounds/Malus", PercentagetodB(currentVolume));
 
-    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight", PercentagetodB(currentVolume));
-    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight",      PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad",  PercentagetodB(currentVolume));
     SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight good", PercentagetodB(currentVolume));
 
-    SetVolumeEvent("event:/OST/Defeat", PercentagetodB(currentVolume));
-    SetVolumeEvent("event:/OST/NewRecord", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/OST/Defeat",     PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/OST/NewRecord",  PercentagetodB(currentVolume));
 
-    if (currentRadio == 1) { SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume)); }
+    if (currentRadio == 1) {      SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume)); }
     else if (currentRadio == 2) { SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume)); }
     else if (currentRadio == 3) { SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume)); }
+
+    SetVolumeEvent("event:/Event/EruptionVolcan", PercentagetodB(currentVolume));
+
+    SetVolumeEvent("event:/Menu/Volume",   PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/Menu/Hover",    PercentagetodB(currentVolume));
 }
 
 // ==================================================================================================================================================== //
