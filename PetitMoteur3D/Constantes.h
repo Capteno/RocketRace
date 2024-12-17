@@ -104,8 +104,8 @@ constexpr float			RADIUS_GLACE = 200.0f;//0.167587f* RADIUS_PLANET;   //
 																			//
 // ========================= BIOME FROID OBSTACLES ======================== //
 																			//
-constexpr int			END_TURN_ROCHE = 1;									//
-constexpr int			END_TURN_AVALANCHE = 3;								//
+constexpr int			END_TURN_ROCHE = 2;									//
+constexpr int			END_TURN_AVALANCHE = 4;								//
 																			//
 // =============================== TRIGGER ================================ //
 																			//
