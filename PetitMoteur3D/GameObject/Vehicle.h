@@ -50,6 +50,10 @@ public:
 	bool const IsInTunnel() { return isInTunnel; }
 	void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
 
+	unsigned int const GetLevel() { return level; }
+	void LevelUp() { level++; }
+	void RestartLevel() { level = 1; }
+
 private:
 
 	// PhysX objects
@@ -88,6 +92,8 @@ private:
 	bool pressKeyBrake	= false;
 	bool pressKeyLeft	= false;
 	bool pressKeyRight	= false;
+
+	unsigned int level = 1;
 
 	//bool isOnIce = false;
 	bool isTakingBoost = false;

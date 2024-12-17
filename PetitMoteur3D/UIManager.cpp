@@ -515,7 +515,7 @@ void UIManager::UpdateMiniMap() {
 	camPosition = CameraManager::GetInstance().GetLevelCamera()->GetPosition();
 	//MoteurWindows::GetInstance().GetDispositif()->ActiverDepthBuffer();
 	if (!isDisplayed) return;
-	int currentLevel = SpaceManager::GetInstance().GetCurrentLevel();
+	const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 	for (auto& obstacle : obstaclesMiniMap) {
 		auto gameObjet = obstacle.first;
 		std::pair<int, int> turnInfos = obstacle.second;
