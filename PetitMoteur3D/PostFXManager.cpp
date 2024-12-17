@@ -18,7 +18,7 @@ void PostFXManager::Init()
 	pDistortion			= std::make_unique<NoParamPostFX>("Distortion");
 	pRadialBlur			= std::make_unique<NoParamPostFX>("RadialBlur");
 	pCursedRadialBlur	= std::make_unique<NoParamPostFX>("CursedRadialBlur");
-	pInvColor			= std::make_unique<NoParamPostFX>("InvColor");
+	pInvColor			= std::make_unique<ColorEffect>();
 	pBloom				= std::make_unique<Bloom>();
 	pFXAA				= std::make_unique<FXAA>();
 }

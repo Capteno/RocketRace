@@ -423,6 +423,9 @@
     <ClCompile Include="BonusMalusManager.cpp">
       <Filter>Fichiers sources</Filter>
     </ClCompile>
+    <ClCompile Include="ColorEffect.cpp">
+      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -730,6 +733,12 @@
     </ClInclude>
     <ClInclude Include="CameraType.h">
       <Filter>Fichiers d%27en-tête</Filter>
+    </ClInclude>
+    <ClInclude Include="NoParamPostFX.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="ColorEffect.h">
+      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

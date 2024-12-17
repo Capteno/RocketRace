@@ -145,6 +145,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Box.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="ChargeurOBJManager.cpp" />
+    <ClCompile Include="ColorEffect.cpp" />
     <ClCompile Include="CreationWithBlender.cpp" />
     <ClCompile Include="FXAA.cpp" />
     <ClCompile Include="Directionnelle.cpp" />
@@ -267,6 +268,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CameraType.h" />
     <ClInclude Include="ChargeurOBJManager.h" />
+    <ClInclude Include="ColorEffect.h" />
     <ClInclude Include="CreationWithBlender.h" />
     <ClInclude Include="functions.h" />
     <ClInclude Include="FXAA.h" />
@@ -276,6 +278,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="LightParams.h" />
     <ClInclude Include="LoadingScreen.h" />
     <ClInclude Include="MiniMapMesh.h" />
+    <ClInclude Include="NoParamPostFX.h" />
     <ClInclude Include="ParticleManager.h" />
     <ClInclude Include="ParticleSystem.h" />
     <ClInclude Include="ParticleType.h" />

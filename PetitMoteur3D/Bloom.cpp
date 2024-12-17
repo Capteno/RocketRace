@@ -97,9 +97,9 @@ namespace PM3D
 
 	void Bloom::Draw()
 	{
-		ID3DX11EffectSamplerVariable* variableSampler;
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2;
+		ID3DX11EffectSamplerVariable* variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
+		ID3DX11EffectShaderResourceVariable* variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
+		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2 = pEffet->GetVariableByName("textureEntree2")->AsShaderResource();
 
 		UpdateSize();
 
@@ -107,13 +107,8 @@ namespace PM3D
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
 		SetupRenderContext(pImmediateContext);
 
-
-
-		// =============== Extraction des zones lumineuses ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
-		
-
+		// Le sampler state  
+		variableSampler->SetSampler(0, pSampleState);
 
 		// Le constant buffer
 		PostFXParams sp;
@@ -124,11 +119,13 @@ namespace PM3D
 		pCB->SetConstantBuffer(pConstantBuffer);
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
 
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+
+
+
+		// =============== Extraction des zones lumineuses ===============
+		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
+		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
 		
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
 
 		// **** Rendu de l’objet 
@@ -144,11 +141,6 @@ namespace PM3D
 		pImmediateContext->ClearRenderTargetView(pPostFXRTV2, COULEUR);
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV2, nullptr);
 
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(pPostFXSRV1);
 
 		// **** Rendu de l’objet 
@@ -163,11 +155,6 @@ namespace PM3D
 		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
 
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(pPostFXSRV2);
 
 		// **** Rendu de l’objet 
@@ -186,14 +173,7 @@ namespace PM3D
 		pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
 
-		// Le sampler state 
-		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
-
-		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
-
-		variablePostFXTexture2 = pEffet->GetVariableByName("textureEntree2")->AsShaderResource();
 		variablePostFXTexture2->SetResource(pPostFXSRV1);
 
 		// **** Rendu de l’objet 

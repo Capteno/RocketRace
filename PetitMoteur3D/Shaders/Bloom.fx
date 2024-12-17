@@ -31,8 +31,10 @@ float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
 {
     float4 color = textureEntree.Sample(SampleState, input.Tex);
     float luminance = dot(color.rgb, float3(0.2126, 0.7152, 0.0722)); // Luminance perceptuelle
-    //float luminance = dot(color.rgb, float3(1.0, 0.0, 0.0)); // Luminance perceptuelle
-    if (luminance > BloomThreshold) {
+    //float luminance = dot(color.rgb, float3(0.4, 0.35294, 0.0)); // Luminance perceptuelle
+    bool isBright = color.rgb == float3(0.4, 0.35294, 0.0);
+    if (isBright)
+    {
         return color * BloomIntensity;
     } else {
         return float4(0.0, 0.0, 0.0, 0.0); // Ignorer les zones sombres

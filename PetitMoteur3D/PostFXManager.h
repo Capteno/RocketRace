@@ -3,6 +3,7 @@
 #include "NoParamPostFX.h"
 #include "Bloom.h"
 #include "FXAA.h"
+#include "ColorEffect.h"
 
 using namespace PM3D;
 
@@ -39,7 +40,7 @@ private:
 	std::unique_ptr<NoParamPostFX>	pDistortion;
 	std::unique_ptr<NoParamPostFX>	pRadialBlur;
 	std::unique_ptr<NoParamPostFX>	pCursedRadialBlur;
-	std::unique_ptr<NoParamPostFX>	pInvColor;
+	std::unique_ptr<ColorEffect>	pInvColor;
 	std::unique_ptr<Bloom>			pBloom;
 	std::unique_ptr<FXAA>			pFXAA;
 

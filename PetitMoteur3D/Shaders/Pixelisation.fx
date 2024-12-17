@@ -19,8 +19,8 @@ SamplerState SampleState; // l’état de sampling
 SamplerState clampSampler
 {
     Filter = MIN_MAG_MIP_LINEAR;
-    AddressU = CLAMP;
-    AddressV = CLAMP;
+    AddressU = Mirror;
+    AddressV = Mirror;
 };
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
