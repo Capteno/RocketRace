@@ -80,6 +80,7 @@ namespace PM3D
 		void SetFocus(bool focus) { windowHasFocus = focus; }
 
 		void RandomResize();
+		void SetResize(int posX, int posY, int width, int height);
 		void InitRandom();
 
 	};

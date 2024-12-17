@@ -332,6 +332,11 @@ void MoteurWindows::RandomResize() {
 	SendMessage(hMainWnd, WM_TIMER, TIMER, 0);
 }
 
+void MoteurWindows::SetResize(int posX, int posY, int width, int height) {
+	MoveWindow(hMainWnd, posX, posY, width, height, TRUE);
+	SendMessage(hMainWnd, WM_TIMER, TIMER, 0);
+}
+
 void MoteurWindows::InitRandom() {
 	gen = std::mt19937(rd());
 

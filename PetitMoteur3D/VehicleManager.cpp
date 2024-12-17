@@ -25,7 +25,7 @@ void VehicleManager::HandleInput() {
 
 	if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
 
-		if (InputManager::GetInstance()->ToucheAppuyee(DIK_SPACE) && pVehicle->GetCurrentSpeed() < 0.1) {
+		if (InputManager::GetInstance()->ToucheAppuyee(DIK_SPACE) && pVehicle->GetCurrentSpeed() < 0.2) {
 			SideUpVehicle();
 		}
 		if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {
