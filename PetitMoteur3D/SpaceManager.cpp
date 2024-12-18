@@ -90,7 +90,7 @@ void SpaceManager::Update() {
 
 void SpaceManager::MoveStorm() {
 
-	float angle = PxPi / 1800 * level/3;													// < === A AJUSTER PLUS TARD
+	float angle = PxPi / 1800 * (level+2) / 8;													// < === A AJUSTER PLUS TARD
 	PxQuat rotation(-angle, PxVec3(1, 0, 0));
 
 	PxTransform currentTransform = pStorm->GetRigidStatic()->getGlobalPose();
