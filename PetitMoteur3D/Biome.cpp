@@ -52,8 +52,11 @@ void Biome::EraseAllBoosts() {
 				[](const auto& visTrigger) {
 					PxShape* pShape;
 					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost;
+					if (pShape && pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost) {
+						delete visTrigger;
+						return true;
+					}
+					return false;
 				}),
 			visTriggers.end()
 		);
@@ -146,8 +149,11 @@ void Biome::EraseAllMysteries() {
 				[](const auto& visTrigger) {
 					PxShape* pShape;
 					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (!pShape) return false;
-					return pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+					if (pShape && pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox) {
+						delete visTrigger;
+						return true;
+					}
+					return false;
 				}),
 			visTriggers.end()
 		);
