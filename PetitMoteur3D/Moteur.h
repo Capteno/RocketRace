@@ -55,7 +55,7 @@
 
 namespace PM3D
 {
-	enum GameState { TITLESCREEN, GAME, PAUSE, ENDSCREEN, LOADING };
+	enum GameState { TITLESCREEN, COUNTDOWN, GAME, PAUSE, ENDSCREEN, LOADING };
 //
 //   TEMPLATE : Moteur
 //
@@ -237,9 +237,10 @@ private:
 
 			BonusMalusManager::GetInstance().Update();
 		}
-		else if (gameState == ENDSCREEN) {
+		else {
 			AudioManager::GetInstance().Update();
 		}
+
 		UIManager::GetInstance().UpdateUI();
 	}
 
@@ -250,7 +251,7 @@ private:
 			return;
 		}
 
-		if (gameState == GAME || gameState == PAUSE) {
+		if (gameState == GAME || gameState == PAUSE || gameState == COUNTDOWN) {
 
 			// ===== Shadow Maps =====
 			BeginRenderShadowMaps();
@@ -282,7 +283,7 @@ private:
 		// ===== Scene & Post FX =====
 		PostFXManager::GetInstance().BeginRenderPostFX();
 
-		if (gameState == GAME || gameState == PAUSE) {
+		if (gameState == GAME || gameState == PAUSE || gameState == COUNTDOWN) {
 			SpaceManager::GetInstance().Draw(); // On dessine la scène
 
 			BeginRenderTransparent();
@@ -295,7 +296,7 @@ private:
 
 		PostFXManager::GetInstance().EndRenderPostFX();
 
-		if (gameState == GAME || gameState == PAUSE) {
+		if (gameState == GAME || gameState == PAUSE || gameState == COUNTDOWN) {
 			// ===== UI =====
 			BeginRenderMiniMap();
 			UIManager::GetInstance().UpdateMiniMap();

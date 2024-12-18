@@ -61,6 +61,23 @@ void ImGuiManager::Draw()
 	if (ImGui::Button("Night"))
 		BonusMalusManager::GetInstance().Night();
 
+	if (ImGui::Button("Malus")) {
+
+		const int nbRandomMalus = std::rand() % 100;
+
+		// -- Else if pour le moment peut changer -- //
+
+		if (nbRandomMalus < 0) {
+			BonusMalusManager::GetInstance().resize();
+		}
+		else if (nbRandomMalus < 50) {
+			BonusMalusManager::GetInstance().colorEffect();
+		}
+		else if (nbRandomMalus < 101) {
+			BonusMalusManager::GetInstance().pixelisation();
+		}
+	}
+
 	bool bMute = AudioManager::GetInstance().GetMute();
 	if (ImGui::Checkbox("Mute", &bMute))
 	{

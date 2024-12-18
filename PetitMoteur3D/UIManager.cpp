@@ -130,6 +130,9 @@ void UIManager::Init() {
 		auto pPolice3 = std::make_unique<Gdiplus::Font>(pFontFamily, 60.0f,
 			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 		AddFont("verybig", std::move(pPolice3));
+		auto pPolice4 = std::make_unique<Gdiplus::Font>(pFontFamily, 100.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("gigantic", std::move(pPolice4));
 	}
 	free(pFontFamily);
 
@@ -158,11 +161,15 @@ void UIManager::Init() {
 	// Flèche sur la minimap
 	AddUIImage("miniMap", XMINT2(height / 5.5-8, height / 5.5+8), XMINT2(16, 16), "Textures/upArrow.dds", f_void);
 
+	//Compte a rebourd
+	AddUIText("countdown", XMINT2(width / 2 - 75, height / 2 + 75), XMINT2(150, 150),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 255, 255, 255), "gigantic", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+
 	// Informations
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
 		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 	AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
-		XMINT4(255, 0, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
+		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 
 	// Compteur de vitesse - Dysfonctionnel
 	AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), "Textures/speed.dds", f_void);
@@ -326,8 +333,8 @@ void UIManager::UpdateBonusMalusUI() {
 
 	int n = 0;
 	for (auto& pair : map) {
-		MoveUIObject(pair.second, width - 260*width/originalWidth, (100 + n * 40) * height / originalHeight);
-		MoveUIBar(pair.second+"Bar", width - 220 * width / originalWidth, (95 + n * 40) * height / originalHeight);
+		MoveUIObject(pair.second, width - 50*width/originalWidth, (100 + n * 40) * height / originalHeight);
+		MoveUIBar(pair.second+"Bar", width - 260 * width / originalWidth, (95 + n * 40) * height / originalHeight);
 		n++;
 		UpdateUIBar(pair.second + "Bar", (float)pair.first / BONUS_MALUS_DURATION);
 		ShowUIBar(pair.second + "Bar");
@@ -373,13 +380,63 @@ void UIManager::UpdateUI() {
 	stream2 << std::fixed << std::setprecision(3) << MoteurWindows::GetInstance().GetBestScore();
 	std::string s0 = stream2.str();
 
+	std::stringstream stream3;
+	stream3 << std::fixed << std::setprecision(0) << countdown.count();
+	std::string cd = stream3.str();
 
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
 	case TITLESCREEN: //Affichage de l'écran titre
 		ShowUIObject("titlescreen");
 		ShowUIObject("titlescreenButton");
+
+		AudioManager::GetInstance().SetIsGameScreen(false);
+		countdown = std::chrono::duration<double>(3);
+		startTime = std::chrono::high_resolution_clock::time_point();
 		break;
+	case COUNTDOWN:
+		if (startTime == std::chrono::high_resolution_clock::time_point()) {
+			startTime = std::chrono::high_resolution_clock::now();
+			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
+			SpaceManager::GetInstance().Update();				// On met à jour la scène
+			SpaceManager::GetInstance().Anime(0.01);		// On anime la scène
+			LightManager::GetInstance().Update();				// On met à jour les lumières
+			ParticleManager::GetInstance().Update();			// On met à jour les particules
+
+			BonusMalusManager::GetInstance().update();
+		}
+		countdown = startTime - std::chrono::high_resolution_clock::now() +3s;
+		if ((int)countdown.count() > 0) {
+			firstCallEndscreen = true;
+
+			ShowUIObject("miniMap");
+			int n = SpaceManager::GetInstance().GetPercent();
+			UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
+			ShowUIBar("stormBar");
+			ShowUIObject("skull");
+			ShowUIObject("car");
+
+			UpdateBonusMalusUI();
+
+			ShowUIObject("speedPanel");
+			ShowUIObject("speedArrow");
+
+			ShowUIObject("pauseButton");
+
+			ShowUIObject("speed");
+			ShowUIObject("chrono");
+			UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
+
+			UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+
+			UpdateUIText("countdown", std::wstring(cd.begin(), cd.end()));
+			ShowUIObject("countdown");
+		}
+		else {
+			MoteurWindows::GetInstance().SetGameState(GAME);
+			Chronometer::GetInstance().Start();
+			AudioManager::GetInstance().OnPlay();
+		}
 	case GAME: //Affichage de l'UI en jeu
 
 		firstCallEndscreen = true;
@@ -404,6 +461,9 @@ void UIManager::UpdateUI() {
 
 		UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
 		//UpdateMiniMap();
+
+		AudioManager::GetInstance().SetIsGameScreen(true);
+
 		break;
 	case PAUSE: //Affichage de l'UI de pause et de l'UI en jeu
 
@@ -439,12 +499,10 @@ void UIManager::UpdateUI() {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
 
-		ShowUIObject("soundBG");
-		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
-		else { ShowUIObject("soundPlus"); }
-		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
-		else { ShowUIObject("soundMinus"); }
-		ShowUIObject("sound");
+		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
+		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
+		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
+		AudioManager::GetInstance().SetIsGameScreen(false);
 
 		break;
 	case ENDSCREEN: //Affichage de l'écran de fin
@@ -478,6 +536,9 @@ void UIManager::UpdateUI() {
 				AudioManager::GetInstance().SetVolumeEvent("event:/OST/NewRecord", AudioManager::GetInstance().PercentagetodB(AudioManager::GetInstance().GetCurrentVolume()));
 			}
 		}
+
+		AudioManager::GetInstance().SetIsGameScreen(false);
+
 		break;
 	default:
 		break;
@@ -498,13 +559,17 @@ void UIManager::DetectHoverOnButton(long x, long y) {
 	auto h = height;
 	for (auto& pair : uiObjects) {
 		if (pair.second->IsPressed(static_cast<float>(x) / w, static_cast<float>(y) / h)) {
-			if (!pair.second->IsHovered() && pair.second->IsButton())
+			if (!pair.second->IsHovered() && pair.second->IsButton()) {
 				pair.second->HoverAnimation();
-
+				if (isFirstHover) {
+					isFirstHover = false;
+					AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Hover");
+				}
+			}
 		}
 		else if (pair.second->IsHovered() && pair.second->IsButton()) {
 			pair.second->RemoveHoverAnimation();
-
+			isFirstHover = true;
 		}
 	}
 }
