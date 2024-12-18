@@ -75,7 +75,7 @@ void BiomeFroid::InitReliefs() {
 void BiomeFroid::InitMoon() {
 	ChargeurOBJ chargeurMoon;
 
-	chargeurMoon.Chargement(ParametresChargement{ "Moon2.obj", ".\\modeles\\Global\\" });
+	chargeurMoon.Chargement(ParametresChargement{ "moon.obj", ".\\modeles\\Global\\" });
 	std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeurMoon);
 	pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 	backSets.push_back(new DirectXMeshObject(std::move(pDirectXOBJ)));
@@ -93,10 +93,10 @@ void BiomeFroid::InitDeathZones() {
 }
 
 void BiomeFroid::InitIcyTerrain() {
-	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceIn);
+	PxRigidStatic* pLacRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eIceIn);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacRigidStatic)));
 
-	PxRigidStatic* pLacBordureRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", ".\\modeles\\BiomeFroid\\", 0.0f, false, STypeObject::eIceOut);
+	PxRigidStatic* pLacBordureRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", ".\\modeles\\BiomeFroid\\Lac\\", 0.0f, false, STypeObject::eIceOut);
 	invTriggers.push_back(new PhysXStaticObject(std::move(pLacBordureRigidStatic)));
 }
 
