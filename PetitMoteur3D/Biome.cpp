@@ -39,7 +39,7 @@ void Biome::InitBoosts(std::string cheminFichier) {
 			CreateVisTrigger(PxQuat(rotX, rotY, 0.0f, 1.0f), 
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
 				true, 
-				STypeObject::eTriggerBoost);
+				STypeObject::eTriggerSuperBoost);
 		}
 	}
 	file.close();
