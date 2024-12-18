@@ -68,6 +68,7 @@ namespace PM3D
 		pSwapChain = nullptr;
 		pRenderTargetView = nullptr;
 		mSolidCullBackRS = nullptr;
+		mSolidCullBackRSNoClip = nullptr;
 		pDepthStencilState = nullptr;
 		pDepthStencilStateDisabled = nullptr;
 		alphaBlendEnable = nullptr;
@@ -151,7 +152,10 @@ namespace PM3D
 		rsDesc.DepthClipEnable = true;
 		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
 
-		pImmediateContext->RSSetState(mSolidCullBackRS);
+		rsDesc.DepthClipEnable = false;
+		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRSNoClip);
+
+		ActiverClipping();
 
 		pD3DDevice->QueryInterface(__uuidof(ID3D11Debug), reinterpret_cast<void**>(&debug));
 	}
@@ -170,6 +174,7 @@ namespace PM3D
 		DXRelacher(pDepthStencilView);
 		DXRelacher(pDepthTexture);
 		DXRelacher(mSolidCullBackRS);
+		DXRelacher(mSolidCullBackRSNoClip);
 		DXRelacher(pDepthStencilState);
 		DXRelacher(pDepthStencilStateDisabled);
 		DXRelacher(alphaBlendEnable);
@@ -412,6 +417,16 @@ namespace PM3D
 	void DispositifD3D11::DesactiverDepthBuffer()
 	{
 		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled, 1);
+	}
+
+	void DispositifD3D11::ActiverClipping()
+	{
+		pImmediateContext->RSSetState(mSolidCullBackRS);
+	}
+
+	void DispositifD3D11::DesactiverClipping()
+	{
+		pImmediateContext->RSSetState(mSolidCullBackRSNoClip);
 	}
 
 	ID3D11Texture2D* DispositifD3D11::GetShadowMaps() { return pShadowMaps; }

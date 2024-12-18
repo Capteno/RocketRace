@@ -36,6 +36,7 @@ namespace PM3D
 		ID3D11DepthStencilView* pShadowMapDSVHeadlightD;
 
 		ID3D11RasterizerState* mSolidCullBackRS;
+		ID3D11RasterizerState* mSolidCullBackRSNoClip;
 
 		// Pour le mélange alpha (transparence)
 		ID3D11BlendState* alphaBlendEnable;
@@ -82,6 +83,9 @@ namespace PM3D
 
 		void ActiverDepthBuffer();
 		void DesactiverDepthBuffer();
+
+		void ActiverClipping();
+		void DesactiverClipping();
 	};
 }
 

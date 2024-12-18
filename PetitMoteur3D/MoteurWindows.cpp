@@ -282,6 +282,7 @@ void MoteurWindows::EndRenderTransparent() {
 
 void MoteurWindows::BeginRenderShadowMaps() {
 	pDispositif->SetViewPort(2048, 2048);
+	pDispositif->DesactiverClipping();
 }
 
 void MoteurWindows::MidRenderShadowMaps(STypeLight::Enum typeLight) {
@@ -295,6 +296,7 @@ void MoteurWindows::MidRenderShadowMaps(STypeLight::Enum typeLight) {
 
 void MoteurWindows::EndRenderShadowMaps() {
 	pDispositif->SetViewPort(pDispositif->GetLargeur(), pDispositif->GetHauteur());
+	pDispositif->ActiverClipping();
 }
 
 // ==================================================================================================================================================== //
