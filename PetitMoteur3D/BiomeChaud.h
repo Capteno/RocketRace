@@ -40,8 +40,6 @@ public:
 	void InitAnimals();
 	void InitCows();
 
-
-
 	void CreateCow(PxQuat quat);
 
 	void CreateHouse(PxQuat quat);

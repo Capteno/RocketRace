@@ -37,9 +37,8 @@ private:
     SSelectedView::Enum SelectedView = SSelectedView::CURRENT_VIEW;
 
 public:
-    // Accès à l'instance Singleton
     static CameraManager& GetInstance() {
-        static CameraManager instance;  // Instanciation paresseuse (lors du premier appel)
+        static CameraManager instance;
         return instance;
     }
 
@@ -56,8 +55,6 @@ public:
     XMMATRIX GetCurrentMatViewProj();
 
 	void SetSelectedView(SSelectedView::Enum view) { SelectedView = view; }
-
-    PxRigidActor* GetCameraToRemove(); // Permets de connaître la caméra qu'il faut retirer des objets de la scène de PhysX
 
     float GetWidth() { return width; }
     float GetHeight() { return height; }
@@ -107,7 +104,6 @@ public:
 		}
 	}
 
-    //frustrum
     void ExtractFrustumPlanes(XMMATRIX viewProjMatrix);
     bool IsObjectInFrustrum(BoundingBox* boundingBox);
 };

@@ -5,30 +5,36 @@ struct STypeObject
 	enum Enum
 	{
 		ePlanet = 0,
-
 		eVehicule = 1,
-		eCamera = 2,
 
-		eHardObject = 3,
-		eRelief = 4,
-		eHayBale = 5,
-		eDeadZone = 6,
-		eExitWall = 7,
+		// === Obstacles === //
 
-		eTriggerStorm = 8,
-		eTriggerChangingBiome = 9,
-		eTriggerEntryTunnel = 10,
-		eTriggerExitTunnel = 11,
-		eTriggerBoost = 12,
-		eTriggerSuperBoost = 13,
-		eTriggerMysterieBox = 14,
-		eTriggerGoalVache = 15,
+		eHardObject = 2,
+		eRelief = 3,
+		eHayBale = 4,
+		eDeadZone = 5,
+		eExitWall = 6,
 
-		eVache = 16,
-		ePenguin = 17,
-		ePolarBear =18,
+		// === Triggers === //
 
-		eIceIn = 19,
-		eIceOut = 20,
+		eTriggerStorm = 7,
+		eTriggerChangingBiome = 8,
+		eTriggerEntryTunnel = 9,
+		eTriggerExitTunnel = 10,
+		eTriggerBoost = 11,
+		eTriggerSuperBoost = 12,
+		eTriggerMysterieBox = 13,
+		eTriggerGoalVache = 14,
+
+		// === Animaux === //
+
+		eVache = 15,
+		ePenguin = 16,
+		ePolarBear =17,
+
+		// === Glace === //
+
+		eIceIn = 18,
+		eIceOut = 19,
 	};
 };

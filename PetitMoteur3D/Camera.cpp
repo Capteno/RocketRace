@@ -3,7 +3,9 @@
 
 void Camera::Init(	const XMVECTOR& position_in,
 					const XMVECTOR& direction_in,
-					const XMVECTOR& up_in, float largeur, float hauteur, ECameraType _camType) {
+					const XMVECTOR& up_in, 
+					float largeur, float hauteur, 
+					ECameraType _camType) {
 
 	camType = _camType;
 
@@ -68,6 +70,5 @@ void Camera::UpdateSize(float width, float height) {
 			pMatProj = XMMatrixOrthographicOffCenterLH(-halfHeight, halfHeight, -halfHeight, halfHeight, PLAN_RAPPROCHE, PLAN_ELOIGNE_FREE);
 		}
 	}
-
 	Update();
 }

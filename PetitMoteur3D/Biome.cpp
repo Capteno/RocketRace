@@ -180,7 +180,6 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 
 		if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
 			actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
-			actor != CameraManager::GetInstance().GetCameraToRemove()				&& 
 			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
 		}

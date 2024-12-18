@@ -91,7 +91,7 @@ void ImGuiManager::ShowContactInfo()
 {
 	if (ImGui::CollapsingHeader("Contact"))
 	{
-		HandleContact* handleContact = PhysXManager::GetInstance().GethandleContact();
+		HandleContact* handleContact = PhysXManager::GetInstance().GetHandleContact();
 
 		bool stormContact = handleContact->GetStormContact();
 		if (ImGui::Checkbox("Storm Contact", &stormContact))

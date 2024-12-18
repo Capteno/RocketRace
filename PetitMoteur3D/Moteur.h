@@ -65,8 +65,6 @@ public:
 	// Getters
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 
-	XMMATRIX t;
-
 	GameState GetGameState() { return gameState; }
 	void SetGameState(GameState _gameState) { 
 		gameState = _gameState; 

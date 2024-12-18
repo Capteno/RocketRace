@@ -16,12 +16,6 @@ void AudioManager::Init() {
     LoadEvents();
 	OnTitleScreen();
     SetVolumeAllEvents(PercentagetodB(currentVolume));
-
-#ifdef _DEBUG
-    FMOD::System* system;
-    FMOD::System_Create(&system);
-    system->init(512, FMOD_INIT_NORMAL | FMOD_INIT_PROFILE_ENABLE, nullptr);
-#endif
 }
 
 // ==================================================================================================================================================== //
