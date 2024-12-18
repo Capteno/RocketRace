@@ -29,6 +29,10 @@ public:
 	XMVECTOR GetDirLight() const { return dirLight; }
 	XMVECTOR GetUpLight() const { return upLight; }
 
+	void SetAmbient(XMVECTOR ambient) { lightParams.Ambient = ambient; }
+	void SetDiffuse(XMVECTOR diffuse) { lightParams.Diffuse = diffuse; }
+	void SetSpecular(XMVECTOR specular) { lightParams.Specular = specular; }
+
 	LightParams GetLightParams(XMMATRIX matWorld);
 
 	std::vector<XMFLOAT4> GetPlanes() const { return planes; }

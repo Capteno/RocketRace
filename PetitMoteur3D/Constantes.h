@@ -19,6 +19,7 @@ constexpr float  COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 // ====================================================================== MOTEUR ====================================================================== //
 
 constexpr int BONUS_MALUS_DURATION = 361;
+constexpr int BOOST_BLUR_DURATION = 60;
 
 constexpr int RESIZE_INTERVAL = 30;
 

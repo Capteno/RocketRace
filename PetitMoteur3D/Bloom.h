@@ -19,7 +19,7 @@ namespace PM3D
 		ID3DX11EffectPass* blurVPass = nullptr;
 		ID3DX11EffectPass* combinePass = nullptr;
 
-		float	bloomIntensity	= 1.0f; // Intensité du bloom.
+		float	bloomIntensity	= 2.0f; // Intensité du bloom.
 		int		blurRadius		= 5;     // Rayon de flou.
 
 		struct PostFXParams // toujours un multiple de 16 pour les constantes

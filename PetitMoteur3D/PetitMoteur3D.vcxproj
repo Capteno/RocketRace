@@ -162,6 +162,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Penguin.cpp" />
     <ClCompile Include="PolarBear.cpp" />
     <ClCompile Include="PostFXManager.cpp" />
+    <ClCompile Include="RadialBlur.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderManager.cpp" />
     <ClCompile Include="SpotTunnel.cpp" />
@@ -287,6 +288,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="PostFXManager.h" />
     <ClInclude Include="Profiler.h" />
     <ClInclude Include="PostFX.h" />
+    <ClInclude Include="RadialBlur.h" />
     <ClInclude Include="SelectedView.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="ShaderManager.h" />
@@ -368,7 +370,6 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <FxCompile Include="Shaders\InvColor.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
     <FxCompile Include="Shaders\MiniPhong.fx" />
-    <FxCompile Include="Shaders\MiniPhongSM.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
     <FxCompile Include="Shaders\Pixelisation.fx" />
     <FxCompile Include="Shaders\FinishingPostFX.fx" />

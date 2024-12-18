@@ -30,13 +30,22 @@ VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 co
 float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
 {
     float4 color = textureEntree.Sample(SampleState, input.Tex);
-    float luminance = dot(color.rgb, float3(0.2126, 0.7152, 0.0722)); // Luminance perceptuelle
-    //float luminance = dot(color.rgb, float3(0.4, 0.35294, 0.0)); // Luminance perceptuelle
-    bool isBright = color.rgb == float3(0.4, 0.35294, 0.0);
-    if (isBright)
+    
+    bool isHeadlight = color.a == 1.0;
+    bool isRearlight = abs(color.a - 0.99) < 0.01;
+    
+    if (isHeadlight)
     {
-        return color * BloomIntensity;
-    } else {
+        color.rgb = float3(1.0, 0.886850, 0.0); // Jaune
+        return float4(color.rgb * BloomIntensity / 10.0, 0.0);
+    }
+    else if (isRearlight)
+    {
+        color.rgb = float3(1.0, 0.172802, 0.210455); // Rouge
+        return float4(color.rgb * BloomIntensity / 10.0, 0.0);
+    }
+    else 
+    {
         return float4(0.0, 0.0, 0.0, 0.0); // Ignorer les zones sombres
     }
 }
@@ -75,7 +84,7 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
     for (int i = -BlurRadius; i <= BlurRadius; i++)
     {
         float weight = exp(-0.5 * (i / BlurRadius) * (i / BlurRadius));
-        blurredColor += textureEntree.Sample(SampleState, input.Tex + float2(0.0, i) * texelSize) * weight;
+        blurredColor += 10*textureEntree.Sample(SampleState, input.Tex + float2(0.0, i) * texelSize) * weight;
         sumWeights += weight;
     }
     return blurredColor / sumWeights;

@@ -29,8 +29,8 @@ SamplerState SampleState; // l’état de sampling
 
 float4 SkyBoxPS(VS_Sortie vs) : SV_Target
 {
-    return textureEntree.Sample(SampleState, 
-    vs.worldPos);
+    float3 color = textureEntree.Sample(SampleState, vs.worldPos).rgb;
+    return float4(color, 0.0f);
 }
 technique11 SkyBox
 {

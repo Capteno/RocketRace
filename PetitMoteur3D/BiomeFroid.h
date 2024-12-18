@@ -24,7 +24,6 @@ public:
 	void InitMoon();
 
 	void InitDeathZones();
-	void InitWaterZones();
 
 	void InitIcyTerrain();
 
@@ -62,14 +61,10 @@ public:
 	void CreateBear(PxQuat quat);
 
 	void CreatePenguin(PxQuat quat);
-	void CreatePenguin1(PxQuat quat);
-	void CreatePenguin2(PxQuat quat);
 
 	void CreateHouse(PxQuat quat);
 	void CreateHouse1(PxQuat quat);
 	void CreateHouse2(PxQuat quat);
-
-	void CreateIgloo(PxQuat quat);
 
 	virtual void ReplaceBonusMalus() override;
 	virtual void ReplaceAnimals() override;

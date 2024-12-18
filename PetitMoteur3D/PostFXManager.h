@@ -4,6 +4,7 @@
 #include "Bloom.h"
 #include "FXAA.h"
 #include "ColorEffect.h"
+#include "RadialBlur.h"
 
 using namespace PM3D;
 
@@ -38,7 +39,7 @@ private:
 
 	std::unique_ptr<NoParamPostFX>	pPixelisation;
 	std::unique_ptr<NoParamPostFX>	pDistortion;
-	std::unique_ptr<NoParamPostFX>	pRadialBlur;
+	std::unique_ptr<RadialBlur>	pRadialBlur;
 	std::unique_ptr<NoParamPostFX>	pCursedRadialBlur;
 	std::unique_ptr<ColorEffect>	pInvColor;
 	std::unique_ptr<Bloom>			pBloom;
@@ -49,7 +50,7 @@ private:
 	bool bRadialBlur		= false;
 	bool bCursedRadialBlur	= false;
 	bool bBloom				= false;
-	bool bFXAA				= false;
+	bool bFXAA				= true;
 	bool bInvColor			= false;
 
 public:
@@ -76,6 +77,7 @@ public:
 
 	std::unique_ptr<FXAA>& GetFXAAPostFX() { return pFXAA; }
 	std::unique_ptr<Bloom>& GetBloomPostFX() { return pBloom; }
+	std::unique_ptr<RadialBlur>& GetRadialBlurPostFX() { return pRadialBlur; }
 
 	void Init();
 

@@ -40,7 +40,7 @@ void Headlight::Update()
 
 	const XMMATRIX rotationMatrix = XMMatrixRotationAxis(upLight, angleDeviation);
 	dirLight = XMVector3Transform(dirLight, rotationMatrix);
-	dirLight = XMVectorAdd(dirLight, -0.15f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
+	dirLight = XMVectorAdd(dirLight, -0.10f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
 
 	lightParams.Position = posLight;
 	matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);

@@ -70,6 +70,8 @@ public:
 		gameState = _gameState; 
 	}
 
+	void SetIsNight(bool _isNight) { isNight = _isNight; }
+
 protected: 
 	int64_t TempsSuivant = 0;							//
 	int64_t TempsCompteurPrecedent = 0;					//	Variables pour le temps de l’animation 
@@ -99,7 +101,8 @@ protected:
 
 	GameState gameState = TITLESCREEN;
 	bool bBoucle = true;
-	double bestScore =0 ;
+	double bestScore = 0 ;
+	bool isNight = false;
 public:
 
 // ==================================================================================================================================================== //
@@ -135,7 +138,7 @@ public:
 		ParticleManager::GetInstance().Init();						// Initialisation des systemes de particules
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
 
-		BonusMalusManager::GetInstance().init();					// Initialisation des bonus/malus
+		BonusMalusManager::GetInstance().Init();					// Initialisation des bonus/malus
 
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
 
@@ -233,7 +236,7 @@ private:
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
 
-			BonusMalusManager::GetInstance().update();
+			BonusMalusManager::GetInstance().Update();
 		}
 		else {
 			AudioManager::GetInstance().Update();
@@ -270,10 +273,10 @@ private:
 			SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
 
 			MidRenderShadowMaps(STypeLight::HEADLIGHT_G);
-			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
+			if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
 
 			MidRenderShadowMaps(STypeLight::HEADLIGHT_D);
-			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
+			if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
 
 			EndRenderShadowMaps();
 		}
