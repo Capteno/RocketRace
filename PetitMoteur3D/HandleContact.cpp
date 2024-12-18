@@ -27,13 +27,16 @@ void HandleContact::onContactModify(PxContactModifyPair* const pairs, PxU32 nbPa
 
         bool isVehicle_Vache        =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
+
         bool isVehicle_Penguin      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
+
         bool isVehicle_PolarBear    =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePolarBear) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePolarBear);
         
         bool isVehicle_Haybale      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHayBale) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHayBale);
+
         bool isVehicle_HardObject   =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eHardObject) ||
                                         (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eHardObject);
 
@@ -61,10 +64,8 @@ void HandleContact::onContactModifyCow(const PxShape* shape0, const PxShape* sha
     if (actor0) {
         Vache* vache = static_cast<Vache*>(actor0->userData);
 
-        if (vache) {    // Si l'actor 0 est la vache
-            vache->SetIsHit(true);
-        }
-        else {          // Si l'actor 1 est la vache
+        if (vache) { vache->SetIsHit(true); }   // Si l'actor 0 est la vache
+        else {                                  // Si l'actor 1 est la vache
             PxActor* actor1 = shape1->getActor();
 
             if (actor1) {
@@ -82,10 +83,8 @@ void HandleContact::onContactModifyPenguin(const PxShape* shape0, const PxShape*
     if (actor0) {
         Penguin* penguin = static_cast<Penguin*>(actor0->userData);
 
-        if (penguin) {      // Si l'actor 0 est le pingouin
-            penguin->SetIsHit(true);
-        }
-        else {              // Si l'actor 1 est le pingouin
+        if (penguin) { penguin->SetIsHit(true); }   // Si l'actor 0 est le pingouin
+        else {                                      // Si l'actor 1 est le pingouin
             PxActor* actor1 = shape1->getActor();
 
             if (actor1) {
@@ -103,10 +102,8 @@ void HandleContact::onContactModifyPolarBear(const PxShape* shape0, const PxShap
     if (actor0) {
         PolarBear* polarBear = static_cast<PolarBear*>(actor0->userData);
 
-        if (polarBear) {      // Si l'actor 0 est l'ours
-            polarBear->SetIsHit(true);
-        }
-        else {              // Si l'actor 1 est l'ours
+        if (polarBear) { polarBear->SetIsHit(true); }   // Si l'actor 0 est l'ours
+        else {                                          // Si l'actor 1 est l'ours
             PxActor* actor1 = shape1->getActor();
 
             if (actor1) {
@@ -261,20 +258,8 @@ void HandleContact::onContact(const PxContactPairHeader& pairHeader, const PxCon
         PxFilterData filterData0 = shape0->getSimulationFilterData();
         PxFilterData filterData1 = shape1->getSimulationFilterData();
 
-        bool isCamera_HardObject =  (filterData0.word0 == STypeObject::eCamera && filterData1.word0 == STypeObject::eHardObject) || 
-                                    (filterData1.word0 == STypeObject::eCamera && filterData0.word0 == STypeObject::eHardObject);
-
         bool isVehicle_DeadZone  =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eDeadZone) ||
                                     (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eDeadZone);
-
-        bool isVehicle_Vache     =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eVache) ||
-                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eVache);
-        
-        bool isVehicle_Penguin   =  (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePenguin) ||
-                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePenguin);
-
-        bool isVehicle_PolarBear = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::ePolarBear) ||
-                                   (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::ePolarBear);
 
         bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eIceIn) ||
                                    (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eIceIn);

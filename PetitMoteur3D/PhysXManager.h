@@ -69,7 +69,11 @@ public:
     PxMaterial*             GetMaterial()               { return pxMaterial; }
     PxPvd*                  GetPvd()                    { return pxPvd; }
 
-	HandleContact* GethandleContact() { return myCallback; }
+	HandleContact* GetHandleContact() { return myCallback; }
+
+    // ==================================================================================================================================================== //
+    // ======================================================================== UTILS ===================================================================== //
+    // ==================================================================================================================================================== //
 
     bool isActorInAreaVehicule(PxRigidActor* actor);
     PxQuat GetQuaternionWithPos(PxVec3 centerToPosOBJ);

@@ -22,9 +22,7 @@ private:
 public:
 	VehiculeCamera() = default;
 
-	~VehiculeCamera() {
-		vehicule = nullptr;
-	}
+	~VehiculeCamera() { vehicule = nullptr; }
 	
 	void Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
 

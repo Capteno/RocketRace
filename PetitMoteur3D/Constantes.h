@@ -65,8 +65,8 @@ constexpr float ORIENTATION_LEVEL	= 0.0f * XM_PI/2;						//
 																			//
 // =========================== FIRST PERSON CAM =========================== //
 																			//
-constexpr float Y_DIFF_FIRST		= 1.0f;									//
-constexpr float Z_DIFF_FIRST		= 1.5f;									//
+constexpr float Y_DIFF_FIRST		= 1.1f;									//
+constexpr float Z_DIFF_FIRST		= 2.3f;									//
 constexpr float ORIENTATION_FIRST	= 0.0f * XM_PI / 2;						//
 																			//
 // =========================== THIRD PERSON CAM =========================== //
