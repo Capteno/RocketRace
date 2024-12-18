@@ -74,7 +74,6 @@ public:
 
     void OnTitleScreen();
     void OnPlay();
-    void OnRetry();
     void OnMute();
     void OnEntryBiomeWarm();
     void OnEntryBiomeCold();
