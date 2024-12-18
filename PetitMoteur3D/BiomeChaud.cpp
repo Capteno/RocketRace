@@ -88,7 +88,7 @@ void BiomeChaud::InitBoostsMysteries() {
 
 void BiomeChaud::InitTriggers() {
 	InitTriggChangementBiome();
-	//InitBoostsMysteries();
+	InitBoostsMysteries();
 	InitTriggGoalVache();
 	InitTriggTunnel();
 }

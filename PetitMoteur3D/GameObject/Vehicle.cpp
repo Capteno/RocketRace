@@ -163,7 +163,7 @@ void Vehicle::stepPhysics(float timestep)
 	forwardSpeed		= linearVelocity.dot(forwardVector);
 
 	if (isTakingBoost) {
-		Boost(40);
+		Boost(35);
 		isTakingBoost = false;
 	}
 

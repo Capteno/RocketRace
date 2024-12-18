@@ -36,10 +36,10 @@ void Biome::InitBoosts(std::string cheminFichier) {
 		float rotX, rotY, rotZ, rotW;
 
 		if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-			CreateVisTrigger(PxQuat(rotX, rotY, 0.0f, 1.0f), 
+			CreateVisTrigger(PxQuat(rotX, rotY, rotZ, 1.0f),
 				*ChargeurOBJManager::GetInstance().GetChargeurOBJBoost(),
 				true, 
-				STypeObject::eTriggerBoost);
+				STypeObject::eTriggerSuperBoost);
 		}
 	}
 	file.close();
@@ -111,7 +111,7 @@ void Biome::AddMysteriesBox(std::string cheminFichier) {
 	while (std::getline(file, line)) {
 		std::istringstream lineStream(line);
 		float rotX, rotY, rotZ, rotW;
-		if ( (lineStream >> rotX >> rotY >> rotZ >> rotW) && IsQuatFree(PxQuat(rotX, rotY, 0.0f, 1.0f))) {
+		if ( (lineStream >> rotX >> rotY >> rotZ >> rotW) && IsQuatFree(PxQuat(rotX, rotY, rotZ, 1.0f))) {
 			freeQuatXY.push_back({ rotX, rotY, rotZ, rotW });
 		}
 	}
