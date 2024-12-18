@@ -164,8 +164,8 @@ void BiomeFroid::InitAnimals() {
 
 void BiomeFroid::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	//InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
-	//InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Bolt.txt");
+	InitMysteriesBox("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Malus.txt");
 	nbMysterieBoxTaken = 0;
 }
 
@@ -223,14 +223,6 @@ void BiomeFroid::InitExitWall() {
 	chargeurExitWall.Chargement(ParametresChargement{ "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\" });
 	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurExitWall, "BiomeFroid_ExitWall.obj", ".\\modeles\\BiomeFroid\\", 0.3f, STypeObject::eHardObject, true, false);
 	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
-}
-
-// ==================================================================================================================================================== //
-// ========================================================= INITIALISATION DES DEATHS ZONES ========================================================== //
-// ==================================================================================================================================================== //
-
-
-void BiomeFroid::InitWaterZones() {
 }
 
 // ==================================================================================================================================================== //
@@ -974,8 +966,8 @@ void BiomeFroid::ReplacePolarBears() {
 
 void BiomeFroid::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	//InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Bolt.txt");
 
-	//AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	AddMysteriesBox("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Malus.txt");
 	nbMysterieBoxTaken = 0;
 }
