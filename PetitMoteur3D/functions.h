@@ -21,8 +21,9 @@ static std::function<void()> f_pause = []() {
 static std::function<void()> f_restart = []() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
 	SpaceManager::GetInstance().RestartGame();
-	MoteurWindows::GetInstance().SetGameState(GAME);
+	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
 	AudioManager::GetInstance().OnRetry();
+	UIManager::GetInstance().ResetCountdown();
 	};
 static std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();
@@ -31,9 +32,7 @@ static std::function<void()> f_fullscreen = []() {
 	MoteurWindows::GetInstance().ChangeFullScreen();
 	};
 static std::function<void()> f_play = []() {
-	MoteurWindows::GetInstance().SetGameState(GAME);
-	Chronometer::GetInstance().Start();
-	AudioManager::GetInstance().OnPlay();
+	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
 	};
 static std::function<void()> f_volumeUp = []() {
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");

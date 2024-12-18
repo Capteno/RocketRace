@@ -26,7 +26,7 @@ void BonusMalusManager::resize()
 
 		UIManager::GetInstance().HideAllUI();
 	}
-	timeResize = BONUS_MALUS_DURATION;
+	timeResize = BONUS_MALUS_DURATION/2;
 	MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
 }
 
