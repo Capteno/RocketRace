@@ -162,13 +162,13 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         }
 
         if (isVehicule_Boost) {
-            VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+            BonusMalusManager::GetInstance().Boost();
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
             return;
         }
 
         if (isVehicule_SuperBoost) {
-            VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
+            BonusMalusManager::GetInstance().SuperBoost();
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
             return;
         }
@@ -218,7 +218,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
+    if (nbRandom > PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(); }
     else {
         AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 
