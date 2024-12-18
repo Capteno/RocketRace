@@ -400,40 +400,36 @@ void UIManager::UpdateUI() {
 	case COUNTDOWN:
 		if (startTime == std::chrono::high_resolution_clock::time_point()) {
 			startTime = std::chrono::high_resolution_clock::now();
-			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			SpaceManager::GetInstance().Anime(0.01);		// On anime la scène
-			LightManager::GetInstance().Update();				// On met à jour les lumières
-			ParticleManager::GetInstance().Update();			// On met à jour les particules
 
-			BonusMalusManager::GetInstance().Update();
+			//BonusMalusManager::GetInstance().Update();
 		}
 		countdown = startTime - std::chrono::high_resolution_clock::now() +3.5s;
 		if ((int)countdown.count() > 0) {
 			firstCallEndscreen = true;
 
 			ShowUIObject("miniMap");
-			int n = SpaceManager::GetInstance().GetPercent();
+			/*int n = SpaceManager::GetInstance().GetPercent();
 			UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
 			ShowUIBar("stormBar");
 			ShowUIObject("skull");
-			ShowUIObject("car");
+			ShowUIObject("car");*/
 
-			UpdateBonusMalusUI();
+			//UpdateBonusMalusUI();
 
-			ShowUIObject("speedPanel");
-			ShowUIObject("speedArrow");
-
-			ShowUIObject("pauseButton");
+			
+			/*ShowUIObject("pauseButton");
 
 			ShowUIObject("speed");
 			ShowUIObject("chrono");
 			UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
 
 			UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
-
+			*/
 			UpdateUIText("countdown", std::wstring(cd.begin(), cd.end()));
 			ShowUIObject("countdown");
+			break;
 		}
 		else {
 			MoteurWindows::GetInstance().SetGameState(GAME);
