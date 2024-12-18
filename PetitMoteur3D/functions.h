@@ -22,6 +22,9 @@ static std::function<void()> f_pause = []() {
 	}
 };
 static std::function<void()> f_restart = []() {
+	BonusMalusManager::GetInstance().Reset();
+	BonusMalusManager::GetInstance().Update();
+
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
 
 	SpaceManager::GetInstance().RestartGame();

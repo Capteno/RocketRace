@@ -11,6 +11,16 @@ void BonusMalusManager::Init()
 	timeColorEffect		= -1;
 	timeBoost			= -1;
 	timeSuperBoost		= -1;
+	timeNight = -1;
+}
+void BonusMalusManager::Reset()
+{
+	timePixelisation = 0;
+	timeResize = -1;
+	timeColorEffect = 0;
+	timeBoost = 0;
+	timeSuperBoost = 0;
+	timeNight = 0;
 }
 
 

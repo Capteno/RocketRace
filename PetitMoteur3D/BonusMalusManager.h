@@ -36,6 +36,7 @@ public:
 	int GetNightTime()			{ return timeNight; }
 
 	void Init();
+	void Reset();
 
 	void Resize();
 	void Pixelisation();
