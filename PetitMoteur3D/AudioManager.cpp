@@ -91,6 +91,7 @@ void AudioManager::LoadEvents() {
     LoadEvent("event:/DistanceSounds/Thunder");
 
     LoadEvent("event:/Event/EruptionVolcan");
+    LoadEvent("event:/Event/321");
 
     LoadEvent("event:/Menu/Volume");
     LoadEvent("event:/Menu/Hover");

@@ -2,43 +2,56 @@
 #include <functional>
 #include "MoteurWindows.h"
 
-
 static std::function<void()> f_void = []() {};
+
 static std::function<void()> f_pause = []() {
 	switch (MoteurWindows::GetInstance().GetGameState()) {
-	case GAME:
-		MoteurWindows::GetInstance().SetGameState(PAUSE);
-		Chronometer::GetInstance().Pause();
-		break;
-	case PAUSE:
-		MoteurWindows::GetInstance().SetGameState(GAME);
-		Chronometer::GetInstance().Resume();
-		break;
-	default:
-		break;
+
+		case GAME:
+			MoteurWindows::GetInstance().SetGameState(PAUSE);
+			Chronometer::GetInstance().Pause();
+			break;
+
+		case PAUSE:
+			MoteurWindows::GetInstance().SetGameState(GAME);
+			Chronometer::GetInstance().Resume();
+			break;
+
+		default:
+			break;
 	}
-	};
+};
 static std::function<void()> f_restart = []() {
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
+
 	SpaceManager::GetInstance().RestartGame();
 	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
+
 	AudioManager::GetInstance().OnRetry();
+	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+
 	UIManager::GetInstance().ResetCountdown();
-	};
+};
+
 static std::function<void()> f_quit = []() {
 	MoteurWindows::GetInstance().Quit();
-	};
+};
+
 static std::function<void()> f_fullscreen = []() {
 	MoteurWindows::GetInstance().ChangeFullScreen();
-	};
+};
+
 static std::function<void()> f_play = []() {
 	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
-	};
+	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+};
+
 static std::function<void()> f_volumeUp = []() {
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 	AudioManager::GetInstance().RaiseVolume();
-	};
+};
+
 static std::function<void()> f_volumeDown = []() {
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 	AudioManager::GetInstance().DecreaseVolume();
-	};
+};
