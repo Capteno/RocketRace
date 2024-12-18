@@ -52,7 +52,7 @@ void Biome::EraseAllBoosts() {
 				[](const auto& visTrigger) {
 					PxShape* pShape;
 					visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-					if (pShape && pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost) {
+					if (pShape && (pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerSuperBoost)) {
 						delete visTrigger;
 						return true;
 					}

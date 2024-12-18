@@ -153,6 +153,7 @@ void SpaceManager::RestartGame() {
 
 	// ==== REPLACE BONUS - MALUS ==== //
 	PlanetManager::GetInstance().GetBiomeWarm()->InitBoostsMysteries();
+	PlanetManager::GetInstance().GetBiomeCold()->InitBoostsMysteries();
 
 	// ===== RESTART CHRONO ===== //
 	Chronometer::GetInstance().Stop();
