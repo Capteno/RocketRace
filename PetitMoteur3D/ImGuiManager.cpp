@@ -37,46 +37,11 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
-	const float percent = 1 - SpaceManager::GetInstance().GetPercent();
-	ImGui::Text("Percent : %.2f", percent);
-
-	const PxReal friction = VehicleManager::GetInstance().GetVehicle()->GetDefaultMaterialFriction();
-	ImGui::Text("Friction : %.2f", friction);
-
 	if (ImGui::Button("Boost"))
 		BonusMalusManager::GetInstance().Boost();
 
 	if (ImGui::Button("SuperBoost"))
 		BonusMalusManager::GetInstance().SuperBoost();
-
-	if (ImGui::Button("Resize"))
-		BonusMalusManager::GetInstance().Resize();
-
-	if (ImGui::Button("Pixelisation"))
-		BonusMalusManager::GetInstance().Pixelisation();
-
-	if (ImGui::Button("ColorEffect"))
-		BonusMalusManager::GetInstance().ColorEffect();
-
-	if (ImGui::Button("Night"))
-		BonusMalusManager::GetInstance().Night();
-
-	if (ImGui::Button("Malus")) {
-
-		const int nbRandomMalus = std::rand() % 100;
-
-		// -- Else if pour le moment peut changer -- //
-
-		if (nbRandomMalus < 0) {
-			BonusMalusManager::GetInstance().resize();
-		}
-		else if (nbRandomMalus < 50) {
-			BonusMalusManager::GetInstance().colorEffect();
-		}
-		else if (nbRandomMalus < 101) {
-			BonusMalusManager::GetInstance().pixelisation();
-		}
-	}
 
 	bool bMute = AudioManager::GetInstance().GetMute();
 	if (ImGui::Checkbox("Mute", &bMute))
@@ -84,10 +49,8 @@ void ImGuiManager::Draw()
 		AudioManager::GetInstance().OnMute();
 	}
 
-	bool bFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
-	ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
-
 	ShowContactInfo();
+	ShowBonusMalusInfo();
 	ShowProfilerInfo();
 	ShowCameraInfo();
 	ShowVehicleInfo();
@@ -116,6 +79,41 @@ void ImGuiManager::ShowContactInfo()
 		bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
 		if (ImGui::Checkbox("PhysX Disabled", &PhysXDisabled))
 			PhysXManager::GetInstance().SetPhysXDiabled(PhysXDisabled);
+	}
+}
+
+void ImGuiManager::ShowBonusMalusInfo()
+{
+	if (ImGui::Button("Resize"))
+		BonusMalusManager::GetInstance().Resize();
+
+	if (ImGui::Button("Pixelisation"))
+		BonusMalusManager::GetInstance().Pixelisation();
+
+	if (ImGui::Button("ColorEffect"))
+		BonusMalusManager::GetInstance().ColorEffect();
+
+	if (ImGui::Button("Night"))
+		BonusMalusManager::GetInstance().Night();
+
+	ImGui::Separator();
+
+	if (ImGui::Button("Random")) {
+
+		const int nbRandomMalus = std::rand() % 100;
+
+		if (nbRandomMalus < 25) {
+			BonusMalusManager::GetInstance().Resize();
+		}
+		else if (nbRandomMalus < 50) {
+			BonusMalusManager::GetInstance().ColorEffect();
+		}
+		else if (nbRandomMalus < 75) {
+			BonusMalusManager::GetInstance().Pixelisation();
+		}
+		else if (nbRandomMalus < 100) {
+			BonusMalusManager::GetInstance().Night();
+		}
 	}
 }
 
@@ -159,6 +157,12 @@ void ImGuiManager::ShowVehicleInfo()
 
 		float rpm = pVehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
 		ImGui::Text("RPM : %.2f", rpm);
+
+		const float percent = 1 - SpaceManager::GetInstance().GetPercent();
+		ImGui::Text("Percent : %.2f", percent);
+
+		const PxReal friction = VehicleManager::GetInstance().GetVehicle()->GetDefaultMaterialFriction();
+		ImGui::Text("Friction : %.2f", friction);
 	}
 }
 
@@ -221,6 +225,9 @@ void ImGuiManager::ShowAutresInfo()
 	if (ImGui::CollapsingHeader("Autres"))
 	{
 		ImGui::Text("Appels WM_TIMER : %i ", nTimer);
+
+		bool bFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
+		ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
 	}
 }
 

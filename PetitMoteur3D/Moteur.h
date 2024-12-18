@@ -65,12 +65,12 @@ public:
 	// Getters
 	TClasseDispositif* GetDispositif() { return pDispositif; }
 
-	XMMATRIX t;
-
 	GameState GetGameState() { return gameState; }
 	void SetGameState(GameState _gameState) { 
 		gameState = _gameState; 
 	}
+
+	void SetIsNight(bool _isNight) { isNight = _isNight; }
 
 protected: 
 	int64_t TempsSuivant = 0;							//
@@ -101,7 +101,8 @@ protected:
 
 	GameState gameState = TITLESCREEN;
 	bool bBoucle = true;
-	double bestScore =0 ;
+	double bestScore = 0 ;
+	bool isNight = false;
 public:
 
 // ==================================================================================================================================================== //
@@ -272,10 +273,10 @@ private:
 			SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
 
 			MidRenderShadowMaps(STypeLight::HEADLIGHT_G);
-			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
+			if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_G); // On dessine la scène
 
 			MidRenderShadowMaps(STypeLight::HEADLIGHT_D);
-			SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
+			if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
 
 			EndRenderShadowMaps();
 		}

@@ -48,6 +48,8 @@ void BonusMalusManager::Night()
 {
 	timeNight = BONUS_MALUS_DURATION;
 	LightManager::GetInstance().Night();
+	PostFXManager::GetInstance().SetBloom(true);
+	MoteurWindows::GetInstance().SetIsNight(true);
 }
 
 void BonusMalusManager::Boost()
@@ -112,7 +114,11 @@ void BonusMalusManager::Update()
 	// ============ Night ============
 	if (timeNight >= 0)
 	{
-		if (timeNight == 0) LightManager::GetInstance().Day();
+		if (timeNight == 0) {
+			LightManager::GetInstance().Day();
+			PostFXManager::GetInstance().SetBloom(false);
+			MoteurWindows::GetInstance().SetIsNight(false);
+		}
 		timeNight--;
 	}
 
@@ -126,7 +132,7 @@ void BonusMalusManager::Update()
 	// ============ SuperBoost ============
 	if (timeSuperBoost >= 0)
 	{
-		PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(20 * timeSuperBoost / (float)BOOST_BLUR_DURATION);
+		PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(2 * timeSuperBoost / (float)BOOST_BLUR_DURATION);
 		timeSuperBoost--;
 	}
 }

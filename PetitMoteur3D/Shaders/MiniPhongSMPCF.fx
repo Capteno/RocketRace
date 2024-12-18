@@ -197,13 +197,16 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     bool isHeadlight = abs(vAMat.r - 1.0) < 0.01 && abs(vAMat.g - 1.0) < 0.01 && abs(vAMat.b) < 0.01;
     bool isRearlight = abs(vAMat.r - 1.0) < 0.01 && abs(vAMat.g - 0.0) < 0.01 && abs(vAMat.b - 0.0) < 0.01;
     
-    if (isHeadlight || isRearlight)
+    if (isHeadlight) 
     {
-        couleurFinale = float3(1.0, 1.0, 1.0) * vAMat.rgb;
         return float4(couleurFinale, 1.0);
     }
+    else if (isRearlight)
+    {
+        return float4(couleurFinale, 0.99);
+    }
     
-    return float4(couleurFinale, isHeadlight || isRearlight);
+    return float4(couleurFinale, 0);
 }
 
 technique11 MiniPhong

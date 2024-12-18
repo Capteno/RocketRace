@@ -157,6 +157,8 @@ void UIManager::Init() {
 	AddUIImage("pixelisation", XMINT2(width - 260, 140), XMINT2(30, 30), "Textures/pixelize.dds", f_void);
 	AddUIBar("colorEffectBar", XMINT2(width - 220, 175), XMINT2(200, 20), "Textures/barSmall.dds", f_void);
 	AddUIImage("colorEffect", XMINT2(width - 260, 180), XMINT2(30, 30), "Textures/colorDark.dds", f_void);
+	AddUIBar("nightBar", XMINT2(width - 220, 215), XMINT2(200, 20), "Textures/barSmall.dds", f_void);
+	AddUIImage("night", XMINT2(width - 260, 220), XMINT2(30, 30), "Textures/Night.dds", f_void);
 
 	// Flèche sur la minimap
 	AddUIImage("miniMap", XMINT2(height / 5.5-8, height / 5.5+8), XMINT2(16, 16), "Textures/upArrow.dds", f_void);
@@ -330,6 +332,7 @@ void UIManager::UpdateBonusMalusUI() {
 	if (BonusMalusManager::GetInstance().GetResizeTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetResizeTime(), "resize" });
 	if (BonusMalusManager::GetInstance().GetPixelisationTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetPixelisationTime(), "pixelisation" });
 	if (BonusMalusManager::GetInstance().GetColorEffectTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetColorEffectTime(), "colorEffect" });
+	if (BonusMalusManager::GetInstance().GetNightTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetNightTime(), "night" });
 
 	int n = 0;
 	for (auto& pair : map) {
@@ -403,7 +406,7 @@ void UIManager::UpdateUI() {
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
 
-			BonusMalusManager::GetInstance().update();
+			BonusMalusManager::GetInstance().Update();
 		}
 		countdown = startTime - std::chrono::high_resolution_clock::now() +3s;
 		if ((int)countdown.count() > 0) {

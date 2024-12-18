@@ -212,7 +212,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > 100/*PROBA_BOOST*/) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
+    if (nbRandom > PROBA_BOOST) { VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true); }
     else {
         AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 
@@ -220,20 +220,17 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
 
         // -- Else if pour le moment peut changer -- //
 
-        if (nbRandomMalus < 33) {
+        if (nbRandomMalus < 25) {
 			BonusMalusManager::GetInstance().Resize();
         }
-        else if (nbRandomMalus < 66) {
+        else if (nbRandomMalus < 50) {
             BonusMalusManager::GetInstance().ColorEffect();
         }
-        else if (nbRandomMalus < 101) {
+        else if (nbRandomMalus < 75) {
 			BonusMalusManager::GetInstance().Pixelisation();
         }
-        else if (nbRandomMalus < 80) {
-            // Malus 4
-        }
-        else {
-            // Malus 5
+        else if (nbRandomMalus < 100) {
+			BonusMalusManager::GetInstance().Night();
         }
     }
 

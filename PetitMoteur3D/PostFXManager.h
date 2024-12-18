@@ -49,7 +49,7 @@ private:
 	bool bDistortion		= false;
 	bool bRadialBlur		= false;
 	bool bCursedRadialBlur	= false;
-	bool bBloom				= true;
+	bool bBloom				= false;
 	bool bFXAA				= true;
 	bool bInvColor			= false;
 
