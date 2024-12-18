@@ -2,6 +2,7 @@
 
 #include <map>
 #include <string>
+#include <chrono>
 #include "AfficheurSprite.h"
 #include "AfficheurTexte.h"
 #include "ParticleSystem.h"
@@ -56,6 +57,9 @@ private:
 
     bool isFirstHover = true;
 
+    std::chrono::duration<double> countdown;
+    std::chrono::steady_clock::time_point startTime;
+
 public:
     static UIManager& GetInstance() {
         static UIManager instance;
@@ -80,6 +84,7 @@ public:
         width = w;
         height = h;
     }
+    void ResetCountdown(){startTime = std::chrono::high_resolution_clock::time_point();}
     void HideAllUI() { isDisplayed = false; }
     void ShowAllUI() { isDisplayed = true; }
 

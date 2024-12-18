@@ -130,6 +130,9 @@ void UIManager::Init() {
 		auto pPolice3 = std::make_unique<Gdiplus::Font>(pFontFamily, 60.0f,
 			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 		AddFont("verybig", std::move(pPolice3));
+		auto pPolice4 = std::make_unique<Gdiplus::Font>(pFontFamily, 100.0f,
+			Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
+		AddFont("gigantic", std::move(pPolice4));
 	}
 	free(pFontFamily);
 
@@ -157,6 +160,10 @@ void UIManager::Init() {
 
 	// Flèche sur la minimap
 	AddUIImage("miniMap", XMINT2(height / 5.5-8, height / 5.5+8), XMINT2(16, 16), "Textures/upArrow.dds", f_void);
+
+	//Compte a rebourd
+	AddUIText("countdown", XMINT2(width / 2 - 75, height / 2 + 75), XMINT2(150, 150),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 255, 255, 255), "gigantic", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 
 	// Informations
 	AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
@@ -373,6 +380,9 @@ void UIManager::UpdateUI() {
 	stream2 << std::fixed << std::setprecision(3) << MoteurWindows::GetInstance().GetBestScore();
 	std::string s0 = stream2.str();
 
+	std::stringstream stream3;
+	stream3 << std::fixed << std::setprecision(0) << countdown.count();
+	std::string cd = stream3.str();
 
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
@@ -381,8 +391,52 @@ void UIManager::UpdateUI() {
 		ShowUIObject("titlescreenButton");
 
 		AudioManager::GetInstance().SetIsGameScreen(false);
-
+		countdown = std::chrono::duration<double>(3);
+		startTime = std::chrono::high_resolution_clock::time_point();
 		break;
+	case COUNTDOWN:
+		if (startTime == std::chrono::high_resolution_clock::time_point()) {
+			startTime = std::chrono::high_resolution_clock::now();
+			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
+			SpaceManager::GetInstance().Update();				// On met à jour la scène
+			SpaceManager::GetInstance().Anime(0.01);		// On anime la scène
+			LightManager::GetInstance().Update();				// On met à jour les lumières
+			ParticleManager::GetInstance().Update();			// On met à jour les particules
+
+			BonusMalusManager::GetInstance().update();
+		}
+		countdown = startTime - std::chrono::high_resolution_clock::now() +3s;
+		if ((int)countdown.count() > 0) {
+			firstCallEndscreen = true;
+
+			ShowUIObject("miniMap");
+			int n = SpaceManager::GetInstance().GetPercent();
+			UpdateUIBar("stormBar", SpaceManager::GetInstance().GetPercent());
+			ShowUIBar("stormBar");
+			ShowUIObject("skull");
+			ShowUIObject("car");
+
+			UpdateBonusMalusUI();
+
+			ShowUIObject("speedPanel");
+			ShowUIObject("speedArrow");
+
+			ShowUIObject("pauseButton");
+
+			ShowUIObject("speed");
+			ShowUIObject("chrono");
+			UpdateUIText("speed", std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
+
+			UpdateUIText("chrono", L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
+
+			UpdateUIText("countdown", std::wstring(cd.begin(), cd.end()));
+			ShowUIObject("countdown");
+		}
+		else {
+			MoteurWindows::GetInstance().SetGameState(GAME);
+			Chronometer::GetInstance().Start();
+			AudioManager::GetInstance().OnPlay();
+		}
 	case GAME: //Affichage de l'UI en jeu
 
 		firstCallEndscreen = true;
