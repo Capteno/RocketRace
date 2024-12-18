@@ -22,6 +22,7 @@ public:
 	void Draw();
 
 	void ShowContactInfo();
+	void ShowBonusMalusInfo();
 	void ShowVehicleInfo();
 	void ShowCameraInfo();
 	void ShowAutresInfo();

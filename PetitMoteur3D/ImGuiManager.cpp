@@ -37,34 +37,11 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
-	const float percent = 1 - SpaceManager::GetInstance().GetPercent();
-	ImGui::Text("Percent : %.2f", percent);
-
-	const PxReal friction = VehicleManager::GetInstance().GetVehicle()->GetDefaultMaterialFriction();
-	ImGui::Text("Friction : %.2f", friction);
-
 	if (ImGui::Button("Boost"))
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+		BonusMalusManager::GetInstance().Boost();
 
 	if (ImGui::Button("SuperBoost"))
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
-
-	if (ImGui::Button("Malus")) {
-
-		const int nbRandomMalus = std::rand() % 100;
-
-		// -- Else if pour le moment peut changer -- //
-
-		if (nbRandomMalus < 0) {
-			BonusMalusManager::GetInstance().resize();
-		}
-		else if (nbRandomMalus < 50) {
-			BonusMalusManager::GetInstance().colorEffect();
-		}
-		else if (nbRandomMalus < 101) {
-			BonusMalusManager::GetInstance().pixelisation();
-		}
-	}
+		BonusMalusManager::GetInstance().SuperBoost();
 
 	bool bMute = AudioManager::GetInstance().GetMute();
 	if (ImGui::Checkbox("Mute", &bMute))
@@ -72,10 +49,8 @@ void ImGuiManager::Draw()
 		AudioManager::GetInstance().OnMute();
 	}
 
-	bool bFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
-	ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
-
 	ShowContactInfo();
+	ShowBonusMalusInfo();
 	ShowProfilerInfo();
 	ShowCameraInfo();
 	ShowVehicleInfo();
@@ -91,7 +66,7 @@ void ImGuiManager::ShowContactInfo()
 {
 	if (ImGui::CollapsingHeader("Contact"))
 	{
-		HandleContact* handleContact = PhysXManager::GetInstance().GethandleContact();
+		HandleContact* handleContact = PhysXManager::GetInstance().GetHandleContact();
 
 		bool stormContact = handleContact->GetStormContact();
 		if (ImGui::Checkbox("Storm Contact", &stormContact))
@@ -104,6 +79,41 @@ void ImGuiManager::ShowContactInfo()
 		bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
 		if (ImGui::Checkbox("PhysX Disabled", &PhysXDisabled))
 			PhysXManager::GetInstance().SetPhysXDiabled(PhysXDisabled);
+	}
+}
+
+void ImGuiManager::ShowBonusMalusInfo()
+{
+	if (ImGui::Button("Resize"))
+		BonusMalusManager::GetInstance().Resize();
+
+	if (ImGui::Button("Pixelisation"))
+		BonusMalusManager::GetInstance().Pixelisation();
+
+	if (ImGui::Button("ColorEffect"))
+		BonusMalusManager::GetInstance().ColorEffect();
+
+	if (ImGui::Button("Night"))
+		BonusMalusManager::GetInstance().Night();
+
+	ImGui::Separator();
+
+	if (ImGui::Button("Random")) {
+
+		const int nbRandomMalus = std::rand() % 100;
+
+		if (nbRandomMalus < 25) {
+			BonusMalusManager::GetInstance().Resize();
+		}
+		else if (nbRandomMalus < 50) {
+			BonusMalusManager::GetInstance().ColorEffect();
+		}
+		else if (nbRandomMalus < 75) {
+			BonusMalusManager::GetInstance().Pixelisation();
+		}
+		else if (nbRandomMalus < 100) {
+			BonusMalusManager::GetInstance().Night();
+		}
 	}
 }
 
@@ -147,6 +157,12 @@ void ImGuiManager::ShowVehicleInfo()
 
 		float rpm = pVehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
 		ImGui::Text("RPM : %.2f", rpm);
+
+		const float percent = 1 - SpaceManager::GetInstance().GetPercent();
+		ImGui::Text("Percent : %.2f", percent);
+
+		const PxReal friction = VehicleManager::GetInstance().GetVehicle()->GetDefaultMaterialFriction();
+		ImGui::Text("Friction : %.2f", friction);
 	}
 }
 
@@ -209,6 +225,9 @@ void ImGuiManager::ShowAutresInfo()
 	if (ImGui::CollapsingHeader("Autres"))
 	{
 		ImGui::Text("Appels WM_TIMER : %i ", nTimer);
+
+		bool bFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
+		ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
 	}
 }
 
@@ -287,6 +306,19 @@ void ImGuiManager::ShowPostFXInfo()
 		bool bRadialBlur = PostFXManager::GetInstance().GetRadialBlur();
 		if (ImGui::Checkbox("Radial Blur", &bRadialBlur))
 			PostFXManager::GetInstance().SetRadialBlur(bRadialBlur);
+
+		std::unique_ptr<RadialBlur>& pRadialBlur = PostFXManager::GetInstance().GetRadialBlurPostFX();
+
+		if (bRadialBlur)
+		{
+			ImGui::Separator();
+
+			float blurLevel = pRadialBlur.get()->GetBlurLevel();
+			if (ImGui::SliderFloat("Blur level", &blurLevel, 0.0f, 10.0f))
+				pRadialBlur.get()->SetBlurLevel(blurLevel);
+
+			ImGui::Separator();
+		}
 
 		bool bCursedRadialBlur = PostFXManager::GetInstance().GetCursedRadialBlur();
 		if (ImGui::Checkbox("Cursed Radial Blur", &bCursedRadialBlur))

@@ -72,6 +72,10 @@ void PhysXManager::CleanupPhysics(bool /*interactive*/) {
 	printf("RocketRace done.\n");
 }
 
+// ==================================================================================================================================================== //
+// ======================================================================== UTILS ===================================================================== //
+// ==================================================================================================================================================== //
+
 bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	if (PhysXDisabled) { return false; }
@@ -85,7 +89,7 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL;
 
-	// ==================== Vehicle ====================
+	// ==================== Vehicle ==================== //
 	const PxVec3 vehiculePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 	const PxBounds3 bounds = actor->getWorldBounds(); // On récupère la bounding box de l'actor
 
@@ -117,7 +121,6 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 		distanceSquaredCamera	<= (0.1f) * (0.1f)) { 
 		return true; 
 	}
-
 	return false;
 }
 
@@ -145,6 +148,10 @@ PxVec3 PhysXManager::GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender) {
 	return centerToPosOBJ;
 }
 
+// ==================================================================================================================================================== //
+// ==================================================================== BOX CREATION ================================================================== //
+// ==================================================================================================================================================== //
+
 PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, STypeObject::Enum typeObject) {
 	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
 	PxRigidDynamic* pBoxRigidDynamic = PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
@@ -158,20 +165,6 @@ PxRigidDynamic* PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec
 	return pBoxRigidDynamic;
 }
 
-PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
-	PxRigidDynamic* pSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
-	if (pSphereRigidDynamic) {
-		PxShape* pShapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
-		if (pShapeSphereRigidDynamic) {
-			PxFilterData sphereRigidDynamicFilterData;
-			sphereRigidDynamicFilterData.word0 = typeObject;
-			pShapeSphereRigidDynamic->setSimulationFilterData(sphereRigidDynamicFilterData);
-			pSphereRigidDynamic->attachShape(*pShapeSphereRigidDynamic);
-			pShapeSphereRigidDynamic->release();
-		}
-	}
-	return pSphereRigidDynamic;
-}
 
 PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject) {
 	PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
@@ -207,6 +200,25 @@ PxRigidStatic* PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 
 	return pBoxRigidStatic;
 }
 
+// ==================================================================================================================================================== //
+// ================================================================== SPHERE CREATION ================================================================= //
+// ==================================================================================================================================================== //
+
+PxRigidDynamic* PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
+	PxRigidDynamic* pSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+	if (pSphereRigidDynamic) {
+		PxShape* pShapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+		if (pShapeSphereRigidDynamic) {
+			PxFilterData sphereRigidDynamicFilterData;
+			sphereRigidDynamicFilterData.word0 = typeObject;
+			pShapeSphereRigidDynamic->setSimulationFilterData(sphereRigidDynamicFilterData);
+			pSphereRigidDynamic->attachShape(*pShapeSphereRigidDynamic);
+			pShapeSphereRigidDynamic->release();
+		}
+	}
+	return pSphereRigidDynamic;
+}
+
 PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject) {
 	PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 	if (pSphereRigidStatic) {
@@ -225,6 +237,10 @@ PxRigidStatic* PhysXManager::CreateSphereRigidStatic(PxTransform transform, floa
 	}
 	return pSphereRigidStatic;
 }
+
+// ==================================================================================================================================================== //
+// ================================================================= COOKING CREATION ================================================================= //
+// ==================================================================================================================================================== //
 
 PxRigidDynamic* PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject) {
 
@@ -327,6 +343,10 @@ PxRigidStatic* PhysXManager::CreateStaticWithCooking(PxTransform transform, std:
 	return pRigidCookedStatic;
 }
 
+// ==================================================================================================================================================== //
+// =================================================================== MESH CREATION ================================================================== //
+// ==================================================================================================================================================== //
+
 PxTriangleMesh* PhysXManager::CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath) {
 	// Prepare vertices and indices
 	std::vector<PxVec3> vertices;
@@ -396,6 +416,10 @@ PxTriangleMesh* PhysXManager::LoadCookedMesh(std::string& savePath) {
 
 	return triangleMesh;
 }
+
+// ==================================================================================================================================================== //
+// =================================================================== HULL CREATION ================================================================== //
+// ==================================================================================================================================================== //
 
 PxRigidStatic* PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject) {
 

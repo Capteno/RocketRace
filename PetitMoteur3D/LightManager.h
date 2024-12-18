@@ -113,4 +113,25 @@ public:
 	}
 
 	bool IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight);
+
+	void Day() {
+		sun.SetAmbient(SUN_AMBIENT);
+		sun.SetDiffuse(SUN_DIFFUSE);
+		sun.SetSpecular(SUN_SPECULAR);
+
+		moon.SetAmbient(MOON_AMBIENT);
+		moon.SetDiffuse(MOON_DIFFUSE);
+		moon.SetSpecular(MOON_SPECULAR);
+	}
+	
+	void Night() {
+		XMVECTOR zero{};
+		sun.SetAmbient(zero);
+		sun.SetDiffuse(zero);
+		sun.SetSpecular(zero);
+
+		moon.SetAmbient(zero);
+		moon.SetDiffuse(zero);
+		moon.SetSpecular(zero);
+	}
 };

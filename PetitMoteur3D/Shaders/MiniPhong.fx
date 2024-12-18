@@ -97,7 +97,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
                     lights[1].Diffuse.rgb * vDMat.rgb * diff2 + lights[1].Specular.rgb * vSMat.rgb * S2;
     }
 
-    return float4(couleur, 1.0f);
+    return float4(couleur, 0.0f);
 
 }
 technique11 MiniPhong

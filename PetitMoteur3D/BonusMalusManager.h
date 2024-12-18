@@ -6,6 +6,10 @@ private:
 	int timePixelisation;
 	int timeResize;
 	int timeColorEffect;
+	int timeNight;
+
+	int timeBoost;
+	int timeSuperBoost;
 
 	bool isFullScreen;
 	int previousPosX;
@@ -26,17 +30,19 @@ public:
 		return instance;
 	}
 
-	int GetResizeTime() { return timeResize; }
-	int GetPixelisationTime() { return timePixelisation; }
-	int GetColorEffectTime() { return timeColorEffect; }
+	int GetResizeTime()			{ return timeResize; }
+	int GetPixelisationTime()	{ return timePixelisation; }
+	int GetColorEffectTime()	{ return timeColorEffect; }
+	int GetNightTime()			{ return timeNight; }
 
-	void init();
+	void Init();
 
-	void resize();
-	void pixelisation();
-	void colorEffect();
+	void Resize();
+	void Pixelisation();
+	void ColorEffect();
+	void Night();
+	void Boost();
+	void SuperBoost();
 
-	void update();
-
-
+	void Update();
 };

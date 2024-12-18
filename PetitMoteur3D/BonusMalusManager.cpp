@@ -4,15 +4,17 @@
 #include "BonusMalusManager.h"
 
 
-void BonusMalusManager::init()
+void BonusMalusManager::Init()
 {
-	timePixelisation = -1;
-	timeResize = -1;
-	timeColorEffect = -1;
+	timePixelisation	= -1;
+	timeResize			= -1;
+	timeColorEffect		= -1;
+	timeBoost			= -1;
+	timeSuperBoost		= -1;
 }
 
 
-void BonusMalusManager::resize()
+void BonusMalusManager::Resize()
 {
 	if (timeResize == -1) {
 		isFullScreen = MoteurWindows::GetInstance().GetFullScreenState();
@@ -30,32 +32,51 @@ void BonusMalusManager::resize()
 	MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
 }
 
-void BonusMalusManager::pixelisation()
+void BonusMalusManager::Pixelisation()
 {
 	timePixelisation = BONUS_MALUS_DURATION;
 	PostFXManager::GetInstance().SetPixelisation(true);
 }
 
-void BonusMalusManager::colorEffect()
+void BonusMalusManager::ColorEffect()
 {
 	timeColorEffect = BONUS_MALUS_DURATION;
 	PostFXManager::GetInstance().SetInvColor(true);
 }
 
-
-
-void BonusMalusManager::update()
+void BonusMalusManager::Night()
 {
+	timeNight = BONUS_MALUS_DURATION;
+	LightManager::GetInstance().Night();
+	PostFXManager::GetInstance().SetBloom(true);
+	MoteurWindows::GetInstance().SetIsNight(true);
+}
+
+void BonusMalusManager::Boost()
+{
+	timeBoost = BOOST_BLUR_DURATION;
+	VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+}
+
+void BonusMalusManager::SuperBoost()
+{
+	timeSuperBoost = BOOST_BLUR_DURATION;
+	VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
+}
+
+
+
+void BonusMalusManager::Update()
+{
+	// ============ Pixelisation ============
 	if (timePixelisation >= 0)
 	{
+		if (timePixelisation == 0) PostFXManager::GetInstance().SetPixelisation(false);
+
 		timePixelisation--;
-		if (timePixelisation == 0)
-		{
-			PostFXManager::GetInstance().SetPixelisation(false);
-		}
 	}
 
-
+	// ============ Resize ============
 	if (timeResize >= 0)
 	{
 		timeResize--;
@@ -74,13 +95,44 @@ void BonusMalusManager::update()
 		}
 	}
 
-
+	// ============ ColorEffect ============
 	if (timeColorEffect >= 0)
 	{
-		timeColorEffect--;
+		float blurLevel = 1.0f * (cos(timeColorEffect / 100.0f * 2.0f * XM_PI) + 0.8f);
+		blurLevel = blurLevel < 0.0f ? 0.0f : blurLevel;
+
+		PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(blurLevel);
+		
 		if (timeColorEffect == 0)
 		{
 			PostFXManager::GetInstance().SetInvColor(false);
+			PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(0);
 		}
+		timeColorEffect--;
+	}
+
+	// ============ Night ============
+	if (timeNight >= 0)
+	{
+		if (timeNight == 0) {
+			LightManager::GetInstance().Day();
+			PostFXManager::GetInstance().SetBloom(false);
+			MoteurWindows::GetInstance().SetIsNight(false);
+		}
+		timeNight--;
+	}
+
+	// ============ Boost ============
+	if (timeBoost >= 0)
+	{
+		PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(timeBoost / (float)BOOST_BLUR_DURATION);
+		timeBoost--;
+	}
+
+	// ============ SuperBoost ============
+	if (timeSuperBoost >= 0)
+	{
+		PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(2 * timeSuperBoost / (float)BOOST_BLUR_DURATION);
+		timeSuperBoost--;
 	}
 }

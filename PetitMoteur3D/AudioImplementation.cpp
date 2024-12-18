@@ -19,19 +19,15 @@ Implementation::~Implementation() {
 
 void Implementation::Update() {
     vector<ChannelMap::iterator> pStoppedChannels;
-    for (auto it = mChannels.begin(), itEnd = mChannels.end(); it != itEnd; ++it)
-    {
+    for (auto it = mChannels.begin(), itEnd = mChannels.end(); it != itEnd; ++it) {
         bool bIsPlaying = false;
         it->second->isPlaying(&bIsPlaying);
-        if (!bIsPlaying)
-        {
+        if (!bIsPlaying) {
             pStoppedChannels.push_back(it);
         }
     }
-    for (auto& it : pStoppedChannels)
-    {
+    for (auto& it : pStoppedChannels) {
         mChannels.erase(it);
     }
     AudioManager::GetInstance().ErrorCheck(mpStudioSystem->update());
 }
-

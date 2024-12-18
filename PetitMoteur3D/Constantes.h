@@ -19,6 +19,7 @@ constexpr float  COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 // ====================================================================== MOTEUR ====================================================================== //
 
 constexpr int BONUS_MALUS_DURATION = 361;
+constexpr int BOOST_BLUR_DURATION = 60;
 
 constexpr int RESIZE_INTERVAL = 30;
 
@@ -64,8 +65,8 @@ constexpr float ORIENTATION_LEVEL	= 0.0f * XM_PI/2;						//
 																			//
 // =========================== FIRST PERSON CAM =========================== //
 																			//
-constexpr float Y_DIFF_FIRST		= 1.0f;									//
-constexpr float Z_DIFF_FIRST		= 1.5f;									//
+constexpr float Y_DIFF_FIRST		= 1.1f;									//
+constexpr float Z_DIFF_FIRST		= 2.3f;									//
 constexpr float ORIENTATION_FIRST	= 0.0f * XM_PI / 2;						//
 																			//
 // =========================== THIRD PERSON CAM =========================== //

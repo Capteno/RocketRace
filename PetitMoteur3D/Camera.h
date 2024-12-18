@@ -19,22 +19,24 @@ protected:
 
 	ECameraType camType;
 
-	float champDeVision = XM_PI / 4; // 45 degrés 
+	float champDeVision = XM_PI / 4; 
 	float ratioDAspect = 1920 / 1080;
 
 public :
 	Camera() = default;
 
-	void Init(const XMVECTOR& position_in,
-			const XMVECTOR& direction_in,
-			const XMVECTOR& up_in, float largeur, float hauteur, ECameraType camType);
+	void Init(	const XMVECTOR& position_in,
+				const XMVECTOR& direction_in,
+				const XMVECTOR& up_in, 
+				float largeur, float hauteur, 
+				ECameraType camType);
 
-	void SetPosition(const XMVECTOR& position_in) { position = position_in; };
+	void SetPosition(const XMVECTOR& position_in)	{ position = position_in; };
 	void SetDirection(const XMVECTOR& direction_in) { direction = direction_in; }
 	void SetUp(const XMVECTOR& up_in) { up = up_in; }
 	void Rotate(float deltaTime, float yaw, float pitch);
 
-	XMVECTOR& GetPosition() { return position; }
+	XMVECTOR& GetPosition()  { return position; }
 	XMVECTOR& GetDirection() { return direction; }
 	XMVECTOR& GetUp() { return up; }
 
@@ -46,6 +48,4 @@ public :
 
 	virtual void Update();
 	void UpdateSize(float width, float height);
-
-
 };

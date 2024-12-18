@@ -92,8 +92,4 @@ public:
     void DecreaseVolume();
 
     void Cleanup();
-
-    //void Set3dListenerAndOrientation(const Vector3& vPos = Vector3{ 0, 0, 0 }, float fVolumedB = 0.0f);
-    // void StopChannel(int nChannelId);
-    // bool IsPlaying(int nChannelId) const;
 };

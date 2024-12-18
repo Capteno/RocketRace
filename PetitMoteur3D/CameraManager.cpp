@@ -9,36 +9,24 @@
 
 void CameraManager::HandleChangementCamera() {
 	if (MoteurWindows::GetInstance().GetGameState() != GAME) return;
-	PxRigidActor* pCameraToRemove = GetCameraToRemove();
 
-	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) { // Passer à la level caméra
+	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) {		// Passer à la level caméra
 		currentTypeCamera = LEVEL;
 		pCurrentCamera = pLevelCamera;
 		pCurrentVehiculeCamera = pLevelCamera;
-
-		if(pCameraToRemove != nullptr)
-			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
-	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) { // Passer à la free caméra
+	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) {	// Passer à la free caméra
 		currentTypeCamera = FREE;
 		pCurrentCamera = pFreeCamera;
-
-		if (pCameraToRemove != nullptr)
-			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
-	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_V)) { // Passer à la first / thirs person camera
-		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
+	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_V)) {		// Passer à la first / thirs person camera
+		if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) {	// Third Person par défaut si on est en level / free cam
 			currentTypeCamera = FIRST_PERSON;
 			pCurrentCamera = pThirdPersonCamera;
 			pCurrentVehiculeCamera = pThirdPersonCamera;
-
-			if (pCameraToRemove != nullptr)
-				PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 		}
-		else { // Passage de 3ème à 1ère OU 1ère à 3ème
+		else {	// Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
-				if (pCameraToRemove != nullptr)
-					PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 
 				if (currentTypeCamera == FIRST_PERSON) {
 					currentTypeCamera = THIRD_PERSON;
@@ -64,27 +52,21 @@ void CameraManager::HandleChangementCamera() {
 		pLastCamera = pCurrentCamera;
 		pCurrentCamera = pBackCamera;
 		pCurrentVehiculeCamera = pBackCamera;
-
-		if (pCameraToRemove != nullptr)
-			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
 
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_B) && currentTypeCamera == BACK) {
 		currentTypeCamera = lastCamera;
 		pCurrentCamera = pLastCamera;
-		pCurrentVehiculeCamera = static_cast<VehiculeCamera*>(pCurrentCamera);
-
-		if (pCameraToRemove != nullptr)
-			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
+		pCurrentVehiculeCamera = dynamic_cast<VehiculeCamera*>(pCurrentCamera);
 	}
 }
 
 void CameraManager::HandleContactsCamera() {
 	if (currentTypeCamera == BACK || currentTypeCamera == THIRD_PERSON) {
 		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
-		VehiculeCamera* vehicleCamera = dynamic_cast<VehiculeCamera*>(camera);
+		const VehiculeCamera* vehicleCamera = dynamic_cast<VehiculeCamera*>(camera);
 
-		PxVec3 origin = GetTransformCamera(VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic(), currentTypeCamera).p;
+		const PxVec3 origin = GetTransformCamera(VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic(), currentTypeCamera).p;
 		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
 		// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //
@@ -131,7 +113,7 @@ void CameraManager::HandleContactsCamera() {
 				pBackCamera->SetIsContact(true);
 			}
 		}
-		else {		// Aucun contact détecté
+		else {	// Aucun contact détecté
 			pThirdPersonCamera->SetIsContact(false);
 			pBackCamera->SetIsContact(false);
 		}
@@ -141,30 +123,30 @@ void CameraManager::HandleContactsCamera() {
 void CameraManager::HandleDeplacementFreeCamera(const double TempsEcoule) {
 
 	XMVECTOR position = pFreeCamera->GetPosition();
-	XMVECTOR direction = pFreeCamera->GetDirection();
-	float speed = SPEED * TempsEcoule * 1.5f;
+	const XMVECTOR direction = pFreeCamera->GetDirection();
+	const float speed = SPEED * TempsEcoule * 1.5f;
 
 	// Déplacements de la caméra en fonction des touches directionnelles
 	if ((InputManager::GetInstance()->ToucheAppuyee(DIK_W) || InputManager::GetInstance()->ToucheAppuyee(DIK_Z))) {
-		position += XMVector3Normalize(direction) * speed; // Avancer
+		position += XMVector3Normalize(direction) * speed;		// Avancer
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_S)) {
-		position -= XMVector3Normalize(direction) * speed; // Reculer
+		position -= XMVector3Normalize(direction) * speed;		// Reculer
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_A) || InputManager::GetInstance()->ToucheAppuyee(DIK_Q)) {
 		XMVECTOR left = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-		position += XMVector3Normalize(left) * speed; // Gauche
+		position += XMVector3Normalize(left) * speed;			// Gauche
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_D)) {
 		XMVECTOR right = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-		position -= XMVector3Normalize(right) * speed; // Droite
+		position -= XMVector3Normalize(right) * speed;			// Droite
 	}
 	// Déplacement vertical
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_LSHIFT)) {
-		position += XMVectorSet(0.0f, speed, 0.0f, 0.0f); // Vers le haut
+		position += XMVectorSet(0.0f, speed, 0.0f, 0.0f);		// Vers le haut
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_LCONTROL)) {
-		position -= XMVectorSet(0.0f, speed, 0.0f, 0.0f); // Vers le bas
+		position -= XMVectorSet(0.0f, speed, 0.0f, 0.0f);		// Vers le bas
 	}
 
 	pFreeCamera->SetPosition(position);
@@ -177,16 +159,16 @@ void CameraManager::HandleRotationKeyboardFreeCamera(const double TempsEcoule) {
 
 	// Rotation de la caméra avec les touches de direction
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_LEFT)) {
-		pFreeCamera->Rotate(TempsEcoule, -yawSpeed, 0.0f); // Rotation gauche
+		pFreeCamera->Rotate(TempsEcoule, -yawSpeed, 0.0f);		// Rotation gauche
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_RIGHT)) {
-		pFreeCamera->Rotate(TempsEcoule, yawSpeed, 0.0f); // Rotation droite
+		pFreeCamera->Rotate(TempsEcoule, yawSpeed, 0.0f);		// Rotation droite
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_UP) && XMVectorGetY(pFreeCamera->GetDirection()) < DIR_Y_MAX_FREE) {
-		pFreeCamera->Rotate(TempsEcoule, 0.0f, -pitchSpeed); // Rotation haut
+		pFreeCamera->Rotate(TempsEcoule, 0.0f, -pitchSpeed);	// Rotation haut
 	}
 	if (InputManager::GetInstance()->ToucheAppuyee(DIK_DOWN) && XMVectorGetY(pFreeCamera->GetDirection()) > DIR_Y_MIN_FREE) {
-		pFreeCamera->Rotate(TempsEcoule, 0.0f, pitchSpeed); // Rotation bas
+		pFreeCamera->Rotate(TempsEcoule, 0.0f, pitchSpeed);		// Rotation bas
 	}
 }
 
@@ -195,30 +177,30 @@ void CameraManager::HandleRotationMouseFreeCamera() {
 	auto& mouseState = InputManager::GetInstance()->EtatSouris();
 
 	if ((mouseState.rgbButtons[0] & 0x80)) {
-		float dx = static_cast<float>(mouseState.lX) * SENSIBILITY_X;
-		float dy = static_cast<float>(mouseState.lY) * SENSIBILITY_Y;
+		const float dx = static_cast<float>(mouseState.lX) * SENSIBILITY_X;
+		const float dy = static_cast<float>(mouseState.lY) * SENSIBILITY_Y;
 
 		const float sensitivity = XM_PI * 0.5f / 180.0f * 15.0f * SPEED;
 
 		XMVECTOR direction = pFreeCamera->GetDirection();
 
 		// Rotation autour de l'axe Y (gauche-droite)
-		XMVECTOR rotationAxisY = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
-		XMVECTOR quaternionY = XMQuaternionRotationAxis(rotationAxisY, sensitivity * dx);
+		const XMVECTOR rotationAxisY = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+		const XMVECTOR quaternionY = XMQuaternionRotationAxis(rotationAxisY, sensitivity * dx);
 		direction = (XMVector3Rotate(direction, quaternionY));
 
 		// Rotation autour de l'axe X (haut-bas) avec la normale
-		XMVECTOR viewY = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-		XMVECTOR quaternionX = XMQuaternionRotationAxis(-viewY, sensitivity * dy);
+		const XMVECTOR viewY = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
+		const XMVECTOR quaternionX = XMQuaternionRotationAxis(-viewY, sensitivity * dy);
 		direction = (XMVector3Rotate(direction, quaternionX));
 
 		direction = XMVector3Normalize(direction);
 
-		XMVECTOR projDirection = XMVectorSet(XMVectorGetX(direction), 0.0f, XMVectorGetZ(direction), 0.0f);
+		const XMVECTOR projDirection = XMVectorSet(XMVectorGetX(direction), 0.0f, XMVectorGetZ(direction), 0.0f);
 		XMVECTOR prevDirection = pFreeCamera->GetDirection();
 		prevDirection = XMVectorSet(XMVectorGetX(prevDirection), 0.0f, XMVectorGetZ(prevDirection), 0.0f);
 
-		float dotProduct = XMVectorGetX(XMVector3Dot(projDirection, prevDirection));
+		const float dotProduct = XMVectorGetX(XMVector3Dot(projDirection, prevDirection));
 
 		if (dotProduct >= 0.0f)
 			pFreeCamera->SetDirection(direction);
@@ -230,55 +212,36 @@ XMMATRIX CameraManager::GetCurrentMatViewProj()
 {
 	switch (SelectedView)
 	{
-	case SSelectedView::CURRENT_VIEW:
-		return pCurrentCamera->GetMatViewProj();
-	case SSelectedView::FREE_VIEW:
-		return pFreeCamera->GetMatViewProj();
-	case SSelectedView::LEVEL_VIEW:
-		return pLevelCamera->GetMatViewProj();
-	case SSelectedView::FIRST_VIEW:
-		return pFirstPersonCamera->GetMatViewProj();
-	case SSelectedView::THIRD_VIEW:
-		return pThirdPersonCamera->GetMatViewProj();
-	case SSelectedView::BACK_VIEW:
-		return pBackCamera->GetMatViewProj();
-	case SSelectedView::SUN_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
-	case SSelectedView::MOON_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
-	case SSelectedView::SPOT1_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT1);
-	case SSelectedView::SPOT2_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT2);
-	case SSelectedView::SPOT3_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT3);
-	case SSelectedView::HLG_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_G);
-	case SSelectedView::HLD_VIEW:
-		return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_D);
-	case SSelectedView::MINIMAP_VIEW:
-		return UIManager::GetInstance().GetMatViewProj();
+		case SSelectedView::CURRENT_VIEW:
+			return pCurrentCamera->GetMatViewProj();
+		case SSelectedView::FREE_VIEW:
+			return pFreeCamera->GetMatViewProj();
+		case SSelectedView::LEVEL_VIEW:
+			return pLevelCamera->GetMatViewProj();
+		case SSelectedView::FIRST_VIEW:
+			return pFirstPersonCamera->GetMatViewProj();
+		case SSelectedView::THIRD_VIEW:
+			return pThirdPersonCamera->GetMatViewProj();
+		case SSelectedView::BACK_VIEW:
+			return pBackCamera->GetMatViewProj();
+		case SSelectedView::SUN_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
+		case SSelectedView::MOON_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
+		case SSelectedView::SPOT1_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT1);
+		case SSelectedView::SPOT2_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT2);
+		case SSelectedView::SPOT3_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT3);
+		case SSelectedView::HLG_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_G);
+		case SSelectedView::HLD_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_D);
+		case SSelectedView::MINIMAP_VIEW:
+			return UIManager::GetInstance().GetMatViewProj();
 	}
-
 	return pCurrentCamera->GetMatViewProj();
-}
-
-PxRigidActor* CameraManager::GetCameraToRemove() {
-	PxU32 nbActors = PhysXManager::GetInstance().GetScene()->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
-	std::vector<PxRigidActor*> actors(nbActors);
-	PhysXManager::GetInstance().GetScene()->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
-
-	for (int i = 0; i < nbActors; ++i) {
-		PxShape* shapes[10];
-		int nbShapes = actors[i]->getShapes(shapes, 10);
-		for (int j = 0; j < nbShapes; ++j) {
-			PxFilterData filterData = shapes[j]->getSimulationFilterData();
-			if (filterData.word0 == STypeObject::eCamera) {
-				return actors[i];
-			}
-		}
-	}
-	return nullptr;
 }
 
 void CameraManager::Init() {
@@ -339,12 +302,9 @@ void CameraManager::UpdateSize(float _width, float _height) {
 }
 
 void CameraManager::ResetToThirdPersonCamera() {
-	PxRigidActor* pCameraToRemove =GetCameraToRemove();
 	if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
 		currentTypeCamera = THIRD_PERSON;
 		pCurrentCamera = pThirdPersonCamera;
-		if (pCameraToRemove != nullptr)
-			PhysXManager::GetInstance().GetScene()->removeActor(*pCameraToRemove);
 	}
 	else { // Passage de 3ème à 1ère OU 1ère à 3ème
 		currentTypeCamera = THIRD_PERSON;
@@ -403,8 +363,7 @@ bool CameraManager::IsObjectInFrustrum(BoundingBox* boundingBox) {
 	if (boundingBox == nullptr) {
 		return true;
 	}
-	for (int i = 0; i < 6; i++)
-	{
+	for (int i = 0; i < 6; i++) {
 		// Check each plane of the frustum
 		const XMFLOAT4& plane = planes[i];
 
