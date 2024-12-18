@@ -291,9 +291,9 @@ constexpr XMVECTOR	MOON_AMBIENT	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
 constexpr XMVECTOR	MOON_DIFFUSE	{ 0.4f, 0.4f, 1.0f, 1.0f };				//
 constexpr XMVECTOR	MOON_SPECULAR	{ 0.2f, 0.2f, 0.2f, 1.0f };				//
 																			//
-constexpr float		DIREC_FRUSTUM_HEIGHT	= 750.0f;						//
+constexpr float		DIREC_FRUSTUM_HEIGHT	= 650.0f;						//
 constexpr float		DIREC_NEAR_PLANE		= 0.1f;							//
-constexpr float		DIREC_FAR_PLANE			= 750.0f;						//
+constexpr float		DIREC_FAR_PLANE			= 650.0f;						//
 																			//
 constexpr float		DIREC_HALF_SIZE			= 100.0f;						//
 constexpr float		DIREC_MAX_ADD_HALF_SIZE = 200.0f;						//
