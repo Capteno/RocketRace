@@ -306,7 +306,6 @@ private:
 		
 		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
 		ImGuiManager::GetInstance().Draw();
-		EndRenderSceneSpecific();
 	}
 
 	bool UpdateInputs() {

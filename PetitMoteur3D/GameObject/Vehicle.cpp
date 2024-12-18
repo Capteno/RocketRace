@@ -180,7 +180,7 @@ void Vehicle::stepPhysics(float timestep)
 
 	//Forward integrate the vehicle by a single timestep.
 	//Apply substepping at low forward speed to improve simulation fidelity.
-	const PxU8 nbSubsteps = (forwardSpeed < 5.0f ? 3 : 2);
+	const PxU8 nbSubsteps = (forwardSpeed < 5.0f ? 6 : 2);
 	gVehicle.mComponentSequence.setSubsteps(gVehicle.mComponentSequenceSubstepGroupHandle, nbSubsteps);
 	gVehicle.step(timestep, gVehicleSimulationContext);
 }

@@ -84,8 +84,8 @@ void ImGuiManager::ShowContactInfo()
 
 void ImGuiManager::ShowBonusMalusInfo()
 {
-	if (ImGui::Button("Resize"))
-		BonusMalusManager::GetInstance().Resize();
+	/*if (ImGui::Button("Resize"))
+		BonusMalusManager::GetInstance().Resize();*/
 
 	if (ImGui::Button("Pixelisation"))
 		BonusMalusManager::GetInstance().Pixelisation();
@@ -103,7 +103,7 @@ void ImGuiManager::ShowBonusMalusInfo()
 		const int nbRandomMalus = std::rand() % 100;
 
 		if (nbRandomMalus < 25) {
-			BonusMalusManager::GetInstance().Resize();
+			//BonusMalusManager::GetInstance().Resize();
 		}
 		else if (nbRandomMalus < 50) {
 			BonusMalusManager::GetInstance().ColorEffect();
