@@ -4,6 +4,12 @@ struct VS_Sortie
     float2 coordTex : TEXCOORD4;
 };
 
+cbuffer param
+{
+    float   blurLevel;
+    float3  remplissage;
+}
+
 VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
 {
     VS_Sortie sortie = (VS_Sortie) 0;
@@ -29,8 +35,6 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     float2 xy = 2.0 * vs.coordTex.xy - 1.0;
     float r = length(xy);
     float theta = atan2(xy.y, xy.x);
-
-    float blurLevel = 1.0f;
     
     const int sampleCount = 11;
 
@@ -81,9 +85,9 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     return couleurTexture;
 }
 
-technique11 MiniPhong
+technique11 RadialBlur
 {
-    pass pass0
+    pass RadialBlur
     {
         SetVertexShader(CompileShader(vs_5_0, MiniPhongVS()));
         SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));

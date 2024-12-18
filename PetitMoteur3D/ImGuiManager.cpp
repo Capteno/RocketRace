@@ -44,10 +44,22 @@ void ImGuiManager::Draw()
 	ImGui::Text("Friction : %.2f", friction);
 
 	if (ImGui::Button("Boost"))
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+		BonusMalusManager::GetInstance().Boost();
 
 	if (ImGui::Button("SuperBoost"))
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
+		BonusMalusManager::GetInstance().SuperBoost();
+
+	if (ImGui::Button("Resize"))
+		BonusMalusManager::GetInstance().Resize();
+
+	if (ImGui::Button("Pixelisation"))
+		BonusMalusManager::GetInstance().Pixelisation();
+
+	if (ImGui::Button("ColorEffect"))
+		BonusMalusManager::GetInstance().ColorEffect();
+
+	if (ImGui::Button("Night"))
+		BonusMalusManager::GetInstance().Night();
 
 	bool bMute = AudioManager::GetInstance().GetMute();
 	if (ImGui::Checkbox("Mute", &bMute))
@@ -270,6 +282,19 @@ void ImGuiManager::ShowPostFXInfo()
 		bool bRadialBlur = PostFXManager::GetInstance().GetRadialBlur();
 		if (ImGui::Checkbox("Radial Blur", &bRadialBlur))
 			PostFXManager::GetInstance().SetRadialBlur(bRadialBlur);
+
+		std::unique_ptr<RadialBlur>& pRadialBlur = PostFXManager::GetInstance().GetRadialBlurPostFX();
+
+		if (bRadialBlur)
+		{
+			ImGui::Separator();
+
+			float blurLevel = pRadialBlur.get()->GetBlurLevel();
+			if (ImGui::SliderFloat("Blur level", &blurLevel, 0.0f, 10.0f))
+				pRadialBlur.get()->SetBlurLevel(blurLevel);
+
+			ImGui::Separator();
+		}
 
 		bool bCursedRadialBlur = PostFXManager::GetInstance().GetCursedRadialBlur();
 		if (ImGui::Checkbox("Cursed Radial Blur", &bCursedRadialBlur))

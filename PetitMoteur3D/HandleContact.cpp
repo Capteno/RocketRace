@@ -221,13 +221,13 @@ void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
         // -- Else if pour le moment peut changer -- //
 
         if (nbRandomMalus < 33) {
-			BonusMalusManager::GetInstance().resize();
+			BonusMalusManager::GetInstance().Resize();
         }
         else if (nbRandomMalus < 66) {
-            BonusMalusManager::GetInstance().colorEffect();
+            BonusMalusManager::GetInstance().ColorEffect();
         }
         else if (nbRandomMalus < 101) {
-			BonusMalusManager::GetInstance().pixelisation();
+			BonusMalusManager::GetInstance().Pixelisation();
         }
         else if (nbRandomMalus < 80) {
             // Malus 4

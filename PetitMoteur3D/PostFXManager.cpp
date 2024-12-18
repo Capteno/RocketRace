@@ -16,7 +16,7 @@ void PostFXManager::Init()
 
 	pPixelisation		= std::make_unique<NoParamPostFX>("Pixelisation");
 	pDistortion			= std::make_unique<NoParamPostFX>("Distortion");
-	pRadialBlur			= std::make_unique<NoParamPostFX>("RadialBlur");
+	pRadialBlur			= std::make_unique<RadialBlur>();
 	pCursedRadialBlur	= std::make_unique<NoParamPostFX>("CursedRadialBlur");
 	pInvColor			= std::make_unique<ColorEffect>();
 	pBloom				= std::make_unique<Bloom>();
@@ -135,7 +135,7 @@ void PostFXManager::Apply()
 		pDistortion->Draw();
 	}
 
-	if (bRadialBlur)
+	if (bRadialBlur || pRadialBlur.get()->GetBlurLevel() > 0.0)
 	{
 		PreparePostFX();
 		pRadialBlur->Draw();

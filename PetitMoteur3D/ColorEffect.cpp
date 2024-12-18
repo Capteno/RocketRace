@@ -182,7 +182,7 @@ namespace PM3D
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
 
 		variablePostFXTexture->SetResource(pPostFXSRV3);
-		variablePostFXTexture2->SetResource(pPostFXSRV3);
+		variablePostFXTexture2->SetResource(pPostFXSRV1);
 
 		// **** Rendu de l’objet 
 		combinePass->Apply(0, pImmediateContext);

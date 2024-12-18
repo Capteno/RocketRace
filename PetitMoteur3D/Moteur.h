@@ -137,7 +137,7 @@ public:
 		ParticleManager::GetInstance().Init();						// Initialisation des systemes de particules
 		UIManager::GetInstance().Init();							// Initialisation de l'interface utilisateur
 
-		BonusMalusManager::GetInstance().init();					// Initialisation des bonus/malus
+		BonusMalusManager::GetInstance().Init();					// Initialisation des bonus/malus
 
 		ImGuiManager::GetInstance().Init();							// Initialisation de l'interface graphique
 
@@ -235,7 +235,7 @@ private:
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
 
-			BonusMalusManager::GetInstance().update();
+			BonusMalusManager::GetInstance().Update();
 		}
 		else if (gameState == ENDSCREEN) {
 			AudioManager::GetInstance().Update();
