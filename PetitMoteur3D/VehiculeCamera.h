@@ -19,6 +19,8 @@ private:
 	bool isContact = false;
 	PxVec3 updatedPosition = { 0.0f, 0.0f, 0.0f };
 
+	bool isBrusque = false;
+
 public:
 	VehiculeCamera() = default;
 
@@ -29,6 +31,7 @@ public:
 	void Update();
 
 	PxTransform GetTransformCameraBrusque();
+	PxTransform GetTransformCameraSmooth(PxTransform transformCamera);
 
 	void SetIsContact(bool value) { isContact = value; }
 	void SetUpdatedPosition(PxVec3 value) { updatedPosition = value; }
