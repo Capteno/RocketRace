@@ -73,14 +73,5 @@ public:
 	void Draw();
 	void DrawShadowMap(STypeLight::Enum typeLight);
 
-    std::vector<PxRigidActor*> GetPhysXActorsToRemove();
-    void CheckIfRemovingDynamic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove);
-    void CheckIfRemovingStatic(PxRigidActor* actor, std::vector<PxRigidActor*>& actorToRemove);
-
-    std::vector<PxRigidActor*> GetPhysXActorsTAdd(const Biome* biomeToLoadObjects);
-    void AddPhysXObjectToManager(const Biome* biomeToLoadObjects);
-
-
-
     void Cleanup();
 };
