@@ -23,7 +23,6 @@ Vache::Vache(PxTransform transform, bool isInBiomeA) {
 
 	// === Chargement du mesh === //
 	std::unique_ptr<ObjetMesh> pVacheMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmCow());
-	//std::unique_ptr<Box> pVacheMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
 	pVacheMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 	mesh = std::move(pVacheMesh);
 
