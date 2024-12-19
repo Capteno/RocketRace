@@ -148,6 +148,9 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{ebc67c0f-8c4c-43fb-95a7-e102da46c576}">
+		<property name="volume">
+			<value>-10</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{32800d95-a9cf-4e46-b07a-fd246f77de93}</destination>
 		</relationship>

@@ -53,6 +53,10 @@ void VehicleManager::HandleInput() {
 		else {
 			pVehicle->SetPressKeyRight(false);
 		}
+
+		if (InputManager::GetInstance()->ToucheRelachee(DIK_C)) {
+			AudioManager::GetInstance().PlayLoadedEvent("event:/Event/Klaxon");
+		}
 	}
 }
 

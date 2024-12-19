@@ -36,7 +36,7 @@ void PlanetManager::InitSphere() {
 
 		// Création du mesh
 		ChargeurOBJ chargeurPlanet;
-		chargeurPlanet.Chargement(ParametresChargement{ "Planete.obj", ".\\modeles\\Global\\" });
+		chargeurPlanet.Chargement(ParametresChargement{ "PlaneteEau.obj", ".\\modeles\\Global\\" });
 
 		std::unique_ptr<ObjetMesh> pPlanetDX = std::make_unique<ObjetMesh>(chargeurPlanet);
 		pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));

@@ -90,7 +90,7 @@ void SpaceManager::Update() {
 
 void SpaceManager::MoveStorm() {
 
-	float angle = PxPi / 1800 * level/3;													// < === A AJUSTER PLUS TARD
+	float angle = PxPi / 1800 * (level+2) / 8;													// < === A AJUSTER PLUS TARD
 	PxQuat rotation(-angle, PxVec3(1, 0, 0));
 
 	PxTransform currentTransform = pStorm->GetRigidStatic()->getGlobalPose();
@@ -151,12 +151,16 @@ void SpaceManager::RestartGame() {
 	if (PlanetManager::GetInstance().GetBiomeWarm()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals(); }
 	if (PlanetManager::GetInstance().GetBiomeCold()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals(); }
 
-	// ==== REPLACE BONUS - MALUS ==== //
+	// ===== REPLACE BONUS - MALUS ===== //
 	PlanetManager::GetInstance().GetBiomeWarm()->InitBoostsMysteries();
+	PlanetManager::GetInstance().GetBiomeCold()->InitBoostsMysteries();
 
 	// ===== RESTART CHRONO ===== //
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
+
+	// ===== RADIO ===== //
+	AudioManager::GetInstance().TurnOffRadio();
 }
 
 // ==================================================================================================================================================== //
