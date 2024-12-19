@@ -52,21 +52,20 @@ void CameraManager::HandleChangementCamera() {
 		pLastCamera = pCurrentCamera;
 		pCurrentCamera = pBackCamera;
 		pCurrentVehiculeCamera = pBackCamera;
+		pCurrentVehiculeCamera->Update(true);
 	}
 
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_B) && currentTypeCamera == BACK) {
 		currentTypeCamera = lastCamera;
 		pCurrentCamera = pLastCamera;
 		pCurrentVehiculeCamera = dynamic_cast<VehiculeCamera*>(pCurrentCamera);
+		pCurrentVehiculeCamera->Update(true);
 	}
 }
 
 void CameraManager::HandleContactsCamera() {
 	if (currentTypeCamera == BACK || currentTypeCamera == THIRD_PERSON) {
-		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
-		const VehiculeCamera* vehicleCamera = dynamic_cast<VehiculeCamera*>(camera);
-
-		const PxVec3 origin = GetTransformCamera(VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic(), currentTypeCamera).p;
+		const PxVec3 origin = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetTransformCamera().p;
 		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
 		// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //

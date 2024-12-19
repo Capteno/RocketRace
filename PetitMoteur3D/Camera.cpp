@@ -20,7 +20,7 @@ void Camera::Init(	const XMVECTOR& position_in,
 }
 
 
-void Camera::Update() {
+void Camera::Update(bool instant) {
 	// Matrice de la vision
 	pMatView = XMMatrixLookAtLH(position, position + direction, up);
 	// Recalculer matViewProj

@@ -37,6 +37,9 @@ constexpr float SPEED				= 140.25f;								//
 constexpr float SENSIBILITY_X		= 0.0001f;								//	
 constexpr float SENSIBILITY_Y		= 0.0001f;								//
 																			//
+constexpr float ENTRY_BRUSQUE		= 2.3f;									//
+constexpr float EXIT_BRUSQUE		= 0.1f;									//			
+																			// 
 // =============================== FREE CAM =============================== //
 																			//
 constexpr float INIT_POS_X_FREE		= 0.0f;									//
@@ -80,6 +83,7 @@ constexpr float ORIENTATION_THIRD	= -0.15f * XM_PI / 2;					//
 constexpr float Y_DIFF_BACK			= 10.0f;								//
 constexpr float Z_DIFF_BACK			= 35.0f;								//
 constexpr float ORIENTATION_BACK	= -0.15f * XM_PI / 2;					//
+constexpr float HEIGHT_FOCUS		= 4.0f;									//
 																			//
 // ======================================================================== //
 

@@ -28,7 +28,10 @@ public:
 	
 	void Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
 
-	void Update();
+	void Update(bool instant = false);
+
+	PxTransform GetTransformCamera();
+	PxTransform GetTransformCameraBis();
 
 	PxTransform GetTransformCameraBrusque();
 	PxTransform GetTransformCameraSmooth(PxTransform transformCamera);
