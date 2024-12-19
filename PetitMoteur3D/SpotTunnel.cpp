@@ -8,11 +8,12 @@
 
 using namespace DirectX;
 
-void SpotTunnel::Init(Tunnel _type, float _angle, int timeInit)
+void SpotTunnel::Init(Tunnel _type, float _angle, int timeInit, int _delay)
 {
 	type = _type;
 	deviationAngle = _angle;
 	time = timeInit;
+	delay = _delay;
 
 	lightParams.isSpot = true;
 	matProj = XMMatrixPerspectiveFovLH(SPOT_FOV, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
@@ -33,7 +34,28 @@ void SpotTunnel::Update()
 {
 	time++;
 
-	if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
+	const bool isInTunnel = VehicleManager::GetInstance().GetVehicle()->IsInTunnel();
+
+	if (isInTunnel && !isOn) {
+		if (timeDelay == delay) {
+			isOn = true;
+		}
+		else 
+		{
+			timeDelay++;
+		}
+	}
+	else if (!isInTunnel && isOn) {
+		if (timeDelay == 0) {
+			isOn = false;
+		}
+		else
+		{
+			timeDelay--;
+		}
+	}
+
+	if (isOn) {
 
 		PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 		PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
