@@ -73,6 +73,7 @@ void BiomeChaud::InitProps() {
 	InitBarriers();
 	InitHaybales();
 	InitFlags();
+	InitPlots();
 }
 
 void BiomeChaud::InitAnimals() {
@@ -81,8 +82,8 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
-	InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt", STypeObject::eTriggerSuperBoost, true);
+	InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt", true);
 	nbMysterieBoxTaken = 0;
 }
 
@@ -355,6 +356,13 @@ void BiomeChaud::InitFlags() {
 	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 }
 
+void BiomeChaud::InitPlots() {
+	ChargeurOBJ chargeur;
+	chargeur.Chargement(ParametresChargement{ "BiomeChaud_Plots.obj", ".\\modeles\\BiomeChaud\\Props\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeur, "BiomeChaud_Plots.obj", ".\\modeles\\BiomeChaud\\Props\\", 0.2f, STypeObject::eHardObject, true, true);
+	colliders[pGameObject1] = std::pair<int, int>(1, 3);
+}
+
 // ==================================================================================================================================================== //
 // ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
 // ==================================================================================================================================================== //
@@ -557,8 +565,8 @@ void BiomeChaud::ReplaceCows() {
 
 void BiomeChaud::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt", STypeObject::eTriggerSuperBoost, true);
 
-	AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt", true);
 	nbMysterieBoxTaken = 0;
 }

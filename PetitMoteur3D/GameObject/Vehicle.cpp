@@ -171,6 +171,10 @@ void Vehicle::stepPhysics(float timestep)
 		Boost(60);
 		isTakingSuperBoost = false;
 	}
+	if (isTakingSuperSuperBoost) {
+		Boost(100);
+		isTakingSuperSuperBoost = false;
+	}
 
 	if (false)
 		UpdateMaterialFrictionTable(false);

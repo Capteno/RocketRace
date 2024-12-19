@@ -47,6 +47,9 @@ public:
 	bool const IsTakingSuperBoost() { return isTakingSuperBoost; }
 	void SetIsTakingSuperBoost(const bool _bool) { isTakingSuperBoost = _bool; }
 
+	bool const IsTakingSuperSuperBoost() { return isTakingSuperSuperBoost; }
+	void SetIsTakingSuperSuperBoost(const bool _bool) { isTakingSuperSuperBoost = _bool; }
+
 	bool const IsInTunnel() { return isInTunnel; }
 	void SetIsInTunnel(const bool _bool) { isInTunnel = _bool; }
 
@@ -98,6 +101,7 @@ private:
 	//bool isOnIce = false;
 	bool isTakingBoost = false;
 	bool isTakingSuperBoost = false;
+	bool isTakingSuperSuperBoost = false;
 	bool isInTunnel = false;
 
 	void Boost(int maxSpeed);
