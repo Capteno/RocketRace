@@ -128,6 +128,9 @@
 	</object>
 	<object class="MixerBusPanner" id="{2d15a7c8-d7f2-4af8-b105-7e02a8ebe340}" />
 	<object class="SingleSound" id="{db597419-7651-4cfe-b756-b0d4fc976ff3}">
+		<property name="volume">
+			<value>-10</value>
+		</property>
 		<property name="looping">
 			<value>true</value>
 		</property>
@@ -136,6 +139,9 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{ec993b1d-c98d-4380-b60b-b9a17056a381}">
+		<property name="volume">
+			<value>-10</value>
+		</property>
 		<relationship name="audioFile">
 			<destination>{12763662-dd9e-4e9b-8f28-83ff58e370d8}</destination>
 		</relationship>

@@ -37,6 +37,7 @@ public:
     int  GetCurrentVolume() { return currentVolume; }
     void SetMute(bool mute) { isMuted = mute; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
     void SetIsGameScreen(bool _bool) { isGameScreen = _bool; }
+    void TurnOffRadio() { isRadioOn = false; }
 
     Implementation* sgpImplementation = nullptr;
 
@@ -73,7 +74,7 @@ public:
     void UpdateDB();
 
     void OnTitleScreen();
-    void OnPlay();
+    void OnPlay(bool isRetry);
     void OnMute();
     void OnEntryBiomeWarm();
     void OnEntryBiomeCold();
@@ -83,12 +84,12 @@ public:
     FMOD_VECTOR VectorToFmod(const Vector3& vPosition);
     float dbToVolume(float db);
     float VolumeTodB(float volume);
-    bool IsEventPlaying(const string& strEventName) const;
-    int ErrorCheck(FMOD_RESULT result);
+    bool  IsEventPlaying(const string& strEventName) const;
+    int   ErrorCheck(FMOD_RESULT result);
 
     float PercentagetodB(float percentage);
-    void RaiseVolume();
-    void DecreaseVolume();
+    void  RaiseVolume();
+    void  DecreaseVolume();
 
     void Cleanup();
 };

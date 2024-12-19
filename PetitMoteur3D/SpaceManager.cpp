@@ -151,13 +151,16 @@ void SpaceManager::RestartGame() {
 	if (PlanetManager::GetInstance().GetBiomeWarm()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals(); }
 	if (PlanetManager::GetInstance().GetBiomeCold()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals(); }
 
-	// ==== REPLACE BONUS - MALUS ==== //
+	// ===== REPLACE BONUS - MALUS ===== //
 	PlanetManager::GetInstance().GetBiomeWarm()->InitBoostsMysteries();
 	PlanetManager::GetInstance().GetBiomeCold()->InitBoostsMysteries();
 
 	// ===== RESTART CHRONO ===== //
 	Chronometer::GetInstance().Stop();
 	Chronometer::GetInstance().Start();
+
+	// ===== RADIO ===== //
+	AudioManager::GetInstance().TurnOffRadio();
 }
 
 // ==================================================================================================================================================== //
