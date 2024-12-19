@@ -1,4 +1,7 @@
-float BloomThreshold = 0.8f; // Seuil de luminosité pour extraire les zones lumineuses.
+static const float3 COLOR_HEADLIGHT = float3(1.0, 1.0, 0.2); // Jaune
+static const float3 COLOR_REARLIGHT = float3(1.0, 0.2, 0.2); // Rouge
+
+static const float DIFFUSION = 10.0f; // Coefficient de diffusion pour le bloom.
 
 cbuffer param
 {
@@ -36,13 +39,11 @@ float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
     
     if (isHeadlight)
     {
-        color.rgb = float3(1.0, 0.886850, 0.0); // Jaune
-        return float4(color.rgb * BloomIntensity / 10.0, 0.0);
+        return float4(COLOR_HEADLIGHT * BloomIntensity / DIFFUSION, 0.0);
     }
     else if (isRearlight)
     {
-        color.rgb = float3(1.0, 0.172802, 0.210455); // Rouge
-        return float4(color.rgb * BloomIntensity / 10.0, 0.0);
+        return float4(COLOR_REARLIGHT * BloomIntensity / DIFFUSION, 0.0);
     }
     else 
     {
@@ -84,7 +85,7 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
     for (int i = -BlurRadius; i <= BlurRadius; i++)
     {
         float weight = exp(-0.5 * (i / BlurRadius) * (i / BlurRadius));
-        blurredColor += 10*textureEntree.Sample(SampleState, input.Tex + float2(0.0, i) * texelSize) * weight;
+        blurredColor += DIFFUSION * textureEntree.Sample(SampleState, input.Tex + float2(0.0, i) * texelSize) * weight;
         sumWeights += weight;
     }
     return blurredColor / sumWeights;

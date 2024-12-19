@@ -104,9 +104,7 @@ bool PhysXManager::isActorInAreaVehicule(PxRigidActor* actor) {
 
 	if (!isHighCam)
 	{
-		Camera* camera = CameraManager::GetInstance().GetCurrentCamera();
-		VehiculeCamera* vehiculeCamera = static_cast<VehiculeCamera*>(camera);
-		const PxVec3 cameraPosition = GetTransformCamera(VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic(), CameraManager::GetInstance().GetCurrentCameraType()).p;
+		const PxVec3 cameraPosition = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetTransformCamera().p;
 
 		PxVec3 closestPointCamera(
 			PxClamp(cameraPosition.x, bounds.minimum.x, bounds.maximum.x),

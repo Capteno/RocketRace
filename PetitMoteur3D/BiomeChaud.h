@@ -34,6 +34,7 @@ public:
 	void InitTrees();
 	void InitHaybales();
 	void InitBarriers();
+	void InitPlots();
 
 	void InitBoostsMysteries();
 

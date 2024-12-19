@@ -434,7 +434,7 @@ void UIManager::UpdateUI() {
 		else {
 			MoteurWindows::GetInstance().SetGameState(GAME);
 			Chronometer::GetInstance().Start();
-			AudioManager::GetInstance().OnPlay();
+			AudioManager::GetInstance().OnPlay(false);
 		}
 	case GAME: //Affichage de l'UI en jeu
 

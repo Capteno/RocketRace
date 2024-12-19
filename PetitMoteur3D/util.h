@@ -80,5 +80,3 @@ XMVECTOR PxVec3ToXMVECTOR(PxVec3 vector);
 PxVec3 PXtoDX(PxVec3 vector);
 
 XMVECTOR PXtoDX(XMVECTOR vector);
-
-PxTransform GetTransformCamera(PxRigidActor* vehicule, ECameraType camType);
