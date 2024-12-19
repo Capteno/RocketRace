@@ -429,6 +429,7 @@ void UIManager::UpdateUI() {
 			MoteurWindows::GetInstance().SetGameState(GAME);
 			Chronometer::GetInstance().Start();
 			AudioManager::GetInstance().OnPlay(false);
+			CameraManager::GetInstance().GetCurrentVehiculeCamera()->SetCamSpeed(0.1f);
 		}
 	case GAME: //Affichage de l'UI en jeu
 

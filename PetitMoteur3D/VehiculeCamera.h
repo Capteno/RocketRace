@@ -28,6 +28,8 @@ private:
 
 	Repere repere = Vehicule;
 
+	float camSpeed = 0.1f;
+
 public:
 	VehiculeCamera() = default;
 
@@ -44,4 +46,7 @@ public:
 
 	void SetIsContact(bool value) { isContact = value; }
 	void SetUpdatedPosition(PxVec3 value) { updatedPosition = value; }
+	void SetStart();
+
+	void SetCamSpeed(float value) { camSpeed = value; }
 };

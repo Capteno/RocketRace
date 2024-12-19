@@ -230,7 +230,11 @@ private:
 
 		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
-		CameraManager::GetInstance().HandleCameras(TempsEcoule);
+
+		if (gameState == COUNTDOWN || gameState == GAME) {
+			CameraManager::GetInstance().HandleCameras(TempsEcoule);
+		}
+		
 
 		if (gameState == GAME) {
 			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
