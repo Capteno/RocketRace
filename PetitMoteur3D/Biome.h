@@ -41,9 +41,9 @@ public:
     void EraseAllMysteries();
     void EraseAllBoosts();
 
-    void InitBoosts(std::string cheminFichier);
-    void InitMysteriesBox(std::string cheminFichier);
-    void AddMysteriesBox(std::string cheminFichier);
+    void InitBoosts(std::string cheminFichier, STypeObject::Enum typeObject, bool isInBiomeA);
+    void InitMysteriesBox(std::string cheminFichier, bool isInBiomeA);
+    void AddMysteriesBox(std::string cheminFichier, bool isInBiomeA);
     void MysterieBoxTaken() { nbMysterieBoxTaken++; }
 
 	void SimulateGravity();

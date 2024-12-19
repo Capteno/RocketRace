@@ -81,8 +81,8 @@ void BiomeChaud::InitAnimals() {
 
 void BiomeChaud::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
-	InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt", STypeObject::eTriggerSuperBoost, true);
+	InitMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt", true);
 	nbMysterieBoxTaken = 0;
 }
 
@@ -557,8 +557,8 @@ void BiomeChaud::ReplaceCows() {
 
 void BiomeChaud::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_Bonus.txt", STypeObject::eTriggerSuperBoost, true);
 
-	AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt");
+	AddMysteriesBox("modeles\\BlenderData\\BiomeChaud\\BiomeChaud_MysteriesBox.txt", true);
 	nbMysterieBoxTaken = 0;
 }

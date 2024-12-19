@@ -74,6 +74,12 @@ void BonusMalusManager::SuperBoost()
 	VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
 }
 
+void BonusMalusManager::SuperSuperBoost()
+{
+	timeSuperSuperBoost = BOOST_BLUR_DURATION;
+	VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperSuperBoost(true);
+}
+
 
 
 void BonusMalusManager::Update()
