@@ -381,6 +381,15 @@ void UIManager::UpdateUI() {
 	stream3 << std::fixed << std::setprecision(0) << countdown.count();
 	std::string cd = stream3.str();
 
+	if (CameraManager::GetInstance().GetCurrentCameraType() == FIRST_PERSON) {
+		UpdateUITextColor("speed", XMINT4(255, 0, 0, 0));
+		UpdateUITextColor("chrono", XMINT4(255, 0, 0, 0));
+	}
+	else {
+		UpdateUITextColor("speed", XMINT4(255, 255, 255, 255));
+		UpdateUITextColor("chrono", XMINT4(255, 255, 0, 0));
+	}
+
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
 	case TITLESCREEN: //Affichage de l'écran titre
