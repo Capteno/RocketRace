@@ -270,6 +270,8 @@ void CameraManager::Init() {
 	pBackCamera->Init(width, height, BACK, pPhysXVehicule);
 
 	ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
+
+	pCurrentVehiculeCamera->SetStart();
 }
 
 void CameraManager::HandleCameras(double tempsEcoule) {
@@ -314,7 +316,7 @@ void CameraManager::ResetToThirdPersonCamera() {
 	pCurrentCamera = pThirdPersonCamera;
 	pCurrentVehiculeCamera = pThirdPersonCamera;
 
-	pCurrentVehiculeCamera->Update(true);
+	pCurrentVehiculeCamera->SetStart();
 }
 
 void CameraManager::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {
