@@ -16,6 +16,11 @@
 
 Vache::Vache(PxTransform transform, bool isInBiomeA) {
 
+	// === Rotation aléatoire === //
+	float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
+	const PxQuat randomRotation(randomAngle, transform.p.getNormalized());
+	transform.q = randomRotation * transform.q;
+
 	// === Chargement du mesh === //
 	std::unique_ptr<ObjetMesh> pVacheMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeWarmCow());
 	//std::unique_ptr<Box> pVacheMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
