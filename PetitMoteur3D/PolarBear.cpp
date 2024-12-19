@@ -24,7 +24,7 @@ PolarBear::PolarBear(PxTransform transform, bool isInBiomeA) {
 	mesh = std::move(pPolarBearMesh);
 
 	// === Création de la hitbox === //
-	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(2.0f, 2.0f, 2.0f), DENSITY_POLARBEAR, STypeObject::ePolarBear);
+	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(3.5f, 2.0f, 2.0f), DENSITY_POLARBEAR, STypeObject::ePolarBear);
 
 	if (rigidDynamic) {
 		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
