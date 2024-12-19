@@ -17,5 +17,7 @@ public:
 	~UITexte() {
 		afficheurTexte.reset();
 	}
+
+	void ChangeBrushColor(const XMINT4 color) override { afficheurTexte->ChangeBrush(color); }
 };
 

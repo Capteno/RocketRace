@@ -17,6 +17,7 @@ public:
 	UIElement() = default;
 	virtual ~UIElement() = default;
 	virtual void Update(const std::wstring& str) {}
+	virtual void ChangeBrushColor(const XMINT4 color) {}
 	virtual void HoverAnimation() {}
 	virtual void RemoveHoverAnimation() {}
 	bool IsPressed(float x, float y);

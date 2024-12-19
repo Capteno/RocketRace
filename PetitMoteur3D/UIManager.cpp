@@ -242,9 +242,11 @@ void UIManager::Init() {
 	UpdateUI();
 
 	//mise à jour de la texture du temps de demi tour
-	timeHalfTurnText = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), 300, 100,
-		fonts["big"].get(), XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0));
+	timeHalfTurnText = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), 500, 500,
+		fonts["gigantic"].get(), XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0));
 	timeHalfTurn = 0;
+	timeHalfTurnText->AlignCenterCol();
+	timeHalfTurnText->AlignCenterLine();
 	// Création de la minimap
 	ChargeurOBJ chargeurPlanet;
 	ChargeurOBJ chargeurMontagne111;
@@ -380,6 +382,15 @@ void UIManager::UpdateUI() {
 	std::stringstream stream3;
 	stream3 << std::fixed << std::setprecision(0) << countdown.count();
 	std::string cd = stream3.str();
+
+	if (CameraManager::GetInstance().GetCurrentCameraType() == FIRST_PERSON) {
+		UpdateUITextColor("speed", XMINT4(255, 0, 0, 0));
+		UpdateUITextColor("chrono", XMINT4(255, 0, 0, 0));
+	}
+	else {
+		UpdateUITextColor("speed", XMINT4(255, 255, 255, 255));
+		UpdateUITextColor("chrono", XMINT4(255, 255, 0, 0));
+	}
 
 	switch (MoteurWindows::GetInstance().GetGameState())
 	{
@@ -596,7 +607,7 @@ void UIManager::Render(){
 void UIManager::UpdateTimeHalfTurn() {
 	auto time = Chronometer::GetInstance().Elapsed();
 	std::stringstream stream4;
-	stream4 << std::fixed << std::setprecision(0) << time - timeHalfTurn;
+	stream4 << std::fixed << std::setprecision(3) << time - timeHalfTurn;
 	auto s = stream4.str();
 	timeHalfTurnText->Ecrire(std::wstring(s.begin(), s.end()) + L" sec");
 	timeHalfTurn = time;
