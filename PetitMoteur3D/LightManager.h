@@ -9,6 +9,7 @@
 #include "Directionnelle.h"
 #include "SpotTunnel.h"
 #include "Headlight.h"
+#include "ProjTunnel.h"
 
 
 class LightManager
@@ -30,6 +31,9 @@ private:
 	Headlight headlightG = Headlight();
 	Headlight headlightD = Headlight();
 
+	ProjTunnel projTunnelG = ProjTunnel();
+	ProjTunnel projTunnelD = ProjTunnel();
+
 	bool seeShadowMap = false;
 
 public:
@@ -42,12 +46,15 @@ public:
 		sun.Init(XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, SUN_AMBIENT, SUN_DIFFUSE, SUN_SPECULAR);
 		moon.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, MOON_AMBIENT, MOON_DIFFUSE, MOON_SPECULAR);
 
-		spot1.Init(SpotTunnel::FRQC, 0.4f, 0, 0);
-		spot2.Init(SpotTunnel::FRQC, 0.0f, 10, 30);
-		spot3.Init(SpotTunnel::FRQC, -0.4f, 20, 15);
+		spot1.Init(0.4f, 0, 0);
+		spot2.Init(0.0f, 10, 30);
+		spot3.Init(-0.4f, 20, 15);
 
 		headlightG.Init(Headlight::GAUCHE);
 		headlightD.Init(Headlight::DROITE);
+
+		projTunnelG.Init(XM_PI / 2.0);
+		projTunnelD.Init(-XM_PI / 2.0);
 	}
 
 	void Update();
@@ -65,6 +72,9 @@ public:
 
 		lightParams[5] = headlightG.GetLightParams(matWorld);
 		lightParams[6] = headlightD.GetLightParams(matWorld);
+
+		lightParams[7] = projTunnelG.GetLightParams(matWorld);
+		lightParams[8] = projTunnelD.GetLightParams(matWorld);
 	}
 
 	LightParams GetLightParams(STypeLight::Enum lType) {
@@ -85,6 +95,10 @@ public:
 			return headlightG.GetLightParams(matWorld);
 		case STypeLight::HEADLIGHT_D:
 			return headlightD.GetLightParams(matWorld);
+		case STypeLight::PROJ_G:
+			return projTunnelG.GetLightParams(matWorld);
+		case STypeLight::PROJ_D:
+			return projTunnelD.GetLightParams(matWorld);
 		default:
 			return LightParams();
 		}
@@ -107,8 +121,38 @@ public:
 			return headlightG.GetMatViewProj();
 		case STypeLight::HEADLIGHT_D:
 			return headlightD.GetMatViewProj();
+		case STypeLight::PROJ_G:
+			return projTunnelG.GetMatViewProj();
+		case STypeLight::PROJ_D:
+			return projTunnelD.GetMatViewProj();
 		default:
 			return XMMatrixIdentity();
+		}
+	}
+
+	ID3D11ShaderResourceView* GetMask(STypeLight::Enum lType) {
+		switch (lType)
+		{
+		case STypeLight::SUN:
+			return sun.GetMask();
+		case STypeLight::MOON:
+			return moon.GetMask();
+		case STypeLight::SPOT1:
+			return spot1.GetMask();
+		case STypeLight::SPOT2:
+			return spot2.GetMask();
+		case STypeLight::SPOT3:
+			return spot3.GetMask();
+		case STypeLight::HEADLIGHT_G:
+			return headlightG.GetMask();
+		case STypeLight::HEADLIGHT_D:
+			return headlightD.GetMask();
+		case STypeLight::PROJ_G:
+			return projTunnelG.GetMask();
+		case STypeLight::PROJ_D:
+			return projTunnelD.GetMask();
+		default:
+			return nullptr;
 		}
 	}
 

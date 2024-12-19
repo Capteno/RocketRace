@@ -18,6 +18,8 @@ protected:
 
 	LightParams lightParams;
 
+	ID3D11ShaderResourceView* pMask = nullptr;
+
 	float currentHauteur;
 
 public:
@@ -34,6 +36,8 @@ public:
 	void SetSpecular(XMVECTOR specular) { lightParams.Specular = specular; }
 
 	LightParams GetLightParams(XMMATRIX matWorld);
+
+	ID3D11ShaderResourceView* GetMask() const { return pMask; }
 
 	std::vector<XMFLOAT4> GetPlanes() const { return planes; }
 

@@ -34,6 +34,8 @@ namespace PM3D
 		ID3D11DepthStencilView* pShadowMapDSVSpot3;
 		ID3D11DepthStencilView* pShadowMapDSVHeadlightG;
 		ID3D11DepthStencilView* pShadowMapDSVHeadlightD;
+		ID3D11DepthStencilView* pShadowMapDSVProjG;
+		ID3D11DepthStencilView* pShadowMapDSVProjD;
 
 		ID3D11RasterizerState* mSolidCullBackRS;
 		ID3D11RasterizerState* mSolidCullBackRSNoClip;

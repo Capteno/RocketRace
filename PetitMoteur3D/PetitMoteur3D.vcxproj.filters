@@ -429,6 +429,9 @@
     <ClCompile Include="RadialBlur.cpp">
       <Filter>Fichiers sources\Effet\PostFX</Filter>
     </ClCompile>
+    <ClCompile Include="ProjTunnel.cpp">
+      <Filter>Fichiers sources\Light</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Texture.h">
@@ -745,6 +748,9 @@
     </ClInclude>
     <ClInclude Include="RadialBlur.h">
       <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    </ClInclude>
+    <ClInclude Include="ProjTunnel.h">
+      <Filter>Fichiers d%27en-tête\Light</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

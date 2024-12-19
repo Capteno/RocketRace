@@ -2,12 +2,11 @@
 #include "objet3d.h"
 #include "./Dispositif/DispositifD3D11.h"
 #include "d3dx11effect.h"
+#include "Texture.h"
 #include "chargeur.h"
 #include <vector>
 namespace PM3D
 {
-
-
 	class ObjetMesh : public Objet3D
 	{
 	public:
@@ -27,7 +26,9 @@ namespace PM3D
 		public:
 			std::string NomFichierTexture;
 			std::string NomMateriau;
+
 			ID3D11ShaderResourceView* pTextureD3D;
+
 			XMFLOAT4 Ambient;
 			XMFLOAT4 Diffuse;
 			XMFLOAT4 Specular;

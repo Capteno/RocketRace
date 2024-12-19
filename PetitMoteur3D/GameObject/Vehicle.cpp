@@ -7,6 +7,7 @@
 #include "../RenderManager.h"
 #include "../VehicleManager.h"
 #include "../AudioManager.h"
+#include "../PostFXManager.h"
 #include "TypeObject.h"
 #include "../Constantes.h"
 
@@ -214,9 +215,12 @@ void Vehicle::HandleInput() {
 	else if (pressKeyBrake) {
 		gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
 		gVehicle.mCommandState.throttle = 1.0f;
+		PostFXManager::GetInstance().GetBloomPostFX().get()->SetBloomIntensityRL(2.0);
 	}
-	else
+	else {
 		gVehicle.mCommandState.throttle = 0.0f;
+		PostFXManager::GetInstance().GetBloomPostFX().get()->SetBloomIntensityRL(1.0);
+	}
 
 	if (pressKeyLeft)
 		gVehicle.mCommandState.steer = 1.0f;

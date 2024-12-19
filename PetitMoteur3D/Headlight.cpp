@@ -2,6 +2,7 @@
 #include "Headlight.h"
 #include "CameraManager.h"
 #include "VehicleManager.h"
+#include "MoteurWindows.h"
 #include <DirectXMath.h>
 
 
@@ -11,10 +12,10 @@ void Headlight::Init(Cote _type)
 {
 	type = _type;
 
-	lightParams.Ambient		= HEADLIGHT_AMBIENT;
-	lightParams.Diffuse		= HEADLIGHT_DIFFUSE;
 	lightParams.Specular	= HEADLIGHT_SPECULAR;
 	lightParams.isSpot		= true;
+	lightParams.isReductionAmbient = true;
+	lightParams.maxDistanceAmbient = 2.0;
 
 	matProj = XMMatrixPerspectiveFovLH(HEADLIGHT_FOV, 1.0f, HEADLIGHT_NEAR_PLANE, HEADLIGHT_FAR_PLANE);
 
@@ -23,6 +24,15 @@ void Headlight::Init(Cote _type)
 
 void Headlight::Update()
 {
+	if (MoteurWindows::GetInstance().GetIsNight()) {
+		lightParams.Ambient = HEADLIGHT_AMBIENT;
+		lightParams.Diffuse = HEADLIGHT_DIFFUSE;
+	}
+	else {
+		lightParams.Ambient = XMVECTOR{ 0.0f, 0.0f, 0.0f, 0.0f };
+		lightParams.Diffuse = XMVECTOR{ 0.0f, 0.0f, 0.0f, 0.0f };
+	}
+
 	const PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 	const PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
 

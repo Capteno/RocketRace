@@ -195,7 +195,7 @@ void ImGuiManager::ShowCameraInfo()
 		ImGui::Text("Up : %.2f %.2f %.2f", XMVectorGetX(up), XMVectorGetY(up), XMVectorGetZ(up));
 
 		static int selected_item = 0;
-		const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "Spot1", "Spot2", "Spot3", "HLG", "HLD", "MiniMap" };
+		const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "Spot1", "Spot2", "Spot3", "HLG", "HLD", "ProjG", "ProjD", "MiniMap"};
 		const int items_count = IM_ARRAYSIZE(items);
 
 		if (ImGui::BeginCombo("View", items[selected_item]))
@@ -290,9 +290,13 @@ void ImGuiManager::ShowPostFXInfo()
 		{
 			ImGui::Separator();
 
-			float bloomIntensity = pBloom.get()->GetBloomIntensity();
-			if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensity, 0.0f, 5.0f))
-				pBloom.get()->SetBloomIntensity(bloomIntensity);
+			float bloomIntensityHL = pBloom.get()->GetBloomIntensityHL();
+			if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensityHL, 0.0f, 5.0f))
+				pBloom.get()->SetBloomIntensityHL(bloomIntensityHL);
+
+			float bloomIntensityRL = pBloom.get()->GetBloomIntensityRL();
+			if (ImGui::SliderFloat("Bloom Intensity RL", &bloomIntensityRL, 0.0f, 5.0f))
+				pBloom.get()->SetBloomIntensityRL(bloomIntensityRL);
 
 			int BlurRadius = pBloom.get()->GetBlurRadius();
 			if (ImGui::SliderInt("Blur Radius", &BlurRadius, 1, 50))

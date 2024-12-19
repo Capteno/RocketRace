@@ -193,8 +193,6 @@ namespace PM3D
 					sp.bTex = 0;
 				}
 
-				
-
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
 				pCB->SetConstantBuffer(pConstantBuffer);
@@ -219,7 +217,8 @@ namespace PM3D
 			return;
 		}
 
-		bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+		const bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+		const bool isProj = LightManager::GetInstance().GetLightParams(typeLight).isProj;
 
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -234,6 +233,7 @@ namespace PM3D
 		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadowMapShadersParams sp;
 		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(typeLight);
@@ -244,6 +244,11 @@ namespace PM3D
 		ID3DX11EffectConstantBuffer* pCB = pEffetSM->GetConstantBufferByName("param");
 		pCB->SetConstantBuffer(pConstantBuffer);
 		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+
+		// Activation de la texture 
+		ID3DX11EffectShaderResourceVariable* variableTexture;
+		variableTexture = pEffetSM->GetVariableByName("textureEntree")->AsShaderResource();
+		variableTexture->SetResource(LightManager::GetInstance().GetMask(typeLight));
 
 		// Dessiner les sous-objets non-transparents
 		for (int i = 0; i < NombreSubmesh; ++i)
@@ -256,6 +261,8 @@ namespace PM3D
 				// IMPORTANT pour ajuster les param.
 				if (isSpot)
 					pPasseSMSpot->Apply(0, pImmediateContext);
+				else if (isProj)
+					pPasseSMProj->Apply(0, pImmediateContext);
 				else
 					pPasseSM->Apply(0, pImmediateContext);
 				

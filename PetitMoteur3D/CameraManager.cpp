@@ -242,6 +242,10 @@ XMMATRIX CameraManager::GetCurrentMatViewProj()
 			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_G);
 		case SSelectedView::HLD_VIEW:
 			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_D);
+		case SSelectedView::PROJG_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::PROJ_G);
+		case SSelectedView::PROJD_VIEW:
+			return LightManager::GetInstance().GetMatLightViewProj(STypeLight::PROJ_D);
 		case SSelectedView::MINIMAP_VIEW:
 			return UIManager::GetInstance().GetMatViewProj();
 	}
@@ -266,6 +270,8 @@ void CameraManager::Init() {
 	pBackCamera->Init(width, height, BACK, pPhysXVehicule);
 
 	ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
+
+	pCurrentVehiculeCamera->SetStart();
 }
 
 void CameraManager::HandleCameras(double tempsEcoule) {
@@ -310,7 +316,7 @@ void CameraManager::ResetToThirdPersonCamera() {
 	pCurrentCamera = pThirdPersonCamera;
 	pCurrentVehiculeCamera = pThirdPersonCamera;
 
-	pCurrentVehiculeCamera->Update(true);
+	pCurrentVehiculeCamera->SetStart();
 }
 
 void CameraManager::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {

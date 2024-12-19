@@ -160,7 +160,7 @@ PxTransform VehiculeCamera::GetTransformCameraSmooth(PxTransform transformCamera
 	const PxVec3 upVector = posGoal;
 	
 	// Attraction
-	cameraPosition += (posGoal - cameraPosition) * 0.2f;
+	cameraPosition += (posGoal - cameraPosition) * camSpeed;
 
 	// Orientation
 	const PxVec3 directionToVehicle = (vehiclePosition - cameraPosition).getNormalized();
@@ -171,4 +171,16 @@ PxTransform VehiculeCamera::GetTransformCameraSmooth(PxTransform transformCamera
 	const PxMat33 rotationMatrix(-rightVector, adjustedUpVector, directionToVehicle);
 
 	return PxTransform(cameraPosition, PxQuat(rotationMatrix));
+}
+
+void VehiculeCamera::SetStart()
+{
+	camSpeed = 0.02f;
+
+	position	= PxVec3ToXMVECTOR(PXtoDX(vehicule->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + 50.0) - (vehicule->getGlobalPose().q.getBasisVector2())));
+	direction	= PxVec3ToXMVECTOR(PXtoDX(-vehicule->getGlobalPose().q.getBasisVector1()));
+	up			= PxVec3ToXMVECTOR(PXtoDX(vehicule->getGlobalPose().q.getBasisVector2()));
+
+	pMatView = XMMatrixLookAtLH(position, position + direction, up);
+	pMatViewProj = (pMatView) * (pMatProj);
 }

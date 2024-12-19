@@ -58,6 +58,7 @@ namespace PM3D
 		ID3DX11EffectTechnique* pTechniqueSM = nullptr;
 		ID3DX11EffectPass* pPasseSM = nullptr;
 		ID3DX11EffectPass* pPasseSMSpot = nullptr;
+		ID3DX11EffectPass* pPasseSMProj = nullptr;
 
 		struct ShadersParams // toujours un multiple de 16 pour les constantes
 		{
@@ -66,14 +67,14 @@ namespace PM3D
 			
 			XMVECTOR	vCamera;				// la position de la caméra
 
-			LightParams lights[NB_LIGHTS];				// les paramètres des lumières
+			LightParams lights[NB_LIGHTS];		// les paramètres des lumières
 
 			XMVECTOR	vAMat;					// la valeur ambiante du matériau
 			XMVECTOR	vDMat;					// la valeur diffuse du matériau
 			XMVECTOR	vSMat;					// la valeur spéculaire du matériau
 
 			float		puissance;				// la puissance de spécularité
-			int			bTex;					// Texture ou materiau
+			float		bTex;					// Texture ou materiau
 			XMFLOAT2	remplissage;			// Ne sert à rien, garanti le multiple de 16
 		};
 

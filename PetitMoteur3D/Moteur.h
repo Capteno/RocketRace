@@ -71,6 +71,7 @@ public:
 	}
 
 	void SetIsNight(bool _isNight) { isNight = _isNight; }
+	bool GetIsNight() { return isNight; }
 
 protected: 
 	int64_t TempsSuivant = 0;							//
@@ -229,7 +230,11 @@ private:
 
 		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
-		CameraManager::GetInstance().HandleCameras(TempsEcoule);
+
+		if (gameState == COUNTDOWN || gameState == GAME) {
+			CameraManager::GetInstance().HandleCameras(TempsEcoule);
+		}
+		
 
 		if (gameState == GAME) {
 			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
@@ -278,6 +283,12 @@ private:
 
 			MidRenderShadowMaps(STypeLight::HEADLIGHT_D);
 			if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_D); // On dessine la scène
+
+			MidRenderShadowMaps(STypeLight::PROJ_G);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::PROJ_G); // On dessine la scène
+
+			MidRenderShadowMaps(STypeLight::PROJ_D);
+			SpaceManager::GetInstance().DrawShadowMap(STypeLight::PROJ_D); // On dessine la scène
 
 			EndRenderShadowMaps();
 		}
