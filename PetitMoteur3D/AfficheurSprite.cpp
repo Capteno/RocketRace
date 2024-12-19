@@ -23,7 +23,7 @@ namespace PM3D
 		CSommetSprite(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
 	};
 
-	AfficheurSprite::AfficheurSprite(string s)
+	AfficheurSprite::AfficheurSprite(std::string s)
 	{
 		shaderName = s;
 		// Création du vertex buffer et copie des sommets

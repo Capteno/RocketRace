@@ -399,7 +399,7 @@ void UIManager::UpdateUI() {
 
 			//BonusMalusManager::GetInstance().Update();
 		}
-		countdown = startTime - std::chrono::high_resolution_clock::now() +3.5s;
+		countdown = startTime - std::chrono::high_resolution_clock::now() + std::chrono::duration<double>(3.5);
 		if ((int)countdown.count() > 0) {
 			firstCallEndscreen = true;
 

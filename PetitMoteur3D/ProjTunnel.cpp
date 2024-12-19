@@ -4,6 +4,7 @@
 #include "VehicleManager.h"
 #include "AudioManager.h"
 #include "TextureManager.h"
+#include "UIManager.h"
 #include <DirectXMath.h>
 
 
@@ -12,8 +13,6 @@ using namespace DirectX;
 void ProjTunnel::Init(float _angle)
 {
 	deviationAngle = _angle;
-
-	pMask = TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/mask.dds")->GetD3DTexture();
 
 	lightParams.isProj = true;
 	matProj = XMMatrixPerspectiveFovLH(PROJ_FOV, 1.0f, PROJ_NEAR_PLANE, PROJ_FAR_PLANE);
@@ -35,6 +34,7 @@ void ProjTunnel::Update()
 	const bool isInTunnel = VehicleManager::GetInstance().GetVehicle()->IsInTunnel();
 
 	if (isInTunnel) {
+		pMask = UIManager::GetInstance().GetTextureTimeHalfTurn();
 
 		PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 		PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
@@ -54,7 +54,7 @@ void ProjTunnel::Update()
 		upLight = posNorm;
 
 		lightParams.Position = posLight;
-		lightParams.Diffuse = XMVECTOR{ 1.0f, 0.0f, 0.0f, 0.0f };
+		lightParams.Diffuse = XMVECTOR{ 1.0f, 1.0f, 1.0f, 0.0f };
 
 		matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 
