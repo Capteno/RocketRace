@@ -239,10 +239,12 @@ void UIManager::Init() {
 		XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
 
-
 	UpdateUI();
 
-
+	//mise à jour de la texture du temps de demi tour
+	timeHalfTurnText = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), 300, 100,
+		fonts["big"].get(), XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0));
+	timeHalfTurn = 0;
 	// Création de la minimap
 	ChargeurOBJ chargeurPlanet;
 	ChargeurOBJ chargeurMontagne111;
@@ -343,16 +345,8 @@ void UIManager::UpdateBonusMalusUI() {
 		ShowUIBar(pair.second + "Bar");
 		ShowUIObject(pair.second);
 
-	}/*
-	UpdateUIBar("resizeBar", (float)BonusMalusManager::GetInstance().GetResizeTime() / BONUS_MALUS_DURATION);
-	ShowUIObject("resizeBar");
-	ShowUIObject("resize");
-	UpdateUIBar("pixelisationBar", (float)BonusMalusManager::GetInstance().GetPixelisationTime() / BONUS_MALUS_DURATION);
-	ShowUIObject("pixelisationBar");
-	ShowUIObject("pixelisation");
-	UpdateUIBar("colorEffectBar", (float)BonusMalusManager::GetInstance().GetColorEffectTime() / BONUS_MALUS_DURATION);
-	ShowUIObject("colorEffectBar");
-	ShowUIObject("colorEffect");*/
+	}
+
 }
 
 void UIManager::UpdateUI() {
@@ -596,4 +590,13 @@ void UIManager::Render(){
 		bar->Draw();
 	mesh->Draw();
 
+}
+
+void UIManager::UpdateTimeHalfTurn() {
+	auto time = Chronometer::GetInstance().Elapsed();
+	std::stringstream stream4;
+	stream4 << std::fixed << std::setprecision(0) << time - timeHalfTurn;
+	auto s = stream4.str();
+	timeHalfTurnText->Ecrire(std::wstring(s.begin(), s.end()) + L" sec");
+	timeHalfTurn = time;
 }

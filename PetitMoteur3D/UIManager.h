@@ -59,7 +59,9 @@ private:
 
     std::chrono::duration<double> countdown;
     std::chrono::steady_clock::time_point startTime;
-
+    std::unique_ptr<AfficheurTexte> timeHalfTurnText;
+    double timeHalfTurn;
+    
 public:
     static UIManager& GetInstance() {
         static UIManager instance;
@@ -111,6 +113,8 @@ public:
     void DetectHoverOnButton(long x, long y);
     void Render();
     void UpdateBonusMalusUI();
+    ID3D11ShaderResourceView* GetTextureTimeHalfTurn() { (timeHalfTurn > 0) ? timeHalfTurnText->GetTextureView() : nullptr; }
+    void UpdateTimeHalfTurn();
 
 
 };
