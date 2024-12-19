@@ -764,10 +764,15 @@ void BiomeFroid::InitGrandsCones(std::string filePath, std::string fileName, int
 }
 
 void BiomeFroid::InitFlags() {
-	//ChargeurOBJ chargeuDrapeauQuebec1;
-	//chargeuDrapeauQuebec1.Chargement(ParametresChargement{ "BiomeChaud_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\" });
-	//StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauQuebec1, "BiomeChaud_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\", 0.3f, STypeObject::eHardObject, true, true);
-	//colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+	ChargeurOBJ chargeuDrapeauQuebec1;
+	chargeuDrapeauQuebec1.Chargement(ParametresChargement{ "BiomeFroid_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\" });
+	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauQuebec1, "BiomeFroid_DrapeauQuebec1.obj", ".\\modeles\\BiomeFroid\\Drapeau\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
+
+	ChargeurOBJ chargeuDrapeauQuebec2;
+	chargeuDrapeauQuebec2.Chargement(ParametresChargement{ "BiomeFroid_DrapeauQuebec2.obj", ".\\modeles\\BiomeFroid\\Drapeau\\" });
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauQuebec2, "BiomeFroid_DrapeauQuebec2.obj", ".\\modeles\\BiomeFroid\\Drapeau\\", 0.3f, STypeObject::eHardObject, true, false);
+	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 }
 
 // ==================================================================================================================================================== //

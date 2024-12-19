@@ -99,7 +99,10 @@ void CameraManager::HandleContactsCamera() {
 				actor->getShapes(&pShape, 1);
 				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule			|| 
 					pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalVache	||
-					pShape->getSimulationFilterData().word0 == STypeObject::eExitWall			){
+					pShape->getSimulationFilterData().word0 == STypeObject::eExitWall			||
+					pShape->getSimulationFilterData().word0 == STypeObject::eVache				|| 
+					pShape->getSimulationFilterData().word0 == STypeObject::ePolarBear			|| 
+					pShape->getSimulationFilterData().word0 == STypeObject::ePenguin			){
 					return; 
 				}
 			}
