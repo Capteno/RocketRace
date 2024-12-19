@@ -128,7 +128,12 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
         return couleurAmbient;
     }
     
-    if (!isSpot && !isProj && (PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f /*|| PosLight.z < 0.0f || PosLight.z > 1.0f*/)) //Fonctionne car lumière verticale
+    if (!isSpot && !isProj && PosLight.z > 1.0f) 
+    {
+        return 0;
+    }
+    
+    if (!isSpot && !isProj && (PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f /*|| PosLight.z < 0.0f || PosLight.z > 1.0f*/))
     {
         return couleurAmbient + couleurLight;
     }
