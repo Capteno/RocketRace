@@ -5,13 +5,13 @@
 class PolarBear : public DynamicMeshObject
 {
 private:
-	bool isGoingToMax = true;
+	//bool isGoingToMax = true;
 
 	float posMax = 0.0f;
 	float posMin = 0.0f;
-	PxVec3 directionDeplacement = { 1.0f, 0.0f, 0.0f };	// X pour le moment -> Aléatoire plus tard ?
+	//PxVec3 directionDeplacement = { 1.0f, 0.0f, 0.0f };	// X pour le moment -> Aléatoire plus tard ?
 
-	const float vitesse = 0.01f;
+	//const float vitesse = 0.01f;
 	const float distanceDeplacement = 0.0f;
 
 
