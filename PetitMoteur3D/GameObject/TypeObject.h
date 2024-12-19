@@ -23,18 +23,19 @@ struct STypeObject
 		eTriggerExitTunnel = 10,
 		eTriggerBoost = 11,
 		eTriggerSuperBoost = 12,
-		eTriggerMysterieBox = 13,
-		eTriggerGoalVache = 14,
+		eTriggerSuperSuperBoost = 13,
+		eTriggerMysterieBox = 14,
+		eTriggerGoalVache = 15,
 
 		// === Animaux === //
 
-		eVache = 15,
-		ePenguin = 16,
-		ePolarBear =17,
+		eVache = 16,
+		ePenguin = 17,
+		ePolarBear =18,
 
 		// === Glace === //
 
-		eIceIn = 18,
-		eIceOut = 19,
+		eIceIn = 19,
+		eIceOut = 20,
 	};
 };

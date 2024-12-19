@@ -145,6 +145,9 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         bool isVehicule_SuperBoost      =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerSuperBoost) ||
                                             (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerSuperBoost);
 
+        bool isVehicule_SuperSuperBoost =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerSuperSuperBoost) ||
+                                            (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerSuperSuperBoost);
+
         bool isVehicule_MysterieBox     =   (filterData0.word0 == STypeObject::eVehicule && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
                                             (filterData1.word0 == STypeObject::eVehicule && filterData0.word0 == STypeObject::eTriggerMysterieBox);
 
@@ -169,6 +172,12 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 
         if (isVehicule_SuperBoost) {
             BonusMalusManager::GetInstance().SuperBoost();
+            PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
+            return;
+        }
+
+        if (isVehicule_SuperSuperBoost) {
+            BonusMalusManager::GetInstance().SuperSuperBoost();
             PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
             return;
         }

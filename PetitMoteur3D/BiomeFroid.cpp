@@ -164,9 +164,10 @@ void BiomeFroid::InitAnimals() {
 
 void BiomeFroid::InitBoostsMysteries() {
 	EraseAllBoostsMysteries();
-	InitBoosts("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Bolt.txt");
-	InitMysteriesBox("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Malus.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Bolt.txt", STypeObject::eTriggerSuperSuperBoost, false);
+	InitMysteriesBox("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Malus.txt", false);
 	nbMysterieBoxTaken = 0;
+
 }
 
 void BiomeFroid::InitTriggers() {
@@ -212,7 +213,7 @@ void BiomeFroid::InitRocks() {
 
 void BiomeFroid::InitJump() {
 	ChargeurOBJ chargeurJump;
-	chargeurJump.Chargement(ParametresChargement{ "BiomeFroid_Saut.obj", ".\\modeles\\BiomeFroid\\Props\\" });
+	chargeurJump.Chargement(ParametresChargement{ "BiomeFroid_Saut2.obj", ".\\modeles\\BiomeFroid\\Props\\" });
 	StaticMeshObject* pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(chargeurJump, "BiomeFroid_Saut.obj", ".\\modeles\\BiomeFroid\\Props\\", 0.0f, STypeObject::eHardObject, true, false);
 	colliders[pGameObject1] = std::pair<int, int>(1, INT_MAX);
 }
@@ -966,8 +967,8 @@ void BiomeFroid::ReplacePolarBears() {
 
 void BiomeFroid::ReplaceBonusMalus() {
 	EraseAllBoosts();
-	InitBoosts("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Bolt.txt");
+	InitBoosts("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Bolt.txt", STypeObject::eTriggerSuperSuperBoost, false);
 
-	AddMysteriesBox("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Malus.txt");
+	AddMysteriesBox("modeles\\BlenderData\\BiomeFroid\\BiomeFroid_Malus.txt", false);
 	nbMysterieBoxTaken = 0;
 }

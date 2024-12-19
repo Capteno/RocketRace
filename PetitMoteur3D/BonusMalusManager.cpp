@@ -39,7 +39,6 @@ void BonusMalusManager::Resize()
 		UIManager::GetInstance().HideAllUI();
 	}
 	timeResize = BONUS_MALUS_DURATION/2;
-	MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
 }
 
 void BonusMalusManager::Pixelisation()
@@ -74,6 +73,12 @@ void BonusMalusManager::SuperBoost()
 	VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
 }
 
+void BonusMalusManager::SuperSuperBoost()
+{
+	timeSuperSuperBoost = BOOST_BLUR_DURATION;
+	VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperSuperBoost(true);
+}
+
 
 
 void BonusMalusManager::Update()
@@ -89,7 +94,12 @@ void BonusMalusManager::Update()
 	// ============ Resize ============
 	if (timeResize >= 0)
 	{
+		if (timeResize == BONUS_MALUS_DURATION / 2 - 1) {
+			MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
+		}
+
 		timeResize--;
+
 		if (timeResize == 0) {
 			if (isFullScreen) {
 				MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(true, nullptr);

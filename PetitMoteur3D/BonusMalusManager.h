@@ -10,6 +10,7 @@ private:
 
 	int timeBoost;
 	int timeSuperBoost;
+	int timeSuperSuperBoost;
 
 	bool isFullScreen;
 	int previousPosX;
@@ -44,6 +45,7 @@ public:
 	void Night();
 	void Boost();
 	void SuperBoost();
+	void SuperSuperBoost();
 
 	void Update();
 };
