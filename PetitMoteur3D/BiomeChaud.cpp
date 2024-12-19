@@ -352,7 +352,7 @@ void BiomeChaud::InitFlags() {
 
 	ChargeurOBJ chargeuDrapeauFrance2;
 	chargeuDrapeauFrance2.Chargement(ParametresChargement{ "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\Props\\" });
-	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauFrance1, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\Props\\", 0.3f, STypeObject::eHardObject, true, true);
+	StaticMeshObject* pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(chargeuDrapeauFrance2, "BiomeChaud_DrapeauFrance2.obj", ".\\modeles\\BiomeChaud\\Props\\", 0.3f, STypeObject::eHardObject, true, true);
 	colliders[pGameObject2] = std::pair<int, int>(1, INT_MAX);
 }
 
