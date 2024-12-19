@@ -44,7 +44,7 @@ void ImGuiManager::Draw()
 		BonusMalusManager::GetInstance().SuperBoost();
 
 	bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
-	if (ImGui::Checkbox("PhysX Disabled", &PhysXDisabled))
+	if (ImGui::Checkbox("PhysX Disabled !", &PhysXDisabled))
 		PhysXManager::GetInstance().SetPhysXDiabled(PhysXDisabled);
 
 	bool bMute = AudioManager::GetInstance().GetMute();
@@ -88,10 +88,10 @@ void ImGuiManager::ShowContactInfo()
 
 void ImGuiManager::ShowBonusMalusInfo()
 {
-	if (ImGui::CollapsingHeader("Camera"))
+	if (ImGui::CollapsingHeader("Bonus Malus"))
 	{
-		/*if (ImGui::Button("Resize"))
-			BonusMalusManager::GetInstance().Resize();*/
+		if (ImGui::Button("Resize"))
+			BonusMalusManager::GetInstance().Resize();
 
 		if (ImGui::Button("Pixel"))
 			BonusMalusManager::GetInstance().Pixelisation();

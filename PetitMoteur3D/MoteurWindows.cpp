@@ -205,7 +205,7 @@ LRESULT CALLBACK MoteurWindows::WndProc(HWND hWnd, UINT message, WPARAM wParam, 
 	{
 		MoteurWindows* pMonMoteur = &MoteurWindows::GetInstance();
 		if (pMonMoteur && wParam != SIZE_MINIMIZED) {
-			//if (pMonMoteur && pMonMoteur->GetDispositif() && wParam == SIZE_MAXIMIZED) { // A UTILISER POUR EVITER DE TROP RESIZE / A FAIRE QUAND ON UTILISERA UNE TOUCHE POUR FULLSCREEN
+			//if (pMonMoteur && pMonMoteur->GetDispositif() && wParam == SIZE_MAXIMIZED) {
 			SendMessage(hWnd, WM_TIMER, TIMER, 0);
 		}
 		return 0;
@@ -330,8 +330,7 @@ void MoteurWindows::RandomResize() {
 	const int width = disWidth(gen);
 	const int height = disHeight(gen);
 
-	MoveWindow(hMainWnd, posX, posY, width, height, TRUE);
-	SendMessage(hMainWnd, WM_TIMER, TIMER, 0);
+	SetResize(posX, posY, width, height);
 }
 
 void MoteurWindows::SetResize(int posX, int posY, int width, int height) {

@@ -223,6 +223,8 @@ private:
 	void UpdateScene(float TempsEcoule) {
 		PROFILE("UPDATE");
 
+		BonusMalusManager::GetInstance().Update();			// On met à jour les bonus/malus
+
 		UpdateInputs();
 
 		VehicleManager::GetInstance().HandleInput();
@@ -235,8 +237,7 @@ private:
 			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
-
-			BonusMalusManager::GetInstance().Update();
+			
 		}
 		else {
 			AudioManager::GetInstance().Update();
