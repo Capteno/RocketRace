@@ -112,7 +112,8 @@ namespace PM3D
 
 		// Le constant buffer
 		PostFXParams sp;
-		sp.BloomIntensity = bloomIntensity;
+		sp.BloomIntensityHL = bloomIntensityHL;
+		sp.BloomIntensityRL = bloomIntensityRL;
 		sp.BlurRadius = blurRadius;
 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");

@@ -19,14 +19,16 @@ namespace PM3D
 		ID3DX11EffectPass* blurVPass = nullptr;
 		ID3DX11EffectPass* combinePass = nullptr;
 
-		float	bloomIntensity	= 2.0f; // Intensité du bloom.
+		float	bloomIntensityHL = 2.0f; // Intensité du bloom des headlights.
+		float	bloomIntensityRL = 1.0f; // Intensité du bloom des rearlights.
 		int		blurRadius		= 5;     // Rayon de flou.
 
 		struct PostFXParams // toujours un multiple de 16 pour les constantes
 		{
-			float		BloomIntensity;		// Intensité du bloom.
-			int			BlurRadius;			// Rayon de flou.
-			XMFLOAT2	remplissage;		// Ne sert à rien, garanti le multiple de 16
+			float		BloomIntensityHL;		// Intensité du bloom des headlights.
+			float		BloomIntensityRL;		// Intensité du bloom des rearlights.
+			int			BlurRadius;				// Rayon de flou.
+			float		remplissage;			// Ne sert à rien, garanti le multiple de 16
 		};
 
 
@@ -44,10 +46,12 @@ namespace PM3D
 			DXRelacher(pPostFXSRV2);
 		}
 
-		void SetBloomIntensity(float value) { bloomIntensity = value; }
+		void SetBloomIntensityHL(float value) { bloomIntensityHL = value; }
+		void SetBloomIntensityRL(float value) { bloomIntensityRL = value; }
 		void SetBlurRadius(int value) { blurRadius = value; }
 
-		float GetBloomIntensity() const { return bloomIntensity; }
+		float GetBloomIntensityHL() const { return bloomIntensityHL; }
+		float GetBloomIntensityRL() const { return bloomIntensityRL; }
 		int GetBlurRadius() const { return blurRadius; }
 
 		void InitEffet() override;

@@ -290,9 +290,13 @@ void ImGuiManager::ShowPostFXInfo()
 		{
 			ImGui::Separator();
 
-			float bloomIntensity = pBloom.get()->GetBloomIntensity();
-			if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensity, 0.0f, 5.0f))
-				pBloom.get()->SetBloomIntensity(bloomIntensity);
+			float bloomIntensityHL = pBloom.get()->GetBloomIntensityHL();
+			if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensityHL, 0.0f, 5.0f))
+				pBloom.get()->SetBloomIntensityHL(bloomIntensityHL);
+
+			float bloomIntensityRL = pBloom.get()->GetBloomIntensityRL();
+			if (ImGui::SliderFloat("Bloom Intensity RL", &bloomIntensityRL, 0.0f, 5.0f))
+				pBloom.get()->SetBloomIntensityRL(bloomIntensityRL);
 
 			int BlurRadius = pBloom.get()->GetBlurRadius();
 			if (ImGui::SliderInt("Blur Radius", &BlurRadius, 1, 50))

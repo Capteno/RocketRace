@@ -41,7 +41,6 @@ namespace PM3D
 		pVertexLayout = nullptr;
 		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
 
-
 		CreateSamplerState();
 	}
 

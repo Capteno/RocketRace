@@ -39,8 +39,6 @@ public:
 
 	float Vehicle::GetCurrentSpeed() { return speed; }
 
-	//bool IsOnIce() { return isOnIce; }
-
 	bool const IsTakingBoost() { return isTakingBoost; }
 	void SetIsTakingBoost(const bool _bool) { isTakingBoost = _bool; }
 

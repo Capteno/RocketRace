@@ -101,6 +101,7 @@ namespace PM3D
 		virtual void Draw() {};
 		virtual void DrawShadowMap(STypeLight::Enum typeLight) {};
 		virtual void SetTexture(Texture* pTexture) {};
+		virtual void SetMask(Texture* pMask) {};
 
 		BoundingBox* GetBoundingBox() { return AABBWorld.get(); }
 		void SetBoundingBox(std::unique_ptr<BoundingBox> _AABB) { AABB = std::move(_AABB); }

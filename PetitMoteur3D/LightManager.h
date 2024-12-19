@@ -42,9 +42,9 @@ public:
 		sun.Init(XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, SUN_AMBIENT, SUN_DIFFUSE, SUN_SPECULAR);
 		moon.Init(XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, MOON_AMBIENT, MOON_DIFFUSE, MOON_SPECULAR);
 
-		spot1.Init(SpotTunnel::FRQC, 0.4f, 0, 0);
-		spot2.Init(SpotTunnel::FRQC, 0.0f, 10, 30);
-		spot3.Init(SpotTunnel::FRQC, -0.4f, 20, 15);
+		spot1.Init(0.4f, 0, 0);
+		spot2.Init(0.0f, 10, 30);
+		spot3.Init(-0.4f, 20, 15);
 
 		headlightG.Init(Headlight::GAUCHE);
 		headlightD.Init(Headlight::DROITE);

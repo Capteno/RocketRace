@@ -2,12 +2,11 @@
 #include "objet3d.h"
 #include "./Dispositif/DispositifD3D11.h"
 #include "d3dx11effect.h"
+#include "Texture.h"
 #include "chargeur.h"
 #include <vector>
 namespace PM3D
 {
-
-
 	class ObjetMesh : public Objet3D
 	{
 	public:
@@ -20,6 +19,10 @@ namespace PM3D
 
 		void Anime(float tempsEcoule);
 
+		void SetMask(Texture* _pMask) {
+			pMask = _pMask->GetD3DTexture();
+		}
+
 	protected:
 		
 		class CMaterial
@@ -27,7 +30,9 @@ namespace PM3D
 		public:
 			std::string NomFichierTexture;
 			std::string NomMateriau;
+
 			ID3D11ShaderResourceView* pTextureD3D;
+
 			XMFLOAT4 Ambient;
 			XMFLOAT4 Diffuse;
 			XMFLOAT4 Specular;
@@ -50,6 +55,8 @@ namespace PM3D
 		};
 
 		void TransfertObjet(const IChargeur& chargeur);
+
+		ID3D11ShaderResourceView* pMask = nullptr;
 
 		// **** Données membres
 		// Les sous-objets

@@ -5,7 +5,8 @@ static const float DIFFUSION = 10.0f; // Coefficient de diffusion pour le bloom.
 
 cbuffer param
 {
-    float BloomIntensity; // Intensité du bloom.
+    float BloomIntensityHL; // Intensité du bloom des headlights
+    float BloomIntensityRL; // Intensité du bloom des rearlights
     int   BlurRadius; // Rayon du flou gaussien.
     float remplissage; // Ne sert à rien, garanti le multiple de 16
 }
@@ -39,11 +40,11 @@ float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
     
     if (isHeadlight)
     {
-        return float4(COLOR_HEADLIGHT * BloomIntensity / DIFFUSION, 0.0);
+        return float4(COLOR_HEADLIGHT * BloomIntensityHL / DIFFUSION, 0.0);
     }
     else if (isRearlight)
     {
-        return float4(COLOR_REARLIGHT * BloomIntensity / DIFFUSION, 0.0);
+        return float4(COLOR_REARLIGHT * BloomIntensityRL / DIFFUSION, 0.0);
     }
     else 
     {

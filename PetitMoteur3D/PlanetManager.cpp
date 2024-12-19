@@ -78,6 +78,10 @@ void PlanetManager::InitMountains() {
 
 	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne221, "ChaineMontagnes2-2-1.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
 	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne222, "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
+
+	for (auto mountain : pMountains) {
+		mountain->GetMesh()->SetMask(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/mask.dds"));
+	}
 }
 
 

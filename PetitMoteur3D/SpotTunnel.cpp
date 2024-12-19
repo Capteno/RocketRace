@@ -8,9 +8,8 @@
 
 using namespace DirectX;
 
-void SpotTunnel::Init(Tunnel _type, float _angle, int timeInit, int _delay)
+void SpotTunnel::Init(float _angle, int timeInit, int _delay)
 {
-	type = _type;
 	deviationAngle = _angle;
 	time = timeInit;
 	delay = _delay;
