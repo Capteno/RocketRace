@@ -43,6 +43,10 @@ void ImGuiManager::Draw()
 	if (ImGui::Button("SuperBoost"))
 		BonusMalusManager::GetInstance().SuperBoost();
 
+	bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
+	if (ImGui::Checkbox("PhysX Disabled", &PhysXDisabled))
+		PhysXManager::GetInstance().SetPhysXDiabled(PhysXDisabled);
+
 	bool bMute = AudioManager::GetInstance().GetMute();
 	if (ImGui::Checkbox("Mute", &bMute))
 	{
@@ -84,35 +88,38 @@ void ImGuiManager::ShowContactInfo()
 
 void ImGuiManager::ShowBonusMalusInfo()
 {
-	/*if (ImGui::Button("Resize"))
-		BonusMalusManager::GetInstance().Resize();*/
+	if (ImGui::CollapsingHeader("Camera"))
+	{
+		/*if (ImGui::Button("Resize"))
+			BonusMalusManager::GetInstance().Resize();*/
 
-	if (ImGui::Button("Pixelisation"))
-		BonusMalusManager::GetInstance().Pixelisation();
-
-	if (ImGui::Button("ColorEffect"))
-		BonusMalusManager::GetInstance().ColorEffect();
-
-	if (ImGui::Button("Night"))
-		BonusMalusManager::GetInstance().Night();
-
-	ImGui::Separator();
-
-	if (ImGui::Button("Random")) {
-
-		const int nbRandomMalus = std::rand() % 100;
-
-		if (nbRandomMalus < 25) {
-			//BonusMalusManager::GetInstance().Resize();
-		}
-		else if (nbRandomMalus < 50) {
-			BonusMalusManager::GetInstance().ColorEffect();
-		}
-		else if (nbRandomMalus < 75) {
+		if (ImGui::Button("Pixel"))
 			BonusMalusManager::GetInstance().Pixelisation();
-		}
-		else if (nbRandomMalus < 100) {
+
+		if (ImGui::Button("Color"))
+			BonusMalusManager::GetInstance().ColorEffect();
+
+		if (ImGui::Button("Night"))
 			BonusMalusManager::GetInstance().Night();
+
+		ImGui::Separator();
+
+		if (ImGui::Button("Random")) {
+
+			const int nbRandomMalus = std::rand() % 100;
+
+			if (nbRandomMalus < 25) {
+				//BonusMalusManager::GetInstance().Resize();
+			}
+			else if (nbRandomMalus < 50) {
+				BonusMalusManager::GetInstance().ColorEffect();
+			}
+			else if (nbRandomMalus < 75) {
+				BonusMalusManager::GetInstance().Pixelisation();
+			}
+			else if (nbRandomMalus < 100) {
+				BonusMalusManager::GetInstance().Night();
+			}
 		}
 	}
 }
@@ -293,7 +300,6 @@ void ImGuiManager::ShowPostFXInfo()
 
 			ImGui::Separator();
 		}
-
 
 		bool bPixelisation = PostFXManager::GetInstance().GetPixelisation();
 		if (ImGui::Checkbox("Pixelisation", &bPixelisation))

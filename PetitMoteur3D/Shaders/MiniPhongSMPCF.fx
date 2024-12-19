@@ -11,6 +11,9 @@ struct LightParams
 
 static const int NB_LIGHTS = 7;
 
+static const float3 colorHeadlight = float3(1.0, 0.886850, 0.0); // Jaune
+static const float3 colorRearlight = float3(1.0, 0.172802, 0.210455); // Rouge
+
 cbuffer param
 {
     float4x4    matWorldViewProj;       // la matrice totale
@@ -194,8 +197,8 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
         couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], lights[i].isSpot, i);
     }
     
-    bool isHeadlight = abs(vAMat.r - 1.0) < 0.01 && abs(vAMat.g - 1.0) < 0.01 && abs(vAMat.b) < 0.01;
-    bool isRearlight = abs(vAMat.r - 1.0) < 0.01 && abs(vAMat.g - 0.0) < 0.01 && abs(vAMat.b - 0.0) < 0.01;
+    bool isHeadlight = abs(vAMat.r - colorHeadlight.r) < 0.01 && abs(vAMat.g - colorHeadlight.g) < 0.01 && abs(vAMat.b - colorHeadlight.b) < 0.01;
+    bool isRearlight = abs(vAMat.r - colorRearlight.r) < 0.01 && abs(vAMat.g - colorRearlight.g) < 0.01 && abs(vAMat.b - colorRearlight.b) < 0.01;
     
     if (isHeadlight) 
     {
