@@ -197,6 +197,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
         if (isVehicle_EntryTunnel) {
             if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
                 AudioManager::GetInstance().OnVehicleEntryTunnel();
+                UIManager::GetInstance().UpdateTimeHalfTurn();
                 VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(true);
             }
             else {

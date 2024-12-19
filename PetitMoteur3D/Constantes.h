@@ -137,7 +137,7 @@ constexpr float			INIT_X_POS_STORM = 0.0f;							//
 constexpr float			INIT_Y_POS_STORM = 0.0f;							//
 constexpr float			INIT_Z_POS_STORM = SIZE_Z_STORM;					//
 const     PxQuat		INIT_ROT_STORM	 =									//
-						PxQuat(0.0f * PxPi / 2, PxVec3(1, 0, 0));			//
+						PxQuat(0.3f * PxPi / 2, PxVec3(1, 0, 0));			//
 const	  PxTransform	INIT_TRANSFORM_STORM(								//
 						PxVec3(	INIT_X_POS_STORM,							//
 								INIT_Y_POS_STORM,							//
