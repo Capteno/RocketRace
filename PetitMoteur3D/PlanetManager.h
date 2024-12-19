@@ -34,6 +34,8 @@ private:
     Biome* pCurrentBiome = pBiomeWarm;              // On commence dans le Biome A
     Biome* pOtherBiome = pBiomeCold;    
 
+    StaticMeshObject* pEquateur = nullptr;
+
     bool isChangingBiome;
 
 public:
@@ -48,6 +50,7 @@ public:
     BiomeChaud*                     GetBiomeWarm()      { return pBiomeWarm; }
     BiomeFroid*                     GetBiomeCold()      { return pBiomeCold; }
     Biome*                          GetCurrentBiome()   { return pCurrentBiome; }
+    StaticMeshObject*               GetEquateur()   { return pEquateur; }
 
     void SetIsChangingBiome(bool _bool) { isChangingBiome = _bool; }
 
@@ -55,6 +58,8 @@ public:
     void InitSphere();
 
     void InitMountains();
+
+    void InitTriggerEquateur();
 
 	void SimulateGravity();
 

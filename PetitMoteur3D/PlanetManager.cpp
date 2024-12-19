@@ -12,6 +12,7 @@
 void PlanetManager::InitAllObjects() {
 	InitSphere();
 	InitMountains();
+	InitTriggerEquateur();
 
 	pBiomeCold->Init();
 	pBiomeWarm->Init();
@@ -79,6 +80,13 @@ void PlanetManager::InitMountains() {
 	pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(chargeurMontagne222, "ChaineMontagnes2-2-2.obj", ".\\modeles\\Global\\ChaineMontagnes\\", STypeObject::eHardObject, true));
 }
 
+
+void PlanetManager::InitTriggerEquateur() {
+	ChargeurOBJ chargeurTriggerEquateur;
+	chargeurTriggerEquateur.Chargement(ParametresChargement{ "PlanTriggerEquateur.obj", ".\\modeles\\Global\\" });
+
+	pEquateur = CreationWithBlender::CreateGlobalCollidersCooked(chargeurTriggerEquateur, "PlanTriggerEquateur.obj", ".\\modeles\\Global\\", STypeObject::eDeadZone, true);
+}
 // ==================================================================================================================================================== //
 // ====================================================================== RUNNING ===================================================================== //
 // ==================================================================================================================================================== //
@@ -98,7 +106,7 @@ void PlanetManager::Update() {
 		SetIsChangingBiome(false);
 	}
 	else {
-		pCurrentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome que l'on vient de quitter & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+		pCurrentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome actuel & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
 	}
 	pCurrentBiome->Update();
 }
@@ -134,7 +142,7 @@ void PlanetManager::Draw() {
 	for (auto& moutain : pMountains) {
 		moutain->GetMesh()->Draw();
 	}
-
+	
 	pSphere->GetMesh()->Draw();
 	pCurrentBiome->Draw();
 }
@@ -176,5 +184,10 @@ void PlanetManager::Cleanup() {
 		pBiomeCold->Cleanup();
 		delete pBiomeCold;
 		pBiomeCold = nullptr;
+	}
+
+	if (pEquateur) {
+		delete pEquateur;
+		pEquateur = nullptr;
 	}
 }

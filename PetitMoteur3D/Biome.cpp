@@ -179,14 +179,10 @@ void Biome::RemoveAllActorsFromPhysXScene() {
 
 	for (auto& actor : actors) {
 
-		bool isMoutains = false;
-		for (auto& moutain : PlanetManager::GetInstance().GetMountains()) {
-			if (actor == moutain->GetRigidStatic()) { isMoutains = true; }
-		}
-
 		if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
 			actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
-			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
+			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic()		&&
+			actor != PlanetManager::GetInstance().GetEquateur()->GetRigidStatic())		{
 			pScene->removeActor(*actor);
 		}
 	}
@@ -214,7 +210,8 @@ void Biome::RemoveStaticActorsFromPhysXScene() {
 	for (auto& actor : actors) {
 
 		if (actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&
-			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic())		{
+			actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic()		&&
+			actor != PlanetManager::GetInstance().GetEquateur()->GetRigidStatic()	){
 			pScene->removeActor(*actor);
 		}
 	}

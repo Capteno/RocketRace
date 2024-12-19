@@ -14,7 +14,7 @@ StaticMeshObject* CreationWithBlender::CreateGlobalCollidersCooked(ChargeurOBJ& 
 		std::unique_ptr<ObjetMesh> pDirectXOBJ = std::make_unique<ObjetMesh>(chargeur);
 		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
-		 return new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ);
+		return new StaticMeshObject(std::move(pDirectXOBJ), pPhysXOBJ);
 	}
 	return nullptr;
 }

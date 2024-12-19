@@ -6,7 +6,8 @@ class BiomeFroid : public Biome
 {
 public:
 	std::vector< DynamicMeshObject*> GetPenguins();
-	std::vector< DynamicMeshObject*> GetPolarBears();
+	std::vector< DynamicMeshObject*> GetPolarBears();/*
+	const std::vector<PxVec3> dimensionPhysXArbres = { PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f) };*/
 
 	virtual void Init() override;
 
