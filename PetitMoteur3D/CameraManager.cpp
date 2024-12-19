@@ -24,6 +24,7 @@ void CameraManager::HandleChangementCamera() {
 			currentTypeCamera = FIRST_PERSON;
 			pCurrentCamera = pThirdPersonCamera;
 			pCurrentVehiculeCamera = pThirdPersonCamera;
+			pCurrentVehiculeCamera->Update(true);
 		}
 		else {	// Passage de 3ème à 1ère OU 1ère à 3ème
 			if (!isVKeyPreviouslyPressed) {
@@ -32,6 +33,7 @@ void CameraManager::HandleChangementCamera() {
 					currentTypeCamera = THIRD_PERSON;
 					pCurrentCamera = pThirdPersonCamera;
 					pCurrentVehiculeCamera = pThirdPersonCamera;
+					pCurrentVehiculeCamera->Update(true);
 				}
 				else {
 					currentTypeCamera = FIRST_PERSON;
