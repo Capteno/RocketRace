@@ -522,11 +522,29 @@ void BiomeFroid::InitForest() {
 			std::vector<PM3D::ChargeurOBJ*> vecArbres = ChargeurOBJManager::GetInstance().GetChargeursForet();
 			int nbRandom = std::rand() % vecArbres.size();
 			PM3D::ChargeurOBJ chargeur = *vecArbres[nbRandom];
-
+			PxVec3 size;
+			if (nbRandom == 0 || nbRandom == 1 || nbRandom == 2 || nbRandom == 15) {
+				size = PxVec3(1.1f, 4.0f, 1.1f);
+			}
+			else if (nbRandom == 3 || nbRandom == 4 || nbRandom == 5 || nbRandom == 6 || nbRandom == 7 || nbRandom == 8 || nbRandom == 9 || nbRandom == 13 || nbRandom == 14 || nbRandom == 17) {
+				size = PxVec3(0.75f, 4.0f, 0.75f);
+			}
+			else if (nbRandom == 10 || nbRandom == 11) {
+				size = PxVec3(1.25f, 4.0f, 1.25f);
+			}
+			else if (nbRandom == 12) { //grosse souche arbre10
+				size = PxVec3(1.5f, 1.5f, 1.5f);
+			}
+			else if (nbRandom == 16) { //longue branche arbre14
+				size = PxVec3(7.0f, 1.0f, 0.75f);
+			}
+			else if (nbRandom == 18) { //longue souche arbre16
+				size = PxVec3(2.0f, 2.0f, 3.5f);
+			}
 			StaticMeshObject* pGameObject =
 				CreationWithBlender::CreateBiomeCollidersRectWithQuat(
 					chargeur,
-					PxVec3(1.1f, 4.0f, 1.1f),
+					size,
 					PxQuat(rotX, rotY, rotZ, 1.0f),
 					0.5f,
 					-0.3f,
