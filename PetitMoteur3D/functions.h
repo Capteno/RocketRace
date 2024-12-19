@@ -30,8 +30,9 @@ static std::function<void()> f_restart = []() {
 	SpaceManager::GetInstance().RestartGame();
 	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
 
-	AudioManager::GetInstance().OnRetry();
+	AudioManager::GetInstance().OnPlay(true);
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/DecaleGo");
 
 	UIManager::GetInstance().ResetCountdown();
 };

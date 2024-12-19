@@ -86,6 +86,9 @@ void AudioManager::LoadEvents() {
 
     LoadEvent("event:/Event/EruptionVolcan");
     LoadEvent("event:/Event/321");
+    LoadEvent("event:/Event/Klaxon");
+    LoadEvent("event:/Event/Go");
+    LoadEvent("event:/Event/DecaleGo");
 
     LoadEvent("event:/Menu/Volume");
     LoadEvent("event:/Menu/Hover");
@@ -475,7 +478,11 @@ void AudioManager::UpdateDB() {
     else if (currentRadio == 2) { SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume)); }
     else if (currentRadio == 3) { SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume)); }
 
-    SetVolumeEvent("event:/Event/EruptionVolcan", PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/Event/EruptionVolcan",   PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/Event/321",              PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/Event/Klaxon",           PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/Event/Go",               PercentagetodB(currentVolume));
+    SetVolumeEvent("event:/Event/DecaleGo",         PercentagetodB(currentVolume));
 
     SetVolumeEvent("event:/Menu/Volume",   PercentagetodB(currentVolume));
     SetVolumeEvent("event:/Menu/Hover",    PercentagetodB(currentVolume));
@@ -489,7 +496,7 @@ void AudioManager::OnTitleScreen() {
     PlaySound("Sons\\MP3\\TitleScreen_OST.mp3", { 0, 0, 0 }, -18.0f);
 }
 
-void AudioManager::OnPlay() {
+void AudioManager::OnPlay(bool isRetry) {
     StopAllChannels();
     StopAllEvents();
 
@@ -500,10 +507,8 @@ void AudioManager::OnPlay() {
     PlayLoadedEvent("event:/DistanceSounds/Storm");
     PlayLoadedEvent("event:/DistanceSounds/Heart");
     PlayLoadedEvent("event:/DistanceSounds/Thunder");
-}
 
-void AudioManager::OnRetry() {
-    OnPlay();
+    if (!isRetry) { PlayLoadedEvent("event:/Event/Go"); }
 }
 
 void AudioManager::OnMute() {
