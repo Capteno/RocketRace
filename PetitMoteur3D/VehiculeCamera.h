@@ -16,10 +16,17 @@ class VehiculeCamera : public Camera
 private:
 	PxRigidBody* vehicule;
 
+	enum Repere {
+		Vehicule,
+		Vitesse,
+	};
+
 	bool isContact = false;
 	PxVec3 updatedPosition = { 0.0f, 0.0f, 0.0f };
 
 	bool isBrusque = false;
+
+	Repere repere = Vehicule;
 
 public:
 	VehiculeCamera() = default;
@@ -31,7 +38,6 @@ public:
 	void Update(bool instant = false);
 
 	PxTransform GetTransformCamera();
-	PxTransform GetTransformCameraBis();
 
 	PxTransform GetTransformCameraBrusque();
 	PxTransform GetTransformCameraSmooth(PxTransform transformCamera);

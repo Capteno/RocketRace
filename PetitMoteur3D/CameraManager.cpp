@@ -303,14 +303,11 @@ void CameraManager::UpdateSize(float _width, float _height) {
 }
 
 void CameraManager::ResetToThirdPersonCamera() {
-	if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) { // Third Person par défaut si on est en level / free cam
-		currentTypeCamera = THIRD_PERSON;
-		pCurrentCamera = pThirdPersonCamera;
-	}
-	else { // Passage de 3ème à 1ère OU 1ère à 3ème
-		currentTypeCamera = THIRD_PERSON;
-		pCurrentCamera = pThirdPersonCamera;
-	}
+	currentTypeCamera = THIRD_PERSON;
+	pCurrentCamera = pThirdPersonCamera;
+	pCurrentVehiculeCamera = pThirdPersonCamera;
+
+	pCurrentVehiculeCamera->Update(true);
 }
 
 void CameraManager::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {

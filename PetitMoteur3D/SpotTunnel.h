@@ -16,11 +16,15 @@ private:
 	XMVECTOR color;
 	int time;
 
+	int timeDelay;
+	int delay;
+	bool isOn = false;
+
 public:
 	SpotTunnel() = default;
 	~SpotTunnel() = default;
 
-	void Init(Tunnel type, float angle, int timeInit);
+	void Init(Tunnel type, float angle, int timeInit, int _delay);
 	void Update();
 	XMVECTOR GetColor();
 };

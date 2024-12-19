@@ -25,10 +25,11 @@ static std::function<void()> f_restart = []() {
 	BonusMalusManager::GetInstance().Reset();
 	BonusMalusManager::GetInstance().Update();
 
-	CameraManager::GetInstance().ResetToThirdPersonCamera();
-
 	SpaceManager::GetInstance().RestartGame();
 	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
+
+	CameraManager::GetInstance().ResetToThirdPersonCamera();
+	LightManager::GetInstance().Update();
 
 	AudioManager::GetInstance().OnPlay(true);
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
