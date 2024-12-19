@@ -3,6 +3,7 @@
 #include "CameraManager.h"
 #include "VehicleManager.h"
 #include "AudioManager.h"
+#include "TextureManager.h"
 #include <DirectXMath.h>
 
 

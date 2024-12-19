@@ -6,10 +6,13 @@ struct LightParams
     float4 Diffuse; // Composante diffuse
     float4 Specular; // Composante spéculaire
     bool isSpot; // Booléen pour la présence d’un spot
-    float3 remplissage; // Ne sert à rien, garanti le multiple de 16
+    bool isProj; // Booléen pour la présence d’une projection
+    bool isReductionAmbient; // Booléen pour la réduction de l’ambiante
+    float maxDistanceAmbient; // Distance maximale pour la réduction de l’ambiante
+    //float2 remplissage; // Ne sert à rien, garanti le multiple de 16
 };
 
-static const int NB_LIGHTS = 7;
+static const int NB_LIGHTS = 9;
 
 SamplerState SampleState2
 {
@@ -32,8 +35,8 @@ cbuffer param
     float4 vSMat; // la valeur spéculaire du matériau
     
     float puissance; // la puissance de spécularité
-    int bTex; // Booléen pour la présence de texture
-    float3 remplissage; // Ne sert à rien, garanti le multiple de 16
+    float bTex; // Booléen pour la présence de texture
+    float2 remplissage; // Ne sert à rien, garanti le multiple de 16
 }
 
 struct VS_Sortie

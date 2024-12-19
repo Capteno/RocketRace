@@ -242,11 +242,11 @@ const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_CHAUD_BA(					//
 								Y_POS_TRIGGER_TUNNEL_CHAUD_BA,				// 
 								Z_POS_TRIGGER_TUNNEL_CHAUD_BA),				//
 								ROT_TRIGGER);								//
-//
+																			//
 constexpr float			X_POS_TRIGGER_TUNNEL_FROID_BA = 0.0f;				//
 constexpr float			Y_POS_TRIGGER_TUNNEL_FROID_BA = -73.0f;				//
 constexpr float			Z_POS_TRIGGER_TUNNEL_FROID_BA = 596.0f;				//
-//
+																			//
 const	  PxTransform	TRANSFORM_TRIGGER_TUNNEL_FROID_BA(					//
 						PxVec3(	X_POS_TRIGGER_TUNNEL_FROID_BA,				//
 								Y_POS_TRIGGER_TUNNEL_FROID_BA,				// 
@@ -281,7 +281,7 @@ constexpr int		MAX_PARTICLES = 1000;									//
 																			//
 // =============================== LUMIERE ================================ //
 																			//	
-constexpr int		NB_LIGHTS = 7;											//
+constexpr int		NB_LIGHTS = 9;											//
 																			//	
 // ---------------------------- Directionnelle ---------------------------- //
 																			// 	
@@ -306,7 +306,7 @@ constexpr float		DIREC_MAX_ADD_HALF_SIZE = 200.0f;						//
 																			// 
 // ------------------------------ Headlight ------------------------------- //
 																			// 	
-constexpr XMVECTOR	HEADLIGHT_AMBIENT{ 0.0f, 0.0f, 0.0f, 1.0f };			//
+constexpr XMVECTOR	HEADLIGHT_AMBIENT{ 1.0f, 1.0f, 0.0f, 1.0f };			//
 constexpr XMVECTOR	HEADLIGHT_DIFFUSE{ 1.0f, 1.0f, 0.0f, 1.0f };			//
 constexpr XMVECTOR	HEADLIGHT_SPECULAR{ 0.0f, 0.0f, 0.0f, 1.0f };			//
 																			//
@@ -320,5 +320,11 @@ constexpr float		HEADLIGHT_ANGLE_DEV = 0.08f;							//
 constexpr float		SPOT_NEAR_PLANE = 1.0f;									//
 constexpr float		SPOT_FAR_PLANE = 20.0f;									//
 constexpr float		SPOT_FOV = XM_PI / 2.5f;								//
+																			//
+// --------------------------------- Proj --------------------------------- //
+																			//
+constexpr float		PROJ_NEAR_PLANE = 1.0f;									//
+constexpr float		PROJ_FAR_PLANE = 20.0f;									//
+constexpr float		PROJ_FOV = XM_PI / 4.0f;								//
 																			// 
 // ========================================================================	// 

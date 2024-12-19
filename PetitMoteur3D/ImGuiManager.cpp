@@ -195,7 +195,7 @@ void ImGuiManager::ShowCameraInfo()
 		ImGui::Text("Up : %.2f %.2f %.2f", XMVectorGetX(up), XMVectorGetY(up), XMVectorGetZ(up));
 
 		static int selected_item = 0;
-		const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "Spot1", "Spot2", "Spot3", "HLG", "HLD", "MiniMap" };
+		const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "Spot1", "Spot2", "Spot3", "HLG", "HLD", "ProjG", "ProjD", "MiniMap"};
 		const int items_count = IM_ARRAYSIZE(items);
 
 		if (ImGui::BeginCombo("View", items[selected_item]))

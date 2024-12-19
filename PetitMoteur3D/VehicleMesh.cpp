@@ -146,7 +146,8 @@ namespace PM3D
 			return;
 		}
 
-		bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+		const bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
+		const bool isProj = LightManager::GetInstance().GetLightParams(typeLight).isProj;
 
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDispositif->GetImmediateContext();
@@ -203,6 +204,8 @@ namespace PM3D
 				// IMPORTANT pour ajuster les param.
 				if (isSpot)
 					pPasseSMSpot->Apply(0, pImmediateContext);
+				else if (isProj)
+					pPasseSMProj->Apply(0, pImmediateContext);
 				else
 					pPasseSM->Apply(0, pImmediateContext);
 

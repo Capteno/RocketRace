@@ -1,15 +1,18 @@
 struct LightParams
 {
-    float4x4 matWorldViewProj;          // les matrices totales des sources d’éclairage
-    float4 Position;                    // Position de la lumière
-    float4 Ambient;                     // Composante ambiante
-    float4 Diffuse;                     // Composante diffuse
-    float4 Specular;                    // Composante spéculaire
-    bool   isSpot;                      // Booléen pour la présence d’un spot
-    float3 remplissage;                 // Ne sert à rien, garanti le multiple de 16
+    float4x4 matWorldViewProj; // les matrices totales des sources d’éclairage
+    float4 Position; // Position de la lumière
+    float4 Ambient; // Composante ambiante
+    float4 Diffuse; // Composante diffuse
+    float4 Specular; // Composante spéculaire
+    bool isSpot; // Booléen pour la présence d’un spot
+    bool isProj; // Booléen pour la présence d’une projection
+    bool isReductionAmbient; // Booléen pour la réduction de l’ambiante
+    float maxDistanceAmbient; // Distance maximale pour la réduction de l’ambiante
+    //float2 remplissage; // Ne sert à rien, garanti le multiple de 16
 };
 
-static const int NB_LIGHTS = 7;
+static const int NB_LIGHTS = 9;
 
 static const float3 colorHeadlight = float3(1.0, 0.886850, 0.0); // Jaune
 static const float3 colorRearlight = float3(1.0, 0.172802, 0.210455); // Rouge
@@ -28,18 +31,20 @@ cbuffer param
     float4      vSMat;                  // la valeur spéculaire du matériau
     
     float       puissance;              // la puissance de spécularité
-    int         bTex;                   // Booléen pour la présence de texture
-    float3      remplissage;            // Ne sert à rien, garanti le multiple de 16
+    float       bTex;                   // Booléen pour la présence de texture
+    float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
 }
 
 struct VS_Sortie
 {
     float4 Pos : SV_Position;
     float4 PosLight[NB_LIGHTS] : TEXCOORD0;
-    float3 Norm : TEXCOORD7;
-    float3 vDirLum[NB_LIGHTS] : TEXCOORD8;
-    float3 vDirCam : TEXCOORD15;
-    float2 coordTex : TEXCOORD16;
+    float3 Norm : TEXCOORD9;
+    float3 vDirLum[NB_LIGHTS] : TEXCOORD10;
+    float3 vDirCam : TEXCOORD19;
+    float2 coordTex : TEXCOORD20;
+    float3 posWorld : TEXCOORD21;
+    float3 posLightWorld[NB_LIGHTS] : TEXCOORD22;
 };
 
 float LinearizeDepth(float depth, float nearPlane, float farPlane)
@@ -78,7 +83,9 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
     {
         sortie.PosLight[i] = mul(Pos, lights[i].matWorldViewProj);
         sortie.vDirLum[i] = lights[i].Position.xyz - PosWorld;
+        sortie.posLightWorld[i] = lights[i].Position.xyz;
     }
+    sortie.posWorld = PosWorld;
 
     return sortie;
 }
@@ -88,10 +95,11 @@ SamplerState SampleState; // l’état de sampling
 
 Texture2DArray ShadowMaps;
 
-float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 vSEcl, int bTex, float3 couleurTexture, float4 PosLight, bool isSpot, int nSM)
+float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 vSEcl, int bTex, float3 couleurTexture, float4 PosLight, bool isSpot, bool isProj, bool isReductionAmbient, float distanceFactor, int nSM)
 {
     float3 couleurAmbient;
     float3 couleurLight;
+    float distanceFactorAmbient = (isReductionAmbient) ? distanceFactor : 1.0;
     
     // Valeur de la composante diffuse
     float3 diff = saturate(dot(N, L));
@@ -104,23 +112,23 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
     
     if (bTex > 0)
     {
-        couleurAmbient = couleurTexture * vAEcl.rgb;
+        couleurAmbient = couleurTexture * vAEcl.rgb * distanceFactorAmbient;
         couleurLight = couleurTexture * vDEcl.rgb * diff + vSEcl.rgb * vSMat.rgb * S;
     }
     else
     {
-        couleurAmbient = vAEcl.rgb * vAMat.rgb;
+        couleurAmbient = vAEcl.rgb * vAMat.rgb * distanceFactorAmbient;
         couleurLight = vDEcl.rgb * vDMat.rgb * diff + vSEcl.rgb * vSMat.rgb * S;
     }
     
     PosLight.xyz /= PosLight.w;
     
-    if (isSpot && (PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f || PosLight.z < 0.0f || PosLight.z > 1.0f)) 
+    if ((isSpot || isProj) && (PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f || PosLight.z < 0.0f || PosLight.z > 1.0f)) 
     {
         return couleurAmbient;
     }
     
-    if (!isSpot && (PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f /*|| PosLight.z < 0.0f || PosLight.z > 1.0f*/)) //Fonctionne car lumière verticale
+    if (!isSpot && !isProj && (PosLight.x < -1.0f || PosLight.x > 1.0f || PosLight.y < -1.0f || PosLight.y > 1.0f /*|| PosLight.z < 0.0f || PosLight.z > 1.0f*/)) //Fonctionne car lumière verticale
     {
         return couleurAmbient + couleurLight;
     }
@@ -194,7 +202,12 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
     for (int i = 0; i < NB_LIGHTS; i++)
     {
-        couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], lights[i].isSpot, i);
+        float distanceFactor = (lights[i].maxDistanceAmbient - length(vs.posLightWorld[i] - vs.posWorld)) / lights[i].maxDistanceAmbient;
+        distanceFactor = saturate(distanceFactor);
+        distanceFactor = (exp(distanceFactor) - 1.0f) / (exp(1.0f) - 1.0f);
+        
+        
+        couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], lights[i].isSpot, lights[i].isProj, lights[i].isReductionAmbient, distanceFactor, i);
     }
     
     bool isHeadlight = abs(vAMat.r - colorHeadlight.r) < 0.01 && abs(vAMat.g - colorHeadlight.g) < 0.01 && abs(vAMat.b - colorHeadlight.b) < 0.01;

@@ -8,6 +8,9 @@ struct LightParams
 	XMVECTOR Ambient;					// Composante ambiante
 	XMVECTOR Diffuse;					// Composante diffuse
 	XMVECTOR Specular;					// Composante spéculaire
-	bool isSpot = false;				// Est-ce une lumière spot ?
-	XMFLOAT3 remplissage;				// Pour l'alignement
+	float isSpot = false;				// Est-ce une lumière spot ?
+	float isProj = false;				// Est-ce une lumière projetée ?
+	float isReductionAmbient = false;	// Est-ce une réduction de l'ambiante ?
+	float maxDistanceAmbient;			// Distance maximale pour la réduction de l'ambiante
+	//XMFLOAT2 remplissage = XMFLOAT2(66.0f, 66.0f);	// Pour l'alignement
 };

@@ -19,10 +19,6 @@ namespace PM3D
 
 		void Anime(float tempsEcoule);
 
-		void SetMask(Texture* _pMask) {
-			pMask = _pMask->GetD3DTexture();
-		}
-
 	protected:
 		
 		class CMaterial
@@ -55,8 +51,6 @@ namespace PM3D
 		};
 
 		void TransfertObjet(const IChargeur& chargeur);
-
-		ID3D11ShaderResourceView* pMask = nullptr;
 
 		// **** Données membres
 		// Les sous-objets

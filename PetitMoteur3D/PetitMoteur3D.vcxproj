@@ -162,6 +162,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClCompile Include="Penguin.cpp" />
     <ClCompile Include="PolarBear.cpp" />
     <ClCompile Include="PostFXManager.cpp" />
+    <ClCompile Include="ProjTunnel.cpp" />
     <ClCompile Include="RadialBlur.cpp" />
     <ClCompile Include="Shader.cpp" />
     <ClCompile Include="ShaderManager.cpp" />
@@ -288,6 +289,7 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
     <ClInclude Include="PostFXManager.h" />
     <ClInclude Include="Profiler.h" />
     <ClInclude Include="PostFX.h" />
+    <ClInclude Include="ProjTunnel.h" />
     <ClInclude Include="RadialBlur.h" />
     <ClInclude Include="SelectedView.h" />
     <ClInclude Include="Shader.h" />
