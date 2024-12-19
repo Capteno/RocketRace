@@ -389,6 +389,7 @@ void Biome::RemoveVisTrigger(void* userdata) {
 		});
 
 	if (it != visTriggers.end()) {
+		delete* it;
 		visTriggers.erase(it);
 	}
 }
