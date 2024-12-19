@@ -397,8 +397,8 @@ bool Biome::IsQuatFree(PxQuat quat) {
 	const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 	auto it = std::find_if(visTriggers.begin(), visTriggers.end(), [&positionOBJ, &rotation](const auto& visTrigger) {
-		return visTrigger->GetRigidStatic()->getGlobalPose().p == positionOBJ &&
-			visTrigger->GetRigidStatic()->getGlobalPose().q == rotation;
+		return visTrigger->GetRigidStatic()->getGlobalPose().p == positionOBJ /* &&
+			visTrigger->GetRigidStatic()->getGlobalPose().q == rotation*/;
 		});
 
 	return it == visTriggers.end();		// Si on trouve un élément, cela signifie qu'il n'est pas libre
