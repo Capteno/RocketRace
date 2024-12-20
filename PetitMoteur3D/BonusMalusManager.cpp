@@ -94,7 +94,7 @@ void BonusMalusManager::Update()
 	{
 		timeResize--;
 
-		if (timeResize == RESIZE_DURATION - 1) {
+		if (timeResize > 0 && MoteurWindows::GetInstance().GetFullScreenState() == true) {
 			MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
 		}
 
