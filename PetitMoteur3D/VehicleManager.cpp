@@ -67,6 +67,9 @@ void VehicleManager::HandleInput() {
 			BonusMalusManager::GetInstance().Night();
 		}
 		if (InputManager::GetInstance()->ToucheRelachee(DIK_4)) {
+			BonusMalusManager::GetInstance().Resize();
+		}
+		if (InputManager::GetInstance()->ToucheRelachee(DIK_4)) {
 			BonusMalusManager::GetInstance().Boost();
 		}
 	}
