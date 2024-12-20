@@ -11,11 +11,11 @@ Touche E : Changer de station de radio
 Touche C : Klaxon
 Touche Espace : Redresser le vécihule
 
-Touche 1 : Activer l'effet pixelixation
-Touche 2 : Activer l'effet couleur inversée
-Touche 3 : Activer l'effet nuit
-Touche 4 : Activer l'effet redimension
-Touche 5 : Activer l'effet boost
+Touche 1 : Activer l'effet pixélisation pendant 6 secondes
+Touche 2 : Activer l'effet couleur inversée pendant 6 secondes
+Touche 3 : Activer l'effet nuit pendant 6 secondes
+Touche 4 : Activer l'effet re-dimension pendant 6 secondes
+Touche 5 : Activer l'effet boost pendant 6 secondes
 
 
 
