@@ -320,6 +320,7 @@ void UIManager::Init() {
 }
 
 void UIManager::HandleInputs() {
+	if (!isDisplayed) return;
 	UIManager::GetInstance().DetectHoverOnButton(InputManager::GetInstance()->mouseX, InputManager::GetInstance()->mouseY);
 
 	if (InputManager::GetInstance()->ToucheRelachee(DIK_ESCAPE)) {
