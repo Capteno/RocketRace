@@ -21,7 +21,12 @@ constexpr float  COULEUR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 constexpr int BONUS_MALUS_DURATION = 361;
 constexpr int BOOST_BLUR_DURATION = 60;
 
-constexpr int RESIZE_INTERVAL = 30;
+constexpr int RESIZE_DURATION	= 181;
+constexpr int RESIZE_INTERVAL	= 30;
+constexpr float MIN_WIDTH		= 0.1;
+constexpr float MIN_HEIGHT		= 0.25;
+constexpr float MAX_WIDTH		= 0.6;
+constexpr float MAX_HEIGHT		= 0.85;
 
 // ====================================================================== CAMERA ====================================================================== //
 

@@ -11,16 +11,16 @@ void BonusMalusManager::Init()
 	timeColorEffect		= -1;
 	timeBoost			= -1;
 	timeSuperBoost		= -1;
-	timeNight = -1;
+	timeNight			= -1;
 }
 void BonusMalusManager::Reset()
 {
-	timePixelisation = 0;
-	timeResize = -1;
-	timeColorEffect = 0;
-	timeBoost = 0;
-	timeSuperBoost = 0;
-	timeNight = 0;
+	if (timePixelisation >= 0)	timePixelisation	= 0;
+	if (timeResize >= 1)		timeResize			= 1;
+	if (timeColorEffect >= 0)	timeColorEffect		= 0;
+	if (timeBoost >= 0)			timeBoost			= 0;
+	if (timeSuperBoost >= 0)	timeSuperBoost		= 0;
+	if (timeNight >= 0)			timeNight			= 0;
 }
 
 
@@ -38,7 +38,7 @@ void BonusMalusManager::Resize()
 
 		UIManager::GetInstance().HideAllUI();
 	}
-	timeResize = BONUS_MALUS_DURATION/2;
+	timeResize = RESIZE_DURATION;
 }
 
 void BonusMalusManager::Pixelisation()
@@ -79,8 +79,6 @@ void BonusMalusManager::SuperSuperBoost()
 	VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperSuperBoost(true);
 }
 
-
-
 void BonusMalusManager::Update()
 {
 	// ============ Pixelisation ============
@@ -94,11 +92,11 @@ void BonusMalusManager::Update()
 	// ============ Resize ============
 	if (timeResize >= 0)
 	{
-		if (timeResize == BONUS_MALUS_DURATION / 2 - 1) {
+		timeResize--;
+
+		if (timeResize == RESIZE_DURATION - 1) {
 			MoteurWindows::GetInstance().GetDispositif()->GetSwapChain()->SetFullscreenState(false, nullptr);
 		}
-
-		timeResize--;
 
 		if (timeResize == 0) {
 			if (isFullScreen) {

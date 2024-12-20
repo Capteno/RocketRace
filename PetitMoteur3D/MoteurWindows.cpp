@@ -315,20 +315,20 @@ double MoteurWindows::GetTimeIntervalsInSec(int64_t start,
 }
 
 void MoteurWindows::RandomResize() {
+	// Dimensions de la fenêtre
+	const int width = disWidth(gen);
+	const int height = disHeight(gen);
+
+	// Position de la fenêtre
+	const int maxPosX = pDispositif->GetLargeurEcran() - width;
+	const int maxPosY = pDispositif->GetHauteurEcran() - height;
+
+	disPosX = std::uniform_int_distribution<>(0, maxPosX);
+	disPosY = std::uniform_int_distribution<>(0, maxPosY);
+
 	const int posX = disPosX(gen);
 	const int posY = disPosY(gen);
 
-	const int minWidth = 0.2 * pDispositif->GetLargeurEcran();
-	const int minHeight = 0.2 * pDispositif->GetHauteurEcran();
-
-	const int maxWidth = pDispositif->GetLargeurEcran() - posX;
-	const int maxHeight = pDispositif->GetHauteurEcran() - posY;
-
-	disWidth = std::uniform_int_distribution<>(minWidth, maxWidth);
-	disHeight = std::uniform_int_distribution<>(minHeight, maxHeight);
-
-	const int width = disWidth(gen);
-	const int height = disHeight(gen);
 
 	SetResize(posX, posY, width, height);
 }
@@ -341,11 +341,14 @@ void MoteurWindows::SetResize(int posX, int posY, int width, int height) {
 void MoteurWindows::InitRandom() {
 	gen = std::mt19937(rd());
 
-	const int maxLargeur = 0.7 * pDispositif->GetLargeurEcran();
-	const int maxHauteur = 0.7 * pDispositif->GetHauteurEcran();
+	const int minWidth = MIN_WIDTH * pDispositif->GetLargeurEcran();
+	const int minHeight = MIN_HEIGHT * pDispositif->GetHauteurEcran();
 
-	disPosX = std::uniform_int_distribution<>(0, maxLargeur);
-	disPosY = std::uniform_int_distribution<>(0, maxHauteur);
+	const int maxWidth = MAX_WIDTH * pDispositif->GetLargeurEcran();
+	const int maxHeight = MAX_HEIGHT * pDispositif->GetHauteurEcran();
+
+	disWidth = std::uniform_int_distribution<>(minWidth, maxWidth);
+	disHeight = std::uniform_int_distribution<>(minHeight, maxHeight);
 }
 
 } // namespace PM3D
