@@ -10,12 +10,12 @@
 void CameraManager::HandleChangementCamera() {
 	if (MoteurWindows::GetInstance().GetGameState() != GAME) return;
 
-	if (InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) {		// Passer à la level caméra
+	if (false && InputManager::GetInstance()->ToucheAppuyee(DIK_L) && currentTypeCamera != LEVEL) {		// Passer à la level caméra
 		currentTypeCamera = LEVEL;
 		pCurrentCamera = pLevelCamera;
 		pCurrentVehiculeCamera = pLevelCamera;
 	}
-	else if (InputManager::GetInstance()->ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) {	// Passer à la free caméra
+	else if (false && InputManager::GetInstance()->ToucheAppuyee(DIK_F) && currentTypeCamera != FREE) {	// Passer à la free caméra
 		currentTypeCamera = FREE;
 		pCurrentCamera = pFreeCamera;
 	}

@@ -21,8 +21,8 @@ void SpaceManager::InitSkybox() {
 
 	// Création du mesh
 	auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f);
-	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap3.dds"),
-						TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skymap4.dds"));
+	pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skyboxChaud.dds"),
+						TextureManager::GetInstance().GetNewTextureCubeMap(L"Textures/skyboxFroid.dds"));
 
 	// Création de l'objet DirectXMeshObject
 	pObjectSkybox = new DirectXMeshObject(std::move(pSkybox));
