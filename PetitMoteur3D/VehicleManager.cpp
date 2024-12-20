@@ -57,6 +57,18 @@ void VehicleManager::HandleInput() {
 		if (InputManager::GetInstance()->ToucheRelachee(DIK_C)) {
 			AudioManager::GetInstance().PlayLoadedEvent("event:/Event/Klaxon");
 		}
+		if (InputManager::GetInstance()->ToucheRelachee(DIK_1)) {
+			BonusMalusManager::GetInstance().Pixelisation();
+		}
+		if (InputManager::GetInstance()->ToucheRelachee(DIK_2)) {
+			BonusMalusManager::GetInstance().ColorEffect();
+		}
+		if (InputManager::GetInstance()->ToucheRelachee(DIK_3)) {
+			BonusMalusManager::GetInstance().Night();
+		}
+		if (InputManager::GetInstance()->ToucheRelachee(DIK_4)) {
+			BonusMalusManager::GetInstance().Boost();
+		}
 	}
 }
 
