@@ -205,18 +205,18 @@ void UIManager::Init() {
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
 
 	// Réglages son
-	AddUIImage("soundBG", XMINT2(20, height / 2 + 100), XMINT2(50, 200), "Textures/soundBG.dds", f_void);
-	AddUIText("soundPlus", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+	AddUIImage("soundBG", XMINT2(width-70, height / 2 + 160), XMINT2(50, 200), "Textures/soundBG.dds", f_void);
+	AddUIText("soundPlus", XMINT2(width - 70, height / 2 +35), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
 	UpdateUIText("soundPlus", std::wstring(L"+"));
-	AddUIText("soundPlusDisabled", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+	AddUIText("soundPlusDisabled", XMINT2(width - 70, height / 2 + 35), XMINT2(50, 50),
 		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
-	AddUIImage("sound", XMINT2(25, height/2+20), XMINT2(40, 40), "Textures/sound.dds", f_void);
-	AddUIText("soundMinus", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+	AddUIImage("sound", XMINT2(width - 65, height/2+80), XMINT2(40, 40), "Textures/sound.dds", f_void);
+	AddUIText("soundMinus", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeDown);
 	UpdateUIText("soundMinus", std::wstring(L"-"));
-	AddUIText("soundMinusDisabled", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+	AddUIText("soundMinusDisabled", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
 		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 
