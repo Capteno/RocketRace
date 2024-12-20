@@ -28,7 +28,7 @@ private:
 
 	Repere repere = Vehicule;
 
-	float camSpeed = 0.1f;
+	float camSpeed = 0.15f;
 
 public:
 	VehiculeCamera() = default;

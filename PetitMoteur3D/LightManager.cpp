@@ -27,7 +27,6 @@ void LightManager::Update() {
 	projTunnelD.Update();
 }
 
-
 bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight) {
 	std::vector<XMFLOAT4> Planes;
 	switch (typeLight)

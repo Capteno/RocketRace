@@ -19,4 +19,5 @@ public:
 	void Init(float angle, int timeInit, int _delay);
 	void Update();
 	XMVECTOR GetColor();
+	void SetTimeDelay(int value) { timeDelay = value; }
 };

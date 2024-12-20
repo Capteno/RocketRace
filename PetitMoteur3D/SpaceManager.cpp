@@ -84,7 +84,6 @@ void SpaceManager::SimulateGravity() {
 void SpaceManager::Update() {
 	VehicleManager::GetInstance().GetVehicle()->Update();
 	PlanetManager::GetInstance().Update();
-	AudioManager::GetInstance().Update();
 	MoveStorm();
 }
 

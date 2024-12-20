@@ -114,7 +114,7 @@ public:
     void DetectHoverOnButton(long x, long y);
     void Render();
     void UpdateBonusMalusUI();
-    ID3D11ShaderResourceView* GetTextureTimeHalfTurn() { (timeHalfTurn > 0) ? timeHalfTurnText->GetTextureView() : nullptr; }
+    ID3D11ShaderResourceView* GetTextureTimeHalfTurn() { return (timeHalfTurn > 0) ? timeHalfTurnText->GetTextureView() : nullptr; }
     void UpdateTimeHalfTurn();
     void ResetTimeHalfTurn() { timeHalfTurn = 0; }
 

@@ -230,11 +230,7 @@ private:
 
 		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
-
-		if (gameState == COUNTDOWN || gameState == GAME) {
-			CameraManager::GetInstance().HandleCameras(TempsEcoule);
-		}
-		
+		CameraManager::GetInstance().HandleCameras(TempsEcoule);
 
 		if (gameState == GAME) {
 			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
@@ -242,12 +238,9 @@ private:
 			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
-			
-		}
-		else {
-			AudioManager::GetInstance().Update();
 		}
 
+		AudioManager::GetInstance().Update();
 		UIManager::GetInstance().UpdateUI();
 	}
 

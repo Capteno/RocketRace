@@ -9,8 +9,6 @@
 #include <iostream>
 #include "AudioImplementation.h"
 
-using namespace std;
-
 class AudioManager {
 private:
     
@@ -43,26 +41,26 @@ public:
 
     void Init();
     void LoadBanks();
-    void LoadBank(const string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
-    void LoadEvents();    void LoadEvent(const string& strEventName);
-    void LoadSound(const string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
-    void UnLoadSound(const string& strSoundName);
+    void LoadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
+    void LoadEvents();    void LoadEvent(const std::string& strEventName);
+    void LoadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
+    void UnLoadSound(const std::string& strSoundName);
 
     void SetChannel3dPosition(int nChannelId, const Vector3& vPosition);
     void SetChannelVolume(int nChannelId, float fVolumedB);
     void SetVolumeEvent(const std::string& strEventName, float fVolumedB);
     void SetVolumeAllEvents(float fVolumedB);
-    void SetEventParameter(const string& strEventName, const string& strParameterName, float fValue);
+    void SetEventParameter(const std::string& strEventName, const std::string& strParameterName, float fValue);
 
-    FMOD_STUDIO_PLAYBACK_STATE GetEventPlaybackState(const string& strEventName) const;
-    void GetEventParameter(const string& strEventName, const string& strEventParameter, float* parameter);
+    FMOD_STUDIO_PLAYBACK_STATE GetEventPlaybackState(const std::string& strEventName) const;
+    void GetEventParameter(const std::string& strEventName, const std::string& strEventParameter, float* parameter);
 
-    void PlayEvent(const string& strEventName);
-    void PlayLoadedEvent(const string& strEventName);
-    int  PlaySound(const string& strSoundName, const Vector3& vPos = Vector3{ 0, 0, 0 }, float fVolumedB = 0.0f);
+    void PlayEvent(const std::string& strEventName);
+    void PlayLoadedEvent(const std::string& strEventName);
+    int  PlaySound(const std::string& strSoundName, const Vector3& vPos = Vector3{ 0, 0, 0 }, float fVolumedB = 0.0f);
 
     void StopAllEvents();
-    void StopEvent(const string& strEventName, bool bImmediate = false);
+    void StopEvent(const std::string& strEventName, bool bImmediate = false);
     void StopAllChannels();
 
     void Update();
@@ -84,7 +82,7 @@ public:
     FMOD_VECTOR VectorToFmod(const Vector3& vPosition);
     float dbToVolume(float db);
     float VolumeTodB(float volume);
-    bool  IsEventPlaying(const string& strEventName) const;
+    bool  IsEventPlaying(const std::string& strEventName) const;
     int   ErrorCheck(FMOD_RESULT result);
 
     float PercentagetodB(float percentage);
