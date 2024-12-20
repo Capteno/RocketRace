@@ -135,7 +135,7 @@
 	</object>
 	<object class="PlayPercentage" id="{1b52df5f-7af3-4732-85ec-23135b8f28bb}">
 		<property name="percentage">
-			<value>90</value>
+			<value>95</value>
 		</property>
 		<relationship name="sound">
 			<destination>{32acaa0d-88df-4cf3-88c1-fb68a7847d96}</destination>
