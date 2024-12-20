@@ -7,7 +7,7 @@ void LoadingScreen::Init() {
 	height = MoteurWindows::GetInstance().GetDispositif()->GetHauteur();
 	std::unique_ptr<AfficheurSprite> pAfficheurSprite = std::make_unique<AfficheurSprite>();
 	SetMesh(std::move(pAfficheurSprite));
-	mesh->AjouterSprite("Textures/LoadingScreen.dds", 0, height, width, height);
+	mesh->AjouterSprite("Textures/NewLoadingScreen.dds", 0, height, width, height);
 	Draw();
 }
 void LoadingScreen::Quit() {

@@ -37,6 +37,7 @@ static std::function<void()> f_restart = []() {
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/DecaleGo");
 
 	UIManager::GetInstance().ResetCountdown();
+	UIManager::GetInstance().ResetTimeHalfTurn();
 };
 
 static std::function<void()> f_quit = []() {

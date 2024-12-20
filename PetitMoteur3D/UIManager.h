@@ -116,6 +116,7 @@ public:
     void UpdateBonusMalusUI();
     ID3D11ShaderResourceView* GetTextureTimeHalfTurn() { return (timeHalfTurn > 0) ? timeHalfTurnText->GetTextureView() : nullptr; }
     void UpdateTimeHalfTurn();
+    void ResetTimeHalfTurn() { timeHalfTurn = 0; }
 
 
 };
