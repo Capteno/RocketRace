@@ -73,7 +73,7 @@ void BiomeChaud::InitProps() {
 	InitBarriers();
 	InitHaybales();
 	InitFlags();
-	InitPlots();
+	//InitPlots();
 }
 
 void BiomeChaud::InitAnimals() {
