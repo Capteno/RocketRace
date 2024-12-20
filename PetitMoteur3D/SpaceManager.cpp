@@ -51,7 +51,7 @@ void SpaceManager::InitStorm() {
 
 float SpaceManager::GetPercent() {
 	PxTransform transform = pStorm->GetRigidStatic()->getGlobalPose();
-	float angleStorm = atan2(transform.p.y, transform.p.z)- atan(0.3f* PxPi /2);
+	float angleStorm = atan2(transform.p.y, transform.p.z);
 
 	PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
 	float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
