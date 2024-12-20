@@ -320,10 +320,10 @@ void AudioManager::UpdateEngineSound() {
         rpm = 1000.0f;
     }
     else if (rpmBrute > 420) {
-        rpm = 6000.0f;
+        rpm = 5000.0f;
     }
     else {
-        rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 6000.0f;
+        rpm = (rpmBrute - 300.0f) / (420.0f - 300.0f) * 5000;
     }
 
     SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);

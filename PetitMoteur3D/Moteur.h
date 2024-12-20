@@ -231,12 +231,12 @@ private:
 		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
 		CameraManager::GetInstance().HandleCameras(TempsEcoule);
+		LightManager::GetInstance().Update();				// On met à jour les lumières
 
 		if (gameState == GAME) {
 			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			SpaceManager::GetInstance().Anime(TempsEcoule);		// On anime la scène
-			LightManager::GetInstance().Update();				// On met à jour les lumières
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
 		}
 
