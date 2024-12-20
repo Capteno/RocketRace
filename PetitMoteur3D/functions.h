@@ -29,7 +29,8 @@ static std::function<void()> f_restart = []() {
 	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
 
 	CameraManager::GetInstance().ResetToThirdPersonCamera();
-	LightManager::GetInstance().Update();
+
+	LightManager::GetInstance().Restart();
 
 	AudioManager::GetInstance().OnPlay(true);
 	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");

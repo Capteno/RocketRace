@@ -242,7 +242,7 @@ void UIManager::Init() {
 	UpdateUI();
 
 	//mise à jour de la texture du temps de demi tour
-	timeHalfTurnText = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), 500, 500,
+	timeHalfTurnText = std::make_unique<AfficheurTexte>(MoteurWindows::GetInstance().GetDispositif(), 800, 400,
 		fonts["gigantic"].get(), XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0));
 	timeHalfTurn = 0;
 	timeHalfTurnText->AlignCenterCol();
@@ -407,8 +407,6 @@ void UIManager::UpdateUI() {
 			startTime = std::chrono::high_resolution_clock::now();
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			SpaceManager::GetInstance().Anime(0.01);		// On anime la scène
-
-			//BonusMalusManager::GetInstance().Update();
 		}
 		countdown = startTime - std::chrono::high_resolution_clock::now() + std::chrono::duration<double>(3.5);
 		if ((int)countdown.count() > 0) {
@@ -440,7 +438,7 @@ void UIManager::UpdateUI() {
 			MoteurWindows::GetInstance().SetGameState(GAME);
 			Chronometer::GetInstance().Start();
 			AudioManager::GetInstance().OnPlay(false);
-			CameraManager::GetInstance().GetCurrentVehiculeCamera()->SetCamSpeed(0.1f);
+			CameraManager::GetInstance().GetCurrentVehiculeCamera()->SetCamSpeed(0.15f);
 		}
 	case GAME: //Affichage de l'UI en jeu
 

@@ -67,7 +67,9 @@ void CameraManager::HandleChangementCamera() {
 
 void CameraManager::HandleContactsCamera() {
 	if (currentTypeCamera == BACK || currentTypeCamera == THIRD_PERSON) {
-		const PxVec3 origin = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetTransformCamera().p;
+		PxTransform originT = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetTransformCamera();
+		originT = CameraManager::GetInstance().GetCurrentVehiculeCamera()->GetTransformCameraSmooth(originT);
+		PxVec3 origin = originT.p;
 		PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
 		// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //
@@ -98,6 +100,7 @@ void CameraManager::HandleContactsCamera() {
 				PxShape* pShape;
 				actor->getShapes(&pShape, 1);
 				if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicule			|| 
+					pShape->getSimulationFilterData().word0 == STypeObject::ePlanet				||
 					pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalVache	||
 					pShape->getSimulationFilterData().word0 == STypeObject::eExitWall			||
 					pShape->getSimulationFilterData().word0 == STypeObject::eVache				|| 

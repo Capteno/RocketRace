@@ -15,7 +15,7 @@ void ProjTunnel::Init(float _angle)
 	deviationAngle = _angle;
 
 	lightParams.isProj = true;
-	matProj = XMMatrixPerspectiveFovLH(PROJ_FOV, 1.0f, PROJ_NEAR_PLANE, PROJ_FAR_PLANE);
+	matProj = XMMatrixPerspectiveFovLH(PROJ_FOV, 2.0f, PROJ_NEAR_PLANE, PROJ_FAR_PLANE);
 
 	posLight = XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
 	dirLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
@@ -38,20 +38,29 @@ void ProjTunnel::Update()
 
 		PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 		PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
-		PxVec3 forward = rot.getBasisVector2();
 
 		pos.x = 0.0;
-		pos = pos.getNormalized() * (RADIUS_PLANET + 10.0f);
+		pos = pos.getNormalized() * (RADIUS_PLANET + 5.0f);
 
-		XMVECTOR posNorm = XMVector3Normalize(XMVectorSet(-pos.x, pos.y, pos.z, 0.0f));
+		XMVECTOR posNorm = XMVector3Normalize(PxVec3ToXMVECTOR(PXtoDX(pos)));
 
 		XMMATRIX rotationMatrix = XMMatrixRotationY(deviationAngle);
 		XMVECTOR deviation = 10.0f * posNorm;
 		deviation = XMVector3Transform(deviation, rotationMatrix);
 
-		posLight = XMVectorSet(-pos.x, pos.y, pos.z, 1.0f);
+		XMVECTOR tunnel = XMVector3Cross(XMVector3Normalize(-deviation), posNorm);
+		if (deviationAngle < 0.0f) {
+			tunnel = -tunnel;
+		}
+		XMVECTOR forward = PxVec3ToXMVECTOR(PXtoDX(rot.getBasisVector2()));
+		XMVECTOR deviationTunnel = XMVector3Dot(forward, tunnel) * tunnel;
+
+		posLight = PxVec3ToXMVECTOR(PXtoDX(pos));
+		posLight = posLight + 15 * deviationTunnel;
 		dirLight = -deviation;
 		upLight = posNorm;
+
+		
 
 		lightParams.Position = posLight;
 		lightParams.Diffuse = XMVECTOR{ 1.0f, 1.0f, 1.0f, 0.0f };
