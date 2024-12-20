@@ -14,7 +14,7 @@ private:
     DirectXMeshObject* pObjectSkybox = nullptr;
     StaticMeshObject* pStorm = nullptr;
 
-    unsigned int level = 1;
+    unsigned int level = 0;
     bool isStormHemisphereTop = true;
 
 public:

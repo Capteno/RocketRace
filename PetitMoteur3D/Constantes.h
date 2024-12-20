@@ -148,8 +148,9 @@ const	  PxTransform	INIT_TRANSFORM_STORM(								//
 								INIT_Y_POS_STORM,							//
 								INIT_Z_POS_STORM),							//
 								INIT_ROT_STORM);							//
-const float			MIN_SPEED_STORM = PxPi / 1800 * (2.0f) / 8;				//
-const float			MAX_SPEED_STORM = PxPi / 1800 * (7.0f) / 8;				//
+const float			MIN_SPEED_STORM = PxPi / 1800 * (4.0f) / 8;				//
+const float			MAX_SPEED_STORM = PxPi / 1800 * (10.0f) / 8;			//
+const float			LAMBDA = 0.25;											//
 																			//
 // =============================== VEHICULE =============================== //
 																			//

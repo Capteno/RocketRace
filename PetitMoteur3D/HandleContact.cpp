@@ -228,7 +228,7 @@ void HandleContact::onTrigger(PxTriggerPair* pairs, PxU32 count) {
 void HandleContact::onTriggerMysterieBox(PxShape* triggerShape) {
     const int nbRandom = std::rand() % 100;
 
-    if (nbRandom > PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(); }
+    if (nbRandom < PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(); }
     else {
         AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 

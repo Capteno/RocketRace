@@ -116,7 +116,7 @@ public:
 
 		InitialisationsSpecific();									// Initialisations propre à la plateforme
 
-		pDispositif = CreationDispositifSpecific(CDS_FENETRE);		// Initialisation du dispositif de rendu
+		pDispositif = CreationDispositifSpecific(CDS_PLEIN_ECRAN);		// Initialisation du dispositif de rendu
 
 		InitRandom();
 
@@ -230,8 +230,11 @@ private:
 
 		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
-		CameraManager::GetInstance().HandleCameras(TempsEcoule);
-		LightManager::GetInstance().Update();				// On met à jour les lumières
+
+		if (gameState == GAME || gameState == COUNTDOWN) {
+			CameraManager::GetInstance().HandleCameras(TempsEcoule);
+			LightManager::GetInstance().Update();				// On met à jour les lumières
+		}
 
 		if (gameState == GAME) {
 			PhysXManager::GetInstance().StepPhysics(true);		// On simule la physique
@@ -310,7 +313,7 @@ private:
 		}
 		
 		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
-		ImGuiManager::GetInstance().Draw();
+		//ImGuiManager::GetInstance().Draw();
 	}
 
 	bool UpdateInputs() {

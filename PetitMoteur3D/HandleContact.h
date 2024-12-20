@@ -9,9 +9,9 @@ using namespace physx;
 class HandleContact : public PxSimulationEventCallback, public PxContactModifyCallback
 {
 private:
-	bool stormContact = false;
-	bool deadZoneContact = false;
-	bool isInIceZone = false;
+	bool stormContact		= true;
+	bool deadZoneContact	= true;
+	bool isInIceZone		= false;
 
 public:
 	bool GetStormContact() { return stormContact; }

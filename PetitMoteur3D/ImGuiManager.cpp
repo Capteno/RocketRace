@@ -37,6 +37,18 @@ void ImGuiManager::Draw()
 
 	ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
+	float angle = (1 - std::expf((1 - (int)SpaceManager::GetInstance().GetCurrentLevel()) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+	ImGui::Text("Angle : %.8f", angle * 100000);
+
+	float angleMax = MAX_SPEED_STORM;
+	ImGui::Text("AngleMax : %.8f", angleMax * 100000);
+
+	int level = SpaceManager::GetInstance().GetCurrentLevel();
+	ImGui::Text("Level : %i", level);
+
+	float percent = SpaceManager::GetInstance().GetPercent();
+	ImGui::Text("Percent : %.2f", percent);
+
 	if (ImGui::Button("Boost"))
 		BonusMalusManager::GetInstance().Boost();
 
