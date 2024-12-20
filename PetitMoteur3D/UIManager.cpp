@@ -221,8 +221,8 @@ void UIManager::Init() {
 	UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 
 	//Ecran titre
-	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
-	AddUIText("titlescreenButton", XMINT2(width / 2 - 75, height / 2 + 125), XMINT2(150, 100),
+	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/NewTitleScreen.dds", f_void);
+	AddUIText("titlescreenButton", XMINT2(200, height - 125), XMINT2(150, 100),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
 
