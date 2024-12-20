@@ -205,37 +205,40 @@ void UIManager::Init() {
 	UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
 
 	// Réglages son
-	AddUIImage("soundBG", XMINT2(20, height / 2 + 100), XMINT2(50, 200), "Textures/soundBG.dds", f_void);
-	AddUIText("soundPlus", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+	AddUIImage("soundBG", XMINT2(width-70, height / 2 + 160), XMINT2(50, 200), "Textures/soundBG.dds", f_void);
+	AddUIText("soundPlus", XMINT2(width - 70, height / 2 +35), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
 	UpdateUIText("soundPlus", std::wstring(L"+"));
-	AddUIText("soundPlusDisabled", XMINT2(20, height / 2 - 25), XMINT2(50, 50),
+	AddUIText("soundPlusDisabled", XMINT2(width - 70, height / 2 + 35), XMINT2(50, 50),
 		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
-	AddUIImage("sound", XMINT2(25, height/2+20), XMINT2(40, 40), "Textures/sound.dds", f_void);
-	AddUIText("soundMinus", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+	AddUIImage("sound", XMINT2(width - 65, height/2+80), XMINT2(40, 40), "Textures/sound.dds", f_void);
+	AddUIText("soundMinus", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeDown);
 	UpdateUIText("soundMinus", std::wstring(L"-"));
-	AddUIText("soundMinusDisabled", XMINT2(20, height / 2 + 75), XMINT2(50, 50),
+	AddUIText("soundMinusDisabled", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
 		XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 
 	//Ecran titre
 	AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), "Textures/NewTitleScreen.dds", f_void);
-	AddUIText("titlescreenButton", XMINT2(200, height - 125), XMINT2(150, 100),
+	AddUIText("titlescreenButton", XMINT2(300, height - 125), XMINT2(150, 100),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 	UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
 
 	//Ecran de fin
-	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/TitleScreenv2.dds", f_void);
-	AddUIText("victoryscreenButton", XMINT2(width / 2 - 100, height / 2 + 175), XMINT2(200, 150),
+	AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), "Textures/NewLostscreen.dds", f_void);
+	AddUIText("victoryscreenText", XMINT2(width - 550, height / 2-100), XMINT2(400, 100),
+		XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+	UpdateUIText("victoryscreenText", std::wstring(L"Game Over"));
+	AddUIText("victoryscreenButton", XMINT2(width - 450, height / 2 + 75), XMINT2(200, 150),
 		XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
 	UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
-	AddUIText("victoryscreenTimer", XMINT2(0, height - 50), XMINT2(width, 100),
+	AddUIText("victoryscreenTimer", XMINT2(width - 700, height - 150), XMINT2(700, 100),
 		XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
-	AddUIText("victoryscreenBestScore", XMINT2(0, height), XMINT2(width, 100),
+	AddUIText("victoryscreenBestScore", XMINT2(width - 700, height-100), XMINT2(700, 100),
 		XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
-	AddUIText("victoryscreenNewBestScore", XMINT2(0, height), XMINT2(width, 100),
+	AddUIText("victoryscreenNewBestScore", XMINT2(width - 700, height - 100), XMINT2(700, 100),
 		XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 	UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
 
@@ -514,6 +517,7 @@ void UIManager::UpdateUI() {
 	case ENDSCREEN: //Affichage de l'écran de fin
 
 		ShowUIObject("victoryscreen");
+		ShowUIObject("victoryscreenText");
 		ShowUIObject("victoryscreenButton");
 		ShowUIObject("victoryscreenTimer");
 		UpdateUIText("victoryscreenTimer", L"Time : " + std::wstring(s.begin(), s.end()) + L" sec");
