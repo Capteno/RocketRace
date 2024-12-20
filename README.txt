@@ -4,8 +4,20 @@ Touche W (ou Z sur clavier AZERTY) : Avancer.
 Touche A (ou Q sur clavier AZERTY) : Reculer.
 Touche D : Tourner à droite.
 Touche S : Tourner à gauche.
-Touche Echap (ou bouton pause en haut à droite) : Mettre le jeu en pause.
+Touche Échap (ou bouton pause en haut à droite) : Mettre le jeu en pause.
 Touche ALT+ENTER : Activer/désactiver le mode plein écran
+Touche R : Allumer/Éteindre la radio
+Touche E : Changer de station de radio
+Touche C : Klaxon
+Touche Espace : Redresser le vécihule
+
+Touche 1 : Activer l'effet pixelixation
+Touche 2 : Activer l'effet couleur inversée
+Touche 3 : Activer l'effet nuit
+Touche 4 : Activer l'effet redimension
+Touche 5 : Activer l'effet boost
+
+
 
 Commandes de déplacement et de rotation de la caméra (QWERTY ou AZERTY).
 
