@@ -455,8 +455,6 @@ void UIManager::UpdateUI() {
 
 		UpdateBonusMalusUI();
 
-		ShowUIObject("speedPanel");
-		ShowUIObject("speedArrow");
 
 		ShowUIObject("pauseButton");
 
@@ -483,8 +481,6 @@ void UIManager::UpdateUI() {
 
 		UpdateBonusMalusUI();
 
-		ShowUIObject("speedPanel");
-		ShowUIObject("speedArrow");
 
 		ShowUIObject("pauseButton");
 
@@ -503,6 +499,13 @@ void UIManager::UpdateUI() {
 		else {
 			UpdateUIText("fullscreenButton", std::wstring(L"Full Screen mode"));
 		}
+
+		ShowUIObject("soundBG");
+		if (AudioManager::GetInstance().GetCurrentVolume() >= 6) { ShowUIObject("soundPlusDisabled"); }
+		else { ShowUIObject("soundPlus"); }
+		if (AudioManager::GetInstance().GetCurrentVolume() <= 0) { ShowUIObject("soundMinusDisabled"); }
+		else { ShowUIObject("soundMinus"); }
+		ShowUIObject("sound");
 
 		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
 		AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
