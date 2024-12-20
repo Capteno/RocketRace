@@ -175,10 +175,10 @@ PxTransform VehiculeCamera::GetTransformCameraSmooth(PxTransform transformCamera
 
 void VehiculeCamera::SetStart()
 {
-	camSpeed = 0.02f;
+	camSpeed = 0.025f;
 
-	position	= PxVec3ToXMVECTOR(PXtoDX(vehicule->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + 50.0) - (vehicule->getGlobalPose().q.getBasisVector2())));
-	direction	= PxVec3ToXMVECTOR(PXtoDX(-vehicule->getGlobalPose().q.getBasisVector1()));
+	position	= PxVec3ToXMVECTOR(PXtoDX(vehicule->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + 50.0) - vehicule->getGlobalPose().q.getBasisVector2()));
+	direction	= PxVec3ToXMVECTOR(PXtoDX(-vehicule->getGlobalPose().q.getBasisVector1() + vehicule->getGlobalPose().q.getBasisVector2()));
 	up			= PxVec3ToXMVECTOR(PXtoDX(vehicule->getGlobalPose().q.getBasisVector2()));
 
 	pMatView = XMMatrixLookAtLH(position, position + direction, up);

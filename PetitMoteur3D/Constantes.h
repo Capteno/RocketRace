@@ -324,7 +324,7 @@ constexpr float		SPOT_FOV = XM_PI / 2.5f;								//
 // --------------------------------- Proj --------------------------------- //
 																			//
 constexpr float		PROJ_NEAR_PLANE = 1.0f;									//
-constexpr float		PROJ_FAR_PLANE = 20.0f;									//
+constexpr float		PROJ_FAR_PLANE = 30.0f;									//
 constexpr float		PROJ_FOV = XM_PI / 4.0f;								//
 																			// 
 // ========================================================================	// 

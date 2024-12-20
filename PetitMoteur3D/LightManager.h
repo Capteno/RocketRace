@@ -178,4 +178,17 @@ public:
 		moon.SetDiffuse(zero);
 		moon.SetSpecular(zero);
 	}
+
+	void TurnOffSpots() {
+		spot1.SetTimeDelay(0.0);
+		spot2.SetTimeDelay(0.0);
+		spot3.SetTimeDelay(0.0);
+	}
+
+	void Restart() {
+		Day();
+		TurnOffSpots();
+
+		Update();
+	}
 };

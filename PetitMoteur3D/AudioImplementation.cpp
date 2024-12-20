@@ -18,7 +18,7 @@ Implementation::~Implementation() {
 }
 
 void Implementation::Update() {
-    vector<ChannelMap::iterator> pStoppedChannels;
+    std::vector<ChannelMap::iterator> pStoppedChannels;
     for (auto it = mChannels.begin(), itEnd = mChannels.end(); it != itEnd; ++it) {
         bool bIsPlaying = false;
         it->second->isPlaying(&bIsPlaying);

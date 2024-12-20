@@ -175,7 +175,7 @@ void AudioManager::SetVolumeAllEvents(float fVolumedB) {
     }
 }
 
-void AudioManager::SetEventParameter(const string& strEventName, const string& strParameterName, float fValue) {
+void AudioManager::SetEventParameter(const std::string& strEventName, const std::string& strParameterName, float fValue) {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
     if (tFoundIt == sgpImplementation->mEvents.end()) {
         return;
@@ -190,7 +190,7 @@ void AudioManager::SetEventParameter(const string& strEventName, const string& s
 // ====================================================================== GETTERS ===================================================================== //
 // ==================================================================================================================================================== //
 
-FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const string& strEventName) const {
+FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const std::string& strEventName) const {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
     if (tFoundIt == sgpImplementation->mEvents.end())
         return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
@@ -201,7 +201,7 @@ FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const string& str
     return *state;
 }
 
-void AudioManager::GetEventParameter(const string& strEventName, const string& strParameterName, float* parameter) {
+void AudioManager::GetEventParameter(const std::string& strEventName, const std::string& strParameterName, float* parameter) {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
     if (tFoundIt == sgpImplementation->mEvents.end()) {
         return;
@@ -216,7 +216,7 @@ void AudioManager::GetEventParameter(const string& strEventName, const string& s
 // ======================================================================== PLAY ====================================================================== //
 // ==================================================================================================================================================== //
 
-void AudioManager::PlayEvent(const string& strEventName) {
+void AudioManager::PlayEvent(const std::string& strEventName) {
     auto tFoundit = sgpImplementation->mEvents.find(strEventName);
     if (tFoundit == sgpImplementation->mEvents.end()) {
         LoadEvent(strEventName);
@@ -227,13 +227,13 @@ void AudioManager::PlayEvent(const string& strEventName) {
     tFoundit->second->start();
 }
 
-void AudioManager::PlayLoadedEvent(const string& strEventName) {
+void AudioManager::PlayLoadedEvent(const std::string& strEventName) {
     auto tFoundit = sgpImplementation->mEvents.find(strEventName);
     if (tFoundit == sgpImplementation->mEvents.end()) { return; }
     tFoundit->second->start();
 }
 
-int AudioManager::PlaySound(const string& strSoundName, const Vector3& vPosition, float fVolumedB) {
+int AudioManager::PlaySound(const std::string& strSoundName, const Vector3& vPosition, float fVolumedB) {
     int nChannelId = sgpImplementation->mnNextChannelId++;
     auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
     if (tFoundIt == sgpImplementation->mSounds.end())
@@ -273,7 +273,7 @@ void AudioManager::StopAllEvents() {
     }
 }
 
-void AudioManager::StopEvent(const string& strEventName, bool bImmediate) {
+void AudioManager::StopEvent(const std::string& strEventName, bool bImmediate) {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
     if (tFoundIt == sgpImplementation->mEvents.end())
         return;
@@ -572,7 +572,7 @@ float AudioManager::VolumeTodB(float volume) {
         return 20.0f * log10f(volume);
 }
 
-bool AudioManager::IsEventPlaying(const string& strEventName) const {
+bool AudioManager::IsEventPlaying(const std::string& strEventName) const {
     auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
     if (tFoundIt == sgpImplementation->mEvents.end())
         return false;
@@ -589,7 +589,7 @@ bool AudioManager::IsEventPlaying(const string& strEventName) const {
 
 int AudioManager::ErrorCheck(FMOD_RESULT result) {
     if (result != FMOD_OK) {
-        cout << "FMOD ERROR " << result << endl;
+        std::cout << "FMOD ERROR " << result << std::endl;
         return 1;
     }
 

@@ -9,8 +9,6 @@
 #include <iostream>
 #include "AudioManager.h"
 
-using namespace std;
-
 struct Vector3 {
     float x;
     float y;
@@ -28,10 +26,10 @@ struct Implementation {
 
     int mnNextChannelId;
 
-    typedef map<string, FMOD::Sound*> SoundMap;
-    typedef map<int, FMOD::Channel*> ChannelMap;
-    typedef map<string, FMOD::Studio::EventInstance*> EventMap;
-    typedef map<string, FMOD::Studio::Bank*> BankMap;
+    typedef std::map<std::string, FMOD::Sound*> SoundMap;
+    typedef std::map<int, FMOD::Channel*> ChannelMap;
+    typedef std::map<std::string, FMOD::Studio::EventInstance*> EventMap;
+    typedef std::map<std::string, FMOD::Studio::Bank*> BankMap;
 
     BankMap mBanks;
     EventMap mEvents;
