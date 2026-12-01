@@ -1,18 +1,24 @@
+# Visual Studio : cache, sorties de build, reglages personnels
 .vs/
-*imgui.ini
+/Binaries/
+/Intermediate/
+*.user
+*.aps
+
+# Fichiers generes a l'execution du jeu
 *imgui*.ini
 PetitMoteur3D/log.txt
-/PetitMoteur3D/imgui.ini
-/PetitMoteur3D/log.txt
-/PetitMoteur3D/logHouseCold.txt
+PetitMoteur3D/logHouseCold.txt
+PetitMoteur3D/save.bin
+PetitMoteur3D/fmod_debug.log
 *.obj_Mesh.cache
 *.obj_Cooked.bin
-PetitMoteur3D/save.bin
 
-PetitMoteur3D/x64/Debug/*
-!PetitMoteur3D/x64/Debug/*.dll
-!PetitMoteur3D/x64/Debug/*.lib
+# FMOD Studio : caches et reglages locaux (la source = Assets/, Metadata/, *.fspro)
+PetitMoteur3D/FMOD Studio/.cache/
+PetitMoteur3D/FMOD Studio/.user/
 
-PetitMoteur3D/x64/Release/*
-!PetitMoteur3D/x64/Release/*.dll
-!PetitMoteur3D/x64/Release/*.lib
+# Blender : sauvegardes automatiques
+*.blend1
+
+/CLAUDE.md

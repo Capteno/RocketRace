@@ -22,13 +22,13 @@
     <UseOfAtl>Static</UseOfAtl>
     <CharacterSet>Unicode</CharacterSet>
     <WholeProgramOptimization>true</WholeProgramOptimization>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseOfAtl>Static</UseOfAtl>
     <CharacterSet>Unicode</CharacterSet>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -43,7 +43,7 @@
   <PropertyGroup>
     <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
-    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</LinkIncremental>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
     <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
@@ -51,25 +51,37 @@
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
   </PropertyGroup>
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)Binaries\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)Intermediate\$(Configuration)\</IntDir>
+    <MSBuildWarningsAsMessages>X4717</MSBuildWarningsAsMessages>
+    <ExternalIncludePath>$(SolutionDir)ThirdParty;$(SolutionDir)ThirdParty\PhysX\include;$(SolutionDir)ThirdParty\PhysX;$(SolutionDir)ThirdParty\Effects11\include;$(SolutionDir)ThirdParty\FMOD\include;$(SolutionDir)ThirdParty\RapidJSON\include;$(SolutionDir)ThirdParty\DirectXTex;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <EnableClangTidyCodeAnalysis>false</EnableClangTidyCodeAnalysis>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
-    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <EnableClangTidyCodeAnalysis>false</EnableClangTidyCodeAnalysis>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <PreprocessorDefinitions>WIN32;WIN64;_DEBUG;_WINDOWS;_CRT_NONSTDC_NO_DEPRECATE;_CRT_SECURE_NO_DEPRECATE;RENDER_SNIPPET;PX_PUBLIC_RELEASE=1;PX_DEBUG=1;PX_CHECKED=1;PX_NVTX=0;PX_SUPPORT_PVD=1;PX_SUPPORT_OMNI_PVD=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>WIN32;WIN64;_DEBUG;_WINDOWS;RENDER_SNIPPET;PX_PUBLIC_RELEASE=1;PX_DEBUG=1;PX_CHECKED=1;PX_NVTX=0;PX_SUPPORT_PVD=1;PX_SUPPORT_OMNI_PVD=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;%(AdditionalIncludeDirectories);$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)PetitMoteur3D\Autres\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
+      <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -78,28 +90,35 @@
       <DataExecutionPrevention>
       </DataExecutionPrevention>
       <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
-      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXPvdSDK_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\debug\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies);fmodL_vc.lib;fmodstudioL_vc.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Debug\;$(ProjectDir)\physx\bin\win.x86_64.vc143.md\debug\PhysXCooking_64.lib;%(AdditionalLibraryDirectories);$(SolutionDir)FMOD_API\api\studio\lib\x64;$(SolutionDir)FMOD_API\api\core\lib\x64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;PhysX_64.lib;PhysXCommon_64.lib;PhysXCooking_64.lib;PhysXFoundation_64.lib;PhysXExtensions_static_64.lib;PhysXPvdSDK_static_64.lib;PhysXVehicle2_static_64.lib;fmodL_vc.lib;fmodstudioL_vc.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)ThirdParty\Effects11\lib\$(Configuration);$(SolutionDir)ThirdParty\PhysX\lib\$(Configuration);$(SolutionDir)ThirdParty\FMOD\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
       <ShaderType>Effect</ShaderType>
       <ShaderModel>5.0</ShaderModel>
+      <ObjectFileOutput>$(OutDir)Shaders\%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <PostBuildEvent>
-      <Command>xcopy /y /d "$(SolutionDir)FMOD_API\api\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+      <Command>xcopy /y /d "$(SolutionDir)ThirdParty\PhysX\bin\$(Configuration)\*.*" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <ClCompile>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
-      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir)..\physx\include;$(ProjectDir)..\physx\snippets\graphics\include;$(ProjectDir)..\physx\source\geomutils\include;$(SolutionDir)FMOD_API\api\studio\inc;$(SolutionDir)FMOD_API\api\core\inc;$(SolutionDir)PetitMoteur3D\Autres\rapidjson\1.1.0-67fac85-073453e1\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp17</LanguageStandard>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
+      <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -109,259 +128,315 @@ xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Comma
       <RandomizedBaseAddress>false</RandomizedBaseAddress>
       <DataExecutionPrevention>
       </DataExecutionPrevention>
-      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysX_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCommon_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXExtensions_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXFoundation_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXPvdSDK_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXVehicle2_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCharacterKinematic_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXCooking_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\SnippetUtils_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\SnippetRender_static_64.lib;$(ProjectDir)..\physx\bin\win.x86_64.vc143.md\release\PhysXTask_static_64.lib;opengl32.lib;glu32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;fmodL_vc.lib;fmodstudioL_vc.lib;fmod_vc.lib;fmodstudio_vc.lib</AdditionalDependencies>
-      <AdditionalLibraryDirectories>$(ProjectDir)\x64\Release\;$(ProjectDir)\physx\bin\win.x86_64.vc143.md\release\PhysXCooking_64.lib;%(AdditionalLibraryDirectories);$(SolutionDir)FMOD_API\api\studio\lib\x64;$(SolutionDir)FMOD_API\api\core\lib\x64</AdditionalLibraryDirectories>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;PhysX_64.lib;PhysXCommon_64.lib;PhysXCooking_64.lib;PhysXFoundation_64.lib;PhysXExtensions_static_64.lib;PhysXPvdSDK_static_64.lib;PhysXVehicle2_static_64.lib;fmod_vc.lib;fmodstudio_vc.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(SolutionDir)ThirdParty\Effects11\lib\$(Configuration);$(SolutionDir)ThirdParty\PhysX\lib\$(Configuration);$(SolutionDir)ThirdParty\FMOD\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <FxCompile>
       <ShaderType>Effect</ShaderType>
     </FxCompile>
     <FxCompile>
       <ShaderModel>5.0</ShaderModel>
+      <ObjectFileOutput>$(OutDir)Shaders\%(Filename).cso</ObjectFileOutput>
     </FxCompile>
     <PostBuildEvent>
-      <Command>xcopy /y /d "$(SolutionDir)FMOD_API\api\core\lib\x64\*.dll" "$(OutDir)"
-xcopy /y /d "$(SolutionDir)FMOD_API\api\studio\lib\x64\*.dll" "$(OutDir)"</Command>
+      <Command>xcopy /y /d "$(SolutionDir)ThirdParty\PhysX\bin\$(Configuration)\*.*" "$(OutDir)"
+xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="AfficheurParticule.cpp" />
-    <ClCompile Include="AfficheurSprite.cpp" />
-    <ClCompile Include="AfficheurTexte.cpp" />
-    <ClCompile Include="AudioImplementation.cpp" />
-    <ClCompile Include="AudioManager.cpp" />
-    <ClCompile Include="Autres\base\Base.cpp" />
-    <ClCompile Include="Autres\directdrivetrain\DirectDrivetrain.cpp" />
-    <ClCompile Include="Autres\enginedrivetrain\EngineDrivetrain.cpp" />
-    <ClCompile Include="Autres\physxintegration\PhysXIntegration.cpp" />
-    <ClCompile Include="Autres\serialization\BaseSerialization.cpp" />
-    <ClCompile Include="Autres\serialization\DirectDrivetrainSerialization.cpp" />
-    <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp" />
-    <ClCompile Include="Autres\serialization\SerializationCommon.cpp" />
-    <ClCompile Include="Biome.cpp" />
-    <ClCompile Include="BiomeChaud.cpp" />
-    <ClCompile Include="BiomeFroid.cpp" />
-    <ClCompile Include="Bloom.cpp" />
-    <ClCompile Include="BonusMalusManager.cpp" />
-    <ClCompile Include="Box.cpp" />
-    <ClCompile Include="CameraManager.cpp" />
-    <ClCompile Include="ChargeurOBJManager.cpp" />
-    <ClCompile Include="ColorEffect.cpp" />
-    <ClCompile Include="CreationWithBlender.cpp" />
-    <ClCompile Include="FXAA.cpp" />
-    <ClCompile Include="Directionnelle.cpp" />
-    <ClCompile Include="Headlight.cpp" />
-    <ClCompile Include="Light.cpp" />
-    <ClCompile Include="LightManager.cpp" />
-    <ClCompile Include="LoadingScreen.cpp" />
-    <ClCompile Include="MiniMapMesh.cpp" />
-    <ClCompile Include="NoParamPostFX.cpp" />
-    <ClCompile Include="Objet3D.cpp" />
-    <ClCompile Include="ParticleManager.cpp" />
-    <ClCompile Include="ParticleSystem.cpp" />
-    <ClCompile Include="ParticleType.cpp" />
-    <ClCompile Include="Penguin.cpp" />
-    <ClCompile Include="PolarBear.cpp" />
-    <ClCompile Include="PostFXManager.cpp" />
-    <ClCompile Include="ProjTunnel.cpp" />
-    <ClCompile Include="RadialBlur.cpp" />
-    <ClCompile Include="Shader.cpp" />
-    <ClCompile Include="ShaderManager.cpp" />
-    <ClCompile Include="SpotTunnel.cpp" />
-    <ClCompile Include="StormMesh.cpp" />
-    <ClCompile Include="Camera.cpp" />
-    <ClCompile Include="Chronometer.cpp" />
-    <ClCompile Include="HandleContact.cpp" />
-    <ClCompile Include="InputManager.cpp" />
-    <ClCompile Include="ChargeurOBJ.cpp" />
-    <ClCompile Include="Dispositif\DispositifD3D11.cpp" />
-    <ClCompile Include="Dispositif\InfoDispositif.cpp" />
-    <ClCompile Include="GameObject\DirectXMeshObject.cpp" />
-    <ClCompile Include="GameObject\DynamicMeshObject.cpp" />
-    <ClCompile Include="GameObject\GameObject.cpp" />
-    <ClCompile Include="GameObject\PhysXDynamicObject.cpp" />
-    <ClCompile Include="GameObject\PhysXObject.cpp" />
-    <ClCompile Include="GameObject\PhysXStaticObject.cpp" />
-    <ClCompile Include="GameObject\StaticMeshObject.cpp" />
-    <ClCompile Include="GameObject\Vehicle.cpp" />
-    <ClCompile Include="ImGuiManager.cpp" />
-    <ClCompile Include="ImGui\imgui.cpp">
+    <ClCompile Include="Source\Effet\PostFX\PostFX.cpp" />
+    <ClCompile Include="Source\Particle\AfficheurParticule.cpp" />
+    <ClCompile Include="Source\UI\AfficheurSprite.cpp" />
+    <ClCompile Include="Source\UI\AfficheurTexte.cpp" />
+    <ClCompile Include="Source\Audio\AudioImplementation.cpp" />
+    <ClCompile Include="Source\Audio\AudioManager.cpp" />
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="Source\Space\Biome.cpp" />
+    <ClCompile Include="Source\Space\BiomeChaud.cpp" />
+    <ClCompile Include="Source\Space\BiomeFroid.cpp" />
+    <ClCompile Include="Source\Effet\PostFX\Bloom.cpp" />
+    <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp" />
+    <ClCompile Include="Source\MeshObject\Box.cpp" />
+    <ClCompile Include="Source\Camera\CameraManager.cpp" />
+    <ClCompile Include="Source\Ressource\ChargeurOBJManager.cpp" />
+    <ClCompile Include="Source\Effet\PostFX\ColorEffect.cpp" />
+    <ClCompile Include="Source\Ressource\CreationWithBlender.cpp" />
+    <ClCompile Include="Source\Effet\PostFX\FXAA.cpp" />
+    <ClCompile Include="Source\Light\Directionnelle.cpp" />
+    <ClCompile Include="Source\Light\Headlight.cpp" />
+    <ClCompile Include="Source\Light\Light.cpp" />
+    <ClCompile Include="Source\Light\LightManager.cpp" />
+    <ClCompile Include="Source\UI\LoadingScreen.cpp" />
+    <ClCompile Include="Source\MeshObject\MiniMapMesh.cpp" />
+    <ClCompile Include="Source\Effet\PostFX\NoParamPostFX.cpp" />
+    <ClCompile Include="Source\MeshObject\Objet3D.cpp" />
+    <ClCompile Include="Source\Particle\ParticleManager.cpp" />
+    <ClCompile Include="Source\Particle\ParticleSystem.cpp" />
+    <ClCompile Include="Source\Particle\ParticleType.cpp" />
+    <ClCompile Include="Source\Space\Animaux\Penguin.cpp" />
+    <ClCompile Include="Source\Space\Animaux\PolarBear.cpp" />
+    <ClCompile Include="Source\Effet\PostFX\PostFXManager.cpp" />
+    <ClCompile Include="Source\Light\ProjTunnel.cpp" />
+    <ClCompile Include="Source\Effet\PostFX\RadialBlur.cpp" />
+    <ClCompile Include="Source\Effet\Shader.cpp" />
+    <ClCompile Include="Source\Effet\ShaderManager.cpp" />
+    <ClCompile Include="Source\Light\SpotTunnel.cpp" />
+    <ClCompile Include="Source\MeshObject\StormMesh.cpp" />
+    <ClCompile Include="Source\Camera\Camera.cpp" />
+    <ClCompile Include="Source\Utils\Chronometer.cpp" />
+    <ClCompile Include="Source\PhysX\HandleContact.cpp" />
+    <ClCompile Include="Source\Input\InputManager.cpp" />
+    <ClCompile Include="Source\Ressource\ChargeurOBJ.cpp" />
+    <ClCompile Include="Source\Dispositif\DispositifD3D11.cpp" />
+    <ClCompile Include="Source\Dispositif\InfoDispositif.cpp" />
+    <ClCompile Include="Source\GameObject\DirectXMeshObject.cpp" />
+    <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp" />
+    <ClCompile Include="Source\GameObject\GameObject.cpp" />
+    <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp" />
+    <ClCompile Include="Source\GameObject\PhysXObject.cpp" />
+    <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp" />
+    <ClCompile Include="Source\GameObject\StaticMeshObject.cpp" />
+    <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp" />
+    <ClCompile Include="Source\UI\ImGuiManager.cpp" />
+    <ClCompile Include="..\ThirdParty\ImGui\imgui.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_demo.cpp">
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_demo.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_draw.cpp">
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_draw.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_dx11.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_impl_win32.cpp">
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_win32.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_tables.cpp">
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_tables.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_widgets.cpp">
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_widgets.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
     </ClCompile>
-    <ClCompile Include="ObjetMesh.cpp" />
-    <ClCompile Include="DDSTextureLoader11.cpp" />
-    <ClCompile Include="SpaceManager.cpp" />
-    <ClCompile Include="TextureManager.cpp" />
-    <ClCompile Include="Horloge.cpp" />
-    <ClCompile Include="Moteur.cpp" />
-    <ClCompile Include="MoteurWindows.cpp" />
-    <ClCompile Include="PetitMoteur3D.cpp" />
-    <ClCompile Include="PhysXManager.cpp" />
-    <ClCompile Include="PlanetManager.cpp" />
-    <ClCompile Include="RenderManager.cpp" />
-    <ClCompile Include="Skybox.cpp" />
-    <ClCompile Include="Sommet.cpp" />
-    <ClCompile Include="stdafx.cpp">
+    <ClCompile Include="Source\MeshObject\ObjetMesh.cpp" />
+    <ClCompile Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+    </ClCompile>
+    <ClCompile Include="Source\Space\SpaceManager.cpp" />
+    <ClCompile Include="Source\Render\Texture\TextureManager.cpp" />
+    <ClCompile Include="Source\Utils\Horloge.cpp" />
+    <ClCompile Include="Source\Core\Moteur.cpp" />
+    <ClCompile Include="Source\Core\MoteurWindows.cpp" />
+    <ClCompile Include="Source\Core\PetitMoteur3D.cpp" />
+    <ClCompile Include="Source\PhysX\PhysXManager.cpp" />
+    <ClCompile Include="Source\Space\PlanetManager.cpp" />
+    <ClCompile Include="Source\Render\RenderManager.cpp" />
+    <ClCompile Include="Source\MeshObject\Skybox.cpp" />
+    <ClCompile Include="Source\MeshObject\Sommet.cpp" />
+    <ClCompile Include="Source\stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Texture.cpp" />
-    <ClCompile Include="UIElement.cpp" />
-    <ClCompile Include="UIImage.cpp" />
-    <ClCompile Include="UIManager.cpp" />
-    <ClCompile Include="UITexte.cpp" />
-    <ClCompile Include="util.cpp" />
-    <ClCompile Include="Vache.cpp" />
-    <ClCompile Include="VehicleManager.cpp" />
-    <ClCompile Include="VehicleMesh.cpp" />
-    <ClCompile Include="VehiculeCamera.cpp" />
+    <ClCompile Include="Source\Render\Texture\Texture.cpp" />
+    <ClCompile Include="Source\UI\UIElement.cpp" />
+    <ClCompile Include="Source\UI\UIImage.cpp" />
+    <ClCompile Include="Source\UI\UIManager.cpp" />
+    <ClCompile Include="Source\UI\UITexte.cpp" />
+    <ClCompile Include="Source\Utils\util.cpp" />
+    <ClCompile Include="Source\Space\Animaux\Vache.cpp" />
+    <ClCompile Include="Source\GameObject\Vehicle\VehicleManager.cpp" />
+    <ClCompile Include="Source\MeshObject\VehicleMesh.cpp" />
+    <ClCompile Include="Source\Camera\VehiculeCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="AfficheurParticule.h" />
-    <ClInclude Include="AfficheurSprite.h" />
-    <ClInclude Include="AfficheurTexte.h" />
-    <ClInclude Include="AudioImplementation.h" />
-    <ClInclude Include="AudioManager.h" />
-    <ClInclude Include="Autres\base\Base.h" />
-    <ClInclude Include="Autres\directdrivetrain\DirectDrivetrain.h" />
-    <ClInclude Include="Autres\enginedrivetrain\EngineDrivetrain.h" />
-    <ClInclude Include="Autres\physxintegration\PhysXIntegration.h" />
-    <ClInclude Include="Autres\serialization\BaseSerialization.h" />
-    <ClInclude Include="Autres\serialization\DirectDrivetrainSerialization.h" />
-    <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h" />
-    <ClInclude Include="Autres\serialization\SerializationCommon.h" />
-    <ClInclude Include="Biome.h" />
-    <ClInclude Include="BiomeChaud.h" />
-    <ClInclude Include="BiomeFroid.h" />
-    <ClInclude Include="Bloom.h" />
-    <ClInclude Include="BonusMalusManager.h" />
-    <ClInclude Include="Box.h" />
-    <ClInclude Include="CameraManager.h" />
-    <ClInclude Include="CameraType.h" />
-    <ClInclude Include="ChargeurOBJManager.h" />
-    <ClInclude Include="ColorEffect.h" />
-    <ClInclude Include="CreationWithBlender.h" />
-    <ClInclude Include="functions.h" />
-    <ClInclude Include="FXAA.h" />
-    <ClInclude Include="Directionnelle.h" />
-    <ClInclude Include="Headlight.h" />
-    <ClInclude Include="Light.h" />
-    <ClInclude Include="LightParams.h" />
-    <ClInclude Include="LoadingScreen.h" />
-    <ClInclude Include="MiniMapMesh.h" />
-    <ClInclude Include="NoParamPostFX.h" />
-    <ClInclude Include="ParticleManager.h" />
-    <ClInclude Include="ParticleSystem.h" />
-    <ClInclude Include="ParticleType.h" />
-    <ClInclude Include="Penguin.h" />
-    <ClInclude Include="PolarBear.h" />
-    <ClInclude Include="PostFXManager.h" />
-    <ClInclude Include="Profiler.h" />
-    <ClInclude Include="PostFX.h" />
-    <ClInclude Include="ProjTunnel.h" />
-    <ClInclude Include="RadialBlur.h" />
-    <ClInclude Include="SelectedView.h" />
-    <ClInclude Include="Shader.h" />
-    <ClInclude Include="ShaderManager.h" />
-    <ClInclude Include="SpotTunnel.h" />
-    <ClInclude Include="TypeLight.h" />
-    <ClInclude Include="LightManager.h" />
-    <ClInclude Include="StormMesh.h" />
-    <ClInclude Include="Camera.h" />
-    <ClInclude Include="Chronometer.h" />
-    <ClInclude Include="HandleContact.h" />
-    <ClInclude Include="InputManager.h" />
-    <ClInclude Include="Chargeur.h" />
-    <ClInclude Include="ChargeurOBJ.h" />
-    <ClInclude Include="Dispositif\Dispositif.h" />
-    <ClInclude Include="Dispositif\DispositifD3D11.h" />
-    <ClInclude Include="Dispositif\InfoDispositif.h" />
-    <ClInclude Include="GameObject\DirectXMeshObject.h" />
-    <ClInclude Include="GameObject\DynamicMeshObject.h" />
-    <ClInclude Include="GameObject\GameObject.h" />
-    <ClInclude Include="GameObject\PhysXDynamicObject.h" />
-    <ClInclude Include="GameObject\PhysXObject.h" />
-    <ClInclude Include="GameObject\PhysXStaticObject.h" />
-    <ClInclude Include="GameObject\StaticMeshObject.h" />
-    <ClInclude Include="GameObject\TypeObject.h" />
-    <ClInclude Include="GameObject\Vehicle.h" />
-    <ClInclude Include="ImGuiManager.h" />
-    <ClInclude Include="ImGui\imconfig.h" />
-    <ClInclude Include="ImGui\imgui.h" />
-    <ClInclude Include="ImGui\imgui_impl_dx11.h" />
-    <ClInclude Include="ImGui\imgui_impl_win32.h" />
-    <ClInclude Include="ImGui\imgui_internal.h" />
-    <ClInclude Include="ImGui\imstb_rectpack.h" />
-    <ClInclude Include="ImGui\imstb_textedit.h" />
-    <ClInclude Include="ImGui\imstb_truetype.h" />
-    <ClInclude Include="ObjetMesh.h" />
-    <ClInclude Include="Constantes.h" />
-    <ClInclude Include="DDSTextureLoader11.h" />
-    <ClInclude Include="SpaceManager.h" />
-    <ClInclude Include="TextureManager.h" />
-    <ClInclude Include="Horloge.h" />
-    <ClInclude Include="Moteur.h" />
-    <ClInclude Include="MoteurWindows.h" />
-    <ClInclude Include="Objet3D.h" />
-    <ClInclude Include="PetitMoteur3D.h" />
-    <ClInclude Include="PhysXManager.h" />
-    <ClInclude Include="PlanetFilterShader.h" />
-    <ClInclude Include="PlanetManager.h" />
-    <ClInclude Include="RenderManager.h" />
-    <ClInclude Include="Resource.h" />
-    <ClInclude Include="Skybox.h" />
-    <ClInclude Include="Sommet.h" />
-    <ClInclude Include="stdafx.h" />
-    <ClInclude Include="Texture.h" />
-    <ClInclude Include="UIImage.h" />
-    <ClInclude Include="UITexte.h" />
-    <ClInclude Include="Vache.h" />
-    <ClInclude Include="VehicleManager.h" />
-    <ClInclude Include="VehicleMesh.h" />
-    <ClInclude Include="WhenRendSimul.h" />
-    <ClInclude Include="UIElement.h" />
-    <ClInclude Include="UIManager.h" />
-    <ClInclude Include="util.h" />
-    <ClInclude Include="VehiculeCamera.h" />
+    <ClInclude Include="Source\Particle\AfficheurParticule.h" />
+    <ClInclude Include="Source\UI\AfficheurSprite.h" />
+    <ClInclude Include="Source\UI\AfficheurTexte.h" />
+    <ClInclude Include="Source\Audio\AudioImplementation.h" />
+    <ClInclude Include="Source\Audio\AudioManager.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.h" />
+    <ClInclude Include="Source\Space\Biome.h" />
+    <ClInclude Include="Source\Space\BiomeChaud.h" />
+    <ClInclude Include="Source\Space\BiomeFroid.h" />
+    <ClInclude Include="Source\Effet\PostFX\Bloom.h" />
+    <ClInclude Include="Source\Gameplay\BonusMalusManager.h" />
+    <ClInclude Include="Source\MeshObject\Box.h" />
+    <ClInclude Include="Source\Camera\CameraManager.h" />
+    <ClInclude Include="Source\Camera\CameraType.h" />
+    <ClInclude Include="Source\Ressource\ChargeurOBJManager.h" />
+    <ClInclude Include="Source\Effet\PostFX\ColorEffect.h" />
+    <ClInclude Include="Source\Ressource\CreationWithBlender.h" />
+    <ClInclude Include="Source\UI\functions.h" />
+    <ClInclude Include="Source\Effet\PostFX\FXAA.h" />
+    <ClInclude Include="Source\Light\Directionnelle.h" />
+    <ClInclude Include="Source\Light\Headlight.h" />
+    <ClInclude Include="Source\Light\Light.h" />
+    <ClInclude Include="Source\Light\LightParams.h" />
+    <ClInclude Include="Source\UI\LoadingScreen.h" />
+    <ClInclude Include="Source\MeshObject\MiniMapMesh.h" />
+    <ClInclude Include="Source\Effet\PostFX\NoParamPostFX.h" />
+    <ClInclude Include="Source\Particle\ParticleManager.h" />
+    <ClInclude Include="Source\Particle\ParticleSystem.h" />
+    <ClInclude Include="Source\Particle\ParticleType.h" />
+    <ClInclude Include="Source\Space\Animaux\Penguin.h" />
+    <ClInclude Include="Source\Space\Animaux\PolarBear.h" />
+    <ClInclude Include="Source\Effet\PostFX\PostFXManager.h" />
+    <ClInclude Include="Source\Utils\Profiler.h" />
+    <ClInclude Include="Source\Effet\PostFX\PostFX.h" />
+    <ClInclude Include="Source\Light\ProjTunnel.h" />
+    <ClInclude Include="Source\Effet\PostFX\RadialBlur.h" />
+    <ClInclude Include="Source\Camera\SelectedView.h" />
+    <ClInclude Include="Source\Effet\Shader.h" />
+    <ClInclude Include="Source\Effet\ShaderManager.h" />
+    <ClInclude Include="Source\Light\SpotTunnel.h" />
+    <ClInclude Include="Source\Light\TypeLight.h" />
+    <ClInclude Include="Source\Light\LightManager.h" />
+    <ClInclude Include="Source\MeshObject\StormMesh.h" />
+    <ClInclude Include="Source\Camera\Camera.h" />
+    <ClInclude Include="Source\Utils\Chronometer.h" />
+    <ClInclude Include="Source\PhysX\HandleContact.h" />
+    <ClInclude Include="Source\Input\InputManager.h" />
+    <ClInclude Include="Source\Ressource\Chargeur.h" />
+    <ClInclude Include="Source\Ressource\ChargeurOBJ.h" />
+    <ClInclude Include="Source\Dispositif\Dispositif.h" />
+    <ClInclude Include="Source\Dispositif\DispositifD3D11.h" />
+    <ClInclude Include="Source\Dispositif\InfoDispositif.h" />
+    <ClInclude Include="Source\GameObject\DirectXMeshObject.h" />
+    <ClInclude Include="Source\GameObject\DynamicMeshObject.h" />
+    <ClInclude Include="Source\GameObject\GameObject.h" />
+    <ClInclude Include="Source\GameObject\PhysXDynamicObject.h" />
+    <ClInclude Include="Source\GameObject\PhysXObject.h" />
+    <ClInclude Include="Source\GameObject\PhysXStaticObject.h" />
+    <ClInclude Include="Source\GameObject\StaticMeshObject.h" />
+    <ClInclude Include="Source\GameObject\TypeObject.h" />
+    <ClInclude Include="Source\GameObject\Vehicle\Vehicle.h" />
+    <ClInclude Include="Source\UI\ImGuiManager.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imconfig.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_impl_dx11.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_impl_win32.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_internal.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_rectpack.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_textedit.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_truetype.h" />
+    <ClInclude Include="Source\MeshObject\ObjetMesh.h" />
+    <ClInclude Include="Source\Utils\Constantes.h" />
+    <ClInclude Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.h" />
+    <ClInclude Include="Source\Space\SpaceManager.h" />
+    <ClInclude Include="Source\Render\Texture\TextureManager.h" />
+    <ClInclude Include="Source\Utils\Horloge.h" />
+    <ClInclude Include="Source\Core\Moteur.h" />
+    <ClInclude Include="Source\Core\MoteurWindows.h" />
+    <ClInclude Include="Source\MeshObject\Objet3D.h" />
+    <ClInclude Include="Source\Core\PetitMoteur3D.h" />
+    <ClInclude Include="Source\PhysX\PhysXManager.h" />
+    <ClInclude Include="Source\PhysX\PlanetFilterShader.h" />
+    <ClInclude Include="Source\Space\PlanetManager.h" />
+    <ClInclude Include="Source\Render\RenderManager.h" />
+    <ClInclude Include="Source\Ressource\resource.h" />
+    <ClInclude Include="Source\Utils\Singleton.h" />
+    <ClInclude Include="Source\MeshObject\Skybox.h" />
+    <ClInclude Include="Source\MeshObject\Sommet.h" />
+    <ClInclude Include="Source\stdafx.h" />
+    <ClInclude Include="Source\Render\Texture\Texture.h" />
+    <ClInclude Include="Source\UI\UIImage.h" />
+    <ClInclude Include="Source\UI\UITexte.h" />
+    <ClInclude Include="Source\Space\Animaux\Vache.h" />
+    <ClInclude Include="Source\GameObject\Vehicle\VehicleManager.h" />
+    <ClInclude Include="Source\MeshObject\VehicleMesh.h" />
+    <ClInclude Include="Source\UI\UIElement.h" />
+    <ClInclude Include="Source\UI\UIManager.h" />
+    <ClInclude Include="Source\Utils\util.h" />
+    <ClInclude Include="Source\Camera\VehiculeCamera.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="PetitMoteur3D.ico" />
-    <None Include="small.ico" />
-    <None Include="ReadMe.txt" />
+    <None Include="Icones\Planet.ico" />
+    <None Include="Icones\PetitMoteur3D.ico" />
+    <None Include="Icones\small.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="PetitMoteur3D.rc" />
+    <ResourceCompile Include="PetitMoteur3D.rc">
+      <AdditionalIncludeDirectories>$(ProjectDir)Source\Ressource;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\Bar.fx" />

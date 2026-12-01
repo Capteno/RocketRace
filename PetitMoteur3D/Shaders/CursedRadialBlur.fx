@@ -63,7 +63,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 
     for (int i = 0; i < sampleCount; i++)
     {
-        float2 uvOffset = (xy * blurLevel * (r + offsets[i]), xy * blurLevel * (r + offsets[i]));
+        float2 uvOffset = xy * blurLevel * (r + offsets[i]);
         float4 col = textureEntree.Sample(SampleState, vs.coordTex + uvOffset);
         col *= weights[i];
         couleurTexture += col;

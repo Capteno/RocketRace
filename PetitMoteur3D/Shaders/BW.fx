@@ -124,7 +124,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
     for (int i = 0; i < 2 && !pAtEnd; i++)
     {
         puv += edgeStep;
-        float pEdgeLuma = ComputeLuminance(textureEntree.Sample(SampleState, puv).rgb);
+        float pEdgeLuma = ComputeLuminance(textureEntree.SampleLevel(SampleState, puv, 0).rgb);
         pLumaDelta = pEdgeLuma - edgeLuma;
         pAtEnd = abs(pLumaDelta) >= gradientThreshold;
     }

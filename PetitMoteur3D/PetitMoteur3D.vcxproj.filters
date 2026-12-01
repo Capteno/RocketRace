@@ -1,155 +1,102 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="Fichiers sources">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="Source\Gameplay">
+      <UniqueIdentifier>{b1a53ae9-ac71-42e9-8103-6a7b16d88d1e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    <Filter Include="Source\Particle">
+      <UniqueIdentifier>{78318dc1-b7aa-4cf9-be2f-c32ba3df9908}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Utils">
+      <UniqueIdentifier>{65046922-cfc3-45a2-b673-4d0608cd7e8a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{83c73e1d-5fea-4d38-a078-30a8d7e8e410}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Audio">
+      <UniqueIdentifier>{93ea467f-7c43-43c4-b964-a2b15e9f7746}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Camera">
+      <UniqueIdentifier>{24a95fff-b3ba-4d4f-b7c9-4b4b9853c4be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Core">
+      <UniqueIdentifier>{d3640e8e-b3e9-4152-8d3e-15b8625897cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Dispositif">
+      <UniqueIdentifier>{582df486-0ddc-4f21-85fe-e820e965d21a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Effet">
+      <UniqueIdentifier>{35005452-4044-4f7e-8376-2540b9ff194b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Effet\PostFX">
+      <UniqueIdentifier>{74df4f69-cb5e-46b3-adb0-834d753d65ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\GameObject">
+      <UniqueIdentifier>{66c77d37-6fee-4a4d-b730-adc19ee754fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\GameObject\Vehicle">
+      <UniqueIdentifier>{fa46fb37-5959-4f0d-acfb-e32f5fe11c62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Input">
+      <UniqueIdentifier>{b4dd00cc-84ec-41e2-b658-49d54718e08e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Light">
+      <UniqueIdentifier>{3bdca2bd-56aa-4726-b7c3-7a169b7b64d1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\MeshObject">
+      <UniqueIdentifier>{79c8dd5b-767e-498d-a2bf-43bbdb4f7ef7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\PhysX">
+      <UniqueIdentifier>{a4e3b65d-4b1a-4712-b742-3e452a8d83ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Render">
+      <UniqueIdentifier>{7b4f8261-80bc-40ae-add2-00ef6265139a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Render\Texture">
+      <UniqueIdentifier>{7850fc33-7117-417a-bfd9-b6af0832747c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Ressource">
+      <UniqueIdentifier>{0e5b0bf3-9353-4c34-94f5-933875b4c79d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Space">
+      <UniqueIdentifier>{0f5876ce-6552-4d61-a225-c2ca75e65dfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Space\Animaux">
+      <UniqueIdentifier>{85390772-89a0-497a-b399-3a1df89d80f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\UI">
+      <UniqueIdentifier>{82389a12-6a4a-4c79-b21b-78c5c4e9fb15}</UniqueIdentifier>
     </Filter>
     <Filter Include="Fichiers de ressources">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\Camera">
-      <UniqueIdentifier>{95c5919e-b908-4de1-a314-b86ffee44ff6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Camera">
-      <UniqueIdentifier>{6fdfda0e-0f93-4881-87e5-3383af76a2a6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Dispositif">
-      <UniqueIdentifier>{d56ebad6-0f17-422e-a69a-40aa2984ce12}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Dispositif">
-      <UniqueIdentifier>{1ff50f07-38de-4c6d-b831-4b680cac6bbd}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\MeshObject">
-      <UniqueIdentifier>{86179429-709c-4851-b499-ed0346890890}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\MeshObject">
-      <UniqueIdentifier>{53fb6af1-3130-4fbe-9271-8c28938fb69a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Ressource">
-      <UniqueIdentifier>{4582e26e-5a75-4acf-882c-c17fde2d1b0f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Ressource">
-      <UniqueIdentifier>{55cbda60-7eef-41d1-ba8d-bb8f8787357b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\PhysX">
-      <UniqueIdentifier>{924dd68e-97df-4b15-af1d-483445fdd77d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\PhysX">
-      <UniqueIdentifier>{d3014fda-934d-4519-81d0-39a7e20801d6}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Core">
-      <UniqueIdentifier>{e2c30f0d-9f53-4632-b296-7abfd142546c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Core">
-      <UniqueIdentifier>{19772b11-c461-41b0-9ce4-91f688e1057c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\GameObject">
-      <UniqueIdentifier>{56034e04-ef5a-4122-92fb-38719ddc1e4a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameObject">
-      <UniqueIdentifier>{3f3ca2ce-7d54-4a16-aab7-ef64f14f7e11}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Render">
-      <UniqueIdentifier>{13c12d8d-014f-4930-abdf-964333bfe3ad}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Render\Shaders">
-      <UniqueIdentifier>{d229e2f3-d30e-4eda-9ae3-c650aa4eb845}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Render\Texture">
-      <UniqueIdentifier>{efcfcf44-62a8-4d09-a20a-9100ef3fc7a2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Render">
-      <UniqueIdentifier>{942b8058-2704-49b1-9bde-bd21d00ae5ad}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Render\Texture">
-      <UniqueIdentifier>{ba027bfc-41e2-4c48-b49d-281607bf9728}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Autres">
+    <Filter Include="ThirdParty">
       <UniqueIdentifier>{15e1e570-e3c2-4b7f-a27b-c368177a153f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Autres\base">
-      <UniqueIdentifier>{54de6e15-322c-4283-82f5-7d7edbc27414}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Autres\directdrivetrain">
+    <Filter Include="ThirdParty\PhysX">
       <UniqueIdentifier>{2638fc0e-afdf-4899-b7b4-fc792890d291}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Autres\enginedrivetrain">
+    <Filter Include="ThirdParty\PhysX\snippetvehicle2common">
+      <UniqueIdentifier>{6f1c2a9e-4b3d-4e8a-9c71-2d5e8b0f3a14}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\PhysX\snippetvehicle2common\base">
+      <UniqueIdentifier>{54de6e15-322c-4283-82f5-7d7edbc27414}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain">
       <UniqueIdentifier>{3419bc85-ad82-4668-8c93-a1d9829554e8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Autres\physxintegration">
+    <Filter Include="ThirdParty\PhysX\snippetvehicle2common\physxintegration">
       <UniqueIdentifier>{9c3e6688-4416-4855-9b71-d467023d0529}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Autres\serialization">
+    <Filter Include="ThirdParty\PhysX\snippetvehicle2common\serialization">
       <UniqueIdentifier>{d962dec5-857b-4f49-bbed-7ef1470ac2b3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers sources\ImGui">
+    <Filter Include="ThirdParty\ImGui">
       <UniqueIdentifier>{df9c6c14-0b28-430b-aea1-f43ee445aee5}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Fichiers d%27en-tête\ImGui">
+    <Filter Include="ThirdParty\DirectXTex">
       <UniqueIdentifier>{1a2b8c7d-1083-4550-8ff2-831b9e7c97f4}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\UI">
-      <UniqueIdentifier>{8419a3eb-4805-4bed-a71d-244ba97a7e1d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\UI">
-      <UniqueIdentifier>{d18f026f-cb78-4adb-a59a-4df5b12a9d6c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\GameObject\Vehicle">
-      <UniqueIdentifier>{b465eb5f-0691-458e-8610-3df6ad1f0f8f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\GameObject\Vehicle">
-      <UniqueIdentifier>{c033a588-9185-45fb-b256-54ab9f14812a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Ressource\Enum">
-      <UniqueIdentifier>{e29ea899-3137-4c56-89d9-b7ff0bc64e3a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Input">
-      <UniqueIdentifier>{faddf205-dd6e-4661-bdd2-841685e6b887}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Input">
-      <UniqueIdentifier>{6886972b-cfa4-402a-b91e-33a95341d6b2}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Space">
-      <UniqueIdentifier>{f70e9a76-25af-4a52-924b-216da450ca39}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Space">
-      <UniqueIdentifier>{2aea6723-0d71-4dd2-9706-c6dd2a3c5d93}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Space\Animaux">
-      <UniqueIdentifier>{fb8f50f9-750b-4295-b2e1-db03b3015301}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Space\Animaux">
-      <UniqueIdentifier>{f8c9fe31-d5ce-43d5-9e9e-ccc215d7934f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Audio">
-      <UniqueIdentifier>{d984a0ff-2c71-41f7-ab04-a949d61f51b3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Audio">
-      <UniqueIdentifier>{0cb76959-acd8-4bf2-bcde-2f39ef6faed5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Light">
-      <UniqueIdentifier>{92368d5d-f09c-493e-82b6-24e19f3a8531}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Light">
-      <UniqueIdentifier>{29bc223c-234b-4938-a27e-61d39fc214c1}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Effet">
-      <UniqueIdentifier>{5d9a7a22-7414-4d32-8a10-dc6960dd3cb5}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Effet">
-      <UniqueIdentifier>{e4789051-2cc3-436c-9eba-d89690888c4c}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers d%27en-tête\Effet\PostFX">
-      <UniqueIdentifier>{fb6336ed-d597-49db-aa3a-32c34e737fcc}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Fichiers sources\Effet\PostFX">
-      <UniqueIdentifier>{40466a50-9650-4c02-89d5-47d5c980f7d7}</UniqueIdentifier>
     </Filter>
     <Filter Include="Shader">
       <UniqueIdentifier>{cf0ff744-035b-4631-acae-62e745f5839e}</UniqueIdentifier>
@@ -159,608 +106,601 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Texture.cpp">
-      <Filter>Fichiers sources\Render\Texture</Filter>
+    <ClCompile Include="Source\Render\Texture\Texture.cpp">
+      <Filter>Source\Render\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="DDSTextureLoader11.cpp">
-      <Filter>Fichiers sources\Render\Texture</Filter>
+    <ClCompile Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.cpp">
+      <Filter>ThirdParty\DirectXTex</Filter>
     </ClCompile>
-    <ClCompile Include="Camera.cpp">
-      <Filter>Fichiers sources\Camera</Filter>
+    <ClCompile Include="Source\Camera\Camera.cpp">
+      <Filter>Source\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="StormMesh.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\MeshObject\StormMesh.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Sommet.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\MeshObject\Sommet.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Horloge.cpp">
-      <Filter>Fichiers sources\Ressource</Filter>
+    <ClCompile Include="Source\Utils\Horloge.cpp">
+      <Filter>Source\Utils</Filter>
     </ClCompile>
-    <ClCompile Include="stdafx.cpp">
-      <Filter>Fichiers sources\Ressource</Filter>
+    <ClCompile Include="Source\stdafx.cpp">
+      <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="PhysXManager.cpp">
-      <Filter>Fichiers sources\PhysX</Filter>
+    <ClCompile Include="Source\PhysX\PhysXManager.cpp">
+      <Filter>Source\PhysX</Filter>
     </ClCompile>
-    <ClCompile Include="Moteur.cpp">
-      <Filter>Fichiers sources\Core</Filter>
+    <ClCompile Include="Source\Core\Moteur.cpp">
+      <Filter>Source\Core</Filter>
     </ClCompile>
-    <ClCompile Include="MoteurWindows.cpp">
-      <Filter>Fichiers sources\Core</Filter>
+    <ClCompile Include="Source\Core\MoteurWindows.cpp">
+      <Filter>Source\Core</Filter>
     </ClCompile>
-    <ClCompile Include="PetitMoteur3D.cpp">
-      <Filter>Fichiers sources\Core</Filter>
+    <ClCompile Include="Source\Core\PetitMoteur3D.cpp">
+      <Filter>Source\Core</Filter>
     </ClCompile>
-    <ClCompile Include="VehiculeCamera.cpp">
-      <Filter>Fichiers sources\Camera</Filter>
+    <ClCompile Include="Source\Camera\VehiculeCamera.cpp">
+      <Filter>Source\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="CameraManager.cpp">
-      <Filter>Fichiers sources\Camera</Filter>
+    <ClCompile Include="Source\Camera\CameraManager.cpp">
+      <Filter>Source\Camera</Filter>
     </ClCompile>
-    <ClCompile Include="Skybox.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\MeshObject\Skybox.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="RenderManager.cpp">
-      <Filter>Fichiers sources\Render</Filter>
+    <ClCompile Include="Source\Render\RenderManager.cpp">
+      <Filter>Source\Render</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\base\Base.cpp">
-      <Filter>Autres\base</Filter>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.cpp">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\base</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\directdrivetrain\DirectDrivetrain.cpp">
-      <Filter>Autres\directdrivetrain</Filter>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.cpp">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\enginedrivetrain\EngineDrivetrain.cpp">
-      <Filter>Autres\enginedrivetrain</Filter>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.cpp">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\serialization</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\serialization\BaseSerialization.cpp">
-      <Filter>Autres\serialization</Filter>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.cpp">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\serialization</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\serialization\DirectDrivetrainSerialization.cpp">
-      <Filter>Autres\serialization</Filter>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.cpp">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\serialization</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\serialization\EngineDrivetrainSerialization.cpp">
-      <Filter>Autres\serialization</Filter>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.cpp">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\physxintegration</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\serialization\SerializationCommon.cpp">
-      <Filter>Autres\serialization</Filter>
+    <ClCompile Include="Source\Ressource\ChargeurOBJ.cpp">
+      <Filter>Source\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="Autres\physxintegration\PhysXIntegration.cpp">
-      <Filter>Autres\physxintegration</Filter>
+    <ClCompile Include="Source\MeshObject\ObjetMesh.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="ChargeurOBJ.cpp">
-      <Filter>Fichiers sources\Ressource</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ObjetMesh.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_demo.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_draw.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_demo.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_dx11.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_draw.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_win32.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_impl_dx11.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_tables.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_impl_win32.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_widgets.cpp">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_tables.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="Source\UI\UIManager.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="ImGui\imgui_widgets.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="Source\UI\AfficheurTexte.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="UIManager.cpp">
-      <Filter>Fichiers sources\UI</Filter>
+    <ClCompile Include="Source\UI\AfficheurSprite.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="AfficheurTexte.cpp">
-      <Filter>Fichiers sources\UI</Filter>
+    <ClCompile Include="Source\Utils\Chronometer.cpp">
+      <Filter>Source\Utils</Filter>
     </ClCompile>
-    <ClCompile Include="AfficheurSprite.cpp">
-      <Filter>Fichiers sources\UI</Filter>
+    <ClCompile Include="Source\Space\PlanetManager.cpp">
+      <Filter>Source\Space</Filter>
     </ClCompile>
-    <ClCompile Include="Chronometer.cpp">
-      <Filter>Fichiers sources\Ressource</Filter>
+    <ClCompile Include="Source\Space\Biome.cpp">
+      <Filter>Source\Space</Filter>
     </ClCompile>
-    <ClCompile Include="PlanetManager.cpp">
-      <Filter>Fichiers sources\Space</Filter>
+    <ClCompile Include="Source\UI\UIElement.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Biome.cpp">
-      <Filter>Fichiers sources\Space</Filter>
+    <ClCompile Include="Source\GameObject\DirectXMeshObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="UIElement.cpp">
-      <Filter>Fichiers sources\UI</Filter>
+    <ClCompile Include="Source\Dispositif\DispositifD3D11.cpp">
+      <Filter>Source\Dispositif</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\DirectXMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="Dispositif\DispositifD3D11.cpp">
-      <Filter>Fichiers sources\Dispositif</Filter>
+    <ClCompile Include="Source\GameObject\GameObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\DynamicMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\UI\ImGuiManager.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\GameObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\Dispositif\InfoDispositif.cpp">
+      <Filter>Source\Dispositif</Filter>
     </ClCompile>
-    <ClCompile Include="ImGuiManager.cpp">
-      <Filter>Fichiers sources\ImGui</Filter>
+    <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="Dispositif\InfoDispositif.cpp">
-      <Filter>Fichiers sources\Dispositif</Filter>
+    <ClCompile Include="Source\GameObject\PhysXObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\PhysXDynamicObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\PhysXObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\GameObject\StaticMeshObject.cpp">
+      <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\PhysXStaticObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\Render\Texture\TextureManager.cpp">
+      <Filter>Source\Render\Texture</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\StaticMeshObject.cpp">
-      <Filter>Fichiers sources\GameObject</Filter>
+    <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp">
+      <Filter>Source\GameObject\Vehicle</Filter>
     </ClCompile>
-    <ClCompile Include="TextureManager.cpp">
-      <Filter>Fichiers sources\Render\Texture</Filter>
+    <ClCompile Include="Source\GameObject\Vehicle\VehicleManager.cpp">
+      <Filter>Source\GameObject\Vehicle</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject\Vehicle.cpp">
-      <Filter>Fichiers sources\GameObject\Vehicle</Filter>
+    <ClCompile Include="Source\Input\InputManager.cpp">
+      <Filter>Source\Input</Filter>
     </ClCompile>
-    <ClCompile Include="VehicleManager.cpp">
-      <Filter>Fichiers sources\GameObject\Vehicle</Filter>
+    <ClCompile Include="Source\PhysX\HandleContact.cpp">
+      <Filter>Source\PhysX</Filter>
     </ClCompile>
-    <ClCompile Include="InputManager.cpp">
-      <Filter>Fichiers sources\Input</Filter>
+    <ClCompile Include="Source\Space\SpaceManager.cpp">
+      <Filter>Source\Space</Filter>
     </ClCompile>
-    <ClCompile Include="HandleContact.cpp">
-      <Filter>Fichiers sources\PhysX</Filter>
+    <ClCompile Include="Source\UI\UITexte.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="SpaceManager.cpp">
-      <Filter>Fichiers sources\Space</Filter>
+    <ClCompile Include="Source\UI\UIImage.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="UITexte.cpp">
-      <Filter>Fichiers sources\UI</Filter>
+    <ClCompile Include="Source\MeshObject\VehicleMesh.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="UIImage.cpp">
-      <Filter>Fichiers sources\UI</Filter>
+    <ClCompile Include="Source\MeshObject\Box.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="VehicleMesh.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\Ressource\ChargeurOBJManager.cpp">
+      <Filter>Source\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="Box.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\MeshObject\Objet3D.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="ChargeurOBJManager.cpp">
-      <Filter>Fichiers sources\Ressource</Filter>
+    <ClCompile Include="Source\Space\Animaux\Vache.cpp">
+      <Filter>Source\Space\Animaux</Filter>
     </ClCompile>
-    <ClCompile Include="Objet3D.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\Audio\AudioImplementation.cpp">
+      <Filter>Source\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="Vache.cpp">
-      <Filter>Fichiers sources\Space\Animaux</Filter>
+    <ClCompile Include="Source\Audio\AudioManager.cpp">
+      <Filter>Source\Audio</Filter>
     </ClCompile>
-    <ClCompile Include="AudioImplementation.cpp">
-      <Filter>Fichiers sources\Audio</Filter>
+    <ClCompile Include="Source\Light\Directionnelle.cpp">
+      <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="AudioManager.cpp">
-      <Filter>Fichiers sources\Audio</Filter>
+    <ClCompile Include="Source\Light\LightManager.cpp">
+      <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="Directionnelle.cpp">
-      <Filter>Fichiers sources\Light</Filter>
+    <ClCompile Include="Source\Effet\Shader.cpp">
+      <Filter>Source\Effet</Filter>
     </ClCompile>
-    <ClCompile Include="LightManager.cpp">
-      <Filter>Fichiers sources\Light</Filter>
+    <ClCompile Include="Source\Effet\ShaderManager.cpp">
+      <Filter>Source\Effet</Filter>
     </ClCompile>
-    <ClCompile Include="Shader.cpp">
-      <Filter>Fichiers sources\Effet</Filter>
+    <ClCompile Include="Source\Space\BiomeChaud.cpp">
+      <Filter>Source\Space</Filter>
     </ClCompile>
-    <ClCompile Include="ShaderManager.cpp">
-      <Filter>Fichiers sources\Effet</Filter>
+    <ClCompile Include="Source\Space\BiomeFroid.cpp">
+      <Filter>Source\Space</Filter>
     </ClCompile>
-    <ClCompile Include="BiomeChaud.cpp">
-      <Filter>Fichiers sources\Space</Filter>
+    <ClCompile Include="Source\MeshObject\MiniMapMesh.cpp">
+      <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="BiomeFroid.cpp">
-      <Filter>Fichiers sources\Space</Filter>
+    <ClCompile Include="Source\Effet\PostFX\PostFXManager.cpp">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="MiniMapMesh.cpp">
-      <Filter>Fichiers sources\MeshObject</Filter>
+    <ClCompile Include="Source\Effet\PostFX\NoParamPostFX.cpp">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="PostFXManager.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    <ClCompile Include="Source\UI\LoadingScreen.cpp">
+      <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="NoParamPostFX.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    <ClCompile Include="Source\Particle\AfficheurParticule.cpp">
+      <Filter>Source\Particle</Filter>
     </ClCompile>
-    <ClCompile Include="LoadingScreen.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Particle\ParticleManager.cpp">
+      <Filter>Source\Particle</Filter>
     </ClCompile>
-    <ClCompile Include="AfficheurParticule.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Particle\ParticleSystem.cpp">
+      <Filter>Source\Particle</Filter>
     </ClCompile>
-    <ClCompile Include="ParticleManager.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Effet\PostFX\Bloom.cpp">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="ParticleSystem.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Effet\PostFX\FXAA.cpp">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="Bloom.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    <ClCompile Include="Source\Particle\ParticleType.cpp">
+      <Filter>Source\Particle</Filter>
     </ClCompile>
-    <ClCompile Include="FXAA.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
+    <ClCompile Include="Source\Space\Animaux\Penguin.cpp">
+      <Filter>Source\Space\Animaux</Filter>
     </ClCompile>
-    <ClCompile Include="ParticleType.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Light\SpotTunnel.cpp">
+      <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="Penguin.cpp">
-      <Filter>Fichiers sources\Space\Animaux</Filter>
+    <ClCompile Include="Source\Light\Light.cpp">
+      <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="SpotTunnel.cpp">
-      <Filter>Fichiers sources\Light</Filter>
+    <ClCompile Include="Source\Light\Headlight.cpp">
+      <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="Light.cpp">
-      <Filter>Fichiers sources\Light</Filter>
+    <ClCompile Include="Source\Ressource\CreationWithBlender.cpp">
+      <Filter>Source\Ressource</Filter>
     </ClCompile>
-    <ClCompile Include="Headlight.cpp">
-      <Filter>Fichiers sources\Light</Filter>
+    <ClCompile Include="Source\Space\Animaux\PolarBear.cpp">
+      <Filter>Source\Space\Animaux</Filter>
     </ClCompile>
-    <ClCompile Include="CreationWithBlender.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Utils\util.cpp">
+      <Filter>Source\Utils</Filter>
     </ClCompile>
-    <ClCompile Include="PolarBear.cpp">
-      <Filter>Fichiers sources\Space\Animaux</Filter>
+    <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp">
+      <Filter>Source\Gameplay</Filter>
     </ClCompile>
-    <ClCompile Include="util.cpp">
-      <Filter>Fichiers sources\Ressource</Filter>
+    <ClCompile Include="Source\Effet\PostFX\ColorEffect.cpp">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="BonusMalusManager.cpp">
-      <Filter>Fichiers sources</Filter>
+    <ClCompile Include="Source\Effet\PostFX\RadialBlur.cpp">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="ColorEffect.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
-    </ClCompile>
-    <ClCompile Include="RadialBlur.cpp">
-      <Filter>Fichiers sources\Effet\PostFX</Filter>
-    </ClCompile>
-    <ClCompile Include="ProjTunnel.cpp">
-      <Filter>Fichiers sources\Light</Filter>
+    <ClCompile Include="Source\Light\ProjTunnel.cpp">
+      <Filter>Source\Light</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Texture.h">
-      <Filter>Fichiers d%27en-tête\Render\Texture</Filter>
+    <ClInclude Include="Source\Render\Texture\Texture.h">
+      <Filter>Source\Render\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="DDSTextureLoader11.h">
-      <Filter>Fichiers d%27en-tête\Render\Texture</Filter>
+    <ClInclude Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.h">
+      <Filter>ThirdParty\DirectXTex</Filter>
     </ClInclude>
-    <ClInclude Include="Camera.h">
-      <Filter>Fichiers d%27en-tête\Camera</Filter>
+    <ClInclude Include="Source\Camera\Camera.h">
+      <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="StormMesh.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\MeshObject\StormMesh.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Objet3D.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\MeshObject\Objet3D.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Sommet.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\MeshObject\Sommet.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Resource.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Ressource\resource.h">
+      <Filter>Source\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="stdafx.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Utils\Singleton.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="util.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Utils\SortieDebug.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="Horloge.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\stdafx.h">
+      <Filter>Source</Filter>
     </ClInclude>
-    <ClInclude Include="PhysXManager.h">
-      <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    <ClInclude Include="Source\Utils\util.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="Moteur.h">
-      <Filter>Fichiers d%27en-tête\Core</Filter>
+    <ClInclude Include="Source\Utils\Horloge.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="MoteurWindows.h">
-      <Filter>Fichiers d%27en-tête\Core</Filter>
+    <ClInclude Include="Source\PhysX\PhysXManager.h">
+      <Filter>Source\PhysX</Filter>
     </ClInclude>
-    <ClInclude Include="PetitMoteur3D.h">
-      <Filter>Fichiers d%27en-tête\Core</Filter>
+    <ClInclude Include="Source\Core\Moteur.h">
+      <Filter>Source\Core</Filter>
     </ClInclude>
-    <ClInclude Include="VehiculeCamera.h">
-      <Filter>Fichiers d%27en-tête\Camera</Filter>
+    <ClInclude Include="Source\Core\MoteurWindows.h">
+      <Filter>Source\Core</Filter>
     </ClInclude>
-    <ClInclude Include="Constantes.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Core\PetitMoteur3D.h">
+      <Filter>Source\Core</Filter>
     </ClInclude>
-    <ClInclude Include="CameraManager.h">
-      <Filter>Fichiers d%27en-tête\Camera</Filter>
+    <ClInclude Include="Source\Camera\VehiculeCamera.h">
+      <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Skybox.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\Utils\Constantes.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="RenderManager.h">
-      <Filter>Fichiers d%27en-tête\Render</Filter>
+    <ClInclude Include="Source\Camera\CameraManager.h">
+      <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\base\Base.h">
-      <Filter>Autres\base</Filter>
+    <ClInclude Include="Source\MeshObject\Skybox.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\directdrivetrain\DirectDrivetrain.h">
-      <Filter>Autres\directdrivetrain</Filter>
+    <ClInclude Include="Source\Render\RenderManager.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\enginedrivetrain\EngineDrivetrain.h">
-      <Filter>Autres\enginedrivetrain</Filter>
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.h">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\base</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\serialization\BaseSerialization.h">
-      <Filter>Autres\serialization</Filter>
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.h">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\serialization\DirectDrivetrainSerialization.h">
-      <Filter>Autres\serialization</Filter>
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.h">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\serialization</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\serialization\EngineDrivetrainSerialization.h">
-      <Filter>Autres\serialization</Filter>
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.h">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\serialization</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\serialization\SerializationCommon.h">
-      <Filter>Autres\serialization</Filter>
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.h">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\serialization</Filter>
     </ClInclude>
-    <ClInclude Include="Autres\physxintegration\PhysXIntegration.h">
-      <Filter>Autres\physxintegration</Filter>
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.h">
+      <Filter>ThirdParty\PhysX\snippetvehicle2common\physxintegration</Filter>
     </ClInclude>
-    <ClInclude Include="Chargeur.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Ressource\Chargeur.h">
+      <Filter>Source\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="ChargeurOBJ.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Ressource\ChargeurOBJ.h">
+      <Filter>Source\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="ObjetMesh.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\MeshObject\ObjetMesh.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="PlanetFilterShader.h">
-      <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    <ClInclude Include="Source\PhysX\PlanetFilterShader.h">
+      <Filter>Source\PhysX</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imstb_truetype.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_truetype.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imstb_textedit.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_textedit.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imstb_rectpack.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_rectpack.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imgui_internal.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_internal.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imgui_impl_win32.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_impl_win32.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imgui_impl_dx11.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_impl_dx11.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imgui.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imgui.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="ImGui\imconfig.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="..\ThirdParty\ImGui\imconfig.h">
+      <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
-    <ClInclude Include="AfficheurSprite.h">
-      <Filter>Fichiers d%27en-tête\UI</Filter>
+    <ClInclude Include="Source\UI\AfficheurSprite.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="AfficheurTexte.h">
-      <Filter>Fichiers d%27en-tête\UI</Filter>
+    <ClInclude Include="Source\UI\AfficheurTexte.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="UIManager.h">
-      <Filter>Fichiers d%27en-tête\UI</Filter>
+    <ClInclude Include="Source\UI\UIManager.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Chronometer.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Utils\Chronometer.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="PlanetManager.h">
-      <Filter>Fichiers d%27en-tête\Space</Filter>
+    <ClInclude Include="Source\Space\PlanetManager.h">
+      <Filter>Source\Space</Filter>
     </ClInclude>
-    <ClInclude Include="Biome.h">
-      <Filter>Fichiers d%27en-tête\Space</Filter>
+    <ClInclude Include="Source\Space\Biome.h">
+      <Filter>Source\Space</Filter>
     </ClInclude>
-    <ClInclude Include="UIElement.h">
-      <Filter>Fichiers d%27en-tête\UI</Filter>
+    <ClInclude Include="Source\UI\UIElement.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\DirectXMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\DirectXMeshObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="Dispositif\Dispositif.h">
-      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
+    <ClInclude Include="Source\Dispositif\Dispositif.h">
+      <Filter>Source\Dispositif</Filter>
     </ClInclude>
-    <ClInclude Include="Dispositif\DispositifD3D11.h">
-      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
+    <ClInclude Include="Source\Dispositif\DispositifD3D11.h">
+      <Filter>Source\Dispositif</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\DynamicMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\DynamicMeshObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\GameObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\GameObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="ImGuiManager.h">
-      <Filter>Fichiers d%27en-tête\ImGui</Filter>
+    <ClInclude Include="Source\UI\ImGuiManager.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Dispositif\InfoDispositif.h">
-      <Filter>Fichiers d%27en-tête\Dispositif</Filter>
+    <ClInclude Include="Source\Dispositif\InfoDispositif.h">
+      <Filter>Source\Dispositif</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\PhysXDynamicObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\PhysXDynamicObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\PhysXObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\PhysXObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\PhysXStaticObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\PhysXStaticObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\StaticMeshObject.h">
-      <Filter>Fichiers d%27en-tête\GameObject</Filter>
+    <ClInclude Include="Source\GameObject\StaticMeshObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="TextureManager.h">
-      <Filter>Fichiers d%27en-tête\Render\Texture</Filter>
+    <ClInclude Include="Source\Render\Texture\TextureManager.h">
+      <Filter>Source\Render\Texture</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\Vehicle.h">
-      <Filter>Fichiers d%27en-tête\GameObject\Vehicle</Filter>
+    <ClInclude Include="Source\GameObject\Vehicle\Vehicle.h">
+      <Filter>Source\GameObject\Vehicle</Filter>
     </ClInclude>
-    <ClInclude Include="VehicleManager.h">
-      <Filter>Fichiers d%27en-tête\GameObject\Vehicle</Filter>
+    <ClInclude Include="Source\GameObject\Vehicle\VehicleManager.h">
+      <Filter>Source\GameObject\Vehicle</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject\TypeObject.h">
-      <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
+    <ClInclude Include="Source\GameObject\TypeObject.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="WhenRendSimul.h">
-      <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
+    <ClInclude Include="Source\Input\InputManager.h">
+      <Filter>Source\Input</Filter>
     </ClInclude>
-    <ClInclude Include="InputManager.h">
-      <Filter>Fichiers d%27en-tête\Input</Filter>
+    <ClInclude Include="Source\PhysX\HandleContact.h">
+      <Filter>Source\PhysX</Filter>
     </ClInclude>
-    <ClInclude Include="HandleContact.h">
-      <Filter>Fichiers d%27en-tête\PhysX</Filter>
+    <ClInclude Include="Source\Space\SpaceManager.h">
+      <Filter>Source\Space</Filter>
     </ClInclude>
-    <ClInclude Include="SpaceManager.h">
-      <Filter>Fichiers d%27en-tête\Space</Filter>
+    <ClInclude Include="Source\UI\UITexte.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="UITexte.h">
-      <Filter>Fichiers d%27en-tête\UI</Filter>
+    <ClInclude Include="Source\UI\UIImage.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="UIImage.h">
-      <Filter>Fichiers d%27en-tête\UI</Filter>
+    <ClInclude Include="Source\MeshObject\VehicleMesh.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="VehicleMesh.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\MeshObject\Box.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Box.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\Ressource\ChargeurOBJManager.h">
+      <Filter>Source\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="ChargeurOBJManager.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Space\Animaux\Vache.h">
+      <Filter>Source\Space\Animaux</Filter>
     </ClInclude>
-    <ClInclude Include="Vache.h">
-      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
+    <ClInclude Include="Source\Audio\AudioImplementation.h">
+      <Filter>Source\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="AudioImplementation.h">
-      <Filter>Fichiers d%27en-tête\Audio</Filter>
+    <ClInclude Include="Source\Audio\AudioManager.h">
+      <Filter>Source\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="AudioManager.h">
-      <Filter>Fichiers d%27en-tête\Audio</Filter>
+    <ClInclude Include="Source\Light\TypeLight.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="TypeLight.h">
-      <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
+    <ClInclude Include="Source\Camera\SelectedView.h">
+      <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="SelectedView.h">
-      <Filter>Fichiers d%27en-tête\Ressource\Enum</Filter>
+    <ClInclude Include="Source\UI\functions.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="functions.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Light\Directionnelle.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="Directionnelle.h">
-      <Filter>Fichiers d%27en-tête\Light</Filter>
+    <ClInclude Include="Source\Light\LightManager.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="LightManager.h">
-      <Filter>Fichiers d%27en-tête\Light</Filter>
+    <ClInclude Include="Source\UI\LoadingScreen.h">
+      <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="LoadingScreen.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Effet\Shader.h">
+      <Filter>Source\Effet</Filter>
     </ClInclude>
-    <ClInclude Include="Shader.h">
-      <Filter>Fichiers d%27en-tête\Effet</Filter>
+    <ClInclude Include="Source\Effet\ShaderManager.h">
+      <Filter>Source\Effet</Filter>
     </ClInclude>
-    <ClInclude Include="ShaderManager.h">
-      <Filter>Fichiers d%27en-tête\Effet</Filter>
+    <ClInclude Include="Source\Space\BiomeChaud.h">
+      <Filter>Source\Space</Filter>
     </ClInclude>
-    <ClInclude Include="BiomeChaud.h">
-      <Filter>Fichiers d%27en-tête\Space</Filter>
+    <ClInclude Include="Source\Space\BiomeFroid.h">
+      <Filter>Source\Space</Filter>
     </ClInclude>
-    <ClInclude Include="BiomeFroid.h">
-      <Filter>Fichiers d%27en-tête\Space</Filter>
+    <ClInclude Include="Source\MeshObject\MiniMapMesh.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="MiniMapMesh.h">
-      <Filter>Fichiers d%27en-tête\MeshObject</Filter>
+    <ClInclude Include="Source\Utils\Profiler.h">
+      <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="Profiler.h">
-      <Filter>Fichiers d%27en-tête\Ressource</Filter>
+    <ClInclude Include="Source\Effet\PostFX\PostFXManager.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="PostFXManager.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    <ClInclude Include="Source\Effet\PostFX\PostFX.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="PostFX.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    <ClInclude Include="Source\Particle\AfficheurParticule.h">
+      <Filter>Source\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="AfficheurParticule.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Particle\ParticleManager.h">
+      <Filter>Source\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="ParticleManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Particle\ParticleSystem.h">
+      <Filter>Source\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="ParticleSystem.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Effet\PostFX\FXAA.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="FXAA.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    <ClInclude Include="Source\Effet\PostFX\Bloom.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Bloom.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    <ClInclude Include="Source\Particle\ParticleType.h">
+      <Filter>Source\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="ParticleType.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Space\Animaux\Penguin.h">
+      <Filter>Source\Space\Animaux</Filter>
     </ClInclude>
-    <ClInclude Include="Penguin.h">
-      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
+    <ClInclude Include="Source\Light\LightParams.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="LightParams.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Light\SpotTunnel.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="SpotTunnel.h">
-      <Filter>Fichiers d%27en-tête\Light</Filter>
+    <ClInclude Include="Source\Light\Light.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="Light.h">
-      <Filter>Fichiers d%27en-tête\Light</Filter>
+    <ClInclude Include="Source\Light\Headlight.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="Headlight.h">
-      <Filter>Fichiers d%27en-tête\Light</Filter>
+    <ClInclude Include="Source\Ressource\CreationWithBlender.h">
+      <Filter>Source\Ressource</Filter>
     </ClInclude>
-    <ClInclude Include="CreationWithBlender.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Space\Animaux\PolarBear.h">
+      <Filter>Source\Space\Animaux</Filter>
     </ClInclude>
-    <ClInclude Include="PolarBear.h">
-      <Filter>Fichiers d%27en-tête\Space\Animaux</Filter>
+    <ClInclude Include="Source\Gameplay\BonusMalusManager.h">
+      <Filter>Source\Gameplay</Filter>
     </ClInclude>
-    <ClInclude Include="BonusMalusManager.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Camera\CameraType.h">
+      <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="CameraType.h">
-      <Filter>Fichiers d%27en-tête</Filter>
+    <ClInclude Include="Source\Effet\PostFX\NoParamPostFX.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="NoParamPostFX.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    <ClInclude Include="Source\Effet\PostFX\ColorEffect.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="ColorEffect.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
+    <ClInclude Include="Source\Effet\PostFX\RadialBlur.h">
+      <Filter>Source\Effet\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="RadialBlur.h">
-      <Filter>Fichiers d%27en-tête\Effet\PostFX</Filter>
-    </ClInclude>
-    <ClInclude Include="ProjTunnel.h">
-      <Filter>Fichiers d%27en-tête\Light</Filter>
+    <ClInclude Include="Source\Light\ProjTunnel.h">
+      <Filter>Source\Light</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="PetitMoteur3D.ico">
+    <None Include="Icones\Planet.ico">
       <Filter>Fichiers de ressources</Filter>
     </None>
-    <None Include="small.ico">
+    <None Include="Icones\PetitMoteur3D.ico">
       <Filter>Fichiers de ressources</Filter>
     </None>
-    <None Include="ReadMe.txt" />
+    <None Include="Icones\small.ico">
+      <Filter>Fichiers de ressources</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PetitMoteur3D.rc">

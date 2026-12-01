@@ -65,7 +65,7 @@ float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
     // Appliquer un flou gaussien horizontal
     for (int i = -BlurRadius; i <= BlurRadius; i++)
     {
-        float weight = exp(-0.5 * (i / BlurRadius) * (i / BlurRadius));
+        float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
         blurredColor += textureEntree.Sample(SampleState, input.Tex + float2(i, 0.0) * texelSize) * weight;
         sumWeights += weight;
     }
@@ -85,7 +85,7 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
     // Appliquer un flou gaussien vertical
     for (int i = -BlurRadius; i <= BlurRadius; i++)
     {
-        float weight = exp(-0.5 * (i / BlurRadius) * (i / BlurRadius));
+        float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
         blurredColor += DIFFUSION * textureEntree.Sample(SampleState, input.Tex + float2(0.0, i) * texelSize) * weight;
         sumWeights += weight;
     }

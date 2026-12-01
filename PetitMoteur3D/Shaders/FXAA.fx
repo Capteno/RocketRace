@@ -38,13 +38,13 @@ float4 LumaPS(VS_Sortie input) : SV_Target
     return textureEntree.Sample(SampleState, input.Tex);
 }
 
+static const int EDGE_STEP_COUNT = 10;
+static const float EDGE_STEPS[10] = { 1.0, 1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 4.0 };
+static const float EDGE_GUESS = 8.0;
+
 // Étape 2 : Flou
 float4 BlurPS(VS_Sortie input) : SV_Target
-{
-    int EDGE_STEP_COUNT = 10;
-    float EDGE_STEPS[10] = { 1.0, 1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 4.0 };
-    float EDGE_GUESS = 8.0; 
-    
+{    
     int dimX, dimY;
     textureEntree.GetDimensions(dimX, dimY);
     
@@ -127,7 +127,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
     for (int i = 0; i < EDGE_STEP_COUNT && !pAtEnd; i++)
     {
         puv += edgeStep * EDGE_STEPS[i];
-        float pEdgeLuma = ComputeLuminance(textureEntree.Sample(SampleState, puv).rgb);
+        float pEdgeLuma = ComputeLuminance(textureEntree.SampleLevel(SampleState, puv, 0).rgb);
         pLumaDelta = pEdgeLuma - edgeLuma;
         pAtEnd = abs(pLumaDelta) >= gradientThreshold;
     }
@@ -143,7 +143,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
     for (int j = 0; j < EDGE_STEP_COUNT && !nAtEnd; j++)
     {
         nuv -= edgeStep * EDGE_STEPS[j];
-        float nEdgeLuma = ComputeLuminance(textureEntree.Sample(SampleState, nuv).rgb);
+        float nEdgeLuma = ComputeLuminance(textureEntree.SampleLevel(SampleState, nuv, 0).rgb);
         nLumaDelta = nEdgeLuma - edgeLuma;
         nAtEnd = abs(nLumaDelta) >= gradientThreshold;
     }
