@@ -1,12 +1,19 @@
 ﻿#include "stdafx.h"
 #include "MeshObject/StormMesh.h"
 
-#include "stdafx.h" 
-#include "MeshObject/Sommet.h" 
-#include "Core/MoteurWindows.h" 
+#include "Camera/CameraManager.h"
+#include "Effet/ShaderManager.h"
 #include "Light/LightManager.h"
-#include "Ressource/resource.h" 
-#include "Utils/util.h" 
+#include "MeshObject/Sommet.h"
+#include "Render/Texture/Texture.h"
+#include "Ressource/resource.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+#include <vector>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -42,7 +49,7 @@ namespace PM3D
 		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
 		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
 
-		std::unique_ptr<Sommet[]> sommets(new Sommet[8]{
+		std::vector<Sommet> sommets{
 			// Le dessous du bloc 
 			Sommet(point[3], n3, XMFLOAT2(1.0f, 1.0f)),
 			Sommet(point[2], n3, XMFLOAT2(0.0f, 1.0f)),
@@ -53,7 +60,7 @@ namespace PM3D
 			Sommet(point[4], n2, XMFLOAT2(1.0f, 0.0f)),
 			Sommet(point[7], n2, XMFLOAT2(0.0f, 0.0f)),
 			Sommet(point[1], n2, XMFLOAT2(0.0f, 1.0f))
-			});
+			};
 
 		uint16_t index_bloc[12] =
 		{
@@ -75,8 +82,8 @@ namespace PM3D
 
 		D3D11_SUBRESOURCE_DATA InitData;
 		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = sommets.get();
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),0);
+		InitData.pSysMem = sommets.data();
+		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		// Création de l’index buffer et copie des indices 
 		ZeroMemory(&bd, sizeof(bd));
@@ -86,7 +93,7 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = index_bloc;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer),0);
+		pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		InitEffet();
 
@@ -94,14 +101,9 @@ namespace PM3D
 		InitBoundingBox(8);
 	}
 
-	void StormMesh::Anime(float tempsEcoule) noexcept
-	{
-
-	}
-
 	void StormMesh::Draw()
 	{
-		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		if (pTextureD3D == nullptr || !CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // pas de texture (SetTexture non appelé) ou hors du frustrum : rien à dessiner
 		{
 			return;
 		}
@@ -115,13 +117,13 @@ namespace PM3D
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Sommet);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R16_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
@@ -143,11 +145,11 @@ namespace PM3D
 		sp.puissance				= 1.0f;
 		sp.bTex						= (!pTextureD3D) ? 0.0f : 1.0f;
 
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
 
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
@@ -157,7 +159,7 @@ namespace PM3D
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
@@ -176,10 +178,10 @@ namespace PM3D
 		bd.ByteWidth = sizeof(ShadersParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, NULL, &pConstantBuffer);
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
 		// Pour l’effet 
-		pEffet = ShaderManager::GetInstance().GetShader("Storm")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("Storm").GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -191,12 +193,10 @@ namespace PM3D
 			&effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Sommet::layout,
 			Sommet::numElements,
 			vsCodePtr,
 			vsCodeLen,
-			&pVertexLayout),
 			DXE_CREATIONLAYOUT);
 
 		CreateSamplerState();

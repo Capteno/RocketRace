@@ -1,7 +1,5 @@
 ﻿#pragma once
 
-
-
 namespace PM3D
 {
 
@@ -9,7 +7,6 @@ namespace PM3D
 	{
 		ADAPTATEUR_COURANT
 	};
-
 
 	class InfoDispositif
 	{
@@ -19,7 +16,6 @@ namespace PM3D
 
 		InfoDispositif(DXGI_MODE_DESC modeDesc);
 
-
 		bool EstValide() const noexcept { return valide; }
 		int GetLargeur() const noexcept { return largeur; }
 		int GetHauteur() const noexcept { return hauteur; }
@@ -28,14 +24,13 @@ namespace PM3D
 		void GetDesc(DXGI_MODE_DESC& modeDesc) noexcept { modeDesc = mode; }
 
 	private:
-		bool valide;
-		int largeur;
-		int hauteur;
-		int memoire;
-		wchar_t nomcarte[100];
+		bool valide = false;
+		int largeur = 0;
+		int hauteur = 0;
+		int memoire = 0;
+		wchar_t nomcarte[100]{};
 
-		DXGI_MODE_DESC mode;
-
+		DXGI_MODE_DESC mode{};
 
 	};
 }

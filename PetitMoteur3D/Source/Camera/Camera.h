@@ -1,51 +1,51 @@
 #pragma once
 
-#include "Utils/Constantes.h"
 #include "Camera/CameraType.h"
 
 #include <DirectXMath.h>
 
-using namespace DirectX;
+namespace PM3D
+{
+	class Camera {
+	protected:
+		DirectX::XMVECTOR position = DirectX::XMVECTOR();
+		DirectX::XMVECTOR direction = DirectX::XMVECTOR();
+		DirectX::XMVECTOR up = DirectX::XMVECTOR();
 
-class Camera {
-protected:
-	XMVECTOR position = XMVECTOR();
-	XMVECTOR direction = XMVECTOR();
-	XMVECTOR up = XMVECTOR();
+		DirectX::XMMATRIX pMatView = DirectX::XMMATRIX();
+		DirectX::XMMATRIX pMatProj = DirectX::XMMATRIX();
+		DirectX::XMMATRIX pMatViewProj = DirectX::XMMATRIX();
 
-	XMMATRIX pMatView = XMMATRIX();
-	XMMATRIX pMatProj = XMMATRIX();
-	XMMATRIX pMatViewProj = XMMATRIX();
+		ECameraType camType = ECameraType::THIRD_PERSON;
 
-	ECameraType camType = ECameraType::THIRD_PERSON;
+		float champDeVision = DirectX::XM_PI / 4; 
+		float ratioDAspect = 1920 / 1080;
 
-	float champDeVision = XM_PI / 4; 
-	float ratioDAspect = 1920 / 1080;
+	public :
+		Camera() = default;
 
-public :
-	Camera() = default;
+		void Init(	const DirectX::XMVECTOR& position_in,
+					const DirectX::XMVECTOR& direction_in,
+					const DirectX::XMVECTOR& up_in, 
+					float largeur, float hauteur, 
+					ECameraType camType);
 
-	void Init(	const XMVECTOR& position_in,
-				const XMVECTOR& direction_in,
-				const XMVECTOR& up_in, 
-				float largeur, float hauteur, 
-				ECameraType camType);
+		void SetPosition(const DirectX::XMVECTOR& position_in) noexcept	{ position = position_in; };
+		void SetDirection(const DirectX::XMVECTOR& direction_in) noexcept { direction = direction_in; }
+		void SetUp(const DirectX::XMVECTOR& up_in) noexcept { up = up_in; }
+		void Rotate(float deltaTime, float yaw, float pitch) noexcept;
 
-	void SetPosition(const XMVECTOR& position_in) noexcept	{ position = position_in; };
-	void SetDirection(const XMVECTOR& direction_in) noexcept { direction = direction_in; }
-	void SetUp(const XMVECTOR& up_in) noexcept { up = up_in; }
-	void Rotate(float deltaTime, float yaw, float pitch) noexcept;
+		DirectX::XMVECTOR& GetPosition() noexcept  { return position; }
+		DirectX::XMVECTOR& GetDirection() noexcept { return direction; }
+		DirectX::XMVECTOR& GetUp() noexcept { return up; }
 
-	XMVECTOR& GetPosition() noexcept  { return position; }
-	XMVECTOR& GetDirection() noexcept { return direction; }
-	XMVECTOR& GetUp() noexcept { return up; }
+		DirectX::XMMATRIX& GetMatView() noexcept { return pMatView; }
+		DirectX::XMMATRIX& GetMatProj() noexcept { return pMatProj; }
+		DirectX::XMMATRIX& GetMatViewProj() noexcept { return pMatViewProj; }
 
-	XMMATRIX& GetMatView() noexcept { return pMatView; }
-	XMMATRIX& GetMatProj() noexcept { return pMatProj; }
-	XMMATRIX& GetMatViewProj() noexcept { return pMatViewProj; }
+		ECameraType GetType() noexcept { return camType; }
 
-	ECameraType GetType() noexcept { return camType; }
-
-	virtual void Update(bool instant = false);
-	void UpdateSize(float width, float height);
-};
+		virtual void Update(bool instant = false);
+		void UpdateSize(float width, float height);
+	};
+} // namespace PM3D

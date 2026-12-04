@@ -1,13 +1,19 @@
 ﻿#include "stdafx.h"
-#include <string>
-#include "MeshObject/ObjetMesh.h"
-#include "Core/MoteurWindows.h"
-#include "Utils/util.h"
-#include "Ressource/resource.h"
-#include "Utils/Constantes.h"
-#include "MeshObject/Sommet.h"
-#include "Light/LightManager.h"
 #include "MeshObject/MiniMapMesh.h"
+
+#include "Effet/ShaderManager.h"
+#include "MeshObject/ObjetMesh.h"
+#include "MeshObject/Sommet.h"
+#include "Ressource/Chargeur.h"
+#include "Ressource/resource.h"
+#include "UI/UIManager.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+#include <string>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -21,10 +27,10 @@ namespace PM3D
 		bd.ByteWidth = sizeof(ShadersParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
 		// ================== MINIPHONG ==================
-		pEffet = ShaderManager::GetInstance().GetShader("MiniMap")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("MiniMap").GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -35,9 +41,7 @@ namespace PM3D
 		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
-
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
 
 		CreateSamplerState();
 	}
@@ -50,14 +54,14 @@ namespace PM3D
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
 		XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
@@ -68,7 +72,7 @@ namespace PM3D
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		/*pDispositif->ActiverMelangeAlpha();
 		pDispositif->DesactiverDepthBuffer();*/
@@ -101,8 +105,8 @@ namespace PM3D
 
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-				pCB->SetConstantBuffer(pConstantBuffer);
-				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+				pCB->SetConstantBuffer(pConstantBuffer.Get());
+				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 				// IMPORTANT pour ajuster les param.
 				pPasse->Apply(0, pImmediateContext);

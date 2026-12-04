@@ -1,94 +1,89 @@
-#pragma once
+ï»¿#pragma once
 
-#include <vector>
-#include "GameObject/DynamicMeshObject.h"
-#include "GameObject/PhysXDynamicObject.h"
-#include "GameObject/PhysXStaticObject.h"
-#include "GameObject/Vehicle/Vehicle.h"
-#include "Ressource/ChargeurOBJ.h" 
-#include "PhysX/HandleContact.h" 
-#include "GameObject/TypeObject.h" 
+#include "GameObject/TypeObject.h"
+#include "PhysX/HandleContact.h"
+#include "Ressource/ChargeurOBJ.h"
 
-#include "PxPhysicsAPI.h"
+#include <PxPhysicsAPI.h>
+#include <snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h>
+#include <snippetvehicle2common/serialization/BaseSerialization.h>
+#include <snippetvehicle2common/serialization/EngineDrivetrainSerialization.h>
 
-#include "snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
-#include "snippetvehicle2common/serialization/BaseSerialization.h"
-#include "snippetvehicle2common/serialization/EngineDrivetrainSerialization.h"
+#include <memory>
+#include <string>
 
-using namespace physx;
-using namespace physx::vehicle2;
-using namespace snippetvehicle2;
+namespace PM3D
+{
+    class PhysXManager {
+    private:
+        PhysXManager() = default;
+        ~PhysXManager();
 
+        PhysXManager(const PhysXManager&) = delete;
+        PhysXManager& operator=(const PhysXManager&) = delete;
 
-class PhysXManager {
-private:
-    PhysXManager() = default;
-    ~PhysXManager();
+        // Si l'on enlÃ¨ve inline static il y aura un bug lors du clean up
+        inline static physx::PxDefaultAllocator		pxAllocator;
+        inline static physx::PxDefaultErrorCallback	pxErrorCallback;
+        inline static physx::PxFoundation*             pxFoundation = NULL;
+        inline static physx::PxPhysics*                pxPhysics = NULL;
+        inline static physx::PxDefaultCpuDispatcher*   pxDispatcher = NULL;
+        inline static physx::PxScene*                  pxScene = NULL;
+        inline static physx::PxMaterial*               pxMaterial = NULL;
+        inline static physx::PxPvd*                    pxPvd = NULL;
 
-    PhysXManager(const PhysXManager&) = delete;
-    PhysXManager& operator=(const PhysXManager&) = delete;
+        std::unique_ptr<HandleContact> myCallback = std::make_unique<HandleContact>();
 
-    // Si l'on enlève inline static il y aura un bug lors du clean up
-    inline static PxDefaultAllocator		pxAllocator;
-    inline static PxDefaultErrorCallback	pxErrorCallback;
-    inline static PxFoundation*             pxFoundation = NULL;
-    inline static PxPhysics*                pxPhysics = NULL;
-    inline static PxDefaultCpuDispatcher*   pxDispatcher = NULL;
-    inline static PxScene*                  pxScene = NULL;
-    inline static PxMaterial*               pxMaterial = NULL;
-    inline static PxPvd*                    pxPvd = NULL;
+    	bool PhysXDisabled = false;
 
-    HandleContact* myCallback = new HandleContact();
+    public:
+        static PhysXManager& GetInstance() {
+            static PhysXManager instance;
+            return instance;
+        }
 
-	bool PhysXDisabled = false;
+    	void SetPhysXDiabled(bool disabled) noexcept { PhysXDisabled = disabled; }
+    	bool GetPhysXDisabled() const noexcept { return PhysXDisabled; }
 
-public:
-    static PhysXManager& GetInstance() {
-        static PhysXManager instance;
-        return instance;
-    }
+        // MÃ©thodes de gestion de la physique
+        void InitPhysics(bool interactive);
+        void StepPhysics(bool interactive);
+        void CleanupPhysics(bool interactive);
 
-	void SetPhysXDiabled(bool disabled) noexcept { PhysXDisabled = disabled; }
-	bool GetPhysXDisabled() const noexcept { return PhysXDisabled; }
+        // Getters objets PhysX
+        physx::PxDefaultAllocator      GetDefaultAllocator() noexcept      { return pxAllocator; }
+        physx::PxDefaultErrorCallback  GeDefaultErrorCallback() noexcept   { return pxErrorCallback; }
+        physx::PxFoundation*           GetFoundation() noexcept            { return pxFoundation; }
+        physx::PxPhysics*              GetPhysics() noexcept               { return pxPhysics; }
+        physx::PxDefaultCpuDispatcher* GetDefaultCpuDispatcher() noexcept  { return pxDispatcher; }
+        physx::PxScene*                GetScene() noexcept                 { return pxScene; }
+        physx::PxMaterial*             GetMaterial() noexcept              { return pxMaterial; }
+        physx::PxPvd*                  GetPvd() noexcept                   { return pxPvd; }
 
-    // Méthodes de gestion de la physique
-    void InitPhysics(bool interactive);
-    void StepPhysics(bool interactive);
-    void CleanupPhysics(bool interactive);
+    	HandleContact* GetHandleContact() noexcept { return myCallback.get(); }
 
-    // Getters objets PhysX
-    PxDefaultAllocator      GetDefaultAllocator() noexcept      { return pxAllocator; }
-    PxDefaultErrorCallback  GeDefaultErrorCallback() noexcept   { return pxErrorCallback; }
-    PxFoundation*           GetFoundation() noexcept            { return pxFoundation; }
-    PxPhysics*              GetPhysics() noexcept               { return pxPhysics; }
-    PxDefaultCpuDispatcher* GetDefaultCpuDispatcher() noexcept  { return pxDispatcher; }
-    PxScene*                GetScene() noexcept                 { return pxScene; }
-    PxMaterial*             GetMaterial() noexcept              { return pxMaterial; }
-    PxPvd*                  GetPvd() noexcept                   { return pxPvd; }
+        // ==================================================================================================================================================== //
+        // ======================================================================== UTILS ===================================================================== //
+        // ==================================================================================================================================================== //
 
-	HandleContact* GetHandleContact() noexcept { return myCallback; }
+        bool isActorInAreaVehicule(physx::PxRigidActor* actor) const;
+        physx::PxQuat GetQuaternionWithPos(physx::PxVec3 centerToPosOBJ);
+        physx::PxVec3 GetVecCenterPosOBJWithBlenderQuat(physx::PxQuat quatBlender);
 
-    // ==================================================================================================================================================== //
-    // ======================================================================== UTILS ===================================================================== //
-    // ==================================================================================================================================================== //
+        physx::PxRigidDynamic* CreateBoxRigidDynamic(physx::PxTransform transform, physx::PxVec3 size, float density, STypeObject::Enum typeObject);
+        physx::PxRigidStatic*  CreateBoxRigidStatic(physx::PxTransform transform, physx::PxVec3 size, bool isTrigger, STypeObject::Enum typeObject);
 
-    bool isActorInAreaVehicule(PxRigidActor* actor) const;
-    PxQuat GetQuaternionWithPos(PxVec3 centerToPosOBJ);
-    PxVec3 GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender);
+        physx::PxRigidDynamic* CreateSphereRigidDynamic(physx::PxTransform transform, float radius, STypeObject::Enum typeObject);
+        physx::PxRigidStatic*  CreateSphereRigidStatic(physx::PxTransform transform, float radius, STypeObject::Enum typeObject);
 
-    PxRigidDynamic* CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, STypeObject::Enum typeObject);
+        physx::PxRigidDynamic* CreateDynamicWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
+        physx::PxRigidStatic*  CreateStaticWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, float diffScale, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
 
-    PxRigidDynamic* CreateSphereRigidDynamic(PxTransform transform, float radius, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateSphereRigidStatic(PxTransform transform, float radius, STypeObject::Enum typeObject);
-    
-    PxRigidDynamic* CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
-    PxRigidStatic*  CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, float diffScale, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
+        physx::PxTriangleMesh* CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath);
+        physx::PxTriangleMesh* LoadCookedMesh(std::string& savePath);
 
-    PxTriangleMesh* CookMeshToShape(ChargeurOBJ chargeur, const std::string& savePath);
-    PxTriangleMesh* LoadCookedMesh(std::string& savePath);
-
-    PxRigidStatic* CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
-    PxConvexMesh*  CookHullToShape(ChargeurOBJ chargeur, const std::string& savePath);
-    PxConvexMesh*  LoadCookedHull(std::string& savePath);
-};
+        physx::PxRigidStatic* CreateStaticHullWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
+        physx::PxConvexMesh*  CookHullToShape(ChargeurOBJ chargeur, const std::string& savePath);
+        physx::PxConvexMesh*  LoadCookedHull(std::string& savePath);
+    };
+} // namespace PM3D

@@ -1,22 +1,21 @@
 #pragma once
 
-#include "GameObject/GameObject.h"
+#include "MeshObject/Objet3D.h"
 
+#include <memory>
 
-
-class DirectXMeshObject
+namespace PM3D
 {
-protected:
-	std::unique_ptr<Objet3D> mesh;
+	class DirectXMeshObject
+	{
+	protected:
+		std::unique_ptr<Objet3D> mesh;
 
+	public:
+		DirectXMeshObject() noexcept { mesh = nullptr; }
+		DirectXMeshObject(std::unique_ptr<Objet3D> _mesh) noexcept;
 
-public:
-	DirectXMeshObject() noexcept { mesh = nullptr; }
-	DirectXMeshObject(std::unique_ptr<Objet3D> _mesh) noexcept;
-
-	Objet3D* GetMesh() noexcept { return mesh.get(); }
-	void SetMesh(std::unique_ptr<Objet3D> _mesh) noexcept { mesh = std::move(_mesh); }
-
-	
-	virtual void Anime(float tempsEcoule) noexcept {};
-};
+		Objet3D* GetMesh() noexcept { return mesh.get(); }
+		void SetMesh(std::unique_ptr<Objet3D> _mesh) noexcept { mesh = std::move(_mesh); }
+	};
+} // namespace PM3D

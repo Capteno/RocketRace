@@ -1,55 +1,63 @@
 #include "stdafx.h"
 #include "Light/Light.h"
 
-LightParams Light::GetLightParams(XMMATRIX matWorld) noexcept {
-	lightParams.matWorldViewProj = XMMatrixTranspose(matWorld * matViewProj);
-	return lightParams;
-}
+#include "Light/LightParams.h"
 
-void Light::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {
-	planes = std::vector<XMFLOAT4>();
+#include <vector>
 
-	// Left Frustum Plane
-	// Add first column of the matrix to the fourth column
-	planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._11,
-		viewProjMatrix._24 + viewProjMatrix._21,
-		viewProjMatrix._34 + viewProjMatrix._31,
-		viewProjMatrix._44 + viewProjMatrix._41));
+using namespace DirectX;
 
-	// Right Frustum Plane
-	// Subtract first column of matrix from the fourth column
-	planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._11,
-		viewProjMatrix._24 - viewProjMatrix._21,
-		viewProjMatrix._34 - viewProjMatrix._31,
-		viewProjMatrix._44 - viewProjMatrix._41));
+namespace PM3D
+{
+	LightParams Light::GetLightParams(XMMATRIX matWorld) noexcept {
+		lightParams.matWorldViewProj = XMMatrixTranspose(matWorld * matViewProj);
+		return lightParams;
+	}
 
-	// Top Frustum Plane
-	// Subtract second column of matrix from the fourth column
-	planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._12,
-		viewProjMatrix._24 - viewProjMatrix._22,
-		viewProjMatrix._34 - viewProjMatrix._32,
-		viewProjMatrix._44 - viewProjMatrix._42));
+	void Light::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {
+		planes = std::vector<XMFLOAT4>();
 
+		// Left Frustum Plane
+		// Add first column of the matrix to the fourth column
+		planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._11,
+			viewProjMatrix._24 + viewProjMatrix._21,
+			viewProjMatrix._34 + viewProjMatrix._31,
+			viewProjMatrix._44 + viewProjMatrix._41));
 
-	// Bottom Frustum Plane
-	// Add second column of the matrix to the fourth column
-	planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._12,
-		viewProjMatrix._24 + viewProjMatrix._22,
-		viewProjMatrix._34 + viewProjMatrix._32,
-		viewProjMatrix._44 + viewProjMatrix._42));
+		// Right Frustum Plane
+		// Subtract first column of matrix from the fourth column
+		planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._11,
+			viewProjMatrix._24 - viewProjMatrix._21,
+			viewProjMatrix._34 - viewProjMatrix._31,
+			viewProjMatrix._44 - viewProjMatrix._41));
 
-	// Near Frustum Plane
-	// We could add the third column to the fourth column to get the near plane,
-	// but we don't have to do this because the third column IS the near plane
-	planes.push_back(XMFLOAT4(viewProjMatrix._13,
-		viewProjMatrix._23,
-		viewProjMatrix._33,
-		viewProjMatrix._43));
+		// Top Frustum Plane
+		// Subtract second column of matrix from the fourth column
+		planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._12,
+			viewProjMatrix._24 - viewProjMatrix._22,
+			viewProjMatrix._34 - viewProjMatrix._32,
+			viewProjMatrix._44 - viewProjMatrix._42));
 
-	// Far Frustum Plane
-	// Subtract third column of matrix from the fourth column
-	planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._13,
-		viewProjMatrix._24 - viewProjMatrix._23,
-		viewProjMatrix._34 - viewProjMatrix._33,
-		viewProjMatrix._44 - viewProjMatrix._43));
-}
+		// Bottom Frustum Plane
+		// Add second column of the matrix to the fourth column
+		planes.push_back(XMFLOAT4(viewProjMatrix._14 + viewProjMatrix._12,
+			viewProjMatrix._24 + viewProjMatrix._22,
+			viewProjMatrix._34 + viewProjMatrix._32,
+			viewProjMatrix._44 + viewProjMatrix._42));
+
+		// Near Frustum Plane
+		// We could add the third column to the fourth column to get the near plane,
+		// but we don't have to do this because the third column IS the near plane
+		planes.push_back(XMFLOAT4(viewProjMatrix._13,
+			viewProjMatrix._23,
+			viewProjMatrix._33,
+			viewProjMatrix._43));
+
+		// Far Frustum Plane
+		// Subtract third column of matrix from the fourth column
+		planes.push_back(XMFLOAT4(viewProjMatrix._14 - viewProjMatrix._13,
+			viewProjMatrix._24 - viewProjMatrix._23,
+			viewProjMatrix._34 - viewProjMatrix._33,
+			viewProjMatrix._44 - viewProjMatrix._43));
+	}
+} // namespace PM3D

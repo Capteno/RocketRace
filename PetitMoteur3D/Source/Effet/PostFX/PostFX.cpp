@@ -1,7 +1,10 @@
 #include "stdafx.h"
-#include "Core/MoteurWindows.h" 
-
 #include "Effet/PostFX/PostFX.h"
+
+#include "MeshObject/Sommet.h"
+#include "Utils/DXCreate.h"
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -29,7 +32,7 @@ namespace PM3D
 		D3D11_SUBRESOURCE_DATA InitData;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = sommets;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer), 0);
+		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		// Création de l’index buffer et copie des indices 
 		ZeroMemory(&bd, sizeof(bd));
@@ -39,6 +42,6 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = index_bloc;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer), 0);
+		pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 	}
 }

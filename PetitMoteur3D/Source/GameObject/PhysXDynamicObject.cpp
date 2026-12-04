@@ -1,17 +1,25 @@
 #include "stdafx.h"
 #include "GameObject/PhysXDynamicObject.h"
+
 #include "PhysX/PhysXManager.h"
 
-PhysXDynamicObject::PhysXDynamicObject() noexcept{ 
-	rigidDynamic = nullptr; 
-}
+#include <PxPhysicsAPI.h>
 
-PhysXDynamicObject::~PhysXDynamicObject() {
-	if (rigidDynamic) {
-		rigidDynamic = nullptr;
+using namespace physx;
+
+namespace PM3D
+{
+	PhysXDynamicObject::PhysXDynamicObject() noexcept{ 
+		rigidDynamic = nullptr; 
 	}
-}
 
-PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic) noexcept {
-	rigidDynamic = _rigidDynamic;
-}
+	PhysXDynamicObject::~PhysXDynamicObject() {
+		if (rigidDynamic) {
+			rigidDynamic = nullptr;
+		}
+	}
+
+	PhysXDynamicObject::PhysXDynamicObject(PxRigidBody* _rigidDynamic) noexcept {
+		rigidDynamic = _rigidDynamic;
+	}
+} // namespace PM3D

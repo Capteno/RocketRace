@@ -2,17 +2,24 @@
 
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/PhysXDynamicObject.h"
+#include "MeshObject/Objet3D.h"
 
-class DynamicMeshObject : public DirectXMeshObject, public PhysXDynamicObject
+#include <PxPhysicsAPI.h>
+
+#include <memory>
+
+namespace PM3D
 {
-public:
-	DynamicMeshObject() noexcept;
-	DynamicMeshObject(const DynamicMeshObject&) = default;
-	DynamicMeshObject& operator=(const DynamicMeshObject&) = default;
-	DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, PxRigidDynamic* _rigidDynamic);
+	class DynamicMeshObject : public DirectXMeshObject, public PhysXDynamicObject
+	{
+	public:
+		DynamicMeshObject() noexcept;
+		DynamicMeshObject(const DynamicMeshObject&) = default;
+		DynamicMeshObject& operator=(const DynamicMeshObject&) = default;
+		DynamicMeshObject(std::unique_ptr<Objet3D> _mesh, physx::PxRigidDynamic* _rigidDynamic);
 
-	void Update();
+		void Update();
 
-	void SimulateGravity();
-};
-
+		void SimulateGravity();
+	};
+} // namespace PM3D

@@ -3,7 +3,6 @@
 #include <string>
 #include <vector>
 
-using namespace DirectX;
 namespace PM3D
 {
 	class ParametresChargement {
@@ -43,14 +42,14 @@ namespace PM3D
 		virtual void GetMaterial(int _i,
 			std::string& _NomFichierTexture,
 			std::string& _NomMateriau,
-			XMFLOAT4& _Ambient,
-			XMFLOAT4& _Diffuse,
-			XMFLOAT4& _Specular,
+			DirectX::XMFLOAT4& _Ambient,
+			DirectX::XMFLOAT4& _Diffuse,
+			DirectX::XMFLOAT4& _Specular,
 			float& _Puissance) const = 0;
 		virtual const std::string& GetMaterialName(int i) const = 0;
 		virtual void CopieSubsetIndex(std::vector<int>& dest) const = 0;
-		virtual const XMFLOAT3& GetPosition(size_t NoSommet) const = 0;
-		virtual const XMFLOAT2& GetCoordTex(size_t NoSommet) const = 0;
-		virtual const XMFLOAT3& GetNormale(size_t NoSommet) const = 0;
+		virtual const DirectX::XMFLOAT3& GetPosition(size_t NoSommet) const = 0;
+		virtual const DirectX::XMFLOAT2& GetCoordTex(size_t NoSommet) const = 0;
+		virtual const DirectX::XMFLOAT3& GetNormale(size_t NoSommet) const = 0;
 	};
 } // namespace PM3D 

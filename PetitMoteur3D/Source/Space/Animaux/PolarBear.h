@@ -1,28 +1,32 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/DynamicMeshObject.h"
 
-class PolarBear : public DynamicMeshObject
+#include <PxPhysicsAPI.h>
+
+namespace PM3D
 {
-private:
-	//bool isGoingToMax = true;
+	class PolarBear : public DynamicMeshObject
+	{
+	private:
+		//bool isGoingToMax = true;
 
-	float posMax = 0.0f;
-	float posMin = 0.0f;
-	//PxVec3 directionDeplacement = { 1.0f, 0.0f, 0.0f };	// X pour le moment -> Al�atoire plus tard ?
+		float posMax = 0.0f;
+		float posMin = 0.0f;
+		//PxVec3 directionDeplacement = { 1.0f, 0.0f, 0.0f };	// X pour le moment -> Aléatoire plus tard ?
 
-	//const float vitesse = 0.01f;
-	static constexpr float distanceDeplacement = 0.0f;
+		//const float vitesse = 0.01f;
+		static constexpr float distanceDeplacement = 0.0f;
 
+		bool isHit = false;
 
-	bool isHit = false;
+	public:
+		PolarBear() = default;
+		PolarBear(physx::PxTransform tranform, bool isInBiomeA);
+		~PolarBear() = default;
 
-public:
-	PolarBear() = default;
-	PolarBear(PxTransform tranform, bool isInBiomeA);
-	~PolarBear() = default;
+		void SetIsHit(bool _bool) noexcept { isHit = _bool; }
 
-	void SetIsHit(bool _bool) noexcept { isHit = _bool; }
-
-	virtual void Update() override;
-};
+		virtual void Update() override;
+	};
+} // namespace PM3D

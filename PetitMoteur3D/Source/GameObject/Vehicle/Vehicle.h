@@ -1,106 +1,110 @@
 #pragma once
 
 #include "GameObject/DynamicMeshObject.h"
+#include "MeshObject/Objet3D.h"
 
-#include "snippetvehicle2common/physxintegration/PhysXIntegration.h"
-#include "snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h"
+#include <PxPhysicsAPI.h>
+#include <snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h>
+#include <snippetvehicle2common/physxintegration/PhysXIntegration.h>
 
-using namespace physx;
-using namespace physx::vehicle2;
-using namespace snippetvehicle2;
+#include <cmath>
+#include <memory>
 
-class Vehicle : public DynamicMeshObject
+namespace PM3D
 {
-public:
-	Vehicle();
-	Vehicle(std::unique_ptr<Objet3D> _mesh);
-	~Vehicle();
+	class Vehicle : public DynamicMeshObject
+	{
+	public:
+		Vehicle();
+		Vehicle(std::unique_ptr<Objet3D> _mesh);
+		~Vehicle();
 
-	
-	bool initVehicle();
-	void stepPhysics(float timestep);
-	void Update();
-	void cleanupVehicle();
 
-	void initMaterialFrictionTable() noexcept;
-	void UpdateMaterialFrictionTable(bool isOnIce);
-	
+		bool initVehicle();
+		void stepPhysics(float timestep);
+		void Update();
+		void cleanupVehicle();
 
-	EngineDriveVehicle* GetVehiclePX() noexcept { return &gVehicle; }
-	PxVec3 GetPosition() { return rigidDynamic->getGlobalPose().p; }
-	PxQuat GetRotation() { return rigidDynamic->getGlobalPose().q; }
-	float GetAngle() { return atan2(rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z); }
-	PxReal GetDefaultMaterialFriction() const noexcept { return gPhysXDefaultMaterialFriction; }
+		void initMaterialFrictionTable() noexcept;
+		void UpdateMaterialFrictionTable(bool isOnIce);
 
-	void SetPressKeyAccel(bool value) noexcept { pressKeyAccel = value; }
-	void SetPressKeyBrake(bool value) noexcept { pressKeyBrake = value; }
-	void SetPressKeyLeft(bool value) noexcept { pressKeyLeft = value; }
-	void SetPressKeyRight(bool value) noexcept { pressKeyRight = value; }
 
-	float GetCurrentSpeed() const noexcept { return speed; }
+		snippetvehicle2::EngineDriveVehicle* GetVehiclePX() noexcept { return &gVehicle; }
+		physx::PxVec3 GetPosition() { return rigidDynamic->getGlobalPose().p; }
+		physx::PxQuat GetRotation() { return rigidDynamic->getGlobalPose().q; }
+		float GetAngle() { return atan2(rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z); }
+		physx::PxReal GetDefaultMaterialFriction() const noexcept { return gPhysXDefaultMaterialFriction; }
 
-	bool IsTakingBoost() const noexcept { return isTakingBoost; }
-	void SetIsTakingBoost(const bool _bool) noexcept { isTakingBoost = _bool; }
+		void SetPressKeyAccel(bool value) noexcept { pressKeyAccel = value; }
+		void SetPressKeyBrake(bool value) noexcept { pressKeyBrake = value; }
+		void SetPressKeyLeft(bool value) noexcept { pressKeyLeft = value; }
+		void SetPressKeyRight(bool value) noexcept { pressKeyRight = value; }
 
-	bool IsTakingSuperBoost() const noexcept { return isTakingSuperBoost; }
-	void SetIsTakingSuperBoost(const bool _bool) noexcept { isTakingSuperBoost = _bool; }
+		float GetCurrentSpeed() const noexcept { return speed; }
 
-	bool IsTakingSuperSuperBoost() const noexcept { return isTakingSuperSuperBoost; }
-	void SetIsTakingSuperSuperBoost(const bool _bool) noexcept { isTakingSuperSuperBoost = _bool; }
+		bool IsTakingBoost() const noexcept { return isTakingBoost; }
+		void SetIsTakingBoost(const bool _bool) noexcept { isTakingBoost = _bool; }
 
-	bool IsInTunnel() const noexcept { return isInTunnel; }
-	void SetIsInTunnel(const bool _bool) noexcept { isInTunnel = _bool; }
+		bool IsTakingSuperBoost() const noexcept { return isTakingSuperBoost; }
+		void SetIsTakingSuperBoost(const bool _bool) noexcept { isTakingSuperBoost = _bool; }
 
-	int GetLevel() const noexcept { return level; }
-	void LevelUp() noexcept { level++; }
-	void RestartLevel() noexcept { level = 1; }
+		bool IsTakingSuperSuperBoost() const noexcept { return isTakingSuperSuperBoost; }
+		void SetIsTakingSuperSuperBoost(const bool _bool) noexcept { isTakingSuperSuperBoost = _bool; }
 
-private:
+		bool IsInTunnel() const noexcept { return isInTunnel; }
+		void SetIsInTunnel(const bool _bool) noexcept { isInTunnel = _bool; }
 
-	// PhysX objects
-	PxPhysics* gPhysics;
-	PxScene* gScene;
-	PxMaterial* gMaterial;
-	PxFoundation* gFoundation;
+		int GetLevel() const noexcept { return level; }
+		void LevelUp() noexcept { level++; }
+		void RestartLevel() noexcept { level = 1; }
 
-	//The vehicle with engine drivetrain
-	EngineDriveVehicle gVehicle;
+	private:
 
-	//Vehicle simulation needs a simulation context
-	//to store global parameters of the simulation such as 
-	//gravitational acceleration.
-	PxVehiclePhysXSimulationContext gVehicleSimulationContext;
+		// PhysX objects
+		physx::PxPhysics* gPhysics;
+		physx::PxScene* gScene;
+		physx::PxMaterial* gMaterial;
+		physx::PxFoundation* gFoundation;
 
-	//The path to the vehicle json files to be loaded.
-	const char* gVehicleDataPath = ".\\Modeles\\Global\\vehicledata";
+		//The vehicle with engine drivetrain
+		snippetvehicle2::EngineDriveVehicle gVehicle;
 
-	//The mapping between PxMaterial and friction.
-	PxVehiclePhysXMaterialFriction gPhysXMaterialFrictions[16];
-	PxU32 gNbPhysXMaterialFrictions = 0;
-	PxReal gPhysXDefaultMaterialFriction = 1.0f;
+		//Vehicle simulation needs a simulation context
+		//to store global parameters of the simulation such as 
+		//gravitational acceleration.
+		physx::vehicle2::PxVehiclePhysXSimulationContext gVehicleSimulationContext;
 
-	//Give the vehicle a name so it can be identified in PVD.
-	const char* gVehicleName = "engineDrive";
+		//The path to the vehicle json files to be loaded.
+		const char* gVehicleDataPath = ".\\Modeles\\Global\\vehicledata";
 
-	PxVec3 linearVelocity	= PxVec3(0.0f, 0.0f, 0.0f);
-	PxVec3 angularVelocity	= PxVec3(0.0f, 0.0f, 0.0f);
-	PxVec3 forwardVector	= PxVec3(0.0f, 0.0f, 1.0f);
-	float speed				= 0.0f;
-	float forwardSpeed		= 0.0f;
+		//The mapping between PxMaterial and friction.
+		physx::vehicle2::PxVehiclePhysXMaterialFriction gPhysXMaterialFrictions[16]{};
+		physx::PxU32 gNbPhysXMaterialFrictions = 0;
+		physx::PxReal gPhysXDefaultMaterialFriction = 1.0f;
 
-	bool pressKeyAccel	= false;
-	bool pressKeyBrake	= false;
-	bool pressKeyLeft	= false;
-	bool pressKeyRight	= false;
+		//Give the vehicle a name so it can be identified in PVD.
+		const char* gVehicleName = "engineDrive";
 
-	int level = 1;
+		physx::PxVec3 linearVelocity	= physx::PxVec3(0.0f, 0.0f, 0.0f);
+		physx::PxVec3 angularVelocity	= physx::PxVec3(0.0f, 0.0f, 0.0f);
+		physx::PxVec3 forwardVector	= physx::PxVec3(0.0f, 0.0f, 1.0f);
+		float speed				= 0.0f;
+		float forwardSpeed		= 0.0f;
 
-	//bool isOnIce = false;
-	bool isTakingBoost = false;
-	bool isTakingSuperBoost = false;
-	bool isTakingSuperSuperBoost = false;
-	bool isInTunnel = false;
+		bool pressKeyAccel	= false;
+		bool pressKeyBrake	= false;
+		bool pressKeyLeft	= false;
+		bool pressKeyRight	= false;
 
-	void Boost(int maxSpeed);
-	void HandleInput() noexcept;
-};
+		int level = 1;
+
+		//bool isOnIce = false;
+		bool isTakingBoost = false;
+		bool isTakingSuperBoost = false;
+		bool isTakingSuperSuperBoost = false;
+		bool isInTunnel = false;
+
+		void Boost(int maxSpeed);
+		void HandleInput() noexcept;
+	};
+} // namespace PM3D

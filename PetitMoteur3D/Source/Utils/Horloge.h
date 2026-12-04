@@ -5,10 +5,10 @@ namespace PM3D
 	public:
 		Horloge() noexcept;
 		int64_t GetTimeCount() const noexcept;
-		double GetSecPerCount() const noexcept { return m_SecPerCount; }
+		float GetSecPerCount() const noexcept { return m_SecPerCount; }
 		// retourne le temps en millisecondes entre deux count. 
-		double GetTimeBetweenCounts(int64_t start, int64_t stop) const noexcept;
+		float GetTimeBetweenCounts(int64_t start, int64_t stop) const noexcept;
 	private:
-		double m_SecPerCount;
+		float m_SecPerCount;
 	};
 } // namespace PM3D 

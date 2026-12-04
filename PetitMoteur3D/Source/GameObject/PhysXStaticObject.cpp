@@ -1,18 +1,26 @@
 #include "stdafx.h"
 #include "GameObject/PhysXStaticObject.h"
+
 #include "PhysX/PhysXManager.h"
 
-PhysXStaticObject::PhysXStaticObject() noexcept {
-	rigidStatic = nullptr;
-}
+#include <PxPhysicsAPI.h>
 
-PhysXStaticObject::~PhysXStaticObject() {
-	if (rigidStatic) {
-		rigidStatic->release();
+using namespace physx;
+
+namespace PM3D
+{
+	PhysXStaticObject::PhysXStaticObject() noexcept {
 		rigidStatic = nullptr;
 	}
-}
 
-PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic) noexcept {
-	rigidStatic = _rigidStatic;
-}
+	PhysXStaticObject::~PhysXStaticObject() {
+		if (rigidStatic) {
+			rigidStatic->release();
+			rigidStatic = nullptr;
+		}
+	}
+
+	PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic) noexcept {
+		rigidStatic = _rigidStatic;
+	}
+} // namespace PM3D

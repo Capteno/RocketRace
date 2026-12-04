@@ -1,77 +1,81 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "Space/Animaux/Penguin.h"
 
-#include "MeshObject/ObjetMesh.h"
-
-#include "Ressource/ChargeurOBJManager.h"
-#include "PhysX/PhysXManager.h"
-#include "GameObject/Vehicle/VehicleManager.h"
-
 #include "GameObject/TypeObject.h"
+#include "GameObject/Vehicle/VehicleManager.h"
+#include "MeshObject/ObjetMesh.h"
+#include "PhysX/PhysXManager.h"
+#include "Ressource/ChargeurOBJManager.h"
 #include "Utils/Constantes.h"
 
-#include "MeshObject/Box.h"
+#include <PxPhysicsAPI.h>
 
-#include <cmath>
+#include <memory>
 
-Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool withHat) {
+using namespace DirectX;
+using namespace physx;
 
-	// === Chargement du mesh === //
-	std::unique_ptr<ObjetMesh> pPenguinMesh;
-	if (!withHat) {
-		pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguin());
-	}
-	else {
-		pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguinWithHat());
-	}
-		//std::unique_ptr<Box> pPenguinMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
-	pPenguinMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-	mesh = std::move(pPenguinMesh);
+namespace PM3D
+{
+	Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool withHat) {
 
-	// === Création de la hitbox === //
-	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, STypeObject::ePenguin);
+		// === Chargement du mesh === //
+		std::unique_ptr<ObjetMesh> pPenguinMesh;
+		if (!withHat) {
+			pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguin());
+		}
+		else {
+			pPenguinMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPenguinWithHat());
+		}
+			//std::unique_ptr<Box> pPenguinMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
+		pPenguinMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		mesh = std::move(pPenguinMesh);
 
-	if (rigidDynamic) {
-		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
-		rigidDynamic->userData = this;
+		// === CrÃ©ation de la hitbox === //
+		rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, STypeObject::ePenguin);
 
-		// === Calcul des positions max et min à atteindre === //
-		posMax = rigidDynamic->getGlobalPose().p.x + distanceDeplacement / 2;
-		posMin = rigidDynamic->getGlobalPose().p.x - distanceDeplacement / 2;
-	}
-}
+		if (rigidDynamic) {
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
+			rigidDynamic->userData = this;
 
-void Penguin::Update() {
-
-	// ============== Hurté par la voiture ================ //
-	if (isHit) {
-		PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
-		rigidDynamic->addForce(forward * FORCE_PENGUIN, PxForceMode::eIMPULSE, true);
-		isHit = false;
+			// === Calcul des positions max et min Ã  atteindre === //
+			posMax = rigidDynamic->getGlobalPose().p.x + distanceDeplacement / 2;
+			posMin = rigidDynamic->getGlobalPose().p.x - distanceDeplacement / 2;
+		}
 	}
 
-	// ============ Déplacement du Penguin =============== //
+	void Penguin::Update() {
 
-	//float sign = (isGoingToMax == true) ? (1.0f) : (-1.0f);
+		// ============== HurtÃ© par la voiture ================ //
+		if (isHit) {
+			PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
+			rigidDynamic->addForce(forward * FORCE_PENGUIN, PxForceMode::eIMPULSE, true);
+			isHit = false;
+		}
 
-	//PxTransform current = rigidDynamic->getGlobalPose();
-	//PxTransform newTransform;
-	//newTransform.p.x = current.p.x + directionDeplacement.x * vitesse * sign;
-	//newTransform.p.y = std::sqrt(std::pow(RADIUS_PLANET, 2) - std::pow(newTransform.p.x - current.p.x,2));
-	//newTransform.p.z = current.p.z;
-	//newTransform.q = PhysXManager::GetInstance().GetQuaternionWithPos(newTransform.p);
-	//rigidDynamic->setGlobalPose(newTransform);
+		// ============ DÃ©placement du Penguin =============== //
 
-	//if(isGoingToMax)
-	//	if (newTransform.p.x >= posMax) { isGoingToMax = false; }
-	//else
-	//	if (newTransform.p.x <= posMin) { isGoingToMax = true; }
+		//float sign = (isGoingToMax == true) ? (1.0f) : (-1.0f);
 
-	PxTransform transform = rigidDynamic->getGlobalPose();
+		//PxTransform current = rigidDynamic->getGlobalPose();
+		//PxTransform newTransform;
+		//newTransform.p.x = current.p.x + directionDeplacement.x * vitesse * sign;
+		//newTransform.p.y = std::sqrt(std::pow(RADIUS_PLANET, 2) - std::pow(newTransform.p.x - current.p.x,2));
+		//newTransform.p.z = current.p.z;
+		//newTransform.q = PhysXManager::GetInstance().GetQuaternionWithPos(newTransform.p);
+		//rigidDynamic->setGlobalPose(newTransform);
 
-	XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
-	XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
+		//if(isGoingToMax)
+		//	if (newTransform.p.x >= posMax) { isGoingToMax = false; }
+		//else
+		//	if (newTransform.p.x <= posMin) { isGoingToMax = true; }
 
-	mesh->UpdateMatTranslation(matTrans);
-	mesh->UpdateMatRotation(matRotation);
-}
+		PxTransform transform = rigidDynamic->getGlobalPose();
+
+		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
+		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
+
+		mesh->UpdateMatTranslation(matTrans);
+		mesh->UpdateMatRotation(matRotation);
+	}
+} // namespace PM3D

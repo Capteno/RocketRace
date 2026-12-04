@@ -1,10 +1,13 @@
-#pragma once
+ï»¿#pragma once
 
 #include "Core/Moteur.h"
-#include "Utils/Horloge.h"
-#include <random>
+#include "Dispositif/Dispositif.h"
 #include "Dispositif/DispositifD3D11.h"
+#include "Light/TypeLight.h"
+#include "Utils/Horloge.h"
 
+#include <memory>
+#include <random>
 
 namespace PM3D
 {
@@ -31,22 +34,22 @@ namespace PM3D
 		bool InitAppInstance() noexcept;
 		ATOM MyRegisterClass(HINSTANCE hInstance) noexcept;
 		int Show() noexcept;
-		// Les fonctions spécifiques
+		// Les fonctions spÃ©cifiques
 		virtual int InitialisationsSpecific() override;
 		virtual bool RunSpecific() noexcept override;
 		virtual int64_t GetTimeSpecific() const noexcept override;
-		virtual double GetTimeIntervalsInSec(int64_t start,
+		virtual float GetTimeIntervalsInSec(int64_t start,
 			int64_t stop) const noexcept override;
-		virtual DispositifD3D11* CreationDispositifSpecific(const CDS_MODE cdsMode) override;
+		virtual std::unique_ptr<DispositifD3D11> CreationDispositifSpecific(const CDS_MODE cdsMode) override;
 
-		// Fonctions "Callback" -- Doivent être statiques
+		// Fonctions "Callback" -- Doivent Ãªtre statiques
 		static LRESULT CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);
 		static INT_PTR CALLBACK	About(HWND, UINT, WPARAM, LPARAM) noexcept;
 
-		HACCEL hAccelTable;						// handle Windows de la table des accélérateurs
+		HACCEL hAccelTable = nullptr;			// handle Windows de la table des accÃ©lÃ©rateurs
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
-		HWND hMainWnd;							// handle Windows de la fenêtre principale
-		TCHAR szWindowClass[MAX_LOADSTRING];	// le nom de la classe de fenêtre principale
+		HWND hMainWnd = nullptr;				// handle Windows de la fenÃªtre principale
+		TCHAR szWindowClass[MAX_LOADSTRING]{};	// le nom de la classe de fenÃªtre principale
 		Horloge m_Horloge;
 
 	protected:
@@ -72,8 +75,6 @@ namespace PM3D
 		std::uniform_int_distribution<> disPosY;
 		std::uniform_int_distribution<> disWidth;
 		std::uniform_int_distribution<> disHeight;
-
-
 
 	public:
 		bool HasFocus() const noexcept { return windowHasFocus;}

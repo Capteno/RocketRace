@@ -1,15 +1,18 @@
 #pragma once
 #include "Light/Light.h"
 
-class ProjTunnel : public Light
+namespace PM3D
 {
-private:
-	float deviationAngle;
+	class ProjTunnel : public Light
+	{
+	private:
+		float deviationAngle = 0.0f;
 
-public:
-	ProjTunnel() = default;
-	~ProjTunnel() = default;
+	public:
+		ProjTunnel() = default;
+		~ProjTunnel() = default;
 
-	void Init(float angle);
-	void Update();
-};
+		void Init(float angle);
+		void Update();
+	};
+} // namespace PM3D

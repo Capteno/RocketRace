@@ -1,24 +1,23 @@
-// stdafx.h : fichier Include pour les fichiers Include système standard,
-// ou les fichiers Include spécifiques aux projets qui sont utilisés fréquemment,
-// et sont rarement modifiés
+ï»¿// stdafx.hÂ : fichier Include pour les fichiers Include systÃ¨me standard,
+// ou les fichiers Include spÃ©cifiques aux projets qui sont utilisÃ©s frÃ©quemment,
+// et sont rarement modifiÃ©s
 //
 
 #pragma once
 
-
-#define WIN32_LEAN_AND_MEAN		// Exclure les en-têtes Windows rarement utilisés
-// Fichiers d'en-tête Windows :
+#define WIN32_LEAN_AND_MEAN		// Exclure les en-tÃªtes Windows rarement utilisÃ©s
+// Fichiers d'en-tÃªte WindowsÂ :
 #include <windows.h>
 
-// Fichiers d'en-tête C RunTime
+// Fichiers d'en-tÃªte C RunTime
 #include <cassert>
 #include <cstdint>
 #include <tchar.h>
 
-// Fichiers d'en-tête C++ RunTime
+// Fichiers d'en-tÃªte C++ RunTime
 #include <exception>
 
-// TODO : faites référence ici aux en-têtes supplémentaires nécessaires au programme
+// TODOÂ : faites rÃ©fÃ©rence ici aux en-tÃªtes supplÃ©mentaires nÃ©cessaires au programme
 #define _XM_NO_INTRINSICS_ 
 #include <d3d11.h> 
 #include <DirectXMath.h> 
@@ -29,6 +28,24 @@
 
 // ImGui
 #define IMGUI_DEFINE_MATH_OPERATORS
-#include "ImGui/imgui.h"
-#include "ImGui/imgui_impl_dx11.h"
-#include "ImGui/imgui_impl_win32.h"
+#include <ImGui/imgui.h>
+#include <ImGui/imgui_impl_dx11.h>
+#include <ImGui/imgui_impl_win32.h>
+
+// BibliothÃ¨ques externes lourdes et stables : prÃ©compilÃ©es une seule fois (chaque fichier garde ses propres #include)
+#include <PxPhysicsAPI.h>
+#include <d3dx11effect.h>
+#include <wrl/client.h>
+
+// BibliothÃ¨que standard la plus utilisÃ©e
+#include <chrono>
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <functional>
+#include <iostream>
+#include <map>
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <vector>

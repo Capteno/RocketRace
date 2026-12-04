@@ -1,9 +1,11 @@
-#include "stdafx.h" 
+﻿#include "stdafx.h" 
 #include "MeshObject/Sommet.h" 
+
+using namespace DirectX;
 
 namespace PM3D 
 {
-	// Definir l�organisation de notre sommet 
+	// Definir l’organisation de notre sommet 
 	D3D11_INPUT_ELEMENT_DESC Sommet::layout[] =
 	{
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,

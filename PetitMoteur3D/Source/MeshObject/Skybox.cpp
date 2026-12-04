@@ -1,12 +1,17 @@
 ﻿#include "stdafx.h"
 #include "MeshObject/Skybox.h"
 
-#include "stdafx.h" 
-#include "MeshObject/Sommet.h" 
-#include "Core/MoteurWindows.h" 
-#include "Ressource/resource.h" 
-#include "Utils/util.h" 
+#include "Camera/CameraManager.h"
+#include "Effet/ShaderManager.h"
+#include "MeshObject/Sommet.h"
+#include "Render/Texture/Texture.h"
+#include "Ressource/resource.h"
 #include "Space/PlanetManager.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -105,8 +110,7 @@ namespace PM3D
 		D3D11_SUBRESOURCE_DATA InitData;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = sommets;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),
-			0);
+		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		// Création de l’index buffer et copie des indices 
 		ZeroMemory(&bd, sizeof(bd));
@@ -116,15 +120,9 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = index_bloc;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer),
-			0);
+		pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		InitEffet();
-	}
-
-	void Skybox::Anime(float tempsEcoule) noexcept
-	{
-
 	}
 
 	void Skybox::Draw()
@@ -138,13 +136,13 @@ namespace PM3D
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Sommet);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R16_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
@@ -152,11 +150,11 @@ namespace PM3D
 		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
 		sp.viewProj = XMMatrixTranspose(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj());
 
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
 
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
@@ -172,7 +170,7 @@ namespace PM3D
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
@@ -190,10 +188,10 @@ namespace PM3D
 		bd.ByteWidth = sizeof(ShadersParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, NULL, &pConstantBuffer);
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
 		// Pour l’effet 
-		pEffet = ShaderManager::GetInstance().GetShader("Skybox")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("Skybox").GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -205,12 +203,10 @@ namespace PM3D
 			&effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = NULL;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout,
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Sommet::layout,
 			Sommet::numElements,
 			vsCodePtr,
 			vsCodeLen,
-			&pVertexLayout),
 			DXE_CREATIONLAYOUT);
 
 		CreateSamplerState();

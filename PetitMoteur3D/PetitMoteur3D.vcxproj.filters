@@ -130,9 +130,6 @@
     <ClCompile Include="Source\PhysX\PhysXManager.cpp">
       <Filter>Source\PhysX</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Core\Moteur.cpp">
-      <Filter>Source\Core</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Core\MoteurWindows.cpp">
       <Filter>Source\Core</Filter>
     </ClCompile>
@@ -147,9 +144,6 @@
     </ClCompile>
     <ClCompile Include="Source\MeshObject\Skybox.cpp">
       <Filter>Source\MeshObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Render\RenderManager.cpp">
-      <Filter>Source\Render</Filter>
     </ClCompile>
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.cpp">
       <Filter>ThirdParty\PhysX\snippetvehicle2common\base</Filter>
@@ -226,9 +220,6 @@
     <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp">
       <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\GameObject\GameObject.cpp">
-      <Filter>Source\GameObject</Filter>
-    </ClCompile>
     <ClCompile Include="Source\UI\ImGuiManager.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
@@ -236,9 +227,6 @@
       <Filter>Source\Dispositif</Filter>
     </ClCompile>
     <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp">
-      <Filter>Source\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\GameObject\PhysXObject.cpp">
       <Filter>Source\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp">
@@ -266,9 +254,6 @@
       <Filter>Source\Space</Filter>
     </ClCompile>
     <ClCompile Include="Source\UI\UITexte.cpp">
-      <Filter>Source\UI</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\UI\UIImage.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
     <ClCompile Include="Source\MeshObject\VehicleMesh.cpp">
@@ -299,9 +284,6 @@
       <Filter>Source\Light</Filter>
     </ClCompile>
     <ClCompile Include="Source\Effet\Shader.cpp">
-      <Filter>Source\Effet</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Effet\ShaderManager.cpp">
       <Filter>Source\Effet</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\BiomeChaud.cpp">
@@ -336,9 +318,6 @@
     </ClCompile>
     <ClCompile Include="Source\Effet\PostFX\FXAA.cpp">
       <Filter>Source\Effet\PostFX</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Particle\ParticleType.cpp">
-      <Filter>Source\Particle</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\Animaux\Penguin.cpp">
       <Filter>Source\Space\Animaux</Filter>
@@ -406,6 +385,12 @@
       <Filter>Source</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\util.h">
+      <Filter>Source\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Utils\DXCreate.h">
+      <Filter>Source\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Utils\DXError.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\Horloge.h">

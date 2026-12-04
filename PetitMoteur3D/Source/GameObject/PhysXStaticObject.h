@@ -2,17 +2,22 @@
 
 #include "GameObject/PhysXObject.h"
 
-class PhysXStaticObject : public PhysXObject {
-protected:
-	PxRigidStatic* rigidStatic;
+#include <PxPhysicsAPI.h>
 
-public:
-	PhysXStaticObject() noexcept;
-	PhysXStaticObject(const PhysXStaticObject&) = default;
-	PhysXStaticObject& operator=(const PhysXStaticObject&) = default;
-	PhysXStaticObject(PxRigidStatic* _rigidStatic) noexcept;
-	virtual ~PhysXStaticObject();
+namespace PM3D
+{
+	class PhysXStaticObject : public PhysXObject {
+	protected:
+		physx::PxRigidStatic* rigidStatic;
 
-	PxRigidStatic* GetRigidStatic() noexcept { return rigidStatic; }
-	void SetRigidStatic(PxRigidStatic* _rigidStatic) noexcept { rigidStatic = _rigidStatic; }
-};
+	public:
+		PhysXStaticObject() noexcept;
+		PhysXStaticObject(const PhysXStaticObject&) = default;
+		PhysXStaticObject& operator=(const PhysXStaticObject&) = default;
+		PhysXStaticObject(physx::PxRigidStatic* _rigidStatic) noexcept;
+		virtual ~PhysXStaticObject();
+
+		physx::PxRigidStatic* GetRigidStatic() noexcept { return rigidStatic; }
+		void SetRigidStatic(physx::PxRigidStatic* _rigidStatic) noexcept { rigidStatic = _rigidStatic; }
+	};
+} // namespace PM3D

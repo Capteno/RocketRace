@@ -1,9 +1,9 @@
-#pragma once
+ï»¿#pragma once
+#include "Light/TypeLight.h"
 #include "MeshObject/Objet3D.h"
-#include "Dispositif/DispositifD3D11.h"
-#include "d3dx11effect.h"
-#include "Render/Texture/Texture.h"
 #include "Ressource/Chargeur.h"
+
+#include <string>
 #include <vector>
 namespace PM3D
 {
@@ -14,10 +14,8 @@ namespace PM3D
 		ObjetMesh(const IChargeur& chargeur);
 		~ObjetMesh() override;
 
-		void Draw();
-		void DrawShadowMap(STypeLight::Enum typeLight);
-
-		void Anime(float tempsEcoule) noexcept;
+		void Draw() override;
+		void DrawShadowMap(STypeLight::Enum typeLight) override;
 
 	protected:
 		
@@ -29,33 +27,29 @@ namespace PM3D
 
 			ID3D11ShaderResourceView* pTextureD3D;
 
-			XMFLOAT4 Ambient;
-			XMFLOAT4 Diffuse;
-			XMFLOAT4 Specular;
+			DirectX::XMFLOAT4 Ambient;
+			DirectX::XMFLOAT4 Diffuse;
+			DirectX::XMFLOAT4 Specular;
 			float Puissance;
 			bool transparent;
 			CMaterial() noexcept
 			{
-				Ambient = XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
-				Diffuse = XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
-				Specular = XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f);
+				Ambient = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+				Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
+				Specular = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f);
 				transparent = false;
 				Puissance = 4;
 				pTextureD3D = NULL;
-			}
-			~CMaterial()
-			{
-				//DXRelacher(pTextureD3D);
 			}
 		};
 
 		void TransfertObjet(const IChargeur& chargeur);
 
-		// **** Données membres
+		// **** DonnÃ©es membres
 		// Les sous-objets
-		int NombreSubmesh; // Nombre de sous-objets dans le mesh
+		int NombreSubmesh = 0; // Nombre de sous-objets dans le mesh
 		std::vector<int> SubsetIndex; // Index des sous-objets
-		std::vector<int> SubsetMaterialIndex; // Index des matériaux
-		std::vector<CMaterial> Material; // Vecteur des matériaux
+		std::vector<int> SubsetMaterialIndex; // Index des matÃ©riaux
+		std::vector<CMaterial> Material; // Vecteur des matÃ©riaux
 	};
 }

@@ -1,85 +1,44 @@
-#pragma once
-#include "PxPhysicsAPI.h"
+ï»¿#pragma once
+#include <PxPhysicsAPI.h>
+
 #include <DirectXMath.h>
+
 #include <filesystem>
 
-#include "Camera/CameraType.h"
-
-using namespace DirectX;
-using namespace physx;
-
-// Essayer en envoyant le code d'erreur comme résultat 
-// Il ne faut pas oublier de "rattraper" le code... 
-template <class Type>
-inline void DXEssayer(const Type& Resultat)
+namespace PM3D
 {
-	if (Resultat != S_OK)
+	inline void GetFrustumCorners(DirectX::XMMATRIX matViewProj, DirectX::XMVECTOR* outCorners) noexcept
 	{
-		throw Resultat;
+		// Inverser la matrice de vue-projection
+		const DirectX::XMMATRIX matInv = DirectX::XMMatrixInverse(nullptr, matViewProj);
+
+		// DÃ©finir les coins du frustum dans les coordonnÃ©es NDC (espace homogÃ¨ne)
+		const DirectX::XMVECTOR frustumCorners[8] = {
+			// Near plane (z = -1) and far plane (z = 1)
+			DirectX::XMVectorSet(-1.0f, -1.0f, 0.0f, 1.0f), // Near bottom-left
+			DirectX::XMVectorSet(1.0f, -1.0f, 0.0f, 1.0f), // Near bottom-right
+			DirectX::XMVectorSet(1.0f,  1.0f, 0.0f, 1.0f), // Near top-right
+			DirectX::XMVectorSet(-1.0f,  1.0f, 0.0f, 1.0f), // Near top-left
+			DirectX::XMVectorSet(-1.0f, -1.0f,  1.0f, 1.0f), // Far bottom-left
+			DirectX::XMVectorSet(1.0f, -1.0f,  1.0f, 1.0f), // Far bottom-right
+			DirectX::XMVectorSet(1.0f,  1.0f,  1.0f, 1.0f), // Far top-right
+			DirectX::XMVectorSet(-1.0f,  1.0f,  1.0f, 1.0f)  // Far top-left
+		};
+
+		// Transformer les coins du frustum en coordonnÃ©es monde
+		for (int i = 0; i < 8; ++i) {
+			outCorners[i] = DirectX::XMVector4Transform(frustumCorners[i], matInv);
+			outCorners[i] /= outCorners[i].vector4_f32[3];
+		}
 	}
-}
-// Plus pratique, essayer en envoyant un code spécifique 
-// comme résultat 
-template <class Type1, class Type2>
-inline void DXEssayer(const Type1& Resultat, const Type2& unCode)
-{
-	if (Resultat != S_OK)
-	{
-		throw unCode;
-	}
-}
-// Valider un pointeur 
-template <class Type>
-inline void DXValider(const void* UnPointeur, const Type& unCode)
-{
-	if (UnPointeur == nullptr)
-	{
-		throw unCode;
-	}
-}
-// Relâcher un objet COM (un objet DirectX dans notre cas) 
-template <class Type>
-inline void DXRelacher(Type& UnPointeur) noexcept
-{
-	if (UnPointeur != nullptr)
-	{
-		UnPointeur->Release();
-		UnPointeur = nullptr;
-	}
-}
 
+	physx::PxVec3 XMVECTORToPxVec3(DirectX::XMVECTOR vector);
 
-inline void GetFrustumCorners(XMMATRIX matViewProj, XMVECTOR* outCorners) noexcept
-{
-	// Inverser la matrice de vue-projection
-	const XMMATRIX matInv = XMMatrixInverse(nullptr, matViewProj);
+	DirectX::XMVECTOR PxVec3ToXMVECTOR(physx::PxVec3 vector) noexcept;
 
-	// Définir les coins du frustum dans les coordonnées NDC (espace homogène)
-	const XMVECTOR frustumCorners[8] = {
-		// Near plane (z = -1) and far plane (z = 1)
-		XMVectorSet(-1.0f, -1.0f, 0.0f, 1.0f), // Near bottom-left
-		XMVectorSet(1.0f, -1.0f, 0.0f, 1.0f), // Near bottom-right
-		XMVectorSet(1.0f,  1.0f, 0.0f, 1.0f), // Near top-right
-		XMVectorSet(-1.0f,  1.0f, 0.0f, 1.0f), // Near top-left
-		XMVectorSet(-1.0f, -1.0f,  1.0f, 1.0f), // Far bottom-left
-		XMVectorSet(1.0f, -1.0f,  1.0f, 1.0f), // Far bottom-right
-		XMVectorSet(1.0f,  1.0f,  1.0f, 1.0f), // Far top-right
-		XMVectorSet(-1.0f,  1.0f,  1.0f, 1.0f)  // Far top-left
-	};
+	physx::PxVec3 PXtoDX(physx::PxVec3 vector);
 
-	// Transformer les coins du frustum en coordonnées monde
-	for (int i = 0; i < 8; ++i) {
-		outCorners[i] = XMVector4Transform(frustumCorners[i], matInv);
-		outCorners[i] /= outCorners[i].vector4_f32[3];
-	}
-}
+	DirectX::XMVECTOR PXtoDX(DirectX::XMVECTOR vector) noexcept;
 
-PxVec3 XMVECTORToPxVec3(XMVECTOR vector);
-
-XMVECTOR PxVec3ToXMVECTOR(PxVec3 vector) noexcept;
-
-PxVec3 PXtoDX(PxVec3 vector);
-
-XMVECTOR PXtoDX(XMVECTOR vector) noexcept;
-
-const std::filesystem::path& DossierExe();
+	const std::filesystem::path& DossierExe();
+} // namespace PM3D

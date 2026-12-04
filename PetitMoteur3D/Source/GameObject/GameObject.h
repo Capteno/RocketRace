@@ -1,20 +1,12 @@
 #pragma once
 
-#include "PxPhysicsAPI.h"
-
 #include "MeshObject/Objet3D.h"
 
-#include "Dispositif/DispositifD3D11.h"
+namespace PM3D
+{
+	class GameObject {
 
-#include <vector>
-#include <memory>
-
-using namespace PM3D;
-using namespace physx;
-
-class GameObject {
-
-public:
-	virtual void Update() {};
-};
-
+	public:
+		virtual void Update() {};
+	};
+} // namespace PM3D

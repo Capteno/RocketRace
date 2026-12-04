@@ -1,5 +1,6 @@
 #pragma once
 #include "MeshObject/ObjetMesh.h"
+#include "Ressource/Chargeur.h"
 namespace PM3D
 {
     class MiniMapMesh : public ObjetMesh
@@ -9,7 +10,7 @@ namespace PM3D
 		~MiniMapMesh() = default;
 
         void InitEffet();
-        void Draw();
+        void Draw() override;
     };
 }
 

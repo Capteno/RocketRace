@@ -1,77 +1,75 @@
 #pragma once
 
-#include "Core/MoteurWindows.h"
+#include "GameObject/StaticMeshObject.h"
+#include "Light/TypeLight.h"
+#include "Space/Biome.h"
 #include "Space/BiomeChaud.h"
 #include "Space/BiomeFroid.h"
 
+#include <memory>
 #include <vector>
 
-enum BiomeType {
-	eBiomeWarm,
-	eBiomeCold
-};
-
-class PlanetManager
+namespace PM3D
 {
-private:
-    PlanetManager() = default;
-    ~PlanetManager() {
-        for (auto& moutain : pMountains) {
-            delete moutain;
-            moutain = nullptr;
+    enum BiomeType {
+    	eBiomeWarm,
+    	eBiomeCold
+    };
+
+    class PlanetManager
+    {
+    private:
+        PlanetManager() = default;
+        ~PlanetManager() = default;
+
+        PlanetManager(const PlanetManager&) = delete;
+        PlanetManager& operator=(const PlanetManager&) = delete;
+
+        std::vector<std::unique_ptr<StaticMeshObject>> pMountains;
+        std::unique_ptr<StaticMeshObject> pSphere;
+
+        BiomeChaud biomeWarm;                           // Biome A
+        BiomeFroid biomeCold;                           // Biome B
+        Biome* pCurrentBiome = &biomeWarm;              // On commence dans le Biome A
+        Biome* pOtherBiome = &biomeCold;
+
+        std::unique_ptr<StaticMeshObject> pEquateur;
+
+        bool isChangingBiome = false;
+
+    public:
+        static PlanetManager& GetInstance() {
+            static PlanetManager instance;
+            return instance;
         }
-        pMountains.clear();
-    }
 
-    PlanetManager(const PlanetManager&) = delete;
-    PlanetManager& operator=(const PlanetManager&) = delete;
+    	// Getters
+        const std::vector<std::unique_ptr<StaticMeshObject>>& GetMountains() const noexcept { return pMountains; }
+        StaticMeshObject*               GetSphere() noexcept         { return pSphere.get(); }
+        BiomeChaud*                     GetBiomeWarm() noexcept      { return &biomeWarm; }
+        BiomeFroid*                     GetBiomeCold() noexcept      { return &biomeCold; }
+        Biome*                          GetCurrentBiome() noexcept   { return pCurrentBiome; }
+        StaticMeshObject*               GetEquateur() noexcept       { return pEquateur.get(); }
 
-    std::vector<StaticMeshObject*> pMountains;
-    StaticMeshObject* pSphere = nullptr;
+        void SetIsChangingBiome(bool _bool) noexcept { isChangingBiome = _bool; }
 
-    BiomeChaud* pBiomeWarm = new BiomeChaud();      // Biome A
-    BiomeFroid* pBiomeCold = new BiomeFroid();      // Biome B
-    Biome* pCurrentBiome = pBiomeWarm;              // On commence dans le Biome A
-    Biome* pOtherBiome = pBiomeCold;    
+        void InitAllObjects();
+        void InitSphere();
 
-    StaticMeshObject* pEquateur = nullptr;
+        void InitMountains();
 
-    bool isChangingBiome = false;
+        void InitTriggerEquateur();
 
-public:
-    static PlanetManager& GetInstance() {
-        static PlanetManager instance;
-        return instance;
-    }
+    	void SimulateGravity();
 
-	// Getters
-    std::vector<StaticMeshObject*>  GetMountains()&    { return pMountains; }
-    StaticMeshObject*               GetSphere() noexcept         { return pSphere; }
-    BiomeChaud*                     GetBiomeWarm() noexcept      { return pBiomeWarm; }
-    BiomeFroid*                     GetBiomeCold() noexcept      { return pBiomeCold; }
-    Biome*                          GetCurrentBiome() noexcept   { return pCurrentBiome; }
-    StaticMeshObject*               GetEquateur() noexcept   { return pEquateur; }
+        void Update();
+        void UpdateCurrentBiome() noexcept;
+        void UpdatePhysXActors();
+        void UpdateSoundsNewBiome();
 
-    void SetIsChangingBiome(bool _bool) noexcept { isChangingBiome = _bool; }
+    	void Draw();
+    	void DrawShadowMap(STypeLight::Enum typeLight);
 
-    void InitAllObjects();
-    void InitSphere();
-
-    void InitMountains();
-
-    void InitTriggerEquateur();
-
-	void SimulateGravity();
-
-    void Update();
-    void UpdateCurrentBiome() noexcept;
-    void UpdatePhysXActors();
-    void UpdateSoundsNewBiome();
-
-    void Anime(float tempsEcoule) noexcept;
-
-	void Draw();
-	void DrawShadowMap(STypeLight::Enum typeLight);
-
-    void Cleanup() noexcept;
-};
+        void Cleanup() noexcept;
+    };
+} // namespace PM3D

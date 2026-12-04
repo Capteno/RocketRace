@@ -1,57 +1,61 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "Space/Animaux/PolarBear.h"
 
-#include "MeshObject/ObjetMesh.h"
-
-#include "Ressource/ChargeurOBJManager.h"
-#include "PhysX/PhysXManager.h"
-#include "GameObject/Vehicle/VehicleManager.h"
-
 #include "GameObject/TypeObject.h"
+#include "GameObject/Vehicle/VehicleManager.h"
+#include "MeshObject/ObjetMesh.h"
+#include "PhysX/PhysXManager.h"
+#include "Ressource/ChargeurOBJManager.h"
 #include "Utils/Constantes.h"
 
-#include "MeshObject/Box.h"
+#include <PxPhysicsAPI.h>
 
-#include <cmath>
+#include <memory>
 
-PolarBear::PolarBear(PxTransform transform, bool isInBiomeA) {
+using namespace DirectX;
+using namespace physx;
 
-	// === Chargement du mesh === //
-	std::unique_ptr<ObjetMesh> pPolarBearMesh;
-	pPolarBearMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPolarBear());
+namespace PM3D
+{
+	PolarBear::PolarBear(PxTransform transform, bool isInBiomeA) {
 
-	pPolarBearMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-	mesh = std::move(pPolarBearMesh);
+		// === Chargement du mesh === //
+		std::unique_ptr<ObjetMesh> pPolarBearMesh;
+		pPolarBearMesh = std::make_unique<ObjetMesh>(*ChargeurOBJManager::GetInstance().GetChargeurOBJBiomeColdPolarBear());
 
-	// === Création de la hitbox === //
-	rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(3.5f, 2.0f, 2.0f), DENSITY_POLARBEAR, STypeObject::ePolarBear);
+		pPolarBearMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		mesh = std::move(pPolarBearMesh);
 
-	if (rigidDynamic) {
-		if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
-		rigidDynamic->userData = this;
+		// === CrÃ©ation de la hitbox === //
+		rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(3.5f, 2.0f, 2.0f), DENSITY_POLARBEAR, STypeObject::ePolarBear);
 
-		// === Calcul des positions max et min à atteindre === //
-		posMax = rigidDynamic->getGlobalPose().p.x + distanceDeplacement / 2;
-		posMin = rigidDynamic->getGlobalPose().p.x - distanceDeplacement / 2;
-	}
-}
+		if (rigidDynamic) {
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
+			rigidDynamic->userData = this;
 
-void PolarBear::Update() {
-
-	// ============== Hurté par la voiture ================ //
-	if (isHit) {
-		PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
-		rigidDynamic->addForce(forward * FORCE_POLARBEAR, PxForceMode::eIMPULSE, true);
-		isHit = false;
+			// === Calcul des positions max et min Ã  atteindre === //
+			posMax = rigidDynamic->getGlobalPose().p.x + distanceDeplacement / 2;
+			posMin = rigidDynamic->getGlobalPose().p.x - distanceDeplacement / 2;
+		}
 	}
 
-	// ============ Déplacement de l'ours =============== //
+	void PolarBear::Update() {
 
-	PxTransform transform = rigidDynamic->getGlobalPose();
+		// ============== HurtÃ© par la voiture ================ //
+		if (isHit) {
+			PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
+			rigidDynamic->addForce(forward * FORCE_POLARBEAR, PxForceMode::eIMPULSE, true);
+			isHit = false;
+		}
 
-	XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
-	XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
+		// ============ DÃ©placement de l'ours =============== //
 
-	mesh->UpdateMatTranslation(matTrans);
-	mesh->UpdateMatRotation(matRotation);
-}
+		PxTransform transform = rigidDynamic->getGlobalPose();
+
+		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
+		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
+
+		mesh->UpdateMatTranslation(matTrans);
+		mesh->UpdateMatRotation(matRotation);
+	}
+} // namespace PM3D

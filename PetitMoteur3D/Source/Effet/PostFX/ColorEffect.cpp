@@ -1,9 +1,18 @@
 ﻿#include "stdafx.h"
-#include "Core/MoteurWindows.h" 
-
 #include "Effet/PostFX/ColorEffect.h"
 
+#include "Effet/PostFX/PostFXManager.h"
+#include "Effet/Shader.h"
+#include "Effet/ShaderManager.h"
+#include "MeshObject/Sommet.h"
+#include "Utils/Constantes.h"
+#include "Utils/DXCreate.h"
 
+#include <d3dx11effect.h>
+
+#include <cmath>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -19,10 +28,10 @@ namespace PM3D
 		bd.ByteWidth = sizeof(PostFXParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
 		// ================== Shader ==================
-		pEffet = ShaderManager::GetInstance().GetShader("InvColor")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("InvColor").GetEffet();
 
 		colorPass = pEffet->GetTechniqueByName("ColorEffect")->GetPassByName("Color");
 		blurHPass = pEffet->GetTechniqueByName("ColorEffect")->GetPassByName("BlurHorizontal");
@@ -36,26 +45,13 @@ namespace PM3D
 		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
 
 		CreateSamplerState();
 	}
 
 	void ColorEffect::UpdateSize()
 	{
-		DXRelacher(pPostFXTexture1);
-		DXRelacher(pPostFXRTV1);
-		DXRelacher(pPostFXSRV1);
-
-		DXRelacher(pPostFXTexture2);
-		DXRelacher(pPostFXRTV2);
-		DXRelacher(pPostFXSRV2);
-
-		DXRelacher(pPostFXTexture3);
-		DXRelacher(pPostFXRTV3);
-		DXRelacher(pPostFXSRV3);
-
 		int width = pDispositif->GetLargeur();
 		int height = pDispositif->GetHauteur();
 
@@ -88,17 +84,17 @@ namespace PM3D
 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
 
-		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTexture1), DXE_ERREURCREATIONTEXTURE);
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture1, &descPostFXRTV, &pPostFXRTV1), DXE_ERREURCREATIONRENDERTARGET);
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture1, &srvDesc, &pPostFXSRV1), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+		pPostFXTexture1 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERREURCREATIONTEXTURE);
+		pPostFXRTV1 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture1.Get(), &descPostFXRTV, DXE_ERREURCREATIONRENDERTARGET);
+		pPostFXSRV1 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture1.Get(), &srvDesc, DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 
-		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTexture2), DXE_ERREURCREATIONTEXTURE);
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture2, &descPostFXRTV, &pPostFXRTV2), DXE_ERREURCREATIONRENDERTARGET);
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture2, &srvDesc, &pPostFXSRV2), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+		pPostFXTexture2 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERREURCREATIONTEXTURE);
+		pPostFXRTV2 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture2.Get(), &descPostFXRTV, DXE_ERREURCREATIONRENDERTARGET);
+		pPostFXSRV2 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture2.Get(), &srvDesc, DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 
-		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTexture3), DXE_ERREURCREATIONTEXTURE);
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture3, &descPostFXRTV, &pPostFXRTV3), DXE_ERREURCREATIONRENDERTARGET);
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture3, &srvDesc, &pPostFXSRV3), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+		pPostFXTexture3 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERREURCREATIONTEXTURE);
+		pPostFXRTV3 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture3.Get(), &descPostFXRTV, DXE_ERREURCREATIONRENDERTARGET);
+		pPostFXSRV3 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture3.Get(), &srvDesc, DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 	}
 
 	void ColorEffect::Draw()
@@ -120,19 +116,17 @@ namespace PM3D
 		sp.color = GetColor();
 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Le sampler state 
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		
 
-
-
 		// =============== Color ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV1, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV1, nullptr);
+		pImmediateContext->ClearRenderTargetView(pPostFXRTV1.Get(), COULEUR);
+		pImmediateContext->OMSetRenderTargets(1, pPostFXRTV1.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
 
@@ -141,39 +135,36 @@ namespace PM3D
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		variablePostFXTexture->SetResource(nullptr);
+		DetachTexture(variablePostFXTexture);
 		colorPass->Apply(0, pImmediateContext);
 
-
 		// =============== Flou horizontal ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV2, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV2, nullptr);
+		pImmediateContext->ClearRenderTargetView(pPostFXRTV2.Get(), COULEUR);
+		pImmediateContext->OMSetRenderTargets(1, pPostFXRTV2.GetAddressOf(), nullptr);
 
-		variablePostFXTexture->SetResource(pPostFXSRV1);
+		variablePostFXTexture->SetResource(pPostFXSRV1.Get());
 
 		// **** Rendu de l’objet 
 		blurHPass->Apply(0, pImmediateContext);
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		variablePostFXTexture->SetResource(nullptr);
+		DetachTexture(variablePostFXTexture);
 		blurHPass->Apply(0, pImmediateContext);
-
 
 		// =============== Flou vertical ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV3, COULEUR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV3, nullptr);
+		pImmediateContext->ClearRenderTargetView(pPostFXRTV3.Get(), COULEUR);
+		pImmediateContext->OMSetRenderTargets(1, pPostFXRTV3.GetAddressOf(), nullptr);
 
-		variablePostFXTexture->SetResource(pPostFXSRV2);
+		variablePostFXTexture->SetResource(pPostFXSRV2.Get());
 
 		// **** Rendu de l’objet 
 		blurVPass->Apply(0, pImmediateContext);
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		variablePostFXTexture->SetResource(nullptr);
+		DetachTexture(variablePostFXTexture);
 		blurVPass->Apply(0, pImmediateContext);
-
 
 		// =============== Combine ===============
 		ID3D11RenderTargetView* pPostFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
@@ -181,16 +172,16 @@ namespace PM3D
 		pImmediateContext->ClearRenderTargetView(pPostFXRTV, COULEUR);
 		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
 
-		variablePostFXTexture->SetResource(pPostFXSRV3);
-		variablePostFXTexture2->SetResource(pPostFXSRV1);
+		variablePostFXTexture->SetResource(pPostFXSRV3.Get());
+		variablePostFXTexture2->SetResource(pPostFXSRV1.Get());
 
 		// **** Rendu de l’objet 
 		combinePass->Apply(0, pImmediateContext);
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		variablePostFXTexture->SetResource(nullptr);
-		variablePostFXTexture2->SetResource(nullptr);
+		DetachTexture(variablePostFXTexture);
+		DetachTexture(variablePostFXTexture2);
 		combinePass->Apply(0, pImmediateContext);
 	}
 

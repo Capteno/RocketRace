@@ -1,57 +1,65 @@
 #pragma once
 
+#include "GameObject/DynamicMeshObject.h"
 #include "Space/Biome.h"
 
-class BiomeChaud : public Biome
+#include <PxPhysicsAPI.h>
+
+#include <vector>
+
+namespace PM3D
 {
-public:
-	std::vector< DynamicMeshObject*> GetCows();
+	class BiomeChaud : public Biome
+	{
+	public:
+		std::vector< DynamicMeshObject*> GetCows();
 
-	virtual void Init() override;
+		virtual void Init() override;
 
-	void InitTriggers();
-	void InitTriggChangementBiome();
-	void InitTriggGoalVache();
-	void InitTriggTunnel();
+		void InitTriggers();
+		void InitTriggChangementBiome();
+		void InitTriggGoalVache();
+		void InitTriggTunnel();
 
-	void InitReliefs();
-	void InitMountains();
-	void InitMountainsArches();
-	void InitBridges();
-	void InitJumps();
-	void InitExitWall();
+		void InitReliefs();
+		void InitMountains();
+		void InitMountainsArches();
+		void InitBridges();
+		void InitJumps();
+		void InitExitWall();
 
-	void InitDeathZones();
-	void InitLava();
-	void InitWaterZones();
+		void InitDeathZones();
+		void InitLava();
+		void InitWaterZones();
 
-	void InitBuildings();
-	void InitHouses();
-	void InitStores();
+		void InitBuildings();
+		void InitHouses();
+		void InitStores();
 
-	void InitProps();
-	void InitFlags();
-	void InitTrees();
-	void InitHaybales();
-	void InitBarriers();
-	void InitPlots();
+		void InitProps();
+		void InitFlags();
+		void InitTrees();
+		void InitHaybales();
+		void InitBarriers();
+		void InitPlots();
 
-	void InitBoostsMysteries();
+		void InitBoostsMysteries();
 
-	void InitAnimals();
-	void InitCows();
+		void InitAnimals();
+		void InitCows();
 
-	void CreateCow(PxQuat quat);
+		void CreateCow(physx::PxQuat quat);
 
-	void CreateHouse(PxQuat quat);
-	void CreateHouse1(PxQuat quat);
-	void CreateHouse2(PxQuat quat);
+		void CreateHouse(physx::PxQuat quat);
+		void CreateHouse1(physx::PxQuat quat);
+		void CreateHouse2(physx::PxQuat quat);
 
-	void CreateStore(PxQuat quat);
+		void CreateStore(physx::PxQuat quat);
 
-	void CreateTree(PxQuat quat, std::pair <int, int> pair);
+		void CreateTree(physx::PxQuat quat, std::pair <int, int> pair);
 
-	virtual void ReplaceBonusMalus() override;
-	virtual void ReplaceAnimals() override;
-	void ReplaceCows();
-};
+		virtual void ReplaceBonusMalus() override;
+		virtual void ReplaceAnimals() override;
+		void ReplaceCows();
+	};
+} // namespace PM3D

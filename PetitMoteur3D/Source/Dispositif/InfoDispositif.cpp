@@ -1,14 +1,12 @@
 ﻿#include "stdafx.h"
 #include "Dispositif/InfoDispositif.h"
-#include "Utils/util.h"
-#include <vector>
+
+#include "Utils/DXCreate.h"
+#include "Utils/DXError.h"
+
 #include <dxgi.h>
 
-
-
-// using namespace UtilitairesDX;
-
-
+#include <vector>
 
 namespace PM3D
 {
@@ -16,17 +14,15 @@ namespace PM3D
 	// 0 = courant = ADAPTATEUR_COURANT
 	InfoDispositif::InfoDispositif(int NoAdaptateur)
 	{
-		IDXGIFactory* pFactory = nullptr;
-		IDXGIAdapter* pAdapter = nullptr;
-		IDXGIOutput* pOutput = nullptr;
+		const ComPtr<IDXGIFactory> pFactory = DXCreate::DXGIFactory(0);
+		ComPtr<IDXGIAdapter> pAdapter;
+		ComPtr<IDXGIOutput> pOutput;
 		valide = false;
-		// Créer un IDXGIFactory.
-		CreateDXGIFactory(__uuidof(IDXGIFactory), (void**)&pFactory);
 
-		if (FAILED(pFactory->EnumAdapters(NoAdaptateur, &pAdapter))) return;
+		if (FAILED(pFactory->EnumAdapters(NoAdaptateur, pAdapter.GetAddressOf()))) return;
 		// Obtenir les informations de la première sortie de l’adaptateur
 		// (Le moniteur)
-		if (FAILED(pAdapter->EnumOutputs(0, &pOutput))) return;
+		if (FAILED(pAdapter->EnumOutputs(0, pOutput.GetAddressOf()))) return;
 		// Obtenir la description de l’état courant
 		DXGI_OUTPUT_DESC outDesc;
 		pOutput->GetDesc(&outDesc);
@@ -37,24 +33,19 @@ namespace PM3D
 		DXGI_ADAPTER_DESC Desc;
 		pAdapter->GetDesc(&Desc);
 		// Mémoire dédiée (en megabytes).
-		memoire = (int)(Desc.DedicatedVideoMemory / 1024 / 1024);
+		memoire = static_cast<int>(Desc.DedicatedVideoMemory / 1024 / 1024);
 		// Nom de la carte video.
 		wcscpy_s(nomcarte, 100, Desc.Description);
-		// Faire le ménage pour éviter les « memory leaks »
-		DXRelacher(pOutput);
-		DXRelacher(pAdapter);
-		DXRelacher(pFactory);
 	}
 
 	InfoDispositif::InfoDispositif(DXGI_MODE_DESC modeDesc)
 	{
 		// Énumération des adaptateurs
-		IDXGIFactory* pFactory = nullptr;
-		CreateDXGIFactory(__uuidof(IDXGIFactory), (void**)&pFactory);
-		IDXGIAdapter* pAdapter;
-		std::vector <IDXGIAdapter*> vAdapters;
+		const ComPtr<IDXGIFactory> pFactory = DXCreate::DXGIFactory(0);
+		ComPtr<IDXGIAdapter> pAdapter;
+		std::vector<ComPtr<IDXGIAdapter>> vAdapters;
 		for (UINT i = 0;
-			pFactory->EnumAdapters(i, &pAdapter) != DXGI_ERROR_NOT_FOUND; ++i)
+			pFactory->EnumAdapters(i, pAdapter.ReleaseAndGetAddressOf()) != DXGI_ERROR_NOT_FOUND; ++i)
 		{
 			vAdapters.push_back(pAdapter);
 		}
@@ -62,18 +53,9 @@ namespace PM3D
 		// à moins d’avoir plusieurs cartes non-hybrides
 		*this = InfoDispositif(0);
 		// Obtenir la sortie 0 - le moniteur principal
-		IDXGIOutput* pOutput = nullptr;
-		vAdapters[0]->EnumOutputs(0, &pOutput);
+		const ComPtr<IDXGIOutput> pOutput = DXCreate::Output(vAdapters[0].Get(), 0, 0);
 
 		// Obtenir le mode le plus intéressant
-		pOutput->FindClosestMatchingMode(&modeDesc, &mode, nullptr);
-
-		// Faire le ménage pour éviter les « memory leaks »
-		DXRelacher(pOutput);
-		for (int i = 0; i < vAdapters.size(); ++i)
-		{
-			DXRelacher(vAdapters[i]);
-		}
-		DXRelacher(pFactory);
+		ThrowIfFailed(pOutput->FindClosestMatchingMode(&modeDesc, &mode, nullptr));
 	}
 }

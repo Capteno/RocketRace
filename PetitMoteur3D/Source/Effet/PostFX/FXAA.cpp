@@ -1,9 +1,14 @@
 ﻿#include "stdafx.h"
-#include "Core/MoteurWindows.h" 
-
 #include "Effet/PostFX/FXAA.h"
 
+#include "Effet/PostFX/PostFXManager.h"
+#include "Effet/Shader.h"
+#include "Effet/ShaderManager.h"
+#include "MeshObject/Sommet.h"
+#include "Utils/Constantes.h"
+#include "Utils/DXCreate.h"
 
+#include <d3dx11effect.h>
 
 namespace PM3D
 {
@@ -19,14 +24,13 @@ namespace PM3D
 		bd.ByteWidth = sizeof(PostFXParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
 		// ================== Shader ==================
-		pEffet = ShaderManager::GetInstance().GetShader("FXAA")->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader("FXAA").GetEffet();
 		
 		LumaPass = pEffet->GetTechniqueByName("FXAAEffect")->GetPassByName("Luma");
 		blurPass = pEffet->GetTechniqueByName("FXAAEffect")->GetPassByName("Blur");
-
 
 		// Créer l’organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
@@ -35,19 +39,13 @@ namespace PM3D
 		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
 
 		CreateSamplerState();
 	}
 
-
 	void FXAA::UpdateSize()
 	{
-		DXRelacher(pPostFXTexture1);
-		DXRelacher(pPostFXRTV1);
-		DXRelacher(pPostFXSRV1);
-
 		int width = pDispositif->GetLargeur();
 		int height = pDispositif->GetHauteur();
 
@@ -80,9 +78,9 @@ namespace PM3D
 
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
 
-		DXEssayer(pD3DDevice->CreateTexture2D(&postFXDesc, nullptr, &pPostFXTexture1), DXE_ERREURCREATIONTEXTURE);
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pPostFXTexture1, &descPostFXRTV, &pPostFXRTV1), DXE_ERREURCREATIONRENDERTARGET);
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pPostFXTexture1, &srvDesc, &pPostFXSRV1), DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+		pPostFXTexture1 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERREURCREATIONTEXTURE);
+		pPostFXRTV1 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture1.Get(), &descPostFXRTV, DXE_ERREURCREATIONRENDERTARGET);
+		pPostFXSRV1 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture1.Get(), &srvDesc, DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 	}
 
 	void FXAA::Draw()
@@ -110,12 +108,12 @@ namespace PM3D
 		sp.subpixelBlending = subpixelBlending;
 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Le sampler state 
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
@@ -124,7 +122,7 @@ namespace PM3D
 		blurPass->Apply(0, pImmediateContext);
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		variablePostFXTexture->SetResource(nullptr);
+		DetachTexture(variablePostFXTexture);
 		blurPass->Apply(0, pImmediateContext);
 	}
 }

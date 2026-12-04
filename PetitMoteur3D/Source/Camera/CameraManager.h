@@ -1,84 +1,89 @@
-#pragma once
+ï»¿#pragma once
 
-#include "Input/InputManager.h"
 #include "Camera/Camera.h"
-#include "Camera/VehiculeCamera.h"
-#include "Utils/Constantes.h"
+#include "Camera/CameraType.h"
 #include "Camera/SelectedView.h"
+#include "Camera/VehiculeCamera.h"
+#include "MeshObject/Objet3D.h"
 
-class CameraManager {
-private:
-    CameraManager() = default;
-    ~CameraManager() = default;
+#include <vector>
 
-    CameraManager(const CameraManager&) = delete;
-    CameraManager& operator=(const CameraManager&) = delete;
+namespace PM3D
+{
+    class CameraManager {
+    private:
+        CameraManager() = default;
+        ~CameraManager() = default;
 
-    float 		   width = 1920;
-    float 		   height = 1080;
+        CameraManager(const CameraManager&) = delete;
+        CameraManager& operator=(const CameraManager&) = delete;
 
-    Camera          freeCamera;        // Camera de debug
-    VehiculeCamera  levelCamera;       // Caméra vue de dessus
-    VehiculeCamera  firstPersonCamera; // First Person Camera
-    VehiculeCamera  thirdPersonCamera; // Third Person Camera
-    VehiculeCamera  backCamera;        // Camera regardant derrière le véhicule
+        float 		   width = 1920;
+        float 		   height = 1080;
 
-    ECameraType     currentTypeCamera = THIRD_PERSON;
-    ECameraType     lastCamera = THIRD_PERSON;
-	Camera*         pCurrentCamera          = &thirdPersonCamera;
-	VehiculeCamera* pCurrentVehiculeCamera  = &thirdPersonCamera;
-	Camera*         pLastCamera             = &thirdPersonCamera;
+        Camera          freeCamera;        // Camera de debug
+        VehiculeCamera  levelCamera;       // CamÃ©ra vue de dessus
+        VehiculeCamera  firstPersonCamera; // First Person Camera
+        VehiculeCamera  thirdPersonCamera; // Third Person Camera
+        VehiculeCamera  backCamera;        // Camera regardant derriÃ¨re le vÃ©hicule
 
-    bool isVKeyPreviouslyPressed = false;
-    bool seeFrustrumCulling = false;
+        ECameraType     currentTypeCamera = THIRD_PERSON;
+        ECameraType     lastCamera = THIRD_PERSON;
+    	Camera*         pCurrentCamera          = &thirdPersonCamera;
+    	VehiculeCamera* pCurrentVehiculeCamera  = &thirdPersonCamera;
+    	Camera*         pLastCamera             = &thirdPersonCamera;
 
-    std::vector<XMFLOAT4> planes;
+        bool isVKeyPreviouslyPressed = false;
+        bool seeFrustrumCulling = false;
 
-    SSelectedView::Enum SelectedView = SSelectedView::CURRENT_VIEW;
+        std::vector<DirectX::XMFLOAT4> planes;
 
-public:
-    static CameraManager& GetInstance() {
-        static CameraManager instance;
-        return instance;
-    }
+        SSelectedView::Enum SelectedView = SSelectedView::CURRENT_VIEW;
 
-    // Méthodes d'accès aux caméras
-    Camera&         GetFreeCamera() noexcept             { return freeCamera; }
-    VehiculeCamera& GetLevelCamera() noexcept            { return levelCamera; }
-    VehiculeCamera& GetFirstPersonCamera() noexcept      { return firstPersonCamera; }
-    VehiculeCamera& GetThirdPersonCamera() noexcept      { return thirdPersonCamera; }
-    VehiculeCamera& GetBackCamera() noexcept             { return backCamera; }
-    ECameraType     GetCurrentCameraType() noexcept      { return currentTypeCamera; }
-	Camera*         GetCurrentCamera() noexcept          { return pCurrentCamera; }
-	VehiculeCamera* GetCurrentVehiculeCamera() noexcept  { return pCurrentVehiculeCamera; }
+    public:
+        static CameraManager& GetInstance() {
+            static CameraManager instance;
+            return instance;
+        }
 
-    XMMATRIX GetCurrentMatViewProj();
+        // MÃ©thodes d'accÃ¨s aux camÃ©ras
+        Camera&         GetFreeCamera() noexcept             { return freeCamera; }
+        VehiculeCamera& GetLevelCamera() noexcept            { return levelCamera; }
+        VehiculeCamera& GetFirstPersonCamera() noexcept      { return firstPersonCamera; }
+        VehiculeCamera& GetThirdPersonCamera() noexcept      { return thirdPersonCamera; }
+        VehiculeCamera& GetBackCamera() noexcept             { return backCamera; }
+        ECameraType     GetCurrentCameraType() noexcept      { return currentTypeCamera; }
+    	Camera*         GetCurrentCamera() noexcept          { return pCurrentCamera; }
+    	VehiculeCamera* GetCurrentVehiculeCamera() noexcept  { return pCurrentVehiculeCamera; }
 
-	void SetSelectedView(SSelectedView::Enum view) noexcept { SelectedView = view; }
+        DirectX::XMMATRIX GetCurrentMatViewProj();
 
-    float GetWidth() const noexcept { return width; }
-    float GetHeight() const noexcept { return height; }
+    	void SetSelectedView(SSelectedView::Enum view) noexcept { SelectedView = view; }
 
-	bool GetSeeFrustrumCulling() const noexcept { return seeFrustrumCulling; }
-	void SetSeeFrustrumCulling(bool _boolean) noexcept { seeFrustrumCulling = _boolean; }
+        float GetWidth() const noexcept { return width; }
+        float GetHeight() const noexcept { return height; }
 
-    // Gestion des caméras
-    void HandleChangementCamera();
-    void HandleContactsCamera();
-    void HandleDeplacementFreeCamera(const float TempsEcoule);
-    void HandleRotationKeyboardFreeCamera(const float TempsEcoule);
-    void HandleRotationMouseFreeCamera();
+    	bool GetSeeFrustrumCulling() const noexcept { return seeFrustrumCulling; }
+    	void SetSeeFrustrumCulling(bool _boolean) noexcept { seeFrustrumCulling = _boolean; }
 
-    // Initialisation des caméras
-    void Init();
-    void HandleCameras(float tempsEcoule);
-    void ResetToThirdPersonCamera();
-    void UpdateSize();
-	void UpdateSize(int width, int height);
+        // Gestion des camÃ©ras
+        void HandleChangementCamera();
+        void HandleContactsCamera();
+        void HandleDeplacementFreeCamera(const float TempsEcoule);
+        void HandleRotationKeyboardFreeCamera(const float TempsEcoule);
+        void HandleRotationMouseFreeCamera();
 
-	void Cleanup() noexcept {
-	}
+        // Initialisation des camÃ©ras
+        void Init();
+        void HandleCameras(float tempsEcoule);
+        void ResetToThirdPersonCamera();
+        void UpdateSize();
+    	void UpdateSize(int width, int height);
 
-    void ExtractFrustumPlanes(XMMATRIX viewProjMatrix);
-    bool IsObjectInFrustrum(BoundingBox* boundingBox) noexcept;
-};
+    	void Cleanup() noexcept {
+    	}
+
+        void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
+        bool IsObjectInFrustrum(BoundingBox* boundingBox) noexcept;
+    };
+} // namespace PM3D

@@ -1,64 +1,70 @@
 #pragma once
-#include <functional>
+#include "Core/Moteur.h"
 #include "Core/MoteurWindows.h"
+#include "Utils/Chronometer.h"
 
-static std::function<void()> f_void = []() {};
+#include <functional>
 
-static std::function<void()> f_pause = []() noexcept {
-	switch (MoteurWindows::GetInstance().GetGameState()) {
+namespace PM3D
+{
+	static std::function<void()> f_void = []() {};
 
-		case GAME:
-			MoteurWindows::GetInstance().SetGameState(PAUSE);
-			Chronometer::GetInstance().Pause();
-			break;
+	static std::function<void()> f_pause = []() noexcept {
+		switch (MoteurWindows::GetInstance().GetGameState()) {
 
-		case PAUSE:
-			MoteurWindows::GetInstance().SetGameState(GAME);
-			Chronometer::GetInstance().Resume();
-			break;
+			case GAME:
+				MoteurWindows::GetInstance().SetGameState(PAUSE);
+				Chronometer::GetInstance().Pause();
+				break;
 
-		default:
-			break;
-	}
-};
-static std::function<void()> f_restart = []() {
-	BonusMalusManager::GetInstance().Reset();
-	BonusMalusManager::GetInstance().Update();
+			case PAUSE:
+				MoteurWindows::GetInstance().SetGameState(GAME);
+				Chronometer::GetInstance().Resume();
+				break;
 
-	SpaceManager::GetInstance().RestartGame();
-	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
+			default:
+				break;
+		}
+	};
+	static std::function<void()> f_restart = []() {
+		BonusMalusManager::GetInstance().Reset();
+		BonusMalusManager::GetInstance().Update();
 
-	CameraManager::GetInstance().ResetToThirdPersonCamera();
+		SpaceManager::GetInstance().RestartGame();
+		MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
 
-	LightManager::GetInstance().Restart();
+		CameraManager::GetInstance().ResetToThirdPersonCamera();
 
-	AudioManager::GetInstance().OnPlay(true);
-	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
-	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/DecaleGo");
+		LightManager::GetInstance().Restart();
 
-	UIManager::GetInstance().ResetCountdown();
-	UIManager::GetInstance().ResetTimeHalfTurn();
-};
+		AudioManager::GetInstance().OnPlay(true);
+		AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+		AudioManager::GetInstance().PlayLoadedEvent("event:/Event/DecaleGo");
 
-static std::function<void()> f_quit = []() noexcept {
-	MoteurWindows::GetInstance().Quit();
-};
+		UIManager::GetInstance().ResetCountdown();
+		UIManager::GetInstance().ResetTimeHalfTurn();
+	};
 
-static std::function<void()> f_fullscreen = []() {
-	MoteurWindows::GetInstance().ChangeFullScreen();
-};
+	static std::function<void()> f_quit = []() noexcept {
+		MoteurWindows::GetInstance().Quit();
+	};
 
-static std::function<void()> f_play = []() {
-	MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
-	AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
-};
+	static std::function<void()> f_fullscreen = []() {
+		MoteurWindows::GetInstance().ChangeFullScreen();
+	};
 
-static std::function<void()> f_volumeUp = []() {
-	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
-	AudioManager::GetInstance().RaiseVolume();
-};
+	static std::function<void()> f_play = []() {
+		MoteurWindows::GetInstance().SetGameState(COUNTDOWN);
+		AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+	};
 
-static std::function<void()> f_volumeDown = []() {
-	AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
-	AudioManager::GetInstance().DecreaseVolume();
-};
+	static std::function<void()> f_volumeUp = []() {
+		AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
+		AudioManager::GetInstance().RaiseVolume();
+	};
+
+	static std::function<void()> f_volumeDown = []() {
+		AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
+		AudioManager::GetInstance().DecreaseVolume();
+	};
+} // namespace PM3D

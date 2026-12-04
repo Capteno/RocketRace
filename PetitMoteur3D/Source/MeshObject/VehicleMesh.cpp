@@ -1,11 +1,20 @@
 ﻿#include "stdafx.h"
-#include "Core/MoteurWindows.h"
 #include "MeshObject/VehicleMesh.h"
+
 #include "Camera/CameraManager.h"
+#include "Core/MoteurWindows.h"
 #include "GameObject/Vehicle/VehicleManager.h"
-#include "Render/Texture/TextureManager.h"
 #include "Light/LightManager.h"
+#include "Light/TypeLight.h"
+#include "MeshObject/ObjetMesh.h"
+#include "MeshObject/Sommet.h"
+#include "Render/Texture/TextureManager.h"
+#include "Ressource/Chargeur.h"
 #include "Ressource/resource.h"
+
+#include <d3dx11effect.h>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -20,7 +29,6 @@ namespace PM3D
 		// Initialisation de l'effet
 		InitEffet();
 	}
-
 
 	void VehicleMesh::TransfertObjet(const IChargeur& chargeur)
 	{
@@ -44,14 +52,14 @@ namespace PM3D
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
@@ -62,7 +70,7 @@ namespace PM3D
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSM;
 		variableTextureSM = pEffet->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -76,31 +84,31 @@ namespace PM3D
 			if (indexDrawAmount)
 			{
 				XMMATRIX frontWheelsRotation = XMMatrixIdentity();
-				XMMATRIX matTranslation = XMMatrixIdentity();
+				XMMATRIX matWheelTranslation = XMMatrixIdentity();
 				XMMATRIX matTranslationInv = XMMatrixIdentity();
 
 				if (i == 0 || i == 1 || i == 2) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontLeft);
-					matTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontLeft.x, -posWheelFrontLeft.y, -posWheelFrontLeft.z);
 				}
 				else if (i == 3 || i == 4 || i == 5) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackLeft);
-					matTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackLeft.x, -posWheelBackLeft.y, -posWheelBackLeft.z);
 				}
 				else if (i == 14 || i == 15 || i == 16) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontRight);
-					matTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontRight.x, -posWheelFrontRight.y, -posWheelFrontRight.z);
 				}
 				else if (i == 17 || i == 18 || i == 19) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackRight);
-					matTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 				}
 
-				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matTranslation * matTranslationInit * matWorld;
+				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matWheelTranslation * matTranslationInit * matWorld;
 				sp.matWorld = XMMatrixTranspose(matWorldTemp);
 				sp.matWorldViewProj = XMMatrixTranspose(matWorldTemp * viewProj);
 
@@ -126,8 +134,8 @@ namespace PM3D
 
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-				pCB->SetConstantBuffer(pConstantBuffer);
-				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+				pCB->SetConstantBuffer(pConstantBuffer.Get());
+				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 				// IMPORTANT pour ajuster les param.
 				pPasse->Apply(0, pImmediateContext);
@@ -135,7 +143,7 @@ namespace PM3D
 			}
 		}
 
-		variableTextureSM->SetResource(nullptr);
+		DetachTexture(variableTextureSM);
 		pPasse->Apply(0, pImmediateContext);
 	}
 
@@ -154,14 +162,14 @@ namespace PM3D
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadowMapShadersParams sp;
 		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(typeLight);
@@ -174,31 +182,31 @@ namespace PM3D
 			if (indexDrawAmount)
 			{
 				XMMATRIX frontWheelsRotation = XMMatrixIdentity();
-				XMMATRIX matTranslation = XMMatrixIdentity();
+				XMMATRIX matWheelTranslation = XMMatrixIdentity();
 				XMMATRIX matTranslationInv = XMMatrixIdentity();
 
 				if (i == 0 || i == 1 || i == 2) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontLeft);
-					matTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontLeft.x, -posWheelFrontLeft.y, -posWheelFrontLeft.z);
 				}
 				else if (i == 3 || i == 4 || i == 5) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackLeft);
-					matTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackLeft.x, -posWheelBackLeft.y, -posWheelBackLeft.z);
 				}
 				else if (i == 14 || i == 15 || i == 16) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontRight);
-					matTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelFrontRight.x, -posWheelFrontRight.y, -posWheelFrontRight.z);
 				}
 				else if (i == 17 || i == 18 || i == 19) {
 					frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackRight);
-					matTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
+					matWheelTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
 					matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 				}
 
-				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matTranslation * matTranslationInit * matWorld;
+				XMMATRIX matWorldTemp = matTranslationInv * frontWheelsRotation * matWheelTranslation * matTranslationInit * matWorld;
 				sp.matLightWorldViewProj = XMMatrixTranspose(matWorldTemp * lightViewProj);
 
 				// IMPORTANT pour ajuster les param.
@@ -211,8 +219,8 @@ namespace PM3D
 
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffetSM->GetConstantBufferByName("param");
-				pCB->SetConstantBuffer(pConstantBuffer);
-				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+				pCB->SetConstantBuffer(pConstantBuffer.Get());
+				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustrum, on draw pas
 			}

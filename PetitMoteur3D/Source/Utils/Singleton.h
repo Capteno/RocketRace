@@ -1,16 +1,16 @@
-#pragma once
+ï»¿#pragma once
 
 namespace PM3D
 {
     //
-	//   TEMPLATE : CSingleton
+	//   TEMPLATEÂ : CSingleton
 	//
-	//   BUT : Template servant à construire un objet unique
+	//   BUTÂ : Template servant Ã  construire un objet unique
 	//
-	//   COMMENTAIRES :
+	//   COMMENTAIRESÂ :
 	//
-	//        Comme plusieurs de nos objets représenteront des éléments uniques 
-	//		  du système (ex: le moteur lui-même, le lien vers 
+	//        Comme plusieurs de nos objets reprÃ©senteront des Ã©lÃ©ments uniques 
+	//		  du systÃ¨me (ex: le moteur lui-mÃªme, le lien vers 
 	//        le dispositif Direct3D), l'utilisation d'un singleton 
 	//        nous simplifiera plusieurs aspects.
 	//
@@ -26,7 +26,7 @@ namespace PM3D
 
 	protected :
 
-        // Constructeur par défaut
+        // Constructeur par dÃ©faut
 		CSingleton(void) noexcept{}
 	
         // Destructeur
@@ -34,11 +34,11 @@ namespace PM3D
 
 	private :
 
-        // Données membres
+        // DonnÃ©es membres
         static T Instance; // Instance de la classe
 
-		// Déclarer les opérations de copie sans les
-		// définir, pour empêcher leur utilisation
+		// DÃ©clarer les opÃ©rations de copie sans les
+		// dÃ©finir, pour empÃªcher leur utilisation
         CSingleton(CSingleton&);
         void operator =(CSingleton&);
   

@@ -2,17 +2,22 @@
 
 #include "GameObject/PhysXObject.h"
 
-class PhysXDynamicObject : public PhysXObject {
-protected:
-	PxRigidBody* rigidDynamic;
+#include <PxPhysicsAPI.h>
 
-public:
-	PhysXDynamicObject() noexcept;
-	PhysXDynamicObject(const PhysXDynamicObject&) = default;
-	PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
-	PhysXDynamicObject(PxRigidBody* rigidDynamic) noexcept;
-	virtual ~PhysXDynamicObject();
+namespace PM3D
+{
+	class PhysXDynamicObject : public PhysXObject {
+	protected:
+		physx::PxRigidBody* rigidDynamic;
 
-	PxRigidBody* GetRigidDynamic() noexcept { return rigidDynamic; }
-	void SetRigidDynamic(PxRigidBody* _rigidDynamic) noexcept { rigidDynamic = _rigidDynamic; }
-};
+	public:
+		PhysXDynamicObject() noexcept;
+		PhysXDynamicObject(const PhysXDynamicObject&) = default;
+		PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
+		PhysXDynamicObject(physx::PxRigidBody* rigidDynamic) noexcept;
+		virtual ~PhysXDynamicObject();
+
+		physx::PxRigidBody* GetRigidDynamic() noexcept { return rigidDynamic; }
+		void SetRigidDynamic(physx::PxRigidBody* _rigidDynamic) noexcept { rigidDynamic = _rigidDynamic; }
+	};
+} // namespace PM3D

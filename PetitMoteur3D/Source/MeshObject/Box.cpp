@@ -1,12 +1,19 @@
 ﻿#include "stdafx.h"
 #include "MeshObject/Box.h"
 
+#include "Core/MoteurWindows.h"
 #include "Light/LightManager.h"
-#include "stdafx.h" 
-#include "MeshObject/Sommet.h" 
-#include "Core/MoteurWindows.h" 
-#include "Ressource/resource.h" 
-#include "Utils/util.h" 
+#include "Light/TypeLight.h"
+#include "MeshObject/Sommet.h"
+#include "Render/Texture/Texture.h"
+#include "Ressource/resource.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+#include <vector>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -37,7 +44,7 @@ namespace PM3D
 		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
 		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
 
-		std::unique_ptr<Sommet[]> sommets(new Sommet[24]{
+		std::vector<Sommet> sommets{
 			// Le devant du bloc 
 			Sommet(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
 			Sommet(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
@@ -68,7 +75,7 @@ namespace PM3D
 			Sommet(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
 			Sommet(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
 			Sommet(point[2], n5, XMFLOAT2(0.0f, 1.0f))
-			});
+			};
 
 		uint16_t index_bloc[36] =
 		{
@@ -98,9 +105,8 @@ namespace PM3D
 
 		D3D11_SUBRESOURCE_DATA InitData;
 		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = sommets.get();
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),
-			0);
+		InitData.pSysMem = sommets.data();
+		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		// Création de l’index buffer et copie des indices 
 		ZeroMemory(&bd, sizeof(bd));
@@ -110,18 +116,12 @@ namespace PM3D
 		bd.CPUAccessFlags = 0;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = index_bloc;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer),
-			0);
+		pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
 
 		InitEffet();
 
 		vertices = std::move(sommets);
 		InitBoundingBox(24);
-	}
-
-	void Box::Anime(float tempsEcoule) noexcept
-	{
-
 	}
 
 	void Box::Draw()
@@ -140,13 +140,13 @@ namespace PM3D
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Sommet);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R16_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
@@ -168,12 +168,12 @@ namespace PM3D
 		sp.puissance				= 1.0f;
 		sp.bTex						= (!pTextureD3D) ? 0.0f : 1.0f;
 
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSM;
 		variableTextureSM = pEffet->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -190,14 +190,14 @@ namespace PM3D
 
 		// Nous n’avons qu’un seul CBuffer 
 		ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
 
 		// **** Rendu de l’objet 
 		pPasse->Apply(0, pImmediateContext);
 
 		pImmediateContext->DrawIndexed(36, 0, 0);
 
-		variableTextureSM->SetResource(nullptr);
+		DetachTexture(variableTextureSM);
 		pPasse->Apply(0, pImmediateContext);
 	}
 
@@ -220,13 +220,13 @@ namespace PM3D
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Sommet);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R16_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadowMapShadersParams sp;
@@ -236,12 +236,12 @@ namespace PM3D
 
 		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
 		ID3DX11EffectConstantBuffer* pCB = pEffetSM->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// **** Rendu de l’objet 
 		if (isSpot)

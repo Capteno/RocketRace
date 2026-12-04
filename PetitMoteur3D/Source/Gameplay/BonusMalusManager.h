@@ -1,51 +1,54 @@
 #pragma once
 
-class BonusMalusManager
+namespace PM3D
 {
-private:
-	int timePixelisation;
-	int timeResize;
-	int timeColorEffect;
-	int timeNight;
+	class BonusMalusManager
+	{
+	private:
+		int timePixelisation	= -1;
+		int timeResize			= -1;
+		int timeColorEffect		= -1;
+		int timeNight			= -1;
 
-	int timeBoost;
-	int timeSuperBoost;
-	int timeSuperSuperBoost;
+		int timeBoost			= -1;
+		int timeSuperBoost		= -1;
+		int timeSuperSuperBoost = -1;
 
-	bool isFullScreen;
-	int previousPosX;
-	int previousPosY;
-	int previousWidth;
-	int previousHeight;
+		bool isFullScreen		= false;
+		int previousPosX		= 0;
+		int previousPosY		= 0;
+		int previousWidth		= 0;
+		int previousHeight		= 0;
 
-	BonusMalusManager() = default;
-	~BonusMalusManager() = default;
+		BonusMalusManager() = default;
+		~BonusMalusManager() = default;
 
-	BonusMalusManager(BonusMalusManager const&) = delete;
-	void operator=(BonusMalusManager const&) = delete;
+		BonusMalusManager(BonusMalusManager const&) = delete;
+		void operator=(BonusMalusManager const&) = delete;
 
-public:
+	public:
 
-	static BonusMalusManager& GetInstance() noexcept {
-		static BonusMalusManager instance;
-		return instance;
-	}
+		static BonusMalusManager& GetInstance() noexcept {
+			static BonusMalusManager instance;
+			return instance;
+		}
 
-	int GetResizeTime() const noexcept			{ return timeResize; }
-	int GetPixelisationTime() const noexcept		{ return timePixelisation; }
-	int GetColorEffectTime() const noexcept		{ return timeColorEffect; }
-	int GetNightTime() const noexcept			{ return timeNight; }
+		int GetResizeTime() const noexcept			{ return timeResize; }
+		int GetPixelisationTime() const noexcept		{ return timePixelisation; }
+		int GetColorEffectTime() const noexcept		{ return timeColorEffect; }
+		int GetNightTime() const noexcept			{ return timeNight; }
 
-	void Init() noexcept;
-	void Reset() noexcept;
+		void Init() noexcept;
+		void Reset() noexcept;
 
-	void Resize();
-	void Pixelisation() noexcept;
-	void ColorEffect() noexcept;
-	void Night() noexcept;
-	void Boost() noexcept;
-	void SuperBoost() noexcept;
-	void SuperSuperBoost() noexcept;
+		void Resize();
+		void Pixelisation() noexcept;
+		void ColorEffect() noexcept;
+		void Night() noexcept;
+		void Boost() noexcept;
+		void SuperBoost() noexcept;
+		void SuperSuperBoost() noexcept;
 
-	void Update();
-};
+		void Update();
+	};
+} // namespace PM3D

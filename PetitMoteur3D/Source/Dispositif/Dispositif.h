@@ -1,8 +1,8 @@
-#pragma once
+ï»¿#pragma once
 
 namespace PM3D
 {
-	// Constantes pour mode fenêtré ou plein écran 
+	// Constantes pour mode fenÃªtrÃ© ou plein Ã©cran 
 	enum CDS_MODE
 	{
 		CDS_FENETRE,
@@ -11,8 +11,8 @@ namespace PM3D
 	// 
 	// Classe : CDispositif 
 	// 
-	// BUT : Classe servant à construire un objet Dispositif 
-	// qui implantera les aspects "génériques" du dispositif de 
+	// BUT : Classe servant Ã  construire un objet Dispositif 
+	// qui implantera les aspects "gÃ©nÃ©riques" du dispositif de 
 	// rendu 
 	// 
 	class Dispositif

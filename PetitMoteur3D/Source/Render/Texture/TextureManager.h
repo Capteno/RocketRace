@@ -1,7 +1,9 @@
 #pragma once
 #include "Render/Texture/Texture.h"
-#include <vector>
+
 #include <memory>
+#include <string>
+#include <vector>
 namespace PM3D
 {
 	class DispositifD3D11;
@@ -17,9 +19,6 @@ namespace PM3D
 		Texture* GetTexture(const std::wstring& filename) noexcept;
 
 		void Cleanup() noexcept {
-			for (auto& pTexture : ListeTextures)
-				pTexture.release();
-
 			ListeTextures.clear();
 		}
 	private:

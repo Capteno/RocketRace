@@ -1,6 +1,8 @@
 #pragma once
 #include "Effet/PostFX/PostFX.h"
 
+#include <string>
+
 namespace PM3D
 {
 	class NoParamPostFX : public PostFX

@@ -44,10 +44,10 @@
     <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
     <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
-    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NativeRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
-    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|x64'">AllRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NativeRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
     <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
   </PropertyGroup>
@@ -58,11 +58,11 @@
     <ExternalIncludePath>$(SolutionDir)ThirdParty;$(SolutionDir)ThirdParty\PhysX\include;$(SolutionDir)ThirdParty\PhysX;$(SolutionDir)ThirdParty\Effects11\include;$(SolutionDir)ThirdParty\FMOD\include;$(SolutionDir)ThirdParty\RapidJSON\include;$(SolutionDir)ThirdParty\DirectXTex;$(ExternalIncludePath)</ExternalIncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
     <EnableClangTidyCodeAnalysis>false</EnableClangTidyCodeAnalysis>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <RunCodeAnalysis>false</RunCodeAnalysis>
+    <RunCodeAnalysis>true</RunCodeAnalysis>
     <EnableClangTidyCodeAnalysis>false</EnableClangTidyCodeAnalysis>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
@@ -73,15 +73,16 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
-      <WarningLevel>Level3</WarningLevel>
+      <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
       <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
       <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
       <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
+      <TreatWarningAsError>true</TreatWarningAsError>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -111,14 +112,15 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
-      <WarningLevel>Level3</WarningLevel>
+      <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
       <ConformanceMode>true</ConformanceMode>
       <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
       <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
       <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
+      <TreatWarningAsError>true</TreatWarningAsError>
     </ClCompile>
     <Link>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -154,37 +156,49 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="Source\Space\Biome.cpp" />
     <ClCompile Include="Source\Space\BiomeChaud.cpp" />
@@ -207,14 +221,12 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
     <ClCompile Include="Source\MeshObject\Objet3D.cpp" />
     <ClCompile Include="Source\Particle\ParticleManager.cpp" />
     <ClCompile Include="Source\Particle\ParticleSystem.cpp" />
-    <ClCompile Include="Source\Particle\ParticleType.cpp" />
     <ClCompile Include="Source\Space\Animaux\Penguin.cpp" />
     <ClCompile Include="Source\Space\Animaux\PolarBear.cpp" />
     <ClCompile Include="Source\Effet\PostFX\PostFXManager.cpp" />
     <ClCompile Include="Source\Light\ProjTunnel.cpp" />
     <ClCompile Include="Source\Effet\PostFX\RadialBlur.cpp" />
     <ClCompile Include="Source\Effet\Shader.cpp" />
-    <ClCompile Include="Source\Effet\ShaderManager.cpp" />
     <ClCompile Include="Source\Light\SpotTunnel.cpp" />
     <ClCompile Include="Source\MeshObject\StormMesh.cpp" />
     <ClCompile Include="Source\Camera\Camera.cpp" />
@@ -226,9 +238,7 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
     <ClCompile Include="Source\Dispositif\InfoDispositif.cpp" />
     <ClCompile Include="Source\GameObject\DirectXMeshObject.cpp" />
     <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp" />
-    <ClCompile Include="Source\GameObject\GameObject.cpp" />
     <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp" />
-    <ClCompile Include="Source\GameObject\PhysXObject.cpp" />
     <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp" />
     <ClCompile Include="Source\GameObject\StaticMeshObject.cpp" />
     <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp" />
@@ -239,7 +249,9 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\ImGui\imgui_demo.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -247,7 +259,9 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\ImGui\imgui_draw.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -255,7 +269,9 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_dx11.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -263,7 +279,9 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_win32.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -271,7 +289,9 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\ImGui\imgui_tables.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -279,7 +299,9 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="..\ThirdParty\ImGui\imgui_widgets.cpp">
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
@@ -287,24 +309,26 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="Source\MeshObject\ObjetMesh.cpp" />
     <ClCompile Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
       <EnablePREfast>false</EnablePREfast>
-      <AdditionalOptions>%(AdditionalOptions) /analyze-</AdditionalOptions>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="Source\Space\SpaceManager.cpp" />
     <ClCompile Include="Source\Render\Texture\TextureManager.cpp" />
     <ClCompile Include="Source\Utils\Horloge.cpp" />
-    <ClCompile Include="Source\Core\Moteur.cpp" />
     <ClCompile Include="Source\Core\MoteurWindows.cpp" />
     <ClCompile Include="Source\Core\PetitMoteur3D.cpp" />
     <ClCompile Include="Source\PhysX\PhysXManager.cpp" />
     <ClCompile Include="Source\Space\PlanetManager.cpp" />
-    <ClCompile Include="Source\Render\RenderManager.cpp" />
     <ClCompile Include="Source\MeshObject\Skybox.cpp" />
     <ClCompile Include="Source\MeshObject\Sommet.cpp" />
     <ClCompile Include="Source\stdafx.cpp">
@@ -313,7 +337,6 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
     </ClCompile>
     <ClCompile Include="Source\Render\Texture\Texture.cpp" />
     <ClCompile Include="Source\UI\UIElement.cpp" />
-    <ClCompile Include="Source\UI\UIImage.cpp" />
     <ClCompile Include="Source\UI\UIManager.cpp" />
     <ClCompile Include="Source\UI\UITexte.cpp" />
     <ClCompile Include="Source\Utils\util.cpp" />
@@ -426,6 +449,8 @@ xcopy /y /d "$(SolutionDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"
     <ClInclude Include="Source\UI\UIElement.h" />
     <ClInclude Include="Source\UI\UIManager.h" />
     <ClInclude Include="Source\Utils\util.h" />
+    <ClInclude Include="Source\Utils\DXCreate.h" />
+    <ClInclude Include="Source\Utils\DXError.h" />
     <ClInclude Include="Source\Camera\VehiculeCamera.h" />
   </ItemGroup>
   <ItemGroup>

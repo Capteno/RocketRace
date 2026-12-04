@@ -1,24 +1,23 @@
 #pragma once
 
-#include <vector>
-#include "GameObject/DirectXMeshObject.h"
-
-class RenderManager
+namespace PM3D
 {
-private:
-    RenderManager() = default;
-    ~RenderManager() = default;
+    class RenderManager
+    {
+    private:
+        RenderManager() = default;
+        ~RenderManager() = default;
 
-    RenderManager(const RenderManager&) = delete;
-    RenderManager& operator=(const RenderManager&) = delete;
+        RenderManager(const RenderManager&) = delete;
+        RenderManager& operator=(const RenderManager&) = delete;
 
+    public:
+        static RenderManager& GetInstance() noexcept {
+            static RenderManager instance;
+            return instance;
+        }
 
-public:
-    static RenderManager& GetInstance() noexcept {
-        static RenderManager instance;
-        return instance;
-    }
-
-	void Cleanup() noexcept {
-	}
-};
+    	void Cleanup() noexcept {
+    	}
+    };
+} // namespace PM3D

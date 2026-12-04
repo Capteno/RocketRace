@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Effet/PostFX/PostFX.h"
 
 namespace PM3D
@@ -10,9 +10,8 @@ namespace PM3D
 		struct PostFXParams // toujours un multiple de 16 pour les constantes
 		{
 			float		blurLevel;		// Seuil de contraste pour le flou.
-			XMFLOAT3	remplissage;	// Ne sert � rien, garanti le multiple de 16
+			DirectX::XMFLOAT3	remplissage;	// Ne sert à rien, garanti le multiple de 16
 		};
-
 
 	public:
 		RadialBlur() {

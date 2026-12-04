@@ -1,9 +1,13 @@
 ﻿#include "stdafx.h"
-#include "Core/MoteurWindows.h" 
-
 #include "Effet/PostFX/NoParamPostFX.h"
 
+#include "Effet/PostFX/PostFXManager.h"
+#include "Effet/Shader.h"
+#include "Effet/ShaderManager.h"
+#include "MeshObject/Sommet.h"
+#include "Utils/DXCreate.h"
 
+#include <d3dx11effect.h>
 
 namespace PM3D
 {
@@ -19,10 +23,10 @@ namespace PM3D
 		bd.ByteWidth = sizeof(PostFXParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer));
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
 		// ================== Shader ==================
-		pEffet = ShaderManager::GetInstance().GetShader(fxName)->GetEffet();
+		pEffet = ShaderManager::GetInstance().GetShader(fxName).GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
@@ -33,8 +37,7 @@ namespace PM3D
 		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, &pVertexLayout), DXE_CREATIONLAYOUT);
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Sommet::layout, Sommet::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
 
 		CreateSamplerState();
 	}
@@ -47,7 +50,7 @@ namespace PM3D
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
 		variablePostFXTexture = pEffet->GetVariableByName("textureEntree")->AsShaderResource();
@@ -58,7 +61,7 @@ namespace PM3D
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		variablePostFXTexture->SetResource(nullptr);
+		DetachTexture(variablePostFXTexture);
 		pPasse->Apply(0, pImmediateContext);
 	}
 }

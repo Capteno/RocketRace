@@ -1,18 +1,16 @@
-#pragma once 
-#include "stdafx.h" 
+ï»¿#pragma once 
 #include "Dispositif/DispositifD3D11.h"
+#include "Light/LightParams.h"
+#include "Light/TypeLight.h"
 #include "MeshObject/Sommet.h"
 #include "Utils/Constantes.h"
-#include "Particle/ParticleType.h"
-#include "d3dx11effect.h"
-#include "Light/LightParams.h"
+#include "Utils/DXCreate.h"
 
-#include <limits>
-#include <vector>
+#include <d3dx11effect.h>
+
 #include <memory>
-#include <string>
+#include <vector>
 
-using namespace DirectX;
 namespace PM3D
 {
 	struct BoundingBox {
@@ -26,27 +24,27 @@ namespace PM3D
 	// 
 	class Objet3D {
 	protected:
-		XMMATRIX matWorld = XMMatrixIdentity();
-		XMMATRIX matScaling = XMMatrixIdentity();
-		XMMATRIX matRotation = XMMatrixIdentity();
-		XMMATRIX matTranslation = XMMatrixIdentity();
+		DirectX::XMMATRIX matWorld = DirectX::XMMatrixIdentity();
+		DirectX::XMMATRIX matScaling = DirectX::XMMatrixIdentity();
+		DirectX::XMMATRIX matRotation = DirectX::XMMatrixIdentity();
+		DirectX::XMMATRIX matTranslation = DirectX::XMMatrixIdentity();
 
 		std::unique_ptr <BoundingBox> AABB;
 		std::unique_ptr <BoundingBox> AABBWorld;
 
-		std::unique_ptr<Sommet[]> vertices;
+		std::vector<Sommet> vertices;
 		size_t nbSommets = 0;
 
-		ID3D11SamplerState* pSampleState = nullptr;
+		ComPtr<ID3D11SamplerState> pSampleState;
 		DispositifD3D11* pDispositif = nullptr;
 
 		// Pour l'objet 3D
-		ID3D11Buffer* pVertexBuffer = nullptr;
-		ID3D11Buffer* pIndexBuffer = nullptr;
+		ComPtr<ID3D11Buffer> pVertexBuffer;
+		ComPtr<ID3D11Buffer> pIndexBuffer;
 
 		// Pour les effets et shaders
-		ID3D11Buffer* pConstantBuffer = nullptr;
-		ID3D11InputLayout* pVertexLayout = nullptr;
+		ComPtr<ID3D11Buffer> pConstantBuffer;
+		ComPtr<ID3D11InputLayout> pVertexLayout;
 
 		// Pour les ombres
 		ID3DX11Effect* pEffet = nullptr;
@@ -62,47 +60,47 @@ namespace PM3D
 
 		struct ShadersParams // toujours un multiple de 16 pour les constantes
 		{
-			XMMATRIX	matWorldViewProj;		// la matrice totale
-			XMMATRIX	matWorld;				// matrice de transformation dans le monde
+			DirectX::XMMATRIX	matWorldViewProj{};		// la matrice totale
+			DirectX::XMMATRIX	matWorld{};				// matrice de transformation dans le monde
 			
-			XMVECTOR	vCamera;				// la position de la caméra
+			DirectX::XMVECTOR	vCamera{};				// la position de la camÃ©ra
 
-			LightParams lights[NB_LIGHTS];		// les paramètres des lumières
+			LightParams lights[NB_LIGHTS];		// les paramÃ¨tres des lumiÃ¨res
 
-			XMVECTOR	vAMat;					// la valeur ambiante du matériau
-			XMVECTOR	vDMat;					// la valeur diffuse du matériau
-			XMVECTOR	vSMat;					// la valeur spéculaire du matériau
+			DirectX::XMVECTOR	vAMat{};				// la valeur ambiante du matÃ©riau
+			DirectX::XMVECTOR	vDMat{};				// la valeur diffuse du matÃ©riau
+			DirectX::XMVECTOR	vSMat{};				// la valeur spÃ©culaire du matÃ©riau
 
-			float		puissance;				// la puissance de spécularité
-			float		bTex;					// Texture ou materiau
-			XMFLOAT2	remplissage;			// Ne sert à rien, garanti le multiple de 16
+			float		puissance = 0.0f;		// la puissance de spÃ©cularitÃ©
+			float		bTex = 0.0f;			// Texture ou materiau
+			DirectX::XMFLOAT2	remplissage{};			// Ne sert Ã  rien, garanti le multiple de 16
 		};
 
 		struct ShadowMapShadersParams
 		{
-			XMMATRIX	matLightWorldViewProj;	// la matrice totale
+			DirectX::XMMATRIX	matLightWorldViewProj;	// la matrice totale
 		};
+
+		// DÃ©tache la texture du shader avant de rÃ©utiliser la ressource comme cible de rendu (shadow map, post-process).
+		// MÃªme effet que SetResource(nullptr), mais l'annotation SAL de SetResource refuse nullptr alors que celle de SetResourceArray l'accepte.
+		static void DetachTexture(ID3DX11EffectShaderResourceVariable* variable)
+		{
+			ID3D11ShaderResourceView* none = nullptr;
+			variable->SetResourceArray(&none, 0, 1);
+		}
 
 	public:
 
-		XMMATRIX GetMatRot() noexcept { return matRotation; }
-		XMMATRIX GetMatWorld() noexcept { return matWorld; }
+		DirectX::XMMATRIX GetMatRot() noexcept { return matRotation; }
+		DirectX::XMMATRIX GetMatWorld() noexcept { return matWorld; }
 
 		Objet3D() noexcept;
-		virtual ~Objet3D() {
-			DXRelacher(pVertexBuffer);
-			DXRelacher(pIndexBuffer);
-			DXRelacher(pConstantBuffer);
-			DXRelacher(pVertexLayout);
-			DXRelacher(pSampleState);
-		}
+		virtual ~Objet3D() = default;
 
-		virtual void Anime(float tempsEcoule) noexcept {};
 		virtual void InitEffet();
-		// Pas de noexcept sur ces implémentations vides : les redéfinitions peuvent lever
-		virtual void Draw() {};
-		virtual void DrawShadowMap(STypeLight::Enum typeLight) {};
-		virtual void SetTexture(Texture* pTexture) noexcept {};
+
+		virtual void Draw() = 0;
+		virtual void DrawShadowMap(STypeLight::Enum /*typeLight*/) {}	// Seuls les maillages qui projettent une ombre la redÃ©finissent
 
 		BoundingBox* GetBoundingBox() noexcept { return AABBWorld.get(); }
 		void SetBoundingBox(std::unique_ptr<BoundingBox> _AABB) noexcept { AABB = std::move(_AABB); }
@@ -116,34 +114,21 @@ namespace PM3D
 			UpdateBoundingBoxWorld();
 		}
 
-		void UpdateMatScaling(XMMATRIX newMatScaling) {
+		void UpdateMatScaling(DirectX::XMMATRIX newMatScaling) {
 			matScaling = newMatScaling;
 			UpdateMatWorld();
 		}
 
-		void UpdateMatRotation(XMMATRIX newMatRotation) {
+		void UpdateMatRotation(DirectX::XMMATRIX newMatRotation) {
 			matRotation = newMatRotation;
 			UpdateMatWorld();
 		}
 
-		void UpdateMatTranslation(XMMATRIX newMatTranslation) {
+		void UpdateMatTranslation(DirectX::XMMATRIX newMatTranslation) {
 			matTranslation = newMatTranslation;
 			UpdateMatWorld();
 		}
 
 		void CreateSamplerState();
-
-		// Pas de noexcept sur Ajouter*/UpdateBuffers vides : les redéfinitions allouent ou appellent D3D
-		virtual size_t AjouterSpriteTexte(ID3D11ShaderResourceView* pTexture, int _x, int _y) { return 0; }
-		virtual size_t AjouterSprite(std::string NomTexture, int _x, int _y, int _dx = 0, int _dy = 0) { return 0; }
-		virtual size_t AjouterPanneau(const std::string& NomTexture, const XMFLOAT3& _position,
-			float _dx = 0.0f, float _dy = 0.0f) { return 0; }
-		virtual void ClearSprites() noexcept {};
-		virtual void Hide(size_t key) noexcept {}
-		virtual void Show(size_t key) noexcept {}
-		virtual void Move(size_t key, float newX, float newY) noexcept {}
-		virtual void Rotate(size_t key, float angle) noexcept {}
-		virtual void UpdateBuffers(ParticleType* m_particleList, int m_currentParticleCount, float m_particleSize) {}
-		virtual void Update(size_t key, float val) noexcept {}
 	};
 } // namespace PM3D

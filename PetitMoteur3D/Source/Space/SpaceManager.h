@@ -1,54 +1,60 @@
-#pragma once
+﻿#pragma once
 
+#include "GameObject/DirectXMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
+#include "GameObject/Vehicle/VehicleManager.h"
+#include "Light/TypeLight.h"
 
-class SpaceManager
+#include <memory>
+
+namespace PM3D
 {
-private:
-    SpaceManager() = default;
-    ~SpaceManager() = default;
+    class SpaceManager
+    {
+    private:
+        SpaceManager() = default;
+        ~SpaceManager() = default;
 
-    SpaceManager(const SpaceManager&) = delete;
-    SpaceManager& operator=(const SpaceManager&) = delete;
+        SpaceManager(const SpaceManager&) = delete;
+        SpaceManager& operator=(const SpaceManager&) = delete;
 
-    DirectXMeshObject* pObjectSkybox = nullptr;
-    StaticMeshObject* pStorm = nullptr;
+        std::unique_ptr<DirectXMeshObject> pObjectSkybox;
+        std::unique_ptr<StaticMeshObject> pStorm;
 
-    unsigned int level = 0;
-    bool isStormHemisphereTop = true;
+        unsigned int level = 0;
+        bool isStormHemisphereTop = true;
 
-public:
-    static SpaceManager& GetInstance() noexcept {
-        static SpaceManager instance;
-        return instance;
-    }
+    public:
+        static SpaceManager& GetInstance() noexcept {
+            static SpaceManager instance;
+            return instance;
+        }
 
-    float GetPercent(); // Distance en pourcentage entre le v�hicule et la tempete
+        float GetPercent(); // Distance en pourcentage entre le véhicule et la tempete
 
-    StaticMeshObject* GetStorm() noexcept { return pStorm; }
-    bool GetIsStormHemisphereTop() const noexcept { return isStormHemisphereTop; }
+        StaticMeshObject* GetStorm() noexcept { return pStorm.get(); }
+        bool GetIsStormHemisphereTop() const noexcept { return isStormHemisphereTop; }
 
-    int  GetCurrentLevel() const noexcept { return level; }
-    void RestartLevel() noexcept { level = 1; VehicleManager::GetInstance().GetVehicle()->RestartLevel(); }
-    void RestartGame();
+        int  GetCurrentLevel() const noexcept { return level; }
+        void RestartLevel() noexcept { level = 1; VehicleManager::GetInstance().GetVehicle()->RestartLevel(); }
+        void RestartGame();
 
-    void Init();
+        void Init();
 
-	void InitSkybox();
-    void InitStorm();
+    	void InitSkybox();
+        void InitStorm();
 
-	void SimulateGravity();
+    	void SimulateGravity();
 
-    void Update();
+        void Update();
 
-    void MoveStorm();
+        void MoveStorm();
 
-	void Anime(float tempsEcoule);
+    	void Draw();
+    	void DrawTransparent();
 
-	void Draw();
-	void DrawTransparent();
+    	void DrawShadowMap(STypeLight::Enum typeLight);
 
-	void DrawShadowMap(STypeLight::Enum typeLight);
-
-	void Cleanup();
-};
+    	void Cleanup();
+    };
+} // namespace PM3D

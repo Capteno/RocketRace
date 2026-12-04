@@ -1,20 +1,23 @@
-#include "stdafx.h"
-#include "Dispositif/DispositifD3D11.h"
+ï»¿#include "stdafx.h"
 #include "Render/Texture/TextureManager.h"
+
+#include "Render/Texture/Texture.h"
+
+#include <memory>
 #include <string>
 namespace PM3D
 {
 	Texture* TextureManager::GetNewTexture(const std::wstring&
 		filename)
 	{
-		// On vérifie si la texture est déjà dans notre liste
+		// On vÃ©rifie si la texture est dÃ©jÃ  dans notre liste
 		Texture* pTexture = GetTexture(filename);
-		// Si non, on la crée
+		// Si non, on la crÃ©e
 		if (!pTexture)
 		{
 			auto texture = std::make_unique<Texture>(filename);
 			pTexture = texture.get();
-			// Puis, il est ajouté à la scène
+			// Puis, il est ajoutÃ© Ã  la scÃ¨ne
 			ListeTextures.push_back(std::move(texture));
 		}
 		assert(pTexture);
@@ -24,14 +27,14 @@ namespace PM3D
 	Texture* TextureManager::GetNewTextureCubeMap(const std::wstring&
 		filename)
 	{
-		// On vérifie si la texture est déjà dans notre liste
+		// On vÃ©rifie si la texture est dÃ©jÃ  dans notre liste
 		Texture* pTexture = GetTexture(filename);
-		// Si non, on la crée
+		// Si non, on la crÃ©e
 		if (!pTexture)
 		{
 			auto texture = std::make_unique<Texture>(filename, true);
 			pTexture = texture.get();
-			// Puis, il est ajouté à la scène
+			// Puis, il est ajoutÃ© Ã  la scÃ¨ne
 			ListeTextures.push_back(std::move(texture));
 		}
 		assert(pTexture);

@@ -1,11 +1,19 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "Ressource/ChargeurOBJ.h"
-#include <fstream>
-#include <sstream>
+
+#include "Ressource/Chargeur.h"
+
 #include <cerrno>
-#include <cstring> 
+#include <cstring>
+#include <fstream>
 #include <iostream>
+#include <sstream>
+#include <stdexcept>
+#include <string>
 #include <system_error>
+#include <vector>
+
+using namespace DirectX;
 
 namespace
 {
@@ -60,7 +68,7 @@ namespace PM3D
 
 	void ChargeurOBJ::Chargement(const ParametresChargement& param, bool isPhysX)
 	{
-		// On suppose que tout est au même endroit 
+		// On suppose que tout est au mÃªme endroit 
 		cheminModele = param.NomChemin;
 		std::string binFilePath = cheminModele + param.NomFichier + "_Mesh.cache";
 
@@ -69,7 +77,7 @@ namespace PM3D
 			return;
 		}
 
-		// Les indices de OBJ commencent à 1
+		// Les indices de OBJ commencent Ã  1
 		Position.emplace_back(0.0f, 0.0f, 0.0f);
 		CoordTex.emplace_back(0.0f, 0.0f);
 		Normale.emplace_back(0.0f, 0.0f, 0.0f);
@@ -80,8 +88,6 @@ namespace PM3D
 		bCoordTex = false;
 		bInverserCulling = param.bInverserCulling;
 		bMainGauche = param.bMainGauche;
-
-
 
 		LireFichier(cheminModele + param.NomFichier);
 
@@ -115,7 +121,7 @@ namespace PM3D
 	{
 		std::ifstream fichier(nomFichier, std::ifstream::in);
 
-		// **** Partie 1 - Lire le fichier en mémoire tampon
+		// **** Partie 1 - Lire le fichier en mÃ©moire tampon
 		if (!fichier.is_open())
 		{
 			return false;
@@ -129,11 +135,9 @@ namespace PM3D
 			return false;
 		}
 
-		std::unique_ptr<char[]> tampon(new char[dimension]);
+		std::vector<char> tampon(dimension);	// initialisÃ© Ã  '\0'
 
-		memset(tampon.get(), '\0', dimension);
-
-		fichier.read(tampon.get(), dimension);
+		fichier.read(tampon.data(), dimension);
 
 		// **** Partie 2 - Extraire les informations
 		std::string str;
@@ -171,7 +175,7 @@ namespace PM3D
 		// Partie 1 - Lecture du fichier materiel en tampon
 		if (!fichier.is_open())
 		{
-			std::cerr << "ChargeurOBJ : impossible d'ouvrir le fichier de matériaux \"" << OBJMaterialLib
+			std::cerr << "ChargeurOBJ : impossible d'ouvrir le fichier de matÃ©riaux \"" << OBJMaterialLib
 				<< "\" : " << std::generic_category().message(errno) << '\n';
 
 			return false;
@@ -185,11 +189,9 @@ namespace PM3D
 			return false;
 		}
 
-		std::unique_ptr<char[]> tampon(new char[dimension]);
+		std::vector<char> tampon(dimension);	// initialisÃ© Ã  '\0'
 
-		memset(tampon.get(), '\0', dimension);
-
-		fichier.read(tampon.get(), dimension);
+		fichier.read(tampon.data(), dimension);
 
 		// **** Partie 2 extraire les informations
 		std::string str;
@@ -227,7 +229,7 @@ namespace PM3D
 		char leCar;
 		std::istringstream iss(Instr);
 
-		leCar = iss.get();
+		leCar = static_cast<char>(iss.get());
 		switch (leCar)
 		{
 		case '#':					// Commentaires
@@ -235,25 +237,25 @@ namespace PM3D
 			break;
 
 		case 'v':	//  v?
-			leCar = iss.get();
+			leCar = static_cast<char>(iss.get());
 			if (leCar == ' ')	  // v - position de sommet
 			{
 				float x, y, z;
 
 				Extraire(iss, x, y, z);
 
-				// Si le modèle est main droite, on inverse le Z
+				// Si le modÃ¨le est main droite, on inverse le Z
 				Position.emplace_back(x, y, bMainGauche ? z : z * -1.0f);
 			}
 
-			if (leCar == 't')	//vt - coordonnées d'application de texture
+			if (leCar == 't')	//vt - coordonnÃ©es d'application de texture
 			{
 				float tu, tv;
 
 				iss.get();
 				Extraire(iss, tu, tv);
 
-				// Si le modèle est main droite, on inverse le tv
+				// Si le modÃ¨le est main droite, on inverse le tv
 				CoordTex.emplace_back(tu, bMainGauche ? tv : 1.0f - tv);
 
 				bCoordTex = true;
@@ -282,16 +284,16 @@ namespace PM3D
 		//	leCar = iss.get();
 
 		//	// On ne prend pas en note le nom du groupe (il est optionnel)
-		//	// ... Mais ça pourrait être intéressant pour des animations spécifiques.
-		//	SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+		//	// ... Mais Ã§a pourrait Ãªtre intÃ©ressant pour des animations spÃ©cifiques.
+		//	SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de dÃ©part des indices pour ce subset
 		//	NombreSubset++;
 		//	materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
 		//	break;
 
 			// Les sommets et index des polygones (Faces)
-		case 'f':	// f - pour face (en réalité un triangle - presque toujours!!!)
-			leCar = iss.get();		// Sauter le blanc
-			leCar = iss.get();      // Premier caractère
+		case 'f':	// f - pour face (en rÃ©alitÃ© un triangle - presque toujours!!!)
+			leCar = static_cast<char>(iss.get());		// Sauter le blanc
+			leCar = static_cast<char>(iss.get());      // Premier caractÃ¨re
 
 			while (leCar != '\0')
 			{
@@ -300,7 +302,7 @@ namespace PM3D
 				{
 					nbrSlash++;
 				}// Compter les /
-				leCar = iss.get();			// Caractère suivant
+				leCar = static_cast<char>(iss.get());			// CaractÃ¨re suivant
 			}
 
 			if (nbrSlash > 6)
@@ -318,7 +320,7 @@ namespace PM3D
 					faceVertex.NormalIndex,
 					bCoordTex, bNormales);
 
-				// Les indices peuvent être relatifs à la fin
+				// Les indices peuvent Ãªtre relatifs Ã  la fin
 				if (faceVertex.PositionIndex < 0)
 				{
 					faceVertex.PositionIndex = static_cast<int>(Position.size()) + faceVertex.PositionIndex;
@@ -332,7 +334,7 @@ namespace PM3D
 					faceVertex.TextCoordIndex = static_cast<int>(CoordTex.size()) + faceVertex.TextCoordIndex;
 				}
 
-				size_t pos = sPoly.find(' ');
+				const size_t pos = sPoly.find(' ');
 
 				sPoly = sPoly.substr(pos + 1);
 
@@ -387,7 +389,7 @@ namespace PM3D
 
 		case 'u':	//usemtl - which material to use
 		{
-			SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+			SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de dÃ©part des indices pour ce subset
 			NombreSubset++;
 			materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
 
@@ -414,16 +416,16 @@ namespace PM3D
 		char leCar;
 		std::istringstream iss(Instr);
 
-		leCar = iss.get();
+		leCar = static_cast<char>(iss.get());
 		switch (leCar)
 		{
 		case '#':		// Commentaires
 			// On ne fait rien
 			break;
 
-		case 'd':   // d - Tranparence , peut aussi être Tr
+		case 'd':   // d - Tranparence , peut aussi Ãªtre Tr
 		{
-			leCar = iss.get(); // Oter le blanc
+			leCar = static_cast<char>(iss.get()); // Oter le blanc
 			float Transparency;
 			iss >> Transparency;
 
@@ -439,11 +441,11 @@ namespace PM3D
 		break;
 
 		case 'K':
-			leCar = iss.get();
+			leCar = static_cast<char>(iss.get());
 
 			if (leCar == 'a')	// Couleur ambiante
 			{
-				leCar = iss.get();	// blanc de trop
+				leCar = static_cast<char>(iss.get());	// blanc de trop
 				iss >> material[NombreMateriaux - 1].Ambient.x;
 				iss >> material[NombreMateriaux - 1].Ambient.y;
 				iss >> material[NombreMateriaux - 1].Ambient.z;
@@ -451,7 +453,7 @@ namespace PM3D
 
 			if (leCar == 'd')	// Couleur diffuse
 			{
-				leCar = iss.get();	// blanc de trop
+				leCar = static_cast<char>(iss.get());	// blanc de trop
 				iss >> material[NombreMateriaux - 1].Diffuse.x;
 				iss >> material[NombreMateriaux - 1].Diffuse.y;
 				iss >> material[NombreMateriaux - 1].Diffuse.z;
@@ -459,7 +461,7 @@ namespace PM3D
 
 			if (leCar == 's')	// Couleur speculaire
 			{
-				leCar = iss.get();	// blanc de trop
+				leCar = static_cast<char>(iss.get());	// blanc de trop
 				iss >> material[NombreMateriaux - 1].Specular.x;
 				iss >> material[NombreMateriaux - 1].Specular.y;
 				iss >> material[NombreMateriaux - 1].Specular.z;
@@ -476,13 +478,13 @@ namespace PM3D
 				material[NombreMateriaux - 1].NomFichierTexture = cheminModele;
 				iss.get();	// oter blanc
 
-				// Nom du fichier (et chemin) Lecture «car. par car.» parce qu'il peut y avoir des blancs
-				leCar = iss.get();
+				// Nom du fichier (et chemin) Lecture Â«car. par car.Â» parce qu'il peut y avoir des blancs
+				leCar = static_cast<char>(iss.get());
 
 				while (!iss.eof())
 				{
 					material[NombreMateriaux - 1].NomFichierTexture += leCar;
-					leCar = iss.get();
+					leCar = static_cast<char>(iss.get());
 				}
 			}
 
@@ -494,16 +496,16 @@ namespace PM3D
 		}
 		break;
 
-		case 'n':	// newmtl - Nouveau matériau
+		case 'n':	// newmtl - Nouveau matÃ©riau
 		{
 			std::string str;
 			iss >> str;
 
 			if (str == "ewmtl")
 			{
-				leCar = iss.get();
+				leCar = static_cast<char>(iss.get());
 
-				// Nouveau matériau
+				// Nouveau matÃ©riau
 				OBJMaterial tempMat;
 				material.push_back(tempMat);
 				iss >> material[NombreMateriaux].NomMateriau;
@@ -513,9 +515,9 @@ namespace PM3D
 		}
 		break;
 
-		case 'N':     // Ns - Puissance de spécularité
+		case 'N':     // Ns - Puissance de spÃ©cularitÃ©
 		{
-			leCar = iss.get();
+			leCar = static_cast<char>(iss.get());
 
 			if (leCar == 's')
 			{
@@ -525,11 +527,11 @@ namespace PM3D
 		}
 		break;
 
-		case 'T':   // Tr - Tranparence , peut aussi être d
-			leCar = iss.get();
+		case 'T':   // Tr - Tranparence , peut aussi Ãªtre d
+			leCar = static_cast<char>(iss.get());
 			if (leCar == 'r')
 			{
-				leCar = iss.get();	// Oter le blanc
+				leCar = static_cast<char>(iss.get());	// Oter le blanc
 				float Transparency;
 				iss >> Transparency;
 
@@ -552,7 +554,7 @@ namespace PM3D
 
 	int ChargeurOBJ::TrouverVertex(const OBJVertexInfo& vertex) noexcept
 	{
-		int index = 0;  // Pas trouvé
+		int index = 0;  // Pas trouvÃ©
 		bool trouve = false;
 
 		while (index < tabVertexInfo.size() && !trouve)
@@ -617,15 +619,15 @@ namespace PM3D
 		//outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
 		//outFile.write(reinterpret_cast<const char*>(material.data()), materialCount * sizeof(OBJMaterial));
 		// Materials
-		size_t materialCount = material.size();
+		const size_t materialCount = material.size();
 		outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
 		for (const auto& mat : material) {
 			// Write strings
-			size_t textureNameLength = mat.NomFichierTexture.size();
+			const size_t textureNameLength = mat.NomFichierTexture.size();
 			outFile.write(reinterpret_cast<const char*>(&textureNameLength), sizeof(textureNameLength));
 			outFile.write(mat.NomFichierTexture.data(), textureNameLength);
 
-			size_t materialNameLength = mat.NomMateriau.size();
+			const size_t materialNameLength = mat.NomMateriau.size();
 			outFile.write(reinterpret_cast<const char*>(&materialNameLength), sizeof(materialNameLength));
 			outFile.write(mat.NomMateriau.data(), materialNameLength);
 
@@ -644,15 +646,15 @@ namespace PM3D
 		outFile.write(reinterpret_cast<const char*>(&NombreSubset), sizeof(NombreSubset));
 
 		// Material Library String
-			size_t materialLibLength = OBJMaterialLib.size();
+		const size_t materialLibLength = OBJMaterialLib.size();
 		outFile.write(reinterpret_cast<const char*>(&materialLibLength), sizeof(materialLibLength));
 		outFile.write(OBJMaterialLib.data(), materialLibLength);
 
 		// Material Names Vector
-		size_t materialNameCount = materialName.size();
+		const size_t materialNameCount = materialName.size();
 		outFile.write(reinterpret_cast<const char*>(&materialNameCount), sizeof(materialNameCount));
 		for (const auto& name : materialName) {
-			size_t nameLength = name.size();
+			const size_t nameLength = name.size();
 			outFile.write(reinterpret_cast<const char*>(&nameLength), sizeof(nameLength));
 			outFile.write(name.data(), nameLength);
 		}
@@ -766,5 +768,4 @@ namespace PM3D
 		return true;
 	}
 
-
-} // // namespace PM3D
+} // namespace PM3D

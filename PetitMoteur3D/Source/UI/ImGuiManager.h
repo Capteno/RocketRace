@@ -1,33 +1,36 @@
 #pragma once
 
-class ImGuiManager
+namespace PM3D
 {
-private:
-	ImGuiManager() = default;
-	~ImGuiManager() = default;
+	class ImGuiManager
+	{
+	private:
+		ImGuiManager() = default;
+		~ImGuiManager() = default;
 
-	ImGuiManager(const ImGuiManager&) = delete;
-	ImGuiManager& operator=(const ImGuiManager&) = delete;
+		ImGuiManager(const ImGuiManager&) = delete;
+		ImGuiManager& operator=(const ImGuiManager&) = delete;
 
-	ImGuiIO* io = nullptr;
-public:
+		ImGuiIO* io = nullptr;
+	public:
 
-	static ImGuiManager& GetInstance() noexcept {
-		static ImGuiManager instance;
-		return instance;
-	}
+		static ImGuiManager& GetInstance() noexcept {
+			static ImGuiManager instance;
+			return instance;
+		}
 
-	void Init();
-	void Cleanup();
-	void Draw();
+		void Init();
+		void Cleanup();
+		void Draw();
 
-	void ShowContactInfo();
-	void ShowBonusMalusInfo();
-	void ShowVehicleInfo();
-	void ShowCameraInfo();
-	void ShowAutresInfo() const;
-	void ShowProfilerInfo();
-	void ShowPostFXInfo();
+		void ShowContactInfo();
+		void ShowBonusMalusInfo();
+		void ShowVehicleInfo();
+		void ShowCameraInfo();
+		void ShowAutresInfo() const;
+		void ShowProfilerInfo();
+		void ShowPostFXInfo();
 
-	int nTimer = 0;
-};
+		int nTimer = 0;
+	};
+} // namespace PM3D

@@ -1,50 +1,50 @@
 #pragma once
 
-#include "PxPhysicsAPI.h"
-
 #include "Camera/Camera.h"
-#include "Utils/Constantes.h"
-
+#include "Camera/CameraType.h"
 #include "PhysX/PhysXManager.h"
 
-using namespace physx;
+#include <PxPhysicsAPI.h>
 
-class VehiculeCamera : public Camera
+namespace PM3D
 {
-private:
-	PxRigidBody* vehicule = nullptr;
+	class VehiculeCamera : public Camera
+	{
+	private:
+		physx::PxRigidBody* vehicule = nullptr;
 
-	enum Repere {
-		Vehicule,
-		Vitesse,
+		enum Repere {
+			Vehicule,
+			Vitesse,
+		};
+
+		bool isContact = false;
+		physx::PxVec3 updatedPosition = { 0.0f, 0.0f, 0.0f };
+
+		bool isBrusque = false;
+
+		Repere repere = Vehicule;
+
+		float camSpeed = 0.15f;
+
+	public:
+		VehiculeCamera() = default;
+
+		~VehiculeCamera() { vehicule = nullptr; }
+
+		void Init(float largeur, float hauteur, ECameraType camType, physx::PxRigidBody* _vehicule);
+
+		void Update(bool instant = false);
+
+		physx::PxTransform GetTransformCamera();
+
+		physx::PxTransform GetTransformCameraBrusque();
+		physx::PxTransform GetTransformCameraSmooth(physx::PxTransform transformCamera);
+
+		void SetIsContact(bool value) noexcept { isContact = value; }
+		void SetUpdatedPosition(physx::PxVec3 value) { updatedPosition = value; }
+		void SetStart();
+
+		void SetCamSpeed(float value) noexcept { camSpeed = value; }
 	};
-
-	bool isContact = false;
-	PxVec3 updatedPosition = { 0.0f, 0.0f, 0.0f };
-
-	bool isBrusque = false;
-
-	Repere repere = Vehicule;
-
-	float camSpeed = 0.15f;
-
-public:
-	VehiculeCamera() = default;
-
-	~VehiculeCamera() { vehicule = nullptr; }
-	
-	void Init(float largeur, float hauteur, ECameraType camType, PxRigidBody* _vehicule);
-
-	void Update(bool instant = false);
-
-	PxTransform GetTransformCamera();
-
-	PxTransform GetTransformCameraBrusque();
-	PxTransform GetTransformCameraSmooth(PxTransform transformCamera);
-
-	void SetIsContact(bool value) noexcept { isContact = value; }
-	void SetUpdatedPosition(PxVec3 value) { updatedPosition = value; }
-	void SetStart();
-
-	void SetCamSpeed(float value) noexcept { camSpeed = value; }
-};
+} // namespace PM3D

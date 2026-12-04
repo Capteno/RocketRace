@@ -1,12 +1,20 @@
 ﻿#include "stdafx.h"
-#include <string>
 #include "MeshObject/ObjetMesh.h"
+
 #include "Core/MoteurWindows.h"
-#include "Utils/util.h"
-#include "Ressource/resource.h"
-#include "Utils/Constantes.h"
-#include "MeshObject/Sommet.h"
 #include "Light/LightManager.h"
+#include "Light/TypeLight.h"
+#include "MeshObject/Sommet.h"
+#include "Ressource/Chargeur.h"
+#include "Ressource/resource.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+#include <string>
+#include <vector>
+
+using namespace DirectX;
 
 namespace PM3D
 {
@@ -29,7 +37,7 @@ namespace PM3D
 		// 1. SOMMETS a) Créations des sommets dans un tableau temporaire
 		{
 			const size_t nombreSommets = chargeur.GetNombreSommets();
-			std::unique_ptr<Sommet[]> ts(new Sommet[nombreSommets]);
+			std::vector<Sommet> ts(nombreSommets);
 			for (size_t i = 0; i < nombreSommets; ++i)
 			{
 				ts[i].SetPosition(chargeur.GetPosition(i));
@@ -49,10 +57,8 @@ namespace PM3D
 			bd.CPUAccessFlags = 0;
 			D3D11_SUBRESOURCE_DATA InitData;
 			ZeroMemory(&InitData, sizeof(InitData));
-			InitData.pSysMem = ts.get();
-			pVertexBuffer = nullptr;
-			DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),
-				DXE_CREATIONVERTEXBUFFER);
+			InitData.pSysMem = ts.data();
+			pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
 
 			vertices = std::move(ts);
 			InitBoundingBox(nombreSommets);
@@ -73,9 +79,7 @@ namespace PM3D
 			D3D11_SUBRESOURCE_DATA InitData;
 			ZeroMemory(&InitData, sizeof(InitData));
 			InitData.pSysMem = chargeur.GetIndexData();
-			pIndexBuffer = nullptr;
-			DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pIndexBuffer),
-				DXE_CREATIONINDEXBUFFER);
+			pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
 		}
 		// 3. Les sous-objets
 		NombreSubmesh = chargeur.GetNombreSubset();
@@ -139,14 +143,14 @@ namespace PM3D
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
@@ -161,7 +165,7 @@ namespace PM3D
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSM;
 		variableTextureSM = pEffet->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -195,8 +199,8 @@ namespace PM3D
 
 				// Nous n’avons qu’un seul CBuffer
 				ID3DX11EffectConstantBuffer* pCB = pEffet->GetConstantBufferByName("param");
-				pCB->SetConstantBuffer(pConstantBuffer);
-				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+				pCB->SetConstantBuffer(pConstantBuffer.Get());
+				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 				// IMPORTANT pour ajuster les param.
 				pPasse->Apply(0, pImmediateContext);
@@ -205,7 +209,7 @@ namespace PM3D
 			}
 		}
 
-		variableTextureSM->SetResource(nullptr);
+		DetachTexture(variableTextureSM);
 		pPasse->Apply(0, pImmediateContext);
 
 	}
@@ -225,14 +229,14 @@ namespace PM3D
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer, DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Sommet);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadowMapShadersParams sp;
@@ -242,8 +246,8 @@ namespace PM3D
 
 		// Nous n’avons qu’un seul CBuffer
 		ID3DX11EffectConstantBuffer* pCB = pEffetSM->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer);
-		pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr, &sp, 0, 0);
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
+		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
@@ -270,9 +274,4 @@ namespace PM3D
 			}
 		}
 	}
-
-	void ObjetMesh::Anime(float tempsEcoule) noexcept
-	{
-	}
-
 }

@@ -2,6 +2,9 @@
 
 #include "GameObject/GameObject.h"
 
-class PhysXObject : public GameObject
+namespace PM3D
 {
-};
+	class PhysXObject : public GameObject
+	{
+	};
+} // namespace PM3D

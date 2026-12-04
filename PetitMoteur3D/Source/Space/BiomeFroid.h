@@ -1,75 +1,83 @@
 #pragma once
 
+#include "GameObject/DynamicMeshObject.h"
 #include "Space/Biome.h"
 
-class BiomeFroid : public Biome
+#include <PxPhysicsAPI.h>
+
+#include <string>
+#include <vector>
+
+namespace PM3D
 {
-public:
-	std::vector< DynamicMeshObject*> GetPenguins();
-	std::vector< DynamicMeshObject*> GetPolarBears();/*
-	const std::vector<PxVec3> dimensionPhysXArbres = { PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f) };*/
+	class BiomeFroid : public Biome
+	{
+	public:
+		std::vector< DynamicMeshObject*> GetPenguins();
+		std::vector< DynamicMeshObject*> GetPolarBears();/*
+		const std::vector<PxVec3> dimensionPhysXArbres = { PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f) };*/
 
-	virtual void Init() override;
+		virtual void Init() override;
 
-	void InitTriggers();
-	void InitTriggChangementBiome();
-	void InitTriggTunnel();
+		void InitTriggers();
+		void InitTriggChangementBiome();
+		void InitTriggTunnel();
 
-	void InitReliefs();
-	
-	void InitMountains();
-	void InitRocks();
-	void InitJump();
-	void InitExitWall();
+		void InitReliefs();
 
-	void InitMoon();
+		void InitMountains();
+		void InitRocks();
+		void InitJump();
+		void InitExitWall();
 
-	void InitDeathZones();
+		void InitMoon();
 
-	void InitIcyTerrain();
+		void InitDeathZones();
 
-	void InitBuildings();
-	void InitHouses();
-	void InitIgloos();
-	void InitCastle();
-	void InitWalls();
-	void InitWall1();
-	void InitWall2();
-	void InitWall3();
-	void InitWall4();
-	void InitWall5();
-	void InitTower1();
-	void InitTower2();
-	void InitTower3();
+		void InitIcyTerrain();
 
-	void InitProps();
-	void InitForest();
-	void InitTrees();
-	void InitArbresNoel();
-	void InitGifts();
-	void InitSnowman();
-	void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
-	void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);
-	void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
-	void InitFlags();
+		void InitBuildings();
+		void InitHouses();
+		void InitIgloos();
+		void InitCastle();
+		void InitWalls();
+		void InitWall1();
+		void InitWall2();
+		void InitWall3();
+		void InitWall4();
+		void InitWall5();
+		void InitTower1();
+		void InitTower2();
+		void InitTower3();
 
-	void InitBoostsMysteries();
+		void InitProps();
+		void InitForest();
+		void InitTrees();
+		void InitArbresNoel();
+		void InitGifts();
+		void InitSnowman();
+		void InitBarrieres(std::string filePath, std::string fileName, int endTurn);
+		void InitPetitsCones(std::string filePath, std::string fileName, int endTurn);
+		void InitGrandsCones(std::string filePath, std::string fileName, int endTurn);
+		void InitFlags();
 
-	void InitAnimals();
-	void InitPenguins();
-	void InitBears();
+		void InitBoostsMysteries();
 
-	void CreateBear(PxQuat quat);
+		void InitAnimals();
+		void InitPenguins();
+		void InitBears();
 
-	void CreatePenguin(PxQuat quat);
+		void CreateBear(physx::PxQuat quat);
 
-	void CreateHouse(PxQuat quat);
-	void CreateHouse1(PxQuat quat);
-	void CreateHouse2(PxQuat quat);
+		void CreatePenguin(physx::PxQuat quat);
 
-	virtual void ReplaceBonusMalus() override;
-	virtual void ReplaceAnimals() override;
-	void ReplacePenguins();
-	void ReplacePolarBears();
-};
+		void CreateHouse(physx::PxQuat quat);
+		void CreateHouse1(physx::PxQuat quat);
+		void CreateHouse2(physx::PxQuat quat);
 
+		virtual void ReplaceBonusMalus() override;
+		virtual void ReplaceAnimals() override;
+		void ReplacePenguins();
+		void ReplacePolarBears();
+	};
+} // namespace PM3D

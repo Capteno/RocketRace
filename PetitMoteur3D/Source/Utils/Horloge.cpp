@@ -6,7 +6,7 @@ namespace PM3D
 	{
 		LARGE_INTEGER counterFrequency;
 		::QueryPerformanceFrequency(&counterFrequency);
-		m_SecPerCount = 1.0 / static_cast<double>(counterFrequency.QuadPart);
+		m_SecPerCount = 1.0f / static_cast<float>(counterFrequency.QuadPart);
 	}
 	int64_t Horloge::GetTimeCount() const noexcept
 	{
@@ -14,8 +14,8 @@ namespace PM3D
 		::QueryPerformanceCounter(&countNumber);
 		return countNumber.QuadPart;
 	}
-	double Horloge::GetTimeBetweenCounts(int64_t start, int64_t stop) const noexcept
+	float Horloge::GetTimeBetweenCounts(int64_t start, int64_t stop) const noexcept
 	{
-		return static_cast<double>(stop - start) * m_SecPerCount;
+		return static_cast<float>(stop - start) * m_SecPerCount;
 	}
 } // namespace PM3D 

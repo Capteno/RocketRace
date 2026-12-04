@@ -1,46 +1,49 @@
 #pragma once
-#include "Utils/Constantes.h"
-#include <vector>
 #include "Light/LightParams.h"
 
-class Light
+#include <vector>
+
+namespace PM3D
 {
-protected:
-	XMMATRIX matView		= XMMATRIX();
-	XMMATRIX matProj		= XMMATRIX();
-	XMMATRIX matViewProj	= XMMATRIX();
+	class Light
+	{
+	protected:
+		DirectX::XMMATRIX matView		= DirectX::XMMATRIX();
+		DirectX::XMMATRIX matProj		= DirectX::XMMATRIX();
+		DirectX::XMMATRIX matViewProj	= DirectX::XMMATRIX();
 
-	XMVECTOR posLight	= XMVECTOR();
-	XMVECTOR dirLight	= XMVECTOR();
-	XMVECTOR upLight	= XMVECTOR();
+		DirectX::XMVECTOR posLight	= DirectX::XMVECTOR();
+		DirectX::XMVECTOR dirLight	= DirectX::XMVECTOR();
+		DirectX::XMVECTOR upLight	= DirectX::XMVECTOR();
 
-	std::vector<XMFLOAT4> planes;
+		std::vector<DirectX::XMFLOAT4> planes;
 
-	LightParams lightParams;
+		LightParams lightParams;
 
-	ID3D11ShaderResourceView* pMask = nullptr;
+		ID3D11ShaderResourceView* pMask = nullptr;
 
-	float currentHauteur = 0;
+		float currentHauteur = 0;
 
-public:
-	XMMATRIX GetMatView() const noexcept { return matView; }
-	XMMATRIX GetMatProj() const noexcept { return matProj; }
-	XMMATRIX GetMatViewProj() const noexcept { return matViewProj; }
+	public:
+		DirectX::XMMATRIX GetMatView() const noexcept { return matView; }
+		DirectX::XMMATRIX GetMatProj() const noexcept { return matProj; }
+		DirectX::XMMATRIX GetMatViewProj() const noexcept { return matViewProj; }
 
-	XMVECTOR GetPosLight() const noexcept { return posLight; }
-	XMVECTOR GetDirLight() const noexcept { return dirLight; }
-	XMVECTOR GetUpLight() const noexcept { return upLight; }
+		DirectX::XMVECTOR GetPosLight() const noexcept { return posLight; }
+		DirectX::XMVECTOR GetDirLight() const noexcept { return dirLight; }
+		DirectX::XMVECTOR GetUpLight() const noexcept { return upLight; }
 
-	void SetAmbient(XMVECTOR ambient) noexcept { lightParams.Ambient = ambient; }
-	void SetDiffuse(XMVECTOR diffuse) noexcept { lightParams.Diffuse = diffuse; }
-	void SetSpecular(XMVECTOR specular) noexcept { lightParams.Specular = specular; }
+		void SetAmbient(DirectX::XMVECTOR ambient) noexcept { lightParams.Ambient = ambient; }
+		void SetDiffuse(DirectX::XMVECTOR diffuse) noexcept { lightParams.Diffuse = diffuse; }
+		void SetSpecular(DirectX::XMVECTOR specular) noexcept { lightParams.Specular = specular; }
 
-	LightParams GetLightParams(XMMATRIX matWorld) noexcept;
+		LightParams GetLightParams(DirectX::XMMATRIX matWorld) noexcept;
 
-	ID3D11ShaderResourceView* GetMask() const noexcept { return pMask; }
+		ID3D11ShaderResourceView* GetMask() const noexcept { return pMask; }
 
-	std::vector<XMFLOAT4> GetPlanes() const { return planes; }
+		std::vector<DirectX::XMFLOAT4> GetPlanes() const { return planes; }
 
-	void ExtractFrustumPlanes(XMMATRIX viewProjMatrix);
+		void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
 
-};
+	};
+} // namespace PM3D

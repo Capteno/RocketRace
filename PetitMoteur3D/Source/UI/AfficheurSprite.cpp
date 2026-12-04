@@ -1,11 +1,21 @@
-#include "stdafx.h"
+ï»¿#include "stdafx.h"
 #include "UI/AfficheurSprite.h"
+
+#include "Camera/CameraManager.h"
+#include "Effet/ShaderManager.h"
+#include "Render/Texture/TextureManager.h"
 #include "Ressource/resource.h"
-#include "Core/MoteurWindows.h"
-#include "Utils/util.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+#include <memory>
+#include <string>
+
+using namespace DirectX;
 namespace PM3D
 {
-	// Definir l’organisation de notre sommet
+	// Definir lâ€™organisation de notre sommet
 	D3D11_INPUT_ELEMENT_DESC CSommetSprite::layout[] =
 	{
 	{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,
@@ -26,7 +36,7 @@ namespace PM3D
 	AfficheurSprite::AfficheurSprite(std::string s)
 	{
 		shaderName = s;
-		// Création du vertex buffer et copie des sommets
+		// CrÃ©ation du vertex buffer et copie des sommets
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
@@ -37,55 +47,44 @@ namespace PM3D
 		D3D11_SUBRESOURCE_DATA InitData;
 		ZeroMemory(&InitData, sizeof(InitData));
 		InitData.pSysMem = sommets;
-		DXEssayer(pD3DDevice->CreateBuffer(&bd, &InitData, &pVertexBuffer),
-			DXE_CREATIONVERTEXBUFFER);
-		// Initialisation de l’effet
+		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+		// Initialisation de lâ€™effet
 		InitEffet();
 	}
 	void AfficheurSprite::InitEffet()
 	{
 		// Compilation et chargement du vertex shader
 		ID3D11Device* pD3DDevice = pDispositif->GetD3DDevice();
-		// Création d’un tampon pour les constantes de l’effet
+		// CrÃ©ation dâ€™un tampon pour les constantes de lâ€™effet
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_DEFAULT;
 		bd.ByteWidth = sizeof(ShadersParams);
 		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
 		bd.CPUAccessFlags = 0;
-		pD3DDevice->CreateBuffer(&bd, nullptr, &pConstantBuffer);
+		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
 
-		// Pour l’effet
-		pEffet = ShaderManager::GetInstance().GetShader(shaderName)->GetEffet();
+		// Pour lâ€™effet
+		pEffet = ShaderManager::GetInstance().GetShader(shaderName).GetEffet();
 		pTechnique = pEffet->GetTechniqueByIndex(0);
 		pPasse = pTechnique->GetPassByIndex(0);
 
-		// Créer l’organisation des sommets pour le VS de notre effet
+		// CrÃ©er lâ€™organisation des sommets pour le VS de notre effet
 		D3DX11_PASS_SHADER_DESC effectVSDesc;
 		pPasse->GetVertexShaderDesc(&effectVSDesc);
 		D3DX11_EFFECT_SHADER_DESC effectVSDesc2; effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex,
 			&effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		const unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = nullptr;
-		DXEssayer(pD3DDevice->CreateInputLayout(
+		pVertexLayout = DXCreate::InputLayout(pD3DDevice,
 			CSommetSprite::layout,
 			CSommetSprite::numElements,
 			vsCodePtr,
 			vsCodeLen,
-			&pVertexLayout),
 			DXE_CREATIONLAYOUT);
 
-		// Initialisation des paramètres de sampling de la texture
+		// Initialisation des paramÃ¨tres de sampling de la texture
 		CreateSamplerState();
-	}
-
-	AfficheurSprite::~AfficheurSprite()
-	{
-		DXRelacher(pConstantBuffer);
-		DXRelacher(pSampleState);
-		DXRelacher(pVertexLayout);
-		DXRelacher(pVertexBuffer);
 	}
 
 	void AfficheurSprite::Draw()
@@ -99,14 +98,14 @@ namespace PM3D
 		// Source des sommets
 		UINT stride = sizeof(CSommetSprite);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, &pVertexBuffer, &stride,
+		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride,
 			&offset);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffet->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState);
+		variableSampler->SetSampler(0, pSampleState.Get());
 		ID3DX11EffectConstantBuffer* pCB =
 			pEffet->GetConstantBufferByName("param");
 		ID3DX11EffectShaderResourceVariable* variableTexture;
@@ -117,8 +116,8 @@ namespace PM3D
 		// Faire le rendu de tous nos sprites
 		for (int i = 0; i < tabSprites.size(); ++i)
 		{
-			if (tabSprites[i].second) {//On regarde si le sprite doit être affiché
-				// Initialiser et sélectionner les « constantes » de l’effet
+			if (tabSprites[i].second) {//On regarde si le sprite doit Ãªtre affichÃ©
+				// Initialiser et sÃ©lectionner les Â« constantes Â» de lâ€™effet
 				ShadersParams sp;
 				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matScaling * tabSprites[i].first->matRotation *
 					tabSprites[i].first->matTranslation);
@@ -128,13 +127,13 @@ namespace PM3D
 						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 					sp.matWVP *= viewProj;
 				}
-				pImmediateContext->UpdateSubresource(pConstantBuffer, 0, nullptr,
+				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr,
 					&sp, 0, 0);
-				pCB->SetConstantBuffer(pConstantBuffer);
+				pCB->SetConstantBuffer(pConstantBuffer.Get());
 				// Activation de la texture
 				variableTexture->SetResource(tabSprites[i].first->pTextureD3D);
 				pPasse->Apply(0, pImmediateContext);
-				// **** Rendu de l’objet
+				// **** Rendu de lâ€™objet
 				pImmediateContext->Draw(6, 0);
 			}
 		}
@@ -153,38 +152,32 @@ namespace PM3D
 		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();;
 		pSprite->pTextureD3D =
 			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
-		// Obtenir les dimensions de la texture si _dx et _dy sont à 0;
+		// Obtenir les dimensions de la texture si _dx et _dy sont Ã  0;
 		if (_dx == 0 && _dy == 0)
 		{
-			ID3D11Resource* pResource;
-			ID3D11Texture2D* pTextureInterface = 0;
-			pSprite->pTextureD3D->GetResource(&pResource);
-			pResource->QueryInterface<ID3D11Texture2D>(&pTextureInterface);
 			D3D11_TEXTURE2D_DESC desc;
-			pTextureInterface->GetDesc(&desc);
-			DXRelacher(pResource);
-			DXRelacher(pTextureInterface);
-			dx = float(desc.Width);
-			dy = float(desc.Height);
+			DXCreate::TextureFromView(pSprite->pTextureD3D, 0)->GetDesc(&desc);
+			dx = static_cast<float>(desc.Width);
+			dy = static_cast<float>(desc.Height);
 		}
 		else
 		{
-			dx = float(_dx);
-			dy = float(_dy);
+			dx = static_cast<float>(_dx);
+			dy = static_cast<float>(_dy);
 		}
 		// Dimension en facteur
 		facteurX = dx * 2.0f / pDispositif->GetLargeur();
 		facteurY = dy * 2.0f / pDispositif->GetHauteur();
-		// Position en coordonnées logiques
+		// Position en coordonnÃ©es logiques
 		// 0,0 pixel = -1,1
-		x = float(_x);
-		y = float(_y);
+		x = static_cast<float>(_x);
+		y = static_cast<float>(_y);
 		float posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
 		float posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
 		pSprite->matScaling = XMMatrixScaling(facteurX, facteurY, 1.0f);
 		pSprite->matRotation = XMMatrixIdentity();
 		pSprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
-		// On l’ajoute à notre vecteur
+		// On lâ€™ajoute Ã  notre vecteur
 		const size_t n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pSprite), true });
 		return n;
@@ -198,34 +191,28 @@ namespace PM3D
 		std::unique_ptr<CPanneau> pPanneau = std::make_unique<CPanneau>();
 		pPanneau->pTextureD3D =
 			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
-		// Obtenir la dimension de la texture si _dx et _dy sont à 0;
+		// Obtenir la dimension de la texture si _dx et _dy sont Ã  0;
 		if (_dx == 0.0f && _dy == 0.0f)
 		{
-			ID3D11Resource* pResource;
-			ID3D11Texture2D* pTextureInterface = 0;
-			pPanneau->pTextureD3D->GetResource(&pResource);
-			pResource->QueryInterface<ID3D11Texture2D>(&pTextureInterface);
 			D3D11_TEXTURE2D_DESC desc;
-			pTextureInterface->GetDesc(&desc);
-			DXRelacher(pResource);
-			DXRelacher(pTextureInterface);
-			pPanneau->dimension.x = float(desc.Width);
-			pPanneau->dimension.y = float(desc.Height);
+			DXCreate::TextureFromView(pPanneau->pTextureD3D, 0)->GetDesc(&desc);
+			pPanneau->dimension.x = static_cast<float>(desc.Width);
+			pPanneau->dimension.y = static_cast<float>(desc.Height);
 			// Dimension en facteur
 			pPanneau->dimension.x = pPanneau->dimension.x * 2.0f / pDispositif->GetLargeur();
 			pPanneau->dimension.y = pPanneau->dimension.y * 2.0f / pDispositif->GetHauteur();
 		}
 		else
 		{
-			pPanneau->dimension.x = float(_dx);
-			pPanneau->dimension.y = float(_dy);
+			pPanneau->dimension.x = static_cast<float>(_dx);
+			pPanneau->dimension.y = static_cast<float>(_dy);
 		}
-		// Position en coordonnées du monde
+		// Position en coordonnÃ©es du monde
 		pPanneau->position = _position;
 		pPanneau->matScaling = XMMatrixScaling(pPanneau->dimension.x, pPanneau->dimension.y, 1.0f);
 		pPanneau->matRotation = XMMatrixIdentity();
 		pPanneau->matTranslation = XMMatrixTranslation(pPanneau->position.x, pPanneau->position.y, pPanneau->position.z);
-		// On l’ajoute à notre vecteur
+		// On lâ€™ajoute Ã  notre vecteur
 		const size_t n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pPanneau), true });
 		return n;
@@ -236,28 +223,22 @@ namespace PM3D
 		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();
 		pSprite->pTextureD3D = pTexture;
 		// Obtenir la dimension de la texture;
-		ID3D11Resource* pResource;
-		ID3D11Texture2D* pTextureInterface = 0;
-		pSprite->pTextureD3D->GetResource(&pResource);
-		pResource->QueryInterface<ID3D11Texture2D>(&pTextureInterface);
 		D3D11_TEXTURE2D_DESC desc;
-		pTextureInterface->GetDesc(&desc);
-		DXRelacher(pResource);
-		DXRelacher(pTextureInterface);
-		const float dx = float(desc.Width);
-		const float dy = float(desc.Height);
+		DXCreate::TextureFromView(pSprite->pTextureD3D, 0)->GetDesc(&desc);
+		const float dx = static_cast<float>(desc.Width);
+		const float dy = static_cast<float>(desc.Height);
 		// Dimension en facteur
 		const float facteurX = dx * 2.0f / pDispositif->GetLargeur();
 		const float facteurY = dy * 2.0f / pDispositif->GetHauteur();
-		// Position en coordonnées logiques, 0,0 pixel = -1,1
-		const float x = float(_x);
-		const float y = float(_y);
+		// Position en coordonnÃ©es logiques, 0,0 pixel = -1,1
+		const float x = static_cast<float>(_x);
+		const float y = static_cast<float>(_y);
 		const float posX = x * 2.0f / pDispositif->GetLargeur() - 1.0f;
 		const float posY = 1.0f - y * 2.0f / pDispositif->GetHauteur();
 		pSprite->matScaling = XMMatrixScaling(facteurX, facteurY, 1.0f);
 		pSprite->matRotation = XMMatrixIdentity();
 		pSprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
-		// On l’ajoute à notre vecteur
+		// On lâ€™ajoute Ã  notre vecteur
 		const size_t n = tabSprites.size();
 		tabSprites.push_back(std::pair{ std::move(pSprite), true });
 		return n;

@@ -1,11 +1,14 @@
-#include "stdafx.h" 
-#include "Ressource/resource.h" 
-#include "Dispositif/DispositifD3D11.h" 
+ï»¿#include "stdafx.h"
+#include "Dispositif/DispositifD3D11.h"
+
+#include "Dispositif/Dispositif.h"
 #include "Dispositif/InfoDispositif.h"
-#include "Camera/CameraManager.h"
-#include "Light/LightManager.h"
 #include "Effet/PostFX/PostFXManager.h"
-#include "Utils/util.h" 
+#include "Light/TypeLight.h"
+#include "Ressource/resource.h"
+#include "Utils/Constantes.h"
+#include "Utils/DXCreate.h"
+#include "Utils/DXError.h"
 
 namespace PM3D
 {
@@ -15,7 +18,7 @@ namespace PM3D
 
 		// Effacer la description
 		ZeroMemory(&blendDesc, sizeof(D3D11_BLEND_DESC));
-		// On initialise la description pour un mélange alpha classique
+		// On initialise la description pour un mÃ©lange alpha classique
 		blendDesc.RenderTarget[0].BlendEnable = TRUE;
 		blendDesc.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;
 		blendDesc.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;
@@ -25,27 +28,25 @@ namespace PM3D
 		blendDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
 		blendDesc.RenderTarget[0].RenderTargetWriteMask =
 			D3D11_COLOR_WRITE_ENABLE_ALL;
-		// On créé l’état alphaBlendEnable
-		DXEssayer(pD3DDevice->CreateBlendState(&blendDesc, &alphaBlendEnable),
-			DXE_ERREURCREATION_BLENDSTATE);
-		// Seul le booleen BlendEnable nécessite d’être modifié
+		// On crÃ©Ã© lâ€™Ã©tat alphaBlendEnable
+		alphaBlendEnable = DXCreate::BlendState(pD3DDevice.Get(), blendDesc, DXE_ERREURCREATION_BLENDSTATE);
+		// Seul le booleen BlendEnable nÃ©cessite dâ€™Ãªtre modifiÃ©
 		blendDesc.RenderTarget[0].BlendEnable = FALSE;
-		// On créé l’état alphaBlendDisable
-		DXEssayer(pD3DDevice->CreateBlendState(&blendDesc, &alphaBlendDisable),
-			DXE_ERREURCREATION_BLENDSTATE);
+		// On crÃ©Ã© lâ€™Ã©tat alphaBlendDisable
+		alphaBlendDisable = DXCreate::BlendState(pD3DDevice.Get(), blendDesc, DXE_ERREURCREATION_BLENDSTATE);
 		
-		// Activer le mélange - alpha blending.
-		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
+		// Activer le mÃ©lange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendEnable.Get(), nullptr,
 			0xffffffff);
 	}
-	// FONCTION : DispositifD3D11, constructeur paramètré 
-	// BUT : Constructeur de notre classe spécifique de dispositif 
-	// PARAMÈTRES: 
-	// cdsMode: CDS_FENETRE application fenêtrée 
-	// CDS_PLEIN_ECRAN application plein écran 
+	// FONCTION : DispositifD3D11, constructeur paramÃ¨trÃ© 
+	// BUT : Constructeur de notre classe spÃ©cifique de dispositif 
+	// PARAMÃˆTRES: 
+	// cdsMode: CDS_FENETRE application fenÃªtrÃ©e 
+	// CDS_PLEIN_ECRAN application plein Ã©cran 
 	// 
-	// hWnd: Handle sur la fenêtre Windows de l'application, 
-	// nécessaire pour la fonction de création du 
+	// hWnd: Handle sur la fenÃªtre Windows de l'application, 
+	// nÃ©cessaire pour la fonction de crÃ©ation du 
 	// dispositif 
 	DispositifD3D11::DispositifD3D11(const CDS_MODE cdsMode, const HWND hWnd) {
 		UINT createDeviceFlags = 0;
@@ -54,7 +55,6 @@ namespace PM3D
 			createDeviceFlags |= D3D11_CREATE_DEVICE_DEBUG;
 		#endif 
 
-		D3D_FEATURE_LEVEL featureLevel;
 		const D3D_FEATURE_LEVEL featureLevels[] =
 		{
 			D3D_FEATURE_LEVEL_11_1,
@@ -64,26 +64,15 @@ namespace PM3D
 
 		constexpr UINT numFeatureLevels = ARRAYSIZE(featureLevels);
 
-		pImmediateContext = nullptr;
-		pSwapChain = nullptr;
-		pRenderTargetView = nullptr;
-		mSolidCullBackRS = nullptr;
-		mSolidCullBackRSNoClip = nullptr;
-		pDepthStencilState = nullptr;
-		pDepthStencilStateDisabled = nullptr;
-		alphaBlendEnable = nullptr;
-		alphaBlendDisable = nullptr;
-		debug = nullptr;
-
 		DXGI_SWAP_CHAIN_DESC sd;
 		ZeroMemory(&sd, sizeof(sd));
 
-		// Obtenir les informations de l’adaptateur de défaut (ie sur l'ecran)
+		// Obtenir les informations de lâ€™adaptateur de dÃ©faut (ie sur l'ecran)
 		const InfoDispositif Dispo0(ADAPTATEUR_COURANT);
 		widthScreen = Dispo0.GetLargeur();
 		heightScreen = Dispo0.GetHauteur();
 
-		// Obtenir les informations sur la fenêtre
+		// Obtenir les informations sur la fenÃªtre
 		RECT rc;
 		GetClientRect(hWnd, &rc);
 		widthWindow = rc.right - rc.left;
@@ -102,8 +91,8 @@ namespace PM3D
 		}
 
 		sd.BufferCount = 1;
-		sd.BufferDesc.Width = widthWindow;						// On peut aussi mettre 0 (il s'adaptera à la taille de la fenêtre)
-		sd.BufferDesc.Height = heightWindow;					// On peut aussi mettre 0 (il s'adaptera à la taille de la fenêtre)
+		sd.BufferDesc.Width = widthWindow;						// On peut aussi mettre 0 (il s'adaptera Ã  la taille de la fenÃªtre)
+		sd.BufferDesc.Height = heightWindow;					// On peut aussi mettre 0 (il s'adaptera Ã  la taille de la fenÃªtre)
 		sd.BufferDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
 		sd.BufferDesc.RefreshRate.Numerator = IMAGES_PAR_SECONDE;
 		sd.BufferDesc.RefreshRate.Denominator = 1;
@@ -115,19 +104,11 @@ namespace PM3D
 		//sd.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
 		sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 
-		// Création dispositif, chaine d'échange et contexte 
-		DXEssayer(D3D11CreateDeviceAndSwapChain(0,
-				D3D_DRIVER_TYPE_HARDWARE,
-				nullptr,
-				createDeviceFlags,
-				featureLevels, numFeatureLevels,
-				D3D11_SDK_VERSION,
-				&sd,
-				&pSwapChain,
-				&pD3DDevice,
-				&featureLevel,
-				&pImmediateContext),
-			DXE_ERREURCREATIONDEVICE);
+		// CrÃ©ation dispositif, chaine d'Ã©change et contexte 
+		DXCreate::DeviceAndSwapChain d3d = DXCreate::DeviceWithSwapChain(createDeviceFlags, featureLevels, numFeatureLevels, sd, DXE_ERREURCREATIONDEVICE);
+		pD3DDevice = std::move(d3d.device);
+		pImmediateContext = std::move(d3d.context);
+		pSwapChain = std::move(d3d.swapChain);
 
 		CreateRenderTarget();
 		
@@ -136,11 +117,11 @@ namespace PM3D
 		InitDepthBuffer();
 
 		
-		// Initialiser les états de mélange (blending states)
+		// Initialiser les Ã©tats de mÃ©lange (blending states)
 		InitBlendStates();
 
-		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
-		pImmediateContext->OMSetRenderTargets(1, &pRenderTargetView, pDepthStencilView);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilState.Get(), 1);
+		pImmediateContext->OMSetRenderTargets(1, pRenderTargetView.GetAddressOf(), pDepthStencilView.Get());
 
 		SetViewPort(widthWindow, heightWindow);
 
@@ -150,14 +131,15 @@ namespace PM3D
 		rsDesc.CullMode = D3D11_CULL_BACK;
 		rsDesc.FrontCounterClockwise = false;
 		rsDesc.DepthClipEnable = true;
-		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRS);
+		mSolidCullBackRS = DXCreate::RasterizerState(pD3DDevice.Get(), rsDesc, 0);
 
 		rsDesc.DepthClipEnable = false;
-		pD3DDevice->CreateRasterizerState(&rsDesc, &mSolidCullBackRSNoClip);
+		mSolidCullBackRSNoClip = DXCreate::RasterizerState(pD3DDevice.Get(), rsDesc, 0);
 
 		ActiverClipping();
 
-		pD3DDevice->QueryInterface(__uuidof(ID3D11Debug), reinterpret_cast<void**>(&debug));
+		// Interface absente sans la couche de dÃ©bogage (Release) : Ã©chec ignorÃ© volontairement
+		static_cast<void>(pD3DDevice.As(&debug));
 	}
 
 	DispositifD3D11::~DispositifD3D11()
@@ -167,34 +149,35 @@ namespace PM3D
 			pImmediateContext->ClearState();
 		}
 
-		DXRelacher(pRenderTargetView);
-		DXRelacher(pImmediateContext);
-		DXRelacher(pSwapChain);
-		DXRelacher(pD3DDevice);
-		DXRelacher(pDepthStencilView);
-		DXRelacher(pDepthTexture);
-		DXRelacher(mSolidCullBackRS);
-		DXRelacher(mSolidCullBackRSNoClip);
-		DXRelacher(pDepthStencilState);
-		DXRelacher(pDepthStencilStateDisabled);
-		DXRelacher(alphaBlendEnable);
-		DXRelacher(alphaBlendDisable);
+		pRenderTargetView.Reset();
+		pImmediateContext.Reset();
+		pSwapChain.Reset();
+		pD3DDevice.Reset();
+		pDepthStencilView.Reset();
+		pDepthTexture.Reset();
+		mSolidCullBackRS.Reset();
+		mSolidCullBackRSNoClip.Reset();
+		pDepthStencilState.Reset();
+		pDepthStencilStateDisabled.Reset();
+		alphaBlendEnable.Reset();
+		alphaBlendDisable.Reset();
 
-		DXRelacher(pShadowMapDSVSun);
-		DXRelacher(pShadowMapDSVMoon);
-		DXRelacher(pShadowMapDSVSpot1);
-		DXRelacher(pShadowMapDSVSpot2);
-		DXRelacher(pShadowMapDSVSpot3);
-		DXRelacher(pShadowMapDSVHeadlightG);
-		DXRelacher(pShadowMapDSVHeadlightD);
-		DXRelacher(pShadowMapDSVProjG);
-		DXRelacher(pShadowMapDSVProjD);
-		DXRelacher(pShadowMapsSRV);
-		DXRelacher(pShadowMaps);
+		pShadowMapDSVSun.Reset();
+		pShadowMapDSVMoon.Reset();
+		pShadowMapDSVSpot1.Reset();
+		pShadowMapDSVSpot2.Reset();
+		pShadowMapDSVSpot3.Reset();
+		pShadowMapDSVHeadlightG.Reset();
+		pShadowMapDSVHeadlightD.Reset();
+		pShadowMapDSVProjG.Reset();
+		pShadowMapDSVProjD.Reset();
+		pShadowMapsSRV.Reset();
+		pShadowMaps.Reset();
 		
+		// Le rapport doit venir aprÃ¨s la libÃ©ration de tout le reste
 		if (debug) {
-			const HRESULT gr = debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
-			DXRelacher(debug);
+			debug->ReportLiveDeviceObjects(D3D11_RLDO_DETAIL);
+			debug.Reset();
 		}
 	}
 
@@ -206,7 +189,7 @@ namespace PM3D
 	{
 		CreateDepthStencil(widthWindow, heightWindow);
 
-		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
+		// CrÃ©ation de l'Ã©tat de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = {};//CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
 		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
 		depthStencilDesc.DepthEnable = TRUE;
@@ -214,21 +197,22 @@ namespace PM3D
 		depthStencilDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 		depthStencilDesc.StencilEnable = FALSE;
 
-		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthStencilDesc, &pDepthStencilState), 0);
+		pDepthStencilState = DXCreate::DepthStencilState(pD3DDevice.Get(), depthStencilDesc, 0);
 		D3D11_DEPTH_STENCIL_DESC depthNoWriteDesc = depthStencilDesc;
-		depthNoWriteDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO; // Bloquer l'écriture dans le Z-buffer
-		DXEssayer(pD3DDevice->CreateDepthStencilState(&depthNoWriteDesc, &pDepthStencilStateDisabled), 0);
+		depthNoWriteDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO; // Bloquer l'Ã©criture dans le Z-buffer
+		pDepthStencilStateDisabled = DXCreate::DepthStencilState(pD3DDevice.Get(), depthNoWriteDesc, 0);
 	}
 
 	void DispositifD3D11::UpdateSize(int width, int height) {
 		widthWindow = width;
 		heightWindow = height;
 
-		DXRelacher(pRenderTargetView);
-		DXRelacher(pDepthTexture);
-		DXRelacher(pDepthStencilView);
+		pRenderTargetView.Reset();
+		pDepthTexture.Reset();
+		pDepthStencilView.Reset();
 
-		pSwapChain->ResizeBuffers(1, width, height, DXGI_FORMAT_UNKNOWN, 0);
+		pImmediateContext->OMSetRenderTargets(0, nullptr, nullptr);	// le back buffer ne doit plus Ãªtre liÃ©, sinon ResizeBuffers Ã©choue
+		ThrowIfFailed(pSwapChain->ResizeBuffers(1, width, height, DXGI_FORMAT_UNKNOWN, 0));
 
 		CreateRenderTarget();
 		CreateDepthStencil(width, height);
@@ -240,11 +224,9 @@ namespace PM3D
 
 	void DispositifD3D11::CreateRenderTarget() {
 
-		// Création d'un « render target view » 
-		ID3D11Texture2D* pBackBuffer;
-		DXEssayer(pSwapChain->GetBuffer(0, IID_PPV_ARGS(&pBackBuffer)), DXE_ERREUROBTENTIONBUFFER);
-		DXEssayer(pD3DDevice->CreateRenderTargetView(pBackBuffer, nullptr, &pRenderTargetView), DXE_ERREURCREATIONRENDERTARGET);
-		DXRelacher(pBackBuffer);
+		// CrÃ©ation d'un Â« render target view Â» 
+		const ComPtr<ID3D11Texture2D> pBackBuffer = DXCreate::BackBuffer(pSwapChain.Get(), DXE_ERREUROBTENTIONBUFFER);
+		pRenderTargetView = DXCreate::RenderTargetView(pD3DDevice.Get(), pBackBuffer.Get(), nullptr, DXE_ERREURCREATIONRENDERTARGET);
 	}
 
 	void DispositifD3D11::CreateDepthStencil(int width, int height) {
@@ -261,23 +243,19 @@ namespace PM3D
 		depthTextureDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;
 		depthTextureDesc.CPUAccessFlags = 0;
 		depthTextureDesc.MiscFlags = 0;
-		DXEssayer(pD3DDevice->CreateTexture2D(&depthTextureDesc,
-			nullptr, &pDepthTexture),
-			DXE_ERREURCREATIONTEXTURE);
+		pDepthTexture = DXCreate::Texture2D(pD3DDevice.Get(), depthTextureDesc, nullptr, DXE_ERREURCREATIONTEXTURE);
 
-		// Création de la vue du tampon de profondeur (ou de stencil)
+		// CrÃ©ation de la vue du tampon de profondeur (ou de stencil)
 		D3D11_DEPTH_STENCIL_VIEW_DESC descDSView;
 		ZeroMemory(&descDSView, sizeof(descDSView));
 		descDSView.Format = depthTextureDesc.Format;
 		descDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 		descDSView.Texture2D.MipSlice = 0;
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pDepthTexture,
-			&descDSView,
-			&pDepthStencilView),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+		pDepthStencilView = DXCreate::DepthStencilView(pD3DDevice.Get(), pDepthTexture.Get(),
+			&descDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 	}
 
-	void DispositifD3D11::CreateShadowMap(int width, int height)
+	void DispositifD3D11::CreateShadowMap(int /*width*/, int /*height*/)	// Shadow map Ã  taille fixe (2048), indÃ©pendante de la fenÃªtre
 	{
 
 		// ================== Texture ==================
@@ -295,9 +273,7 @@ namespace PM3D
 		shadowMapDesc.CPUAccessFlags = 0;
 		shadowMapDesc.MiscFlags = 0;
 
-		DXEssayer(pD3DDevice->CreateTexture2D(&shadowMapDesc,
-			nullptr, &pShadowMaps),
-			DXE_ERREURCREATIONTEXTURE);
+		pShadowMaps = DXCreate::Texture2D(pD3DDevice.Get(), shadowMapDesc, nullptr, DXE_ERREURCREATIONTEXTURE);
 
 		// ================== ShaderResourceView ==================
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
@@ -309,10 +285,8 @@ namespace PM3D
 		srvDesc.Texture2DArray.FirstArraySlice = 0;
 		srvDesc.Texture2DArray.ArraySize = NB_LIGHTS;
 
-		DXEssayer(pD3DDevice->CreateShaderResourceView(pShadowMaps,
-			&srvDesc,
-			&pShadowMapsSRV),
-			DXE_ERREURCREATIONSHADERRESOURCEVIEW);
+		pShadowMapsSRV = DXCreate::ShaderResourceView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&srvDesc, DXE_ERREURCREATIONSHADERRESOURCEVIEW);
 
 		// ================== DepthStencilView ==================
 		D3D11_DEPTH_STENCIL_VIEW_DESC descShadowMapDSView;
@@ -325,82 +299,56 @@ namespace PM3D
 		// ------------------ Sun ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 0; // <---- 0
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVSun),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVSun = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ Moon ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 1; // <---- 1
 		
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVMoon),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVMoon = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ Spot1 ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 2; // <---- 2
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVSpot1),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVSpot1 = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ Spot2 ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 3; // <---- 3
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVSpot2),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVSpot2 = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ Spot3 ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 4; // <---- 4
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVSpot3),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVSpot3 = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ HeadlightG ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 5; // <---- 5
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVHeadlightG),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVHeadlightG = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ HeadlightD ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 6; // <---- 6
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVHeadlightD),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVHeadlightD = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ ProjG ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 7; // <---- 7
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVProjG),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
-
+		pShadowMapDSVProjG = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 
 		// ------------------ ProjD ------------------
 		descShadowMapDSView.Texture2DArray.FirstArraySlice = 8; // <---- 8
 
-		DXEssayer(pD3DDevice->CreateDepthStencilView(pShadowMaps,
-			&descShadowMapDSView,
-			&pShadowMapDSVProjD),
-			DXE_ERREURCREATIONDEPTHSTENCILTARGET);
+		pShadowMapDSVProjD = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+			&descShadowMapDSView, DXE_ERREURCREATIONDEPTHSTENCILTARGET);
 	}
 
 	void DispositifD3D11::SetViewPort(int width, int height) {
@@ -415,61 +363,61 @@ namespace PM3D
 	}
 	void DispositifD3D11::ActiverMelangeAlpha()
 	{
-		// Activer le mélange - alpha blending.
-		pImmediateContext->OMSetBlendState(alphaBlendEnable, nullptr,
+		// Activer le mÃ©lange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendEnable.Get(), nullptr,
 			0xffffffff);
 	}
 	void DispositifD3D11::DesactiverMelangeAlpha()
 	{
-		// Désactiver le mélange - alpha blending.
-		pImmediateContext->OMSetBlendState(alphaBlendDisable, nullptr,
+		// DÃ©sactiver le mÃ©lange - alpha blending.
+		pImmediateContext->OMSetBlendState(alphaBlendDisable.Get(), nullptr,
 			0xffffffff);
 	}
 	void DispositifD3D11::ActiverDepthBuffer()
 	{
-		pImmediateContext->OMSetDepthStencilState(pDepthStencilState, 1);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilState.Get(), 1);
 	}
 	void DispositifD3D11::DesactiverDepthBuffer()
 	{
-		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled, 1);
+		pImmediateContext->OMSetDepthStencilState(pDepthStencilStateDisabled.Get(), 1);
 	}
 
 	void DispositifD3D11::ActiverClipping()
 	{
-		pImmediateContext->RSSetState(mSolidCullBackRS);
+		pImmediateContext->RSSetState(mSolidCullBackRS.Get());
 	}
 
 	void DispositifD3D11::DesactiverClipping()
 	{
-		pImmediateContext->RSSetState(mSolidCullBackRSNoClip);
+		pImmediateContext->RSSetState(mSolidCullBackRSNoClip.Get());
 	}
 
-	ID3D11Texture2D* DispositifD3D11::GetShadowMaps() noexcept { return pShadowMaps; }
+	ID3D11Texture2D* DispositifD3D11::GetShadowMaps() noexcept { return pShadowMaps.Get(); }
 	ID3D11DepthStencilView* DispositifD3D11::GetShadowMapDSV(STypeLight::Enum typeLight) noexcept {
 		switch (typeLight)
 		{
 		case STypeLight::SUN:
-			return pShadowMapDSVSun;
+			return pShadowMapDSVSun.Get();
 		case STypeLight::MOON:
-			return pShadowMapDSVMoon;
+			return pShadowMapDSVMoon.Get();
 		case STypeLight::SPOT1:
-			return pShadowMapDSVSpot1;
+			return pShadowMapDSVSpot1.Get();
 		case STypeLight::SPOT2:
-			return pShadowMapDSVSpot2;
+			return pShadowMapDSVSpot2.Get();
 		case STypeLight::SPOT3:
-			return pShadowMapDSVSpot3;
+			return pShadowMapDSVSpot3.Get();
 		case STypeLight::HEADLIGHT_G:
-			return pShadowMapDSVHeadlightG;
+			return pShadowMapDSVHeadlightG.Get();
 		case STypeLight::HEADLIGHT_D:
-			return pShadowMapDSVHeadlightD;
+			return pShadowMapDSVHeadlightD.Get();
 		case STypeLight::PROJ_G:
-			return pShadowMapDSVProjG;
+			return pShadowMapDSVProjG.Get();
 		case STypeLight::PROJ_D:
-			return pShadowMapDSVProjD;
+			return pShadowMapDSVProjD.Get();
 		default:
 			return nullptr;
 		}
 	}
 
-	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapsSRV() noexcept { return pShadowMapsSRV; }
+	ID3D11ShaderResourceView* DispositifD3D11::GetShadowMapsSRV() noexcept { return pShadowMapsSRV.Get(); }
 }

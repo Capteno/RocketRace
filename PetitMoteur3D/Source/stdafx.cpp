@@ -1,8 +1,7 @@
-#include "stdafx.h"
-// stdafx.cpp : fichier source incluant simplement les fichiers Include standard
-// PetitMoteur3D.pch représente l'en-tête précompilé
-// stdafx.obj contient les informations de type précompilées
+ï»¿#include "stdafx.h"
+// stdafx.cppÂ : fichier source incluant simplement les fichiers Include standard
+// PetitMoteur3D.pch reprÃ©sente l'en-tÃªte prÃ©compilÃ©
+// stdafx.obj contient les informations de type prÃ©compilÃ©es
 
-
-// TODO : faites référence aux en-têtes supplémentaires nécessaires dans stdafx.h
+// TODOÂ : faites rÃ©fÃ©rence aux en-tÃªtes supplÃ©mentaires nÃ©cessaires dans stdafx.h
 // absents de ce fichier
