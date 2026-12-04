@@ -1,10 +1,9 @@
 ﻿#include "stdafx.h"
 #include "Device/DeviceD3D11.h"
 
-#include "Device/Device.h"
 #include "Device/DeviceInfo.h"
 #include "Effects/PostFX/PostFXManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "Resources/resource.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
@@ -26,18 +25,13 @@ namespace RocketRace
 		blendDesc.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
 		blendDesc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ZERO;
 		blendDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
-		blendDesc.RenderTarget[0].RenderTargetWriteMask =
-			D3D11_COLOR_WRITE_ENABLE_ALL;
+		blendDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
 		// On créé l’état alphaBlendEnable
 		alphaBlendEnable = DXCreate::BlendState(pD3DDevice.Get(), blendDesc, DXE_ERRORCREATION_BLENDSTATE);
 		// Seul le booleen BlendEnable nécessite d’être modifié
 		blendDesc.RenderTarget[0].BlendEnable = FALSE;
 		// On créé l’état alphaBlendDisable
 		alphaBlendDisable = DXCreate::BlendState(pD3DDevice.Get(), blendDesc, DXE_ERRORCREATION_BLENDSTATE);
-		
-		// Activer le mélange - alpha blending.
-		pImmediateContext->OMSetBlendState(alphaBlendEnable.Get(), nullptr,
-			0xffffffff);
 	}
 	// FONCTION : DeviceD3D11, constructeur paramètré 
 	// BUT : Constructeur de notre classe spécifique de dispositif 
@@ -111,16 +105,14 @@ namespace RocketRace
 		pSwapChain = std::move(d3d.swapChain);
 
 		CreateRenderTarget();
-		
-		CreateShadowMap(widthWindow, heightWindow);
+		CreateShadowMap();
+		CreateDepthStencil(widthWindow, heightWindow);
 		
 		InitDepthBuffer();
-
-		
-		// Initialiser les états de mélange (blending states)
 		InitBlendStates();
 
-		pImmediateContext->OMSetDepthStencilState(pDepthStencilState.Get(), 1);
+		EnableAlphaBlend();
+		EnableDepthBuffer();
 		pImmediateContext->OMSetRenderTargets(1, pRenderTargetView.GetAddressOf(), pDepthStencilView.Get());
 
 		SetViewPort(widthWindow, heightWindow);
@@ -162,17 +154,10 @@ namespace RocketRace
 		alphaBlendEnable.Reset();
 		alphaBlendDisable.Reset();
 
-		pShadowMapDSVSun.Reset();
-		pShadowMapDSVMoon.Reset();
-		pShadowMapDSVSpot1.Reset();
-		pShadowMapDSVSpot2.Reset();
-		pShadowMapDSVSpot3.Reset();
-		pShadowMapDSVHeadlightL.Reset();
-		pShadowMapDSVHeadlightR.Reset();
-		pShadowMapDSVProjL.Reset();
-		pShadowMapDSVProjR.Reset();
-		pShadowMapsSRV.Reset();
-		pShadowMaps.Reset();
+		for (size_t i = 0; i < lightCount; ++i)
+		{
+			shadowMapsDSV[i].Reset();
+		}
 		
 		// Le rapport doit venir après la libération de tout le reste
 		if (debug) {
@@ -181,14 +166,12 @@ namespace RocketRace
 		}
 	}
 
-	void DeviceD3D11::PresentSpecific() {
+	void DeviceD3D11::Present() {
 		pSwapChain->Present(1, 0);
 	}
 
 	void DeviceD3D11::InitDepthBuffer()
 	{
-		CreateDepthStencil(widthWindow, heightWindow);
-
 		// Création de l'état de profondeur et stencil (DepthStencilState) avec LESS_EQUAL et DEPTH_WRITE_MASK_ZERO
 		D3D11_DEPTH_STENCIL_DESC depthStencilDesc = {};//CD3D11_DEPTH_STENCIL_DESC(D3D11_DEFAULT);
 		ZeroMemory(&depthStencilDesc, sizeof(depthStencilDesc));
@@ -255,7 +238,7 @@ namespace RocketRace
 			&descDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
 	}
 
-	void DeviceD3D11::CreateShadowMap(int /*width*/, int /*height*/)	// Shadow map à taille fixe (2048), indépendante de la fenêtre
+	void DeviceD3D11::CreateShadowMap()	// Shadow map à taille fixe (2048), indépendante de la fenêtre
 	{
 
 		// ================== Texture ==================
@@ -264,7 +247,7 @@ namespace RocketRace
 		shadowMapDesc.Width = 2048;
 		shadowMapDesc.Height = 2048;
 		shadowMapDesc.MipLevels = 1;
-		shadowMapDesc.ArraySize = NB_LIGHTS;
+		shadowMapDesc.ArraySize = lightCount;
 		shadowMapDesc.Format = DXGI_FORMAT_R32_TYPELESS;
 		shadowMapDesc.SampleDesc.Count = 1;
 		shadowMapDesc.SampleDesc.Quality = 0;
@@ -283,7 +266,7 @@ namespace RocketRace
 		srvDesc.Texture2DArray.MostDetailedMip = 0;
 		srvDesc.Texture2DArray.MipLevels = 1;
 		srvDesc.Texture2DArray.FirstArraySlice = 0;
-		srvDesc.Texture2DArray.ArraySize = NB_LIGHTS;
+		srvDesc.Texture2DArray.ArraySize = lightCount;
 
 		pShadowMapsSRV = DXCreate::ShaderResourceView(pD3DDevice.Get(), pShadowMaps.Get(),
 			&srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
@@ -296,59 +279,12 @@ namespace RocketRace
 		descShadowMapDSView.Texture2DArray.MipSlice = 0;
 		descShadowMapDSView.Texture2DArray.ArraySize = 1;
 
-		// ------------------ Sun ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 0; // <---- 0
-
-		pShadowMapDSVSun = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ Moon ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 1; // <---- 1
-		
-		pShadowMapDSVMoon = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ Spot1 ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 2; // <---- 2
-
-		pShadowMapDSVSpot1 = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ Spot2 ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 3; // <---- 3
-
-		pShadowMapDSVSpot2 = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ Spot3 ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 4; // <---- 4
-
-		pShadowMapDSVSpot3 = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ HeadlightG ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 5; // <---- 5
-
-		pShadowMapDSVHeadlightL = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ HeadlightD ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 6; // <---- 6
-
-		pShadowMapDSVHeadlightR = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ ProjG ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 7; // <---- 7
-
-		pShadowMapDSVProjL = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
-
-		// ------------------ ProjD ------------------
-		descShadowMapDSView.Texture2DArray.FirstArraySlice = 8; // <---- 8
-
-		pShadowMapDSVProjR = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
-			&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
+		for (size_t i = 0; i < lightCount; ++i)
+		{
+			descShadowMapDSView.Texture2DArray.FirstArraySlice = static_cast<UINT>(i);
+			shadowMapsDSV[i] = DXCreate::DepthStencilView(pD3DDevice.Get(), pShadowMaps.Get(),
+				&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
+		}
 	}
 
 	void DeviceD3D11::SetViewPort(int width, int height) {
@@ -364,14 +300,12 @@ namespace RocketRace
 	void DeviceD3D11::EnableAlphaBlend()
 	{
 		// Activer le mélange - alpha blending.
-		pImmediateContext->OMSetBlendState(alphaBlendEnable.Get(), nullptr,
-			0xffffffff);
+		pImmediateContext->OMSetBlendState(alphaBlendEnable.Get(), nullptr, 0xffffffff);
 	}
 	void DeviceD3D11::DisableAlphaBlend()
 	{
 		// Désactiver le mélange - alpha blending.
-		pImmediateContext->OMSetBlendState(alphaBlendDisable.Get(), nullptr,
-			0xffffffff);
+		pImmediateContext->OMSetBlendState(alphaBlendDisable.Get(), nullptr, 0xffffffff);
 	}
 	void DeviceD3D11::EnableDepthBuffer()
 	{
@@ -393,30 +327,9 @@ namespace RocketRace
 	}
 
 	ID3D11Texture2D* DeviceD3D11::GetShadowMaps() noexcept { return pShadowMaps.Get(); }
-	ID3D11DepthStencilView* DeviceD3D11::GetShadowMapDSV(STypeLight::Enum typeLight) noexcept {
-		switch (typeLight)
-		{
-		case STypeLight::SUN:
-			return pShadowMapDSVSun.Get();
-		case STypeLight::MOON:
-			return pShadowMapDSVMoon.Get();
-		case STypeLight::SPOT1:
-			return pShadowMapDSVSpot1.Get();
-		case STypeLight::SPOT2:
-			return pShadowMapDSVSpot2.Get();
-		case STypeLight::SPOT3:
-			return pShadowMapDSVSpot3.Get();
-		case STypeLight::HEADLIGHT_L:
-			return pShadowMapDSVHeadlightL.Get();
-		case STypeLight::HEADLIGHT_R:
-			return pShadowMapDSVHeadlightR.Get();
-		case STypeLight::PROJ_L:
-			return pShadowMapDSVProjL.Get();
-		case STypeLight::PROJ_R:
-			return pShadowMapDSVProjR.Get();
-		default:
-			return nullptr;
-		}
+
+	ID3D11DepthStencilView* DeviceD3D11::GetShadowMapDSV(LightId lightId) noexcept {
+		return shadowMapsDSV[ToIndex(lightId)].Get();
 	}
 
 	ID3D11ShaderResourceView* DeviceD3D11::GetShadowMapsSRV() noexcept { return pShadowMapsSRV.Get(); }

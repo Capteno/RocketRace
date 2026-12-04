@@ -33,7 +33,7 @@ namespace RocketRace
 	}
 
 	void VehicleManager::HandleInput() {
-		if (CameraManager::GetInstance().GetCurrentCameraType() != FREE) {
+		if (CameraManager::GetInstance().GetCurrentCameraType() != CameraType::Free) {
 
 			if (InputManager::GetInstance().IsKeyPressed(DIK_SPACE) && pVehicle->GetCurrentSpeed() < 0.2) {
 				SideUpVehicle();

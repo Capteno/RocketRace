@@ -3,7 +3,7 @@
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/Vehicle/VehicleManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 
 #include <memory>
 
@@ -53,7 +53,7 @@ namespace RocketRace
 		void Draw();
 		void DrawTransparent();
 
-		void DrawShadowMap(STypeLight::Enum typeLight);
+		void DrawShadowMap(LightId lightId);
 
 		void Cleanup();
 	};

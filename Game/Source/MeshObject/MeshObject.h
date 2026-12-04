@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 #include "Resources/Loader.h"
 
@@ -15,7 +15,7 @@ namespace RocketRace
 		~MeshObject() override;
 
 		void Draw() override;
-		void DrawShadowMap(STypeLight::Enum typeLight) override;
+		void DrawShadowMap(LightId lightId) override;
 
 	protected:
 		

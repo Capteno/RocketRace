@@ -3,7 +3,7 @@
 
 #include "GameObject/TypeObject.h"
 #include "GameObject/Vehicle/VehicleManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/OBJLoader.h"
@@ -312,7 +312,7 @@ namespace RocketRace
 		}
 	}
 
-	void Biome::DrawShadowMap(STypeLight::Enum typeLight) {
+	void Biome::DrawShadowMap(LightId lightId) {
 
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
@@ -320,20 +320,20 @@ namespace RocketRace
 			StaticMeshObject* gameObject = pCollider.first.get();
 			std::pair<int, int> turnInfos = pCollider.second;
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
-				gameObject->GetMesh()->DrawShadowMap(typeLight);
+				gameObject->GetMesh()->DrawShadowMap(lightId);
 			}
 		}
 
 		for (auto& animal : animals) {
-			animal->GetMesh()->DrawShadowMap(typeLight);
+			animal->GetMesh()->DrawShadowMap(lightId);
 		}
 
 		for (auto& pBackSet : backSets) {
-			pBackSet->GetMesh()->DrawShadowMap(typeLight);
+			pBackSet->GetMesh()->DrawShadowMap(lightId);
 		}
 
 		for (auto& pVisTrigger : visTriggers) {
-			pVisTrigger->GetMesh()->DrawShadowMap(typeLight);
+			pVisTrigger->GetMesh()->DrawShadowMap(lightId);
 		}
 	}
 

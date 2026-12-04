@@ -5,7 +5,7 @@
 #include "Core/WindowsEngine.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Light/LightManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/TextureManager.h"
@@ -147,15 +147,15 @@ namespace RocketRace
 		pPass->Apply(0, pImmediateContext);
 	}
 
-	void VehicleMesh::DrawShadowMap(STypeLight::Enum typeLight)
+	void VehicleMesh::DrawShadowMap(LightId lightId)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight) ||
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), lightId) ||
 			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
 			return;
 		}
 
-		const bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
-		const bool isProj = LightManager::GetInstance().GetLightParams(typeLight).isProj;
+		const bool isSpot = LightManager::GetInstance().GetLightParams(lightId).isSpot;
+		const bool isProj = LightManager::GetInstance().GetLightParams(lightId).isProj;
 
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
@@ -172,7 +172,7 @@ namespace RocketRace
 		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadowMapShadersParams sp;
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(typeLight);
+		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
 
 		// Dessiner les sous-objets non-transparents
 		for (int i = 0; i < SubmeshCount; ++i)

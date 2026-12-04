@@ -3,7 +3,7 @@
 
 #include "Core/WindowsEngine.h"
 #include "Light/LightManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
 #include "Resources/Loader.h"
 #include "Resources/resource.h"
@@ -214,15 +214,15 @@ namespace RocketRace
 
 	}
 
-	void MeshObject::DrawShadowMap(STypeLight::Enum typeLight)
+	void MeshObject::DrawShadowMap(LightId lightId)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight) ||
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), lightId) ||
 			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
 			return;
 		}
 
-		const bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
-		const bool isProj = LightManager::GetInstance().GetLightParams(typeLight).isProj;
+		const bool isSpot = LightManager::GetInstance().GetLightParams(lightId).isSpot;
+		const bool isProj = LightManager::GetInstance().GetLightParams(lightId).isProj;
 
 		// Obtenir le contexte
 		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
@@ -240,7 +240,7 @@ namespace RocketRace
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadowMapShadersParams sp;
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(typeLight);
+		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
 
 		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 
@@ -252,7 +252,7 @@ namespace RocketRace
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
 		variableTexture = pEffectSM->GetVariableByName("textureEntree")->AsShaderResource();
-		variableTexture->SetResource(LightManager::GetInstance().GetMask(typeLight));
+		variableTexture->SetResource(LightManager::GetInstance().GetMask(lightId));
 
 		// Dessiner les sous-objets non-transparents
 		for (int i = 0; i < SubmeshCount; ++i)

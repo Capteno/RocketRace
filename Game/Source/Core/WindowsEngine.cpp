@@ -2,9 +2,8 @@
 #include "Core/WindowsEngine.h"
 
 #include "Camera/CameraManager.h"
-#include "Device/Device.h"
 #include "Device/DeviceD3D11.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "Resources/resource.h"
 #include "Utils/Constants.h"
 
@@ -289,10 +288,10 @@ namespace RocketRace
 		pDevice->DisableClipping();
 	}
 
-	void WindowsEngine::MidRenderShadowMaps(STypeLight::Enum typeLight) {
+	void WindowsEngine::MidRenderShadowMaps(LightId lightId) {
 
 		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
-		ID3D11DepthStencilView* pShadowMapDSV = pDevice->GetShadowMapDSV(typeLight);
+		ID3D11DepthStencilView* pShadowMapDSV = pDevice->GetShadowMapDSV(lightId);
 
 		pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
 		pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);

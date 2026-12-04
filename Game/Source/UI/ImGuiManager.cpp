@@ -2,7 +2,7 @@
 #include "UI/ImGuiManager.h"
 
 #include "Camera/Camera.h"
-#include "Camera/SelectedView.h"
+#include "Camera/CameraManager.h"
 #include "Core/WindowsEngine.h"
 #include "Effects/PostFX/Bloom.h"
 #include "Effects/PostFX/FXAA.h"
@@ -18,6 +18,8 @@
 #include <cstdlib>
 #include <memory>
 #include <string>
+#include <utility>
+#include <vector>
 
 using namespace DirectX;
 using namespace physx;
@@ -233,24 +235,38 @@ namespace RocketRace
 			ImGui::Text("Direction : %.2f %.2f %.2f", XMVectorGetX(direction), XMVectorGetY(direction), XMVectorGetZ(direction));
 			ImGui::Text("Up : %.2f %.2f %.2f", XMVectorGetX(up), XMVectorGetY(up), XMVectorGetZ(up));
 
-			static int selected_item = 0;
-			const char* items[] = { "Current", "Free", "Level", "First", "Third", "Back", "Sun", "Moon", "Spot1", "Spot2", "Spot3", "HLG", "HLD", "ProjG", "ProjD", "MiniMap"};
-			const int items_count = IM_ARRAYSIZE(items);
-
-			if (ImGui::BeginCombo("View", items[selected_item]))
-			{
-				for (int n = 0; n < items_count; n++)
+			// Liste des vues, construite une fois à partir des enums : libellés et ordre toujours à jour
+			static const std::vector<std::pair<const char*, DebugView>> views = [] {
+				std::vector<std::pair<const char*, DebugView>> list{ { "Current", CurrentView{} } };
+				for (size_t i = 0; i < cameraTypeCount; ++i)
 				{
-					const bool is_selected = (selected_item == n);
-					if (ImGui::Selectable(items[n], is_selected))
-						selected_item = n;
+					const CameraType cameraType = static_cast<CameraType>(i);
+					list.emplace_back(ToString(cameraType), cameraType);
+				}
+				for (size_t i = 0; i < lightCount; ++i)
+				{
+					const LightId lightId = static_cast<LightId>(i);
+					list.emplace_back(ToString(lightId), lightId);
+				}
+				list.emplace_back("MiniMap", MiniMapView{});
+				return list;
+			}();
+			static size_t selectedView = 0;
 
-					if (is_selected)
+			if (ImGui::BeginCombo("View", views[selectedView].first))
+			{
+				for (size_t n = 0; n < views.size(); ++n)
+				{
+					const bool isSelected = (selectedView == n);
+					if (ImGui::Selectable(views[n].first, isSelected))
+						selectedView = n;
+
+					if (isSelected)
 						ImGui::SetItemDefaultFocus();
 				}
 				ImGui::EndCombo();
 			}
-			CameraManager::GetInstance().SetSelectedView(static_cast<SSelectedView::Enum>(selected_item));
+			CameraManager::GetInstance().SetDebugView(views[selectedView].second);
 
 			const XMMATRIX matViewProj = CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 			XMVECTOR frustumCorners[8];

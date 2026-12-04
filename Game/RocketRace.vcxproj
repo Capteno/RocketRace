@@ -389,11 +389,10 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Effects\PostFX\PostFX.h" />
     <ClInclude Include="Source\Light\ProjTunnel.h" />
     <ClInclude Include="Source\Effects\PostFX\RadialBlur.h" />
-    <ClInclude Include="Source\Camera\SelectedView.h" />
     <ClInclude Include="Source\Effects\Shader.h" />
     <ClInclude Include="Source\Effects\ShaderManager.h" />
     <ClInclude Include="Source\Light\SpotTunnel.h" />
-    <ClInclude Include="Source\Light\TypeLight.h" />
+    <ClInclude Include="Source\Light\LightId.h" />
     <ClInclude Include="Source\Light\LightManager.h" />
     <ClInclude Include="Source\MeshObject\StormMesh.h" />
     <ClInclude Include="Source\Camera\Camera.h" />
@@ -402,7 +401,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Input\InputManager.h" />
     <ClInclude Include="Source\Resources\Loader.h" />
     <ClInclude Include="Source\Resources\OBJLoader.h" />
-    <ClInclude Include="Source\Device\Device.h" />
     <ClInclude Include="Source\Device\DeviceD3D11.h" />
     <ClInclude Include="Source\Device\DeviceInfo.h" />
     <ClInclude Include="Source\GameObject\DirectXMeshObject.h" />

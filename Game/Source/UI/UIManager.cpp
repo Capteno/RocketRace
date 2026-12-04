@@ -401,7 +401,7 @@ namespace RocketRace
 		const int windowHeight = WindowsEngine::GetInstance().GetDevice()->GetHeight();
 		MoveUIObject("miniMap", windowHeight / 5.5f - 8 * ScaleX(), windowHeight / 5.5f + 8 * ScaleY());
 
-		if (CameraManager::GetInstance().GetCurrentCameraType() == FIRST_PERSON) {
+		if (CameraManager::GetInstance().GetCurrentCameraType() == CameraType::FirstPerson) {
 			UpdateUITextColor("speed", XMINT4(255, 0, 0, 0));
 			UpdateUITextColor("chrono", XMINT4(255, 0, 0, 0));
 		}
@@ -478,7 +478,6 @@ namespace RocketRace
 			UpdateUIText("speed", std::to_wstring(static_cast<int>(std::abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2))) + L" km/h");
 
 			UpdateUIText("chrono",std::format(L"Elapsed Time : {:.3f} sec", Chronometer::GetInstance().Elapsed()));
-			//UpdateMiniMap();
 
 			AudioManager::GetInstance().SetIsGameScreen(true);
 
@@ -598,7 +597,7 @@ namespace RocketRace
 		levelCam.Update();
 		matViewProj = levelCam.GetMatViewProj();
 		camPosition = levelCam.GetPosition();
-		//WindowsEngine::GetInstance().GetDevice()->EnableDepthBuffer();
+
 		if (!isDisplayed) return;
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 		for (auto& obstacle : obstaclesMiniMap) {

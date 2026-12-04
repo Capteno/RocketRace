@@ -1,7 +1,7 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/StaticMeshObject.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "Space/Biome.h"
 #include "Space/ColdBiome.h"
 #include "Space/WarmBiome.h"
@@ -68,7 +68,7 @@ namespace RocketRace
 		void UpdateSoundsNewBiome();
 
 		void Draw();
-		void DrawShadowMap(STypeLight::Enum typeLight);
+		void DrawShadowMap(LightId lightId);
 
 		void Cleanup() noexcept;
 	};

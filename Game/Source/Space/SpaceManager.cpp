@@ -5,7 +5,7 @@
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/TypeObject.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Skybox.h"
 #include "MeshObject/StormMesh.h"
 #include "PhysX/PhysXManager.h"
@@ -129,9 +129,9 @@ namespace RocketRace
 		pStorm->GetMesh()->Draw();
 	}
 
-	void SpaceManager::DrawShadowMap(STypeLight::Enum typeLight) {
-		VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap(typeLight);
-		PlanetManager::GetInstance().DrawShadowMap(typeLight);
+	void SpaceManager::DrawShadowMap(LightId lightId) {
+		VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap(lightId);
+		PlanetManager::GetInstance().DrawShadowMap(lightId);
 	}
 
 	void SpaceManager::RestartGame() {

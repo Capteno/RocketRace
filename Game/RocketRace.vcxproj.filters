@@ -352,6 +352,9 @@
     <ClCompile Include="Source\Light\ProjTunnel.cpp">
       <Filter>Source\Light</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Effects\PostFX\PostFX.cpp">
+      <Filter>Source\Effects\PostFX</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Render\Texture\Texture.h">
@@ -376,9 +379,6 @@
       <Filter>Source\Resources</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\Singleton.h">
-      <Filter>Source\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Utils\SortieDebug.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Source\stdafx.h">
@@ -498,9 +498,6 @@
     <ClInclude Include="Source\GameObject\DirectXMeshObject.h">
       <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Device\Device.h">
-      <Filter>Source\Device</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Device\DeviceD3D11.h">
       <Filter>Source\Device</Filter>
     </ClInclude>
@@ -573,11 +570,8 @@
     <ClInclude Include="Source\Audio\AudioManager.h">
       <Filter>Source\Audio</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Light\TypeLight.h">
+    <ClInclude Include="Source\Light\LightId.h">
       <Filter>Source\Light</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Camera\SelectedView.h">
-      <Filter>Source\Camera</Filter>
     </ClInclude>
     <ClInclude Include="Source\UI\functions.h">
       <Filter>Source\UI</Filter>

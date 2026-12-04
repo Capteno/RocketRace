@@ -12,7 +12,7 @@ using namespace physx;
 
 namespace RocketRace
 {
-	void VehicleCamera::Init(float width, float height, ECameraType _camType, PxRigidBody* _vehicle) {
+	void VehicleCamera::Init(float width, float height, CameraType _camType, PxRigidBody* _vehicle) {
 		if (_vehicle != nullptr) {
 			vehicle = _vehicle;
 			camType = _camType;
@@ -37,7 +37,7 @@ namespace RocketRace
 			}
 
 			// Choix du déplacement de la caméra
-			if (camType == LEVEL || camType == FIRST_PERSON || instant) {
+			if (camType == CameraType::Level || camType == CameraType::FirstPerson || instant) {
 				transformCamera = GetTransformCamera();
 			}
 			else if (isAbrupt) {
@@ -95,25 +95,25 @@ namespace RocketRace
 
 		if (vehicle != nullptr) {
 			switch (camType) {
-			case FIRST_PERSON:
+			case CameraType::FirstPerson:
 				vecPos = vehicle->getGlobalPose().p + newQuat.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
 				mat = PxMat33(b0, b1, b2);
 				break;
 
-			case THIRD_PERSON:
+			case CameraType::ThirdPerson:
 				vecPos = vehicle->getGlobalPose().p + newQuat.rotate(PxVec3(X_DIFF_THIRD, Y_DIFF_THIRD, Z_DIFF_THIRD));
 				mat = PxMat33(b0, b1, b2);
 				rotationX = PxQuat(ORIENTATION_THIRD, PxVec3(-1.0f, 0.0f, 0.0f));
 				mat = mat * PxMat33(rotationX);
 				break;
 
-			case BACK:
+			case CameraType::Back:
 				vecPos = vehicle->getGlobalPose().p + newQuat.rotate(PxVec3(0.0f, Y_DIFF_BACK, Z_DIFF_BACK));
 				mat = PxMat33(-b0, b1, -b2);
 				rotationX = PxQuat(ORIENTATION_BACK, PxVec3(-1.0f, 0.0f, 0.0f));
 				mat = mat * PxMat33(rotationX);
 				break;
-			case LEVEL:
+			case CameraType::Level:
 			{
 				vecPos = vehicle->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + Y_DIFF_LEVEL);
 				const PxVec3 dir = -vecPos.getNormalized();

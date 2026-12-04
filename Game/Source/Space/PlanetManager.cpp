@@ -4,7 +4,7 @@
 #include "Audio/AudioManager.h"
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/TypeObject.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/CreationWithBlender.h"
@@ -159,15 +159,15 @@ namespace RocketRace
 		pCurrentBiome->Draw();
 	}
 
-	void PlanetManager::DrawShadowMap(STypeLight::Enum typeLight) {
+	void PlanetManager::DrawShadowMap(LightId lightId) {
 
 		for (auto& moutain : pMountains) {
-			moutain->GetMesh()->DrawShadowMap(typeLight);
+			moutain->GetMesh()->DrawShadowMap(lightId);
 		}
 
-		pSphere->GetMesh()->DrawShadowMap(typeLight);
+		pSphere->GetMesh()->DrawShadowMap(lightId);
 
-		pCurrentBiome->DrawShadowMap(typeLight);
+		pCurrentBiome->DrawShadowMap(lightId);
 	}
 
 	// ==================================================================================================================================================== //

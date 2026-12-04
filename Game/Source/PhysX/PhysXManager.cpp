@@ -132,7 +132,7 @@ namespace RocketRace
 		actor->getShapes(&pShape, 1);
 		if (pShape && pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalCow) { return true; }
 
-		const bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == FREE || CameraManager::GetInstance().GetCurrentCameraType() == LEVEL;
+		const bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Free || CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Level;
 
 		// ==================== Vehicle ==================== //
 		const PxVec3 vehiclePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;

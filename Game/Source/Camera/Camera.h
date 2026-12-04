@@ -16,7 +16,7 @@ namespace RocketRace
 		DirectX::XMMATRIX pMatProj = DirectX::XMMATRIX();
 		DirectX::XMMATRIX pMatViewProj = DirectX::XMMATRIX();
 
-		ECameraType camType = ECameraType::THIRD_PERSON;
+		CameraType camType = CameraType::ThirdPerson;
 
 		float fieldOfView = DirectX::XM_PI / 4; 
 		float aspectRatio = 1920 / 1080;
@@ -28,7 +28,7 @@ namespace RocketRace
 					const DirectX::XMVECTOR& direction_in,
 					const DirectX::XMVECTOR& up_in, 
 					float width, float height, 
-					ECameraType camType);
+					CameraType camType);
 
 		void SetPosition(const DirectX::XMVECTOR& position_in) noexcept	{ position = position_in; };
 		void SetDirection(const DirectX::XMVECTOR& direction_in) noexcept { direction = direction_in; }
@@ -43,7 +43,7 @@ namespace RocketRace
 		DirectX::XMMATRIX& GetMatProj() noexcept { return pMatProj; }
 		DirectX::XMMATRIX& GetMatViewProj() noexcept { return pMatViewProj; }
 
-		ECameraType GetType() noexcept { return camType; }
+		CameraType GetType() noexcept { return camType; }
 
 		virtual void Update(bool instant = false);
 		void UpdateSize(float width, float height);

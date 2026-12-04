@@ -2,14 +2,21 @@
 
 #include "Camera/Camera.h"
 #include "Camera/CameraType.h"
-#include "Camera/SelectedView.h"
 #include "Camera/VehicleCamera.h"
+#include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 
+#include <array>
+#include <variant>
 #include <vector>
 
 namespace RocketRace
 {
+	// Point de vue forcé depuis ImGui (debug) : par défaut la caméra courante
+	struct CurrentView {};
+	struct MiniMapView {};
+	using DebugView = std::variant<CurrentView, CameraType, LightId, MiniMapView>;
+
 	class CameraManager {
 	private:
 		CameraManager() = default;
@@ -27,8 +34,11 @@ namespace RocketRace
 		VehicleCamera  thirdPersonCamera; // Third Person Camera
 		VehicleCamera  backCamera;        // Camera regardant derrière le véhicule
 
-		ECameraType     currentTypeCamera = THIRD_PERSON;
-		ECameraType     lastCamera = THIRD_PERSON;
+		// Accès par CameraType ; même ordre que l'enum
+		std::array<Camera*, cameraTypeCount> cameras{ &freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera };
+
+		CameraType      currentTypeCamera = CameraType::ThirdPerson;
+		CameraType      lastCamera = CameraType::ThirdPerson;
 		Camera*         pCurrentCamera          = &thirdPersonCamera;
 		VehicleCamera* pCurrentVehicleCamera  = &thirdPersonCamera;
 		Camera*         pLastCamera             = &thirdPersonCamera;
@@ -38,7 +48,7 @@ namespace RocketRace
 
 		std::vector<DirectX::XMFLOAT4> planes;
 
-		SSelectedView::Enum SelectedView = SSelectedView::CURRENT_VIEW;
+		DebugView debugView;
 
 	public:
 		static CameraManager& GetInstance() {
@@ -52,13 +62,14 @@ namespace RocketRace
 		VehicleCamera& GetFirstPersonCamera() noexcept      { return firstPersonCamera; }
 		VehicleCamera& GetThirdPersonCamera() noexcept      { return thirdPersonCamera; }
 		VehicleCamera& GetBackCamera() noexcept             { return backCamera; }
-		ECameraType     GetCurrentCameraType() noexcept      { return currentTypeCamera; }
+		CameraType      GetCurrentCameraType() noexcept      { return currentTypeCamera; }
+		Camera&         GetCamera(CameraType cameraType) noexcept { return *cameras[ToIndex(cameraType)]; }
 		Camera*         GetCurrentCamera() noexcept          { return pCurrentCamera; }
 		VehicleCamera* GetCurrentVehicleCamera() noexcept  { return pCurrentVehicleCamera; }
 
 		DirectX::XMMATRIX GetCurrentMatViewProj();
 
-		void SetSelectedView(SSelectedView::Enum view) noexcept { SelectedView = view; }
+		void SetDebugView(DebugView view) noexcept { debugView = view; }
 
 		float GetWidth() const noexcept { return width; }
 		float GetHeight() const noexcept { return height; }

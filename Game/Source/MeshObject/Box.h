@@ -1,5 +1,5 @@
-#pragma once 
-#include "Light/TypeLight.h"
+﻿#pragma once 
+#include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 #include "Render/Texture/Texture.h"
 
@@ -16,7 +16,7 @@ namespace RocketRace
 		virtual ~Box() override;
 
 		void Draw() override;
-		void DrawShadowMap(STypeLight::Enum typeLight) override;
+		void DrawShadowMap(LightId lightId) override;
 
 		void SetTexture(Texture* pTexture) noexcept;
 	};

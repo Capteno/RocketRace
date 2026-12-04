@@ -1,9 +1,8 @@
 ﻿#pragma once
 
 #include "Core/Engine.h"
-#include "Device/Device.h"
 #include "Device/DeviceD3D11.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "Utils/Clock.h"
 
 #include <memory>
@@ -13,7 +12,7 @@ namespace RocketRace
 {
 	#define MAX_LOADSTRING 100
 
-	class WindowsEngine final : public Engine<WindowsEngine, DeviceD3D11>
+	class WindowsEngine final : public Engine<WindowsEngine>
 	{
 	public:
 		bool GetFullScreenState() {
@@ -57,7 +56,7 @@ namespace RocketRace
 		virtual void EndRenderSceneSpecific() noexcept override;
 
 		virtual void BeginRenderShadowMaps() override;
-		virtual void MidRenderShadowMaps(STypeLight::Enum typeLight) override;
+		virtual void MidRenderShadowMaps(LightId lightId) override;
 		virtual void EndRenderShadowMaps() override;
 
 		virtual void BeginRenderMiniMap() override;

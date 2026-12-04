@@ -1,13 +1,15 @@
-#pragma once
+﻿#pragma once
 
 #include "Light/DirectionalLight.h"
 #include "Light/Headlight.h"
 #include "Light/LightParams.h"
 #include "Light/ProjTunnel.h"
 #include "Light/SpotTunnel.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 #include "Utils/Constants.h"
+
+#include <array>
 
 namespace RocketRace
 {
@@ -33,6 +35,19 @@ namespace RocketRace
 		ProjTunnel projTunnelL = ProjTunnel();
 		ProjTunnel projTunnelR = ProjTunnel();
 
+		std::array<Light*, lightCount> lights
+		{
+			&sun,
+			&moon,
+			&spot1,
+			&spot2,
+			&spot3,
+			&headlightL,
+			&headlightR,
+			&projTunnelL,
+			&projTunnelR
+		};
+
 		bool seeShadowMap = false;
 
 	public:
@@ -41,20 +56,7 @@ namespace RocketRace
 			return instance;
 		}
 
-		void Init() {
-			sun.Init(DirectX::XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, SUN_AMBIENT, SUN_DIFFUSE, SUN_SPECULAR);
-			moon.Init(DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, MOON_AMBIENT, MOON_DIFFUSE, MOON_SPECULAR);
-
-			spot1.Init(0.4f, 0, 0);
-			spot2.Init(0.0f, 10, 30);
-			spot3.Init(-0.4f, 20, 15);
-
-			headlightL.Init(Headlight::LEFT_SIDE);
-			headlightR.Init(Headlight::RIGHT_SIDE);
-
-			projTunnelL.Init(DirectX::XM_PI / 2.0);
-			projTunnelR.Init(-DirectX::XM_PI / 2.0);
-		}
+		void Init();
 
 		void Update();
 
@@ -62,121 +64,28 @@ namespace RocketRace
 		bool GetSeeShadowMap() const noexcept { return seeShadowMap; }
 
 		void GetLightParams(LightParams* lightParams, DirectX::XMMATRIX matWorld) noexcept {
-			lightParams[0] = sun.GetLightParams(matWorld);
-			lightParams[1] = moon.GetLightParams(matWorld);
-
-			lightParams[2] = spot1.GetLightParams(matWorld);
-			lightParams[3] = spot2.GetLightParams(matWorld);
-			lightParams[4] = spot3.GetLightParams(matWorld);
-
-			lightParams[5] = headlightL.GetLightParams(matWorld);
-			lightParams[6] = headlightR.GetLightParams(matWorld);
-
-			lightParams[7] = projTunnelL.GetLightParams(matWorld);
-			lightParams[8] = projTunnelR.GetLightParams(matWorld);
-		}
-
-		LightParams GetLightParams(STypeLight::Enum lType) noexcept {
-			const DirectX::XMMATRIX matWorld = DirectX::XMMatrixIdentity();
-			switch (lType)
+			for (size_t i = 0; i < lightCount; ++i)
 			{
-			case STypeLight::SUN:
-				return sun.GetLightParams(matWorld);
-			case STypeLight::MOON:
-				return moon.GetLightParams(matWorld);
-			case STypeLight::SPOT1:
-				return spot1.GetLightParams(matWorld);
-			case STypeLight::SPOT2:
-				return spot2.GetLightParams(matWorld);
-			case STypeLight::SPOT3:
-				return spot3.GetLightParams(matWorld);
-			case STypeLight::HEADLIGHT_L:
-				return headlightL.GetLightParams(matWorld);
-			case STypeLight::HEADLIGHT_R:
-				return headlightR.GetLightParams(matWorld);
-			case STypeLight::PROJ_L:
-				return projTunnelL.GetLightParams(matWorld);
-			case STypeLight::PROJ_R:
-				return projTunnelR.GetLightParams(matWorld);
-			default:
-				return LightParams();
+				lightParams[i] = lights[i]->GetLightParams(matWorld);
 			}
 		}
 
-		DirectX::XMMATRIX GetMatLightViewProj(STypeLight::Enum lType) noexcept {
-			switch (lType)
-			{
-			case STypeLight::SUN:
-				return sun.GetMatViewProj();
-			case STypeLight::MOON:
-				return moon.GetMatViewProj();
-			case STypeLight::SPOT1:
-				return spot1.GetMatViewProj();
-			case STypeLight::SPOT2:
-				return spot2.GetMatViewProj();
-			case STypeLight::SPOT3:
-				return spot3.GetMatViewProj();
-			case STypeLight::HEADLIGHT_L:
-				return headlightL.GetMatViewProj();
-			case STypeLight::HEADLIGHT_R:
-				return headlightR.GetMatViewProj();
-			case STypeLight::PROJ_L:
-				return projTunnelL.GetMatViewProj();
-			case STypeLight::PROJ_R:
-				return projTunnelR.GetMatViewProj();
-			default:
-				return DirectX::XMMatrixIdentity();
-			}
+		LightParams GetLightParams(LightId lightId) noexcept {
+			return lights[ToIndex(lightId)]->GetLightParams(DirectX::XMMatrixIdentity());
 		}
 
-		ID3D11ShaderResourceView* GetMask(STypeLight::Enum lType) noexcept {
-			switch (lType)
-			{
-			case STypeLight::SUN:
-				return sun.GetMask();
-			case STypeLight::MOON:
-				return moon.GetMask();
-			case STypeLight::SPOT1:
-				return spot1.GetMask();
-			case STypeLight::SPOT2:
-				return spot2.GetMask();
-			case STypeLight::SPOT3:
-				return spot3.GetMask();
-			case STypeLight::HEADLIGHT_L:
-				return headlightL.GetMask();
-			case STypeLight::HEADLIGHT_R:
-				return headlightR.GetMask();
-			case STypeLight::PROJ_L:
-				return projTunnelL.GetMask();
-			case STypeLight::PROJ_R:
-				return projTunnelR.GetMask();
-			default:
-				return nullptr;
-			}
+		DirectX::XMMATRIX GetMatLightViewProj(LightId lightId) noexcept {
+			return lights[ToIndex(lightId)]->GetMatViewProj();
 		}
 
-		bool IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight);
-
-		void Day() noexcept {
-			sun.SetAmbient(SUN_AMBIENT);
-			sun.SetDiffuse(SUN_DIFFUSE);
-			sun.SetSpecular(SUN_SPECULAR);
-
-			moon.SetAmbient(MOON_AMBIENT);
-			moon.SetDiffuse(MOON_DIFFUSE);
-			moon.SetSpecular(MOON_SPECULAR);
+		ID3D11ShaderResourceView* GetMask(LightId lightId) noexcept {
+			return lights[ToIndex(lightId)]->GetMask();
 		}
 
-		void Night() noexcept {
-			const DirectX::XMVECTOR zero{};
-			sun.SetAmbient(zero);
-			sun.SetDiffuse(zero);
-			sun.SetSpecular(zero);
+		bool IsObjectInFrustrum(BoundingBox* boundingBox, LightId lightId);
 
-			moon.SetAmbient(zero);
-			moon.SetDiffuse(zero);
-			moon.SetSpecular(zero);
-		}
+		void Day() noexcept;
+		void Night() noexcept;
 
 		void TurnOffSpots() noexcept {
 			spot1.SetTimeDelay(0);

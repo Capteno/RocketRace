@@ -1,7 +1,7 @@
 ﻿#pragma once 
 #include "Device/DeviceD3D11.h"
 #include "Light/LightParams.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
@@ -65,7 +65,7 @@ namespace RocketRace
 			
 			DirectX::XMVECTOR	vCamera{};				// la position de la caméra
 
-			LightParams lights[NB_LIGHTS];		// les paramètres des lumières
+			LightParams lights[lightCount];		// les paramètres des lumières
 
 			DirectX::XMVECTOR	vAMat{};				// la valeur ambiante du matériau
 			DirectX::XMVECTOR	vDMat{};				// la valeur diffuse du matériau
@@ -100,7 +100,7 @@ namespace RocketRace
 		virtual void InitEffect();
 
 		virtual void Draw() = 0;
-		virtual void DrawShadowMap(STypeLight::Enum /*typeLight*/) {}	// Seuls les maillages qui projettent une ombre la redéfinissent
+		virtual void DrawShadowMap(LightId /*lightId*/) {}	// Seuls les maillages qui projettent une ombre la redéfinissent
 
 		BoundingBox* GetBoundingBox() noexcept { return AABBWorld.get(); }
 		void SetBoundingBox(std::unique_ptr<BoundingBox> _AABB) noexcept { AABB = std::move(_AABB); }

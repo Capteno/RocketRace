@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Effects/PostFX/PostFXManager.h"
 
 #include "Core/WindowsEngine.h"

@@ -1,8 +1,8 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Light/LightManager.h"
 
 #include "Camera/CameraManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 
 #include <vector>
@@ -11,6 +11,22 @@ using namespace DirectX;
 
 namespace RocketRace
 {
+	void LightManager::Init()
+	{
+		sun.Init(DirectX::XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, SUN_AMBIENT, SUN_DIFFUSE, SUN_SPECULAR);
+		moon.Init(DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f), INIT_POS_MOONLIGHT, MOON_AMBIENT, MOON_DIFFUSE, MOON_SPECULAR);
+
+		spot1.Init(0.4f, 0, 0);
+		spot2.Init(0.0f, 10, 30);
+		spot3.Init(-0.4f, 20, 15);
+
+		headlightL.Init(Headlight::LEFT_SIDE);
+		headlightR.Init(Headlight::RIGHT_SIDE);
+
+		projTunnelL.Init(DirectX::XM_PI / 2.0);
+		projTunnelR.Init(-DirectX::XM_PI / 2.0);
+	}
+
 	void LightManager::Update() {
 
 		XMVECTOR cameraPos;
@@ -36,40 +52,8 @@ namespace RocketRace
 		projTunnelR.Update();
 	}
 
-	bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, STypeLight::Enum typeLight) {
-		std::vector<XMFLOAT4> Planes;
-		switch (typeLight)
-		{
-		case STypeLight::SUN:
-			Planes = sun.GetPlanes();
-			break;
-		case STypeLight::MOON:
-			Planes = moon.GetPlanes();
-			break;
-		case STypeLight::SPOT1:
-			Planes = spot1.GetPlanes();
-			break;
-		case STypeLight::SPOT2:
-			Planes = spot2.GetPlanes();
-			break;
-		case STypeLight::SPOT3:
-			Planes = spot3.GetPlanes();
-			break;
-		case STypeLight::HEADLIGHT_L:
-			Planes = headlightL.GetPlanes();
-			break;
-		case STypeLight::HEADLIGHT_R:
-			Planes = headlightR.GetPlanes();
-			break;
-		case STypeLight::PROJ_L:
-			Planes = projTunnelL.GetPlanes();
-			break;
-		case STypeLight::PROJ_R:
-			Planes = projTunnelR.GetPlanes();
-			break;
-		default:
-			break;
-		}
+	bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, LightId lightId) {
+		std::vector<XMFLOAT4> Planes = lights[ToIndex(lightId)]->GetPlanes();
 
 		if (boundingBox == nullptr) {
 			return true;
@@ -95,5 +79,28 @@ namespace RocketRace
 				return false;
 		}
 		return true;
+	}
+
+	void LightManager::Day() noexcept
+	{
+		sun.SetAmbient(SUN_AMBIENT);
+		sun.SetDiffuse(SUN_DIFFUSE);
+		sun.SetSpecular(SUN_SPECULAR);
+
+		moon.SetAmbient(MOON_AMBIENT);
+		moon.SetDiffuse(MOON_DIFFUSE);
+		moon.SetSpecular(MOON_SPECULAR);
+	}
+
+	void LightManager::Night() noexcept
+	{
+		const DirectX::XMVECTOR zero{};
+		sun.SetAmbient(zero);
+		sun.SetDiffuse(zero);
+		sun.SetSpecular(zero);
+
+		moon.SetAmbient(zero);
+		moon.SetDiffuse(zero);
+		moon.SetSpecular(zero);
 	}
 } // namespace RocketRace

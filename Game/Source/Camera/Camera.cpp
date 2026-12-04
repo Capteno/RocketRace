@@ -12,7 +12,7 @@ namespace RocketRace
 						const XMVECTOR& direction_in,
 						const XMVECTOR& up_in, 
 						float width, float height, 
-						ECameraType _camType) {
+						CameraType _camType) {
 
 		camType = _camType;
 
@@ -60,9 +60,9 @@ namespace RocketRace
 
 			aspectRatio = width / height;
 
-			if (camType != LEVEL) {
+			if (camType != CameraType::Level) {
 
-				const float farPlane = (camType == FREE ) ? FAR_PLANE_FREE : FAR_PLANE;
+				const float farPlane = (camType == CameraType::Free ) ? FAR_PLANE_FREE : FAR_PLANE;
 
 				pMatProj = XMMatrixPerspectiveFovLH(
 					fieldOfView,

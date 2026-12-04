@@ -32,7 +32,7 @@ namespace RocketRace
 
 		~VehicleCamera() { vehicle = nullptr; }
 
-		void Init(float width, float height, ECameraType camType, physx::PxRigidBody* _vehicle);
+		void Init(float width, float height, CameraType camType, physx::PxRigidBody* _vehicle);
 
 		void Update(bool instant = false);
 

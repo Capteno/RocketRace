@@ -1,6 +1,6 @@
-#pragma once
+﻿#pragma once
 #include "Device/DeviceD3D11.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
 #include "Resources/Loader.h"
 
@@ -24,7 +24,7 @@ namespace RocketRace
 		void TransferObject(const ILoader& loader);
 
 		void Draw() override;
-		void DrawShadowMap(STypeLight::Enum typeLight) override;
+		void DrawShadowMap(LightId lightId) override;
 		
 	};
 }

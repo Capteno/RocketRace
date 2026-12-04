@@ -2,11 +2,10 @@
 #include "Camera/CameraManager.h"
 
 #include "Camera/CameraType.h"
-#include "Camera/SelectedView.h"
 #include "Core/Engine.h"
 #include "Core/WindowsEngine.h"
 #include "GameObject/TypeObject.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 #include "PhysX/PhysXManager.h"
 #include "Utils/Constants.h"
@@ -22,18 +21,18 @@ namespace RocketRace
 	void CameraManager::HandleCameraChange() {
 		if (WindowsEngine::GetInstance().GetGameState() != GAME) return;
 
-		if (true && InputManager::GetInstance().IsKeyPressed(DIK_L) && currentTypeCamera != LEVEL) {		// Passer à la level caméra
-			currentTypeCamera = LEVEL;
+		if (true && InputManager::GetInstance().IsKeyPressed(DIK_L) && currentTypeCamera != CameraType::Level) {		// Passer à la level caméra
+			currentTypeCamera = CameraType::Level;
 			pCurrentCamera = &levelCamera;
 			pCurrentVehicleCamera = &levelCamera;
 		}
-		else if (true && InputManager::GetInstance().IsKeyPressed(DIK_F) && currentTypeCamera != FREE) {	// Passer à la free caméra
-			currentTypeCamera = FREE;
+		else if (true && InputManager::GetInstance().IsKeyPressed(DIK_F) && currentTypeCamera != CameraType::Free) {	// Passer à la free caméra
+			currentTypeCamera = CameraType::Free;
 			pCurrentCamera = &freeCamera;
 		}
 		else if (InputManager::GetInstance().IsKeyPressed(DIK_V)) {		// Passer à la first / thirs person camera
-			if (currentTypeCamera == LEVEL || currentTypeCamera == FREE) {	// Third Person par défaut si on est en level / free cam
-				currentTypeCamera = FIRST_PERSON;
+			if (currentTypeCamera == CameraType::Level || currentTypeCamera == CameraType::Free) {	// Third Person par défaut si on est en level / free cam
+				currentTypeCamera = CameraType::FirstPerson;
 				pCurrentCamera = &thirdPersonCamera;
 				pCurrentVehicleCamera = &thirdPersonCamera;
 				pCurrentVehicleCamera->Update(true);
@@ -41,14 +40,14 @@ namespace RocketRace
 			else {	// Passage de 3ème à 1ère OU 1ère à 3ème
 				if (!isVKeyPreviouslyPressed) {
 
-					if (currentTypeCamera == FIRST_PERSON) {
-						currentTypeCamera = THIRD_PERSON;
+					if (currentTypeCamera == CameraType::FirstPerson) {
+						currentTypeCamera = CameraType::ThirdPerson;
 						pCurrentCamera = &thirdPersonCamera;
 						pCurrentVehicleCamera = &thirdPersonCamera;
 						pCurrentVehicleCamera->Update(true);
 					}
 					else {
-						currentTypeCamera = FIRST_PERSON;
+						currentTypeCamera = CameraType::FirstPerson;
 						pCurrentCamera = &firstPersonCamera;
 						pCurrentVehicleCamera = &firstPersonCamera;
 					}
@@ -60,16 +59,16 @@ namespace RocketRace
 			isVKeyPreviouslyPressed = false;
 		}
 
-		if (InputManager::GetInstance().IsKeyPressed(DIK_B) && (currentTypeCamera == FIRST_PERSON || currentTypeCamera == THIRD_PERSON)) { // Passer à la back caméra
+		if (InputManager::GetInstance().IsKeyPressed(DIK_B) && (currentTypeCamera == CameraType::FirstPerson || currentTypeCamera == CameraType::ThirdPerson)) { // Passer à la back caméra
 			lastCamera = currentTypeCamera;
-			currentTypeCamera = BACK;
+			currentTypeCamera = CameraType::Back;
 			pLastCamera = pCurrentCamera;
 			pCurrentCamera = &backCamera;
 			pCurrentVehicleCamera = &backCamera;
 			pCurrentVehicleCamera->Update(true);
 		}
 
-		if (InputManager::GetInstance().IsKeyReleased(DIK_B) && currentTypeCamera == BACK) {
+		if (InputManager::GetInstance().IsKeyReleased(DIK_B) && currentTypeCamera == CameraType::Back) {
 			currentTypeCamera = lastCamera;
 			pCurrentCamera = pLastCamera;
 			pCurrentVehicleCamera = dynamic_cast<VehicleCamera*>(pCurrentCamera);
@@ -78,18 +77,18 @@ namespace RocketRace
 	}
 
 	void CameraManager::HandleContactsCamera() {
-		if (currentTypeCamera == BACK || currentTypeCamera == THIRD_PERSON) {
+		if (currentTypeCamera == CameraType::Back || currentTypeCamera == CameraType::ThirdPerson) {
 			PxTransform originT = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetTransformCamera();
 			originT = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetTransformCameraSmooth(originT);
 			PxVec3 origin = originT.p;
 			PxVec3 dest = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 
 			// === Repositionnement du point de destination pour éviter le contact avec le véhicule === //
-			if (CameraManager::GetInstance().GetCurrentCameraType() == BACK) {
+			if (CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Back) {
 				dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
 				dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 3.35f;	// Repositionnement horizontal
 			}
-			else if (CameraManager::GetInstance().GetCurrentCameraType() == THIRD_PERSON) {
+			else if (CameraManager::GetInstance().GetCurrentCameraType() == CameraType::ThirdPerson) {
 				dest += VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector1() * 0.8f;	// Repositionnement vertical
 				dest -= VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2() * 0.7f;	// Repositionnement horizontal
 			}
@@ -123,11 +122,11 @@ namespace RocketRace
 				}
 
 				// === On indique et on met à jour la position de la caméra === //
-				if (currentTypeCamera == THIRD_PERSON) {
+				if (currentTypeCamera == CameraType::ThirdPerson) {
 					thirdPersonCamera.SetUpdatedPosition(PXtoDX(newPositionCamera));
 					thirdPersonCamera.SetIsContact(true);
 				}
-				else if (currentTypeCamera == BACK) {
+				else if (currentTypeCamera == CameraType::Back) {
 					backCamera.SetUpdatedPosition(PXtoDX(newPositionCamera));
 					backCamera.SetIsContact(true);
 				}
@@ -228,40 +227,17 @@ namespace RocketRace
 
 	XMMATRIX CameraManager::GetCurrentMatViewProj()
 	{
-		switch (SelectedView)
+		if (const LightId* lightId = std::get_if<LightId>(&debugView))
 		{
-			case SSelectedView::CURRENT_VIEW:
-				return pCurrentCamera->GetMatViewProj();
-			case SSelectedView::FREE_VIEW:
-				return freeCamera.GetMatViewProj();
-			case SSelectedView::LEVEL_VIEW:
-				return levelCamera.GetMatViewProj();
-			case SSelectedView::FIRST_VIEW:
-				return firstPersonCamera.GetMatViewProj();
-			case SSelectedView::THIRD_VIEW:
-				return thirdPersonCamera.GetMatViewProj();
-			case SSelectedView::BACK_VIEW:
-				return backCamera.GetMatViewProj();
-			case SSelectedView::SUN_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SUN);
-			case SSelectedView::MOON_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::MOON);
-			case SSelectedView::SPOT1_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT1);
-			case SSelectedView::SPOT2_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT2);
-			case SSelectedView::SPOT3_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::SPOT3);
-			case SSelectedView::HLL_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_L);
-			case SSelectedView::HLR_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::HEADLIGHT_R);
-			case SSelectedView::PROJL_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::PROJ_L);
-			case SSelectedView::PROJR_VIEW:
-				return LightManager::GetInstance().GetMatLightViewProj(STypeLight::PROJ_R);
-			case SSelectedView::MINIMAP_VIEW:
-				return UIManager::GetInstance().GetMatViewProj();
+			return LightManager::GetInstance().GetMatLightViewProj(*lightId);
+		}
+		if (const CameraType* cameraType = std::get_if<CameraType>(&debugView))
+		{
+			return GetCamera(*cameraType).GetMatViewProj();
+		}
+		if (std::holds_alternative<MiniMapView>(debugView))
+		{
+			return UIManager::GetInstance().GetMatViewProj();
 		}
 		return pCurrentCamera->GetMatViewProj();
 	}
@@ -276,12 +252,12 @@ namespace RocketRace
 
 		freeCamera.Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 							XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
-							XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, FREE);
+							XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, CameraType::Free);
 
-		levelCamera.Init(width, height, LEVEL, pPhysXVehicle);
-		firstPersonCamera.Init(width, height, FIRST_PERSON, pPhysXVehicle);
-		thirdPersonCamera.Init(width, height, THIRD_PERSON, pPhysXVehicle);
-		backCamera.Init(width, height, BACK, pPhysXVehicle);
+		levelCamera.Init(width, height, CameraType::Level, pPhysXVehicle);
+		firstPersonCamera.Init(width, height, CameraType::FirstPerson, pPhysXVehicle);
+		thirdPersonCamera.Init(width, height, CameraType::ThirdPerson, pPhysXVehicle);
+		backCamera.Init(width, height, CameraType::Back, pPhysXVehicle);
 
 		ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
 
@@ -299,7 +275,7 @@ namespace RocketRace
 			ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
 		}
 
-		if (currentTypeCamera == FREE) {
+		if (currentTypeCamera == CameraType::Free) {
 			HandleMovementFreeCamera(elapsedTime);
 			HandleRotationKeyboardFreeCamera(elapsedTime);
 			HandleRotationMouseFreeCamera();
@@ -326,7 +302,7 @@ namespace RocketRace
 	}
 
 	void CameraManager::ResetToThirdPersonCamera() {
-		currentTypeCamera = THIRD_PERSON;
+		currentTypeCamera = CameraType::ThirdPerson;
 		pCurrentCamera = &thirdPersonCamera;
 		pCurrentVehicleCamera = &thirdPersonCamera;
 

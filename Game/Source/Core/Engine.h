@@ -1,13 +1,12 @@
 ﻿#pragma once
 #include "Audio/AudioManager.h"
 #include "Camera/CameraManager.h"
-#include "Device/Device.h"
 #include "Effects/PostFX/PostFXManager.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Gameplay/BonusMalusManager.h"
 #include "Input/InputManager.h"
 #include "Light/LightManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "Particle/ParticleManager.h"
 #include "PhysX/PhysXManager.h"
 #include "Render/RenderManager.h"
@@ -38,16 +37,14 @@ namespace RocketRace
 	//
 	//   TEMPLATE : Moteur
 	//
-	template <class T, class TDeviceClass> class Engine : public CSingleton<T>
+	template <class T> class Engine : public CSingleton<T>
 	{
 	public:
 		// Getters
-		TDeviceClass* GetDevice() noexcept { return pDevice.get(); }
+		DeviceD3D11* GetDevice() noexcept { return pDevice.get(); }
 
 		GameState GetGameState() noexcept { return gameState; }
-		void SetGameState(GameState _gameState) noexcept {
-			gameState = _gameState; 
-		}
+		void SetGameState(GameState _gameState) noexcept { gameState = _gameState; }
 
 		void SetIsNight(bool _isNight) noexcept { isNight = _isNight; }
 		bool GetIsNight() noexcept { return isNight; }
@@ -60,13 +57,13 @@ namespace RocketRace
 		virtual bool RunSpecific() = 0; // Spécifiques - Doivent être implantés
 		virtual int InitializeSpecific() = 0;
 		virtual float GetTimeIntervalsInSec(int64_t start, int64_t stop) const = 0;
-		virtual std::unique_ptr<TDeviceClass> CreateDeviceSpecific(const CDS_MODE cdsMode) = 0;
+		virtual std::unique_ptr<DeviceD3D11> CreateDeviceSpecific(const CDS_MODE cdsMode) = 0;
 
 		virtual void BeginRenderSceneSpecific() = 0;
 		virtual void EndRenderSceneSpecific() = 0;
 
 		virtual void BeginRenderShadowMaps() = 0;
-		virtual void MidRenderShadowMaps(STypeLight::Enum typeLight) = 0;
+		virtual void MidRenderShadowMaps(LightId lightId) = 0;
 		virtual void EndRenderShadowMaps() = 0;
 
 		virtual void BeginRenderMiniMap() = 0;
@@ -77,7 +74,7 @@ namespace RocketRace
 
 		virtual void InitRandom() = 0;
 
-		std::unique_ptr<TDeviceClass> pDevice = nullptr;			// Le dispositif de rendu
+		std::unique_ptr<DeviceD3D11> pDevice = nullptr;			// Le dispositif de rendu
 
 		GameState gameState = TITLESCREEN;
 		bool bLoop = true;
@@ -147,6 +144,7 @@ namespace RocketRace
 			}
 			Cleanup();	// Avant la fin de main : les managers (static locales) sont détruits avant WindowsEngine
 		}
+
 		void SaveScore(float score) {
 			if (score > bestScore) {
 				std::ofstream fs(UserDataDir() / L"save.bin", std::ios::out | std::ios::binary | std::ios::trunc);
@@ -157,7 +155,6 @@ namespace RocketRace
 		}
 
 		void ReadScore() {
-
 			std::ifstream inFile(UserDataDir() / L"save.bin", std::ios::binary);
 			if (!inFile) {
 				bestScore = 0;
@@ -238,32 +235,12 @@ namespace RocketRace
 				// ===== Shadow Maps =====
 				BeginRenderShadowMaps();
 
-				MidRenderShadowMaps(STypeLight::SUN);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::SUN); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::MOON);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::MOON); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::SPOT1);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT1); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::SPOT2);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT2); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::SPOT3);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::SPOT3); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::HEADLIGHT_L);
-				if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_L); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::HEADLIGHT_R);
-				if (isNight) SpaceManager::GetInstance().DrawShadowMap(STypeLight::HEADLIGHT_R); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::PROJ_L);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::PROJ_L); // On dessine la scène
-
-				MidRenderShadowMaps(STypeLight::PROJ_R);
-				SpaceManager::GetInstance().DrawShadowMap(STypeLight::PROJ_R); // On dessine la scène
+				for (size_t i = 0; i < lightCount; ++i)
+				{
+					const LightId lightId = static_cast<LightId>(i);
+					MidRenderShadowMaps(lightId);
+					if (!IsHeadlight(lightId) || isNight) SpaceManager::GetInstance().DrawShadowMap(lightId); // On dessine la scène
+				}
 
 				EndRenderShadowMaps();
 			}

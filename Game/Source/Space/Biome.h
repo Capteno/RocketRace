@@ -4,7 +4,7 @@
 #include "GameObject/PhysXStaticObject.h"
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/TypeObject.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "Resources/OBJLoader.h"
 
 #include <PxPhysicsAPI.h>
@@ -67,7 +67,7 @@ namespace RocketRace
 		void Update();
 
 		void Draw();
-		void DrawShadowMap(STypeLight::Enum typeLight);
+		void DrawShadowMap(LightId lightId);
 
 		void CreateVisTrigger(physx::PxQuat quat, OBJLoader& loader, bool isinBiomeA, STypeObject::Enum typeObject);
 		void RemoveVisTrigger(void* userdata);

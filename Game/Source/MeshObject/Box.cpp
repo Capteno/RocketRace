@@ -3,7 +3,7 @@
 
 #include "Core/WindowsEngine.h"
 #include "Light/LightManager.h"
-#include "Light/TypeLight.h"
+#include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/Texture.h"
 #include "Resources/resource.h"
@@ -201,15 +201,15 @@ namespace RocketRace
 		pPass->Apply(0, pImmediateContext);
 	}
 
-	void Box::DrawShadowMap(STypeLight::Enum typeLight)
+	void Box::DrawShadowMap(LightId lightId)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), typeLight) || 
+		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), lightId) ||
 			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
 			return;
 		}
 
-		const bool isSpot = LightManager::GetInstance().GetLightParams(typeLight).isSpot;
-		const bool isProj = LightManager::GetInstance().GetLightParams(typeLight).isProj;
+		const bool isSpot = LightManager::GetInstance().GetLightParams(lightId).isSpot;
+		const bool isProj = LightManager::GetInstance().GetLightParams(lightId).isProj;
 
 		// Obtenir le contexte 
 		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
@@ -232,7 +232,7 @@ namespace RocketRace
 		ShadowMapShadersParams sp;
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(typeLight);
+		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
 
 		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 
