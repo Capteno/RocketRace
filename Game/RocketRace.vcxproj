@@ -1,0 +1,487 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{B1AC268F-1A62-419D-B42D-E4A2796160CF}</ProjectGuid>
+    <RootNamespace>RocketRace</RootNamespace>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfAtl>Static</UseOfAtl>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseOfAtl>Static</UseOfAtl>
+    <CharacterSet>Unicode</CharacterSet>
+    <PlatformToolset>v145</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.30319.1</_ProjectFileVersion>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</LinkIncremental>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkIncremental>
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NativeRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" />
+    <CodeAnalysisRuleSet Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NativeRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+    <CodeAnalysisRuleAssemblies Condition="'$(Configuration)|$(Platform)'=='Release|x64'" />
+  </PropertyGroup>
+  <PropertyGroup>
+    <!-- Racine du dépôt calculée depuis le .vcxproj : le projet compile aussi sans la .sln (SolutionDir y vaudrait le dossier du projet) -->
+    <RepoDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), '..'))</RepoDir>
+    <OutDir>$(RepoDir)Binaries\$(Configuration)\</OutDir>
+    <IntDir>$(RepoDir)Intermediate\$(Configuration)\</IntDir>
+    <MSBuildWarningsAsMessages>X4717</MSBuildWarningsAsMessages>
+    <ExternalIncludePath>$(RepoDir)ThirdParty;$(RepoDir)ThirdParty\PhysX\include;$(RepoDir)ThirdParty\PhysX;$(RepoDir)ThirdParty\Effects11\include;$(RepoDir)ThirdParty\FMOD\include;$(RepoDir)ThirdParty\RapidJSON\include;$(RepoDir)ThirdParty\DirectXTex;$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+    <EnableClangTidyCodeAnalysis>false</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <RunCodeAnalysis>true</RunCodeAnalysis>
+    <EnableClangTidyCodeAnalysis>false</EnableClangTidyCodeAnalysis>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;WIN64;_DEBUG;_WINDOWS;RENDER_SNIPPET;PX_PUBLIC_RELEASE=1;PX_DEBUG=1;PX_CHECKED=1;PX_NVTX=0;PX_SUPPORT_PVD=1;PX_SUPPORT_OMNI_PVD=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
+      <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11d.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;PhysX_64.lib;PhysXCommon_64.lib;PhysXCooking_64.lib;PhysXFoundation_64.lib;PhysXExtensions_static_64.lib;PhysXPvdSDK_static_64.lib;PhysXVehicle2_static_64.lib;fmodL_vc.lib;fmodstudioL_vc.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(RepoDir)ThirdParty\Effects11\lib\$(Configuration);$(RepoDir)ThirdParty\PhysX\lib\$(Configuration);$(RepoDir)ThirdParty\FMOD\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <FxCompile>
+      <ShaderType>Effect</ShaderType>
+      <ShaderModel>5.0</ShaderModel>
+      <ObjectFileOutput>$(OutDir)Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <PostBuildEvent>
+      <Command>xcopy /y /d "$(RepoDir)ThirdParty\PhysX\bin\$(Configuration)\*.*" "$(OutDir)"
+xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <DisableAnalyzeExternal>true</DisableAnalyzeExternal>
+      <ExternalTemplatesDiagnostics>false</ExternalTemplatesDiagnostics>
+      <TreatWarningAsError>true</TreatWarningAsError>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SubSystem>Windows</SubSystem>
+      <OptimizeReferences>true</OptimizeReferences>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention>
+      </DataExecutionPrevention>
+      <AdditionalDependencies>d3d11.lib;d3dcompiler.lib;Effects11.lib;dinput8.lib;dxguid.lib;winmm.lib;DXGI.lib;PhysX_64.lib;PhysXCommon_64.lib;PhysXCooking_64.lib;PhysXFoundation_64.lib;PhysXExtensions_static_64.lib;PhysXPvdSDK_static_64.lib;PhysXVehicle2_static_64.lib;fmod_vc.lib;fmodstudio_vc.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>$(RepoDir)ThirdParty\Effects11\lib\$(Configuration);$(RepoDir)ThirdParty\PhysX\lib\$(Configuration);$(RepoDir)ThirdParty\FMOD\lib\$(Configuration);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+    <FxCompile>
+      <ShaderType>Effect</ShaderType>
+    </FxCompile>
+    <FxCompile>
+      <ShaderModel>5.0</ShaderModel>
+      <ObjectFileOutput>$(OutDir)Shaders\%(Filename).cso</ObjectFileOutput>
+    </FxCompile>
+    <PostBuildEvent>
+      <Command>xcopy /y /d "$(RepoDir)ThirdParty\PhysX\bin\$(Configuration)\*.*" "$(OutDir)"
+xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Effects\PostFX\PostFX.cpp" />
+    <ClCompile Include="Source\Particle\ParticleRenderer.cpp" />
+    <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
+    <ClCompile Include="Source\UI\TextRenderer.cpp" />
+    <ClCompile Include="Source\Audio\AudioImplementation.cpp" />
+    <ClCompile Include="Source\Audio\AudioManager.cpp" />
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="Source\Space\Biome.cpp" />
+    <ClCompile Include="Source\Space\WarmBiome.cpp" />
+    <ClCompile Include="Source\Space\ColdBiome.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\Bloom.cpp" />
+    <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp" />
+    <ClCompile Include="Source\MeshObject\Box.cpp" />
+    <ClCompile Include="Source\Camera\CameraManager.cpp" />
+    <ClCompile Include="Source\Resources\OBJLoaderManager.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\ColorEffect.cpp" />
+    <ClCompile Include="Source\Resources\CreationWithBlender.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\FXAA.cpp" />
+    <ClCompile Include="Source\Light\DirectionalLight.cpp" />
+    <ClCompile Include="Source\Light\Headlight.cpp" />
+    <ClCompile Include="Source\Light\Light.cpp" />
+    <ClCompile Include="Source\Light\LightManager.cpp" />
+    <ClCompile Include="Source\UI\LoadingScreen.cpp" />
+    <ClCompile Include="Source\MeshObject\MiniMapMesh.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\NoParamPostFX.cpp" />
+    <ClCompile Include="Source\MeshObject\Object3D.cpp" />
+    <ClCompile Include="Source\Particle\ParticleManager.cpp" />
+    <ClCompile Include="Source\Particle\ParticleSystem.cpp" />
+    <ClCompile Include="Source\Space\Animals\Penguin.cpp" />
+    <ClCompile Include="Source\Space\Animals\PolarBear.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\PostFXManager.cpp" />
+    <ClCompile Include="Source\Light\ProjTunnel.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\RadialBlur.cpp" />
+    <ClCompile Include="Source\Effects\Shader.cpp" />
+    <ClCompile Include="Source\Light\SpotTunnel.cpp" />
+    <ClCompile Include="Source\MeshObject\StormMesh.cpp" />
+    <ClCompile Include="Source\Camera\Camera.cpp" />
+    <ClCompile Include="Source\Utils\Chronometer.cpp" />
+    <ClCompile Include="Source\PhysX\HandleContact.cpp" />
+    <ClCompile Include="Source\Input\InputManager.cpp" />
+    <ClCompile Include="Source\Resources\OBJLoader.cpp" />
+    <ClCompile Include="Source\Device\DeviceD3D11.cpp" />
+    <ClCompile Include="Source\Device\DeviceInfo.cpp" />
+    <ClCompile Include="Source\GameObject\DirectXMeshObject.cpp" />
+    <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp" />
+    <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp" />
+    <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp" />
+    <ClCompile Include="Source\GameObject\StaticMeshObject.cpp" />
+    <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp" />
+    <ClCompile Include="Source\UI\ImGuiManager.cpp" />
+    <ClCompile Include="..\ThirdParty\ImGui\imgui.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_demo.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_draw.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_dx11.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_impl_win32.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_tables.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="..\ThirdParty\ImGui\imgui_widgets.cpp">
+      <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="Source\MeshObject\MeshObject.cpp" />
+    <ClCompile Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+      <EnablePREfast>false</EnablePREfast>
+      <PREfastRulesetFile />
+      <PREfastProjectDirectory />
+      <PREfastRulesetDirectories />
+    </ClCompile>
+    <ClCompile Include="Source\Space\SpaceManager.cpp" />
+    <ClCompile Include="Source\Render\Texture\TextureManager.cpp" />
+    <ClCompile Include="Source\Utils\Clock.cpp" />
+    <ClCompile Include="Source\Core\WindowsEngine.cpp" />
+    <ClCompile Include="Source\Core\Main.cpp" />
+    <ClCompile Include="Source\PhysX\PhysXManager.cpp" />
+    <ClCompile Include="Source\Space\PlanetManager.cpp" />
+    <ClCompile Include="Source\MeshObject\Skybox.cpp" />
+    <ClCompile Include="Source\MeshObject\Vertex.cpp" />
+    <ClCompile Include="Source\stdafx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Source\Render\Texture\Texture.cpp" />
+    <ClCompile Include="Source\UI\UIElement.cpp" />
+    <ClCompile Include="Source\UI\UIManager.cpp" />
+    <ClCompile Include="Source\UI\UIText.cpp" />
+    <ClCompile Include="Source\Utils\util.cpp" />
+    <ClCompile Include="Source\Space\Animals\Cow.cpp" />
+    <ClCompile Include="Source\GameObject\Vehicle\VehicleManager.cpp" />
+    <ClCompile Include="Source\MeshObject\VehicleMesh.cpp" />
+    <ClCompile Include="Source\Camera\VehicleCamera.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Particle\ParticleRenderer.h" />
+    <ClInclude Include="Source\UI\SpriteRenderer.h" />
+    <ClInclude Include="Source\UI\TextRenderer.h" />
+    <ClInclude Include="Source\Audio\AudioImplementation.h" />
+    <ClInclude Include="Source\Audio\AudioManager.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\BaseSerialization.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.h" />
+    <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.h" />
+    <ClInclude Include="Source\Space\Biome.h" />
+    <ClInclude Include="Source\Space\WarmBiome.h" />
+    <ClInclude Include="Source\Space\ColdBiome.h" />
+    <ClInclude Include="Source\Effects\PostFX\Bloom.h" />
+    <ClInclude Include="Source\Gameplay\BonusMalusManager.h" />
+    <ClInclude Include="Source\MeshObject\Box.h" />
+    <ClInclude Include="Source\Camera\CameraManager.h" />
+    <ClInclude Include="Source\Camera\CameraType.h" />
+    <ClInclude Include="Source\Resources\OBJLoaderManager.h" />
+    <ClInclude Include="Source\Effects\PostFX\ColorEffect.h" />
+    <ClInclude Include="Source\Resources\CreationWithBlender.h" />
+    <ClInclude Include="Source\UI\functions.h" />
+    <ClInclude Include="Source\Effects\PostFX\FXAA.h" />
+    <ClInclude Include="Source\Light\DirectionalLight.h" />
+    <ClInclude Include="Source\Light\Headlight.h" />
+    <ClInclude Include="Source\Light\Light.h" />
+    <ClInclude Include="Source\Light\LightParams.h" />
+    <ClInclude Include="Source\UI\LoadingScreen.h" />
+    <ClInclude Include="Source\MeshObject\MiniMapMesh.h" />
+    <ClInclude Include="Source\Effects\PostFX\NoParamPostFX.h" />
+    <ClInclude Include="Source\Particle\ParticleManager.h" />
+    <ClInclude Include="Source\Particle\ParticleSystem.h" />
+    <ClInclude Include="Source\Particle\ParticleType.h" />
+    <ClInclude Include="Source\Space\Animals\Penguin.h" />
+    <ClInclude Include="Source\Space\Animals\PolarBear.h" />
+    <ClInclude Include="Source\Effects\PostFX\PostFXManager.h" />
+    <ClInclude Include="Source\Utils\Profiler.h" />
+    <ClInclude Include="Source\Effects\PostFX\PostFX.h" />
+    <ClInclude Include="Source\Light\ProjTunnel.h" />
+    <ClInclude Include="Source\Effects\PostFX\RadialBlur.h" />
+    <ClInclude Include="Source\Camera\SelectedView.h" />
+    <ClInclude Include="Source\Effects\Shader.h" />
+    <ClInclude Include="Source\Effects\ShaderManager.h" />
+    <ClInclude Include="Source\Light\SpotTunnel.h" />
+    <ClInclude Include="Source\Light\TypeLight.h" />
+    <ClInclude Include="Source\Light\LightManager.h" />
+    <ClInclude Include="Source\MeshObject\StormMesh.h" />
+    <ClInclude Include="Source\Camera\Camera.h" />
+    <ClInclude Include="Source\Utils\Chronometer.h" />
+    <ClInclude Include="Source\PhysX\HandleContact.h" />
+    <ClInclude Include="Source\Input\InputManager.h" />
+    <ClInclude Include="Source\Resources\Loader.h" />
+    <ClInclude Include="Source\Resources\OBJLoader.h" />
+    <ClInclude Include="Source\Device\Device.h" />
+    <ClInclude Include="Source\Device\DeviceD3D11.h" />
+    <ClInclude Include="Source\Device\DeviceInfo.h" />
+    <ClInclude Include="Source\GameObject\DirectXMeshObject.h" />
+    <ClInclude Include="Source\GameObject\DynamicMeshObject.h" />
+    <ClInclude Include="Source\GameObject\GameObject.h" />
+    <ClInclude Include="Source\GameObject\PhysXDynamicObject.h" />
+    <ClInclude Include="Source\GameObject\PhysXObject.h" />
+    <ClInclude Include="Source\GameObject\PhysXStaticObject.h" />
+    <ClInclude Include="Source\GameObject\StaticMeshObject.h" />
+    <ClInclude Include="Source\GameObject\TypeObject.h" />
+    <ClInclude Include="Source\GameObject\Vehicle\Vehicle.h" />
+    <ClInclude Include="Source\UI\ImGuiManager.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imconfig.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_impl_dx11.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_impl_win32.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imgui_internal.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_rectpack.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_textedit.h" />
+    <ClInclude Include="..\ThirdParty\ImGui\imstb_truetype.h" />
+    <ClInclude Include="Source\MeshObject\MeshObject.h" />
+    <ClInclude Include="Source\Utils\Constants.h" />
+    <ClInclude Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.h" />
+    <ClInclude Include="Source\Space\SpaceManager.h" />
+    <ClInclude Include="Source\Render\Texture\TextureManager.h" />
+    <ClInclude Include="Source\Utils\Clock.h" />
+    <ClInclude Include="Source\Core\Engine.h" />
+    <ClInclude Include="Source\Core\WindowsEngine.h" />
+    <ClInclude Include="Source\MeshObject\Object3D.h" />
+    <ClInclude Include="Source\PhysX\PhysXManager.h" />
+    <ClInclude Include="Source\PhysX\PlanetFilterShader.h" />
+    <ClInclude Include="Source\Space\PlanetManager.h" />
+    <ClInclude Include="Source\Render\RenderManager.h" />
+    <ClInclude Include="Source\Resources\resource.h" />
+    <ClInclude Include="Source\Utils\Singleton.h" />
+    <ClInclude Include="Source\MeshObject\Skybox.h" />
+    <ClInclude Include="Source\MeshObject\Vertex.h" />
+    <ClInclude Include="Source\stdafx.h" />
+    <ClInclude Include="Source\Render\Texture\Texture.h" />
+    <ClInclude Include="Source\UI\UIImage.h" />
+    <ClInclude Include="Source\UI\UIText.h" />
+    <ClInclude Include="Source\Space\Animals\Cow.h" />
+    <ClInclude Include="Source\GameObject\Vehicle\VehicleManager.h" />
+    <ClInclude Include="Source\MeshObject\VehicleMesh.h" />
+    <ClInclude Include="Source\UI\UIElement.h" />
+    <ClInclude Include="Source\UI\UIManager.h" />
+    <ClInclude Include="Source\Utils\util.h" />
+    <ClInclude Include="Source\Utils\DXCreate.h" />
+    <ClInclude Include="Source\Utils\DXError.h" />
+    <ClInclude Include="Source\Camera\VehicleCamera.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Icons\Planet.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="RocketRace.rc">
+      <AdditionalIncludeDirectories>$(ProjectDir)Source\Resources;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <FxCompile Include="Shaders\Bar.fx" />
+    <FxCompile Include="Shaders\Bloom.fx" />
+    <FxCompile Include="Shaders\BW.fx" />
+    <FxCompile Include="Shaders\CursedRadialBlur.fx" />
+    <FxCompile Include="Shaders\FXAA.fx" />
+    <FxCompile Include="Shaders\InvColor.fx" />
+    <FxCompile Include="Shaders\MiniMap.fx" />
+    <FxCompile Include="Shaders\MiniPhong.fx" />
+    <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
+    <FxCompile Include="Shaders\Pixelisation.fx" />
+    <FxCompile Include="Shaders\FinishingPostFX.fx" />
+    <FxCompile Include="Shaders\Distortion.fx" />
+    <FxCompile Include="Shaders\RadialBlur.fx" />
+    <FxCompile Include="Shaders\Skybox.fx" />
+    <FxCompile Include="Shaders\ShadowMap.fx" />
+    <FxCompile Include="Shaders\Sprite1.fx" />
+    <FxCompile Include="Shaders\Storm.fx" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

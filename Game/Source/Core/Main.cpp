@@ -1,0 +1,79 @@
+﻿// Main.cpp : point d'entrée de l'application.
+//
+
+#include "stdafx.h"
+
+#include "Core/WindowsEngine.h"
+#include "Utils/DXError.h"
+#include "Utils/util.h"
+
+#include <cstdio>
+#include <filesystem>
+#include <format>
+#include <string>
+
+using namespace RocketRace;
+
+int APIENTRY _tWinMain(
+	_In_ HINSTANCE hInstance,
+	_In_opt_ HINSTANCE hPrevInstance,
+	_In_ LPTSTR    lpCmdLine,
+	_In_ int       nCmdShow)
+{
+	// Pour ne pas avoir d'avertissement
+	UNREFERENCED_PARAMETER(hPrevInstance);
+	UNREFERENCED_PARAMETER(lpCmdLine);
+	UNREFERENCED_PARAMETER(nCmdShow);
+
+#ifdef _DEBUG
+	AllocConsole();                                   // ouvre une fenêtre console à côté du jeu
+	FILE* f = nullptr;
+	freopen_s(&f, "CONOUT$", "w", stdout);            // printf, std::cout, PhysX
+	freopen_s(&f, "CONOUT$", "w", stderr);            // std::cerr
+#endif
+
+	// Version distribuée (Tools/Package.ps1) : Data/ est à côté de l'exe, on s'y place pour que les chemins
+	// relatifs marchent même lancé depuis un raccourci ou une console. En dev, le dossier de travail reste Game/.
+	std::error_code ec;
+	if (std::filesystem::exists(ExeDir() / L"Data", ec)) {
+		std::filesystem::current_path(ExeDir(), ec);
+	}
+
+	try
+	{
+		// Création de l'objet Moteur
+		WindowsEngine& rEngine = WindowsEngine::GetInstance();
+
+		// Spécifiques à une application Windows
+		rEngine.SetWindowsAppInstance(hInstance);
+
+		// Initialisation du moteur
+		rEngine.Initialize();
+
+		// Boucle d'application
+		rEngine.Run();
+
+		return 1;
+	}
+	catch (const DXError& error)	// Échec d'un appel DirectX / COM (ThrowIfFailed, DXCreate)
+	{
+		wchar_t szErrMsg[MAX_LOADSTRING] = L"Erreur DirectX";
+		if (error.code != 0) { ::LoadString(hInstance, error.code, szErrMsg, MAX_LOADSTRING); }
+
+		const std::wstring message = std::format(L"{}\n\nHRESULT : 0x{:08X}\n{} (ligne {})",
+			szErrMsg,
+			static_cast<unsigned long>(error.hr),
+			std::filesystem::path(error.location.file_name()).filename().wstring(),
+			error.location.line());
+		::MessageBox(nullptr, message.c_str(), L"Erreur", MB_ICONWARNING);
+		return 99;
+	}
+	catch (int errorCode)	// Autres erreurs du moteur (ex. OBJLoader)
+	{
+		wchar_t szErrMsg[MAX_LOADSTRING]; // Un message d'erreur selon le code 
+		::LoadString(hInstance, errorCode, szErrMsg, MAX_LOADSTRING);
+		::MessageBox(nullptr, szErrMsg, L"Erreur", MB_ICONWARNING);
+		return 99;
+	}
+
+}

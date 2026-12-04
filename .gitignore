@@ -2,21 +2,13 @@
 .vs/
 /Binaries/
 /Intermediate/
+/Package/
 *.user
 *.aps
 
-# Fichiers generes a l'execution du jeu
-*imgui*.ini
-PetitMoteur3D/log.txt
-PetitMoteur3D/logHouseCold.txt
-PetitMoteur3D/save.bin
-PetitMoteur3D/fmod_debug.log
-*.obj_Mesh.cache
-*.obj_Cooked.bin
-
 # FMOD Studio : caches et reglages locaux (la source = Assets/, Metadata/, *.fspro)
-PetitMoteur3D/FMOD Studio/.cache/
-PetitMoteur3D/FMOD Studio/.user/
+Assets/FMOD/.cache/
+Assets/FMOD/.user/
 
 # Blender : sauvegardes automatiques
 *.blend1

@@ -1,0 +1,161 @@
+// Microsoft Visual C++ generated resource script.
+//
+#include "resource.h"
+
+#define APSTUDIO_READONLY_SYMBOLS
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 2 resource.
+//
+#define APSTUDIO_HIDDEN_SYMBOLS
+#include "windows.h"
+#undef APSTUDIO_HIDDEN_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+#undef APSTUDIO_READONLY_SYMBOLS
+
+/////////////////////////////////////////////////////////////////////////////
+// Français (Canada) resources
+
+#if !defined(AFX_RESOURCE_DLL) || defined(AFX_TARG_FRC)
+LANGUAGE LANG_FRENCH, SUBLANG_FRENCH_CANADIAN
+#pragma code_page(1252)
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Icon
+//
+
+// Icon with lowest ID value placed first to ensure application icon
+// remains consistent on all systems.
+IDI_ROCKETRACE       ICON                    "Icons\\Planet.ico"
+
+IDI_SMALL               ICON                    "Icons\\Planet.ico"
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Menu
+//
+
+IDC_ROCKETRACE MENU
+BEGIN
+    POPUP "&Fichier"
+    BEGIN
+        MENUITEM "&Quitter",                    IDM_EXIT
+    END
+    POPUP "&?"
+    BEGIN
+        MENUITEM "&À propos de ...",            IDM_ABOUT
+    END
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Accelerator
+//
+
+IDC_ROCKETRACE ACCELERATORS
+BEGIN
+    "?",            IDM_ABOUT,              ASCII,  ALT
+    "/",            IDM_ABOUT,              ASCII,  ALT
+END
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// Dialog
+//
+
+IDD_ABOUTBOX DIALOG 22, 17, 230, 75
+STYLE DS_SETFONT | DS_MODALFRAME | WS_CAPTION | WS_SYSMENU
+CAPTION "À propos de"
+FONT 8, "System"
+BEGIN
+    ICON            IDI_ROCKETRACE,IDC_MYICON,14,9,16,16
+    LTEXT           "RocketRace version 1.0",IDC_STATIC,49,10,119,8,SS_NOPREFIX
+    LTEXT           "Copyright (C) 2007",IDC_STATIC,49,20,119,8
+    DEFPUSHBUTTON   "OK",IDOK,195,6,30,11,WS_GROUP
+END
+
+
+#ifdef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// TEXTINCLUDE
+//
+
+1 TEXTINCLUDE 
+BEGIN
+    "resource.h\0"
+END
+
+2 TEXTINCLUDE 
+BEGIN
+    "#define APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "#include ""windows.h""\r\n"
+    "#undef APSTUDIO_HIDDEN_SYMBOLS\r\n"
+    "\0"
+END
+
+3 TEXTINCLUDE 
+BEGIN
+    "\r\n"
+    "\0"
+END
+
+#endif    // APSTUDIO_INVOKED
+
+
+/////////////////////////////////////////////////////////////////////////////
+//
+// String Table
+//
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE           "RocketRace"
+    DXE_ERRORCREATIONDEVICE "Erreur dans la création du dispositif"
+    DXE_ERRORGETBUFFER 
+                            "Erreur dans l'obtention du tampon d'arriere plan"
+    DXE_ERRORCREATIONRENDERTARGET 
+                            "Erreur dans la création du render target view"
+    DXE_FILE_PS          "Erreur compilation ou existence du fichier PS"
+    DXE_CREATION_PS         "Erreur création du PS"
+    IDC_ROCKETRACE       "ROCKETRACE"
+    DXE_CREATIONLAYOUT      "Erreur de création du layout"
+    DXE_FILE_VS          "Erreur compilation ou existence du fichier VS"
+END
+
+STRINGTABLE
+BEGIN
+    DXE_CREATION_VS         "Erreur création du VS"
+    DXE_CREATIONINDEXBUFFER "Erreur dans la création de l’index buffer"
+    DXE_CREATIONVERTEXBUFFER "Erreur dans la création du vertex buffer"
+    DXE_ERRORCREATIONTEXTURE "Erreur de création de texture"
+    DXE_ERRORCREATIONDEPTHSTENCILTARGET 
+                            "Erreur de création du depth stencil view"
+    DXE_ERRORCREATION_FX   "Erreur de création du fichier FX"
+    DXE_TEXTUREFILENOTFOUND "Erreur fichier texture introuvable"
+    DIRECTINPUT_CREATION_ERROR "Erreur de création du DirectInput"
+    KEYBOARD_CREATION_ERROR "Erreur de création du clavier"
+    KEYBOARD_FORMAT_CREATION_ERROR "Erreur dans le format du clavier"
+    DXE_ERRORCREATION_BLENDSTATE "Erreur de création du BlendState"
+END
+
+#endif    // Français (Canada) resources
+/////////////////////////////////////////////////////////////////////////////
+
+
+
+#ifndef APSTUDIO_INVOKED
+/////////////////////////////////////////////////////////////////////////////
+//
+// Generated from the TEXTINCLUDE 3 resource.
+//
+
+
+/////////////////////////////////////////////////////////////////////////////
+#endif    // not APSTUDIO_INVOKED
+

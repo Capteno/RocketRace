@@ -1,0 +1,22 @@
+# Fins de ligne : LF dans le dépôt, CRLF dans le working tree (projet Windows / Visual Studio)
+* text=auto eol=crlf
+
+# Binaires : ni conversion de fin de ligne ni diff texte
+*.bank binary
+*.blend binary
+*.c4d binary
+*.dds binary
+*.dll binary
+*.exe binary
+*.fbx binary
+*.ico binary
+*.jpg binary
+*.lib binary
+*.max binary
+*.mb binary
+*.mp3 binary
+*.pdb binary
+*.pdf binary
+*.png binary
+*.ttf binary
+*.wav binary
