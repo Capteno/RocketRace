@@ -5,11 +5,6 @@
 
 namespace RocketRace
 {
-	Chronometer& Chronometer::GetInstance() noexcept {
-		static Chronometer instance;
-		return instance;
-	}
-
 	void Chronometer::Start() noexcept {
 		start_time = std::chrono::high_resolution_clock::now();
 		pause_duration = std::chrono::duration<float>(0);

@@ -1,22 +1,19 @@
 ﻿#pragma once
 //#include <dinput.h>
 #include "Utils/DXCreate.h"
+#include "Utils/Singleton.h"
 
 namespace RocketRace
 {
-	class InputManager
+	class InputManager : public Singleton<InputManager>
 	{
 	public:
 		int mouseX;
 		int mouseY;
 
 		bool Init(HINSTANCE hInstance, HWND hWnd);
+		~InputManager();
 
-		// Accès à l'instance Singleton
-		static InputManager& GetInstance() noexcept {
-			static InputManager singleton;
-			return singleton;
-		}
 		void ReadKeyboardState() noexcept;
 		void ReadMouseState() noexcept;
 		bool IsKeyPressed(UINT key) noexcept;
@@ -36,11 +33,6 @@ namespace RocketRace
 		DIMOUSESTATE previousMouseState;
 
 	private:
-		InputManager() noexcept = default;
-		~InputManager();
-		InputManager(const InputManager&) = delete;
-		InputManager& operator=(const InputManager&) = delete;
-
 		ComPtr<IDirectInput8> pDirectInput;
 		ComPtr<IDirectInputDevice8> pKeyboard;
 		ComPtr<IDirectInputDevice8> pMouse;

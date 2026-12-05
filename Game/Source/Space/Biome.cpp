@@ -390,17 +390,4 @@ namespace RocketRace
 
 		return it == visTriggers.end();		// Si on trouve un élément, cela signifie qu'il n'est pas libre
 	}
-
-	// ==================================================================================================================================================== //
-	// ====================================================================== CLEANUP ===================================================================== //
-	// ==================================================================================================================================================== //
-
-	void Biome::Cleanup() noexcept {
-		invTriggers.clear();
-		visTriggers.clear();
-		visTriggersToDelete.clear();
-		animals.clear();
-		colliders.clear();
-		backSets.clear();
-	}
 } // namespace RocketRace

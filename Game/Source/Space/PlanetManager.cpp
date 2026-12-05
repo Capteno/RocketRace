@@ -169,17 +169,4 @@ namespace RocketRace
 
 		pCurrentBiome->DrawShadowMap(lightId);
 	}
-
-	// ==================================================================================================================================================== //
-	// ====================================================================== CLEANUP ===================================================================== //
-	// ==================================================================================================================================================== //
-
-	void PlanetManager::Cleanup() noexcept {
-		// Ordre explicite : ces objets libèrent leurs acteurs PhysX, ils doivent disparaître avant PhysXManager::CleanupPhysics
-		pMountains.clear();
-		pSphere.reset();
-		biomeWarm.Cleanup();
-		biomeCold.Cleanup();
-		pEquator.reset();
-	}
 } // namespace RocketRace

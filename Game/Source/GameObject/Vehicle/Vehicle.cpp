@@ -46,12 +46,12 @@ namespace RocketRace
 
 		gFoundation = PhysXManager::GetInstance().GetFoundation();
 
-		initVehicle();
+		Init();
 	}
 
 	Vehicle::~Vehicle()
 	{
-		cleanupVehicle();
+		Cleanup();
 	}
 
 	void Vehicle::initMaterialFrictionTable() noexcept
@@ -83,7 +83,7 @@ namespace RocketRace
 			gVehicle.mPhysXParams);
 	}
 
-	bool Vehicle::initVehicle()
+	bool Vehicle::Init()
 	{
 		static const EngineDriveVehicle defaultVehicle{};	// ~20 Ko : en static plutôt que temporaire sur la pile (C6262)
 		gVehicle = defaultVehicle;
@@ -154,14 +154,14 @@ namespace RocketRace
 		return true;
 	}
 
-	void Vehicle::cleanupVehicle()
+	void Vehicle::Cleanup()
 	{
 		gVehicle.destroy();
 
 		PxCloseVehicleExtension();
 	}
 
-	void Vehicle::stepPhysics(float timestep)
+	void Vehicle::StepPhysics(float timestep)
 	{
 		linearVelocity		= rigidDynamic->getLinearVelocity();
 		angularVelocity		= rigidDynamic->getAngularVelocity();

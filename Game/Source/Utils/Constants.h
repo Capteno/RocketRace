@@ -8,8 +8,9 @@ namespace RocketRace
 {
 	// ====================================================================== MOTEUR ====================================================================== //
 
-	constexpr int		FRAMES_PER_SECOND	= 60;																												
+	constexpr int		FRAMES_PER_SECOND		= 60;																												
 	constexpr float		FRAME_INTERVAL			= 1.0f / FRAMES_PER_SECOND;	
+	constexpr int		RESIZE_TIMER			= 10;	
 
 	constexpr float  CLEAR_COLOR[4]			= { 0.5f, 0.5f, 0.5f, 0.5f };
 

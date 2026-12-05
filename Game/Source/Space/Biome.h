@@ -72,7 +72,5 @@ namespace RocketRace
 		void CreateVisTrigger(physx::PxQuat quat, OBJLoader& loader, bool isinBiomeA, STypeObject::Enum typeObject);
 		void RemoveVisTrigger(void* userdata);
 		bool IsQuatFree(physx::PxQuat quat);
-
-		void Cleanup() noexcept;
 	};
 } // namespace RocketRace

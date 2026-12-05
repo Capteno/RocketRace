@@ -1,26 +1,17 @@
-#pragma once
+﻿#pragma once
+
+#include "Utils/Singleton.h"
 
 namespace RocketRace
 {
-	class ImGuiManager
+	class ImGuiManager : public Singleton<ImGuiManager>
 	{
 	private:
-		ImGuiManager() = default;
-		~ImGuiManager() = default;
-
-		ImGuiManager(const ImGuiManager&) = delete;
-		ImGuiManager& operator=(const ImGuiManager&) = delete;
-
 		ImGuiIO* io = nullptr;
 	public:
-
-		static ImGuiManager& GetInstance() noexcept {
-			static ImGuiManager instance;
-			return instance;
-		}
+		~ImGuiManager();
 
 		void Init();
-		void Cleanup();
 		void Draw();
 
 		void ShowContactInfo();
@@ -30,7 +21,5 @@ namespace RocketRace
 		void ShowOtherInfo() const;
 		void ShowProfilerInfo();
 		void ShowPostFXInfo();
-
-		int nTimer = 0;
 	};
 } // namespace RocketRace

@@ -3,6 +3,7 @@
 #include "GameObject/TypeObject.h"
 #include "PhysX/HandleContact.h"
 #include "Resources/OBJLoader.h"
+#include "Utils/Singleton.h"
 
 #include <PxPhysicsAPI.h>
 #include <snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h>
@@ -14,41 +15,31 @@
 
 namespace RocketRace
 {
-	class PhysXManager {
+	class PhysXManager : public Singleton<PhysXManager> {
 	private:
-		PhysXManager() = default;
-		~PhysXManager();
-
-		PhysXManager(const PhysXManager&) = delete;
-		PhysXManager& operator=(const PhysXManager&) = delete;
-
 		// Si l'on enlève inline static il y aura un bug lors du clean up
-		inline static physx::PxDefaultAllocator		pxAllocator;
-		inline static physx::PxDefaultErrorCallback	pxErrorCallback;
-		inline static physx::PxFoundation*             pxFoundation = NULL;
-		inline static physx::PxPhysics*                pxPhysics = NULL;
-		inline static physx::PxDefaultCpuDispatcher*   pxDispatcher = NULL;
-		inline static physx::PxScene*                  pxScene = NULL;
-		inline static physx::PxMaterial*               pxMaterial = NULL;
-		inline static physx::PxPvd*                    pxPvd = NULL;
+		physx::PxDefaultAllocator			pxAllocator;
+		physx::PxDefaultErrorCallback		pxErrorCallback;
+		physx::PxFoundation*				pxFoundation = NULL;
+		physx::PxPhysics*					pxPhysics = NULL;
+		physx::PxDefaultCpuDispatcher*	pxDispatcher = NULL;
+		physx::PxScene*					pxScene = NULL;
+		physx::PxMaterial*				pxMaterial = NULL;
+		physx::PxPvd*						pxPvd = NULL;
 
 		std::unique_ptr<HandleContact> myCallback = std::make_unique<HandleContact>();
 
 		bool PhysXDisabled = false;
 
 	public:
-		static PhysXManager& GetInstance() {
-			static PhysXManager instance;
-			return instance;
-		}
-
 		void SetPhysXDiabled(bool disabled) noexcept { PhysXDisabled = disabled; }
 		bool GetPhysXDisabled() const noexcept { return PhysXDisabled; }
 
+		~PhysXManager();
+
 		// Méthodes de gestion de la physique
-		void InitPhysics(bool interactive);
-		void StepPhysics(bool interactive);
-		void CleanupPhysics(bool interactive);
+		void InitPhysics();
+		void StepPhysics();
 
 		// Getters objets PhysX
 		physx::PxDefaultAllocator      GetDefaultAllocator() noexcept      { return pxAllocator; }

@@ -1,7 +1,6 @@
 #include "stdafx.h"
 #include "Particle/ParticleManager.h"
 
-#include "Core/Engine.h"
 #include "Core/WindowsEngine.h"
 #include "Particle/ParticleSystem.h"
 #include "Utils/Constants.h"

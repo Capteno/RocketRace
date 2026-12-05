@@ -1,26 +1,19 @@
 #pragma once
 
 #include "Particle/ParticleSystem.h"
+#include "Utils/Singleton.h"
 
 #include <memory>
 #include <vector>
 
 namespace RocketRace
 {
-	class ParticleManager
+	class ParticleManager : public Singleton<ParticleManager>
 	{
-		ParticleManager() = default;
-		ParticleManager(const ParticleManager&) = delete;
-		ParticleManager& operator=(const ParticleManager&) = delete;
 		std::vector<std::unique_ptr<ParticleSystem>> systems;
 	public :
-		static ParticleManager& GetInstance() noexcept {
-			static ParticleManager instance;
-			return instance;
-		}
 		void Init();
 		void Update();
 		void Render();
-		~ParticleManager() = default;
 	};
 } // namespace RocketRace

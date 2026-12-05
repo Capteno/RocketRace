@@ -1,10 +1,11 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/DirectXMeshObject.h"
 #include "MeshObject/Object3D.h"
 #include "UI/SpriteRenderer.h"
 #include "UI/TextRenderer.h"
 #include "UI/UIElement.h"
+#include "Utils/Singleton.h"
 
 #include <gdiplus.h>
 
@@ -19,18 +20,9 @@ namespace RocketRace
 {
 	enum AlignmentLine { TOP, BOT, CENTERLINE };
 	enum AlignmentCol { LEFT, RIGHT, CENTERCOL };
-	class UIManager
+	class UIManager : public Singleton<UIManager>
 	{
 	private:
-		UIManager() = default;
-		~UIManager() {
-			uiObjects.clear();
-			obstaclesMiniMap.clear();
-		}
-
-		UIManager(const UIManager&) = delete;
-		UIManager& operator=(const UIManager&) = delete;
-
 		// Stockage des objets mesh
 		std::map < std::string, std::unique_ptr<UIElement>> uiObjects;
 		std::map<std::string, std::unique_ptr<UIElement>> uiBars;
@@ -61,11 +53,6 @@ namespace RocketRace
 		std::unique_ptr<SpriteRenderer> mesh;
 
 	public:
-		static UIManager& GetInstance() {
-			static UIManager instance;
-			return instance;
-		}
-
 		Object3D* GetMesh() noexcept { return mesh.get(); }
 
 		DirectX::XMMATRIX GetMatViewProj() noexcept { return matViewProj; }
@@ -97,8 +84,7 @@ namespace RocketRace
 		void HideUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { bar->Hide(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = false; } }
 		void ShowUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { bar->Show(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = true; } }
 		void MoveUIBar(std::string id, float newX, float newY) { if (uiBars.find(id) != uiBars.end()) { bar->Move(uiBars[id]->GetKey(), newX, newY); } }
-		void UpdateUIBar(std::string id, float val) { if (uiBars.find(id) != uiBars.end())
-			bar->Update(uiBars[id]->GetKey(), val); }
+		void UpdateUIBar(std::string id, float val) { if (uiBars.find(id) != uiBars.end()) bar->Update(uiBars[id]->GetKey(), val); }
 		void UpdateMiniMap();
 
 		void Init();

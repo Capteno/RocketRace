@@ -58,9 +58,22 @@ namespace
 
 namespace RocketRace
 {
-	PhysXManager::~PhysXManager() {}
+	PhysXManager::~PhysXManager()
+	{
+		PX_RELEASE(pxMaterial);
+		PX_RELEASE(pxScene);
+		PX_RELEASE(pxDispatcher);
+		PX_RELEASE(pxPhysics);
+		if (pxPvd)
+		{
+			PxPvdTransport* transport = pxPvd->getTransport();
+			PX_RELEASE(pxPvd);
+			PX_RELEASE(transport);
+		}
+		PX_RELEASE(pxFoundation);
+	}
 
-	void PhysXManager::InitPhysics(bool /*interactive*/) {
+	void PhysXManager::InitPhysics() {
 		pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 		pxPvd = PxCreatePvd(*pxFoundation);
 		PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate("127.0.0.1", 5425, 10);
@@ -88,10 +101,10 @@ namespace RocketRace
 		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
 	}
 
-	void PhysXManager::StepPhysics(bool /*interactive*/) {
+	void PhysXManager::StepPhysics() {
 
 		SpaceManager::GetInstance().SimulateGravity();
-		VehicleManager::GetInstance().GetVehicle()->stepPhysics(TIME_STEP_FACTOR * FRAME_INTERVAL);
+		VehicleManager::GetInstance().GetVehicle()->StepPhysics(TIME_STEP_FACTOR * FRAME_INTERVAL);
 
 		pxScene->simulate(TIME_STEP_FACTOR * FRAME_INTERVAL);
 		pxScene->fetchResults(true);
@@ -99,23 +112,6 @@ namespace RocketRace
 		// Triggers ramassés pendant simulate() : détruits seulement maintenant, PhysX n'utilise plus leurs acteurs
 		PlanetManager::GetInstance().GetBiomeWarm()->GetVisTriggersToDelete().clear();
 		PlanetManager::GetInstance().GetBiomeCold()->GetVisTriggersToDelete().clear();
-	}
-
-	void PhysXManager::CleanupPhysics(bool /*interactive*/) {
-
-		PX_RELEASE(pxMaterial);
-		PX_RELEASE(pxScene);
-		PX_RELEASE(pxDispatcher);
-		PX_RELEASE(pxPhysics);
-		if (pxPvd)
-		{
-			PxPvdTransport* transport = pxPvd->getTransport();
-			PX_RELEASE(pxPvd);
-			PX_RELEASE(transport);
-		}
-		PX_RELEASE(pxFoundation);
-
-		printf("RocketRace done.\n");
 	}
 
 	// ==================================================================================================================================================== //

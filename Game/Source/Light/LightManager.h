@@ -8,20 +8,15 @@
 #include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 #include "Utils/Constants.h"
+#include "Utils/Singleton.h"
 
 #include <array>
 
 namespace RocketRace
 {
-	class LightManager
+	class LightManager : public Singleton<LightManager>
 	{
 	private:
-		LightManager() = default;
-		~LightManager() = default;
-
-		LightManager(const LightManager&) = delete;
-		LightManager& operator=(const LightManager&) = delete;
-
 		DirectionalLight sun = DirectionalLight();
 		DirectionalLight moon = DirectionalLight();
 
@@ -51,11 +46,6 @@ namespace RocketRace
 		bool seeShadowMap = false;
 
 	public:
-		static LightManager& GetInstance() noexcept {
-			static LightManager instance;
-			return instance;
-		}
-
 		void Init();
 
 		void Update();

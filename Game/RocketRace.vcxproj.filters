@@ -399,9 +399,6 @@
     <ClInclude Include="Source\PhysX\PhysXManager.h">
       <Filter>Source\PhysX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Core\Engine.h">
-      <Filter>Source\Core</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Core\WindowsEngine.h">
       <Filter>Source\Core</Filter>
     </ClInclude>
@@ -416,9 +413,6 @@
     </ClInclude>
     <ClInclude Include="Source\MeshObject\Skybox.h">
       <Filter>Source\MeshObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Render\RenderManager.h">
-      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.h">
       <Filter>ThirdParty\PhysX\snippetvehicle2common\base</Filter>

@@ -1,7 +1,6 @@
 ﻿#include "stdafx.h"
 #include "PhysX/HandleContact.h"
 
-#include "Core/Engine.h"
 #include "Core/WindowsEngine.h"
 #include "GameObject/TypeObject.h"
 #include "GameObject/Vehicle/VehicleManager.h"

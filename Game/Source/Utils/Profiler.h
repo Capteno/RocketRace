@@ -1,28 +1,19 @@
 #pragma once
 
+#include "Utils/Singleton.h"
+
 #include <chrono>
 #include <string>
 #include <unordered_map>
 
 namespace RocketRace
 {
-	struct Profiler {
+	struct Profiler : public Singleton<Profiler> {
 	private:
-		Profiler() noexcept = default;
-		~Profiler() = default;
-
-		Profiler(const Profiler&) = delete;
-		Profiler& operator=(const Profiler&) = delete;
-
 		std::unordered_map<std::string, std::chrono::time_point<std::chrono::high_resolution_clock>> startTimes;
 		std::unordered_map<std::string, float > durations;
 
 	public:
-		static Profiler& GetInstance() noexcept {
-			static Profiler instance;
-			return instance;
-		}
-
 		void Start(const std::string& id) {
 			startTimes[id] = std::chrono::high_resolution_clock::now();
 

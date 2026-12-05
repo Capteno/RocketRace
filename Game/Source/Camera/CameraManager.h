@@ -5,6 +5,7 @@
 #include "Camera/VehicleCamera.h"
 #include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
+#include "Utils/Singleton.h"
 
 #include <array>
 #include <variant>
@@ -17,14 +18,8 @@ namespace RocketRace
 	struct MiniMapView {};
 	using DebugView = std::variant<CurrentView, CameraType, LightId, MiniMapView>;
 
-	class CameraManager {
+	class CameraManager : public Singleton<CameraManager> {
 	private:
-		CameraManager() = default;
-		~CameraManager() = default;
-
-		CameraManager(const CameraManager&) = delete;
-		CameraManager& operator=(const CameraManager&) = delete;
-
 		float 		   width = 1920;
 		float 		   height = 1080;
 
@@ -51,11 +46,6 @@ namespace RocketRace
 		DebugView debugView;
 
 	public:
-		static CameraManager& GetInstance() {
-			static CameraManager instance;
-			return instance;
-		}
-
 		// Méthodes d'accès aux caméras
 		Camera&         GetFreeCamera() noexcept             { return freeCamera; }
 		VehicleCamera& GetLevelCamera() noexcept            { return levelCamera; }
@@ -90,9 +80,6 @@ namespace RocketRace
 		void ResetToThirdPersonCamera();
 		void UpdateSize();
 		void UpdateSize(int width, int height);
-
-		void Cleanup() noexcept {
-		}
 
 		void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
 		bool IsObjectInFrustrum(BoundingBox* boundingBox) noexcept;

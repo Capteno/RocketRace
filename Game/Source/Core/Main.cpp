@@ -41,17 +41,19 @@ int APIENTRY _tWinMain(
 
 	try
 	{
-		// Création de l'objet Moteur
-		WindowsEngine& rEngine = WindowsEngine::GetInstance();
+		// Le moteur possède tous les managers : ils sont construits ici et détruits à la sortie de ce bloc
+		WindowsEngine engine;
 
 		// Spécifiques à une application Windows
-		rEngine.SetWindowsAppInstance(hInstance);
+		engine.SetWindowsAppInstance(hInstance);
 
 		// Initialisation du moteur
-		rEngine.Initialize();
+		engine.Initialize();
 
 		// Boucle d'application
-		rEngine.Run();
+		engine.Run();
+
+		printf("RocketRace done.\n");
 
 		return 1;
 	}

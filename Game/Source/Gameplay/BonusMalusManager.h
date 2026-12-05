@@ -1,8 +1,10 @@
 #pragma once
 
+#include "Utils/Singleton.h"
+
 namespace RocketRace
 {
-	class BonusMalusManager
+	class BonusMalusManager : public Singleton<BonusMalusManager>
 	{
 	private:
 		int timePixelisation	= -1;
@@ -20,19 +22,7 @@ namespace RocketRace
 		int previousWidth		= 0;
 		int previousHeight		= 0;
 
-		BonusMalusManager() = default;
-		~BonusMalusManager() = default;
-
-		BonusMalusManager(BonusMalusManager const&) = delete;
-		void operator=(BonusMalusManager const&) = delete;
-
 	public:
-
-		static BonusMalusManager& GetInstance() noexcept {
-			static BonusMalusManager instance;
-			return instance;
-		}
-
 		int GetResizeTime() const noexcept			{ return timeResize; }
 		int GetPixelisationTime() const noexcept		{ return timePixelisation; }
 		int GetColorEffectTime() const noexcept		{ return timeColorEffect; }

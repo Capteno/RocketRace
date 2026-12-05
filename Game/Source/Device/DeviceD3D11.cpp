@@ -2,7 +2,6 @@
 #include "Device/DeviceD3D11.h"
 
 #include "Device/DeviceInfo.h"
-#include "Effects/PostFX/PostFXManager.h"
 #include "Light/LightId.h"
 #include "Resources/resource.h"
 #include "Utils/Constants.h"
@@ -139,6 +138,7 @@ namespace RocketRace
 		if (pImmediateContext)
 		{
 			pImmediateContext->ClearState();
+			pImmediateContext->Flush();	// Détruit tout de suite les objets déjà relâchés (sinon listés dans le rapport)
 		}
 
 		pRenderTargetView.Reset();
@@ -158,6 +158,8 @@ namespace RocketRace
 		{
 			shadowMapsDSV[i].Reset();
 		}
+		pShadowMapsSRV.Reset();
+		pShadowMaps.Reset();
 		
 		// Le rapport doit venir après la libération de tout le reste
 		if (debug) {
@@ -195,12 +197,11 @@ namespace RocketRace
 		pDepthStencilView.Reset();
 
 		pImmediateContext->OMSetRenderTargets(0, nullptr, nullptr);	// le back buffer ne doit plus être lié, sinon ResizeBuffers échoue
+		pImmediateContext->Flush();
 		ThrowIfFailed(pSwapChain->ResizeBuffers(1, width, height, DXGI_FORMAT_UNKNOWN, 0));
 
 		CreateRenderTarget();
 		CreateDepthStencil(width, height);
-		
-		PostFXManager::GetInstance().UpdateSize(width, height);
 
 		SetViewPort(width, height);
 	}

@@ -114,8 +114,4 @@ namespace RocketRace
 
 		return matRotation;
 	}
-
-	void VehicleManager::CleanUp() noexcept {
-		pVehicle.reset();
-	}
 } // namespace RocketRace

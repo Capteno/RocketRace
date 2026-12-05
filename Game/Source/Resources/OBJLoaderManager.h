@@ -1,21 +1,16 @@
 #pragma once
 
 #include "Resources/OBJLoader.h"
+#include "Utils/Singleton.h"
 
 #include <memory>
 #include <vector>
 
 namespace RocketRace
 {
-	class OBJLoaderManager
+	class OBJLoaderManager : public Singleton<OBJLoaderManager>
 	{
 	private:
-		OBJLoaderManager() = default;
-		~OBJLoaderManager() = default;
-
-		OBJLoaderManager(const OBJLoaderManager&) = delete;
-		OBJLoaderManager& operator=(const OBJLoaderManager&) = delete;
-
 		std::unique_ptr<OBJLoader> loaderBoost;
 		std::unique_ptr<OBJLoader> loaderMalus;
 
@@ -80,11 +75,6 @@ namespace RocketRace
 		std::vector<OBJLoader*> treeLoaders;
 
 	public:
-		static OBJLoaderManager& GetInstance() noexcept {
-			static OBJLoaderManager instance;
-			return instance;
-		}
-
 		void InitLoaders();
 
 		OBJLoader* GetOBJLoaderBoost() noexcept { return loaderBoost.get(); }

@@ -5,6 +5,7 @@
 #include "Space/Biome.h"
 #include "Space/ColdBiome.h"
 #include "Space/WarmBiome.h"
+#include "Utils/Singleton.h"
 
 #include <memory>
 #include <vector>
@@ -16,15 +17,9 @@ namespace RocketRace
 		eBiomeCold
 	};
 
-	class PlanetManager
+	class PlanetManager : public Singleton<PlanetManager>
 	{
 	private:
-		PlanetManager() = default;
-		~PlanetManager() = default;
-
-		PlanetManager(const PlanetManager&) = delete;
-		PlanetManager& operator=(const PlanetManager&) = delete;
-
 		std::vector<std::unique_ptr<StaticMeshObject>> pMountains;
 		std::unique_ptr<StaticMeshObject> pSphere;
 
@@ -38,11 +33,6 @@ namespace RocketRace
 		bool isChangingBiome = false;
 
 	public:
-		static PlanetManager& GetInstance() {
-			static PlanetManager instance;
-			return instance;
-		}
-
 		// Getters
 		const std::vector<std::unique_ptr<StaticMeshObject>>& GetMountains() const noexcept { return pMountains; }
 		StaticMeshObject*               GetSphere() noexcept         { return pSphere.get(); }
@@ -69,7 +59,5 @@ namespace RocketRace
 
 		void Draw();
 		void DrawShadowMap(LightId lightId);
-
-		void Cleanup() noexcept;
 	};
 } // namespace RocketRace

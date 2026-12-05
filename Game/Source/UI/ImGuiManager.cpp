@@ -26,6 +26,16 @@ using namespace physx;
 
 namespace RocketRace
 {
+	ImGuiManager::~ImGuiManager()
+	{
+		if (ImGui::GetCurrentContext())
+		{
+			ImGui_ImplDX11_Shutdown();
+			ImGui_ImplWin32_Shutdown();
+			ImGui::DestroyContext();
+		}
+	}
+
 	void ImGuiManager::Init()
 	{
 		WindowsEngine* windowsEngine = &WindowsEngine::GetInstance();
@@ -43,16 +53,6 @@ namespace RocketRace
 		style.Colors[ImGuiCol_Header]			= ImVec4(0.16f, 0.29f, 0.47f, 0.5f);
 		style.Colors[ImGuiCol_HeaderHovered]	= ImVec4(0.16f, 0.29f, 0.47f, 0.8f);
 		style.Colors[ImGuiCol_HeaderActive]		= ImVec4(0.16f, 0.29f, 0.47f, 1.0f);
-	}
-
-	void ImGuiManager::Cleanup()
-	{
-		if (ImGui::GetCurrentContext())
-		{
-			ImGui_ImplDX11_Shutdown();
-			ImGui_ImplWin32_Shutdown();
-			ImGui::DestroyContext();
-		}
 	}
 
 	void ImGuiManager::Draw()
@@ -286,8 +286,6 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("Autres"))
 		{
-			ImGui::Text("Appels WM_TIMER : %i ", nTimer);
-
 			bool bFullScreen = WindowsEngine::GetInstance().GetFullScreenState();
 			ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
 		}

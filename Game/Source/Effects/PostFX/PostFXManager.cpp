@@ -161,15 +161,4 @@ namespace RocketRace
 			pFXAA->Draw();
 		}
 	}
-
-	void PostFXManager::Cleanup() noexcept
-	{
-		pPostFXTextureA.Reset();
-		pPostFXRTVA.Reset();
-		pPostFXSRVA.Reset();
-
-		pPostFXTextureB.Reset();
-		pPostFXRTVB.Reset();
-		pPostFXSRVB.Reset();
-	}
 } // namespace RocketRace

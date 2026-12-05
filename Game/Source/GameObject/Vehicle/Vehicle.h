@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/DynamicMeshObject.h"
 #include "MeshObject/Object3D.h"
@@ -21,10 +21,10 @@ namespace RocketRace
 		~Vehicle();
 
 
-		bool initVehicle();
-		void stepPhysics(float timestep);
+		bool Init();
+		void StepPhysics(float timestep);
 		void Update();
-		void cleanupVehicle();
+		void Cleanup();
 
 		void initMaterialFrictionTable() noexcept;
 		void UpdateMaterialFrictionTable(bool isOnIce);

@@ -4,20 +4,15 @@
 #include "GameObject/StaticMeshObject.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Light/LightId.h"
+#include "Utils/Singleton.h"
 
 #include <memory>
 
 namespace RocketRace
 {
-	class SpaceManager
+	class SpaceManager : public Singleton<SpaceManager>
 	{
 	private:
-		SpaceManager() = default;
-		~SpaceManager() = default;
-
-		SpaceManager(const SpaceManager&) = delete;
-		SpaceManager& operator=(const SpaceManager&) = delete;
-
 		std::unique_ptr<DirectXMeshObject> pObjectSkybox;
 		std::unique_ptr<StaticMeshObject> pStorm;
 
@@ -25,11 +20,6 @@ namespace RocketRace
 		bool isStormHemisphereTop = true;
 
 	public:
-		static SpaceManager& GetInstance() noexcept {
-			static SpaceManager instance;
-			return instance;
-		}
-
 		float GetPercent(); // Distance en pourcentage entre le véhicule et la tempete
 
 		StaticMeshObject* GetStorm() noexcept { return pStorm.get(); }
@@ -54,7 +44,5 @@ namespace RocketRace
 		void DrawTransparent();
 
 		void DrawShadowMap(LightId lightId);
-
-		void Cleanup();
 	};
 } // namespace RocketRace

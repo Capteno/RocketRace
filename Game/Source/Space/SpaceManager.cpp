@@ -89,7 +89,7 @@ namespace RocketRace
 	void SpaceManager::Update() {
 		VehicleManager::GetInstance().GetVehicle()->Update();
 		PlanetManager::GetInstance().Update();
-		MoveStorm();
+		//MoveStorm();
 	}
 
 	void SpaceManager::MoveStorm() {
@@ -137,8 +137,8 @@ namespace RocketRace
 	void SpaceManager::RestartGame() {
 
 		// ===== RESTART VEHICULE ===== //
-		VehicleManager::GetInstance().GetVehicle()->cleanupVehicle();
-		VehicleManager::GetInstance().GetVehicle()->initVehicle();
+		VehicleManager::GetInstance().GetVehicle()->Cleanup();
+		VehicleManager::GetInstance().GetVehicle()->Init();
 		VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
 
 		// ===== RESTART STORM ===== //
@@ -162,15 +162,5 @@ namespace RocketRace
 
 		// ===== RADIO ===== //
 		AudioManager::GetInstance().TurnOffRadio();
-	}
-
-	// ==================================================================================================================================================== //
-	// ====================================================================== CLEANUP ===================================================================== //
-	// ==================================================================================================================================================== //
-
-	void SpaceManager::Cleanup() {
-		PlanetManager::GetInstance().Cleanup();
-		pObjectSkybox.reset();
-		pStorm.reset();
 	}
 } // namespace RocketRace

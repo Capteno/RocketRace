@@ -1,49 +1,32 @@
 ﻿#pragma once
 
+#include <cassert>
+
 namespace RocketRace
 {
-	//
-	//   TEMPLATE : CSingleton
-	//
-	//   BUT : Template servant à construire un objet unique
-	//
-	//   COMMENTAIRES :
-	//
-	//        Comme plusieurs de nos objets représenteront des éléments uniques 
-	//		  du système (ex: le moteur lui-même, le lien vers 
-	//        le dispositif Direct3D), l'utilisation d'un singleton 
-	//        nous simplifiera plusieurs aspects.
-	//
-
-	template <class T> class CSingleton
+	// Accès global à un objet unique dont la durée de vie est gérée par son propriétaire :
+	// les managers sont des membres de WindowsEngine, lui-même variable locale de WinMain.
+	// Tout est donc construit et détruit pendant main, dans l'ordre de déclaration des membres.
+	template <class T> class Singleton
 	{
 	public:
-		// Renvoie l'instance unique de la classe
 		static T& GetInstance() noexcept
 		{
-			return Instance;
+			assert(instance && "Utilisé hors de la durée de vie de WindowsEngine");
+			return *instance;
 		}
 
-	protected :
+		Singleton(const Singleton&) = delete;
+		Singleton& operator=(const Singleton&) = delete;
 
-		// Constructeur par défaut
-		CSingleton(void) noexcept{}
-	
-		// Destructeur
-		~CSingleton(void){}
+	protected:
+		Singleton() noexcept
+		{
+			assert(!instance && "Une seule instance");
+			instance = static_cast<T*>(this);
+		}
+		~Singleton() { instance = nullptr; }
 
-	private :
-
-		// Données membres
-		static T Instance; // Instance de la classe
-
-		// Déclarer les opérations de copie sans les
-		// définir, pour empêcher leur utilisation
-		CSingleton(CSingleton&);
-		void operator =(CSingleton&);
-  
+		static inline T* instance = nullptr;	// nullptr avant la construction et après la destruction
 	};
-
-	// Instanciation du singleton
-	template <class T> T CSingleton<T>::Instance ;
-}
+} // namespace RocketRace

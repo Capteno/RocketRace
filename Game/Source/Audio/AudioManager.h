@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "Audio/AudioImplementation.h"
+#include "Utils/Singleton.h"
 
 #include <fmod_studio.hpp>
 
@@ -11,9 +12,8 @@
 
 namespace RocketRace
 {
-	class AudioManager {
+	class AudioManager : public Singleton<AudioManager> {
 	private:
-
 		bool isMuted            = false;
 		bool isRadioOn          = false;
 		bool needUpdate         = true;
@@ -21,18 +21,7 @@ namespace RocketRace
 		int  currentRadio       = 1;
 		float  currentVolume    = 3.0f;
 
-		AudioManager() = default;
-		~AudioManager() = default;
-
-		AudioManager(const AudioManager&) = delete;
-		AudioManager& operator=(const AudioManager&) = delete;
-
 	public:
-		static AudioManager& GetInstance() noexcept {
-			static AudioManager instance;
-			return instance;
-		}
-
 		bool GetMute() const noexcept { return isMuted; }
 		float  GetCurrentVolume() const noexcept { return currentVolume; }
 		void SetMute(bool mute) { isMuted = mute; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
@@ -90,7 +79,5 @@ namespace RocketRace
 		float PercentagetodB(float percentage) noexcept;
 		void  RaiseVolume();
 		void  DecreaseVolume();
-
-		void Cleanup() noexcept;
 	};
 } // namespace RocketRace

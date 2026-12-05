@@ -1,30 +1,19 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/Vehicle/Vehicle.h"
+#include "Utils/Singleton.h"
 
 #include <memory>
 
 namespace RocketRace
 {
-	class VehicleManager
+	class VehicleManager : public Singleton<VehicleManager>
 	{
 	private:
-		VehicleManager() = default;
-		~VehicleManager() = default;
-
-		VehicleManager(const VehicleManager&) = delete;
-		VehicleManager& operator=(const VehicleManager&) = delete;
-
 		std::unique_ptr<Vehicle> pVehicle;
 
 	public:
-		static VehicleManager& GetInstance() noexcept {
-			static VehicleManager instance;
-			return instance;
-		}
-
 		void Init();
-		void CleanUp() noexcept;
 
 		void HandleInput();
 		void SideUpVehicle();

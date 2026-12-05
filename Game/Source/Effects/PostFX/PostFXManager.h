@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Device/DeviceD3D11.h"
 #include "Effects/PostFX/Bloom.h"
@@ -7,20 +7,15 @@
 #include "Effects/PostFX/NoParamPostFX.h"
 #include "Effects/PostFX/RadialBlur.h"
 #include "Utils/DXCreate.h"
+#include "Utils/Singleton.h"
 
 #include <memory>
 
 namespace RocketRace
 {
-	class PostFXManager
+	class PostFXManager : public Singleton<PostFXManager>
 	{
 	private:
-		PostFXManager() = default;
-		~PostFXManager() = default;
-
-		PostFXManager(PostFXManager const&) = delete;
-		void operator=(PostFXManager const&) = delete;
-
 		ID3D11Device* pD3DDevice = nullptr;
 		DeviceD3D11* pDevice = nullptr;
 
@@ -58,11 +53,6 @@ namespace RocketRace
 		bool bInvColor			= false;
 
 	public:
-		static PostFXManager& GetInstance() noexcept {
-			static PostFXManager instance;
-			return instance;
-		}
-
 		void SetPixelisation(bool b) noexcept		{ bPixelisation = b; }
 		void SetDistortion(bool b) noexcept			{ bDistortion = b; }
 		void SetRadialBlur(bool b) noexcept			{ bRadialBlur = b; }
@@ -104,7 +94,5 @@ namespace RocketRace
 		void EndRenderPostFX();
 
 		void Apply();
-
-		void Cleanup() noexcept;
 	};
 } // namespace RocketRace
