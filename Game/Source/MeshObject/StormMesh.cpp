@@ -4,6 +4,7 @@
 #include "Camera/CameraManager.h"
 #include "Effects/ShaderManager.h"
 #include "Light/LightManager.h"
+#include "MeshObject/MeshRenderer.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/Texture.h"
 #include "Resources/resource.h"
@@ -58,7 +59,7 @@ namespace RocketRace
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 
 		// Initialiser et sélectionner les « constantes » du VS
-		ShadersParams sp;
+		MeshRenderer::ShadersParams sp;
 
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
@@ -101,7 +102,7 @@ namespace RocketRace
 
 	void StormMesh::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
+		pConstantBuffer = DXCreate::CreateConstantBuffer<MeshRenderer::ShadersParams>(pDevice->GetD3DDevice());
 
 		// Pour l’effet 
 		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("Storm").GetEffect();

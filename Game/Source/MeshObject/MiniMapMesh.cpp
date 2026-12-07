@@ -3,6 +3,7 @@
 
 #include "Effects/ShaderManager.h"
 #include "MeshObject/MeshObject.h"
+#include "MeshObject/MeshRenderer.h"
 #include "MeshObject/Vertex.h"
 #include "Resources/Loader.h"
 #include "Resources/resource.h"
@@ -19,7 +20,7 @@ namespace RocketRace
 {
 	void MiniMapMesh::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
+		pConstantBuffer = DXCreate::CreateConstantBuffer<MeshRenderer::ShadersParams>(pDevice->GetD3DDevice());
 
 		// ================== MINIPHONG ==================
 		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("MiniMap").GetEffect();
@@ -46,7 +47,7 @@ namespace RocketRace
 		UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
-		ShadersParams sp;
+		MeshRenderer::ShadersParams sp;
 		XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
 
 		sp.matWorld = XMMatrixTranspose(matWorld);

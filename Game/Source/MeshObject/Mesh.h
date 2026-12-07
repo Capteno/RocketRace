@@ -64,7 +64,6 @@ namespace RocketRace
 
 		DXGI_FORMAT format = DXGI_FORMAT_R32_UINT;
 
-		void MakeBoxMesh(float dx, float dy, float dz);
 		void MakeStormMesh(float dx, float dy, float dz);
 		void MakeSkyboxMesh();
 

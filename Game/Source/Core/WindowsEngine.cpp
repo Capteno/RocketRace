@@ -52,6 +52,7 @@ namespace RocketRace
 		PhysXManager::GetInstance().InitPhysics();			// Initialisation de PhysX
 
 		PostFXManager::GetInstance().Init();
+		MeshRenderer::GetInstance().Init();
 
 		VehicleManager::GetInstance().Init();					// Initialisation du véhicule
 		SpaceManager::GetInstance().Init();						// Initialisation de l'ensemble de l'espace (la scene)

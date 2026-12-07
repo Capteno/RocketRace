@@ -151,6 +151,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp" />
     <ClCompile Include="Source\GameObject\PhysicsBody.cpp" />
     <ClCompile Include="Source\MeshObject\Mesh.cpp" />
+    <ClCompile Include="Source\MeshObject\MeshRenderer.cpp" />
     <ClCompile Include="Source\Particle\ParticleRenderer.cpp" />
     <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
     <ClCompile Include="Source\UI\TextRenderer.cpp" />
@@ -209,7 +210,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Space\ColdBiome.cpp" />
     <ClCompile Include="Source\Effects\PostFX\Bloom.cpp" />
     <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp" />
-    <ClCompile Include="Source\MeshObject\Box.cpp" />
     <ClCompile Include="Source\Camera\CameraManager.cpp" />
     <ClCompile Include="Source\Resources\OBJLoaderManager.cpp" />
     <ClCompile Include="Source\Effects\PostFX\ColorEffect.cpp" />
@@ -352,6 +352,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   <ItemGroup>
     <ClInclude Include="Source\GameObject\PhysicsBody.h" />
     <ClInclude Include="Source\MeshObject\Mesh.h" />
+    <ClInclude Include="Source\MeshObject\MeshRenderer.h" />
     <ClInclude Include="Source\Particle\ParticleRenderer.h" />
     <ClInclude Include="Source\UI\SpriteRenderer.h" />
     <ClInclude Include="Source\UI\TextRenderer.h" />
@@ -368,7 +369,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Space\ColdBiome.h" />
     <ClInclude Include="Source\Effects\PostFX\Bloom.h" />
     <ClInclude Include="Source\Gameplay\BonusMalusManager.h" />
-    <ClInclude Include="Source\MeshObject\Box.h" />
     <ClInclude Include="Source\Camera\CameraManager.h" />
     <ClInclude Include="Source\Camera\CameraType.h" />
     <ClInclude Include="Source\Resources\OBJLoaderManager.h" />

@@ -42,42 +42,9 @@ namespace RocketRace
 		ID3DX11EffectPass* pPass = nullptr;
 		ID3D11InputLayout* pVertexLayout = nullptr;
 
-		// Pour les ombres
-		ID3DX11Effect* pEffectSM = nullptr;
-		ID3DX11EffectTechnique* pTechniqueSM = nullptr;
-		ID3DX11EffectPass* pPassSM = nullptr;
-		ID3DX11EffectPass* pPassSMSpot = nullptr;
-		ID3DX11EffectPass* pPassSMProj = nullptr;
-		ID3D11InputLayout* pVertexLayoutSM = nullptr;
-
-		struct ShadersParams // toujours un multiple de 16 pour les constantes
-		{
-			DirectX::XMMATRIX	matWorldViewProj{};		// la matrice totale
-			DirectX::XMMATRIX	matWorld{};				// matrice de transformation dans le monde
-			
-			DirectX::XMVECTOR	vCamera{};				// la position de la caméra
-
-			LightParams lights[lightCount];		// les paramètres des lumières
-
-			DirectX::XMVECTOR	vAMat{};				// la valeur ambiante du matériau
-			DirectX::XMVECTOR	vDMat{};				// la valeur diffuse du matériau
-			DirectX::XMVECTOR	vSMat{};				// la valeur spéculaire du matériau
-
-			float		power = 0.0f;		// la puissance de spécularité
-			float		bTex = 0.0f;			// Texture ou materiau
-			DirectX::XMFLOAT2	padding{};			// Ne sert à rien, garanti le multiple de 16
-		};
-
-		struct ShadowMapShadersParams
-		{
-			DirectX::XMMATRIX	matLightWorldViewProj;	// la matrice totale
-		};
-
 	public:
 		Object3D() noexcept;
 		virtual ~Object3D() = default;
-
-		virtual void InitEffect();
 
 		virtual void Draw() = 0;
 		virtual void DrawShadowMap(LightId /*lightId*/) {}	// Seuls les maillages qui projettent une ombre la redéfinissent

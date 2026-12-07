@@ -27,7 +27,7 @@ namespace RocketRace
 		else {
 			pPenguinMesh = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguinWithHat());
 		}
-			//std::unique_ptr<Box> pPenguinMesh = std::make_unique<Box>(1.0f,1.0f,1.0f);
+
 		pPenguinMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 		mesh = std::move(pPenguinMesh);
 

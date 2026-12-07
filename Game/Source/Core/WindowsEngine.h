@@ -10,6 +10,7 @@
 #include "Input/InputManager.h"
 #include "Light/LightId.h"
 #include "Light/LightManager.h"
+#include "MeshObject/MeshRenderer.h"
 #include "Particle/ParticleManager.h"
 #include "PhysX/PhysXManager.h"
 #include "Render/Texture/TextureManager.h"
@@ -136,25 +137,26 @@ namespace RocketRace
 
 		// Les managers, accessibles partout via X::GetInstance().
 		// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.
-		Profiler          profiler;
-		Chronometer       chronometer;
-		InputManager      inputManager;
-		AudioManager      audioManager;
-		PhysXManager      physXManager;
-		TextureManager    textureManager;
-		ShaderManager     shaderManager;
-		OBJLoaderManager  objLoaderManager;
-		CameraManager     cameraManager;
-		LightManager      lightManager;
-		VehicleManager    vehicleManager;
-		PlanetManager     planetManager;
-		SpaceManager      spaceManager;
-		ParticleManager   particleManager;
-		BonusMalusManager bonusMalusManager;
-		PostFXManager     postFXManager;
-		UIManager         uiManager;
-		LoadingScreen     loadingScreen;
-		ImGuiManager      imGuiManager;
+		Profiler			profiler;
+		Chronometer			chronometer;
+		InputManager		inputManager;
+		AudioManager		audioManager;
+		PhysXManager		physXManager;
+		TextureManager		textureManager;
+		ShaderManager		shaderManager;
+		OBJLoaderManager	objLoaderManager;
+		CameraManager		cameraManager;
+		LightManager		lightManager;
+		MeshRenderer		meshRenderer;
+		VehicleManager		vehicleManager;
+		PlanetManager		planetManager;
+		SpaceManager		spaceManager;
+		ParticleManager		particleManager;
+		BonusMalusManager	bonusMalusManager;
+		PostFXManager		postFXManager;
+		UIManager			uiManager;
+		LoadingScreen		loadingScreen;
+		ImGuiManager		imGuiManager;
 	};
 
 } // namespace RocketRace

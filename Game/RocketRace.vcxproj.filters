@@ -259,9 +259,6 @@
     <ClCompile Include="Source\MeshObject\VehicleMesh.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\MeshObject\Box.cpp">
-      <Filter>Source\MeshObject</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Resources\OBJLoaderManager.cpp">
       <Filter>Source\Resources</Filter>
     </ClCompile>
@@ -359,6 +356,7 @@
       <Filter>Source\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="Source\MeshObject\Mesh.cpp" />
+    <ClCompile Include="Source\MeshObject\MeshRenderer.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Render\Texture\Texture.h">
@@ -553,9 +551,6 @@
     <ClInclude Include="Source\MeshObject\VehicleMesh.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\Box.h">
-      <Filter>Source\MeshObject</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Resources\OBJLoaderManager.h">
       <Filter>Source\Resources</Filter>
     </ClInclude>
@@ -668,6 +663,9 @@
       <Filter>Source\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\MeshObject\Mesh.h">
+      <Filter>Source\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\MeshObject\MeshRenderer.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
   </ItemGroup>

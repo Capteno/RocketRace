@@ -18,23 +18,6 @@ namespace RocketRace
 {
 	Object3D::Object3D() noexcept { pDevice = WindowsEngine::GetInstance().GetDevice(); }
 
-	void Object3D::InitEffect()
-	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
-
-		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("MiniPhongSMPCF").GetEffect();
-		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("MiniPhongSMPCF").GetInputLayout();
-		pTechnique = pEffect->GetTechniqueByIndex(0);
-		pPass = pTechnique->GetPassByIndex(0);
-
-		pEffectSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetEffect();
-		pVertexLayoutSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetInputLayout();
-		pTechniqueSM = pEffectSM->GetTechniqueByIndex(0);
-		pPassSM = pTechniqueSM->GetPassByIndex(0);
-		pPassSMSpot = pTechniqueSM->GetPassByIndex(1);
-		pPassSMProj = pTechniqueSM->GetPassByIndex(2);
-	}
-
 	void Object3D::UpdateBoundingBoxWorld() {
 		constexpr float big = std::numeric_limits<float>::max();
 		constexpr float low = std::numeric_limits<float>::lowest();
