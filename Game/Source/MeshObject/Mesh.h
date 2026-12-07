@@ -12,6 +12,8 @@ namespace RocketRace
 		float xMin, xMax, yMin, yMax, zMin, zMax;
 	};
 
+	BoundingBox TransformBox(const BoundingBox& local, DirectX::FXMMATRIX world) noexcept;
+
 	class Material
 	{
 	public:

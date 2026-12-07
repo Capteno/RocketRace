@@ -668,6 +668,9 @@
     <ClInclude Include="Source\MeshObject\MeshRenderer.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
+    <ClInclude Include="Source\GameObject\Transform.h">
+      <Filter>Source\GameObject</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Icons\Planet.ico">

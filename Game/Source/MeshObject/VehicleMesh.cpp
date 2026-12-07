@@ -45,7 +45,7 @@ namespace RocketRace
 			matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 		}
 
-		return matTranslationInv * frontWheelsRotation * matWheelTranslation * matTranslationInit * matWorld;
+		return matTranslationInv * frontWheelsRotation * matWheelTranslation * matTranslationInit * transform.World();
 	}
 
 	VehicleMesh::VehicleMesh(const ILoader& loader, DeviceD3D11* _pDevice)

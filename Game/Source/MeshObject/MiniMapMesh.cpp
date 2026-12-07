@@ -50,8 +50,8 @@ namespace RocketRace
 		MeshRenderer::ShadersParams sp;
 		XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
 
-		sp.matWorld = XMMatrixTranspose(matWorld);
-		sp.matWorldViewProj = XMMatrixTranspose(matWorld * viewProj);
+		sp.matWorld = XMMatrixTranspose(transform.World());
+		sp.matWorldViewProj = XMMatrixTranspose(transform.World() * viewProj);
 
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;

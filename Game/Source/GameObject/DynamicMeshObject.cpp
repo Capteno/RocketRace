@@ -28,8 +28,7 @@ namespace RocketRace
 		const XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 		const XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, transform.q.w)); // Idem
 
-		mesh->UpdateMatTranslation(matTrans);
-		mesh->UpdateMatRotation(matRotation);
+		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
 	}
 
 	void DynamicMeshObject::SimulateGravity() {

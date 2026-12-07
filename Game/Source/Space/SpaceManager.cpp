@@ -57,8 +57,7 @@ namespace RocketRace
 			pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(DataPath(L"Textures/storm.dds")));
 
 			pStorm = std::make_unique<StaticMeshObject>(std::move(pMeshStorm), std::move(physicsBody));
-			pStorm->GetMesh()->UpdateMatRotation(XMMatrixIdentity());
-			pStorm->GetMesh()->UpdateMatTranslation(XMMatrixIdentity());
+			pStorm->GetMesh()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
 			pStorm->GetMesh()->UpdateMatScaling(XMMatrixIdentity());
 		}
 	}

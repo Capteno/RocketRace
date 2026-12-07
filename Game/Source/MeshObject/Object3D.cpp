@@ -19,38 +19,6 @@ namespace RocketRace
 	Object3D::Object3D() noexcept { pDevice = WindowsEngine::GetInstance().GetDevice(); }
 
 	void Object3D::UpdateBoundingBoxWorld() {
-		constexpr float big = std::numeric_limits<float>::max();
-		constexpr float low = std::numeric_limits<float>::lowest();
-
-		AABBWorld = {big, low, big, low, big, low};
-
-		const BoundingBox bb = mesh.AABB;
-
-		float x[2] = { bb.xMin, bb.xMax };
-		float y[2] = { bb.yMin, bb.yMax };
-		float z[2] = { bb.zMin, bb.zMax };
-
-		for (auto xx : x) {
-			for (auto yy : y) {
-				for (auto zz : z) {
-					XMMATRIX posMat;
-					posMat._11 = xx;
-					posMat._12 = yy;
-					posMat._13 = zz;
-					posMat._14 = 1;
-
-					posMat = XMMatrixMultiply(posMat, matWorld);
-
-					AABBWorld.xMin = std::min(AABBWorld.xMin, posMat._11);
-					AABBWorld.yMin = std::min(AABBWorld.yMin, posMat._12);
-					AABBWorld.zMin = std::min(AABBWorld.zMin, posMat._13);
-
-					AABBWorld.xMax = std::max(AABBWorld.xMax, posMat._11);
-					AABBWorld.yMax = std::max(AABBWorld.yMax, posMat._12);
-					AABBWorld.zMax = std::max(AABBWorld.zMax, posMat._13);
-
-				}
-			}
-		}
+		AABBWorld = TransformBox(mesh.AABB, transform.World());
 	}
 }

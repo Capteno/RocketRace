@@ -351,6 +351,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\GameObject\PhysicsBody.h" />
+    <ClInclude Include="Source\GameObject\Transform.h" />
     <ClInclude Include="Source\MeshObject\Mesh.h" />
     <ClInclude Include="Source\MeshObject\MeshRenderer.h" />
     <ClInclude Include="Source\Particle\ParticleRenderer.h" />

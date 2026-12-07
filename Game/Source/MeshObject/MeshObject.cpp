@@ -31,7 +31,7 @@ namespace RocketRace
 			return;
 		}
 
-		MeshRenderer::GetInstance().Draw(mesh, matWorld);
+		MeshRenderer::GetInstance().Draw(mesh, transform.World());
 	}
 
 	void MeshObject::DrawShadowMap(LightId lightId)
@@ -41,6 +41,6 @@ namespace RocketRace
 			return;
 		}
 
-		MeshRenderer::GetInstance().DrawShadow(mesh, matWorld, lightId);
+		MeshRenderer::GetInstance().DrawShadow(mesh, transform.World(), lightId);
 	}
 }

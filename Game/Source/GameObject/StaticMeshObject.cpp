@@ -22,7 +22,6 @@ namespace RocketRace
 		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main droite et physx main gauche
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // ????? pas touché svp
 
-		mesh->UpdateMatTranslation(matTrans);
-		mesh->UpdateMatRotation(matRotation);
+		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
 	}
 } // namespace RocketRace

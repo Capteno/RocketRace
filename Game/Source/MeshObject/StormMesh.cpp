@@ -64,12 +64,12 @@ namespace RocketRace
 		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
 
-		sp.matWorld					= XMMatrixTranspose(matWorld);
-		sp.matWorldViewProj			= XMMatrixTranspose(matWorld * viewProj);
+		sp.matWorld					= XMMatrixTranspose(transform.World());
+		sp.matWorldViewProj			= XMMatrixTranspose(transform.World() * viewProj);
 
 		sp.vCamera					= CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 
-		LightManager::GetInstance().GetLightParams(sp.lights, matWorld);
+		LightManager::GetInstance().GetLightParams(sp.lights, transform.World());
 
 		sp.vAMat					= XMVectorSet(1.0f, 1.0f, 1.0f, 1.0f);
 		sp.vDMat					= XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);

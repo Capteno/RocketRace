@@ -1,17 +1,10 @@
 ﻿#pragma once 
 #include "Device/DeviceD3D11.h"
-#include "Light/LightParams.h"
+#include "GameObject/Transform.h"
 #include "Light/LightId.h"
-#include "MeshObject/Vertex.h"
 #include "MeshObject/Mesh.h"
-#include "Resources/resource.h"
-#include "Utils/Constants.h"
-#include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>
-
-#include <memory>
-#include <vector>
 
 namespace RocketRace
 {
@@ -22,11 +15,7 @@ namespace RocketRace
 	// 
 	class Object3D {
 	protected:
-		DirectX::XMMATRIX matWorld = DirectX::XMMatrixIdentity();
-		DirectX::XMMATRIX matScaling = DirectX::XMMatrixIdentity();
-		DirectX::XMMATRIX matRotation = DirectX::XMMatrixIdentity();
-		DirectX::XMMATRIX matTranslation = DirectX::XMMatrixIdentity();
-
+		Transform transform;
 		BoundingBox AABBWorld = BoundingBox();
 
 		DeviceD3D11* pDevice = nullptr;
@@ -52,24 +41,24 @@ namespace RocketRace
 		const BoundingBox& GetBoundingBox() noexcept { return AABBWorld; }
 		void UpdateBoundingBoxWorld();
 
-		void UpdateMatWorld() {
-			matWorld = matScaling * matRotation * matTranslation;
+		void UpdateMatScaling(DirectX::XMMATRIX newMatScaling) {
+			transform.SetScaling(newMatScaling);
 			UpdateBoundingBoxWorld();
 		}
 
-		void UpdateMatScaling(DirectX::XMMATRIX newMatScaling) {
-			matScaling = newMatScaling;
-			UpdateMatWorld();
-		}
-
 		void UpdateMatRotation(DirectX::XMMATRIX newMatRotation) {
-			matRotation = newMatRotation;
-			UpdateMatWorld();
+			transform.SetRotation(newMatRotation);
+			UpdateBoundingBoxWorld();
 		}
 
 		void UpdateMatTranslation(DirectX::XMMATRIX newMatTranslation) {
-			matTranslation = newMatTranslation;
-			UpdateMatWorld();
+			transform.SetTranslation(newMatTranslation);
+			UpdateBoundingBoxWorld();
+		}
+
+		void UpdateMatRotationTranslation(DirectX::FXMMATRIX r, DirectX::CXMMATRIX t) {
+			transform.SetRotationTranslation(r, t);
+			UpdateBoundingBoxWorld();
 		}
 	};
 } // namespace RocketRace

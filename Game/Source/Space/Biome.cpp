@@ -308,8 +308,7 @@ namespace RocketRace
 			XMMATRIX translationMatrix = XMMatrixTranslation(-oscillatedPosition.x, oscillatedPosition.y, oscillatedPosition.z);
 
 			// === MAJ MATRICES === //
-			pVisTrigger->GetMesh()->UpdateMatRotation(rotationMatrix);
-			pVisTrigger->GetMesh()->UpdateMatTranslation(translationMatrix);
+			pVisTrigger->GetMesh()->UpdateMatRotationTranslation(rotationMatrix, translationMatrix);
 			pVisTrigger->GetMesh()->Draw();
 		}
 	}

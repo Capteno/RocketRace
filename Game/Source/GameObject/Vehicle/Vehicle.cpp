@@ -202,8 +202,7 @@ namespace RocketRace
 		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Conversion main droite à main gauche
 
-		mesh->UpdateMatTranslation(matTrans);
-		mesh->UpdateMatRotation(matRotation);
+		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
 	}
 
 	void Vehicle::SimulateGravity() {

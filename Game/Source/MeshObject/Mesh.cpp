@@ -324,4 +324,33 @@ namespace RocketRace
 			AABB.zMax = std::max(pos.z, AABB.zMax);
 		}
 	}
+	BoundingBox TransformBox(const BoundingBox& local, DirectX::FXMMATRIX world) noexcept
+	{
+		constexpr float big = std::numeric_limits<float>::max();
+		constexpr float low = std::numeric_limits<float>::lowest();
+
+		BoundingBox AABBWorld = {big, low, big, low, big, low};
+
+		float x[2] = {local.xMin, local.xMax};
+		float y[2] = {local.yMin, local.yMax};
+		float z[2] = {local.zMin, local.zMax};
+
+		for (auto xx : x) {
+			for (auto yy : y) {
+				for (auto zz : z) {
+					XMFLOAT3 p;
+					XMStoreFloat3(&p, XMVector3Transform(XMVectorSet(xx, yy, zz, 1.f), world));
+
+					AABBWorld.xMin = std::min(AABBWorld.xMin, p.x);
+					AABBWorld.yMin = std::min(AABBWorld.yMin, p.y);
+					AABBWorld.zMin = std::min(AABBWorld.zMin, p.z);
+
+					AABBWorld.xMax = std::max(AABBWorld.xMax, p.x);
+					AABBWorld.yMax = std::max(AABBWorld.yMax, p.y);
+					AABBWorld.zMax = std::max(AABBWorld.zMax, p.z);
+				}
+			}
+		}
+		return AABBWorld;
+	}
 }
