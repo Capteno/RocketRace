@@ -1,4 +1,4 @@
-#pragma once 
+﻿#pragma once 
 #include "MeshObject/Object3D.h"
 #include "Render/Texture/Texture.h"
 
@@ -17,7 +17,7 @@ namespace RocketRace
 		};
 
 	public:
-		Skybox(const float dx, const float dy, const float dz);
+		Skybox();
 		virtual ~Skybox() override;
 
 		void Draw() override;

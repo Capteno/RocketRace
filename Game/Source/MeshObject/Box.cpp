@@ -23,105 +23,9 @@ namespace RocketRace
 
 	Box::Box(const float dx, const float dy, const float dz)
 	{
-		// Les points 
-		XMFLOAT3 point[8] =
-		{
-		XMFLOAT3(-dx, dy, -dz),
-		XMFLOAT3(dx, dy, -dz),
-		XMFLOAT3(dx, -dy, -dz),
-		XMFLOAT3(-dx, -dy, -dz),
-		XMFLOAT3(-dx, dy, dz),
-		XMFLOAT3(-dx, -dy, dz),
-		XMFLOAT3(dx, -dy, dz),
-		XMFLOAT3(dx, dy, dz)
-		};
-
-		// Calculer les normales 
-		XMFLOAT3 n0(0.0f, 0.0f, -1.0f); // devant 
-		XMFLOAT3 n1(0.0f, 0.0f, 1.0f); // arrière 
-		XMFLOAT3 n2(0.0f, -1.0f, 0.0f); // dessous 
-		XMFLOAT3 n3(0.0f, 1.0f, 0.0f); // dessus 
-		XMFLOAT3 n4(-1.0f, 0.0f, 0.0f); // face gauche 
-		XMFLOAT3 n5(1.0f, 0.0f, 0.0f); // face droite 
-
-		std::vector<Vertex> verts{
-			// Le devant du bloc 
-			Vertex(point[0], n0, XMFLOAT2(0.0f, 0.0f)),
-			Vertex(point[1], n0, XMFLOAT2(1.0f, 0.0f)),
-			Vertex(point[2], n0, XMFLOAT2(1.0f, 1.0f)),
-			Vertex(point[3], n0, XMFLOAT2(0.0f, 1.0f)),
-			// L’arrière du bloc 
-			Vertex(point[4], n1, XMFLOAT2(0.0f, 1.0f)),
-			Vertex(point[5], n1, XMFLOAT2(0.0f, 0.0f)),
-			Vertex(point[6], n1, XMFLOAT2(1.0f, 0.0f)),
-			Vertex(point[7], n1, XMFLOAT2(1.0f, 1.0f)),
-			// Le dessous du bloc 
-			Vertex(point[3], n2, XMFLOAT2(0.0f, 0.0f)),
-			Vertex(point[2], n2, XMFLOAT2(1.0f, 0.0f)),
-			Vertex(point[6], n2, XMFLOAT2(1.0f, 1.0f)),
-			Vertex(point[5], n2, XMFLOAT2(0.0f, 1.0f)),
-			// Le dessus du bloc 
-			Vertex(point[0], n3, XMFLOAT2(0.0f, 1.0f)),
-			Vertex(point[4], n3, XMFLOAT2(0.0f, 0.0f)),
-			Vertex(point[7], n3, XMFLOAT2(1.0f, 0.0f)),
-			Vertex(point[1], n3, XMFLOAT2(1.0f, 1.0f)),
-			// La face gauche 
-			Vertex(point[0], n4, XMFLOAT2(0.0f, 0.0f)),
-			Vertex(point[3], n4, XMFLOAT2(1.0f, 0.0f)),
-			Vertex(point[5], n4, XMFLOAT2(1.0f, 1.0f)),
-			Vertex(point[4], n4, XMFLOAT2(0.0f, 1.0f)),
-			// La face droite 
-			Vertex(point[1], n5, XMFLOAT2(0.0f, 0.0f)),
-			Vertex(point[7], n5, XMFLOAT2(1.0f, 0.0f)),
-			Vertex(point[6], n5, XMFLOAT2(1.0f, 1.0f)),
-			Vertex(point[2], n5, XMFLOAT2(0.0f, 1.0f))
-			};
-
-		uint16_t index_block[36] =
-		{
-			0,1,2, // devant 
-			0,2,3, // devant 
-			5,6,7, // arrière 
-			5,7,4, // arrière 
-			8,9,10, // dessous 
-			8,10,11, // dessous 
-			13,14,15, // dessus 
-			13,15,12, // dessus 
-			19,16,17, // gauche 
-			19,17,18, // gauche 
-			20,21,22, // droite 
-			20,22,23 // droite 
-		};
-
-		// Création du vertex buffer et copie des sommets 
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = static_cast<uint32_t>(sizeof(Vertex) * 24);
-		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-		bd.CPUAccessFlags = 0;
-
-		D3D11_SUBRESOURCE_DATA InitData;
-		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = verts.data();
-		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
-
-		// Création de l’index buffer et copie des indices 
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = sizeof(index_block);
-		bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
-		bd.CPUAccessFlags = 0;
-		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = index_block;
-		pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, 0);
-
+		mesh.MakeBoxMesh(dx, dy, dz);
+		UpdateBoundingBoxWorld();
 		InitEffect();
-
-		vertices = std::move(verts);
-		InitBoundingBox(24);
 	}
 
 	void Box::Draw()
@@ -140,10 +44,10 @@ namespace RocketRace
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Vertex);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
 
 		// input layout des sommets 
 		pImmediateContext->IASetInputLayout(pVertexLayout);
@@ -195,7 +99,7 @@ namespace RocketRace
 		// **** Rendu de l’objet 
 		pPass->Apply(0, pImmediateContext);
 
-		pImmediateContext->DrawIndexed(36, 0, 0);
+		pImmediateContext->DrawIndexed(mesh.submeshes[0].indexCount, mesh.submeshes[0].startIndex, 0);
 
 		DXCreate::DetachTexture(variableTextureSM);
 		pPass->Apply(0, pImmediateContext);
@@ -221,12 +125,12 @@ namespace RocketRace
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
 
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Vertex);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 
 		// Initialiser et sélectionner les « constantes » du VS
@@ -249,6 +153,6 @@ namespace RocketRace
 		else
 			pPassSM->Apply(0, pImmediateContext);
 		
-		pImmediateContext->DrawIndexed(36, 0, 0);
+		pImmediateContext->DrawIndexed(mesh.submeshes[0].indexCount, mesh.submeshes[0].startIndex, 0);
 	}
 }

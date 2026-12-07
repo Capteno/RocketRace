@@ -358,6 +358,7 @@
     <ClCompile Include="Source\GameObject\PhysicsBody.cpp">
       <Filter>Source\GameObject</Filter>
     </ClCompile>
+    <ClCompile Include="Source\MeshObject\Mesh.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Render\Texture\Texture.h">
@@ -665,6 +666,9 @@
     </ClInclude>
     <ClInclude Include="Source\GameObject\PhysicsBody.h">
       <Filter>Source\GameObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\MeshObject\Mesh.h">
+      <Filter>Source\MeshObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

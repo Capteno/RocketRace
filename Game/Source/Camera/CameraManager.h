@@ -82,6 +82,6 @@ namespace RocketRace
 		void UpdateSize(int width, int height);
 
 		void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
-		bool IsObjectInFrustum(BoundingBox* boundingBox) noexcept;
+		bool IsObjectInFrustum(const BoundingBox& boundingBox) noexcept;
 	};
 } // namespace RocketRace

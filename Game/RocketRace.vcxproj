@@ -150,6 +150,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   <ItemGroup>
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp" />
     <ClCompile Include="Source\GameObject\PhysicsBody.cpp" />
+    <ClCompile Include="Source\MeshObject\Mesh.cpp" />
     <ClCompile Include="Source\Particle\ParticleRenderer.cpp" />
     <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
     <ClCompile Include="Source\UI\TextRenderer.cpp" />
@@ -350,6 +351,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\GameObject\PhysicsBody.h" />
+    <ClInclude Include="Source\MeshObject\Mesh.h" />
     <ClInclude Include="Source\Particle\ParticleRenderer.h" />
     <ClInclude Include="Source\UI\SpriteRenderer.h" />
     <ClInclude Include="Source\UI\TextRenderer.h" />

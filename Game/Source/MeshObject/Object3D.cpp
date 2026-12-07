@@ -35,50 +35,17 @@ namespace RocketRace
 		pPassSMProj = pTechniqueSM->GetPassByIndex(2);
 	}
 
-	void Object3D::InitBoundingBox(size_t nbrVertices) {
-
-		nbVertices = nbrVertices;
-		BoundingBox boundingBox = {
-			-std::numeric_limits<float>::lowest(),	// xMin
-			std::numeric_limits<float>::lowest(), 	// xMax
-			-std::numeric_limits<float>::lowest(),	// yMin
-			std::numeric_limits<float>::lowest(),	// yMax
-			-std::numeric_limits<float>::lowest(),	// zMin
-			std::numeric_limits<float>::lowest(),	// zMax
-		};
-		
-		for (size_t i = 0; i < nbrVertices; ++i) {	// creer AABB de l'objet avec les coordonnées maximales et minimales de ses sommets
-			const DirectX::XMFLOAT3& pos = vertices[i].GetPosition();
-
-			if (boundingBox.xMin > pos.x)			boundingBox.xMin = pos.x;
-			else if (boundingBox.xMax < pos.x)		boundingBox.xMax = pos.x;
-
-			if (boundingBox.yMin > pos.y)			boundingBox.yMin = pos.y;
-			else if (boundingBox.yMax < pos.y)		boundingBox.yMax = pos.y;
-
-			if (boundingBox.zMin > pos.z)			boundingBox.zMin = pos.z;
-			else if (boundingBox.zMax < pos.z)		boundingBox.zMax = pos.z;
-		}
-
-		SetBoundingBox(std::make_unique<BoundingBox>(boundingBox));
-	}
-
 	void Object3D::UpdateBoundingBoxWorld() {
+		constexpr float big = std::numeric_limits<float>::max();
+		constexpr float low = std::numeric_limits<float>::lowest();
 
-		BoundingBox boundingBox = {
-			-std::numeric_limits<float>::lowest(),	// xMin
-			std::numeric_limits<float>::lowest(), 	// xMax
-			-std::numeric_limits<float>::lowest(),	// yMin
-			std::numeric_limits<float>::lowest(),	// yMax
-			-std::numeric_limits<float>::lowest(),	// zMin
-			std::numeric_limits<float>::lowest(),	// zMax
-		};
+		AABBWorld = {big, low, big, low, big, low};
 
-		BoundingBox* bb = AABB.get();
+		const BoundingBox bb = mesh.AABB;
 
-		float x[2] = { bb->xMin, bb->xMax };
-		float y[2] = { bb->yMin, bb->yMax };
-		float z[2] = { bb->zMin, bb->zMax };
+		float x[2] = { bb.xMin, bb.xMax };
+		float y[2] = { bb.yMin, bb.yMax };
+		float z[2] = { bb.zMin, bb.zMax };
 
 		for (auto xx : x) {
 			for (auto yy : y) {
@@ -91,17 +58,16 @@ namespace RocketRace
 
 					posMat = XMMatrixMultiply(posMat, matWorld);
 
-					boundingBox.xMin = (((boundingBox.xMin) < (posMat._11)) ? (boundingBox.xMin) : (posMat._11));
-					boundingBox.yMin = (((boundingBox.yMin) < (posMat._12)) ? (boundingBox.yMin) : (posMat._12));
-					boundingBox.zMin = (((boundingBox.zMin) < (posMat._13)) ? (boundingBox.zMin) : (posMat._13));
+					AABBWorld.xMin = std::min(AABBWorld.xMin, posMat._11);
+					AABBWorld.yMin = std::min(AABBWorld.yMin, posMat._12);
+					AABBWorld.zMin = std::min(AABBWorld.zMin, posMat._13);
 
-					boundingBox.xMax = (((boundingBox.xMax) > (posMat._11)) ? (boundingBox.xMax) : (posMat._11));
-					boundingBox.yMax = (((boundingBox.yMax) > (posMat._12)) ? (boundingBox.yMax) : (posMat._12));
-					boundingBox.zMax = (((boundingBox.zMax) > (posMat._13)) ? (boundingBox.zMax) : (posMat._13));// beurk std::min marche pas
+					AABBWorld.xMax = std::max(AABBWorld.xMax, posMat._11);
+					AABBWorld.yMax = std::max(AABBWorld.yMax, posMat._12);
+					AABBWorld.zMax = std::max(AABBWorld.zMax, posMat._13);
 
 				}
 			}
-			SetBoundingBoxWorld(std::make_unique<BoundingBox>(boundingBox));
 		}
 	}
 }

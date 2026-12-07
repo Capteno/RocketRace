@@ -1,4 +1,4 @@
-#pragma once 
+﻿#pragma once 
 
 namespace RocketRace
 {
@@ -9,6 +9,7 @@ namespace RocketRace
 		Vertex(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT3& normal, const
 			DirectX::XMFLOAT2& texCoord = DirectX::XMFLOAT2(0.0f, 0.0f)) noexcept;
 
+		void Set(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT3& normal, const DirectX::XMFLOAT2& texCoord) noexcept;
 		void SetPosition(const DirectX::XMFLOAT3& position) noexcept;
 		void SetNormal(const DirectX::XMFLOAT3& normal) noexcept;
 		void SetTexCoord(const DirectX::XMFLOAT2& texCoord) noexcept;

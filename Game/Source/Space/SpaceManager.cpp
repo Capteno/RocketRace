@@ -39,7 +39,7 @@ namespace RocketRace
 	void SpaceManager::InitSkybox() {
 
 		// Création du mesh
-		auto pSkybox = std::make_unique<Skybox>(20.0f, 20.0f, 20.0f);
+		auto pSkybox = std::make_unique<Skybox>();
 		pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(DataPath(L"Textures/skyboxChaud.dds")),
 							TextureManager::GetInstance().GetNewTextureCubeMap(DataPath(L"Textures/skyboxFroid.dds")));
 

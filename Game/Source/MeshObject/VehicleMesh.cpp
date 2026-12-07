@@ -21,25 +21,18 @@ namespace RocketRace
 
 	VehicleMesh::VehicleMesh(const ILoader& loader, DeviceD3D11* _pDevice)
 	{
-		// Initialisation des variables
 		pDevice = _pDevice;
-		// Placer l'objet sur la carte graphique
-		TransferObject(loader);
-
-		// Initialisation de l'effet
-		InitEffect();
-	}
-
-	void VehicleMesh::TransferObject(const ILoader& loader)
-	{
+		
 		posWheelFrontLeft = loader.GetPosition(2);
 		posWheelFrontRight = loader.GetPosition(5312);
 		posWheelBackLeft = loader.GetPosition(842);
 		posWheelBackRight = loader.GetPosition(6152);
-
-		MeshObject::TransferObject(loader);
+		
+		mesh = std::move(Mesh(loader));
+		UpdateBoundingBoxWorld();
+		InitEffect();
 	}
-
+	
 	void VehicleMesh::Draw()
 	{
 		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // si l'objet est dans le frustum, on le dessine 
@@ -54,12 +47,12 @@ namespace RocketRace
 		// input layout des sommets
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Vertex);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
@@ -77,11 +70,13 @@ namespace RocketRace
 		variableTextureSM->SetResource(WindowsEngine::GetInstance().GetDevice()->GetShadowMapsSRV());
 
 		// Dessiner les sous-objets non-transparents
-		for (int i = 0; i < SubmeshCount; ++i)
+		for (int i = 0; i < mesh.submeshes.size(); ++i)
 		{
-			int indexStart = SubsetIndex[i];
-			int indexDrawAmount = SubsetIndex[i + 1] - SubsetIndex[i];
-			if (indexDrawAmount)
+			const Submesh& submesh = mesh.submeshes[i];
+			const int startIndex = submesh.startIndex;
+			const int indexCount = submesh.indexCount;
+			const int matIndex = submesh.materialIndex;
+			if (indexCount)
 			{
 				XMMATRIX frontWheelsRotation = XMMatrixIdentity();
 				XMMATRIX matWheelTranslation = XMMatrixIdentity();
@@ -114,17 +109,18 @@ namespace RocketRace
 
 				LightManager::GetInstance().GetLightParams(sp.lights, matWorldTemp);
 
-				sp.vAMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Ambient);
-				sp.vDMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Diffuse);
-				sp.vSMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Specular);
-				sp.power = Material[SubsetMaterialIndex[i]].Power;
+				const Material& mat = mesh.materials[matIndex];
+				sp.vAMat = XMLoadFloat4(&mat.Ambient);
+				sp.vDMat = XMLoadFloat4(&mat.Diffuse);
+				sp.vSMat = XMLoadFloat4(&mat.Specular);
+				sp.power = mat.Power;
 
 				// Activation de la texture ou non
-				if (Material[SubsetMaterialIndex[i]].pTextureD3D != nullptr)
+				if (mat.pTextureD3D != nullptr)
 				{
 					ID3DX11EffectShaderResourceVariable* variableTexture;
 					variableTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
-					variableTexture->SetResource(Material[SubsetMaterialIndex[i]].pTextureD3D);
+					variableTexture->SetResource(mat.pTextureD3D);
 					sp.bTex = 1;
 				}
 				else
@@ -139,7 +135,7 @@ namespace RocketRace
 
 				// IMPORTANT pour ajuster les param.
 				pPass->Apply(0, pImmediateContext);
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
+				pImmediateContext->DrawIndexed(indexCount, startIndex, 0);
 			}
 		}
 
@@ -164,22 +160,23 @@ namespace RocketRace
 		// input layout des sommets
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Vertex);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadowMapShadersParams sp;
 		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
 
 		// Dessiner les sous-objets non-transparents
-		for (int i = 0; i < SubmeshCount; ++i)
+		for (int i = 0; i < mesh.submeshes.size(); ++i)
 		{
-			int indexStart = SubsetIndex[i];
-			int indexDrawAmount = SubsetIndex[i + 1] - SubsetIndex[i];
-			if (indexDrawAmount)
+			const Submesh& submesh = mesh.submeshes[i];
+			const int startIndex = submesh.startIndex;
+			const int indexCount = submesh.indexCount;
+			if (indexCount)
 			{
 				XMMATRIX frontWheelsRotation = XMMatrixIdentity();
 				XMMATRIX matWheelTranslation = XMMatrixIdentity();
@@ -222,9 +219,8 @@ namespace RocketRace
 				pCB->SetConstantBuffer(pConstantBuffer.Get());
 				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustum, on draw pas
+				pImmediateContext->DrawIndexed(indexCount, startIndex, 0);// si c'est pas dans le frustum, on draw pas
 			}
 		}
 	}
-
 }

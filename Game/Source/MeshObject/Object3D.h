@@ -3,6 +3,7 @@
 #include "Light/LightParams.h"
 #include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
+#include "MeshObject/Mesh.h"
 #include "Resources/resource.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
@@ -14,10 +15,6 @@
 
 namespace RocketRace
 {
-	struct BoundingBox {
-		float xMin, xMax, yMin, yMax, zMin, zMax;
-	};
-
 	class Texture;
 	// Classe : CObjet3D 
 	// 
@@ -30,17 +27,11 @@ namespace RocketRace
 		DirectX::XMMATRIX matRotation = DirectX::XMMatrixIdentity();
 		DirectX::XMMATRIX matTranslation = DirectX::XMMatrixIdentity();
 
-		std::unique_ptr <BoundingBox> AABB;
-		std::unique_ptr <BoundingBox> AABBWorld;
-
-		std::vector<Vertex> vertices;
-		size_t nbVertices = 0;
+		BoundingBox AABBWorld = BoundingBox();
 
 		DeviceD3D11* pDevice = nullptr;
 
-		// Pour l'objet 3D
-		ComPtr<ID3D11Buffer> pVertexBuffer;
-		ComPtr<ID3D11Buffer> pIndexBuffer;
+		Mesh mesh;
 
 		// Pour les effets et shaders
 		ComPtr<ID3D11Buffer> pConstantBuffer;
@@ -91,11 +82,7 @@ namespace RocketRace
 		virtual void Draw() = 0;
 		virtual void DrawShadowMap(LightId /*lightId*/) {}	// Seuls les maillages qui projettent une ombre la redéfinissent
 
-		BoundingBox* GetBoundingBox() noexcept { return AABBWorld.get(); }
-		void SetBoundingBox(std::unique_ptr<BoundingBox> _AABB) noexcept { AABB = std::move(_AABB); }
-		void SetBoundingBoxWorld(std::unique_ptr<BoundingBox> _AABB) noexcept { AABBWorld = std::move(_AABB); }
-
-		void InitBoundingBox(size_t nbrVertices);
+		const BoundingBox& GetBoundingBox() noexcept { return AABBWorld; }
 		void UpdateBoundingBoxWorld();
 
 		void UpdateMatWorld() {

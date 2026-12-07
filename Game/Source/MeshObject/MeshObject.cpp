@@ -20,111 +20,9 @@ namespace RocketRace
 {
 	MeshObject::MeshObject(const ILoader& loader)
 	{
-		// Placer l'objet sur la carte graphique
-		TransferObject(loader);
-
-		// Initialisation de l'effet
+		mesh = std::move(Mesh{loader});
+		UpdateBoundingBoxWorld();
 		InitEffect();
-	}
-
-	void MeshObject::TransferObject(const ILoader& loader)
-	{
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-		// 1. SOMMETS a) Créations des sommets dans un tableau temporaire
-		{
-			const size_t vertexCount = loader.GetVertexCount();
-			std::vector<Vertex> ts(vertexCount);
-			for (size_t i = 0; i < vertexCount; ++i)
-			{
-				ts[i].SetPosition(loader.GetPosition(i));
-				ts[i].SetNormal(loader.GetNormal(i));
-				ts[i].SetTexCoord(loader.GetTexCoord(i));
-			}
-
-			Vertex cs1 = ts[0];
-			Vertex cs2 = ts[1];
-			Vertex cs3 = ts[2];
-			// 1. SOMMETS b) Création du vertex buffer et copie des sommets
-			D3D11_BUFFER_DESC bd;
-			ZeroMemory(&bd, sizeof(bd));
-			bd.Usage = D3D11_USAGE_IMMUTABLE;
-			bd.ByteWidth = static_cast<UINT>(sizeof(Vertex) * vertexCount);	// D3D11 attend un UINT
-			bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-			bd.CPUAccessFlags = 0;
-			D3D11_SUBRESOURCE_DATA InitData;
-			ZeroMemory(&InitData, sizeof(InitData));
-			InitData.pSysMem = ts.data();
-			pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
-
-			vertices = std::move(ts);
-			InitBoundingBox(vertexCount);
-			
-		}
-		// 2. INDEX - Création de l’index buffer et copie des indices
-		// Les indices étant habituellement des entiers, j’ai
-		// pris directement ceux du chargeur, mais attention au
-		// format si vous avez autre chose que DXGI_FORMAT_R32_UINT
-		{
-			D3D11_BUFFER_DESC bd;
-			ZeroMemory(&bd, sizeof(bd));
-			bd.Usage = D3D11_USAGE_IMMUTABLE;
-			bd.ByteWidth = static_cast<uint32_t>(sizeof(uint32_t) *
-				loader.GetIndexCount());
-			bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
-			bd.CPUAccessFlags = 0;
-			D3D11_SUBRESOURCE_DATA InitData;
-			ZeroMemory(&InitData, sizeof(InitData));
-			InitData.pSysMem = loader.GetIndexData();
-			pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
-		}
-		// 3. Les sous-objets
-		SubmeshCount = loader.GetSubsetCount();
-		// Début de chaque sous-objet et un pour la fin
-		SubsetIndex.reserve(SubmeshCount);
-		loader.CopySubsetIndex(SubsetIndex);
-		// 4. MATERIAUX
-		// 4a) Créer un matériau de défaut en index 0
-		// Vous pourriez changer les valeurs, j’ai conservé
-		// celles du constructeur
-		Material.reserve(loader.GetMaterialCount() + 1);
-		Material.emplace_back(CMaterial());
-		// 4b) Copie des matériaux dans la version locale
-		for (int32_t i = 0; i < loader.GetMaterialCount(); ++i)
-		{
-			CMaterial mat;
-			loader.GetMaterial(i, mat.TextureFileName,
-				mat.MaterialName,
-				mat.Ambient,
-				mat.Diffuse,
-				mat.Specular,
-				mat.Power);
-			Material.push_back(mat);
-		}
-
-		// 4c) Trouver l’index du materiau pour chaque sous-ensemble
-		SubsetMaterialIndex.reserve(loader.GetSubsetCount());
-		for (int32_t i = 0; i < loader.GetSubsetCount(); ++i)
-		{
-			int32_t index;
-			for (index = 0; index < Material.size(); ++index)
-			{
-				if (Material[index].MaterialName == loader.GetMaterialName(i))
-					break;
-			}
-			if (index >= Material.size()) index = 0; // valeur de défaut
-			SubsetMaterialIndex.push_back(index);
-		}
-		// 4d) Chargement des textures
-		
-		for (uint32_t i = 0; i < Material.size(); ++i)
-		{
-			if (Material[i].TextureFileName.length() > 0)
-			{
-				const std::wstring ws(Material[i].TextureFileName.begin(),
-					Material[i].TextureFileName.end());
-				Material[i].pTextureD3D = TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
-			}
-		}
 	}
 
 	void MeshObject::Draw()
@@ -141,12 +39,12 @@ namespace RocketRace
 		// input layout des sommets
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Vertex);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 		// Initialiser et sélectionner les « constantes » de l’effet
 		ShadersParams sp;
 		XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
@@ -168,24 +66,26 @@ namespace RocketRace
 		variableTextureSM->SetResource(WindowsEngine::GetInstance().GetDevice()->GetShadowMapsSRV());
 		
 		// Dessiner les sous-objets non-transparents
-		for (int i = 0; i < SubmeshCount; ++i)
+		for (const Submesh& submesh : mesh.submeshes)
 		{
-			int indexStart = SubsetIndex[i];
-			int indexDrawAmount = SubsetIndex[i + 1] - SubsetIndex[i];
-			if (indexDrawAmount)
+			const int startIndex = submesh.startIndex;
+			const int indexCount = submesh.indexCount;
+			const int matIndex = submesh.materialIndex;
+			if (indexCount)
 			{
-				sp.vAMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Ambient);
-				sp.vDMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Diffuse);
-				sp.vSMat = XMLoadFloat4(&Material[SubsetMaterialIndex[i]].Specular);
-				sp.power = Material[SubsetMaterialIndex[i]].Power;
+				const Material& mat = mesh.materials[matIndex];
+				sp.vAMat = XMLoadFloat4(&mat.Ambient);
+				sp.vDMat = XMLoadFloat4(&mat.Diffuse);
+				sp.vSMat = XMLoadFloat4(&mat.Specular);
+				sp.power = mat.Power;
 
 				// Activation de la texture ou non
-				if (Material[SubsetMaterialIndex[i]].pTextureD3D != nullptr)
+				if (mat.pTextureD3D != nullptr)
 				{
 					ID3DX11EffectShaderResourceVariable* variableTexture;
 					variableTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
 
-					variableTexture->SetResource(Material[SubsetMaterialIndex[i]].pTextureD3D);
+					variableTexture->SetResource(mat.pTextureD3D);
 					sp.bTex = 1;
 				}
 				else
@@ -201,7 +101,7 @@ namespace RocketRace
 				// IMPORTANT pour ajuster les param.
 				pPass->Apply(0, pImmediateContext);
 
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);
+				pImmediateContext->DrawIndexed(indexCount, startIndex, 0);
 			}
 		}
 
@@ -227,12 +127,12 @@ namespace RocketRace
 		// input layout des sommets
 		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
+		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
 
 		// Vertex buffer
 		UINT stride = sizeof(Vertex);
 		UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		const XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
@@ -250,12 +150,12 @@ namespace RocketRace
 		variableTexture->SetResource(LightManager::GetInstance().GetMask(lightId));
 
 		// Dessiner les sous-objets non-transparents
-		for (int i = 0; i < SubmeshCount; ++i)
+		for (const Submesh& submesh : mesh.submeshes)
 		{
-			int indexStart = SubsetIndex[i];
-			int indexDrawAmount = SubsetIndex[i + 1] - SubsetIndex[i];
+			const int startIndex = submesh.startIndex;
+			const int indexCount = submesh.indexCount;
 
-			if (indexDrawAmount)
+			if (indexCount)
 			{
 				// IMPORTANT pour ajuster les param.
 				if (isSpot)
@@ -265,7 +165,7 @@ namespace RocketRace
 				else
 					pPassSM->Apply(0, pImmediateContext);
 				
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); // si c'est pas dans le frustum, on draw pas
+				pImmediateContext->DrawIndexed(indexCount, startIndex, 0); // si c'est pas dans le frustum, on draw pas
 			}
 		}
 	}

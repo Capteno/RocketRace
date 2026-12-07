@@ -26,6 +26,13 @@ namespace RocketRace
 		m_TexCoord = texCoord;
 	}
 
+	void Vertex::Set(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT3& normal, const DirectX::XMFLOAT2& texCoord) noexcept
+	{
+		m_Position = position;
+		m_Normal = normal;
+		m_TexCoord = texCoord;
+	}
+
 	void Vertex::SetPosition(const XMFLOAT3& position) noexcept
 	{
 		m_Position = position;

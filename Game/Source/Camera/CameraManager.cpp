@@ -351,23 +351,20 @@ namespace RocketRace
 			viewProjMatrix._44 - viewProjMatrix._43));
 	}
 
-	bool CameraManager::IsObjectInFrustum(BoundingBox* boundingBox) noexcept {
-		if (boundingBox == nullptr) {
-			return true;
-		}
+	bool CameraManager::IsObjectInFrustum(const BoundingBox& boundingBox) noexcept {		
 		for (int i = 0; i < 6; i++) {
 			// Check each plane of the frustum
 			const XMFLOAT4& plane = planes[i];
 
 			// Find the positive and negative vertex
 			XMFLOAT3 positive, negative;
-			positive.x = (plane.x >= 0) ? boundingBox->xMax : boundingBox->xMin;
-			positive.y = (plane.y >= 0) ? boundingBox->yMax : boundingBox->yMin;
-			positive.z = (plane.z >= 0) ? boundingBox->zMax : boundingBox->zMin;
+			positive.x = (plane.x >= 0) ? boundingBox.xMax : boundingBox.xMin;
+			positive.y = (plane.y >= 0) ? boundingBox.yMax : boundingBox.yMin;
+			positive.z = (plane.z >= 0) ? boundingBox.zMax : boundingBox.zMin;
 
-			negative.x = (plane.x >= 0) ? boundingBox->xMin : boundingBox->xMax;
-			negative.y = (plane.y >= 0) ? boundingBox->yMin : boundingBox->yMax;
-			negative.z = (plane.z >= 0) ? boundingBox->zMin : boundingBox->zMax;
+			negative.x = (plane.x >= 0) ? boundingBox.xMin : boundingBox.xMax;
+			negative.y = (plane.y >= 0) ? boundingBox.yMin : boundingBox.yMax;
+			negative.z = (plane.z >= 0) ? boundingBox.zMin : boundingBox.zMax;
 
 			// If the positive vertex is outside the plane, the box is outside the frustum
 			float distPositive = plane.x * positive.x + plane.y * positive.y + plane.z * positive.z + plane.w;

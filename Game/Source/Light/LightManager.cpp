@@ -52,12 +52,9 @@ namespace RocketRace
 		projTunnelR.Update();
 	}
 
-	bool LightManager::IsObjectInFrustum(BoundingBox* boundingBox, LightId lightId) {
+	bool LightManager::IsObjectInFrustum(const BoundingBox& boundingBox, LightId lightId) {
 		std::vector<XMFLOAT4> Planes = lights[ToIndex(lightId)]->GetPlanes();
 
-		if (boundingBox == nullptr) {
-			return true;
-		}
 		for (int i = 0; i < 6; i++)
 		{
 			// Check each plane of the frustum
@@ -65,13 +62,13 @@ namespace RocketRace
 
 			// Find the positive and negative vertex
 			XMFLOAT3 positive, negative;
-			positive.x = (plane.x >= 0) ? boundingBox->xMax : boundingBox->xMin;
-			positive.y = (plane.y >= 0) ? boundingBox->yMax : boundingBox->yMin;
-			positive.z = (plane.z >= 0) ? boundingBox->zMax : boundingBox->zMin;
+			positive.x = (plane.x >= 0) ?  boundingBox.xMax :  boundingBox.xMin;
+			positive.y = (plane.y >= 0) ?  boundingBox.yMax :  boundingBox.yMin;
+			positive.z = (plane.z >= 0) ?  boundingBox.zMax :  boundingBox.zMin;
 
-			negative.x = (plane.x >= 0) ? boundingBox->xMin : boundingBox->xMax;
-			negative.y = (plane.y >= 0) ? boundingBox->yMin : boundingBox->yMax;
-			negative.z = (plane.z >= 0) ? boundingBox->zMin : boundingBox->zMax;
+			negative.x = (plane.x >= 0) ?  boundingBox.xMin :  boundingBox.xMax;
+			negative.y = (plane.y >= 0) ?  boundingBox.yMin :  boundingBox.yMax;
+			negative.z = (plane.z >= 0) ?  boundingBox.zMin :  boundingBox.zMax;
 
 			// If the positive vertex is outside the plane, the box is outside the frustum
 			float distPositive = plane.x * positive.x + plane.y * positive.y + plane.z * positive.z + plane.w;
