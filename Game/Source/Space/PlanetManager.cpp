@@ -3,7 +3,7 @@
 
 #include "Audio/AudioManager.h"
 #include "GameObject/StaticMeshObject.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
@@ -37,15 +37,15 @@ namespace RocketRace
 
 	void PlanetManager::InitSphere() {
 		// Création de l'objet physx
-		PxRigidStatic* pPlanetPX = PhysXManager::GetInstance().CreateSphereRigidStatic(INIT_TRANSFORM_PLANET, RADIUS_PLANET, STypeObject::ePlanet);
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateSphereRigidStatic(INIT_TRANSFORM_PLANET, RADIUS_PLANET, ObjectType::Planet);
 
-		if (pPlanetPX != nullptr) {
-			PhysXManager::GetInstance().GetScene()->addActor(*pPlanetPX);
+		if (physicsBody.Actor()) {
+			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
 			// ========= A METTRE DANS UNE METHODE ========= //
-			const PxU32 shapeCount = pPlanetPX->getNbShapes();
+			const PxU32 shapeCount = physicsBody.Actor()->getNbShapes();
 			std::vector<PxShape*> shapes(shapeCount);
-			pPlanetPX->getShapes(shapes.data(), shapeCount);
+			physicsBody.Actor()->getShapes(shapes.data(), shapeCount);
 			for (auto& shape : shapes) {
 				shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 				shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);
@@ -60,7 +60,7 @@ namespace RocketRace
 			pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
 			// Création du StaticMeshObject
-			pSphere = std::make_unique<StaticMeshObject>(std::move(pPlanetDX), pPlanetPX);
+			pSphere = std::make_unique<StaticMeshObject>(std::move(pPlanetDX), std::move(physicsBody));
 		}
 	}
 
@@ -84,24 +84,24 @@ namespace RocketRace
 		loaderMountain221.Load(LoadParams{ "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
 		loaderMountain222.Load(LoadParams{ "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain111, "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain112, "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain111, "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain112, "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain121, "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain122, "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain121, "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain122, "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain211, "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain212, "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain211, "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain212, "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain221, "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain222, "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), STypeObject::eHardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain221, "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain222, "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 	}
 
 	void PlanetManager::InitTriggerEquator() {
 		OBJLoader loaderTriggerEquator;
 		loaderTriggerEquator.Load(LoadParams{ "PlanTriggerEquateur.obj", DataPath("Models/Global/") });
 
-		pEquator = CreationWithBlender::CreateGlobalCollidersCooked(loaderTriggerEquator, "PlanTriggerEquateur.obj", DataPath("Models/Global/"), STypeObject::eDeadZone, true);
+		pEquator = CreationWithBlender::CreateGlobalCollidersCooked(loaderTriggerEquator, "PlanTriggerEquateur.obj", DataPath("Models/Global/"), ObjectType::DeadZone, true);
 	}
 	// ==================================================================================================================================================== //
 	// ====================================================================== RUNNING ===================================================================== //
@@ -151,8 +151,8 @@ namespace RocketRace
 
 	void PlanetManager::Draw() {
 
-		for (auto& moutain : pMountains) {
-			moutain->GetMesh()->Draw();
+		for (auto& mountain : pMountains) {
+			mountain->GetMesh()->Draw();
 		}
 
 		pSphere->GetMesh()->Draw();
@@ -161,8 +161,8 @@ namespace RocketRace
 
 	void PlanetManager::DrawShadowMap(LightId lightId) {
 
-		for (auto& moutain : pMountains) {
-			moutain->GetMesh()->DrawShadowMap(lightId);
+		for (auto& mountain : pMountains) {
+			mountain->GetMesh()->DrawShadowMap(lightId);
 		}
 
 		pSphere->GetMesh()->DrawShadowMap(lightId);

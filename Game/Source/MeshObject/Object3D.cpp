@@ -20,37 +20,19 @@ namespace RocketRace
 
 	void Object3D::InitEffect()
 	{
-		// Compilation et chargement du vertex shader
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-		// Création d’un tampon pour les constantes du VS
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
+		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
 
-		pEffect = ShaderManager::GetInstance().GetShader("MiniPhongSMPCF").GetEffect();
+		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("MiniPhongSMPCF").GetEffect();
+		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("MiniPhongSMPCF").GetInputLayout();
 		pTechnique = pEffect->GetTechniqueByIndex(0);
 		pPass = pTechnique->GetPassByIndex(0);
 
-		pEffectSM = ShaderManager::GetInstance().GetShader("ShadowMap").GetEffect();
+		pEffectSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetEffect();
+		pVertexLayoutSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetInputLayout();
 		pTechniqueSM = pEffectSM->GetTechniqueByIndex(0);
 		pPassSM = pTechniqueSM->GetPassByIndex(0);
 		pPassSMSpot = pTechniqueSM->GetPassByIndex(1);
 		pPassSMProj = pTechniqueSM->GetPassByIndex(2);
-
-		// Créer l’organisation des sommets pour le VS de notre effet
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		pPass->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
-		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Vertex::layout, Vertex::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
-
-		CreateSamplerState();
 	}
 
 	void Object3D::InitBoundingBox(size_t nbrVertices) {
@@ -121,27 +103,5 @@ namespace RocketRace
 			}
 			SetBoundingBoxWorld(std::make_unique<BoundingBox>(boundingBox));
 		}
-	}
-
-	void Object3D::CreateSamplerState()
-	{
-		ID3D11Device* pD3DDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
-
-		D3D11_SAMPLER_DESC samplerDesc;
-		samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;
-		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.MipLODBias = 0.0f;
-		samplerDesc.MaxAnisotropy = 4;
-		samplerDesc.ComparisonFunc = D3D11_COMPARISON_ALWAYS;
-		samplerDesc.BorderColor[0] = 0;
-		samplerDesc.BorderColor[1] = 0;
-		samplerDesc.BorderColor[2] = 0;
-		samplerDesc.BorderColor[3] = 0;
-		samplerDesc.MinLOD = 0;
-		samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
-		// Création de l’état de sampling
-		pSampleState = DXCreate::SamplerState(pD3DDevice, samplerDesc, 0);
 	}
 }

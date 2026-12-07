@@ -2,6 +2,7 @@
 #include "UI/SpriteRenderer.h"
 
 #include "Camera/CameraManager.h"
+#include "Core/WindowsEngine.h"
 #include "Effects/ShaderManager.h"
 #include "Render/Texture/TextureManager.h"
 #include "Resources/resource.h"
@@ -16,25 +17,27 @@ using namespace DirectX;
 namespace RocketRace
 {
 	// Definir l’organisation de notre sommet
-	D3D11_INPUT_ELEMENT_DESC CSpriteVertex::layout[] =
+	D3D11_INPUT_ELEMENT_DESC SpriteVertex::layout[] =
 	{
 	{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,
 	D3D11_INPUT_PER_VERTEX_DATA, 0},
 	{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12,
 	D3D11_INPUT_PER_VERTEX_DATA, 0}
 	};
-	UINT CSpriteVertex::numElements = ARRAYSIZE(layout);
-	CSpriteVertex SpriteRenderer::verts[6] = {
-		CSpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
-		CSpriteVertex(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
-		CSpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
-		CSpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
-		CSpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
-		CSpriteVertex(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
+	UINT SpriteVertex::numElements = ARRAYSIZE(layout);
+	SpriteVertex SpriteRenderer::verts[6] = {
+		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
+		SpriteVertex(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
+		SpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
+		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
+		SpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
+		SpriteVertex(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
 	};
 
 	SpriteRenderer::SpriteRenderer(std::string s)
 	{
+		pDevice = WindowsEngine::GetInstance().GetDevice();
+
 		shaderName = s;
 		// Création du vertex buffer et copie des sommets
 		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
@@ -53,38 +56,13 @@ namespace RocketRace
 	}
 	void SpriteRenderer::InitEffect()
 	{
-		// Compilation et chargement du vertex shader
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-		// Création d’un tampon pour les constantes de l’effet
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
+		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
 
 		// Pour l’effet
-		pEffect = ShaderManager::GetInstance().GetShader(shaderName).GetEffect();
+		pEffect = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetEffect();
+		pVertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetInputLayout();
 		pTechnique = pEffect->GetTechniqueByIndex(0);
 		pPass = pTechnique->GetPassByIndex(0);
-
-		// Créer l’organisation des sommets pour le VS de notre effet
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		pPass->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2; effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex,
-			&effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		const unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = DXCreate::InputLayout(pD3DDevice,
-			CSpriteVertex::layout,
-			CSpriteVertex::numElements,
-			vsCodePtr,
-			vsCodeLen,
-			DXE_CREATIONLAYOUT);
-
-		// Initialisation des paramètres de sampling de la texture
-		CreateSamplerState();
 	}
 
 	void SpriteRenderer::Draw()
@@ -96,16 +74,16 @@ namespace RocketRace
 		pImmediateContext->IASetPrimitiveTopology(
 			D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// Source des sommets
-		UINT stride = sizeof(CSpriteVertex);
+		UINT stride = sizeof(SpriteVertex);
 		constexpr UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride,
 			&offset);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 		ID3DX11EffectConstantBuffer* pCB =
 			pEffect->GetConstantBufferByName("param");
 		ID3DX11EffectShaderResourceVariable* variableTexture;
@@ -149,7 +127,7 @@ namespace RocketRace
 		float factorX, factorY;
 		
 		std::wstring ws(TextureName.begin(), TextureName.end());
-		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();;
+		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();
 		pSprite->pTextureD3D =
 			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
 		// Obtenir les dimensions de la texture si _dx et _dy sont à 0;

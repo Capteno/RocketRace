@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Space/Biome.h"
 
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
@@ -41,7 +41,7 @@ namespace RocketRace
 	// ======================================================================= BOOSTS ===================================================================== //
 	// ==================================================================================================================================================== //
 
-	void Biome::InitBoosts(std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA) {
+	void Biome::InitBoosts(std::string filePath, ObjectType objectType, bool isInBiomeA) {
 		std::ifstream file(filePath);
 		if (!file.is_open()) { return; }
 
@@ -54,7 +54,7 @@ namespace RocketRace
 				CreateVisTrigger(PxQuat(rotX, rotY, rotZ, 1.0f),
 					*OBJLoaderManager::GetInstance().GetOBJLoaderBoost(),
 					isInBiomeA,
-					typeObject);
+					objectType);
 			}
 		}
 		file.close();
@@ -62,9 +62,11 @@ namespace RocketRace
 
 	void Biome::EraseAllBoosts() {
 		std::erase_if(visTriggers, [](const auto& visTrigger) {
-			PxShape* pShape;
+			PxShape* pShape = nullptr;
 			visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-			return pShape && (pShape->getSimulationFilterData().word0 == STypeObject::eTriggerBoost || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerSuperBoost || pShape->getSimulationFilterData().word0 == STypeObject::eTriggerSuperSuperBoost);
+			if (!pShape) return false;
+			const PxU32 word0 = pShape->getSimulationFilterData().word0;
+			return word0 == ToIndex(ObjectType::Boost) || word0 == ToIndex(ObjectType::SuperBoost) || word0 == ToIndex(ObjectType::SuperSuperBoost);
 		});
 	}
 
@@ -102,7 +104,7 @@ namespace RocketRace
 					PxQuat(allQuatXY[index].x, allQuatXY[index].y, allQuatXY[index].z, allQuatXY[index].w), 
 					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
 					isInBiomeA,
-					STypeObject::eTriggerMysterieBox);
+					ObjectType::MysterieBox);
 			}
 		}
 	}
@@ -138,16 +140,16 @@ namespace RocketRace
 					PxQuat(freeQuatXY[index].x, freeQuatXY[index].y, freeQuatXY[index].z, freeQuatXY[index].w), 
 					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
 					isInBiomeA,
-					STypeObject::eTriggerMysterieBox);
+					ObjectType::MysterieBox);
 			}
 		}
 	}
 
 	void Biome::EraseAllMysteries() {
 		std::erase_if(visTriggers, [](const auto& visTrigger) {
-			PxShape* pShape;
+			PxShape* pShape = nullptr;
 			visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
-			return pShape && pShape->getSimulationFilterData().word0 == STypeObject::eTriggerMysterieBox;
+			return pShape && pShape->getSimulationFilterData().word0 == ToIndex(ObjectType::MysterieBox);
 		});
 	}
 
@@ -210,13 +212,13 @@ namespace RocketRace
 
 	void Biome::AddStaticActorsToPhysXScene() {
 		std::for_each(invTriggers.begin(), invTriggers.end(), [](auto& invTrigger) {
-			if (PhysXManager::GetInstance().isActorInAreaVehicle(invTrigger->GetRigidStatic())) {
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(invTrigger->GetRigidStatic())) {
 				PhysXManager::GetInstance().GetScene()->addActor(*invTrigger->GetRigidStatic());
 			}
 			});
 
 		std::for_each(visTriggers.begin(), visTriggers.end(), [](auto& visTrigger) {
-			if (PhysXManager::GetInstance().isActorInAreaVehicle(visTrigger->GetRigidStatic())) {
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(visTrigger->GetRigidStatic())) {
 				PhysXManager::GetInstance().GetScene()->addActor(*visTrigger->GetRigidStatic());
 			}
 		});
@@ -226,17 +228,17 @@ namespace RocketRace
 		std::for_each(colliders.begin(), colliders.end(), [currentLevel](auto& collider) {
 			StaticMeshObject* gameObject = collider.first.get();
 			std::pair<int,int> turnInfos = collider.second;
-			if (PhysXManager::GetInstance().isActorInAreaVehicle(gameObject->GetRigidStatic()) &&
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(gameObject->GetRigidStatic()) &&
 				turnInfos.first  <= currentLevel &&
 				turnInfos.second >= currentLevel ){
 				PhysXManager::GetInstance().GetScene()->addActor(*gameObject->GetRigidStatic());
 			}
 		});
 
-		const auto& pMoutains = PlanetManager::GetInstance().GetMountains();
-		std::for_each(pMoutains.begin(), pMoutains.end(), [](auto& moutain) {
-			if (PhysXManager::GetInstance().isActorInAreaVehicle(moutain->GetRigidStatic())) {
-				PhysXManager::GetInstance().GetScene()->addActor(*moutain->GetRigidStatic());
+		const auto& pMountains = PlanetManager::GetInstance().GetMountains();
+		std::for_each(pMountains.begin(), pMountains.end(), [](auto& mountain) {
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(mountain->GetRigidStatic())) {
+				PhysXManager::GetInstance().GetScene()->addActor(*mountain->GetRigidStatic());
 			}
 		});
 	}
@@ -341,26 +343,26 @@ namespace RocketRace
 	// ======================================================================= UTILS ====================================================================== //
 	// ==================================================================================================================================================== //
 
-	void Biome::CreateVisTrigger(PxQuat quat, OBJLoader& loader, bool isInBiomeA, STypeObject::Enum typeObject) {
+	void Biome::CreateVisTrigger(PxQuat quat, OBJLoader& loader, bool isInBiomeA, ObjectType objectType) {
 
 		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 		float diffPos = 0.0f;
-		if (typeObject==STypeObject::eTriggerSuperSuperBoost) {
+		if (objectType==ObjectType::SuperSuperBoost) {
 			diffPos = 15.0f;
 		}
 		const PxVec3 positionOBJ = (centerToPosOBJ ) * (RADIUS_PLANET + 3.2f + diffPos);
 		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
-		PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, typeObject);
+		PhysicsBody physicsBody= PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, objectType);
 
-		if (pPhysX != nullptr) {
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
+		if (physicsBody.Actor()) {
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
 			std::unique_ptr<MeshObject> pDirectX = std::make_unique<MeshObject>(loader);
 			pDirectX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
-			auto pVisTrigger = std::make_unique<StaticMeshObject>(std::move(pDirectX), pPhysX);
-			pPhysX->userData = pVisTrigger.get();
+			auto pVisTrigger = std::make_unique<StaticMeshObject>(std::move(pDirectX), std::move(physicsBody));
+			pVisTrigger.get()->GetRigidStatic()->userData = pVisTrigger.get();
 
 			visTriggers.push_back(std::move(pVisTrigger));
 		}

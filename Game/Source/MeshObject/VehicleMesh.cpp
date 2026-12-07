@@ -42,7 +42,7 @@ namespace RocketRace
 
 	void VehicleMesh::Draw()
 	{
-		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // si l'objet est dans le frustum, on le dessine 
 		{
 			return;
 		}
@@ -52,7 +52,7 @@ namespace RocketRace
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
@@ -70,7 +70,7 @@ namespace RocketRace
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSM;
 		variableTextureSM = pEffect->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -143,14 +143,14 @@ namespace RocketRace
 			}
 		}
 
-		DetachTexture(variableTextureSM);
+		DXCreate::DetachTexture(variableTextureSM);
 		pPass->Apply(0, pImmediateContext);
 	}
 
 	void VehicleMesh::DrawShadowMap(LightId lightId)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), lightId) ||
-			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
+		if (!LightManager::GetInstance().IsObjectInFrustum(GetBoundingBox(), lightId) ||
+			!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) {
 			return;
 		}
 
@@ -162,7 +162,7 @@ namespace RocketRace
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
@@ -222,7 +222,7 @@ namespace RocketRace
 				pCB->SetConstantBuffer(pConstantBuffer.Get());
 				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustrum, on draw pas
+				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0);// si c'est pas dans le frustum, on draw pas
 			}
 		}
 	}

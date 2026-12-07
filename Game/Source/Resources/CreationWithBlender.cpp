@@ -3,7 +3,7 @@
 
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/OBJLoader.h"
@@ -20,36 +20,36 @@ using namespace physx;
 
 namespace RocketRace
 {
-	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateGlobalCollidersCooked(OBJLoader& loader, std::string fileName, std::string filePath, STypeObject::Enum typeObject, bool isSceneQueryNeeded) {
-		PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, 0.3f, isSceneQueryNeeded, typeObject);
+	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateGlobalCollidersCooked(OBJLoader& loader, std::string fileName, std::string filePath, ObjectType objectType, bool isSceneQueryNeeded) {
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, 0.3f, isSceneQueryNeeded, objectType);
 
-		if (pPhysXOBJ != nullptr) {
+		if (physicsBody.Actor()) {
 
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ);
+			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
 			std::unique_ptr<MeshObject> pDirectXOBJ = std::make_unique<MeshObject>(loader);
 			pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
-			return std::make_unique<StaticMeshObject>(std::move(pDirectXOBJ), pPhysXOBJ);
+			return std::make_unique<StaticMeshObject>(std::move(pDirectXOBJ), std::move(physicsBody));
 		}
 		return nullptr;
 	}
 
-	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersCooked(OBJLoader& loader, std::string fileName, std::string filePath, float diffScale, STypeObject::Enum typeObject, bool isSceneQueryNeeded, bool isInBiomeA) {
-		PxRigidStatic* pPhysXOBJ = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, diffScale, isSceneQueryNeeded, typeObject);
+	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersCooked(OBJLoader& loader, std::string fileName, std::string filePath, float diffScale, ObjectType objectType, bool isSceneQueryNeeded, bool isInBiomeA) {
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, diffScale, isSceneQueryNeeded, objectType);
 
-		if (pPhysXOBJ != nullptr) {
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysXOBJ); }
+		if (physicsBody.Actor()) {
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
 			std::unique_ptr<MeshObject> pDirectXOBJ = std::make_unique<MeshObject>(loader);
 			pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale));
 
-			return std::make_unique<StaticMeshObject>(std::move(pDirectXOBJ), pPhysXOBJ);
+			return std::make_unique<StaticMeshObject>(std::move(pDirectXOBJ), std::move(physicsBody));
 		}
 		return nullptr;
 	}
 
-	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(OBJLoader& loader, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA, bool needRotationRandom) {
+	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(OBJLoader& loader, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool needRotationRandom) {
 		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 		const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
@@ -61,10 +61,10 @@ namespace RocketRace
 			const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
 			transform.q = randomRotation * transform.q;
 		}
-		return CreateBiomeCollidersRectWithTransform(loader, transform, size, restitution, typeObject, isInBiomeA);
+		return CreateBiomeCollidersRectWithTransform(loader, transform, size, restitution, objectType, isInBiomeA);
 	}
 
-	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersRectWithTransform(OBJLoader& loader, PxTransform transform, PxVec3 size, float restitution, STypeObject::Enum typeObject, bool isInBiomeA) {
+	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersRectWithTransform(OBJLoader& loader, PxTransform transform, PxVec3 size, float restitution, ObjectType objectType, bool isInBiomeA) {
 		PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 		if (pPhysX) {
 			PxShape* pShapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
@@ -72,7 +72,7 @@ namespace RocketRace
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, restitution);
 				pShapePhysX->setMaterials(&wallMaterial, 1);
 				PxFilterData filterData;
-				filterData.word0 = typeObject;
+				filterData.word0 = ToIndex(objectType);
 				pShapePhysX->setSimulationFilterData(filterData);
 				pPhysX->attachShape(*pShapePhysX);
 				pShapePhysX->release();
@@ -83,8 +83,8 @@ namespace RocketRace
 			std::unique_ptr<MeshObject> pMesh = std::make_unique<MeshObject>(loader);
 			//pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 			pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-
-			return std::make_unique<StaticMeshObject>(std::move(pMesh), pPhysX);
+			PhysicsBody physicsBody{pPhysX};
+			return std::make_unique<StaticMeshObject>(std::move(pMesh), std::move(physicsBody));
 		}
 		return nullptr;
 	}
@@ -99,28 +99,28 @@ namespace RocketRace
 		return std::make_unique<DirectXMeshObject>(std::move(pMesh));
 	}
 
-	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersCookedWithQuat(OBJLoader& loader, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, STypeObject::Enum typeObject, bool isInBiomeA) {
+	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersCookedWithQuat(OBJLoader& loader, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, ObjectType objectType, bool isInBiomeA) {
 		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 		const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 		PxTransform transform(positionOBJ, rotation);
 
-		return CreateBiomeCollidersCookedWithTransform(loader, fileName, filePath, transform, typeObject, isInBiomeA);
+		return CreateBiomeCollidersCookedWithTransform(loader, fileName, filePath, transform, objectType, isInBiomeA);
 	}
 
-	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(OBJLoader& loader, std::string fileName, std::string filePath, PxTransform transform, STypeObject::Enum typeObject, bool isInBiomeA) {
-		PxRigidStatic* pPhysX = PhysXManager::GetInstance().CreateStaticWithCooking(transform, fileName, filePath, 0.3f, true, typeObject);
+	std::unique_ptr<StaticMeshObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(OBJLoader& loader, std::string fileName, std::string filePath, PxTransform transform, ObjectType objectType, bool isInBiomeA) {
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(transform, fileName, filePath, 0.3f, true, objectType);
 		//PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-		if (pPhysX) {
+		if (physicsBody.Actor()) {
 
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
 			std::unique_ptr<MeshObject> pMesh = std::make_unique<MeshObject>(loader);
 			//pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 			pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
-			return std::make_unique<StaticMeshObject>(std::move(pMesh), pPhysX);
+			return std::make_unique<StaticMeshObject>(std::move(pMesh), std::move(physicsBody));
 		}
 		return nullptr;
 	}

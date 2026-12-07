@@ -31,38 +31,11 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, std::function<void()>& _f) {
+	void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, const std::function<void()>& _f) {
 
-		auto pText = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y,
-			fonts[fontId].get(), _brushColor, _backgroundColor); 
-		switch (alignmentLine)
-		{
-			case TOP:
-				pText->AlignTop();
-				break;
-			case BOT:
-				pText->AlignBot();
-				break;
-			case CENTERLINE:
-				pText->AlignCenterLine();
-				break;
-			default:
-				break;
-		}
-		switch (alignmentCol)
-		{
-		case LEFT:
-			pText->AlignLeft();
-			break;
-		case RIGHT:
-			pText->AlignRight();
-			break;
-		case CENTERCOL:
-			pText->AlignCenterCol();
-			break;
-		default:
-			break;
-		}
+		auto pText = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y, fonts[fontId].get(), _brushColor, _backgroundColor); 
+		pText->Align(alignmentLine, alignmentCol);
+		
 		const size_t key = mesh->AddSpriteText(pText->GetTextureView(), position.x, position.y);
 		const XMFLOAT2 textPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 textSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
@@ -70,53 +43,14 @@ namespace RocketRace
 		uiObjects.try_emplace(id, std::make_unique<UIText>(std::move(pText), textPos, textSize, _brushColor, _backgroundColor, key, _f));
 	}
 
-	void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol) {
-
-		auto pText = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y,
-			fonts[fontId].get(), _brushColor, _backgroundColor);
-		switch (alignmentLine)
-		{
-		case TOP:
-			pText->AlignTop();
-			break;
-		case BOT:
-			pText->AlignBot();
-			break;
-		case CENTERLINE:
-			pText->AlignCenterLine();
-			break;
-		default:
-			break;
-		}
-		switch (alignmentCol)
-		{
-		case LEFT:
-			pText->AlignLeft();
-			break;
-		case RIGHT:
-			pText->AlignRight();
-			break;
-		case CENTERCOL:
-			pText->AlignCenterCol();
-			break;
-		default:
-			break;
-		}
-		const size_t key = mesh->AddSpriteText(pText->GetTextureView(), position.x, position.y);
-		const XMFLOAT2 textPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
-		const XMFLOAT2 textSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
-
-		uiObjects.try_emplace(id, std::make_unique<UIText>(std::move(pText), textPos, textSize, _brushColor, _backgroundColor, key));
-	}
-
-	void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f) {
+	void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& _f) {
 		const size_t key = mesh->AddSprite(texture, position.x, position.y, size.x, size.y);
 		const XMFLOAT2 imagePos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 imageSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
 		uiObjects.try_emplace(id, std::make_unique<UIImage>(imagePos, imageSize, key, _f));
 	}
-	void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, std::function<void()>& _f) {
+	void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& _f) {
 		const size_t key = bar->AddSprite(texture, position.x, position.y, size.x, size.y);
 		const XMFLOAT2 bartPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 barSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
@@ -134,28 +68,26 @@ namespace RocketRace
 		SetMesh(std::move(pSpriteRenderer));
 
 		// Récupération de la police
-		Gdiplus::FontFamily* pFontFamily;
 		int found;
-		Gdiplus::PrivateFontCollection privateFontCollection;
-		privateFontCollection.AddFontFile(DataPath(L"Fonts/BAUHS93.ttf").c_str());
-		pFontFamily = static_cast<Gdiplus::FontFamily*>(malloc(sizeof(Gdiplus::FontFamily)));
-		privateFontCollection.GetFamilies(1, pFontFamily, &found);
-		if (found > 0) {
+		pFontCollection = std::make_unique<Gdiplus::PrivateFontCollection>();	// Après TextRenderer::Init() : GDI+ doit être démarré
+		pFontCollection->AddFontFile(DataPath(L"Fonts/BAUHS93.ttf").c_str());
+		Gdiplus::FontFamily fontFamily;
+		pFontCollection->GetFamilies(1, &fontFamily, &found);
 
-			auto pFont1 = std::make_unique<Gdiplus::Font>(pFontFamily, 26.0f,
+		if (found > 0) {
+			auto pFont1 = std::make_unique<Gdiplus::Font>(&fontFamily, 26.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 			AddFont("regular", std::move(pFont1));
-			auto pFont2 = std::make_unique<Gdiplus::Font>(pFontFamily, 40.0f,
+			auto pFont2 = std::make_unique<Gdiplus::Font>(&fontFamily, 40.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 			AddFont("big", std::move(pFont2));
-			auto pFont3 = std::make_unique<Gdiplus::Font>(pFontFamily, 60.0f,
+			auto pFont3 = std::make_unique<Gdiplus::Font>(&fontFamily, 60.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 			AddFont("verybig", std::move(pFont3));
-			auto pFont4 = std::make_unique<Gdiplus::Font>(pFontFamily, 100.0f,
+			auto pFont4 = std::make_unique<Gdiplus::Font>(&fontFamily, 100.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
 			AddFont("gigantic", std::move(pFont4));
 		}
-		free(pFontFamily);
 
 		// Initialisation de la taille de la fenêtre
 		originalWidth = WindowsEngine::GetInstance().GetDevice()->GetWidth();
@@ -165,22 +97,22 @@ namespace RocketRace
 		// Creation de la barre
 		std::unique_ptr<SpriteRenderer> pSpriteRenderer2 = std::make_unique<SpriteRenderer>("Bar");
 		bar = std::move(pSpriteRenderer2);
-		AddUIBar("stormBar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), DataPath("Textures/bar.dds"), f_void); 
-		AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), DataPath("Textures/skull.dds"), f_void);
-		AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), DataPath("Textures/car.dds"), f_void);
+		AddUIBar("stormBar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), DataPath("Textures/bar.dds")); 
+		AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), DataPath("Textures/skull.dds"));
+		AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), DataPath("Textures/car.dds"));
 
 		//Affichage des Bonus/Malus
-		AddUIBar("resizeBar", XMINT2(width - 220, 95), XMINT2(200, 20), DataPath("Textures/barSmall.dds"), f_void);
-		AddUIImage("resize", XMINT2(width - 260, 100), XMINT2(30, 30), DataPath("Textures/resize.dds"), f_void);
-		AddUIBar("pixelisationBar", XMINT2(width - 220, 135), XMINT2(200, 20), DataPath("Textures/barSmall.dds"), f_void);
-		AddUIImage("pixelisation", XMINT2(width - 260, 140), XMINT2(30, 30), DataPath("Textures/pixelize.dds"), f_void);
-		AddUIBar("colorEffectBar", XMINT2(width - 220, 175), XMINT2(200, 20), DataPath("Textures/barSmall.dds"), f_void);
-		AddUIImage("colorEffect", XMINT2(width - 260, 180), XMINT2(30, 30), DataPath("Textures/colorDark.dds"), f_void);
-		AddUIBar("nightBar", XMINT2(width - 220, 215), XMINT2(200, 20), DataPath("Textures/barSmall.dds"), f_void);
-		AddUIImage("night", XMINT2(width - 260, 220), XMINT2(30, 30), DataPath("Textures/Night.dds"), f_void);
+		AddUIBar("resizeBar", XMINT2(width - 220, 95), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
+		AddUIImage("resize", XMINT2(width - 260, 100), XMINT2(30, 30), DataPath("Textures/resize.dds"));
+		AddUIBar("pixelisationBar", XMINT2(width - 220, 135), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
+		AddUIImage("pixelisation", XMINT2(width - 260, 140), XMINT2(30, 30), DataPath("Textures/pixelize.dds"));
+		AddUIBar("colorEffectBar", XMINT2(width - 220, 175), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
+		AddUIImage("colorEffect", XMINT2(width - 260, 180), XMINT2(30, 30), DataPath("Textures/colorDark.dds"));
+		AddUIBar("nightBar", XMINT2(width - 220, 215), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
+		AddUIImage("night", XMINT2(width - 260, 220), XMINT2(30, 30), DataPath("Textures/Night.dds"));
 
 		// Flèche sur la minimap
-		AddUIImage("miniMap", XMINT2(height * 2 / 11 - 8, height * 2 / 11 + 8), XMINT2(16, 16), DataPath("Textures/upArrow.dds"), f_void);
+		AddUIImage("miniMap", XMINT2(height * 2 / 11 - 8, height * 2 / 11 + 8), XMINT2(16, 16), DataPath("Textures/upArrow.dds"));
 
 		//Compte a rebourd
 		AddUIText("countdown", XMINT2(width / 2 - 75, height / 2 + 75), XMINT2(150, 150),
@@ -193,8 +125,8 @@ namespace RocketRace
 			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
 
 		// Compteur de vitesse - Dysfonctionnel
-		AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), DataPath("Textures/speed.dds"), f_void);
-		AddUIImage("speedArrow", XMINT2(width - 200, height), XMINT2(200, 200), DataPath("Textures/speedArrow.dds"), f_void);
+		AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), DataPath("Textures/speed.dds"));
+		AddUIImage("speedArrow", XMINT2(width - 200, height), XMINT2(200, 200), DataPath("Textures/speedArrow.dds"));
 
 		// **** PAUSE ****
 		// Bouton pause
@@ -224,14 +156,14 @@ namespace RocketRace
 		UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
 
 		// Réglages son
-		AddUIImage("soundBG", XMINT2(width-70, height / 2 + 160), XMINT2(50, 200), DataPath("Textures/soundBG.dds"), f_void);
+		AddUIImage("soundBG", XMINT2(width-70, height / 2 + 160), XMINT2(50, 200), DataPath("Textures/soundBG.dds"));
 		AddUIText("soundPlus", XMINT2(width - 70, height / 2 +35), XMINT2(50, 50),
 			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
 		UpdateUIText("soundPlus", std::wstring(L"+"));
 		AddUIText("soundPlusDisabled", XMINT2(width - 70, height / 2 + 35), XMINT2(50, 50),
 			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 		UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
-		AddUIImage("sound", XMINT2(width - 65, height/2+80), XMINT2(40, 40), DataPath("Textures/sound.dds"), f_void);
+		AddUIImage("sound", XMINT2(width - 65, height/2+80), XMINT2(40, 40), DataPath("Textures/sound.dds"));
 		AddUIText("soundMinus", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
 			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeDown);
 		UpdateUIText("soundMinus", std::wstring(L"-"));
@@ -240,13 +172,13 @@ namespace RocketRace
 		UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 
 		//Ecran titre
-		AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewTitleScreen.dds"), f_void);
+		AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewTitleScreen.dds"));
 		AddUIText("titlescreenButton", XMINT2(300, height - 125), XMINT2(150, 100),
 			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
 		UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
 
 		//Ecran de fin
-		AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewLostscreen.dds"), f_void);
+		AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewLostscreen.dds"));
 		AddUIText("victoryscreenText", XMINT2(width - 550, height / 2-100), XMINT2(400, 100),
 			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
 		UpdateUIText("victoryscreenText", std::wstring(L"Game Over"));
@@ -267,8 +199,8 @@ namespace RocketRace
 		timeHalfTurnText = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), 800, 400,
 			fonts["gigantic"].get(), XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0));
 		timeHalfTurn = 0.0f;
-		timeHalfTurnText->AlignCenterCol();
-		timeHalfTurnText->AlignCenterLine();
+		timeHalfTurnText->Align(AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+
 		// Création de la minimap
 		OBJLoader loaderPlanet;
 		OBJLoader loaderMountain111;
@@ -569,7 +501,7 @@ namespace RocketRace
 
 	void UIManager::DetectClickOnButton(long x, long y) {
 		for (const auto& pair : uiObjects) {
-			if (pair.second->IsPressed(static_cast<float>(x) / width, static_cast<float>(y) / height))
+			if (pair.second->IsButton() && pair.second->IsPressed(static_cast<float>(x) / width, static_cast<float>(y) / height))
 				pair.second->f();
 		}
 	}

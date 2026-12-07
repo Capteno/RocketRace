@@ -3,7 +3,7 @@
 
 #include "Camera/CameraType.h"
 #include "Core/WindowsEngine.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
 #include "PhysX/PhysXManager.h"
@@ -107,15 +107,12 @@ namespace RocketRace
 				// === On vérifie que le hit n'est pas avec un objet que l'on ne veut pas gérer === //
 				const PxRigidActor* actor = hit.block.shape->getActor(); 
 				if (actor) {
-					PxShape* pShape;
+					PxShape* pShape = nullptr;
 					actor->getShapes(&pShape, 1);
-					if (pShape->getSimulationFilterData().word0 == STypeObject::eVehicle			|| 
-						pShape->getSimulationFilterData().word0 == STypeObject::ePlanet				||
-						pShape->getSimulationFilterData().word0 == STypeObject::eTriggerGoalCow	||
-						pShape->getSimulationFilterData().word0 == STypeObject::eExitWall			||
-						pShape->getSimulationFilterData().word0 == STypeObject::eCow				|| 
-						pShape->getSimulationFilterData().word0 == STypeObject::ePolarBear			|| 
-						pShape->getSimulationFilterData().word0 == STypeObject::ePenguin			){
+					if (!pShape) return;
+					const PxU32 word0 = pShape->getSimulationFilterData().word0;
+					if (word0 == ToIndex(ObjectType::Vehicle) || word0 == ToIndex(ObjectType::Planet) || word0 == ToIndex(ObjectType::GoalCow) ||
+						word0 == ToIndex(ObjectType::ExitWall) || word0 == ToIndex(ObjectType::Cow)	|| word0 == ToIndex(ObjectType::PolarBear)	|| word0 == ToIndex(ObjectType::Penguin)			){
 						return; 
 					}
 				}
@@ -267,7 +264,7 @@ namespace RocketRace
 		HandleCameraChange();
 		HandleContactsCamera();
 
-		if (seeFrustrumCulling) {
+		if (seeFrustumCulling) {
 			ExtractFrustumPlanes(pCurrentVehicleCamera->GetMatViewProj());
 		}
 		else {
@@ -354,7 +351,7 @@ namespace RocketRace
 			viewProjMatrix._44 - viewProjMatrix._43));
 	}
 
-	bool CameraManager::IsObjectInFrustrum(BoundingBox* boundingBox) noexcept {
+	bool CameraManager::IsObjectInFrustum(BoundingBox* boundingBox) noexcept {
 		if (boundingBox == nullptr) {
 			return true;
 		}

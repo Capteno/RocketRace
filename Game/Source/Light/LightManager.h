@@ -72,7 +72,7 @@ namespace RocketRace
 			return lights[ToIndex(lightId)]->GetMask();
 		}
 
-		bool IsObjectInFrustrum(BoundingBox* boundingBox, LightId lightId);
+		bool IsObjectInFrustum(BoundingBox* boundingBox, LightId lightId);
 
 		void Day() noexcept;
 		void Night() noexcept;

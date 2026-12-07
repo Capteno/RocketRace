@@ -86,7 +86,7 @@ namespace RocketRace
 
 		bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
 		if (ImGui::Checkbox("PhysX Disabled !", &PhysXDisabled))
-			PhysXManager::GetInstance().SetPhysXDiabled(PhysXDisabled);
+			PhysXManager::GetInstance().SetPhysXDisabled(PhysXDisabled);
 
 		bool bMute = AudioManager::GetInstance().GetMute();
 		if (ImGui::Checkbox("Mute", &bMute))
@@ -123,7 +123,7 @@ namespace RocketRace
 
 			bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
 			if (ImGui::Checkbox("PhysX Disabled", &PhysXDisabled))
-				PhysXManager::GetInstance().SetPhysXDiabled(PhysXDisabled);
+				PhysXManager::GetInstance().SetPhysXDisabled(PhysXDisabled);
 		}
 	}
 
@@ -218,9 +218,9 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("Camera"))
 		{
-			bool seeFrustrumCulling = CameraManager::GetInstance().GetSeeFrustrumCulling();
-			if (ImGui::Checkbox("See Frostrum Culling", &seeFrustrumCulling))
-				CameraManager::GetInstance().SetSeeFrustrumCulling(seeFrustrumCulling);
+			bool seeFrustumCulling = CameraManager::GetInstance().GetSeeFrustumCulling();
+			if (ImGui::Checkbox("See Frustrum Culling", &seeFrustumCulling))
+				CameraManager::GetInstance().SetSeeFrustumCulling(seeFrustumCulling);
 
 			bool seeShadowMap = LightManager::GetInstance().GetSeeShadowMap();
 			if (ImGui::Checkbox("See Shadow Map", &seeShadowMap))

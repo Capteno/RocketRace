@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/DynamicMeshObject.h"
 #include "Space/Biome.h"

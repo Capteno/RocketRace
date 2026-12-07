@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <functional>
 #include <string>
@@ -12,9 +12,8 @@ namespace RocketRace
 		DirectX::XMFLOAT2 sizeRatio{};
 		size_t key = 0;
 		bool isHovered = false;
-		bool isButton = false;
 	public:
-		std::function<void()> f;
+		std::function<void()> f = nullptr;
 		bool isDisplayed = false;
 		UIElement() = default;
 		virtual ~UIElement() = default;
@@ -25,7 +24,7 @@ namespace RocketRace
 		virtual void RemoveHoverAnimation() {}
 		bool IsPressed(float x, float y) const noexcept;
 		bool IsHovered() const noexcept { return isHovered; }
-		bool IsButton() const noexcept { return isButton; }
+		bool IsButton() const noexcept { return static_cast<bool>(f); }
 		size_t GetKey() const noexcept { return key; }
 
 	};

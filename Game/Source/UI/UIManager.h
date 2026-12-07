@@ -18,8 +18,6 @@
 
 namespace RocketRace
 {
-	enum AlignmentLine { TOP, BOT, CENTERLINE };
-	enum AlignmentCol { LEFT, RIGHT, CENTERCOL };
 	class UIManager : public Singleton<UIManager>
 	{
 	private:
@@ -27,6 +25,8 @@ namespace RocketRace
 		std::map < std::string, std::unique_ptr<UIElement>> uiObjects;
 		std::map<std::string, std::unique_ptr<UIElement>> uiBars;
 
+		// Doit vivre aussi longtemps que les polices créées à partir d'elle (déclarée avant fonts : détruite après)
+		std::unique_ptr<Gdiplus::PrivateFontCollection> pFontCollection;
 		std::unique_ptr<Gdiplus::Font> font;
 		std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
 		int width = 0;
@@ -53,7 +53,7 @@ namespace RocketRace
 		std::unique_ptr<SpriteRenderer> mesh;
 
 	public:
-		Object3D* GetMesh() noexcept { return mesh.get(); }
+		SpriteRenderer* GetMesh() noexcept { return mesh.get(); }
 
 		DirectX::XMMATRIX GetMatViewProj() noexcept { return matViewProj; }
 		DirectX::XMVECTOR GetPosition() noexcept { return camPosition; }
@@ -88,10 +88,9 @@ namespace RocketRace
 		void UpdateMiniMap();
 
 		void Init();
-		void AddUIText(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 _brushColor, DirectX::XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, std::function<void()>& _f);
-		void AddUIText(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 _brushColor, DirectX::XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol);
-		void AddUIImage(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, std::function<void()>& _f);
-		void AddUIBar(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, std::function<void()>& _f);
+		void AddUIText(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 _brushColor, DirectX::XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, const std::function<void()>& _f = nullptr);
+		void AddUIImage(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& _f = nullptr);
+		void AddUIBar(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& _f = nullptr);
 		void HandleInputs();
 		void UpdateUI();
 		void DetectClickOnButton(long x, long y);

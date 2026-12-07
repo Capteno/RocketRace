@@ -39,7 +39,7 @@ namespace RocketRace
 		Camera*         pLastCamera             = &thirdPersonCamera;
 
 		bool isVKeyPreviouslyPressed = false;
-		bool seeFrustrumCulling = false;
+		bool seeFrustumCulling = false;
 
 		std::vector<DirectX::XMFLOAT4> planes;
 
@@ -64,8 +64,8 @@ namespace RocketRace
 		float GetWidth() const noexcept { return width; }
 		float GetHeight() const noexcept { return height; }
 
-		bool GetSeeFrustrumCulling() const noexcept { return seeFrustrumCulling; }
-		void SetSeeFrustrumCulling(bool _boolean) noexcept { seeFrustrumCulling = _boolean; }
+		bool GetSeeFrustumCulling() const noexcept { return seeFrustumCulling; }
+		void SetSeeFrustumCulling(bool _boolean) noexcept { seeFrustumCulling = _boolean; }
 
 		// Gestion des caméras
 		void HandleCameraChange();
@@ -82,6 +82,6 @@ namespace RocketRace
 		void UpdateSize(int width, int height);
 
 		void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
-		bool IsObjectInFrustrum(BoundingBox* boundingBox) noexcept;
+		bool IsObjectInFrustum(BoundingBox* boundingBox) noexcept;
 	};
 } // namespace RocketRace

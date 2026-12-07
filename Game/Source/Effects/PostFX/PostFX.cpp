@@ -1,6 +1,7 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Effects/PostFX/PostFX.h"
 
+#include "Core/WindowsEngine.h"
 #include "MeshObject/Vertex.h"
 #include "Utils/DXCreate.h"
 
@@ -19,9 +20,11 @@ namespace RocketRace
 
 		constexpr uint16_t index_block[] = {0,1,2,	0,2,3};
 
-		// Création du vertex buffer et copie des sommets 
+		
+		pDevice = WindowsEngine::GetInstance().GetDevice();
 		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
 
+		// Création du vertex buffer et copie des sommets 
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;

@@ -37,6 +37,19 @@ namespace RocketRace
 			return detail::Create<ID3D11Buffer>([&](ID3D11Buffer** pp) { return device->CreateBuffer(&desc, initialData, pp); }, code, location);
 		}
 
+		template <class T>
+		inline ComPtr<ID3D11Buffer> CreateConstantBuffer(ID3D11Device* device)
+		{
+			D3D11_BUFFER_DESC bd{
+				.ByteWidth = sizeof(T),
+				.Usage = D3D11_USAGE_DEFAULT,
+				.BindFlags = D3D11_BIND_CONSTANT_BUFFER,
+				.CPUAccessFlags = 0,
+			};
+
+			return DXCreate::Buffer(device, bd, nullptr, 0);
+		}
+
 		inline ComPtr<ID3D11InputLayout> InputLayout(ID3D11Device* device, const D3D11_INPUT_ELEMENT_DESC* elements, UINT elementCount,
 			const void* shaderBytecode, SIZE_T bytecodeLength, int code, std::source_location location = std::source_location::current())
 		{
@@ -59,6 +72,14 @@ namespace RocketRace
 			int code, std::source_location location = std::source_location::current())
 		{
 			return detail::Create<ID3D11ShaderResourceView>([&](ID3D11ShaderResourceView** pp) { return device->CreateShaderResourceView(resource, desc, pp); }, code, location);
+		}
+
+		// Détache la texture du shader avant de réutiliser la ressource comme cible de rendu (shadow map, post-process).
+		// Même effet que SetResource(nullptr), mais l'annotation SAL de SetResource refuse nullptr alors que celle de SetResourceArray l'accepte.
+		inline void DetachTexture(ID3DX11EffectShaderResourceVariable* variable)
+		{
+			ID3D11ShaderResourceView* none = nullptr;
+			variable->SetResourceArray(&none, 0, 1);
 		}
 
 		inline ComPtr<ID3D11DepthStencilView> DepthStencilView(ID3D11Device* device, ID3D11Resource* resource, const D3D11_DEPTH_STENCIL_VIEW_DESC* desc,

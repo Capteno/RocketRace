@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Space/Animals/Penguin.h"
 
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
@@ -32,15 +32,16 @@ namespace RocketRace
 		mesh = std::move(pPenguinMesh);
 
 		// === Création de la hitbox === //
-		rigidDynamic = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, STypeObject::ePenguin);
+		physicsBody = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, ObjectType::Penguin);
 
-		if (rigidDynamic) {
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*rigidDynamic); }
-			rigidDynamic->userData = this;
+		if (physicsBody.Actor())
+		{
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
+			physicsBody.Actor()->userData = this;
 
 			// === Calcul des positions max et min à atteindre === //
-			posMax = rigidDynamic->getGlobalPose().p.x + moveDistance / 2;
-			posMin = rigidDynamic->getGlobalPose().p.x - moveDistance / 2;
+			posMax = physicsBody.Actor()->getGlobalPose().p.x + moveDistance / 2;
+			posMin = physicsBody.Actor()->getGlobalPose().p.x - moveDistance / 2;
 		}
 	}
 
@@ -49,7 +50,7 @@ namespace RocketRace
 		// ============== Hurté par la voiture ================ //
 		if (isHit) {
 			PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();
-			rigidDynamic->addForce(forward * FORCE_PENGUIN, PxForceMode::eIMPULSE, true);
+			physicsBody.AsDynamic()->addForce(forward * FORCE_PENGUIN, PxForceMode::eIMPULSE, true);
 			isHit = false;
 		}
 
@@ -70,7 +71,7 @@ namespace RocketRace
 		//else
 		//	if (newTransform.p.x <= posMin) { isGoingToMax = true; }
 
-		PxTransform transform = rigidDynamic->getGlobalPose();
+		PxTransform transform = physicsBody.Actor()->getGlobalPose();
 
 		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem

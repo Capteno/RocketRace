@@ -27,10 +27,6 @@ namespace RocketRace
 		InitEffect();
 	}
 
-	MeshObject::~MeshObject()
-	{
-	}
-
 	void MeshObject::TransferObject(const ILoader& loader)
 	{
 		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
@@ -133,7 +129,7 @@ namespace RocketRace
 
 	void MeshObject::Draw()
 	{
-		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // si l'objet est dans le frustum, on le dessine 
 		{
 			return;
 		}
@@ -143,7 +139,7 @@ namespace RocketRace
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
@@ -165,7 +161,7 @@ namespace RocketRace
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSM;
 		variableTextureSM = pEffect->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -209,15 +205,15 @@ namespace RocketRace
 			}
 		}
 
-		DetachTexture(variableTextureSM);
+		DXCreate::DetachTexture(variableTextureSM);
 		pPass->Apply(0, pImmediateContext);
 
 	}
 
 	void MeshObject::DrawShadowMap(LightId lightId)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), lightId) ||
-			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
+		if (!LightManager::GetInstance().IsObjectInFrustum(GetBoundingBox(), lightId) ||
+			!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) {
 			return;
 		}
 
@@ -229,7 +225,7 @@ namespace RocketRace
 		// Choisir la topologie des primitives
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 		// Index buffer
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R32_UINT, 0);
 
@@ -239,9 +235,8 @@ namespace RocketRace
 		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Initialiser et sélectionner les « constantes » de l’effet
+		const XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
 		ShadowMapShadersParams sp;
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
-
 		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 
 		// Nous n’avons qu’un seul CBuffer
@@ -270,7 +265,7 @@ namespace RocketRace
 				else
 					pPassSM->Apply(0, pImmediateContext);
 				
-				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); // si c'est pas dans le frustrum, on draw pas
+				pImmediateContext->DrawIndexed(indexDrawAmount, indexStart, 0); // si c'est pas dans le frustum, on draw pas
 			}
 		}
 	}

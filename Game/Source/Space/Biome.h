@@ -3,7 +3,7 @@
 #include "GameObject/DynamicMeshObject.h"
 #include "GameObject/PhysXStaticObject.h"
 #include "GameObject/StaticMeshObject.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "Resources/OBJLoader.h"
 
@@ -50,7 +50,7 @@ namespace RocketRace
 		void EraseAllMysteries();
 		void EraseAllBoosts();
 
-		void InitBoosts(std::string filePath, STypeObject::Enum typeObject, bool isInBiomeA);
+		void InitBoosts(std::string filePath, ObjectType objectType, bool isInBiomeA);
 		void InitMysteriesBox(std::string filePath, bool isInBiomeA);
 		void AddMysteriesBox(std::string filePath, bool isInBiomeA);
 		void MysterieBoxTaken() noexcept { nbMysterieBoxTaken++; }
@@ -69,7 +69,7 @@ namespace RocketRace
 		void Draw();
 		void DrawShadowMap(LightId lightId);
 
-		void CreateVisTrigger(physx::PxQuat quat, OBJLoader& loader, bool isinBiomeA, STypeObject::Enum typeObject);
+		void CreateVisTrigger(physx::PxQuat quat, OBJLoader& loader, bool isinBiomeA, ObjectType objectType);
 		void RemoveVisTrigger(void* userdata);
 		bool IsQuatFree(physx::PxQuat quat);
 	};

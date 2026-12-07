@@ -355,6 +355,9 @@
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp">
       <Filter>Source\Effects\PostFX</Filter>
     </ClCompile>
+    <ClCompile Include="Source\GameObject\PhysicsBody.cpp">
+      <Filter>Source\GameObject</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Render\Texture\Texture.h">
@@ -528,7 +531,7 @@
     <ClInclude Include="Source\GameObject\Vehicle\VehicleManager.h">
       <Filter>Source\GameObject\Vehicle</Filter>
     </ClInclude>
-    <ClInclude Include="Source\GameObject\TypeObject.h">
+    <ClInclude Include="Source\GameObject\ObjectType.h">
       <Filter>Source\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\Input\InputManager.h">
@@ -659,6 +662,9 @@
     </ClInclude>
     <ClInclude Include="Source\Light\ProjTunnel.h">
       <Filter>Source\Light</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\GameObject\PhysicsBody.h">
+      <Filter>Source\GameObject</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

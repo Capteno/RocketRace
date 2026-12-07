@@ -13,33 +13,14 @@ namespace RocketRace
 {
 	void NoParamPostFX::InitEffect()
 	{
-		// Compilation et chargement du vertex shader
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-
-		// Création d’un tampon pour les constantes du VS
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(PostFXParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
+		pConstantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(pDevice->GetD3DDevice());
 
 		// ================== Shader ==================
-		pEffect = ShaderManager::GetInstance().GetShader(fxName).GetEffect();
+		pEffect = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetEffect();
+		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetInputLayout();
+
 		pTechnique = pEffect->GetTechniqueByIndex(0);
 		pPass = pTechnique->GetPassByIndex(0);
-
-		// Créer l’organisation des sommets pour le VS de notre effet
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		pPass->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
-		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Vertex::layout, Vertex::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
-
-		CreateSamplerState();
 	}
 	void NoParamPostFX::Draw()
 	{
@@ -50,7 +31,7 @@ namespace RocketRace
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
 		variablePostFXTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
@@ -61,7 +42,7 @@ namespace RocketRace
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		DetachTexture(variablePostFXTexture);
+		DXCreate::DetachTexture(variablePostFXTexture);
 		pPass->Apply(0, pImmediateContext);
 	}
 }

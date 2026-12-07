@@ -52,7 +52,7 @@ namespace RocketRace
 		projTunnelR.Update();
 	}
 
-	bool LightManager::IsObjectInFrustrum(BoundingBox* boundingBox, LightId lightId) {
+	bool LightManager::IsObjectInFrustum(BoundingBox* boundingBox, LightId lightId) {
 		std::vector<XMFLOAT4> Planes = lights[ToIndex(lightId)]->GetPlanes();
 
 		if (boundingBox == nullptr) {

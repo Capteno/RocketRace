@@ -2,7 +2,7 @@
 #include "PhysX/HandleContact.h"
 
 #include "Core/WindowsEngine.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Gameplay/BonusMalusManager.h"
 #include "Space/Animals/Cow.h"
@@ -32,34 +32,19 @@ namespace RocketRace
 			const PxFilterData filterData0    = shape0->getSimulationFilterData();
 			const PxFilterData filterData1    = shape1->getSimulationFilterData();
 
-			const bool isVehicle_Cow      = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eCow) ||
-											  (filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eCow);
-
-			const bool isVehicle_Penguin    = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::ePenguin) ||
-											  (filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::ePenguin);
-
-			const bool isVehicle_PolarBear  = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::ePolarBear) ||
-											  (filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::ePolarBear);
-
-			const bool isVehicle_Haybale    = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eHayBale) ||
-											  (filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eHayBale);
-
-			const bool isVehicle_HardObject = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eHardObject) ||
-											  (filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eHardObject);
-
-			if (isVehicle_Penguin) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Penguin)) {
 				onContactModifyPenguin(shape0, shape1);
 			}
-			else if (isVehicle_Cow) {
+			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Cow)) {
 				onContactModifyCow(shape0, shape1);
 			}
-			else if (isVehicle_PolarBear) {
+			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::PolarBear)) {
 				onContactModifyPolarBear(shape0, shape1);
 			}
-			else if (isVehicle_Haybale) {
+			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::HayBale)) {
 				AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
 			}
-			else if (isVehicle_HardObject) {
+			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::HardObject)) {
 				AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/HardObject");
 			}
 		}
@@ -142,70 +127,43 @@ namespace RocketRace
 			const PxFilterData& filterData0 = triggerShape->getSimulationFilterData();
 			const PxFilterData& filterData1 = otherShape->getSimulationFilterData();
 
-			const bool isVehicle_TriggChgBio      =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerChangingBiome) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerChangingBiome);
-
-			const bool isVehicle_EntryTunnel      =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerEntryTunnel) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerEntryTunnel);
-
-			const bool isVehicle_ExitTunnel        =    (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerExitTunnel) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerExitTunnel);
-
-			const bool isVehicle_Boost           =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerBoost) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerBoost);
-
-			const bool isVehicle_SuperBoost      =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerSuperBoost) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerSuperBoost);
-
-			const bool isVehicle_SuperSuperBoost =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerSuperSuperBoost) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerSuperSuperBoost);
-
-			const bool isVehicle_MysterieBox     =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerMysterieBox) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerMysterieBox);
-
-			const bool isVehicle_Storm            =     (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eTriggerStorm) ||
-														(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eTriggerStorm);
-
-			const bool isCow_TriggGoalCow     =     (filterData0.word0 == STypeObject::eCow && filterData1.word0 == STypeObject::eTriggerGoalCow) ||
-														(filterData1.word0 == STypeObject::eCow && filterData0.word0 == STypeObject::eTriggerGoalCow);
-
-			if (isVehicle_TriggChgBio) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::ChangingBiome)) {
 				PlanetManager::GetInstance().SetIsChangingBiome(true);
 				VehicleManager::GetInstance().GetVehicle()->LevelUp();
 				return;
 			}
 
-			if (isVehicle_Boost) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Boost)) {
 				BonusMalusManager::GetInstance().Boost();
 				PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
 				return;
 			}
 
-			if (isVehicle_SuperBoost) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::SuperBoost)) {
 				BonusMalusManager::GetInstance().SuperBoost();
 				PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
 				return;
 			}
 
-			if (isVehicle_SuperSuperBoost) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::SuperSuperBoost)) {
 				BonusMalusManager::GetInstance().SuperSuperBoost();
 				PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
 				return;
 			}
 
-			if (isVehicle_MysterieBox) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::MysterieBox)) {
 				onTriggerMysterieBox(triggerShape);
 				return;
 			}
 
-			if (isVehicle_Storm && stormContact) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Storm) && stormContact) {
 				WindowsEngine::GetInstance().SetGameState(ENDSCREEN);
 				Chronometer::GetInstance().Pause();
 				WindowsEngine::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
 				return;
 			}
 
-			if (isVehicle_EntryTunnel) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::EntryTunnel)) {
 				if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
 					AudioManager::GetInstance().OnVehicleEntryTunnel();
 					UIManager::GetInstance().UpdateTimeHalfTurn();
@@ -218,7 +176,7 @@ namespace RocketRace
 				return;
 			}
 
-			if (isVehicle_ExitTunnel) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::ExitTunnel)) {
 				if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
 					AudioManager::GetInstance().OnVehicleExitTunnel();
 					VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
@@ -229,7 +187,7 @@ namespace RocketRace
 				return;
 			}
 
-			if (isCow_TriggGoalCow) {
+			if (IsPair(filterData0, filterData1, ObjectType::Cow, ObjectType::GoalCow)) {
 				AudioManager::GetInstance().PlayEvent("event:/ContactSounds/GOAL");
 				return;
 			}
@@ -276,20 +234,12 @@ namespace RocketRace
 
 			const PxShape* shape0 = pairs[indexPair].shapes[0];
 			const PxShape* shape1 = pairs[indexPair].shapes[1];
-			PxFilterData filterData0 = shape0->getSimulationFilterData();
-			PxFilterData filterData1 = shape1->getSimulationFilterData();
+			const PxFilterData filterData0 = shape0->getSimulationFilterData();
+			const PxFilterData filterData1 = shape1->getSimulationFilterData();
 
-			bool isVehicle_DeadZone  =  (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eDeadZone) ||
-										(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eDeadZone);
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::DeadZone) && deadZoneContact) { onContactDeadZone(pairs, indexPair); }
 
-			bool isVehicle_IceZoneIn = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eIceIn) ||
-									   (filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eIceIn);
-			bool isVehicle_IceZoneOut = (filterData0.word0 == STypeObject::eVehicle && filterData1.word0 == STypeObject::eIceOut) ||
-										(filterData1.word0 == STypeObject::eVehicle && filterData0.word0 == STypeObject::eIceOut);
-
-			if (isVehicle_DeadZone && deadZoneContact)    { onContactDeadZone(pairs, indexPair); }
-
-			if (isVehicle_IceZoneIn) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceIn)) {
 				const PxContactPair& cp = pairs[indexPair];
 
 				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
@@ -300,7 +250,7 @@ namespace RocketRace
 				}
 			}
 
-			if (isVehicle_IceZoneOut) {
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceOut)) {
 				const PxContactPair& cp = pairs[indexPair];
 
 				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body

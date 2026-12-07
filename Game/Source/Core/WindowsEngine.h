@@ -45,10 +45,10 @@ namespace RocketRace
 		void Run();
 		~WindowsEngine();
 
-		DeviceD3D11* GetDevice() noexcept { return pDevice.get(); }
-		HWND GetHWND() noexcept { return hMainWnd; }
+		DeviceD3D11* GetDevice() const noexcept { return pDevice.get(); }
+		HWND GetHWND() const noexcept { return hMainWnd; }
 
-		GameState GetGameState() noexcept { return gameState; }
+		GameState GetGameState() const noexcept { return gameState; }
 		void SetGameState(GameState _gameState) noexcept { gameState = _gameState; }
 
 		void SetIsNight(bool _isNight) noexcept { isNight = _isNight; }

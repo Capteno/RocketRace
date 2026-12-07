@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/PhysXStaticObject.h"
@@ -13,8 +13,6 @@ namespace RocketRace
 	class StaticMeshObject : public DirectXMeshObject, public PhysXStaticObject {
 	public:
 		StaticMeshObject() noexcept;
-		StaticMeshObject(const StaticMeshObject&) = default;
-		StaticMeshObject& operator=(const StaticMeshObject&) = default;
-		StaticMeshObject(std::unique_ptr<Object3D> _mesh, physx::PxRigidStatic* _rigidStatic);
+		StaticMeshObject(std::unique_ptr<Object3D> _mesh, PhysicsBody _physicsBody);
 	};
 } // namespace RocketRace

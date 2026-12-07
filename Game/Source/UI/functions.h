@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Core/WindowsEngine.h"
 #include "Utils/Chronometer.h"
 
@@ -6,11 +6,8 @@
 
 namespace RocketRace
 {
-	static std::function<void()> f_void = []() {};
-
-	static std::function<void()> f_pause = []() noexcept {
+	inline std::function<void()> f_pause = []() noexcept {
 		switch (WindowsEngine::GetInstance().GetGameState()) {
-
 			case GAME:
 				WindowsEngine::GetInstance().SetGameState(PAUSE);
 				Chronometer::GetInstance().Pause();
@@ -25,7 +22,8 @@ namespace RocketRace
 				break;
 		}
 	};
-	static std::function<void()> f_restart = []() {
+
+	inline std::function<void()> f_restart = []() {
 		BonusMalusManager::GetInstance().Reset();
 		BonusMalusManager::GetInstance().Update();
 
@@ -44,25 +42,25 @@ namespace RocketRace
 		UIManager::GetInstance().ResetTimeHalfTurn();
 	};
 
-	static std::function<void()> f_quit = []() noexcept {
+	inline std::function<void()> f_quit = []() noexcept {
 		WindowsEngine::GetInstance().Quit();
 	};
 
-	static std::function<void()> f_fullscreen = []() {
+	inline std::function<void()> f_fullscreen = []() {
 		WindowsEngine::GetInstance().ChangeFullScreen();
 	};
 
-	static std::function<void()> f_play = []() {
+	inline std::function<void()> f_play = []() {
 		WindowsEngine::GetInstance().SetGameState(COUNTDOWN);
 		AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
 	};
 
-	static std::function<void()> f_volumeUp = []() {
+	inline std::function<void()> f_volumeUp = []() {
 		AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 		AudioManager::GetInstance().RaiseVolume();
 	};
 
-	static std::function<void()> f_volumeDown = []() {
+	inline std::function<void()> f_volumeDown = []() {
 		AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 		AudioManager::GetInstance().DecreaseVolume();
 	};

@@ -3,7 +3,7 @@
 
 #include "Audio/AudioManager.h"
 #include "Effects/PostFX/PostFXManager.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "MeshObject/Object3D.h"
 #include "PhysX/PhysXManager.h"
 #include "Utils/Constants.h"
@@ -108,15 +108,15 @@ namespace RocketRace
 			return false;
 		}
 
-		rigidDynamic = gVehicle.mPhysXState.physxActor.rigidBody;
+		rigidBody = gVehicle.mPhysXState.physxActor.rigidBody;
 
 		for (PxU32 i = 0; i < 1; i++) // il faut laisser 1 pour le vehicule
 		{
 			PxFilterData vehicleFilterData;
-			vehicleFilterData.word0 = STypeObject::eVehicle;
-			//vehicleFilterData.word1 = STypeObject::eHardObject;
+			vehicleFilterData.word0 = ToIndex(ObjectType::Vehicle);
+			//vehicleFilterData.word1 = ObjectType::HardObject;
 			PxShape* shape = NULL;
-			rigidDynamic->getShapes(&shape, 1, i);
+			rigidBody->getShapes(&shape, 1, i);
 
 			shape->setGeometry(PxBoxGeometry(0.841f/0.9f, 0.9f, 2.55f/1.3f));
 			// 0.841, 0.655, 2.470 - Dimensions par défaut
@@ -163,9 +163,9 @@ namespace RocketRace
 
 	void Vehicle::StepPhysics(float timestep)
 	{
-		linearVelocity		= rigidDynamic->getLinearVelocity();
-		angularVelocity		= rigidDynamic->getAngularVelocity();
-		forwardVector		= rigidDynamic->getGlobalPose().q.getBasisVector2();
+		linearVelocity		= rigidBody->getLinearVelocity();
+		angularVelocity		= rigidBody->getAngularVelocity();
+		forwardVector		= rigidBody->getGlobalPose().q.getBasisVector2();
 		speed				= linearVelocity.magnitude();
 		forwardSpeed		= linearVelocity.dot(forwardVector);
 
@@ -197,7 +197,7 @@ namespace RocketRace
 	}
 
 	void Vehicle::Update() {
-		PxTransform transform = rigidDynamic->getGlobalPose();
+		PxTransform transform = rigidBody->getGlobalPose();
 
 		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Conversion main droite à main gauche
@@ -206,8 +206,16 @@ namespace RocketRace
 		mesh->UpdateMatRotation(matRotation);
 	}
 
+	void Vehicle::SimulateGravity() {
+		const PxVec3 vecOriginToObject = (INIT_TRANSFORM_PLANET.p - rigidBody->getGlobalPose().p);
+
+		const float norm = MASS_GRAVITY_CENTER * rigidBody->getMass() * GRAVITY_VALUE;
+		const auto gravityForce = vecOriginToObject.getNormalized() * norm / (RADIUS_PLANET * RADIUS_PLANET);
+		rigidBody->addForce(gravityForce);
+	}
+
 	void Vehicle::Boost(int maxSpeed) {
-		rigidDynamic->addForce(forwardVector * (4'000 + (maxSpeed - speed) / maxSpeed * 60'000), PxForceMode::eIMPULSE, true);
+		rigidBody->addForce(forwardVector * (4'000 + (maxSpeed - speed) / maxSpeed * 60'000), PxForceMode::eIMPULSE, true);
 		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Boost");
 	}
 

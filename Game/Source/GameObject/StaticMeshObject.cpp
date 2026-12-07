@@ -13,14 +13,12 @@ using namespace physx;
 
 namespace RocketRace
 {
-	StaticMeshObject::StaticMeshObject() noexcept { rigidStatic = nullptr; mesh = nullptr; }
+	StaticMeshObject::StaticMeshObject() noexcept { mesh = nullptr; }
 
-	StaticMeshObject::StaticMeshObject(std::unique_ptr<Object3D> _mesh, PxRigidStatic* _rigidStatic) {
-
-		rigidStatic = _rigidStatic;
-		mesh = std::move(_mesh);
-
-		PxTransform transform = rigidStatic->getGlobalPose();
+	StaticMeshObject::StaticMeshObject(std::unique_ptr<Object3D> _mesh, PhysicsBody _physicsBody) :
+		DirectXMeshObject(std::move(_mesh)), PhysXStaticObject(std::move(_physicsBody))
+	{
+		PxTransform transform = physicsBody.Actor()->getGlobalPose();
 		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main droite et physx main gauche
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // ????? pas touché svp
 

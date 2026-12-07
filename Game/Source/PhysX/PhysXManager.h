@@ -1,6 +1,7 @@
 ﻿#pragma once
 
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
+#include "GameObject/PhysicsBody.h"
 #include "PhysX/HandleContact.h"
 #include "Resources/OBJLoader.h"
 #include "Utils/Singleton.h"
@@ -32,7 +33,7 @@ namespace RocketRace
 		bool PhysXDisabled = false;
 
 	public:
-		void SetPhysXDiabled(bool disabled) noexcept { PhysXDisabled = disabled; }
+		void SetPhysXDisabled(bool disabled) noexcept { PhysXDisabled = disabled; }
 		bool GetPhysXDisabled() const noexcept { return PhysXDisabled; }
 
 		~PhysXManager();
@@ -57,20 +58,20 @@ namespace RocketRace
 		// ======================================================================== UTILS ===================================================================== //
 		// ==================================================================================================================================================== //
 
-		bool isActorInAreaVehicle(physx::PxRigidActor* actor) const;
+		bool IsActorInAreaVehicle(physx::PxRigidActor* actor) const;
 		physx::PxQuat GetQuaternionWithPos(physx::PxVec3 centerToPosOBJ);
 		physx::PxVec3 GetVecCenterPosOBJWithBlenderQuat(physx::PxQuat quatBlender);
 
-		physx::PxRigidDynamic* CreateBoxRigidDynamic(physx::PxTransform transform, physx::PxVec3 size, float density, STypeObject::Enum typeObject);
-		physx::PxRigidStatic*  CreateBoxRigidStatic(physx::PxTransform transform, physx::PxVec3 size, bool isTrigger, STypeObject::Enum typeObject);
+		PhysicsBody CreateBoxRigidDynamic(physx::PxTransform transform, physx::PxVec3 size, float density, ObjectType objectType);
+		PhysicsBody  CreateBoxRigidStatic(physx::PxTransform transform, physx::PxVec3 size, bool isTrigger, ObjectType objectType);
 
-		physx::PxRigidDynamic* CreateSphereRigidDynamic(physx::PxTransform transform, float radius, STypeObject::Enum typeObject);
-		physx::PxRigidStatic*  CreateSphereRigidStatic(physx::PxTransform transform, float radius, STypeObject::Enum typeObject);
+		PhysicsBody CreateSphereRigidDynamic(physx::PxTransform transform, float radius, ObjectType objectType);
+		PhysicsBody  CreateSphereRigidStatic(physx::PxTransform transform, float radius, ObjectType objectType);
 
-		physx::PxRigidDynamic* CreateDynamicWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, STypeObject::Enum typeObject);
-		physx::PxRigidStatic*  CreateStaticWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, float diffScale, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
+		PhysicsBody CreateDynamicWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, ObjectType objectType);
+		PhysicsBody  CreateStaticWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, float diffScale, bool isSceneQueryNeeded, ObjectType objectType);
 
-		physx::PxRigidStatic* CreateStaticHullWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, STypeObject::Enum typeObject);
+		PhysicsBody CreateStaticHullWithCooking(physx::PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, ObjectType objectType);
 
 	private:
 		// Mesh de collision cuisiné depuis un OBJ de Data/, relu depuis le cache utilisateur s'il est à jour

@@ -4,7 +4,7 @@
 #include "Audio/AudioManager.h"
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/StaticMeshObject.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "MeshObject/Skybox.h"
 #include "MeshObject/StormMesh.h"
@@ -48,15 +48,15 @@ namespace RocketRace
 	}
 
 	void SpaceManager::InitStorm() {
-		PxRigidStatic* pPhysXStorm = PhysXManager::GetInstance().CreateBoxRigidStatic(INIT_TRANSFORM_STORM, PxVec3(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM), true, STypeObject::eTriggerStorm);
-		if (pPhysXStorm != nullptr) {
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(INIT_TRANSFORM_STORM, PxVec3(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM), true, ObjectType::Storm);
+		if (physicsBody.Actor()) {
 
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXStorm);
+			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
 			auto pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
 			pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(DataPath(L"Textures/storm.dds")));
 
-			pStorm = std::make_unique<StaticMeshObject>(std::move(pMeshStorm), pPhysXStorm);
+			pStorm = std::make_unique<StaticMeshObject>(std::move(pMeshStorm), std::move(physicsBody));
 			pStorm->GetMesh()->UpdateMatRotation(XMMatrixIdentity());
 			pStorm->GetMesh()->UpdateMatTranslation(XMMatrixIdentity());
 			pStorm->GetMesh()->UpdateMatScaling(XMMatrixIdentity());
@@ -89,7 +89,7 @@ namespace RocketRace
 	void SpaceManager::Update() {
 		VehicleManager::GetInstance().GetVehicle()->Update();
 		PlanetManager::GetInstance().Update();
-		//MoveStorm();
+		MoveStorm();
 	}
 
 	void SpaceManager::MoveStorm() {

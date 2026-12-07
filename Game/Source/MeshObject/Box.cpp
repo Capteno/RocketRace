@@ -126,7 +126,7 @@ namespace RocketRace
 
 	void Box::Draw()
 	{
-		if (!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // si l'objet est dans le frustrum, on le dessine 
+		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // si l'objet est dans le frustum, on le dessine 
 		{
 			return;
 		}
@@ -146,7 +146,7 @@ namespace RocketRace
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
@@ -173,7 +173,7 @@ namespace RocketRace
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 
 		ID3DX11EffectShaderResourceVariable* variableTextureSM;
 		variableTextureSM = pEffect->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -197,14 +197,14 @@ namespace RocketRace
 
 		pImmediateContext->DrawIndexed(36, 0, 0);
 
-		DetachTexture(variableTextureSM);
+		DXCreate::DetachTexture(variableTextureSM);
 		pPass->Apply(0, pImmediateContext);
 	}
 
 	void Box::DrawShadowMap(LightId lightId)
 	{
-		if (!LightManager::GetInstance().IsObjectInFrustrum(GetBoundingBox(), lightId) ||
-			!CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) {
+		if (!LightManager::GetInstance().IsObjectInFrustum(GetBoundingBox(), lightId) ||
+			!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) {
 			return;
 		}
 
@@ -217,23 +217,21 @@ namespace RocketRace
 		// Choisir la topologie des primitives 
 		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
+		// input layout des sommets 
+		pImmediateContext->IASetInputLayout(pVertexLayout);
+
+		// Source des index 
+		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Vertex);
 		constexpr UINT offset = 0;
 		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
-		// Source des index 
-		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
-
-		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
 
 		// Initialiser et sélectionner les « constantes » du VS
+		const XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
 		ShadowMapShadersParams sp;
-
-		// On récupère la bonne MatViewProj en fonction de caméra actuel du moteur
-		XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
-
 		sp.matLightWorldViewProj = XMMatrixTranspose(matWorld * lightViewProj);
 
 		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
@@ -252,10 +250,5 @@ namespace RocketRace
 			pPassSM->Apply(0, pImmediateContext);
 		
 		pImmediateContext->DrawIndexed(36, 0, 0);
-	}
-
-	void Box::SetTexture(Texture* pTexture) noexcept
-	{
-		pTextureD3D = pTexture->GetD3DTexture();
 	}
 }

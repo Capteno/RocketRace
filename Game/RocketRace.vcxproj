@@ -149,6 +149,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp" />
+    <ClCompile Include="Source\GameObject\PhysicsBody.cpp" />
     <ClCompile Include="Source\Particle\ParticleRenderer.cpp" />
     <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
     <ClCompile Include="Source\UI\TextRenderer.cpp" />
@@ -348,6 +349,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Camera\VehicleCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Source\GameObject\PhysicsBody.h" />
     <ClInclude Include="Source\Particle\ParticleRenderer.h" />
     <ClInclude Include="Source\UI\SpriteRenderer.h" />
     <ClInclude Include="Source\UI\TextRenderer.h" />
@@ -410,7 +412,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\GameObject\PhysXObject.h" />
     <ClInclude Include="Source\GameObject\PhysXStaticObject.h" />
     <ClInclude Include="Source\GameObject\StaticMeshObject.h" />
-    <ClInclude Include="Source\GameObject\TypeObject.h" />
+    <ClInclude Include="Source\GameObject\ObjectType.h" />
     <ClInclude Include="Source\GameObject\Vehicle\Vehicle.h" />
     <ClInclude Include="Source\UI\ImGuiManager.h" />
     <ClInclude Include="..\ThirdParty\ImGui\imconfig.h" />

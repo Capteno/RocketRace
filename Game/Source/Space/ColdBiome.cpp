@@ -4,7 +4,7 @@
 #include "GameObject/DirectXMeshObject.h"
 #include "GameObject/DynamicMeshObject.h"
 #include "GameObject/PhysXStaticObject.h"
-#include "GameObject/TypeObject.h"
+#include "GameObject/ObjectType.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/CreationWithBlender.h"
@@ -93,22 +93,14 @@ namespace RocketRace
 	}
 
 	void ColdBiome::InitDeathZones() {
-		PxRigidStatic* pLakeRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, STypeObject::eDeadZone);
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(pLakeRigidStatic));
-
-		PxRigidStatic* pSmallLakeRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, STypeObject::eDeadZone);
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(pSmallLakeRigidStatic));
-
-		PxRigidStatic* pMiniLakeRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, STypeObject::eDeadZone);
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(pMiniLakeRigidStatic));
+		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone))));
+		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone))));
+		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone))));
 	}
 
 	void ColdBiome::InitIcyTerrain() {
-		PxRigidStatic* pLakeRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, STypeObject::eIceIn);
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(pLakeRigidStatic));
-
-		PxRigidStatic* pLakeBorderRigidStatic = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, STypeObject::eIceOut);
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(pLakeBorderRigidStatic));
+		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceIn))));
+		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceOut))));
 	}
 
 	void ColdBiome::InitBuildings() {
@@ -137,32 +129,32 @@ namespace RocketRace
 
 		OBJLoader loaderSnowmanSki1;
 		loaderSnowmanSki1.Load(LoadParams{ "BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderSnowmanSki1, "BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderSnowmanSki1, "BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderSnowmanSki2;
 		loaderSnowmanSki2.Load(LoadParams{ "BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/") });
-		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderSnowmanSki2, "BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderSnowmanSki2, "BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject2), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderPilarSki1;
 		loaderPilarSki1.Load(LoadParams{ "BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/") });
-		auto pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(loaderPilarSki1, "BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(loaderPilarSki1, "BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject3), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderPilarSki2;
 		loaderPilarSki2.Load(LoadParams{ "BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/") });
-		auto pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(loaderPilarSki2, "BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(loaderPilarSki2, "BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject4), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderPenguinFishing;
 		loaderPenguinFishing.Load(LoadParams{ "BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/") });
-		auto pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(loaderPenguinFishing, "BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(loaderPenguinFishing, "BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject5), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderWalrus;
 		loaderWalrus.Load(LoadParams{ "BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/") });
-		auto pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(loaderWalrus, "BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(loaderWalrus, "BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject6), std::pair<int, int>(1, INT_MAX));
 
 		InitFlags();
@@ -175,7 +167,7 @@ namespace RocketRace
 
 	void ColdBiome::InitBoostsMysteries() {
 		EraseAllBoostsMysteries();
-		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), STypeObject::eTriggerSuperSuperBoost, false);
+		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), ObjectType::SuperSuperBoost, false);
 		InitMysteriesBox(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Malus.txt"), false);
 		nbMysterieBoxTaken = 0;
 
@@ -197,15 +189,15 @@ namespace RocketRace
 		OBJLoader loaderMountain3;
 
 		loaderMountain1.Load(LoadParams{ "BiomeFroid_Montagne1.obj", DataPath("Models/BiomeFroid/Montagnes/")});
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMountain1, "BiomeFroid_Montagne1.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, STypeObject::eRelief, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMountain1, "BiomeFroid_Montagne1.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, ObjectType::Relief, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 
 		loaderMountain2.Load(LoadParams{ "BiomeFroid_Montagne2.obj", DataPath("Models/BiomeFroid/Montagnes/")});
-		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMountain2, "BiomeFroid_Montagne2.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, STypeObject::eRelief, true, false);
+		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMountain2, "BiomeFroid_Montagne2.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, ObjectType::Relief, true, false);
 		colliders.emplace_back(std::move(pGameObject2), std::pair<int, int>(1, INT_MAX));
 
 		loaderMountain3.Load(LoadParams{ "BiomeFroid_Montagne3.obj", DataPath("Models/BiomeFroid/Montagnes/")});
-		auto pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMountain3, "BiomeFroid_Montagne3.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, STypeObject::eRelief, true, false);
+		auto pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMountain3, "BiomeFroid_Montagne3.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, ObjectType::Relief, true, false);
 		colliders.emplace_back(std::move(pGameObject3), std::pair<int, int>(1, INT_MAX));
 	}
 
@@ -214,18 +206,18 @@ namespace RocketRace
 		OBJLoader loaderRock2;
 
 		loaderRock1.Load(LoadParams{ "BiomeFroid_BigRock.obj", DataPath("Models/BiomeFroid/Roches/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderRock1, "BiomeFroid_BigRock.obj", DataPath("Models/BiomeFroid/Roches/"), 0.3f, STypeObject::eRelief, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderRock1, "BiomeFroid_BigRock.obj", DataPath("Models/BiomeFroid/Roches/"), 0.3f, ObjectType::Relief, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, END_TURN_ROCK));
 
 		loaderRock2.Load(LoadParams{ "BiomeFroid_Avalanche.obj", DataPath("Models/BiomeFroid/Roches/") });
-		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderRock2, "BiomeFroid_Avalanche.obj", DataPath("Models/BiomeFroid/Roches/"), 0.3f, STypeObject::eRelief, true, false);
+		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderRock2, "BiomeFroid_Avalanche.obj", DataPath("Models/BiomeFroid/Roches/"), 0.3f, ObjectType::Relief, true, false);
 		colliders.emplace_back(std::move(pGameObject2), std::pair<int, int>(1, END_TURN_AVALANCHE));
 	}
 
 	void ColdBiome::InitJump() {
 		OBJLoader loaderJump;
 		loaderJump.Load(LoadParams{ "BiomeFroid_Saut2.obj", DataPath("Models/BiomeFroid/Props/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderJump, "BiomeFroid_Saut.obj", DataPath("Models/BiomeFroid/Props/"), 0.0f, STypeObject::eHardObject, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderJump, "BiomeFroid_Saut.obj", DataPath("Models/BiomeFroid/Props/"), 0.0f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 	}
 
@@ -233,7 +225,7 @@ namespace RocketRace
 		OBJLoader loaderExitWall;
 
 		loaderExitWall.Load(LoadParams{ "BiomeFroid_ExitWall.obj", DataPath("Models/BiomeFroid/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderExitWall, "BiomeFroid_ExitWall.obj", DataPath("Models/BiomeFroid/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderExitWall, "BiomeFroid_ExitWall.obj", DataPath("Models/BiomeFroid/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 	}
 
@@ -260,7 +252,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -271,47 +263,47 @@ namespace RocketRace
 
 		OBJLoader loaderHouse1;
 		loaderHouse1.Load(LoadParams{ "BiomeFroid_House1.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse1, "BiomeFroid_House1_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse1, "BiomeFroid_House1_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderHouse2;
 		loaderHouse2.Load(LoadParams{ "BiomeFroid_House2.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse2, "BiomeFroid_House2_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse2, "BiomeFroid_House2_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject2), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderHouse3;
 		loaderHouse3.Load(LoadParams{ "BiomeFroid_House3.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse3, "BiomeFroid_House3_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse3, "BiomeFroid_House3_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject3), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderHouse4;
 		loaderHouse4.Load(LoadParams{ "BiomeFroid_House4.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse4, "BiomeFroid_House4_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse4, "BiomeFroid_House4_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject4), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderHouse5;
 		loaderHouse5.Load(LoadParams{ "BiomeFroid_House5.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse5, "BiomeFroid_House5_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(loaderHouse5, "BiomeFroid_House5_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject5), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderMill;
 		loaderMill.Load(LoadParams{ "BiomeFroid_Moulin.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMill, "BiomeFroid_Moulin_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(loaderMill, "BiomeFroid_Moulin_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject6), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderChurch;
 		loaderChurch.Load(LoadParams{ "BiomeFroid_Church.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject7 = CreationWithBlender::CreateBiomeCollidersCooked(loaderChurch, "BiomeFroid_Church_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject7 = CreationWithBlender::CreateBiomeCollidersCooked(loaderChurch, "BiomeFroid_Church_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject7), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderWell1;
 		loaderWell1.Load(LoadParams{ "BiomeFroid_Puit1.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject8 = CreationWithBlender::CreateBiomeCollidersCooked(loaderWell1, "BiomeFroid_Puit1_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject8 = CreationWithBlender::CreateBiomeCollidersCooked(loaderWell1, "BiomeFroid_Puit1_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject8), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderWell2;
 		loaderWell2.Load(LoadParams{ "BiomeFroid_Puit2.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject9 = CreationWithBlender::CreateBiomeCollidersCooked(loaderWell2, "BiomeFroid_Puit2_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject9 = CreationWithBlender::CreateBiomeCollidersCooked(loaderWell2, "BiomeFroid_Puit2_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject9), std::pair<int, int>(1, INT_MAX));
 
 	}
@@ -336,7 +328,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -349,7 +341,7 @@ namespace RocketRace
 	void ColdBiome::InitCastle() {
 		OBJLoader loaderCastle;
 		loaderCastle.Load(LoadParams{ "BiomeFroid_Chateau.obj", DataPath("Models/BiomeFroid/Maison/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderCastle, "BiomeFroid_Chateau_collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderCastle, "BiomeFroid_Chateau_collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 	}
 
@@ -375,7 +367,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -393,7 +385,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -411,7 +403,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -429,7 +421,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur4Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur4Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -447,7 +439,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur5Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur5Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -465,7 +457,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -483,7 +475,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -501,7 +493,7 @@ namespace RocketRace
 			float rotX, rotY, rotZ, rotW;
 			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
 				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, STypeObject::eHardObject, false);
+				auto pGameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
 				colliders.emplace_back(std::move(pGameObject), std::pair<int, int>(1, INT_MAX));
 			}
 		}
@@ -553,7 +545,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -586,7 +578,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -616,7 +608,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -646,7 +638,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -676,7 +668,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						-0.3f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						true
 					);
@@ -701,7 +693,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						+0.0f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						false
 					);
@@ -726,7 +718,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						+0.0f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						false
 					);
@@ -751,7 +743,7 @@ namespace RocketRace
 						PxQuat(rotX, rotY, rotZ, 1.0f),
 						0.5f,
 						+0.0f,
-						STypeObject::eHardObject,
+						ObjectType::HardObject,
 						false,
 						false
 					);
@@ -764,12 +756,12 @@ namespace RocketRace
 	void ColdBiome::InitFlags() {
 		OBJLoader loaderFlagQuebec1;
 		loaderFlagQuebec1.Load(LoadParams{ "BiomeFroid_DrapeauQuebec1.obj", DataPath("Models/BiomeFroid/Drapeau/") });
-		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderFlagQuebec1, "BiomeFroid_DrapeauQuebec1.obj", DataPath("Models/BiomeFroid/Drapeau/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(loaderFlagQuebec1, "BiomeFroid_DrapeauQuebec1.obj", DataPath("Models/BiomeFroid/Drapeau/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject1), std::pair<int, int>(1, INT_MAX));
 
 		OBJLoader loaderFlagQuebec2;
 		loaderFlagQuebec2.Load(LoadParams{ "BiomeFroid_DrapeauQuebec2.obj", DataPath("Models/BiomeFroid/Drapeau/") });
-		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderFlagQuebec2, "BiomeFroid_DrapeauQuebec2.obj", DataPath("Models/BiomeFroid/Drapeau/"), 0.3f, STypeObject::eHardObject, true, false);
+		auto pGameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(loaderFlagQuebec2, "BiomeFroid_DrapeauQuebec2.obj", DataPath("Models/BiomeFroid/Drapeau/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(pGameObject2), std::pair<int, int>(1, INT_MAX));
 	}
 
@@ -814,28 +806,28 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::InitTriggChangeBiome() {
-		PxRigidStatic* pPhysXtriggChangBiome = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerChangingBiome);
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ChangingBiome);
 
-		if (pPhysXtriggChangBiome != nullptr) {
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggChangBiome);
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(pPhysXtriggChangBiome));
+		if (physicsBody.Actor()) {
+			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
+			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(physicsBody)));
 		}
 	}
 
 	void ColdBiome::InitTriggTunnel() {
 		//***
-		PxRigidStatic* pPhysXtriggTunnel1 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerEntryTunnel);
+		PhysicsBody entryPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::EntryTunnel);
 
-		if (pPhysXtriggTunnel1 != nullptr) {
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggTunnel1);
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(pPhysXtriggTunnel1));
+		if (entryPhysicsBody.Actor()) {
+			PhysXManager::GetInstance().GetScene()->addActor(*entryPhysicsBody.Actor());
+			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(entryPhysicsBody)));
 		}
 
-		PxRigidStatic* pPhysXtriggTunnel2 = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, STypeObject::eTriggerExitTunnel);
+		PhysicsBody exitPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ExitTunnel);
 
-		if (pPhysXtriggTunnel2 != nullptr) {
-			PhysXManager::GetInstance().GetScene()->addActor(*pPhysXtriggTunnel2);
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(pPhysXtriggTunnel2));
+		if (exitPhysicsBody.Actor()) {
+			PhysXManager::GetInstance().GetScene()->addActor(*exitPhysicsBody.Actor());
+			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(exitPhysicsBody)));
 		}
 	}
 
@@ -860,7 +852,7 @@ namespace RocketRace
 				PxQuat(quat.x, quat.y, quat.z, quat.w),
 				0.5f,
 				DIFF_RADIUS_HOUSE_1,
-				STypeObject::eHardObject,
+				ObjectType::HardObject,
 				false,
 				true
 			);
@@ -874,7 +866,7 @@ namespace RocketRace
 				PxQuat(quat.x, quat.y, -quat.z, quat.w),
 				0.5f,
 				DIFF_RADIUS_HOUSE_2,
-				STypeObject::eHardObject,
+				ObjectType::HardObject,
 				false,
 				true
 			);
@@ -971,7 +963,7 @@ namespace RocketRace
 
 	void ColdBiome::ReplaceBonusMalus() {
 		EraseAllBoosts();
-		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), STypeObject::eTriggerSuperSuperBoost, false);
+		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), ObjectType::SuperSuperBoost, false);
 
 		AddMysteriesBox(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Malus.txt"), false);
 		nbMysterieBoxTaken = 0;

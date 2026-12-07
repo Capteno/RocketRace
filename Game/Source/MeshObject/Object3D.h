@@ -3,6 +3,7 @@
 #include "Light/LightParams.h"
 #include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
+#include "Resources/resource.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
 
@@ -35,7 +36,6 @@ namespace RocketRace
 		std::vector<Vertex> vertices;
 		size_t nbVertices = 0;
 
-		ComPtr<ID3D11SamplerState> pSampleState;
 		DeviceD3D11* pDevice = nullptr;
 
 		// Pour l'objet 3D
@@ -44,12 +44,12 @@ namespace RocketRace
 
 		// Pour les effets et shaders
 		ComPtr<ID3D11Buffer> pConstantBuffer;
-		ComPtr<ID3D11InputLayout> pVertexLayout;
 
-		// Pour les ombres
+		// Shader
 		ID3DX11Effect* pEffect = nullptr;
 		ID3DX11EffectTechnique* pTechnique = nullptr;
 		ID3DX11EffectPass* pPass = nullptr;
+		ID3D11InputLayout* pVertexLayout = nullptr;
 
 		// Pour les ombres
 		ID3DX11Effect* pEffectSM = nullptr;
@@ -57,6 +57,7 @@ namespace RocketRace
 		ID3DX11EffectPass* pPassSM = nullptr;
 		ID3DX11EffectPass* pPassSMSpot = nullptr;
 		ID3DX11EffectPass* pPassSMProj = nullptr;
+		ID3D11InputLayout* pVertexLayoutSM = nullptr;
 
 		struct ShadersParams // toujours un multiple de 16 pour les constantes
 		{
@@ -81,19 +82,7 @@ namespace RocketRace
 			DirectX::XMMATRIX	matLightWorldViewProj;	// la matrice totale
 		};
 
-		// Détache la texture du shader avant de réutiliser la ressource comme cible de rendu (shadow map, post-process).
-		// Même effet que SetResource(nullptr), mais l'annotation SAL de SetResource refuse nullptr alors que celle de SetResourceArray l'accepte.
-		static void DetachTexture(ID3DX11EffectShaderResourceVariable* variable)
-		{
-			ID3D11ShaderResourceView* none = nullptr;
-			variable->SetResourceArray(&none, 0, 1);
-		}
-
 	public:
-
-		DirectX::XMMATRIX GetMatRot() noexcept { return matRotation; }
-		DirectX::XMMATRIX GetMatWorld() noexcept { return matWorld; }
-
 		Object3D() noexcept;
 		virtual ~Object3D() = default;
 
@@ -128,7 +117,5 @@ namespace RocketRace
 			matTranslation = newMatTranslation;
 			UpdateMatWorld();
 		}
-
-		void CreateSamplerState();
 	};
 } // namespace RocketRace

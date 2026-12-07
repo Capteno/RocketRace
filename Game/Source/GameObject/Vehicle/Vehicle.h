@@ -13,7 +13,7 @@
 
 namespace RocketRace
 {
-	class Vehicle : public DynamicMeshObject
+	class Vehicle : public DirectXMeshObject
 	{
 	public:
 		Vehicle();
@@ -25,15 +25,16 @@ namespace RocketRace
 		void StepPhysics(float timestep);
 		void Update();
 		void Cleanup();
+		void SimulateGravity();
 
 		void initMaterialFrictionTable() noexcept;
 		void UpdateMaterialFrictionTable(bool isOnIce);
 
-
+		physx::PxRigidBody* GetRigidDynamic() noexcept { return rigidBody; }
 		snippetvehicle2::EngineDriveVehicle* GetVehiclePX() noexcept { return &gVehicle; }
-		physx::PxVec3 GetPosition() { return rigidDynamic->getGlobalPose().p; }
-		physx::PxQuat GetRotation() { return rigidDynamic->getGlobalPose().q; }
-		float GetAngle() { return atan2(rigidDynamic->getGlobalPose().p.y, rigidDynamic->getGlobalPose().p.z); }
+		physx::PxVec3 GetPosition() { return rigidBody->getGlobalPose().p; }
+		physx::PxQuat GetRotation() { return rigidBody->getGlobalPose().q; }
+		float GetAngle() { return atan2(rigidBody->getGlobalPose().p.y, rigidBody->getGlobalPose().p.z); }
 		physx::PxReal GetDefaultMaterialFriction() const noexcept { return gPhysXDefaultMaterialFriction; }
 
 		void SetPressKeyAccel(bool value) noexcept { pressKeyAccel = value; }
@@ -62,10 +63,11 @@ namespace RocketRace
 	private:
 
 		// PhysX objects
-		physx::PxPhysics* gPhysics;
-		physx::PxScene* gScene;
-		physx::PxMaterial* gMaterial;
-		physx::PxFoundation* gFoundation;
+		physx::PxPhysics* gPhysics			= nullptr;
+		physx::PxScene* gScene				= nullptr;
+		physx::PxMaterial* gMaterial		= nullptr;
+		physx::PxFoundation* gFoundation	= nullptr;
+		physx::PxRigidBody* rigidBody		= nullptr;
 
 		//The vehicle with engine drivetrain
 		snippetvehicle2::EngineDriveVehicle gVehicle;

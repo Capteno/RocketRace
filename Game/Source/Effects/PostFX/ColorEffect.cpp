@@ -18,36 +18,16 @@ namespace RocketRace
 {
 	void ColorEffect::InitEffect()
 	{
-		// Compilation et chargement du vertex shader
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-
-		// Création d’un tampon pour les constantes du VS
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(PostFXParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
+		pConstantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(pDevice->GetD3DDevice());
 
 		// ================== Shader ==================
-		pEffect = ShaderManager::GetInstance().GetShader("InvColor").GetEffect();
+		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("InvColor").GetEffect();
+		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("InvColor").GetInputLayout();
 
 		colorPass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("Color");
 		blurHPass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("BlurHorizontal");
 		blurVPass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("BlurVertical");
 		combinePass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("Combine");
-
-		// Créer l’organisation des sommets pour le VS de notre effet
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		colorPass->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
-		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Vertex::layout, Vertex::numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
-
-		CreateSamplerState();
 	}
 
 	void ColorEffect::UpdateSize()
@@ -120,7 +100,7 @@ namespace RocketRace
 		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Le sampler state 
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 
 		
 
@@ -135,7 +115,7 @@ namespace RocketRace
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		DetachTexture(variablePostFXTexture);
+		DXCreate::DetachTexture(variablePostFXTexture);
 		colorPass->Apply(0, pImmediateContext);
 
 		// =============== Flou horizontal ===============
@@ -149,7 +129,7 @@ namespace RocketRace
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		DetachTexture(variablePostFXTexture);
+		DXCreate::DetachTexture(variablePostFXTexture);
 		blurHPass->Apply(0, pImmediateContext);
 
 		// =============== Flou vertical ===============
@@ -163,7 +143,7 @@ namespace RocketRace
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		DetachTexture(variablePostFXTexture);
+		DXCreate::DetachTexture(variablePostFXTexture);
 		blurVPass->Apply(0, pImmediateContext);
 
 		// =============== Combine ===============
@@ -180,8 +160,8 @@ namespace RocketRace
 
 		pImmediateContext->DrawIndexed(6, 0, 0);
 
-		DetachTexture(variablePostFXTexture);
-		DetachTexture(variablePostFXTexture2);
+		DXCreate::DetachTexture(variablePostFXTexture);
+		DXCreate::DetachTexture(variablePostFXTexture2);
 		combinePass->Apply(0, pImmediateContext);
 	}
 

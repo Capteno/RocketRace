@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "GameObject/PhysXStaticObject.h"
 
 #include "PhysX/PhysXManager.h"
@@ -9,18 +9,5 @@ using namespace physx;
 
 namespace RocketRace
 {
-	PhysXStaticObject::PhysXStaticObject() noexcept {
-		rigidStatic = nullptr;
-	}
-
-	PhysXStaticObject::~PhysXStaticObject() {
-		if (rigidStatic) {
-			rigidStatic->release();
-			rigidStatic = nullptr;
-		}
-	}
-
-	PhysXStaticObject::PhysXStaticObject(PxRigidStatic* _rigidStatic) noexcept {
-		rigidStatic = _rigidStatic;
-	}
+	PhysXStaticObject::PhysXStaticObject(PhysicsBody _physicsBody) noexcept : physicsBody{std::move(_physicsBody)} {}
 } // namespace RocketRace

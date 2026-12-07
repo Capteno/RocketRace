@@ -1,5 +1,4 @@
-#pragma once
-#include "MeshObject/Object3D.h"
+﻿#pragma once
 #include "UI/SpriteRenderer.h"
 
 #include <memory>
@@ -8,11 +7,26 @@
 
 namespace RocketRace
 {
-	class ParticleRenderer : public Object3D
+	class ParticleRenderer
 	{
+	private:
+		DeviceD3D11* pDevice = nullptr;
+
+		// Pour l'objet 3D
+		ComPtr<ID3D11Buffer> pVertexBuffer;
+
+		// Pour les effets et shaders
+		ComPtr<ID3D11Buffer> pConstantBuffer;
+
+		ID3DX11Effect* pEffect = nullptr;
+		ID3DX11EffectTechnique* pTechnique = nullptr;
+		ID3DX11EffectPass* pPass = nullptr;
+
+		ID3D11InputLayout* pVertexLayout = nullptr;
+
 	public:
 		ParticleRenderer();
-		void Draw() override;
+		void Draw();
 		void SetPosDim(int _x, int _y, int _dx = 0, int _dy = 0);
 		size_t AddPanel(const std::string& TextureName, const DirectX::XMFLOAT3& _position, float _dx = 0.0f, float _dy = 0.0f);
 		void ClearSprites() noexcept { tabSprites.clear(); }
@@ -30,12 +44,11 @@ namespace RocketRace
 			//Attributs pertinents uniquement pout les panneaux
 			/*XMFLOAT3 position;
 			XMFLOAT2 dimension;*/
-			CSprite() noexcept
-				: bPanel(false)
-				, pTextureD3D(nullptr)
+			CSprite() noexcept : bPanel(false), pTextureD3D(nullptr)
 			{
 			}
 		};
+
 		class CPanel : public CSprite
 		{
 		public:
@@ -47,7 +60,7 @@ namespace RocketRace
 			}
 		};
 
-		static CSpriteVertex verts[6];
+		static SpriteVertex verts[6];
 
 		virtual void InitEffect();
 

@@ -50,9 +50,12 @@ namespace RocketRace
 		ComPtr<ID3D11BlendState> alphaBlendEnable;
 		ComPtr<ID3D11BlendState> alphaBlendDisable;
 
+		ComPtr<ID3D11SamplerState> pSampleState;
+
 		ComPtr<ID3D11Debug> debug;
 
 		void InitBlendStates();
+		void CreateSamplerState();
 	public:
 		DeviceD3D11(const CDS_MODE cdsMode, const HWND hWnd);
 		~DeviceD3D11();
@@ -60,18 +63,19 @@ namespace RocketRace
 		DeviceD3D11(const DeviceD3D11&) = delete;
 		DeviceD3D11& operator=(const DeviceD3D11&) = delete;
 
-		uint32_t GetWidth() const noexcept { return widthWindow; }
-		uint32_t GetHeight() const noexcept { return heightWindow; }
+		uint32_t GetWidth()		const noexcept { return widthWindow; }
+		uint32_t GetHeight()	const noexcept { return heightWindow; }
 
-		uint32_t GetScreenWidth() const noexcept { return widthScreen; }
-		uint32_t GetScreenHeight() const noexcept { return heightScreen; }
+		uint32_t GetScreenWidth()	const noexcept { return widthScreen; }
+		uint32_t GetScreenHeight()	const noexcept { return heightScreen; }
 
-		ID3D11Device* GetD3DDevice() noexcept { return pD3DDevice.Get(); }
-		ID3D11DeviceContext* GetImmediateContext() noexcept { return pImmediateContext.Get(); }
-		IDXGISwapChain* GetSwapChain() noexcept { return pSwapChain.Get(); }
-		ID3D11RenderTargetView* GetRenderTargetView() noexcept { return pRenderTargetView.Get(); }
-		ID3D11DepthStencilView* GetDepthStencilView() noexcept { return pDepthStencilView.Get(); }
-		ID3D11DepthStencilState* GetDepthStencilState() noexcept { return pDepthStencilState.Get(); }
+		ID3D11Device* GetD3DDevice()						noexcept { return pD3DDevice.Get(); }
+		ID3D11DeviceContext* GetImmediateContext()			noexcept { return pImmediateContext.Get(); }
+		IDXGISwapChain* GetSwapChain()						noexcept { return pSwapChain.Get(); }
+		ID3D11RenderTargetView* GetRenderTargetView()		noexcept { return pRenderTargetView.Get(); }
+		ID3D11DepthStencilView* GetDepthStencilView()		noexcept { return pDepthStencilView.Get(); }
+		ID3D11DepthStencilState* GetDepthStencilState()		noexcept { return pDepthStencilState.Get(); }
+		ID3D11SamplerState* GetSamplerState()				noexcept { return pSampleState.Get(); }
 
 		ID3D11Texture2D* GetShadowMaps() noexcept;
 		ID3D11DepthStencilView* GetShadowMapDSV(LightId lightId) noexcept;

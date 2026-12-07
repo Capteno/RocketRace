@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Device/DeviceD3D11.h"
 #include "Utils/DXCreate.h"
 
@@ -7,9 +7,20 @@
 #include <memory>
 #include <string.h>
 #include <string>
+
 #pragma comment(lib, "gdiplus.lib")
 namespace RocketRace
 {
+	enum AlignmentLine { TOP, BOT, CENTERLINE };
+	enum AlignmentCol { LEFT, RIGHT, CENTERCOL };
+
+	constexpr Gdiplus::StringAlignment gdiAlignments[] =
+	{
+		Gdiplus::StringAlignmentNear,
+		Gdiplus::StringAlignmentFar, 
+		Gdiplus::StringAlignmentCenter
+	};
+
 	class TextRenderer
 	{
 	public:
@@ -18,12 +29,9 @@ namespace RocketRace
 		void Write(const std::wstring& s);
 		void ChangeBrush(DirectX::XMINT4);
 		void ChangeBackground(DirectX::XMINT4);
-		void AlignTop();
-		void AlignBot();
-		void AlignCenterLine();
-		void AlignCenterCol();
-		void AlignRight();
-		void AlignLeft();
+
+		void Align(AlignmentLine alignLine, AlignmentCol alignCol);
+
 		ID3D11ShaderResourceView* GetTextureView() noexcept { return pTextureView.Get(); }
 		static void Init();
 		static void Close() noexcept;

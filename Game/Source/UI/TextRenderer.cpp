@@ -114,30 +114,16 @@ namespace RocketRace
 		Gdiplus::Rect zone{0, 0, static_cast<INT>(TexWidth), static_cast<INT>(TexHeight)};
 		pCharBitmap->LockBits(&zone, Gdiplus::ImageLockModeRead, PixelFormat32bppARGB, &bmData);
 
-		pDeviceD3D11->GetImmediateContext()->UpdateSubresource(pTexture.Get(), 0, 0,
-			bmData.Scan0, TexWidth * 4, 0);
+		pDeviceD3D11->GetImmediateContext()->UpdateSubresource(pTexture.Get(), 0, 0, bmData.Scan0, TexWidth * 4, 0);
 		pCharBitmap->UnlockBits(&bmData);
 	}
 
 	void TextRenderer::ChangeBrush(DirectX::XMINT4 color) { pBlackBrush->SetColor(ToGdiplusColor(color)); }
 	void TextRenderer::ChangeBackground(DirectX::XMINT4 color) { pBackgroundColor = ToGdiplusColor(color); }
 
-	void TextRenderer::AlignTop() {
-		stringFormat.SetLineAlignment(Gdiplus::StringAlignmentNear);
-	}
-	void TextRenderer::AlignBot() {
-		stringFormat.SetLineAlignment(Gdiplus::StringAlignmentFar);
-	}
-	void TextRenderer::AlignCenterLine() {
-		stringFormat.SetLineAlignment(Gdiplus::StringAlignmentCenter);
-	}
-	void TextRenderer::AlignCenterCol() {
-		stringFormat.SetAlignment(Gdiplus::StringAlignmentCenter);
-	}
-	void TextRenderer::AlignRight() {
-		stringFormat.SetAlignment(Gdiplus::StringAlignmentFar);
-	}
-	void TextRenderer::AlignLeft() {
-		stringFormat.SetAlignment(Gdiplus::StringAlignmentNear);
+	void TextRenderer::Align(AlignmentLine alignLine, AlignmentCol alignCol)
+	{
+		stringFormat.SetLineAlignment(gdiAlignments[alignLine]);
+		stringFormat.SetAlignment(gdiAlignments[alignCol]);
 	}
 }

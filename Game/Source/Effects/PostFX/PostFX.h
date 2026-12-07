@@ -1,16 +1,30 @@
 ﻿#pragma once 
-#include "MeshObject/Object3D.h"
+#include "Device/DeviceD3D11.h"
 #include "MeshObject/Vertex.h"
-#include "Utils/DXCreate.h"
 
 namespace RocketRace
 {
-	class PostFX : public Object3D {
+	class PostFX {
 	protected:
 		struct PostFXParams // toujours un multiple de 16 pour les constantes
 		{
 			DirectX::XMFLOAT4	padding;			// Ne sert à rien, garanti le multiple de 16
 		};
+
+		DeviceD3D11* pDevice = nullptr;
+
+		// Pour l'objet 3D
+		ComPtr<ID3D11Buffer> pVertexBuffer;
+		ComPtr<ID3D11Buffer> pIndexBuffer;
+
+		// Pour les effets et shaders
+		ComPtr<ID3D11Buffer> pConstantBuffer;
+
+		ID3DX11Effect* pEffect = nullptr;
+		ID3DX11EffectTechnique* pTechnique = nullptr;
+		ID3DX11EffectPass* pPass = nullptr;
+
+		ID3D11InputLayout* pVertexLayout = nullptr;
 
 	public:
 		PostFX();
@@ -21,21 +35,21 @@ namespace RocketRace
 
 		virtual void Draw() = 0;
 
-		void SetupRenderContext(ID3D11DeviceContext* pImmediateContext)
+		void SetupRenderContext(ID3D11DeviceContext* ctx)
 		{
 			// Choisir la topologie des primitives 
-			pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+			ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 			// Source des sommets 
 			constexpr UINT stride = sizeof(Vertex);
 			constexpr UINT offset = 0;
-			pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+			ctx->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 			// Source des index 
-			pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+			ctx->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 			// input layout des sommets 
-			pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+			ctx->IASetInputLayout(pVertexLayout);
 		}		
 	};
 }

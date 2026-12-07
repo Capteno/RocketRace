@@ -103,7 +103,7 @@ namespace RocketRace
 
 	void StormMesh::Draw()
 	{
-		if (pTextureD3D == nullptr || !CameraManager::GetInstance().IsObjectInFrustrum(GetBoundingBox())) // pas de texture (SetTexture non appelé) ou hors du frustrum : rien à dessiner
+		if (pTextureD3D == nullptr || !CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // pas de texture (SetTexture non appelé) ou hors du frustum : rien à dessiner
 		{
 			return;
 		}
@@ -123,7 +123,7 @@ namespace RocketRace
 		pImmediateContext->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
+		pImmediateContext->IASetInputLayout(pVertexLayout);
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
@@ -159,7 +159,7 @@ namespace RocketRace
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
 		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
+		variableSampler->SetSampler(0, pDevice->GetSamplerState());
 
 		// **** Rendu de l’objet 
 		pPass->Apply(0, pImmediateContext);
@@ -169,37 +169,14 @@ namespace RocketRace
 
 	void StormMesh::InitEffect()
 	{
-		// Compilation et chargement du vertex shader 
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-		// Création d’un tampon pour les constantes du VS 
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
+		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
 
 		// Pour l’effet 
-		pEffect = ShaderManager::GetInstance().GetShader("Storm").GetEffect();
+		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("Storm").GetEffect();
+		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Storm").GetInputLayout();
+
 		pTechnique = pEffect->GetTechniqueByIndex(0);
 		pPass = pTechnique->GetPassByIndex(0);
-
-		// Créer l’organisation des sommets pour le VS de notre effet 
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		pPass->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2;
-		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex,
-			&effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = DXCreate::InputLayout(pD3DDevice, Vertex::layout,
-			Vertex::numElements,
-			vsCodePtr,
-			vsCodeLen,
-			DXE_CREATIONLAYOUT);
-
-		CreateSamplerState();
 	}
 
 	void StormMesh::SetTexture(Texture* pTexture) noexcept

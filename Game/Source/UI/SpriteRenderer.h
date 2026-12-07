@@ -1,32 +1,49 @@
 ﻿#pragma once
 #include "Device/DeviceD3D11.h"
-#include "MeshObject/Object3D.h"
 
 #include <memory>
 #include <string>
 #include <vector>
 namespace RocketRace
 {
-	class CSpriteVertex
+	class SpriteVertex
 	{
 	public:
-		CSpriteVertex() = default;
-		CSpriteVertex(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT2& texCoord) noexcept
+		SpriteVertex() = default;
+		SpriteVertex(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT2& texCoord) noexcept
 			: m_Position(position)
 			, m_TexCoord(texCoord)
 		{
 		}
+
 	public:
 		static UINT numElements;
 		static D3D11_INPUT_ELEMENT_DESC layout[];
 		DirectX::XMFLOAT3 m_Position;
 		DirectX::XMFLOAT2 m_TexCoord;
 	};
-	class SpriteRenderer : public Object3D
+
+	class SpriteRenderer
 	{
+	private:
+		DeviceD3D11* pDevice = nullptr;
+
+		// Pour l'objet 3D
+		ComPtr<ID3D11Buffer> pVertexBuffer;
+
+		// Pour les effets et shaders
+		ComPtr<ID3D11Buffer> pConstantBuffer;
+
+		ID3DX11Effect* pEffect = nullptr;
+		ID3DX11EffectTechnique* pTechnique = nullptr;
+		ID3DX11EffectPass* pPass = nullptr;
+
+		ID3D11InputLayout* pVertexLayout = nullptr;
+
+
 	public:
 		SpriteRenderer(std::string s = "Sprite1");
-		void Draw() override;
+		void Draw();
 		void SetPosDim(int _x, int _y, int _dx = 0, int _dy = 0);
 		size_t AddSprite(std::string TextureName, int _x, int _y, int _dx = 0, int _dy = 0);
 		size_t AddSpriteText(ID3D11ShaderResourceView* pTexture, int _x, int _y);
@@ -69,6 +86,7 @@ namespace RocketRace
 			{
 			}
 		}; 
+
 		class CPanel : public CSprite
 		{
 		public:
@@ -79,7 +97,8 @@ namespace RocketRace
 				bPanel = true;
 			}
 		};
-		static CSpriteVertex verts[6];
+
+		static SpriteVertex verts[6];
 
 		std::string shaderName;
 		virtual void InitEffect();

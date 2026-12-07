@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Effects/Shader.h"
 #include "Utils/Singleton.h"
 
@@ -13,8 +13,9 @@ namespace RocketRace
 		std::map<std::string, Shader> shaders;
 
 	public:
+		template <class T>
 		Shader& GetShader(const std::string& name) {
-			return shaders.try_emplace(name, name).first->second;
+			return shaders.try_emplace(name, name, T::layout, T::numElements).first->second;
 		}
 	};
 } // namespace RocketRace

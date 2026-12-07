@@ -2,6 +2,7 @@
 #include "Particle/ParticleRenderer.h"
 
 #include "Camera/CameraManager.h"
+#include "Core/WindowsEngine.h"
 #include "Effects/ShaderManager.h"
 #include "Render/Texture/TextureManager.h"
 #include "Resources/resource.h"
@@ -16,17 +17,18 @@
 using namespace DirectX;
 namespace RocketRace
 {
-	CSpriteVertex ParticleRenderer::verts[6] = {
-		CSpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
-		CSpriteVertex(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
-		CSpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
-		CSpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
-		CSpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
-		CSpriteVertex(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
+	SpriteVertex ParticleRenderer::verts[6] = {
+		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
+		SpriteVertex(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
+		SpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
+		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
+		SpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
+		SpriteVertex(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
 	};
 
 	ParticleRenderer::ParticleRenderer()
 	{
+		pDevice = WindowsEngine::GetInstance().GetDevice();
 		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
@@ -43,106 +45,57 @@ namespace RocketRace
 	}
 	void ParticleRenderer::InitEffect()
 	{
-		// Compilation et chargement du vertex shader
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
-		// Création d’un tampon pour les constantes de l’effet
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_DEFAULT;
-		bd.ByteWidth = sizeof(ShadersParams);
-		bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-		bd.CPUAccessFlags = 0;
-		pConstantBuffer = DXCreate::Buffer(pD3DDevice, bd, nullptr, 0);
+		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
 
 		// Pour l’effet
-		pEffect = ShaderManager::GetInstance().GetShader("Sprite1").GetEffect();
+		pEffect = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetEffect();
+		pVertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetInputLayout();
+
 		pTechnique = pEffect->GetTechniqueByIndex(0);
 		pPass = pTechnique->GetPassByIndex(0);
-
-		// Créer l’organisation des sommets pour le VS de notre effet
-		D3DX11_PASS_SHADER_DESC effectVSDesc;
-		pPass->GetVertexShaderDesc(&effectVSDesc);
-		D3DX11_EFFECT_SHADER_DESC effectVSDesc2; effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex,
-			&effectVSDesc2);
-		const void* vsCodePtr = effectVSDesc2.pBytecode;
-		const unsigned vsCodeLen = effectVSDesc2.BytecodeLength;
-		pVertexLayout = DXCreate::InputLayout(pD3DDevice,
-			CSpriteVertex::layout,
-			CSpriteVertex::numElements,
-			vsCodePtr,
-			vsCodeLen,
-			DXE_CREATIONLAYOUT);
-
-		// Initialisation des paramètres de sampling de la texture
-		CreateSamplerState();
 	}
 
 	void ParticleRenderer::Draw()
 	{
-		unsigned int stride;
-		unsigned int offset;
-
 		// Obtenir le contexte
-		ID3D11DeviceContext* pImmediateContext =
-			pDevice->GetImmediateContext();
-		ShadersParams sp{};
-		//sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matPosDim/* * rotation*/ * viewProj);
-		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr,
-			&sp, 0, 0);
-		ID3DX11EffectConstantBuffer* pCB =
-			pEffect->GetConstantBufferByName("param");
-		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture =
-			pEffect->GetVariableByName("textureEntree")->AsShaderResource();
-		pCB->SetConstantBuffer(pConstantBuffer.Get());
-
-		// Choisir la topologie des primitives
-		pImmediateContext->IASetPrimitiveTopology(
-			D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-		// Source des sommets
-		stride = sizeof(CSpriteVertex);
-		offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride,
-			&offset);
-		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout.Get());
-		// Le sampler state
-		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pSampleState.Get());
-		/*ID3DX11EffectConstantBuffer**/ pCB =
-			pEffect->GetConstantBufferByName("param");
-		/*ID3DX11EffectShaderResourceVariable**/ variableTexture;
-		variableTexture =
-			pEffect->GetVariableByName("textureEntree")->AsShaderResource();
-		const XMMATRIX& viewProj =
-			CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
+		ID3D11DeviceContext* ctx = pDevice->GetImmediateContext();
 		
-		// Faire le rendu de tous nos sprites
-		for (int i = 0; i < tabSprites.size(); ++i)
-		{
-			if (tabSprites[i].second) {//On regarde si le sprite doit être affiché
-				// Initialiser et sélectionner les « constantes » de l’effet
-				XMVECTOR dirToCamera = -XMVector3Normalize(CameraManager::GetInstance().GetCurrentCamera()->GetPosition() - tabSprites[i].first->position);
-				//const XMMATRIX& rotation = XMMatrixLookToLH(tabSprites[i].first->position, dirToCamera, -tabSprites[i].first->position);
-				XMVECTOR right = XMVector3Cross(dirToCamera, CameraManager::GetInstance().GetCurrentCamera()->GetUp());
-				auto up = XMVector3Cross(dirToCamera, right);
-				auto rotation = XMMATRIX(
-					right,    // Colonne 1 : Right
-					up,       // Colonne 2 : Up
-					dirToCamera,  // Colonne 3 : Forward
-					XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f) // Colonne 4 : Translation (0)
-				);
+		ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		constexpr UINT stride = sizeof(SpriteVertex);
+		constexpr UINT offset = 0;
+		ctx->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+		ctx->IASetInputLayout(pVertexLayout);
+		pEffect->GetVariableByName("SampleState")->AsSampler()->SetSampler(0, pDevice->GetSamplerState());
 
-				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matScaling * rotation* tabSprites[i].first->matTranslation * viewProj);
-				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr,
-					&sp, 0, 0);
-				pCB->SetConstantBuffer(pConstantBuffer.Get());
-				// Activation de la texture
-				variableTexture->SetResource(tabSprites[i].first->pTextureD3D);
-				pPass->Apply(0, pImmediateContext);
-				// **** Rendu de l’objet
-				pImmediateContext->Draw(6, 0);
+		ID3DX11EffectConstantBuffer* pCB = pEffect->GetConstantBufferByName("param");
+		pCB->SetConstantBuffer(pConstantBuffer.Get());
+		ID3DX11EffectShaderResourceVariable* variableTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
+		
+		Camera& camera = *CameraManager::GetInstance().GetCurrentCamera();
+		const XMMATRIX viewProj = camera.GetMatViewProj();
+		const XMVECTOR camPos = camera.GetPosition();
+		const XMVECTOR camUp = camera.GetUp();
+		
+		ShadersParams sp{};
+		for (const auto& [sprite, visible] : tabSprites)
+		{
+			if (visible) {
+				// Initialiser et sélectionner les « constantes » de l’effet
+				const XMVECTOR dirToCamera = -XMVector3Normalize(camPos - sprite->position);
+				const XMVECTOR right = XMVector3Cross(dirToCamera, camUp);
+				const XMVECTOR up = XMVector3Cross(dirToCamera, right);
+				const XMMATRIX rotation {
+					right,			// Colonne 1 : Right
+					up,				// Colonne 2 : Up
+					dirToCamera,	// Colonne 3 : Forward
+					XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f) // Colonne 4 : Translation (0)
+				};
+
+				sp.matWVP = XMMatrixTranspose(sprite->matScaling * rotation* sprite->matTranslation * viewProj);
+				ctx->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
+				variableTexture->SetResource(sprite->pTextureD3D);
+				pPass->Apply(0, ctx);
+				ctx->Draw(6, 0);
 			}
 		}
 	}

@@ -1,7 +1,6 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "UI/UIText.h"
 
-#include "UI/functions.h"
 #include "UI/TextRenderer.h"
 
 #include <cstdlib>
@@ -13,24 +12,15 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	UIText::UIText(std::unique_ptr<TextRenderer> _textRenderer, XMFLOAT2 _position, XMFLOAT2 _size, XMINT4 _brushColor, XMINT4 _backgroundColor, size_t k, std::function<void()>& _f)
+	UIText::UIText(std::unique_ptr<TextRenderer> _textRenderer, XMFLOAT2 _position, XMFLOAT2 _size, XMINT4 _brushColor, XMINT4 _backgroundColor, size_t k, const std::function<void()>& _f)
 		: textRenderer(std::move(_textRenderer)), brushColor(_brushColor), backgroundColor(_backgroundColor){
 		positionRatio = _position;
 		sizeRatio = _size;
 		isDisplayed = true;
 		key = k;
 		f = _f;
-		isButton = true;
 	}
-	UIText::UIText(std::unique_ptr<TextRenderer> _textRenderer, XMFLOAT2 _position, XMFLOAT2 _size, XMINT4 _brushColor, XMINT4 _backgroundColor, size_t k)
-		: textRenderer(std::move(_textRenderer)), brushColor(_brushColor), backgroundColor(_backgroundColor) {
-		positionRatio = _position;
-		sizeRatio = _size;
-		isDisplayed = true;
-		key = k;
-		f = f_void;
-		isButton = false;
-	}
+
 	void UIText::Update(const std::wstring& str) {
 		text = str;
 		textRenderer->Write(str);

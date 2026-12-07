@@ -17,8 +17,5 @@ namespace RocketRace
 
 		void Draw() override;
 		void DrawShadowMap(LightId lightId) override;
-
-		void SetTexture(Texture* pTexture) noexcept;
 	};
-
 }

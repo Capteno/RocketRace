@@ -1,6 +1,8 @@
-#pragma once
+﻿#pragma once
 
+#include "GameObject/PhysicsBody.h"
 #include "GameObject/PhysXObject.h"
+
 
 #include <PxPhysicsAPI.h>
 
@@ -8,16 +10,12 @@ namespace RocketRace
 {
 	class PhysXDynamicObject : public PhysXObject {
 	protected:
-		physx::PxRigidBody* rigidDynamic;
+		PhysicsBody physicsBody;
 
 	public:
-		PhysXDynamicObject() noexcept;
-		PhysXDynamicObject(const PhysXDynamicObject&) = default;
-		PhysXDynamicObject& operator=(const PhysXDynamicObject&) = default;
-		PhysXDynamicObject(physx::PxRigidBody* rigidDynamic) noexcept;
-		virtual ~PhysXDynamicObject();
+		PhysXDynamicObject() noexcept = default;
+		PhysXDynamicObject(PhysicsBody _physicsBody) noexcept;
 
-		physx::PxRigidBody* GetRigidDynamic() noexcept { return rigidDynamic; }
-		void SetRigidDynamic(physx::PxRigidBody* _rigidDynamic) noexcept { rigidDynamic = _rigidDynamic; }
+		physx::PxRigidBody* GetRigidDynamic() noexcept { return physicsBody.AsDynamic(); }
 	};
 } // namespace RocketRace
