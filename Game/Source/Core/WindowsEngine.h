@@ -10,6 +10,7 @@
 #include "Input/InputManager.h"
 #include "Light/LightId.h"
 #include "Light/LightManager.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshRenderer.h"
 #include "Particle/ParticleManager.h"
 #include "PhysX/PhysXManager.h"
@@ -143,6 +144,7 @@ namespace RocketRace
 		AudioManager		audioManager;
 		PhysXManager		physXManager;
 		TextureManager		textureManager;
+		MeshManager			meshManager;
 		ShaderManager		shaderManager;
 		OBJLoaderManager	objLoaderManager;
 		CameraManager		cameraManager;

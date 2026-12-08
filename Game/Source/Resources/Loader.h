@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <string>
 #include <vector>
@@ -51,5 +51,7 @@ namespace RocketRace
 		virtual const DirectX::XMFLOAT3& GetPosition(size_t vertexIndex) const = 0;
 		virtual const DirectX::XMFLOAT2& GetTexCoord(size_t vertexIndex) const = 0;
 		virtual const DirectX::XMFLOAT3& GetNormal(size_t vertexIndex) const = 0;
+
+		virtual const std::string& GetSourcePath() const = 0;
 	};
 } // namespace RocketRace 

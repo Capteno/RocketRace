@@ -1,4 +1,4 @@
-#pragma once 
+﻿#pragma once 
 #include "MeshObject/Object3D.h"
 #include "Render/Texture/Texture.h"
 
@@ -20,5 +20,4 @@ namespace RocketRace
 
 		void SetTexture(Texture* pTexture) noexcept;
 	};
-
 }

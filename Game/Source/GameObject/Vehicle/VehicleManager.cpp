@@ -24,7 +24,7 @@ namespace RocketRace
 		OBJLoader loaderCar;
 		loaderCar.Load(LoadParams{ "car.obj", DataPath("Models/Global/Utils/") });
 
-		std::unique_ptr<VehicleMesh> pCar = std::make_unique<VehicleMesh>(loaderCar, WindowsEngine::GetInstance().GetDevice());
+		std::unique_ptr<VehicleMesh> pCar = std::make_unique<VehicleMesh>(loaderCar);
 		pCar->UpdateMatScaling(XMMatrixScaling(2.0f, 2.0f, 2.0f));
 		pCar->UpdateMatTranslation(XMMatrixTranslation(INIT_TRANSFORM_VEHICLE.p.x, INIT_TRANSFORM_VEHICLE.p.y, INIT_TRANSFORM_VEHICLE.p.z));
 

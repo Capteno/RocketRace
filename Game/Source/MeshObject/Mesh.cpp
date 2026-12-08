@@ -109,8 +109,10 @@ namespace RocketRace
 		format = DXGI_FORMAT_R32_UINT;
 	}
 
-	void Mesh::MakeStormMesh(float dx, float dy, float dz)
+	Mesh Mesh::MakeStormMesh(float dx, float dy, float dz)
 	{
+		Mesh mesh;
+
 		// Les points 
 		XMFLOAT3 point[8] =
 		{
@@ -145,7 +147,7 @@ namespace RocketRace
 			Vertex(point[1], n2, XMFLOAT2(0.0f, 1.0f))
 		};
 
-		InitBoundingBox(verts);
+		mesh.InitBoundingBox(verts);
 
 		uint16_t index_block[12] =
 		{
@@ -170,7 +172,7 @@ namespace RocketRace
 				.pSysMem = verts.data(),
 			};
 
-			pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+			mesh.pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
 		}
 
 		{
@@ -185,16 +187,19 @@ namespace RocketRace
 				.pSysMem = index_block,
 			};
 
-			pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
+			mesh.pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
 
-			format = DXGI_FORMAT_R16_UINT;
+			mesh.format = DXGI_FORMAT_R16_UINT;
 		}
 
-		submeshes.emplace_back(0, 12, 0);
+		mesh.submeshes.emplace_back(0, 12, 0);
+
+		return mesh;
 	}
 
-	void Mesh::MakeSkyboxMesh()
+	Mesh Mesh::MakeSkyboxMesh()
 	{
+		Mesh mesh;
 		// Les points 
 		XMFLOAT3 point[8] =
 		{
@@ -281,7 +286,7 @@ namespace RocketRace
 				.pSysMem = verts,
 			};
 
-			pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+			mesh.pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
 		}
 
 		{
@@ -296,12 +301,14 @@ namespace RocketRace
 				.pSysMem = index_block,
 			};
 
-			pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
+			mesh.pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
 
-			format = DXGI_FORMAT_R16_UINT;
+			mesh.format = DXGI_FORMAT_R16_UINT;
 		}
 
-		submeshes.emplace_back(0, 36, 0);
+		mesh.submeshes.emplace_back(0, 36, 0);
+
+		return mesh;
 	}
 
 	void Mesh::InitBoundingBox(const std::vector<Vertex>& vertices)

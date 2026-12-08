@@ -10,7 +10,7 @@ namespace RocketRace
 	class MeshObject : public Object3D
 	{
 	public:
-		MeshObject() = default;
+		MeshObject() = delete;
 		MeshObject(const ILoader& loader);
 
 		void Draw() override;

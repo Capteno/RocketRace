@@ -20,7 +20,7 @@ namespace RocketRace
 {
 	MeshObject::MeshObject(const ILoader& loader)
 	{
-		mesh = std::move(Mesh{loader});
+		mesh = &MeshManager::GetInstance().Get(loader);
 		UpdateBoundingBoxWorld();
 	}
 
@@ -31,7 +31,7 @@ namespace RocketRace
 			return;
 		}
 
-		MeshRenderer::GetInstance().Draw(mesh, transform.World());
+		MeshRenderer::GetInstance().Draw(*mesh, transform.World());
 	}
 
 	void MeshObject::DrawShadowMap(LightId lightId)
@@ -41,6 +41,6 @@ namespace RocketRace
 			return;
 		}
 
-		MeshRenderer::GetInstance().DrawShadow(mesh, transform.World(), lightId);
+		MeshRenderer::GetInstance().DrawShadow(*mesh, transform.World(), lightId);
 	}
 }

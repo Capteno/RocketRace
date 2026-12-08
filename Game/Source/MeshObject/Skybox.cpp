@@ -3,6 +3,7 @@
 
 #include "Camera/CameraManager.h"
 #include "Effects/ShaderManager.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/Texture.h"
 #include "Resources/resource.h"
@@ -26,7 +27,7 @@ namespace RocketRace
 	// pDevice: pointeur sur notre objet dispositif 
 	Skybox::Skybox()
 	{
-		mesh.MakeSkyboxMesh();
+		mesh = &MeshManager::GetInstance().Get("Skybox", Mesh::MakeSkyboxMesh);
 		InitEffect();
 	}
 
@@ -41,10 +42,10 @@ namespace RocketRace
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Vertex);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, mesh.pVertexBuffer.GetAddressOf(), &stride, &offset);
+		pImmediateContext->IASetVertexBuffers(0, 1, mesh->pVertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(mesh.pIndexBuffer.Get(), mesh.format, 0);
+		pImmediateContext->IASetIndexBuffer(mesh->pIndexBuffer.Get(), mesh->format, 0);
 
 		// input layout des sommets 
 		pImmediateContext->IASetInputLayout(pVertexLayout);
@@ -79,7 +80,7 @@ namespace RocketRace
 
 		// **** Rendu de l’objet 
 		pPass->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(mesh.submeshes[0].indexCount, mesh.submeshes[0].startIndex, 0);
+		pImmediateContext->DrawIndexed(mesh->submeshes[0].indexCount, mesh->submeshes[0].startIndex, 0);
 	}
 
 	void Skybox::InitEffect()

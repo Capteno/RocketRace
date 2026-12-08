@@ -66,8 +66,8 @@ namespace RocketRace
 
 		DXGI_FORMAT format = DXGI_FORMAT_R32_UINT;
 
-		void MakeStormMesh(float dx, float dy, float dz);
-		void MakeSkyboxMesh();
+		static Mesh MakeStormMesh(float dx, float dy, float dz);
+		static Mesh MakeSkyboxMesh();
 
 	private:
 		void InitBoundingBox(const std::vector<Vertex>& vertices);

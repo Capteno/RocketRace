@@ -20,7 +20,7 @@ namespace RocketRace
 
 		DeviceD3D11* pDevice = nullptr;
 
-		Mesh mesh;
+		const Mesh* mesh = nullptr;
 
 		// Pour les effets et shaders
 		ComPtr<ID3D11Buffer> pConstantBuffer;

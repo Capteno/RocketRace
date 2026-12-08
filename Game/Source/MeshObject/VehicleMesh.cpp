@@ -48,17 +48,12 @@ namespace RocketRace
 		return matTranslationInv * frontWheelsRotation * matWheelTranslation * matTranslationInit * transform.World();
 	}
 
-	VehicleMesh::VehicleMesh(const ILoader& loader, DeviceD3D11* _pDevice)
+	VehicleMesh::VehicleMesh(const ILoader& loader) : MeshObject{loader}
 	{
-		pDevice = _pDevice;
-		
 		posWheelFrontLeft = loader.GetPosition(2);
 		posWheelFrontRight = loader.GetPosition(5312);
 		posWheelBackLeft = loader.GetPosition(842);
 		posWheelBackRight = loader.GetPosition(6152);
-		
-		mesh = std::move(Mesh(loader));
-		UpdateBoundingBoxWorld();
 	}
 	
 	void VehicleMesh::Draw()
@@ -68,9 +63,9 @@ namespace RocketRace
 			return;
 		}
 
-		for (size_t i = 0; i < mesh.submeshes.size(); ++i)
+		for (size_t i = 0; i < mesh->submeshes.size(); ++i)
 		{
-			MeshRenderer::GetInstance().DrawSubmesh(mesh, i, SubmeshWorld(i));
+			MeshRenderer::GetInstance().DrawSubmesh(*mesh, i, SubmeshWorld(i));
 		}
 	}
 
@@ -81,9 +76,9 @@ namespace RocketRace
 			return;
 		}
 
-		for (size_t i = 0; i < mesh.submeshes.size(); ++i)
+		for (size_t i = 0; i < mesh->submeshes.size(); ++i)
 		{
-			MeshRenderer::GetInstance().DrawSubmeshShadow(mesh, i, SubmeshWorld(i), lightId);
+			MeshRenderer::GetInstance().DrawSubmeshShadow(*mesh, i, SubmeshWorld(i), lightId);
 		}
 	}
 }

@@ -82,6 +82,8 @@ namespace RocketRace
 		void SaveToBinary(const std::filesystem::path& binFilePath) const;
 		bool LoadFromBinary(const std::filesystem::path& binFilePath);
 
+		const std::string& GetSourcePath() const override { return sourcePath; }
+
 	private:
 		// FONCTIONS
 		bool ReadOBJFile(const std::string& fileName);
@@ -91,6 +93,7 @@ namespace RocketRace
 		int FindVertex(const OBJVertexInfo& vertex) noexcept;
 
 		std::string modelPath;
+		std::string sourcePath;
 
 		// *** Les sommets 
 		std::vector<DirectX::XMFLOAT3> Position;				// Tableau des positions ( v )

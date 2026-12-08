@@ -19,8 +19,8 @@ namespace RocketRace
 		DirectX::XMMATRIX SubmeshWorld(size_t i) const;
 
 	public:
-		VehicleMesh() = default;
-		VehicleMesh(const ILoader& loader, DeviceD3D11* _pDevice);
+		VehicleMesh() = delete;
+		VehicleMesh(const ILoader& loader);
 
 		void Draw() override;
 		void DrawShadowMap(LightId lightId) override;

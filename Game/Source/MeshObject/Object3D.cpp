@@ -19,6 +19,6 @@ namespace RocketRace
 	Object3D::Object3D() noexcept { pDevice = WindowsEngine::GetInstance().GetDevice(); }
 
 	void Object3D::UpdateBoundingBoxWorld() {
-		AABBWorld = TransformBox(mesh.AABB, transform.World());
+		AABBWorld = TransformBox(mesh->AABB, transform.World());
 	}
 }

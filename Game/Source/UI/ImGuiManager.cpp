@@ -64,18 +64,21 @@ namespace RocketRace
 		ImGui::SetNextWindowBgAlpha(0.2f); // Rendre l'arrière-plan de la fenêtre transparent
 		ImGui::Begin("HUD", nullptr, 0);
 
+		const int meshesLoaded = static_cast<int> (MeshManager::GetInstance().Count());
+		ImGui::Text("Meshes loaded : %i", meshesLoaded);
+
 		ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
-		float angle = (1 - std::expf((1 - SpaceManager::GetInstance().GetCurrentLevel()) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+		const float angle = (1 - std::expf((1 - SpaceManager::GetInstance().GetCurrentLevel()) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
 		ImGui::Text("Angle : %.8f", angle * 100000);
 
-		float angleMax = MAX_SPEED_STORM;
+		const float angleMax = MAX_SPEED_STORM;
 		ImGui::Text("AngleMax : %.8f", angleMax * 100000);
 
-		int level = SpaceManager::GetInstance().GetCurrentLevel();
+		const int level = SpaceManager::GetInstance().GetCurrentLevel();
 		ImGui::Text("Level : %i", level);
 
-		float percent = SpaceManager::GetInstance().GetPercent();
+		const float percent = SpaceManager::GetInstance().GetPercent();
 		ImGui::Text("Percent : %.2f", percent);
 
 		if (ImGui::Button("Boost"))

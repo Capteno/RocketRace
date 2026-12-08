@@ -72,6 +72,7 @@ namespace RocketRace
 	{
 		// On suppose que tout est au même endroit 
 		modelPath = param.PathName;
+		sourcePath = param.PathName + param.FileName;
 		const std::filesystem::path binFilePath = CachePath(modelPath + param.FileName, "_Mesh.cache");
 
 		if ( !isPhysX && LoadFromBinary(binFilePath)) {
