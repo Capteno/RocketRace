@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Space/Biome.h"
 
+#include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Light/LightId.h"
@@ -61,9 +62,9 @@ namespace RocketRace
 	}
 
 	void Biome::EraseAllBoosts() {
-		std::erase_if(visTriggers, [](const auto& visTrigger) {
+		std::erase_if(visTriggers, [](const std::unique_ptr<GameObject>& visTrigger) {
 			PxShape* pShape = nullptr;
-			visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+			visTrigger.get()->GetActor()->getShapes(&pShape, 1);
 			if (!pShape) return false;
 			const PxU32 word0 = pShape->getSimulationFilterData().word0;
 			return word0 == ToIndex(ObjectType::Boost) || word0 == ToIndex(ObjectType::SuperBoost) || word0 == ToIndex(ObjectType::SuperSuperBoost);
@@ -146,9 +147,9 @@ namespace RocketRace
 	}
 
 	void Biome::EraseAllMysteries() {
-		std::erase_if(visTriggers, [](const auto& visTrigger) {
+		std::erase_if(visTriggers, [](const std::unique_ptr<GameObject>& visTrigger) {
 			PxShape* pShape = nullptr;
-			visTrigger->GetRigidStatic()->getShapes(&pShape, 1);
+			visTrigger.get()->GetActor()->getShapes(&pShape, 1);
 			return pShape && pShape->getSimulationFilterData().word0 == ToIndex(ObjectType::MysterieBox);
 		});
 	}
@@ -173,9 +174,9 @@ namespace RocketRace
 		for (auto& actor : actors) {
 
 			if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
-				actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&		
-				actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic()		&&
-				actor != PlanetManager::GetInstance().GetEquator()->GetRigidStatic())		{
+				actor != PlanetManager::GetInstance().GetSphere()->GetActor()		&&		
+				actor != SpaceManager::GetInstance().GetStorm()->GetActor()		&&
+				actor != PlanetManager::GetInstance().GetEquator()->GetActor())		{
 				pScene->removeActor(*actor);
 			}
 		}
@@ -202,43 +203,43 @@ namespace RocketRace
 
 		for (auto& actor : actors) {
 
-			if (actor != PlanetManager::GetInstance().GetSphere()->GetRigidStatic()		&&
-				actor != SpaceManager::GetInstance().GetStorm()->GetRigidStatic()		&&
-				actor != PlanetManager::GetInstance().GetEquator()->GetRigidStatic()	){
+			if (actor != PlanetManager::GetInstance().GetSphere()->GetActor()		&&
+				actor != SpaceManager::GetInstance().GetStorm()->GetActor()		&&
+				actor != PlanetManager::GetInstance().GetEquator()->GetActor()	){
 				pScene->removeActor(*actor);
 			}
 		}
 	}
 
 	void Biome::AddStaticActorsToPhysXScene() {
-		std::for_each(invTriggers.begin(), invTriggers.end(), [](auto& invTrigger) {
-			if (PhysXManager::GetInstance().IsActorInAreaVehicle(invTrigger->GetRigidStatic())) {
-				PhysXManager::GetInstance().GetScene()->addActor(*invTrigger->GetRigidStatic());
+		std::for_each(invTriggers.begin(), invTriggers.end(), [](PhysicsBody& invTrigger) {
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(invTrigger.Actor())) {
+				PhysXManager::GetInstance().GetScene()->addActor(*invTrigger.Actor());
 			}
 			});
 
-		std::for_each(visTriggers.begin(), visTriggers.end(), [](auto& visTrigger) {
-			if (PhysXManager::GetInstance().IsActorInAreaVehicle(visTrigger->GetRigidStatic())) {
-				PhysXManager::GetInstance().GetScene()->addActor(*visTrigger->GetRigidStatic());
+		std::for_each(visTriggers.begin(), visTriggers.end(), [](std::unique_ptr<GameObject>& visTrigger) {
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(visTrigger.get()->GetActor())) {
+				PhysXManager::GetInstance().GetScene()->addActor(*visTrigger.get()->GetActor());
 			}
 		});
 
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 		std::for_each(colliders.begin(), colliders.end(), [currentLevel](auto& collider) {
-			StaticMeshObject* gameObject = collider.first.get();
+			GameObject* gameObject = collider.first.get();
 			std::pair<int,int> turnInfos = collider.second;
-			if (PhysXManager::GetInstance().IsActorInAreaVehicle(gameObject->GetRigidStatic()) &&
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(gameObject->GetActor()) &&
 				turnInfos.first  <= currentLevel &&
 				turnInfos.second >= currentLevel ){
-				PhysXManager::GetInstance().GetScene()->addActor(*gameObject->GetRigidStatic());
+				PhysXManager::GetInstance().GetScene()->addActor(*gameObject->GetActor());
 			}
 		});
 
 		const auto& pMountains = PlanetManager::GetInstance().GetMountains();
 		std::for_each(pMountains.begin(), pMountains.end(), [](auto& mountain) {
-			if (PhysXManager::GetInstance().IsActorInAreaVehicle(mountain->GetRigidStatic())) {
-				PhysXManager::GetInstance().GetScene()->addActor(*mountain->GetRigidStatic());
+			if (PhysXManager::GetInstance().IsActorInAreaVehicle(mountain->GetActor())) {
+				PhysXManager::GetInstance().GetScene()->addActor(*mountain->GetActor());
 			}
 		});
 	}
@@ -253,7 +254,7 @@ namespace RocketRace
 		for (auto& visTrigger : visTriggers) {
 
 			// === ROTATION POUR PHYSX === //
-			PxTransform currentTransform = visTrigger->GetRigidStatic()->getGlobalPose();
+			PxTransform currentTransform = visTrigger->GetActor()->getGlobalPose();
 			PxVec3 upAxis = currentTransform.p.getNormalized();
 			PxQuat rotation(ANGLE_ROTATION, upAxis);
 			currentTransform.q = rotation * currentTransform.q;
@@ -264,7 +265,7 @@ namespace RocketRace
 			currentTransform.p = oscillatedPosition;
 
 			// === MAJ TRANSFORMS === //
-			visTrigger->GetRigidStatic()->setGlobalPose(currentTransform);
+			visTrigger->GetActor()->setGlobalPose(currentTransform);
 		}
 	}
 
@@ -277,7 +278,7 @@ namespace RocketRace
 		const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 		for (auto& pCollider : colliders) {
-			StaticMeshObject* gameObject = pCollider.first.get();
+			GameObject* gameObject = pCollider.first.get();
 			std::pair<unsigned int, unsigned int> turnInfos = pCollider.second;
 
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
@@ -286,7 +287,7 @@ namespace RocketRace
 		}
 
 		for (auto& pBackSet : backSets) {
-			pBackSet->GetMesh()->Draw();
+			pBackSet->Draw();
 		}
 
 		for (auto& animal : animals) {
@@ -296,7 +297,7 @@ namespace RocketRace
 		for (auto& pVisTrigger : visTriggers) {
 
 			// === ROTATION POUR DIRECTX11 === //
-			PxTransform currentTransform = pVisTrigger->GetRigidStatic()->getGlobalPose();
+			PxTransform currentTransform = pVisTrigger->GetActor()->getGlobalPose();
 			PxVec3 upAxis = currentTransform.p.getNormalized();
 			XMFLOAT4 quaternion(-currentTransform.q.x, currentTransform.q.y, currentTransform.q.z, -currentTransform.q.w);
 			XMVECTOR xmQuaternion = XMLoadFloat4(&quaternion);
@@ -318,7 +319,7 @@ namespace RocketRace
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 		for (auto& pCollider : colliders) {
-			StaticMeshObject* gameObject = pCollider.first.get();
+			GameObject* gameObject = pCollider.first.get();
 			std::pair<int, int> turnInfos = pCollider.second;
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
 				gameObject->GetMesh()->DrawShadowMap(lightId);
@@ -330,7 +331,7 @@ namespace RocketRace
 		}
 
 		for (auto& pBackSet : backSets) {
-			pBackSet->GetMesh()->DrawShadowMap(lightId);
+			pBackSet->DrawShadowMap(lightId);
 		}
 
 		for (auto& pVisTrigger : visTriggers) {
@@ -360,8 +361,8 @@ namespace RocketRace
 			std::unique_ptr<MeshObject> pDirectX = std::make_unique<MeshObject>(loader);
 			pDirectX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
-			auto pVisTrigger = std::make_unique<StaticMeshObject>(std::move(pDirectX), std::move(physicsBody));
-			pVisTrigger.get()->GetRigidStatic()->userData = pVisTrigger.get();
+			auto pVisTrigger = std::make_unique<GameObject>(std::move(pDirectX), std::move(physicsBody));
+			pVisTrigger.get()->GetActor()->userData = pVisTrigger.get();
 
 			visTriggers.push_back(std::move(pVisTrigger));
 		}
@@ -385,8 +386,8 @@ namespace RocketRace
 		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 		auto it = std::find_if(visTriggers.begin(), visTriggers.end(), [&positionOBJ, &rotation](const auto& visTrigger) {
-			return visTrigger->GetRigidStatic()->getGlobalPose().p == positionOBJ /* &&
-				visTrigger->GetRigidStatic()->getGlobalPose().q == rotation*/;
+			return visTrigger->GetActor()->getGlobalPose().p == positionOBJ /* &&
+				visTrigger->GetActor()->getGlobalPose().q == rotation*/;
 			});
 
 		return it == visTriggers.end();		// Si on trouve un élément, cela signifie qu'il n'est pas libre

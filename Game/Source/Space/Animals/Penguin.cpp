@@ -17,23 +17,25 @@ using namespace physx;
 
 namespace RocketRace
 {
-	Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool withHat) {
-
-		// === Chargement du mesh === //
-		std::unique_ptr<MeshObject> pPenguinMesh;
-		if (!withHat) {
-			pPenguinMesh = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguin());
+	namespace
+	{
+		std::unique_ptr<Object3D> MakePenguinMesh(bool withHat) {
+			std::unique_ptr<MeshObject> m;
+			if (!withHat) {
+				m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguin());
+			}
+			else {
+				m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguinWithHat());
+			}
+			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			return m;
 		}
-		else {
-			pPenguinMesh = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguinWithHat());
-		}
+	}
 
-		pPenguinMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		mesh = std::move(pPenguinMesh);
-
+	Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool withHat) :
+		GameObject(MakePenguinMesh(withHat), PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, ObjectType::Penguin))
+	{
 		// === Création de la hitbox === //
-		physicsBody = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, ObjectType::Penguin);
-
 		if (physicsBody.Actor())
 		{
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
@@ -70,12 +72,6 @@ namespace RocketRace
 		//	if (newTransform.p.x >= posMax) { isGoingToMax = false; }
 		//else
 		//	if (newTransform.p.x <= posMin) { isGoingToMax = true; }
-
-		PxTransform transform = physicsBody.Actor()->getGlobalPose();
-
-		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
-		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
-
-		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
+		SyncMeshFromActor();
 	}
 } // namespace RocketRace

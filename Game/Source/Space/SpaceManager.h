@@ -1,9 +1,8 @@
 ﻿#pragma once
-
-#include "GameObject/DirectXMeshObject.h"
-#include "GameObject/StaticMeshObject.h"
+#include "GameObject/GameObject.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Light/LightId.h"
+#include "MeshObject/Skybox.h"
 #include "Utils/Singleton.h"
 
 #include <memory>
@@ -13,8 +12,8 @@ namespace RocketRace
 	class SpaceManager : public Singleton<SpaceManager>
 	{
 	private:
-		std::unique_ptr<DirectXMeshObject> pObjectSkybox;
-		std::unique_ptr<StaticMeshObject> pStorm;
+		std::unique_ptr<Skybox> pObjectSkybox;
+		std::unique_ptr<GameObject> pStorm;
 
 		unsigned int level = 0;
 		bool isStormHemisphereTop = true;
@@ -22,7 +21,7 @@ namespace RocketRace
 	public:
 		float GetPercent(); // Distance en pourcentage entre le véhicule et la tempete
 
-		StaticMeshObject* GetStorm() noexcept { return pStorm.get(); }
+		GameObject* GetStorm() noexcept { return pStorm.get(); }
 		bool GetIsStormHemisphereTop() const noexcept { return isStormHemisphereTop; }
 
 		int  GetCurrentLevel() const noexcept { return level; }

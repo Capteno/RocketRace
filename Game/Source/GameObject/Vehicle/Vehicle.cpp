@@ -34,7 +34,7 @@ namespace RocketRace
 	}
 
 	Vehicle::Vehicle(std::unique_ptr<Object3D> _mesh) {
-		SetMesh(std::move(_mesh));
+		mesh = std::move(_mesh);
 
 		gPhysics = PhysXManager::GetInstance().GetPhysics();
 		gScene = PhysXManager::GetInstance().GetScene();

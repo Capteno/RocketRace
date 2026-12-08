@@ -1,8 +1,5 @@
 ﻿#pragma once
-#include "GameObject/DirectXMeshObject.h"
-#include "GameObject/DynamicMeshObject.h"
-#include "GameObject/PhysXStaticObject.h"
-#include "GameObject/StaticMeshObject.h"
+#include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "Resources/OBJLoader.h"
@@ -21,12 +18,12 @@ namespace RocketRace
 		static float time;
 
 	protected:
-		std::vector<std::unique_ptr<PhysXStaticObject>> invTriggers;                // Triggers invisibles
-		std::vector<std::unique_ptr<StaticMeshObject>>  visTriggers;                // Triggers visibles
-		std::vector<std::unique_ptr<StaticMeshObject>>  visTriggersToDelete;        // Triggers visibles ramassés, détruits après la simulation PhysX
-		std::vector<std::unique_ptr<DynamicMeshObject>> animals;
-		std::vector<std::unique_ptr<DirectXMeshObject>> backSets;                   // Décors arrières
-		std::vector<std::pair<std::unique_ptr<StaticMeshObject>, std::pair<int, int>>> colliders;  // Obstacles + tours (premier, dernier) où ils sont actifs
+		std::vector<PhysicsBody> invTriggers;                // Triggers invisibles
+		std::vector<std::unique_ptr<GameObject>>  visTriggers;                // Triggers visibles
+		std::vector<std::unique_ptr<GameObject>>  visTriggersToDelete;        // Triggers visibles ramassés, détruits après la simulation PhysX
+		std::vector<std::unique_ptr<GameObject>> animals;
+		std::vector<std::unique_ptr<Object3D>> backSets;                   // Décors arrières
+		std::vector<std::pair<std::unique_ptr<GameObject>, std::pair<int, int>>> colliders;  // Obstacles + tours (premier, dernier) où ils sont actifs
 
 		unsigned int nbMysterieBoxTaken = 0;
 
@@ -35,12 +32,12 @@ namespace RocketRace
 		~Biome() = default;
 
 		// Getters
-		const std::vector<std::unique_ptr<PhysXStaticObject>>&  GetInvTriggers() const noexcept { return invTriggers; }
-		const std::vector<std::unique_ptr<StaticMeshObject>>&   GetVisTriggers() const noexcept { return visTriggers; }
-		std::vector<std::unique_ptr<StaticMeshObject>>&         GetVisTriggersToDelete() noexcept { return visTriggersToDelete; }
-		const std::vector<std::unique_ptr<DynamicMeshObject>>&  GetAnimals()     const noexcept { return animals; }
-		const std::vector<std::unique_ptr<DirectXMeshObject>>&  GetBackSets()    const noexcept { return backSets; }
-		const std::vector<std::pair<std::unique_ptr<StaticMeshObject>, std::pair<int, int>>>& GetColliders() const noexcept { return colliders; }
+		const std::vector<PhysicsBody>&							GetInvTriggers() const noexcept { return invTriggers; }
+		const std::vector<std::unique_ptr<GameObject>>&   GetVisTriggers() const noexcept { return visTriggers; }
+		std::vector<std::unique_ptr<GameObject>>&         GetVisTriggersToDelete() noexcept { return visTriggersToDelete; }
+		const std::vector<std::unique_ptr<GameObject>>&  GetAnimals()     const noexcept { return animals; }
+		const std::vector<std::unique_ptr<Object3D>>&			GetBackSets()    const noexcept { return backSets; }
+		const std::vector<std::pair<std::unique_ptr<GameObject>, std::pair<int, int>>>& GetColliders() const noexcept { return colliders; }
 
 		virtual void Init() = 0;
 		virtual void ReplaceAnimals() = 0;

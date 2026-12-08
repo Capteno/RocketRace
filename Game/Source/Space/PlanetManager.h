@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "GameObject/StaticMeshObject.h"
+#include "GameObject/GameObject.h"
 #include "Light/LightId.h"
 #include "Space/Biome.h"
 #include "Space/ColdBiome.h"
@@ -20,26 +20,26 @@ namespace RocketRace
 	class PlanetManager : public Singleton<PlanetManager>
 	{
 	private:
-		std::vector<std::unique_ptr<StaticMeshObject>> pMountains;
-		std::unique_ptr<StaticMeshObject> pSphere;
+		std::vector<std::unique_ptr<GameObject>> pMountains;
+		std::unique_ptr<GameObject> pSphere;
 
 		WarmBiome biomeWarm;                           // Biome A
 		ColdBiome biomeCold;                           // Biome B
 		Biome* pCurrentBiome = &biomeWarm;              // On commence dans le Biome A
 		Biome* pOtherBiome = &biomeCold;
 
-		std::unique_ptr<StaticMeshObject> pEquator;
+		std::unique_ptr<GameObject> pEquator;
 
 		bool isChangingBiome = false;
 
 	public:
 		// Getters
-		const std::vector<std::unique_ptr<StaticMeshObject>>& GetMountains() const noexcept { return pMountains; }
-		StaticMeshObject*               GetSphere() noexcept         { return pSphere.get(); }
+		const std::vector<std::unique_ptr<GameObject>>& GetMountains() const noexcept { return pMountains; }
+		GameObject*               GetSphere() noexcept         { return pSphere.get(); }
 		WarmBiome*                     GetBiomeWarm() noexcept      { return &biomeWarm; }
 		ColdBiome*                     GetBiomeCold() noexcept      { return &biomeCold; }
 		Biome*                          GetCurrentBiome() noexcept   { return pCurrentBiome; }
-		StaticMeshObject*               GetEquator() noexcept       { return pEquator.get(); }
+		GameObject*               GetEquator() noexcept       { return pEquator.get(); }
 
 		void SetIsChangingBiome(bool _bool) noexcept { isChangingBiome = _bool; }
 

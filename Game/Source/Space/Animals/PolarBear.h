@@ -1,12 +1,12 @@
 ﻿#pragma once
 
-#include "GameObject/DynamicMeshObject.h"
+#include "GameObject/GameObject.h"
 
 #include <PxPhysicsAPI.h>
 
 namespace RocketRace
 {
-	class PolarBear : public DynamicMeshObject
+	class PolarBear final : public GameObject
 	{
 	private:
 		//bool isGoingToMax = true;
@@ -21,7 +21,6 @@ namespace RocketRace
 		bool isHit = false;
 
 	public:
-		PolarBear() = default;
 		PolarBear(physx::PxTransform tranform, bool isInBiomeA);
 		~PolarBear() = default;
 

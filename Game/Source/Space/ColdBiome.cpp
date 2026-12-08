@@ -1,9 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Space/ColdBiome.h"
 
-#include "GameObject/DirectXMeshObject.h"
-#include "GameObject/DynamicMeshObject.h"
-#include "GameObject/PhysXStaticObject.h"
+#include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
@@ -30,29 +28,6 @@ using namespace physx;
 
 namespace RocketRace
 {
-	// ==================================================================================================================================================== //
-	// ====================================================================== GETTERS ===================================================================== //
-	// ==================================================================================================================================================== //
-	std::vector <DynamicMeshObject*> ColdBiome::GetPenguins() {
-		std::vector <DynamicMeshObject*> penguins;
-		for (auto& animal : animals) {
-			if (auto* penguin = dynamic_cast<Penguin*>(animal.get())) {
-				penguins.push_back(penguin);
-			}
-		}
-		return penguins;
-	}
-
-	std::vector <DynamicMeshObject*> ColdBiome::GetPolarBears() {
-		std::vector <DynamicMeshObject*> bears;
-		for (auto& animal : animals) {
-			if (auto* bear = dynamic_cast<PolarBear*>(animal.get())) {
-				bears.push_back(bear);
-			}
-		}
-		return bears;
-	}
-
 	// ==================================================================================================================================================== //
 	// ==================================================================== OVERRIDE ====================================================================== //
 	// ==================================================================================================================================================== //
@@ -89,18 +64,18 @@ namespace RocketRace
 		loaderMoon.Load(LoadParams{ "moon.obj", DataPath("Models/Global/") });
 		std::unique_ptr<MeshObject> pDirectXOBJ = std::make_unique<MeshObject>(loaderMoon);
 		pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		backSets.push_back(std::make_unique<DirectXMeshObject>(std::move(pDirectXOBJ)));
+		backSets.push_back(std::move(pDirectXOBJ));
 	}
 
 	void ColdBiome::InitDeathZones() {
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone))));
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone))));
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone))));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
 	}
 
 	void ColdBiome::InitIcyTerrain() {
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceIn))));
-		invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceOut))));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceIn));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceOut));
 	}
 
 	void ColdBiome::InitBuildings() {
@@ -810,7 +785,7 @@ namespace RocketRace
 
 		if (physicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(physicsBody)));
+			invTriggers.push_back(std::move(physicsBody));
 		}
 	}
 
@@ -820,14 +795,14 @@ namespace RocketRace
 
 		if (entryPhysicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*entryPhysicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(entryPhysicsBody)));
+			invTriggers.push_back(std::move(entryPhysicsBody));
 		}
 
 		PhysicsBody exitPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ExitTunnel);
 
 		if (exitPhysicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*exitPhysicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(exitPhysicsBody)));
+			invTriggers.push_back(std::move(exitPhysicsBody));
 		}
 	}
 
@@ -881,6 +856,7 @@ namespace RocketRace
 
 		const bool withHat = std::rand() % 2 == 1;
 		animals.push_back(std::make_unique<Penguin>(PxTransform(positionPenguin, rotationPenguin), false, withHat));
+		penguins.push_back(animals.back().get());
 	}
 
 	void ColdBiome::CreateBear(PxQuat quat) {
@@ -889,6 +865,7 @@ namespace RocketRace
 		const PxQuat rotationBear = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosBear);
 
 		animals.push_back(std::make_unique<PolarBear>(PxTransform(positionBear, rotationBear), false));
+		polarBears.push_back(animals.back().get());
 	}
 
 	// ==================================================================================================================================================== //
@@ -896,8 +873,6 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::ReplacePenguins() {
-		std::vector<DynamicMeshObject*> penguins = GetPenguins();
-
 		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"));
 		if (!file.is_open()) { return; }
 
@@ -916,7 +891,7 @@ namespace RocketRace
 				const PxTransform transform(positionOBJ, rotation);
 				penguins[idx]->GetRigidDynamic()->setGlobalPose(transform);
 
-				PxRigidDynamic* dynamicActor = penguins[idx]->GetRigidDynamic()->is<PxRigidDynamic>();
+				PxRigidDynamic* dynamicActor = penguins[idx]->GetRigidDynamic();
 
 				if (dynamicActor) {
 					dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
@@ -929,8 +904,6 @@ namespace RocketRace
 	}
 
 	void ColdBiome::ReplacePolarBears() {
-		std::vector<DynamicMeshObject*> bears = GetPolarBears();
-
 		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"));
 		if (!file.is_open()) { return; }
 
@@ -947,9 +920,9 @@ namespace RocketRace
 				const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 				const PxTransform transform(positionOBJ, rotation);
-				bears[idx]->GetRigidDynamic()->setGlobalPose(transform);
+				polarBears[idx]->GetRigidDynamic()->setGlobalPose(transform);
 
-				PxRigidDynamic* dynamicActor = bears[idx]->GetRigidDynamic()->is<PxRigidDynamic>();
+				PxRigidDynamic* dynamicActor = polarBears[idx]->GetRigidDynamic();
 
 				if (dynamicActor) {
 					dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));

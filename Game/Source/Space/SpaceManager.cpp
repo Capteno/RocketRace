@@ -2,8 +2,6 @@
 #include "Space/SpaceManager.h"
 
 #include "Audio/AudioManager.h"
-#include "GameObject/DirectXMeshObject.h"
-#include "GameObject/StaticMeshObject.h"
 #include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "MeshObject/Skybox.h"
@@ -43,8 +41,7 @@ namespace RocketRace
 		pSkybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(DataPath(L"Textures/skyboxChaud.dds")),
 							TextureManager::GetInstance().GetNewTextureCubeMap(DataPath(L"Textures/skyboxFroid.dds")));
 
-		// Création de l'objet DirectXMeshObject
-		pObjectSkybox = std::make_unique<DirectXMeshObject>(std::move(pSkybox));
+		pObjectSkybox = std::move(pSkybox);
 	}
 
 	void SpaceManager::InitStorm() {
@@ -56,7 +53,7 @@ namespace RocketRace
 			auto pMeshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
 			pMeshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(DataPath(L"Textures/storm.dds")));
 
-			pStorm = std::make_unique<StaticMeshObject>(std::move(pMeshStorm), std::move(physicsBody));
+			pStorm = std::make_unique<GameObject>(std::move(pMeshStorm), std::move(physicsBody));
 			pStorm->GetMesh()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
 			pStorm->GetMesh()->UpdateMatScaling(XMMatrixIdentity());
 		}
@@ -67,7 +64,7 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	float SpaceManager::GetPercent() {
-		const  PxTransform transform = pStorm->GetRigidStatic()->getGlobalPose();
+		const  PxTransform transform = pStorm->GetActor()->getGlobalPose();
 		float angleStorm = atan2(transform.p.y, transform.p.z);
 
 		const PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
@@ -97,10 +94,10 @@ namespace RocketRace
 
 		const PxQuat rotation(-angle, PxVec3(1, 0, 0));
 
-		const PxTransform currentTransform = pStorm->GetRigidStatic()->getGlobalPose();
+		const PxTransform currentTransform = pStorm->GetActor()->getGlobalPose();
 		const PxVec3 newPosition = rotation.rotate(currentTransform.p);
 		const PxQuat newRotation = currentTransform.q * rotation;
-		pStorm->GetRigidStatic()->setGlobalPose(PxTransform(newPosition, newRotation));
+		pStorm->GetActor()->setGlobalPose(PxTransform(newPosition, newRotation));
 
 		const XMVECTOR stormRotationQuaternion = XMVectorSet(newRotation.x, newRotation.y, newRotation.z, newRotation.w);
 		pStorm->GetMesh()->UpdateMatRotation(XMMatrixRotationQuaternion(stormRotationQuaternion));
@@ -121,7 +118,7 @@ namespace RocketRace
 		//pStorm->GetMesh()->Draw();
 		VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
 		PlanetManager::GetInstance().Draw();
-		pObjectSkybox->GetMesh()->Draw();
+		pObjectSkybox->Draw();
 	}
 
 	void SpaceManager::DrawTransparent() {
@@ -141,7 +138,7 @@ namespace RocketRace
 		VehicleManager::GetInstance().GetVehicle()->SetIsInTunnel(false);
 
 		// ===== RESTART STORM ===== //
-		pStorm->GetRigidStatic()->setGlobalPose(INIT_TRANSFORM_STORM);
+		pStorm->GetActor()->setGlobalPose(INIT_TRANSFORM_STORM);
 		RestartLevel();
 
 		// ===== RESTART ELEMS BIOME CHAUD ===== //

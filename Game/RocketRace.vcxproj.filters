@@ -211,29 +211,14 @@
     <ClCompile Include="Source\UI\UIElement.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Source\GameObject\DirectXMeshObject.cpp">
-      <Filter>Source\GameObject</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Device\DeviceD3D11.cpp">
       <Filter>Source\Device</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp">
-      <Filter>Source\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="Source\UI\ImGuiManager.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
     <ClCompile Include="Source\Device\DeviceInfo.cpp">
       <Filter>Source\Device</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp">
-      <Filter>Source\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp">
-      <Filter>Source\GameObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\GameObject\StaticMeshObject.cpp">
-      <Filter>Source\GameObject</Filter>
     </ClCompile>
     <ClCompile Include="Source\Render\Texture\TextureManager.cpp">
       <Filter>Source\Render\Texture</Filter>
@@ -357,6 +342,7 @@
     </ClCompile>
     <ClCompile Include="Source\MeshObject\Mesh.cpp" />
     <ClCompile Include="Source\MeshObject\MeshRenderer.cpp" />
+    <ClCompile Include="Source\GameObject\GameObject.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Render\Texture\Texture.h">
@@ -491,14 +477,8 @@
     <ClInclude Include="Source\UI\UIElement.h">
       <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Source\GameObject\DirectXMeshObject.h">
-      <Filter>Source\GameObject</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Device\DeviceD3D11.h">
       <Filter>Source\Device</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\GameObject\DynamicMeshObject.h">
-      <Filter>Source\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\GameObject\GameObject.h">
       <Filter>Source\GameObject</Filter>
@@ -508,18 +488,6 @@
     </ClInclude>
     <ClInclude Include="Source\Device\DeviceInfo.h">
       <Filter>Source\Device</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\GameObject\PhysXDynamicObject.h">
-      <Filter>Source\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\GameObject\PhysXObject.h">
-      <Filter>Source\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\GameObject\PhysXStaticObject.h">
-      <Filter>Source\GameObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\GameObject\StaticMeshObject.h">
-      <Filter>Source\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\Render\Texture\TextureManager.h">
       <Filter>Source\Render\Texture</Filter>

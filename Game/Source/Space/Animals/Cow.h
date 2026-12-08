@@ -1,12 +1,12 @@
 ﻿#pragma once
 
-#include "GameObject/DynamicMeshObject.h"
+#include "GameObject/GameObject.h"
 
 #include <PxPhysicsAPI.h>
 
 namespace RocketRace
 {
-	class Cow : public DynamicMeshObject
+	class Cow final : public GameObject
 	{
 	private:
 		bool isGoingToMax = true;
@@ -21,7 +21,6 @@ namespace RocketRace
 		bool isHit = false;
 
 	public:
-		Cow() = default;
 		Cow(physx::PxTransform tranform, bool isInBiomeA);
 		~Cow() = default;
 

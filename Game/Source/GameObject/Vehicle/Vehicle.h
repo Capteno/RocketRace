@@ -1,6 +1,5 @@
 ﻿#pragma once
 
-#include "GameObject/DynamicMeshObject.h"
 #include "MeshObject/Object3D.h"
 #include "Utils/util.h"
 
@@ -13,7 +12,7 @@
 
 namespace RocketRace
 {
-	class Vehicle : public DirectXMeshObject
+	class Vehicle
 	{
 	public:
 		Vehicle();
@@ -30,6 +29,7 @@ namespace RocketRace
 		void initMaterialFrictionTable() noexcept;
 		void UpdateMaterialFrictionTable(bool isOnIce);
 
+		Object3D* GetMesh() noexcept { return mesh.get(); }
 		physx::PxRigidBody* GetRigidDynamic() noexcept { return rigidBody; }
 		snippetvehicle2::EngineDriveVehicle* GetVehiclePX() noexcept { return &gVehicle; }
 		physx::PxVec3 GetPosition() { return rigidBody->getGlobalPose().p; }
@@ -61,6 +61,7 @@ namespace RocketRace
 		void RestartLevel() noexcept { level = 1; }
 
 	private:
+		std::unique_ptr<Object3D> mesh;
 
 		// PhysX objects
 		physx::PxPhysics* gPhysics			= nullptr;

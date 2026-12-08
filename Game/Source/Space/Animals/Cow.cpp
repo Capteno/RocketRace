@@ -18,20 +18,27 @@ using namespace physx;
 
 namespace RocketRace
 {
-	Cow::Cow(PxTransform transform, bool isInBiomeA) {
+	namespace
+	{
+		std::unique_ptr<Object3D> MakeCowMesh()
+		{
+			auto m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmCow());
+			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			return m;
+		}
 
-		// === Rotation aléatoire === //
-		float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
-		const PxQuat randomRotation(randomAngle, transform.p.getNormalized());
-		transform.q = randomRotation * transform.q;
+		PxTransform RandomizeRotation(PxTransform t)
+		{
+			float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
+			const PxQuat randomRotation(randomAngle, t.p.getNormalized());
+			t.q = randomRotation * t.q;
+			return t;
+		}
+	}
 
-		// === Chargement du mesh === //
-		std::unique_ptr<MeshObject> pCowMesh = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmCow());
-		pCowMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		mesh = std::move(pCowMesh);
-
-		// === Création de la hitbox === //
-		physicsBody = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(2.0f, 2.0f, 2.0f), DENSITY_COW, ObjectType::Cow);
+	Cow::Cow(PxTransform transform, bool isInBiomeA) :
+		GameObject(MakeCowMesh(), PhysXManager::GetInstance().CreateBoxRigidDynamic(RandomizeRotation(transform), PxVec3(2.0f, 2.0f, 2.0f), DENSITY_COW, ObjectType::Cow))
+	{
 		if (physicsBody.Actor())
 		{
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
@@ -68,12 +75,6 @@ namespace RocketRace
 		//	if (newTransform.p.x >= posMax) { isGoingToMax = false; }
 		//else
 		//	if (newTransform.p.x <= posMin) { isGoingToMax = true; }
-
-		PxTransform transform = physicsBody.Actor()->getGlobalPose();
-
-		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
-		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
-
-		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
+		SyncMeshFromActor();
 	}
 } // namespace RocketRace

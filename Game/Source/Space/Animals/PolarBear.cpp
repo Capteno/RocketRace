@@ -17,18 +17,18 @@ using namespace physx;
 
 namespace RocketRace
 {
-	PolarBear::PolarBear(PxTransform transform, bool isInBiomeA) {
+	namespace
+	{
+		std::unique_ptr<Object3D> MakePolarBearMesh() {
+			auto m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPolarBear());
+			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			return m;
+		}
+	}
 
-		// === Chargement du mesh === //
-		std::unique_ptr<MeshObject> pPolarBearMesh;
-		pPolarBearMesh = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPolarBear());
-
-		pPolarBearMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		mesh = std::move(pPolarBearMesh);
-
-		// === Création de la hitbox === //
-		physicsBody = PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(3.5f, 2.0f, 2.0f), DENSITY_POLARBEAR, ObjectType::PolarBear);
-
+	PolarBear::PolarBear(PxTransform transform, bool isInBiomeA) :
+		GameObject(MakePolarBearMesh(), PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(3.5f, 2.0f, 2.0f), DENSITY_POLARBEAR, ObjectType::PolarBear))
+	{
 		if (physicsBody.Actor())
 		{
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
@@ -50,12 +50,6 @@ namespace RocketRace
 		}
 
 		// ============ Déplacement de l'ours =============== //
-
-		PxTransform transform = physicsBody.Actor()->getGlobalPose();
-
-		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
-		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Idem
-
-		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
+		SyncMeshFromActor();
 	}
 } // namespace RocketRace

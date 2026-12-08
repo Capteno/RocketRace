@@ -1,8 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Space/WarmBiome.h"
 
-#include "GameObject/DynamicMeshObject.h"
-#include "GameObject/PhysXStaticObject.h"
 #include "GameObject/ObjectType.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/CreationWithBlender.h"
@@ -26,20 +24,6 @@ using namespace physx;
 
 namespace RocketRace
 {
-	// ==================================================================================================================================================== //
-	// ====================================================================== GETTERS ===================================================================== //
-	// ==================================================================================================================================================== //
-
-	std::vector <DynamicMeshObject*> WarmBiome::GetCows() {
-		std::vector <DynamicMeshObject*> cows;
-		for (auto& animal : animals) {
-			if (auto* cow = dynamic_cast<Cow*>(animal.get())) {
-				cows.push_back(cow);
-			}
-		}
-		return cows;
-	}
-
 	// ==================================================================================================================================================== //
 	// ==================================================================== OVERRIDE ====================================================================== //
 	// ==================================================================================================================================================== //
@@ -402,7 +386,7 @@ namespace RocketRace
 
 		if (physicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(physicsBody)));
+			invTriggers.push_back(std::move(physicsBody));
 		}
 	}
 
@@ -411,7 +395,7 @@ namespace RocketRace
 
 		if (physicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(physicsBody)));
+			invTriggers.push_back(std::move(physicsBody));
 		}
 	}
 
@@ -420,14 +404,14 @@ namespace RocketRace
 
 		if (entryPhysicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*entryPhysicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(entryPhysicsBody)));
+			invTriggers.push_back(std::move(entryPhysicsBody));
 		}
 
 		PhysicsBody exitPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_WARM_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ExitTunnel);
 
 		if (exitPhysicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*exitPhysicsBody.Actor());
-			invTriggers.push_back(std::make_unique<PhysXStaticObject>(std::move(exitPhysicsBody)));
+			invTriggers.push_back(std::move(exitPhysicsBody));
 		}
 	}
 
@@ -530,8 +514,6 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::ReplaceCows() {
-		std::vector<DynamicMeshObject*> cows = GetCows();
-
 		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"));
 		if (!file.is_open()) { return; }
 
@@ -548,9 +530,9 @@ namespace RocketRace
 				const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 				const PxTransform transform(positionOBJ, rotation);
-				cows[idx]->GetRigidDynamic()->setGlobalPose(transform);
+				animals[idx]->GetRigidDynamic()->setGlobalPose(transform);
 
-				PxRigidDynamic* dynamicActor = cows[idx]->GetRigidDynamic()->is<PxRigidDynamic>();
+				PxRigidDynamic* dynamicActor = animals[idx]->GetRigidDynamic();
 
 				if (dynamicActor) {
 					dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));

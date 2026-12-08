@@ -4,7 +4,6 @@
 #include "Audio/AudioManager.h"
 #include "Camera/CameraType.h"
 #include "Core/WindowsEngine.h"
-#include "GameObject/DirectXMeshObject.h"
 #include "Gameplay/BonusMalusManager.h"
 #include "MeshObject/MiniMapMesh.h"
 #include "Resources/OBJLoader.h"
@@ -256,18 +255,18 @@ namespace RocketRace
 		pLava->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
 
 		// Ajout des tours ou l'objet est présent
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain111))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain112))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain121))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain122))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain211))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain212))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain221))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pMountain222))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pPlanetDX))] = std::pair<int, int>(0, INT_MAX);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pRock1))] = std::pair<int, int>(1, END_TURN_ROCK);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pRock2))] = std::pair<int, int>(1, END_TURN_AVALANCHE);
-		obstaclesMiniMap[std::make_unique<DirectXMeshObject>(std::move(pLava))] = std::pair<int, int>(3, INT_MAX);
+		obstaclesMiniMap.emplace_back(std::move(pMountain111),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain112),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain121),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain122),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain211),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain212),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain221),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pMountain222),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pPlanetDX),		std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(pRock1),		std::pair<int, int>(1, END_TURN_ROCK));
+		obstaclesMiniMap.emplace_back(std::move(pRock2),		std::pair<int, int>(1, END_TURN_AVALANCHE));
+		obstaclesMiniMap.emplace_back(std::move(pLava),			std::pair<int, int>(3, INT_MAX));
 	}
 
 	void UIManager::HandleInputs() {
@@ -532,11 +531,11 @@ namespace RocketRace
 		if (!isDisplayed) return;
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 		for (auto& obstacle : obstaclesMiniMap) {
-			DirectXMeshObject* gameObject = obstacle.first.get();
+			Object3D* gameObject = obstacle.first.get();
 			const std::pair<int, int> turnInfos = obstacle.second;
 
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
-				gameObject->GetMesh()->Draw();
+				gameObject->Draw();
 			}
 		}
 	}

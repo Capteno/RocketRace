@@ -1,6 +1,4 @@
-#pragma once
-
-#include "GameObject/DynamicMeshObject.h"
+﻿#pragma once
 #include "Space/Biome.h"
 
 #include <PxPhysicsAPI.h>
@@ -12,8 +10,6 @@ namespace RocketRace
 	class WarmBiome : public Biome
 	{
 	public:
-		std::vector< DynamicMeshObject*> GetCows();
-
 		virtual void Init() override;
 
 		void InitTriggers();

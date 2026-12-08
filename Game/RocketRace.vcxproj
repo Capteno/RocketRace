@@ -149,6 +149,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp" />
+    <ClCompile Include="Source\GameObject\GameObject.cpp" />
     <ClCompile Include="Source\GameObject\PhysicsBody.cpp" />
     <ClCompile Include="Source\MeshObject\Mesh.cpp" />
     <ClCompile Include="Source\MeshObject\MeshRenderer.cpp" />
@@ -240,11 +241,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Resources\OBJLoader.cpp" />
     <ClCompile Include="Source\Device\DeviceD3D11.cpp" />
     <ClCompile Include="Source\Device\DeviceInfo.cpp" />
-    <ClCompile Include="Source\GameObject\DirectXMeshObject.cpp" />
-    <ClCompile Include="Source\GameObject\DynamicMeshObject.cpp" />
-    <ClCompile Include="Source\GameObject\PhysXDynamicObject.cpp" />
-    <ClCompile Include="Source\GameObject\PhysXStaticObject.cpp" />
-    <ClCompile Include="Source\GameObject\StaticMeshObject.cpp" />
     <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp" />
     <ClCompile Include="Source\UI\ImGuiManager.cpp" />
     <ClCompile Include="..\ThirdParty\ImGui\imgui.cpp">
@@ -408,13 +404,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Resources\OBJLoader.h" />
     <ClInclude Include="Source\Device\DeviceD3D11.h" />
     <ClInclude Include="Source\Device\DeviceInfo.h" />
-    <ClInclude Include="Source\GameObject\DirectXMeshObject.h" />
-    <ClInclude Include="Source\GameObject\DynamicMeshObject.h" />
     <ClInclude Include="Source\GameObject\GameObject.h" />
-    <ClInclude Include="Source\GameObject\PhysXDynamicObject.h" />
-    <ClInclude Include="Source\GameObject\PhysXObject.h" />
-    <ClInclude Include="Source\GameObject\PhysXStaticObject.h" />
-    <ClInclude Include="Source\GameObject\StaticMeshObject.h" />
     <ClInclude Include="Source\GameObject\ObjectType.h" />
     <ClInclude Include="Source\GameObject\Vehicle\Vehicle.h" />
     <ClInclude Include="Source\UI\ImGuiManager.h" />

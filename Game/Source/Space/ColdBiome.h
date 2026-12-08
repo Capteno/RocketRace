@@ -1,6 +1,4 @@
 ﻿#pragma once
-
-#include "GameObject/DynamicMeshObject.h"
 #include "Space/Biome.h"
 
 #include <PxPhysicsAPI.h>
@@ -12,11 +10,11 @@ namespace RocketRace
 {
 	class ColdBiome : public Biome
 	{
-	public:
-		std::vector< DynamicMeshObject*> GetPenguins();
-		std::vector< DynamicMeshObject*> GetPolarBears();/*
-		const std::vector<PxVec3> dimensionPhysXArbres = { PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(1.1f, 4.0f, 1.1f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f), PxVec3(0.75f, 4.0f, 0.75f) };*/
+	private:
+		std::vector<GameObject*> penguins;
+		std::vector<GameObject*> polarBears;
 
+	public:
 		virtual void Init() override;
 
 		void InitTriggers();

@@ -1,6 +1,5 @@
 ﻿#pragma once
 
-#include "GameObject/DirectXMeshObject.h"
 #include "MeshObject/Object3D.h"
 #include "UI/SpriteRenderer.h"
 #include "UI/TextRenderer.h"
@@ -14,7 +13,6 @@
 #include <map>
 #include <memory>
 #include <string>
-#include <unordered_map>
 
 namespace RocketRace
 {
@@ -40,7 +38,7 @@ namespace RocketRace
 		DirectX::XMMATRIX matViewProj = DirectX::XMMATRIX();
 		std::unique_ptr<SpriteRenderer> bar;
 		bool firstCallEndscreen = true;
-		std::unordered_map<std::unique_ptr<DirectXMeshObject>, std::pair<int, int>>  obstaclesMiniMap;      // Obstacles
+		std::vector<std::pair<std::unique_ptr<Object3D>, std::pair<int, int>>>  obstaclesMiniMap;      // Obstacles
 		bool isDisplayed = true;
 
 		bool isFirstHover = true;

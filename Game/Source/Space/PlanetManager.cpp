@@ -2,7 +2,7 @@
 #include "Space/PlanetManager.h"
 
 #include "Audio/AudioManager.h"
-#include "GameObject/StaticMeshObject.h"
+#include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
@@ -59,8 +59,7 @@ namespace RocketRace
 			std::unique_ptr<MeshObject> pPlanetDX = std::make_unique<MeshObject>(loaderPlanet);
 			pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
-			// Création du StaticMeshObject
-			pSphere = std::make_unique<StaticMeshObject>(std::move(pPlanetDX), std::move(physicsBody));
+			pSphere = std::make_unique<GameObject>(std::move(pPlanetDX), std::move(physicsBody));
 		}
 	}
 
