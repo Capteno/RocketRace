@@ -8,15 +8,15 @@ namespace RocketRace
 	FXAA::FXAA()
 	{
 		LoadEffect("FXAA");
-		CreateParams<PostFXParams>();
-		pass = effect->GetTechniqueByName("FXAAEffect")->GetPassByName("Blur");
+		CreateParams<FxaaParams>();
+		pass = effect->GetTechniqueByName("FXAA")->GetPassByName("FXAA");
 	}
 
 	void FXAA::Draw()
 	{
-		UpdateParams(PostFXParams{ .contrastTreshold = contrastThreshold, .relativeThreshold = relativeThreshold, .subpixelBlending = subpixelBlending });
+		UpdateParams(FxaaParams{ .contrastTreshold = contrastThreshold, .relativeThreshold = relativeThreshold, .subpixelBlending = subpixelBlending });
 
 		PostFXManager& manager = PostFXManager::GetInstance();
-		DrawPass(pass, manager.GetCurrentRTV(), manager.GetCurrentSRV());
+		DrawPass(pass, manager.GetTargetRTV(), manager.GetSourceSRV());
 	}
 }

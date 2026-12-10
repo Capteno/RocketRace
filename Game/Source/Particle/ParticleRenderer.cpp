@@ -48,8 +48,8 @@ namespace RocketRace
 		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice());
 
 		// Pour l’effet
-		effect = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetEffect();
-		vertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetInputLayout();
+		effect = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite").GetEffect();
+		vertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite").GetInputLayout();
 
 		technique = effect->GetTechniqueByIndex(0);
 		pass = technique->GetPassByIndex(0);
@@ -65,11 +65,11 @@ namespace RocketRace
 		constexpr UINT offset = 0;
 		ctx->IASetVertexBuffers(0, 1, vertexBuffer.GetAddressOf(), &stride, &offset);
 		ctx->IASetInputLayout(vertexLayout);
-		effect->GetVariableByName("SampleState")->AsSampler()->SetSampler(0, device->GetSamplerState());
+		effect->GetVariableByName("anisotropicWrap")->AsSampler()->SetSampler(0, device->GetSamplerState());
 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
 		cb->SetConstantBuffer(constantBuffer.Get());
-		ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
+		ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
 		
 		Camera& camera = *CameraManager::GetInstance().GetCurrentCamera();
 		const XMMATRIX viewProj = camera.GetMatViewProj();

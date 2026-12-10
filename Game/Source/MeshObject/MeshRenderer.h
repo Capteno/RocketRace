@@ -45,7 +45,7 @@ namespace RocketRace
 		void DrawRange(const Mesh& mesh, size_t first, size_t last, DirectX::FXMMATRIX world);
 		void DrawShadowRange(const Mesh& mesh, size_t first, size_t last, DirectX::FXMMATRIX world, LightId lightId);
 
-		// Phong : "MiniPhongSMPCF"
+		// Phong : "Phong"
 		ID3DX11Effect* effect = nullptr;
 		ID3DX11EffectPass* pass = nullptr;
 		ID3D11InputLayout* vertexLayout = nullptr;

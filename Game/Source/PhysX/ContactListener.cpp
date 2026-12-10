@@ -209,7 +209,7 @@ namespace RocketRace
 				BonusMalusManager::GetInstance().Resize();
 			}
 			else if (randomMalusCount < 50) {
-				BonusMalusManager::GetInstance().ColorEffect();
+				BonusMalusManager::GetInstance().RainbowOutline();
 			}
 			else if (randomMalusCount < 75) {
 				BonusMalusManager::GetInstance().Pixelation();

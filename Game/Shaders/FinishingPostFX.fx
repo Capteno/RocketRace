@@ -1,16 +1,16 @@
 #include "PostFX.fxh"
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+float4 FinishingPS(VSOutput vs) : SV_Target
 {
-	return textureEntree.Sample(SampleState, vs.coordTex);
+	return sourceTexture.Sample(linearClamp, vs.uv);
 }
 
-technique11 MiniPhong
+technique11 Finishing
 {
 	pass pass0
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
-		SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
+		SetPixelShader(CompileShader(ps_5_0, FinishingPS()));
 		SetGeometryShader(NULL);
 	}
 }

@@ -26,7 +26,7 @@ namespace RocketRace
 
 
 	public:
-		SpriteRenderer(std::string s = "Sprite1");
+		SpriteRenderer(std::string s = "Sprite");
 		void Draw();
 		void SetPosDim(int requestedX, int requestedY, int requestedDx = 0, int requestedDy = 0);
 		size_t AddSprite(std::string textureName, int requestedX, int requestedY, int requestedDx = 0, int requestedDy = 0);

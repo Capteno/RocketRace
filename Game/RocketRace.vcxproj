@@ -215,7 +215,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp" />
     <ClCompile Include="Source\Camera\CameraManager.cpp" />
     <ClCompile Include="Source\Resources\OBJLoaderManager.cpp" />
-    <ClCompile Include="Source\Effects\PostFX\ColorEffect.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\RainbowOutline.cpp" />
     <ClCompile Include="Source\Resources\CreationWithBlender.cpp" />
     <ClCompile Include="Source\Effects\PostFX\FXAA.cpp" />
     <ClCompile Include="Source\Light\DirectionalLight.cpp" />
@@ -224,7 +224,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Light\LightManager.cpp" />
     <ClCompile Include="Source\UI\LoadingScreen.cpp" />
     <ClCompile Include="Source\MeshObject\MiniMapMesh.cpp" />
-    <ClCompile Include="Source\Effects\PostFX\NoParamPostFX.cpp" />
+    <ClCompile Include="Source\Effects\PostFX\SimplePostFX.cpp" />
     <ClCompile Include="Source\MeshObject\Object3D.cpp" />
     <ClCompile Include="Source\Particle\ParticleManager.cpp" />
     <ClCompile Include="Source\Particle\ParticleSystem.cpp" />
@@ -377,7 +377,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Camera\CameraManager.h" />
     <ClInclude Include="Source\Camera\CameraType.h" />
     <ClInclude Include="Source\Resources\OBJLoaderManager.h" />
-    <ClInclude Include="Source\Effects\PostFX\ColorEffect.h" />
+    <ClInclude Include="Source\Effects\PostFX\RainbowOutline.h" />
     <ClInclude Include="Source\Resources\CreationWithBlender.h" />
     <ClInclude Include="Source\UI\functions.h" />
     <ClInclude Include="Source\Effects\PostFX\FXAA.h" />
@@ -387,7 +387,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Light\LightParams.h" />
     <ClInclude Include="Source\UI\LoadingScreen.h" />
     <ClInclude Include="Source\MeshObject\MiniMapMesh.h" />
-    <ClInclude Include="Source\Effects\PostFX\NoParamPostFX.h" />
+    <ClInclude Include="Source\Effects\PostFX\SimplePostFX.h" />
     <ClInclude Include="Source\Particle\ParticleManager.h" />
     <ClInclude Include="Source\Particle\ParticleSystem.h" />
     <ClInclude Include="Source\Particle\ParticleType.h" />
@@ -465,16 +465,16 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <FxCompile Include="Shaders\Bloom.fx" />
     <FxCompile Include="Shaders\CursedRadialBlur.fx" />
     <FxCompile Include="Shaders\FXAA.fx" />
-    <FxCompile Include="Shaders\InvColor.fx" />
+    <FxCompile Include="Shaders\RainbowOutline.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
-    <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
-    <FxCompile Include="Shaders\Pixelisation.fx" />
+    <FxCompile Include="Shaders\Phong.fx" />
+    <FxCompile Include="Shaders\Pixelation.fx" />
     <FxCompile Include="Shaders\FinishingPostFX.fx" />
     <FxCompile Include="Shaders\Distortion.fx" />
     <FxCompile Include="Shaders\RadialBlur.fx" />
     <FxCompile Include="Shaders\Skybox.fx" />
     <FxCompile Include="Shaders\ShadowMap.fx" />
-    <FxCompile Include="Shaders\Sprite1.fx" />
+    <FxCompile Include="Shaders\Sprite.fx" />
     <FxCompile Include="Shaders\Storm.fx" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

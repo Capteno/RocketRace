@@ -28,7 +28,7 @@ namespace RocketRace
 		//   0.00 - completely off
 		float subpixelBlending = 1.0f;
 
-		struct PostFXParams // toujours un multiple de 16 pour les constantes
+		struct FxaaParams // toujours un multiple de 16 pour les constantes
 		{
 			float		contrastTreshold;		// Seuil de contraste pour le flou.
 			float		relativeThreshold;		// Seuil de contraste relatif pour le flou.

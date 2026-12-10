@@ -15,26 +15,26 @@ float2 distort(float2 p)
 	return 0.5 * (p + 1.0);
 }
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+float4 DistortionPS(VSOutput vs) : SV_Target
 {
-	float2 xy = 2.0 * vs.coordTex.xy - 1.0;
+	float2 xy = 2.0 * vs.uv.xy - 1.0;
 	float2 uv;
 	float d = length(xy);
     
 	if (d < 1)
 		uv = distort(xy);
 	else
-		uv = vs.coordTex;
+		uv = vs.uv;
 
-	return textureEntree.Sample(SampleState, uv);
+	return sourceTexture.Sample(linearClamp, uv);
 }
 
-technique11 MiniPhong
+technique11 Distortion
 {
 	pass pass0
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
-		SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
+		SetPixelShader(CompileShader(ps_5_0, DistortionPS()));
 		SetGeometryShader(NULL);
 	}
 }

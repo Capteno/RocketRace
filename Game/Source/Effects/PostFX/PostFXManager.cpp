@@ -3,9 +3,9 @@
 
 #include "Core/WindowsEngine.h"
 #include "Effects/PostFX/Bloom.h"
-#include "Effects/PostFX/ColorEffect.h"
+#include "Effects/PostFX/RainbowOutline.h"
 #include "Effects/PostFX/FXAA.h"
-#include "Effects/PostFX/NoParamPostFX.h"
+#include "Effects/PostFX/SimplePostFX.h"
 #include "Effects/PostFX/RadialBlur.h"
 #include "resource.h"
 #include "Utils/Constants.h"
@@ -19,13 +19,13 @@ namespace RocketRace
 		device = WindowsEngine::GetInstance().GetDevice();
 		d3dDevice = device->GetD3DDevice();
 
-		finishingPostFX = std::make_unique<NoParamPostFX>("FinishingPostFX");
+		finishingPostFX = std::make_unique<SimplePostFX>("FinishingPostFX");
 
-		pixelation		= std::make_unique<NoParamPostFX>("Pixelisation");
-		distortion			= std::make_unique<NoParamPostFX>("Distortion");
+		pixelation		= std::make_unique<SimplePostFX>("Pixelation");
+		distortion			= std::make_unique<SimplePostFX>("Distortion");
 		radialBlur			= std::make_unique<RadialBlur>();
-		cursedRadialBlur	= std::make_unique<NoParamPostFX>("CursedRadialBlur");
-		invColor			= std::make_unique<ColorEffect>();
+		cursedRadialBlur	= std::make_unique<SimplePostFX>("CursedRadialBlur");
+		rainbowOutline			= std::make_unique<RainbowOutline>();
 		bloom				= std::make_unique<Bloom>();
 		fxaa				= std::make_unique<FXAA>();
 
@@ -34,7 +34,7 @@ namespace RocketRace
 
 	void PostFXManager::UpdateSize(int width, int height)
 	{
-		invColor->UpdateSize();
+		rainbowOutline->UpdateSize();
 		bloom->UpdateSize();
 
 		targetA.Create(d3dDevice, width, height);
@@ -44,7 +44,7 @@ namespace RocketRace
 	void PostFXManager::BeginRenderPostFX()
 	{
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-		ID3D11RenderTargetView* postFXRTV = GetCurrentRTV();
+		ID3D11RenderTargetView* postFXRTV = GetTargetRTV();
 
 		// On efface la surface de rendu 
 		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
@@ -58,7 +58,7 @@ namespace RocketRace
 
 	void PostFXManager::EndRenderPostFX()
 	{
-		SwitchTexture();
+		SwapTargets();
 
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 		ID3D11RenderTargetView* renderTargetView = device->GetRenderTargetView();
@@ -75,43 +75,43 @@ namespace RocketRace
 	{
 		if (isBloomEnabled)
 		{
-			SwitchTexture();
+			SwapTargets();
 			bloom->Draw();
 		}
 
 		if (isPixelationEnabled)
 		{
-			SwitchTexture();
+			SwapTargets();
 			pixelation->Draw();
 		}
 
 		if (isDistortionEnabled)
 		{
-			SwitchTexture();
+			SwapTargets();
 			distortion->Draw();
 		}
 
 		if (isRadialBlurEnabled || radialBlur.get()->GetBlurLevel() > 0.0)
 		{
-			SwitchTexture();
+			SwapTargets();
 			radialBlur->Draw();
 		}
 
 		if (isCursedRadialBlurEnabled)
 		{
-			SwitchTexture();
+			SwapTargets();
 			cursedRadialBlur->Draw();
 		}
 
-		if (isInvColorEnabled)
+		if (isRainbowOutlineEnabled)
 		{
-			SwitchTexture();
-			invColor->Draw();
+			SwapTargets();
+			rainbowOutline->Draw();
 		}
 
 		if (isFXAAEnabled)
 		{
-			SwitchTexture();
+			SwapTargets();
 			fxaa->Draw();
 		}
 	}

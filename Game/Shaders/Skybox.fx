@@ -1,35 +1,35 @@
-cbuffer param
+cbuffer Params
 {
 	float4x4 viewProj; // la matrice de projection
 }
 
-struct VS_Sortie
+struct VSOutput
 {
 	float3 worldPos : POSITION;
 	float4 PosCamera : SV_Position;
 };
 
-VS_Sortie SkyBoxVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
+VSOutput SkyBoxVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
-	VS_Sortie sortie = (VS_Sortie) 0;
+	VSOutput output = (VSOutput) 0;
     
-	sortie.worldPos = Pos.xyz;
-	sortie.PosCamera = mul(float4(Pos.xyz, 0.0f), viewProj);
-	if (sortie.PosCamera.w != 0.0f)
-		sortie.PosCamera.z = sortie.PosCamera.w;
+	output.worldPos = Pos.xyz;
+	output.PosCamera = mul(float4(Pos.xyz, 0.0f), viewProj);
+	if (output.PosCamera.w != 0.0f)
+		output.PosCamera.z = output.PosCamera.w;
 	else
-		sortie.PosCamera.w = sortie.PosCamera.z;
+		output.PosCamera.w = output.PosCamera.z;
     
 
-	return sortie;
+	return output;
 }
 
-TextureCube textureEntree; // la texture
-SamplerState SampleState; // l’état de sampling 
+TextureCube sourceTexture; // la texture
+SamplerState anisotropicWrap; // l’état de sampling 
 
-float4 SkyBoxPS(VS_Sortie vs) : SV_Target
+float4 SkyBoxPS(VSOutput vs) : SV_Target
 {
-	float3 color = textureEntree.Sample(SampleState, vs.worldPos).rgb;
+	float3 color = sourceTexture.Sample(anisotropicWrap, vs.worldPos).rgb;
 	return float4(color, 0.0f);
 }
 technique11 SkyBox

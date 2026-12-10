@@ -6,7 +6,7 @@
 
 namespace RocketRace
 {
-	class ColorEffect : public PostFX
+	class RainbowOutline : public PostFX
 	{
 	private:
 		std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();	// le cycle de couleurs suit le temps réel, pas le nombre d'images
@@ -22,14 +22,14 @@ namespace RocketRace
 		ID3DX11EffectPass* blurVPass = nullptr;
 		ID3DX11EffectPass* combinePass = nullptr;
 
-		struct PostFXParams // toujours un multiple de 16 pour les constantes
+		struct RainbowOutlineParams // toujours un multiple de 16 pour les constantes
 		{
 			DirectX::XMVECTOR	color;		// Couleur à comparer.
 		};
 
 	public:
-		ColorEffect();
-		virtual ~ColorEffect() = default;
+		RainbowOutline();
+		virtual ~RainbowOutline() = default;
 
 		void Draw() override;
 

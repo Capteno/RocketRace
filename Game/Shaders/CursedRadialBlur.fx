@@ -1,9 +1,9 @@
 #include "PostFX.fxh"
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+float4 CursedRadialBlurPS(VSOutput vs) : SV_Target
 {
    
-	float2 xy = 2.0 * vs.coordTex.xy - 1.0;
+	float2 xy = 2.0 * vs.uv.xy - 1.0;
 	float r = length(xy);
 	float blurLevel = 1.0f;
    
@@ -41,7 +41,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 	for (int i = 0; i < sampleCount; i++)
 	{
 		float2 uvOffset = xy * blurLevel * (r + offsets[i]);
-		float4 col = textureEntree.Sample(SampleState, vs.coordTex + uvOffset);
+		float4 col = sourceTexture.Sample(linearClamp, vs.uv + uvOffset);
 		col *= weights[i];
 		couleurTexture += col;
 	}
@@ -49,12 +49,12 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 	return couleurTexture;
 }
 
-technique11 MiniPhong
+technique11 CursedRadialBlur
 {
 	pass pass0
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
-		SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
+		SetPixelShader(CompileShader(ps_5_0, CursedRadialBlurPS()));
 		SetGeometryShader(NULL);
 	}
 }

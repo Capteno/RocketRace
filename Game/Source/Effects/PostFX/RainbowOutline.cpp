@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "Effects/PostFX/ColorEffect.h"
+#include "Effects/PostFX/RainbowOutline.h"
 
 #include "Effects/PostFX/PostFXManager.h"
 #include "Utils/Constants.h"
@@ -10,12 +10,13 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	ColorEffect::ColorEffect()
+	RainbowOutline::RainbowOutline()
 	{
-		LoadEffect("InvColor");
-		CreateParams<PostFXParams>();
+		LoadEffect("RainbowOutline");
+		CreateParams<RainbowOutlineParams>();
+		sourceTexture2 = effect->GetVariableByName("edgesTexture")->AsShaderResource();
 
-		ID3DX11EffectTechnique* technique = effect->GetTechniqueByName("ColorEffect");
+		ID3DX11EffectTechnique* technique = effect->GetTechniqueByName("RainbowOutline");
 		colorPass = technique->GetPassByName("Color");
 		blurHPass = technique->GetPassByName("BlurHorizontal");
 		blurVPass = technique->GetPassByName("BlurVertical");
@@ -24,25 +25,25 @@ namespace RocketRace
 		UpdateSize();
 	}
 
-	void ColorEffect::UpdateSize()
+	void RainbowOutline::UpdateSize()
 	{
 		edgesTarget.Create(device->GetD3DDevice(), device->GetWidth(), device->GetHeight());
 		blurTarget.Create(device->GetD3DDevice(), device->GetWidth(), device->GetHeight());
 		haloTarget.Create(device->GetD3DDevice(), device->GetWidth(), device->GetHeight());
 	}
 
-	void ColorEffect::Draw()
+	void RainbowOutline::Draw()
 	{
-		UpdateParams(PostFXParams{ .color = GetColor() });
+		UpdateParams(RainbowOutlineParams{ .color = GetColor() });
 
 		PostFXManager& manager = PostFXManager::GetInstance();
-		DrawPass(colorPass, edgesTarget.rtv.Get(), manager.GetCurrentSRV());
+		DrawPass(colorPass, edgesTarget.rtv.Get(), manager.GetSourceSRV());
 		DrawPass(blurHPass, blurTarget.rtv.Get(), edgesTarget.srv.Get());
 		DrawPass(blurVPass, haloTarget.rtv.Get(), blurTarget.srv.Get());
-		DrawPass(combinePass, manager.GetCurrentRTV(), haloTarget.srv.Get(), edgesTarget.srv.Get());	// halo + contours nets
+		DrawPass(combinePass, manager.GetTargetRTV(), haloTarget.srv.Get(), edgesTarget.srv.Get());	// halo + contours nets
 	}
 
-	XMVECTOR ColorEffect::GetColor() const noexcept
+	XMVECTOR RainbowOutline::GetColor() const noexcept
 	{
 		const float speed = 0.01f * FRAMES_PER_SECOND;	// cycles par seconde (0,02 par image à 60 FPS)
 		const float intensity = 1.0f;

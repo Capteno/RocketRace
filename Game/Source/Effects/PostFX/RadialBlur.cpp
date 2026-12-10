@@ -8,15 +8,15 @@ namespace RocketRace
 	RadialBlur::RadialBlur()
 	{
 		LoadEffect("RadialBlur");
-		CreateParams<PostFXParams>();
+		CreateParams<RadialBlurParams>();
 		pass = effect->GetTechniqueByName("RadialBlur")->GetPassByName("RadialBlur");
 	}
 
 	void RadialBlur::Draw()
 	{
-		UpdateParams(PostFXParams{ .blurLevel = blurLevel });
+		UpdateParams(RadialBlurParams{ .blurLevel = blurLevel });
 
 		PostFXManager& manager = PostFXManager::GetInstance();
-		DrawPass(pass, manager.GetCurrentRTV(), manager.GetCurrentSRV());
+		DrawPass(pass, manager.GetTargetRTV(), manager.GetSourceSRV());
 	}
 }

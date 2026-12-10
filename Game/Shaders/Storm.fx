@@ -1,38 +1,38 @@
-SamplerState sampleState
+SamplerState linearMirror
 {
 	Filter = MIN_MAG_MIP_LINEAR;
 	AddressU = Mirror;
 	AddressV = Mirror;
 };
 
-cbuffer stormParams
+cbuffer Params
 {
 	float4x4 matWorldViewProj; // la matrice totale
 }
 
-struct VS_Sortie
+struct VSOutput
 {
 	float4 Pos      : SV_Position;
-	float2 coordTex : TEXCOORD4;
+	float2 uv : TEXCOORD4;
 };
 
-VS_Sortie StormVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
+VSOutput StormVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
-	VS_Sortie sortie;
+	VSOutput output;
     
-	sortie.Pos = mul(Pos, matWorldViewProj);
-	sortie.Pos.z = min(sortie.Pos.z, sortie.Pos.w - 0.001f); // Empeche le clipping
+	output.Pos = mul(Pos, matWorldViewProj);
+	output.Pos.z = min(output.Pos.z, output.Pos.w - 0.001f); // Empeche le clipping
     
-	sortie.coordTex = coordTex;
+	output.uv = uv;
 
-	return sortie;
+	return output;
 }
 
-Texture2D textureEntree; // la texture
+Texture2D sourceTexture; // la texture
 
-float4 StormPS(VS_Sortie vs) : SV_Target
+float4 StormPS(VSOutput vs) : SV_Target
 {
-	return textureEntree.Sample(sampleState, vs.coordTex);
+	return sourceTexture.Sample(linearMirror, vs.uv);
 }
 
 technique11 Storm

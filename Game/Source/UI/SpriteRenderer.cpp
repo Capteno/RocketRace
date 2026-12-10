@@ -73,13 +73,13 @@ namespace RocketRace
 		immediateContext->IASetInputLayout(vertexLayout);
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
+		variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 		variableSampler->SetSampler(0, device->GetSamplerState());
 		ID3DX11EffectConstantBuffer* cb =
-			effect->GetConstantBufferByName("param");
+			effect->GetConstantBufferByName("Params");
 		ID3DX11EffectShaderResourceVariable* variableTexture;
 		variableTexture =
-			effect->GetVariableByName("textureEntree")->AsShaderResource();
+			effect->GetVariableByName("sourceTexture")->AsShaderResource();
 		device->EnableAlphaBlend();
 		device->DisableDepthBuffer();
 		// Faire le rendu de tous nos sprites

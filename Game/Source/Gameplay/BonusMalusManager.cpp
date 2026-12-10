@@ -15,7 +15,7 @@ namespace RocketRace
 	{
 		pixelationTime	= -1;
 		timeResize			= -1;
-		timeColorEffect		= -1;
+		timeRainbowOutline		= -1;
 		timeNight			= -1;
 
 		timeBoost = -1;
@@ -26,7 +26,7 @@ namespace RocketRace
 	{
 		if (pixelationTime >= 0)	pixelationTime	= 0;
 		if (timeResize >= 1)		timeResize			= 1;
-		if (timeColorEffect >= 0)	timeColorEffect		= 0;
+		if (timeRainbowOutline >= 0)	timeRainbowOutline		= 0;
 		if (timeNight >= 0)			timeNight			= 0;
 
 		if (timeBoost >= 0)			timeBoost = 0;
@@ -57,10 +57,10 @@ namespace RocketRace
 		PostFXManager::GetInstance().SetPixelationEnabled(true);
 	}
 
-	void BonusMalusManager::ColorEffect() noexcept
+	void BonusMalusManager::RainbowOutline() noexcept
 	{
-		timeColorEffect = BONUS_MALUS_DURATION;
-		PostFXManager::GetInstance().SetInvColorEnabled(true);
+		timeRainbowOutline = BONUS_MALUS_DURATION;
+		PostFXManager::GetInstance().SetRainbowOutlineEnabled(true);
 	}
 
 	void BonusMalusManager::Night() noexcept
@@ -123,20 +123,20 @@ namespace RocketRace
 			}
 		}
 
-		// ============ ColorEffect ============
-		if (timeColorEffect >= 0)
+		// ============ RainbowOutline ============
+		if (timeRainbowOutline >= 0)
 		{
-			float blurLevel = 1.0f * (cos(timeColorEffect / 100.0f * 2.0f * XM_PI) + 0.8f);
+			float blurLevel = 1.0f * (cos(timeRainbowOutline / 100.0f * 2.0f * XM_PI) + 0.8f);
 			blurLevel = blurLevel < 0.0f ? 0.0f : blurLevel;
 
 			PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(blurLevel);
 
-			if (timeColorEffect == 0)
+			if (timeRainbowOutline == 0)
 			{
-				PostFXManager::GetInstance().SetInvColorEnabled(false);
+				PostFXManager::GetInstance().SetRainbowOutlineEnabled(false);
 				PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(0);
 			}
-			timeColorEffect--;
+			timeRainbowOutline--;
 		}
 
 		// ============ Night ============

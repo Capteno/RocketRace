@@ -5,11 +5,11 @@
 
 namespace RocketRace
 {
-	class NoParamPostFX : public PostFX
+	class SimplePostFX : public PostFX
 	{
 	public:
-		NoParamPostFX(const std::string& name);
-		virtual ~NoParamPostFX() = default;
+		SimplePostFX(const std::string& name);
+		virtual ~SimplePostFX() = default;
 
 		void Draw() override;
 		void DrawTo(ID3D11RenderTargetView* target);	// vers une autre cible que la texture courante (l'écran pour FinishingPostFX)

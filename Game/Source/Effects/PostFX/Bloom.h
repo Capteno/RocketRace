@@ -18,7 +18,7 @@ namespace RocketRace
 		float	bloomIntensityRL = 1.0f; // Intensité du bloom des rearlights.
 		int		blurRadius		= 5;     // Rayon de flou.
 
-		struct PostFXParams // toujours un multiple de 16 pour les constantes
+		struct BloomParams // toujours un multiple de 16 pour les constantes
 		{
 			float		bloomIntensityHL;		// Intensité du bloom des headlights.
 			float		bloomIntensityRL;		// Intensité du bloom des rearlights.

@@ -59,12 +59,12 @@ namespace RocketRace
 		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
 		cb->SetConstantBuffer(constantBuffer.Get());
 
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
+		variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
 
 		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) {
 			variableTexture->SetResource(textureD3DSun);
@@ -75,7 +75,7 @@ namespace RocketRace
 
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
+		variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 		variableSampler->SetSampler(0, device->GetSamplerState());
 
 		// **** Rendu de l’objet 

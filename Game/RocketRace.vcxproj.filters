@@ -286,7 +286,7 @@
     <ClCompile Include="Source\Effects\PostFX\PostFXManager.cpp">
       <Filter>Source\Effects\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\NoParamPostFX.cpp">
+    <ClCompile Include="Source\Effects\PostFX\SimplePostFX.cpp">
       <Filter>Source\Effects\PostFX</Filter>
     </ClCompile>
     <ClCompile Include="Source\UI\LoadingScreen.cpp">
@@ -331,7 +331,7 @@
     <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp">
       <Filter>Source\Gameplay</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\ColorEffect.cpp">
+    <ClCompile Include="Source\Effects\PostFX\RainbowOutline.cpp">
       <Filter>Source\Effects\PostFX</Filter>
     </ClCompile>
     <ClCompile Include="Source\Effects\PostFX\RadialBlur.cpp">
@@ -627,10 +627,10 @@
     <ClInclude Include="Source\Camera\CameraType.h">
       <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\NoParamPostFX.h">
+    <ClInclude Include="Source\Effects\PostFX\SimplePostFX.h">
       <Filter>Source\Effects\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\ColorEffect.h">
+    <ClInclude Include="Source\Effects\PostFX\RainbowOutline.h">
       <Filter>Source\Effects\PostFX</Filter>
     </ClInclude>
     <ClInclude Include="Source\Effects\PostFX\RadialBlur.h">
@@ -682,7 +682,7 @@
     <FxCompile Include="Shaders\Distortion.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\Pixelisation.fx">
+    <FxCompile Include="Shaders\Pixelation.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\FinishingPostFX.fx">
@@ -694,7 +694,7 @@
     <FxCompile Include="Shaders\MiniMap.fx">
       <Filter>Shader</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\MiniPhongSMPCF.fx">
+    <FxCompile Include="Shaders\Phong.fx">
       <Filter>Shader</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\ShadowMap.fx">
@@ -703,7 +703,7 @@
     <FxCompile Include="Shaders\Skybox.fx">
       <Filter>Shader</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\Sprite1.fx">
+    <FxCompile Include="Shaders\Sprite.fx">
       <Filter>Shader</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\FXAA.fx">
@@ -712,7 +712,7 @@
     <FxCompile Include="Shaders\Bloom.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\InvColor.fx">
+    <FxCompile Include="Shaders\RainbowOutline.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\Bar.fx">

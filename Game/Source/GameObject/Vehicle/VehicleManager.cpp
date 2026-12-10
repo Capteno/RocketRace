@@ -70,7 +70,7 @@ namespace RocketRace
 				BonusMalusManager::GetInstance().Pixelation();
 			}
 			if (InputManager::GetInstance().IsKeyReleased(DIK_2)) {
-				BonusMalusManager::GetInstance().ColorEffect();
+				BonusMalusManager::GetInstance().RainbowOutline();
 			}
 			if (InputManager::GetInstance().IsKeyReleased(DIK_3)) {
 				BonusMalusManager::GetInstance().Night();

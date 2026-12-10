@@ -5,7 +5,7 @@ static const float3 COLOR_REARLIGHT = float3(1.0, 0.2, 0.2); // Rouge
 
 static const float DIFFUSION = 10.0f; // Coefficient de diffusion pour le bloom.
 
-cbuffer param
+cbuffer Params
 {
 	float BloomIntensityHL; // Intensité du bloom des headlights
 	float BloomIntensityRL; // Intensité du bloom des rearlights
@@ -13,12 +13,12 @@ cbuffer param
 	float remplissage; // Ne sert à rien, garanti le multiple de 16
 }
 
-Texture2D textureEntree2; // Texture du bloom flouté (passe Combine).
+Texture2D bloomTexture; // Texture du bloom flouté (passe Combine).
 
 // Étape 1 : Extraction des zones lumineuses
-float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
+float4 ExtractBrightAreasPS(VSOutput input) : SV_Target
 {
-	float4 color = textureEntree.Sample(SampleState, input.coordTex);
+	float4 color = sourceTexture.Sample(linearClamp, input.uv);
     
 	bool isHeadlight = color.a == 1.0;
 	bool isRearlight = abs(color.a - 0.99) < 0.01;
@@ -38,10 +38,10 @@ float4 ExtractBrightAreasPS(VS_Sortie input) : SV_Target
 }
 
 // Étape 2 : Flou horizontal
-float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
+float4 BlurHorizontalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
-	textureEntree.GetDimensions(dimX, dimY);
+	sourceTexture.GetDimensions(dimX, dimY);
     
 	float2 texelSize = float2(1.0 / dimX, 0.0);
 	float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
@@ -51,17 +51,17 @@ float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
 	for (int i = -BlurRadius; i <= BlurRadius; i++)
 	{
 		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += textureEntree.Sample(SampleState, input.coordTex + float2(i, 0.0) * texelSize) * weight;
+		blurredColor += sourceTexture.Sample(linearClamp, input.uv + float2(i, 0.0) * texelSize) * weight;
 		sumWeights += weight;
 	}
 	return blurredColor / sumWeights;
 }
 
 // Étape 3 : Flou vertical
-float4 BlurVerticalPS(VS_Sortie input) : SV_Target
+float4 BlurVerticalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
-	textureEntree.GetDimensions(dimX, dimY);
+	sourceTexture.GetDimensions(dimX, dimY);
     
 	float2 texelSize = float2(0.0, 1.0 / dimY);
 	float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
@@ -71,22 +71,22 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
 	for (int i = -BlurRadius; i <= BlurRadius; i++)
 	{
 		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += DIFFUSION * textureEntree.Sample(SampleState, input.coordTex + float2(0.0, i) * texelSize) * weight;
+		blurredColor += DIFFUSION * sourceTexture.Sample(linearClamp, input.uv + float2(0.0, i) * texelSize) * weight;
 		sumWeights += weight;
 	}
 	return blurredColor / sumWeights;
 }
 
 // Étape 4 : Combinaison avec la scène originale
-float4 CombinePS(VS_Sortie input) : SV_Target
+float4 CombinePS(VSOutput input) : SV_Target
 {
-	float4 original = textureEntree.Sample(SampleState, input.coordTex);
-	float4 blurred = textureEntree2.Sample(SampleState, input.coordTex);
+	float4 original = sourceTexture.Sample(linearClamp, input.uv);
+	float4 blurred = bloomTexture.Sample(linearClamp, input.uv);
 	return original + blurred; // Ajouter le bloom à la scène
 }
 
 // Techniques
-technique11 BloomEffect {
+technique11 Bloom {
 	pass ExtractBrightAreas {
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, ExtractBrightAreasPS()));

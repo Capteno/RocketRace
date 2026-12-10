@@ -42,10 +42,10 @@ namespace RocketRace
 		constexpr UINT offset = 0;
 		ctx->IASetVertexBuffers(0, 1, mesh->vertexBuffer.GetAddressOf(), &stride, &offset);
 
-		ID3DX11EffectSamplerVariable* variableSampler = effect->GetVariableByName("samplerState")->AsSampler();
+		ID3DX11EffectSamplerVariable* variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 		variableSampler->SetSampler(0, device->GetSamplerState());
 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("params");
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
 		cb->SetConstantBuffer(constantBuffer.Get());
 
 		const XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
@@ -60,7 +60,7 @@ namespace RocketRace
 
 				if (mat.textureD3D != nullptr)
 				{
-					ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
+					ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
 					variableTexture->SetResource(mat.textureD3D);
 					sp.hasTexture = 1;
 				}

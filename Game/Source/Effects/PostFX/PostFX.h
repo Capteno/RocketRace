@@ -18,8 +18,8 @@ namespace RocketRace
 		ID3DX11EffectPass* pass = nullptr;
 
 		// Lues une seule fois au chargement, pas à chaque image
-		ID3DX11EffectShaderResourceVariable* sourceTexture = nullptr;	// textureEntree
-		ID3DX11EffectShaderResourceVariable* sourceTexture2 = nullptr;	// textureEntree2 (Bloom et InvColor)
+		ID3DX11EffectShaderResourceVariable* sourceTexture = nullptr;
+		ID3DX11EffectShaderResourceVariable* sourceTexture2 = nullptr;	// bloomTexture ou edgesTexture, lue par Bloom et RainbowOutline
 
 		void LoadEffect(const std::string& name);
 
@@ -28,7 +28,7 @@ namespace RocketRace
 		void CreateParams()
 		{
 			constantBuffer = DXCreate::CreateConstantBuffer<Params>(device->GetD3DDevice());
-			effect->GetConstantBufferByName("param")->SetConstantBuffer(constantBuffer.Get());
+			effect->GetConstantBufferByName("Params")->SetConstantBuffer(constantBuffer.Get());
 		}
 
 		template <class Params>

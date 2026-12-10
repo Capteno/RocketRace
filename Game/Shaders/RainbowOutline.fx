@@ -2,7 +2,7 @@
 
 static const int BlurRadius = 20;
 
-cbuffer param
+cbuffer Params
 {
 	float4 Color; // Couleur à comparer
 }
@@ -14,18 +14,18 @@ float ComputeLuminance(float3 color)
 	return dot(color, luminanceWeights);
 }
 
-Texture2D textureEntree2; // contours nets (passe Combine)
+Texture2D edgesTexture; // contours nets (passe Combine)
 
-float4 ColorPS(VS_Sortie vs) : SV_Target
+float4 ColorPS(VSOutput vs) : SV_Target
 {
 	int dimX, dimY;
-	textureEntree.GetDimensions(dimX, dimY);
+	sourceTexture.GetDimensions(dimX, dimY);
     
-	float lumaM = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex).rgb);
-	float lumaN = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(0.0, -1.0 / dimY)).rgb);
-	float lumaS = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(0.0, 1.0 / dimY)).rgb);
-	float lumaW = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(-1.0 / dimX, 0.0)).rgb);
-	float lumaE = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(1.0 / dimX, 0.0)).rgb);
+	float lumaM = ComputeLuminance(sourceTexture.Sample(linearClamp, vs.uv).rgb);
+	float lumaN = ComputeLuminance(sourceTexture.Sample(linearClamp, vs.uv + float2(0.0, -1.0 / dimY)).rgb);
+	float lumaS = ComputeLuminance(sourceTexture.Sample(linearClamp, vs.uv + float2(0.0, 1.0 / dimY)).rgb);
+	float lumaW = ComputeLuminance(sourceTexture.Sample(linearClamp, vs.uv + float2(-1.0 / dimX, 0.0)).rgb);
+	float lumaE = ComputeLuminance(sourceTexture.Sample(linearClamp, vs.uv + float2(1.0 / dimX, 0.0)).rgb);
     
 	float lumaMax = max(lumaM, max(max(lumaN, lumaS), max(lumaW, lumaE)));
 	float lumaMin = min(lumaM, min(min(lumaN, lumaS), min(lumaW, lumaE)));
@@ -34,16 +34,16 @@ float4 ColorPS(VS_Sortie vs) : SV_Target
 	if (contrast < max(0.0433f, lumaMax * 0.086f))
 		return 0;
     
-	float4 couleur = textureEntree.Sample(SampleState, vs.coordTex);
+	float4 couleur = sourceTexture.Sample(linearClamp, vs.uv);
     
 	return abs(Color - couleur);
 }
 
 // Étape 2 : Flou horizontal
-float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
+float4 BlurHorizontalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
-	textureEntree.GetDimensions(dimX, dimY);
+	sourceTexture.GetDimensions(dimX, dimY);
     
 	float2 texelSize = float2(1.0 / dimX, 0.0);
 	float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
@@ -53,17 +53,17 @@ float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
 	for (int i = -BlurRadius; i <= BlurRadius; i++)
 	{
 		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += 4 * textureEntree.Sample(SampleState, input.coordTex + float2(i, 0.0) * texelSize) * weight;
+		blurredColor += 4 * sourceTexture.Sample(linearClamp, input.uv + float2(i, 0.0) * texelSize) * weight;
 		sumWeights += weight;
 	}
 	return blurredColor / sumWeights;
 }
 
 // Étape 3 : Flou vertical
-float4 BlurVerticalPS(VS_Sortie input) : SV_Target
+float4 BlurVerticalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
-	textureEntree.GetDimensions(dimX, dimY);
+	sourceTexture.GetDimensions(dimX, dimY);
     
 	float2 texelSize = float2(0.0, 1.0 / dimY);
 	float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
@@ -73,21 +73,21 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
 	for (int i = -BlurRadius; i <= BlurRadius; i++)
 	{
 		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += textureEntree.Sample(SampleState, input.coordTex + float2(0.0, i) * texelSize) * weight;
+		blurredColor += sourceTexture.Sample(linearClamp, input.uv + float2(0.0, i) * texelSize) * weight;
 		sumWeights += weight;
 	}
 	return blurredColor / sumWeights;
 }
 
 // Étape 4 : halo flou + contours nets. La scène n'est pas réaffichée : contours sur fond noir, voulu.
-float4 CombinePS(VS_Sortie input) : SV_Target
+float4 CombinePS(VSOutput input) : SV_Target
 {
-	float4 halo = textureEntree.Sample(SampleState, input.coordTex);
-	float4 edges = textureEntree2.Sample(SampleState, input.coordTex);
+	float4 halo = sourceTexture.Sample(linearClamp, input.uv);
+	float4 edges = edgesTexture.Sample(linearClamp, input.uv);
 	return halo + edges;
 }
 
-technique11 ColorEffect
+technique11 RainbowOutline
 {
 	pass Color
 	{

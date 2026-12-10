@@ -144,7 +144,7 @@ namespace RocketRace
 				BonusMalusManager::GetInstance().Pixelation();
 
 			if (ImGui::Button("Color"))
-				BonusMalusManager::GetInstance().ColorEffect();
+				BonusMalusManager::GetInstance().RainbowOutline();
 
 			if (ImGui::Button("Night"))
 				BonusMalusManager::GetInstance().Night();
@@ -159,7 +159,7 @@ namespace RocketRace
 					//BonusMalusManager::GetInstance().Resize();
 				}
 				else if (randomMalusCount < 50) {
-					BonusMalusManager::GetInstance().ColorEffect();
+					BonusMalusManager::GetInstance().RainbowOutline();
 				}
 				else if (randomMalusCount < 75) {
 					BonusMalusManager::GetInstance().Pixelation();
@@ -365,7 +365,7 @@ namespace RocketRace
 			}
 
 			bool isPixelationEnabled = PostFXManager::GetInstance().IsPixelationEnabled();
-			if (ImGui::Checkbox("Pixelisation", &isPixelationEnabled))
+			if (ImGui::Checkbox("Pixelation", &isPixelationEnabled))
 				PostFXManager::GetInstance().SetPixelationEnabled(isPixelationEnabled);
 
 			bool isDistortionEnabled = PostFXManager::GetInstance().IsDistortionEnabled();
@@ -393,9 +393,9 @@ namespace RocketRace
 			if (ImGui::Checkbox("Cursed Radial Blur", &isCursedRadialBlurEnabled))
 				PostFXManager::GetInstance().SetCursedRadialBlurEnabled(isCursedRadialBlurEnabled);
 
-			bool isInvColorEnabled = PostFXManager::GetInstance().IsInvColorEnabled();
-			if (ImGui::Checkbox("Invert Color", &isInvColorEnabled))
-				PostFXManager::GetInstance().SetInvColorEnabled(isInvColorEnabled);
+			bool isRainbowOutlineEnabled = PostFXManager::GetInstance().IsRainbowOutlineEnabled();
+			if (ImGui::Checkbox("Rainbow Outline", &isRainbowOutlineEnabled))
+				PostFXManager::GetInstance().SetRainbowOutlineEnabled(isRainbowOutlineEnabled);
 		}
 	}
 } // namespace RocketRace

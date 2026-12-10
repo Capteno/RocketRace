@@ -1,12 +1,12 @@
 #include "PostFX.fxh"
 
-cbuffer param
+cbuffer Params
 {
 	float   blurLevel;
 	float3  remplissage;
 }
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+float4 RadialBlurPS(VSOutput vs) : SV_Target
 {
 	const int sampleCount = 11;
 
@@ -17,11 +17,11 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 	};
 	static const float offsets[sampleCount] = { -0.05, -0.04, -0.03, -0.02, -0.01, 0.00, 0.01, 0.02, 0.03, 0.04, 0.05 };
 
-	const float2 direction = blurLevel * (2.0 * vs.coordTex - 1.0); // du centre vers le pixel
+	const float2 direction = blurLevel * (2.0 * vs.uv - 1.0); // du centre vers le pixel
 	float4 couleurTexture = 0;
 	for (int i = 0; i < sampleCount; i++)
 	{
-		couleurTexture += weights[i] * textureEntree.Sample(SampleState, vs.coordTex + offsets[i] * direction);
+		couleurTexture += weights[i] * sourceTexture.Sample(linearClamp, vs.uv + offsets[i] * direction);
 	}
 
 	return couleurTexture;
@@ -32,7 +32,7 @@ technique11 RadialBlur
 	pass RadialBlur
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
-		SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
+		SetPixelShader(CompileShader(ps_5_0, RadialBlurPS()));
 		SetGeometryShader(NULL);
 	}
 }

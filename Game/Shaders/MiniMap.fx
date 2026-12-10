@@ -1,4 +1,4 @@
-cbuffer params
+cbuffer Params
 {
 	float4x4	matWorldViewProj;	// la matrice totale
 	float4		vAMat;				// la valeur ambiante du matériau
@@ -6,30 +6,30 @@ cbuffer params
 	float3		padding;			// Ne sert à rien, garanti le multiple de 16
 }
 
-struct VS_Sortie
+struct VSOutput
 {
 	float4 Pos      : SV_Position;
-	float2 coordTex : TEXCOORD4;
+	float2 uv : TEXCOORD4;
 };
 
-VS_Sortie MiniMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
+VSOutput MiniMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
-	VS_Sortie sortie = (VS_Sortie) 0;
+	VSOutput output = (VSOutput) 0;
     
-	sortie.Pos = mul(Pos, matWorldViewProj);
-	sortie.coordTex = coordTex;
+	output.Pos = mul(Pos, matWorldViewProj);
+	output.uv = uv;
 
-	return sortie;
+	return output;
 }
 
-Texture2D textureEntree;
-SamplerState samplerState;
+Texture2D sourceTexture;
+SamplerState anisotropicWrap;
 
-float4 MiniMapPS(VS_Sortie vs) : SV_Target
+float4 MiniMapPS(VSOutput vs) : SV_Target
 {
 	if (bTex > 0)
 	{
-		return textureEntree.Sample(samplerState, vs.coordTex);
+		return sourceTexture.Sample(anisotropicWrap, vs.uv);
 	}
 	else
 	{

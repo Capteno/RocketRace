@@ -105,8 +105,8 @@ namespace RocketRace
 		AddUIImage("resize", XMINT2(width - 260, 100), XMINT2(30, 30), DataPath("Textures/resize.dds"));
 		AddUIBar("pixelisationBar", XMINT2(width - 220, 135), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
 		AddUIImage("pixelisation", XMINT2(width - 260, 140), XMINT2(30, 30), DataPath("Textures/pixelize.dds"));
-		AddUIBar("colorEffectBar", XMINT2(width - 220, 175), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
-		AddUIImage("colorEffect", XMINT2(width - 260, 180), XMINT2(30, 30), DataPath("Textures/colorDark.dds"));
+		AddUIBar("rainbowOutlineBar", XMINT2(width - 220, 175), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
+		AddUIImage("rainbowOutline", XMINT2(width - 260, 180), XMINT2(30, 30), DataPath("Textures/colorDark.dds"));
 		AddUIBar("nightBar", XMINT2(width - 220, 215), XMINT2(200, 20), DataPath("Textures/barSmall.dds"));
 		AddUIImage("night", XMINT2(width - 260, 220), XMINT2(30, 30), DataPath("Textures/Night.dds"));
 
@@ -288,7 +288,7 @@ namespace RocketRace
 		std::multimap<int, std::string> map;
 		if (BonusMalusManager::GetInstance().GetResizeTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetResizeTime(), "resize" });
 		if (BonusMalusManager::GetInstance().GetPixelationTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetPixelationTime(), "pixelisation" });
-		if (BonusMalusManager::GetInstance().GetColorEffectTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetColorEffectTime(), "colorEffect" });
+		if (BonusMalusManager::GetInstance().GetRainbowOutlineTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetRainbowOutlineTime(), "rainbowOutline" });
 		if (BonusMalusManager::GetInstance().GetNightTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetNightTime(), "night" });
 
 		int n = 0;

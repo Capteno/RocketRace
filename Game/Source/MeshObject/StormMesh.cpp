@@ -50,11 +50,11 @@ namespace RocketRace
 		const XMMATRIX viewProj = CameraManager::GetInstance().GetCurrentMatViewProj();
 		const StormParams sp{.matWorldViewProj = XMMatrixTranspose(transform.World() * viewProj)};
 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("stormParams");
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
 		cb->SetConstantBuffer(constantBuffer.Get());
 		ctx->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
-		ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
+		ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
 		variableTexture->SetResource(stormTexture);
 
 		pass->Apply(0, ctx);

@@ -8,9 +8,10 @@ namespace RocketRace
 	Bloom::Bloom()
 	{
 		LoadEffect("Bloom");
-		CreateParams<PostFXParams>();
+		CreateParams<BloomParams>();
+		sourceTexture2 = effect->GetVariableByName("bloomTexture")->AsShaderResource();
 
-		ID3DX11EffectTechnique* technique = effect->GetTechniqueByName("BloomEffect");
+		ID3DX11EffectTechnique* technique = effect->GetTechniqueByName("Bloom");
 		extractPass = technique->GetPassByName("ExtractBrightAreas");
 		blurHPass = technique->GetPassByName("BlurHorizontal");
 		blurVPass = technique->GetPassByName("BlurVertical");
@@ -27,12 +28,12 @@ namespace RocketRace
 
 	void Bloom::Draw()
 	{
-		UpdateParams(PostFXParams{ .bloomIntensityHL = bloomIntensityHL, .bloomIntensityRL = bloomIntensityRL, .blurRadius = blurRadius });
+		UpdateParams(BloomParams{ .bloomIntensityHL = bloomIntensityHL, .bloomIntensityRL = bloomIntensityRL, .blurRadius = blurRadius });
 
 		PostFXManager& manager = PostFXManager::GetInstance();
-		DrawPass(extractPass, brightTarget.rtv.Get(), manager.GetCurrentSRV());
+		DrawPass(extractPass, brightTarget.rtv.Get(), manager.GetSourceSRV());
 		DrawPass(blurHPass, blurTarget.rtv.Get(), brightTarget.srv.Get());
 		DrawPass(blurVPass, brightTarget.rtv.Get(), blurTarget.srv.Get());
-		DrawPass(combinePass, manager.GetCurrentRTV(), manager.GetCurrentSRV(), brightTarget.srv.Get());	// scène + bloom
+		DrawPass(combinePass, manager.GetTargetRTV(), manager.GetSourceSRV(), brightTarget.srv.Get());	// scène + bloom
 	}
 }

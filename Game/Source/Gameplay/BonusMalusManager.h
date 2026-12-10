@@ -9,7 +9,7 @@ namespace RocketRace
 	private:
 		int pixelationTime	= -1;
 		int timeResize			= -1;
-		int timeColorEffect		= -1;
+		int timeRainbowOutline		= -1;
 		int timeNight			= -1;
 
 		int timeBoost			= -1;
@@ -25,7 +25,7 @@ namespace RocketRace
 	public:
 		int GetResizeTime() const noexcept			{ return timeResize; }
 		int GetPixelationTime() const noexcept		{ return pixelationTime; }
-		int GetColorEffectTime() const noexcept		{ return timeColorEffect; }
+		int GetRainbowOutlineTime() const noexcept		{ return timeRainbowOutline; }
 		int GetNightTime() const noexcept			{ return timeNight; }
 
 		void Init() noexcept;
@@ -33,7 +33,7 @@ namespace RocketRace
 
 		void Resize();
 		void Pixelation() noexcept;
-		void ColorEffect() noexcept;
+		void RainbowOutline() noexcept;
 		void Night() noexcept;
 		void Boost() noexcept;
 		void SuperBoost() noexcept;

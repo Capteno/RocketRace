@@ -15,8 +15,7 @@ namespace RocketRace
 	void PostFX::LoadEffect(const std::string& name)
 	{
 		effect = ShaderManager::GetInstance().GetShader<Vertex>(name).GetEffect();
-		sourceTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
-		sourceTexture2 = effect->GetVariableByName("textureEntree2")->AsShaderResource();
+		sourceTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
 	}
 
 	void PostFX::DrawPass(ID3DX11EffectPass* fxPass, ID3D11RenderTargetView* target,

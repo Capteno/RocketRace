@@ -1,6 +1,6 @@
 #include "PostFX.fxh"
 
-cbuffer param
+cbuffer Params
 {
 	float   contrastTreshold;   // Seuil de contraste pour le flou.
 	float   relativeThreshold;  // Seuil de contraste relatif pour le flou.
@@ -21,28 +21,28 @@ static const float EDGE_STEPS[10] = { 1.0, 1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.
 static const float EDGE_GUESS = 8.0;
 
 // Flou FXAA
-float4 BlurPS(VS_Sortie input) : SV_Target
+float4 FxaaPS(VSOutput input) : SV_Target
 {    
 	int dimX, dimY;
-	textureEntree.GetDimensions(dimX, dimY);
+	sourceTexture.GetDimensions(dimX, dimY);
     
-	float lumaM = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex).rgb);
-	float lumaN = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(0.0, -1.0 / dimY)).rgb);
-	float lumaS = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(0.0, 1.0 / dimY)).rgb);
-	float lumaW = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(-1.0 / dimX, 0.0)).rgb);
-	float lumaE = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(1.0 / dimX, 0.0)).rgb);
+	float lumaM = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv).rgb);
+	float lumaN = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(0.0, -1.0 / dimY)).rgb);
+	float lumaS = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(0.0, 1.0 / dimY)).rgb);
+	float lumaW = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(-1.0 / dimX, 0.0)).rgb);
+	float lumaE = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(1.0 / dimX, 0.0)).rgb);
     
 	float lumaMax = max(lumaM, max(max(lumaN, lumaS), max(lumaW, lumaE)));
 	float lumaMin = min(lumaM, min(min(lumaN, lumaS), min(lumaW, lumaE)));
 	float contrast = lumaMax - lumaMin;
     
 	if (contrast < max(contrastTreshold, lumaMax * relativeThreshold))
-		return textureEntree.Sample(SampleState, input.coordTex);
+		return sourceTexture.Sample(linearClamp, input.uv);
     
-	float lumaNE = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(1.0 / dimX, -1.0 / dimY)).rgb);
-	float lumaNW = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(-1.0 / dimX, -1.0 / dimY)).rgb);
-	float lumaSE = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(1.0 / dimX, 1.0 / dimY)).rgb);
-	float lumaSW = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(-1.0 / dimX, 1.0 / dimY)).rgb);
+	float lumaNE = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(1.0 / dimX, -1.0 / dimY)).rgb);
+	float lumaNW = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(-1.0 / dimX, -1.0 / dimY)).rgb);
+	float lumaSE = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(1.0 / dimX, 1.0 / dimY)).rgb);
+	float lumaSW = ComputeLuminance(sourceTexture.Sample(linearClamp, input.uv + float2(-1.0 / dimX, 1.0 / dimY)).rgb);
     
 	float filter = lumaNE + lumaNW + lumaSE + lumaSW + 2.0 * (lumaN + lumaS + lumaW + lumaE);
 	filter /= 12.0;
@@ -79,7 +79,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 		gradient = pgrad;
 	}
     
-	float2 uv = input.coordTex;
+	float2 uv = input.uv;
     
 	float2 uvEdge = uv;
 	float2 edgeStep;
@@ -105,7 +105,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 	for (int i = 0; i < EDGE_STEP_COUNT && !pAtEnd; i++)
 	{
 		puv += edgeStep * EDGE_STEPS[i];
-		float pEdgeLuma = ComputeLuminance(textureEntree.SampleLevel(SampleState, puv, 0).rgb);
+		float pEdgeLuma = ComputeLuminance(sourceTexture.SampleLevel(linearClamp, puv, 0).rgb);
 		pLumaDelta = pEdgeLuma - edgeLuma;
 		pAtEnd = abs(pLumaDelta) >= gradientThreshold;
 	}
@@ -121,7 +121,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 	for (int j = 0; j < EDGE_STEP_COUNT && !nAtEnd; j++)
 	{
 		nuv -= edgeStep * EDGE_STEPS[j];
-		float nEdgeLuma = ComputeLuminance(textureEntree.SampleLevel(SampleState, nuv, 0).rgb);
+		float nEdgeLuma = ComputeLuminance(sourceTexture.SampleLevel(linearClamp, nuv, 0).rgb);
 		nLumaDelta = nEdgeLuma - edgeLuma;
 		nAtEnd = abs(nLumaDelta) >= gradientThreshold;
 	}
@@ -176,13 +176,13 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 		uv.x += pixelOffset * finalBlend;
 	}   
     
-	return textureEntree.Sample(SampleState, uv);
+	return sourceTexture.Sample(linearClamp, uv);
 }
 
 // Techniques
-technique11 FXAAEffect {
-	pass Blur {
+technique11 FXAA {
+	pass FXAA {
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
-		SetPixelShader(CompileShader(ps_5_0, BlurPS()));
+		SetPixelShader(CompileShader(ps_5_0, FxaaPS()));
 	}
 }

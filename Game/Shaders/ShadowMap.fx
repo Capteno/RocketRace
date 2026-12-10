@@ -1,26 +1,26 @@
-cbuffer param
+cbuffer Params
 {
 	float4x4 matLightWorldViewProj; // la matrice totale
 }
 
-struct VS_Sortie
+struct VSOutput
 {
 	float4 Pos : SV_Position;
 };
 
-Texture2D textureEntree; // masque du projecteur (passe 3)
-SamplerState SampleState; // l’état de sampling 
+Texture2D sourceTexture; // masque du projecteur (passe 3)
+SamplerState linearClamp; // l’état de sampling 
 
-VS_Sortie ShadowMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
+VSOutput ShadowMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
-	VS_Sortie sortie = (VS_Sortie) 0;
+	VSOutput output = (VSOutput) 0;
     
-	sortie.Pos = mul(Pos, matLightWorldViewProj);
+	output.Pos = mul(Pos, matLightWorldViewProj);
 
-	return sortie;
+	return output;
 }
 
-void ShadowMapSpotPS(VS_Sortie vs)
+void ShadowMapSpotPS(VSOutput vs)
 {
 	float2 fragPos = vs.Pos.xy;
 	fragPos = fragPos / 2048.0f;
@@ -32,12 +32,12 @@ void ShadowMapSpotPS(VS_Sortie vs)
 	clip(1.0 - distance);
 }
 
-void ShadowMapProjPS(VS_Sortie vs)
+void ShadowMapProjPS(VSOutput vs)
 {
 	float2 fragPos = vs.Pos.xy;
 	fragPos = fragPos / 2048.0f;
     
-	float4 color = textureEntree.Sample(SampleState, fragPos);
+	float4 color = sourceTexture.Sample(linearClamp, fragPos);
     
 	bool mask = color.r <= 0.0f;
 	if (!mask)
@@ -46,17 +46,17 @@ void ShadowMapProjPS(VS_Sortie vs)
 
 technique11 ShadowMap
 {
-	pass pass0
+	pass Directional
 	{
 		SetVertexShader(CompileShader(vs_5_0, ShadowMapVS()));
 		SetPixelShader(NULL); // profondeur seule : aucun pixel shader
 	}
-	pass pass1
+	pass Spot
 	{
 		SetVertexShader(CompileShader(vs_5_0, ShadowMapVS()));
 		SetPixelShader(CompileShader(ps_5_0, ShadowMapSpotPS()));
 	}
-	pass pass3
+	pass Projector
 	{
 		SetVertexShader(CompileShader(vs_5_0, ShadowMapVS()));
 		SetPixelShader(CompileShader(ps_5_0, ShadowMapProjPS()));

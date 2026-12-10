@@ -17,7 +17,7 @@ static const int NB_LIGHTS = 9;
 static const float3 colorHeadlight = float3(1.0, 0.886850, 0.0); // Jaune
 static const float3 colorRearlight = float3(1.0, 0.172802, 0.210455); // Rouge
 
-cbuffer param
+cbuffer Params
 {
 	float4x4    matWorldViewProj;       // la matrice totale
 	float4x4    matWorld;               // matrice de transformation dans le monde
@@ -35,14 +35,14 @@ cbuffer param
 	float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
 }
 
-struct VS_Sortie
+struct VSOutput
 {
 	float4 Pos : SV_Position;
 	float4 PosLight[NB_LIGHTS] : TEXCOORD0;
 	float3 Norm : TEXCOORD9;
 	float3 vDirLum[NB_LIGHTS] : TEXCOORD10;
 	float3 vDirCam : TEXCOORD19;
-	float2 coordTex : TEXCOORD20;
+	float2 uv : TEXCOORD20;
 	float3 posWorld : TEXCOORD21;
 };
 
@@ -51,7 +51,7 @@ float LinearizeDepth(float depth, float nearPlane, float farPlane)
 	return nearPlane * farPlane / (farPlane + depth * (nearPlane - farPlane));
 }
 
-SamplerComparisonState cmpSampler
+SamplerComparisonState shadowSampler
 {
    // sampler state
    Filter = COMPARISON_MIN_MAG_MIP_LINEAR;
@@ -67,29 +67,29 @@ float2 texOffset(float u, float v)
 	return float2(u * 1.0f / 2048, v * 1.0f / 2048);
 }
 
-VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
+VSOutput PhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
-	VS_Sortie sortie = (VS_Sortie) 0;
+	VSOutput output = (VSOutput) 0;
     
-	sortie.Pos = mul(Pos, matWorldViewProj);
-	sortie.Norm = mul(float4(Normale, 0.0f), matWorld).xyz;
+	output.Pos = mul(Pos, matWorldViewProj);
+	output.Norm = mul(float4(Normale, 0.0f), matWorld).xyz;
     
 	float3 PosWorld = mul(Pos, matWorld).xyz;
-	sortie.vDirCam = vCamera.xyz - PosWorld;
-	sortie.coordTex = coordTex;
+	output.vDirCam = vCamera.xyz - PosWorld;
+	output.uv = uv;
     
 	for (int i = 0; i < NB_LIGHTS; i++)
 	{
-		sortie.PosLight[i] = mul(Pos, lights[i].matWorldViewProj);
-		sortie.vDirLum[i] = lights[i].Position.xyz - PosWorld;
+		output.PosLight[i] = mul(Pos, lights[i].matWorldViewProj);
+		output.vDirLum[i] = lights[i].Position.xyz - PosWorld;
 	}
-	sortie.posWorld = PosWorld;
+	output.posWorld = PosWorld;
 
-	return sortie;
+	return output;
 }
 
-Texture2D textureEntree; // la texture
-SamplerState SampleState; // l’état de sampling 
+Texture2D sourceTexture; // la texture
+SamplerState anisotropicWrap; // l’état de sampling 
 
 Texture2DArray ShadowMaps;
 
@@ -139,7 +139,7 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 	PosLight.x = PosLight.x * 0.5f + 0.5f;
 	PosLight.y = -PosLight.y * 0.5f + 0.5f;
     
-	if (ShadowMaps.Sample(SampleState, float3(PosLight.xy, nSM)).r == 1.0f)
+	if (ShadowMaps.Sample(anisotropicWrap, float3(PosLight.xy, nSM)).r == 1.0f)
 	{
 		return couleurAmbient;
 	}
@@ -159,7 +159,7 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 	for (float y = -1.5; y <= 1.5; y += 1.0) {
 		for (float x = -1.5; x <= 1.5; x += 1.0) {
 			float2 uv = PosLight.xy + texOffset(x, y);
-			sum += ShadowMaps.SampleCmpLevelZero(cmpSampler, float3(uv, nSM), PosLight.z);
+			sum += ShadowMaps.SampleCmpLevelZero(shadowSampler, float3(uv, nSM), PosLight.z);
 		}
 	}
  
@@ -189,13 +189,13 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
     
 }
 
-float4 MiniPhongPS(VS_Sortie vs) : SV_Target
+float4 PhongPS(VSOutput vs) : SV_Target
 {    
 	float3 couleurTexture = float3(1.0f, 1.0f, 1.0f);
 
 	if (bTex > 0)
 	{
-		couleurTexture = textureEntree.Sample(SampleState, vs.coordTex).rgb;
+		couleurTexture = sourceTexture.Sample(anisotropicWrap, vs.uv).rgb;
 	}
 
 	float3 N = normalize(vs.Norm);
@@ -228,12 +228,12 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 	return float4(couleurFinale, 0);
 }
 
-technique11 MiniPhong
+technique11 Phong
 {
 	pass pass0
 	{
-		SetVertexShader(CompileShader(vs_5_0, MiniPhongVS()));
-		SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
+		SetVertexShader(CompileShader(vs_5_0, PhongVS()));
+		SetPixelShader(CompileShader(ps_5_0, PhongPS()));
 		SetGeometryShader(NULL);
 	}
 }

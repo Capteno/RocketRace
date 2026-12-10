@@ -1,32 +1,32 @@
-cbuffer param
+cbuffer Params
 {
 	float4x4 matWVP; // la matrice de travail
 	float percentage; // le pourcentage de remplissage de la barre
 	float3 remplissage; // Ne sert à rien, garanti le multiple de 16
 }
-struct VS_Sortie
+struct VSOutput
 {
 	float4 Pos : SV_Position;
-	float2 coordTex : TEXCOORD0;
+	float2 uv : TEXCOORD0;
 };
-VS_Sortie BarVS(float4 Pos : POSITION, float2 coordTex : TEXCOORD)
+VSOutput BarVS(float4 Pos : POSITION, float2 uv : TEXCOORD)
 {
-	VS_Sortie sortie = (VS_Sortie) 0;
-	sortie.Pos = mul(Pos, matWVP);
-	//sortie.Pos.z = sortie.Pos.w;
+	VSOutput output = (VSOutput) 0;
+	output.Pos = mul(Pos, matWVP);
+	//output.Pos.z = output.Pos.w;
 // Coordonnées d’application de texture
-	sortie.coordTex = coordTex;
-	return sortie;
+	output.uv = uv;
+	return output;
 }
-Texture2D textureEntree; // la texture
-SamplerState SampleState; // l’état de sampling
-float4 BarPS(VS_Sortie vs) : SV_Target
+Texture2D sourceTexture; // la texture
+SamplerState anisotropicWrap; // l’état de sampling
+float4 BarPS(VSOutput vs) : SV_Target
 {
 	float4 couleurTexture;
-	couleurTexture = textureEntree.Sample(SampleState, vs.coordTex);
+	couleurTexture = sourceTexture.Sample(anisotropicWrap, vs.uv);
 	if (all(couleurTexture == float4(1, 1, 1, 1)))
 	{
-		if (vs.coordTex.x < percentage)
+		if (vs.uv.x < percentage)
 		{
 			couleurTexture = float4(0.9, 0.1, 0.1, 1);
 		}
@@ -38,7 +38,7 @@ float4 BarPS(VS_Sortie vs) : SV_Target
 	return couleurTexture;        
     
 }
-technique11 AfficheSprite
+technique11 Bar
 {
 	pass pass0
 	{
