@@ -163,15 +163,14 @@ namespace RocketRace
 				return;
 			}
 
+			// Les triggers sont retirés/remis dans la scène à chaque image (UpdateStaticActorsFromPhysXScene) :
+			// PhysX renvoie une entrée par image tant que la voiture les chevauche. Entrée et sortie ne font
+			// donc que fixer l'état, sans le basculer, pour que les appels en double n'aient aucun effet.
 			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::EntryTunnel)) {
 				if (!VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
 					AudioManager::GetInstance().OnVehicleEntryTunnel();
 					UIManager::GetInstance().UpdateTimeHalfTurn();
 					VehicleManager::GetInstance().GetVehicle()->SetInTunnel(true);
-				}
-				else {
-					AudioManager::GetInstance().OnVehicleExitTunnel();
-					VehicleManager::GetInstance().GetVehicle()->SetInTunnel(false);
 				}
 				return;
 			}
@@ -180,9 +179,9 @@ namespace RocketRace
 				if (VehicleManager::GetInstance().GetVehicle()->IsInTunnel()) {
 					AudioManager::GetInstance().OnVehicleExitTunnel();
 					VehicleManager::GetInstance().GetVehicle()->SetInTunnel(false);
-				}
-				if (VehicleManager::GetInstance().GetVehicle()->GetLevel() == 3) {
-					AudioManager::GetInstance().PlayLoadedEvent("event:/Event/EruptionVolcan");
+					if (VehicleManager::GetInstance().GetVehicle()->GetLevel() == 3) {
+						AudioManager::GetInstance().PlayLoadedEvent("event:/Event/EruptionVolcan");
+					}
 				}
 				return;
 			}
