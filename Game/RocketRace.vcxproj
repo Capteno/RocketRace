@@ -454,6 +454,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   </ItemGroup>
   <ItemGroup>
     <None Include="Icons\Planet.ico" />
+    <None Include="Shaders\PostFX.fxh" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="RocketRace.rc" />

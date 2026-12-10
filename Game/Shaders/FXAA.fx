@@ -1,3 +1,5 @@
+#include "PostFX.fxh"
+
 cbuffer param
 {
 	float   contrastTreshold;   // Seuil de contraste pour le flou.
@@ -7,33 +9,11 @@ cbuffer param
 }
 
 // Textures et samplers
-Texture2D textureEntree; // Texture contenant la scène initiale.
-SamplerState SampleState // linéaire en CLAMP : un post-effet ne doit pas lire le bord opposé de l'écran
-{
-	Filter = MIN_MAG_MIP_LINEAR;
-	AddressU = Clamp;
-	AddressV = Clamp;
-};
-
-struct VS_Sortie
-{
-	float4 Pos : SV_Position;
-	float2 Tex : TEXCOORD0;
-};
-
 float ComputeLuminance(float3 color)
 {
 	const float3 luminanceWeights = float3(0.2126, 0.7152, 0.0722);
 
 	return dot(color, luminanceWeights);
-}
-
-VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
-{
-	VS_Sortie output;
-	output.Pos = float4(Pos.xyz, 1.0f);
-	output.Tex = coordTex;
-	return output;
 }
 
 static const int EDGE_STEP_COUNT = 10;
@@ -46,23 +26,23 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 	int dimX, dimY;
 	textureEntree.GetDimensions(dimX, dimY);
     
-	float lumaM = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex).rgb);
-	float lumaN = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(0.0, -1.0 / dimY)).rgb);
-	float lumaS = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(0.0, 1.0 / dimY)).rgb);
-	float lumaW = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(-1.0 / dimX, 0.0)).rgb);
-	float lumaE = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(1.0 / dimX, 0.0)).rgb);
+	float lumaM = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex).rgb);
+	float lumaN = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(0.0, -1.0 / dimY)).rgb);
+	float lumaS = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(0.0, 1.0 / dimY)).rgb);
+	float lumaW = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(-1.0 / dimX, 0.0)).rgb);
+	float lumaE = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(1.0 / dimX, 0.0)).rgb);
     
 	float lumaMax = max(lumaM, max(max(lumaN, lumaS), max(lumaW, lumaE)));
 	float lumaMin = min(lumaM, min(min(lumaN, lumaS), min(lumaW, lumaE)));
 	float contrast = lumaMax - lumaMin;
     
 	if (contrast < max(contrastTreshold, lumaMax * relativeThreshold))
-		return textureEntree.Sample(SampleState, input.Tex);
+		return textureEntree.Sample(SampleState, input.coordTex);
     
-	float lumaNE = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(1.0 / dimX, -1.0 / dimY)).rgb);
-	float lumaNW = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(-1.0 / dimX, -1.0 / dimY)).rgb);
-	float lumaSE = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(1.0 / dimX, 1.0 / dimY)).rgb);
-	float lumaSW = ComputeLuminance(textureEntree.Sample(SampleState, input.Tex + float2(-1.0 / dimX, 1.0 / dimY)).rgb);
+	float lumaNE = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(1.0 / dimX, -1.0 / dimY)).rgb);
+	float lumaNW = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(-1.0 / dimX, -1.0 / dimY)).rgb);
+	float lumaSE = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(1.0 / dimX, 1.0 / dimY)).rgb);
+	float lumaSW = ComputeLuminance(textureEntree.Sample(SampleState, input.coordTex + float2(-1.0 / dimX, 1.0 / dimY)).rgb);
     
 	float filter = lumaNE + lumaNW + lumaSE + lumaSW + 2.0 * (lumaN + lumaS + lumaW + lumaE);
 	filter /= 12.0;
@@ -99,7 +79,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 		gradient = pgrad;
 	}
     
-	float2 uv = input.Tex;
+	float2 uv = input.coordTex;
     
 	float2 uvEdge = uv;
 	float2 edgeStep;
@@ -202,7 +182,7 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 // Techniques
 technique11 FXAAEffect {
 	pass Blur {
-		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
+		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, BlurPS()));
 	}
 }

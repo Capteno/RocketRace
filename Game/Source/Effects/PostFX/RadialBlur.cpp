@@ -18,7 +18,6 @@ namespace RocketRace
 
 		// ================== Shader ==================
 		effect = ShaderManager::GetInstance().GetShader<Vertex>("RadialBlur").GetEffect();
-		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("RadialBlur").GetInputLayout();
 
 		pass = effect->GetTechniqueByName("RadialBlur")->GetPassByName("RadialBlur");
 	}
@@ -49,7 +48,7 @@ namespace RocketRace
 
 		// **** Rendu de l’objet 
 		pass->Apply(0, immediateContext);
-		immediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		pass->Apply(0, immediateContext);

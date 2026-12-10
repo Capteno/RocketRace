@@ -1,32 +1,10 @@
-struct VS_Sortie
-{
-	float4 Pos : SV_Position;
-	float2 coordTex : TEXCOORD4;
-};
+#include "PostFX.fxh"
 
 cbuffer param
 {
 	float   blurLevel;
 	float3  remplissage;
 }
-
-VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
-{
-	VS_Sortie sortie = (VS_Sortie) 0;
-	sortie.Pos = Pos;
-	sortie.coordTex = coordTex;
-
-	return sortie;
-}
-
-Texture2D textureEntree; // la texture
-
-SamplerState cmpSampler
-{
-	Filter = MIN_MAG_MIP_LINEAR;
-	AddressU = Clamp;
-	AddressV = Clamp;
-};
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
@@ -43,7 +21,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 	float4 couleurTexture = 0;
 	for (int i = 0; i < sampleCount; i++)
 	{
-		couleurTexture += weights[i] * textureEntree.Sample(cmpSampler, vs.coordTex + offsets[i] * direction);
+		couleurTexture += weights[i] * textureEntree.Sample(SampleState, vs.coordTex + offsets[i] * direction);
 	}
 
 	return couleurTexture;
@@ -53,7 +31,7 @@ technique11 RadialBlur
 {
 	pass RadialBlur
 	{
-		SetVertexShader(CompileShader(vs_5_0, MiniPhongVS()));
+		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, MiniPhongPS()));
 		SetGeometryShader(NULL);
 	}

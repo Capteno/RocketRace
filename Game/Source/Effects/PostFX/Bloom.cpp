@@ -18,7 +18,6 @@ namespace RocketRace
 
 		// ================== Shader ==================
 		effect = ShaderManager::GetInstance().GetShader<Vertex>("Bloom").GetEffect();
-		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Bloom").GetInputLayout();
 		
 		extractPass = effect->GetTechniqueByName("BloomEffect")->GetPassByName("ExtractBrightAreas");
 		blurHPass = effect->GetTechniqueByName("BloomEffect")->GetPassByName("BlurHorizontal");
@@ -97,7 +96,7 @@ namespace RocketRace
 
 		// **** Rendu de l’objet 
 		extractPass->Apply(0, immediateContext);
-		immediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		extractPass->Apply(0, immediateContext);
@@ -109,7 +108,7 @@ namespace RocketRace
 
 		// **** Rendu de l’objet 
 		blurHPass->Apply(0, immediateContext);
-		immediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		blurHPass->Apply(0, immediateContext);
@@ -121,7 +120,7 @@ namespace RocketRace
 
 		// **** Rendu de l’objet 
 		blurVPass->Apply(0, immediateContext);
-		immediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		blurVPass->Apply(0, immediateContext);
@@ -136,7 +135,7 @@ namespace RocketRace
 
 		// **** Rendu de l’objet 
 		combinePass->Apply(0, immediateContext);
-		immediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		DXCreate::DetachTexture(variablePostFXTexture2);

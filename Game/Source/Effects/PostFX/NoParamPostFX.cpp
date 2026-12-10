@@ -14,7 +14,6 @@ namespace RocketRace
 	NoParamPostFX::NoParamPostFX(const std::string& name) : fxName(name) {
 		effect = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetEffect();
 		pass = effect->GetTechniqueByIndex(0)->GetPassByIndex(0);
-		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetInputLayout();
 	}
 
 	void NoParamPostFX::Draw()
@@ -29,7 +28,7 @@ namespace RocketRace
 		// **** Rendu de l’objet 
 		pass->Apply(0, ctx);
 
-		ctx->DrawIndexed(6, 0, 0);
+		ctx->Draw(3, 0); // triangle plein écran (FullscreenVS)
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		pass->Apply(0, ctx);

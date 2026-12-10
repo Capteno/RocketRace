@@ -1,17 +1,6 @@
-struct VS_Sortie
-{
-	float4 Pos      : SV_Position;
-	float2 coordTex : TEXCOORD4;
-};
+#include "PostFX.fxh"
 
 static const int BlurRadius = 20;
-
-SamplerState cmpSampler
-{
-	Filter = MIN_MAG_MIP_LINEAR;
-	AddressU = Mirror;
-	AddressV = Mirror;
-};
 
 cbuffer param
 {
@@ -25,16 +14,6 @@ float ComputeLuminance(float3 color)
 	return dot(color, luminanceWeights);
 }
 
-VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
-{
-	VS_Sortie sortie = (VS_Sortie) 0;
-	sortie.Pos = Pos;
-	sortie.coordTex = coordTex;
-
-	return sortie;
-}
-
-Texture2D textureEntree; // entrée de la passe (scène, contours ou halo)
 Texture2D textureEntree2; // contours nets (passe Combine)
 
 float4 ColorPS(VS_Sortie vs) : SV_Target
@@ -42,11 +21,11 @@ float4 ColorPS(VS_Sortie vs) : SV_Target
 	int dimX, dimY;
 	textureEntree.GetDimensions(dimX, dimY);
     
-	float lumaM = ComputeLuminance(textureEntree.Sample(cmpSampler, vs.coordTex).rgb);
-	float lumaN = ComputeLuminance(textureEntree.Sample(cmpSampler, vs.coordTex + float2(0.0, -1.0 / dimY)).rgb);
-	float lumaS = ComputeLuminance(textureEntree.Sample(cmpSampler, vs.coordTex + float2(0.0, 1.0 / dimY)).rgb);
-	float lumaW = ComputeLuminance(textureEntree.Sample(cmpSampler, vs.coordTex + float2(-1.0 / dimX, 0.0)).rgb);
-	float lumaE = ComputeLuminance(textureEntree.Sample(cmpSampler, vs.coordTex + float2(1.0 / dimX, 0.0)).rgb);
+	float lumaM = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex).rgb);
+	float lumaN = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(0.0, -1.0 / dimY)).rgb);
+	float lumaS = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(0.0, 1.0 / dimY)).rgb);
+	float lumaW = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(-1.0 / dimX, 0.0)).rgb);
+	float lumaE = ComputeLuminance(textureEntree.Sample(SampleState, vs.coordTex + float2(1.0 / dimX, 0.0)).rgb);
     
 	float lumaMax = max(lumaM, max(max(lumaN, lumaS), max(lumaW, lumaE)));
 	float lumaMin = min(lumaM, min(min(lumaN, lumaS), min(lumaW, lumaE)));
@@ -55,7 +34,7 @@ float4 ColorPS(VS_Sortie vs) : SV_Target
 	if (contrast < max(0.0433f, lumaMax * 0.086f))
 		return 0;
     
-	float4 couleur = textureEntree.Sample(cmpSampler, vs.coordTex);
+	float4 couleur = textureEntree.Sample(SampleState, vs.coordTex);
     
 	return abs(Color - couleur);
 }
@@ -74,7 +53,7 @@ float4 BlurHorizontalPS(VS_Sortie input) : SV_Target
 	for (int i = -BlurRadius; i <= BlurRadius; i++)
 	{
 		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += 4 * textureEntree.Sample(cmpSampler, input.coordTex + float2(i, 0.0) * texelSize) * weight;
+		blurredColor += 4 * textureEntree.Sample(SampleState, input.coordTex + float2(i, 0.0) * texelSize) * weight;
 		sumWeights += weight;
 	}
 	return blurredColor / sumWeights;
@@ -94,7 +73,7 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
 	for (int i = -BlurRadius; i <= BlurRadius; i++)
 	{
 		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += textureEntree.Sample(cmpSampler, input.coordTex + float2(0.0, i) * texelSize) * weight;
+		blurredColor += textureEntree.Sample(SampleState, input.coordTex + float2(0.0, i) * texelSize) * weight;
 		sumWeights += weight;
 	}
 	return blurredColor / sumWeights;
@@ -103,8 +82,8 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
 // Étape 4 : halo flou + contours nets. La scène n'est pas réaffichée : contours sur fond noir, voulu.
 float4 CombinePS(VS_Sortie input) : SV_Target
 {
-	float4 halo = textureEntree.Sample(cmpSampler, input.coordTex);
-	float4 edges = textureEntree2.Sample(cmpSampler, input.coordTex);
+	float4 halo = textureEntree.Sample(SampleState, input.coordTex);
+	float4 edges = textureEntree2.Sample(SampleState, input.coordTex);
 	return halo + edges;
 }
 
@@ -112,25 +91,25 @@ technique11 ColorEffect
 {
 	pass Color
 	{
-		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
+		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, ColorPS()));
 	}
 
 	pass BlurHorizontal
 	{
-		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
+		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, BlurHorizontalPS()));
 	}
 
 	pass BlurVertical
 	{
-		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
+		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, BlurVerticalPS()));
 	}
 
 	pass Combine
 	{
-		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
+		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, CombinePS()));
 	}
 }

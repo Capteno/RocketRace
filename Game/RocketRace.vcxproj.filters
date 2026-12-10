@@ -663,6 +663,9 @@
     <None Include="Icons\Planet.ico">
       <Filter>Fichiers de ressources</Filter>
     </None>
+    <None Include="Shaders\PostFX.fxh">
+      <Filter>Shader\PostFX</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="RocketRace.rc">
