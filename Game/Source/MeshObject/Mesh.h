@@ -4,6 +4,8 @@
 #include "Resources/ILoader.h"
 #include "MeshObject/Vertex.h"
 
+#include <span>
+
 #include <wrl/client.h>
 
 using Microsoft::WRL::ComPtr;
@@ -43,5 +45,6 @@ namespace RocketRace
 
 	private:
 		void InitBoundingBox(const std::vector<Vertex>& vertices);
+		void CreateBuffers(std::span<const Vertex> vertices, const void* indices, size_t indexBytes, DXGI_FORMAT indexFormat);
 	};
 }

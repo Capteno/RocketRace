@@ -12,8 +12,6 @@ namespace RocketRace
 {
 	Mesh::Mesh(const ILoader& loader)
 	{
-		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
-
 		// SOMMETS
 		const size_t vertexCount = loader.GetVertexCount();
 		std::vector<Vertex> vertices(vertexCount);
@@ -23,38 +21,8 @@ namespace RocketRace
 		}
 
 		InitBoundingBox(vertices);
+		CreateBuffers(vertices, loader.GetIndexData(), sizeof(uint32_t) * loader.GetIndexCount(), DXGI_FORMAT_R32_UINT);
 
-		{
-			D3D11_BUFFER_DESC bd{
-				.ByteWidth = static_cast<UINT>(sizeof(Vertex) * vertexCount),	// D3D11 attend un UINT
-				.Usage = D3D11_USAGE_IMMUTABLE,
-				.BindFlags = D3D11_BIND_VERTEX_BUFFER,
-				.CPUAccessFlags = 0,
-			};
-
-			D3D11_SUBRESOURCE_DATA initData{
-				.pSysMem = vertices.data(),
-			};
-
-			vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
-		}
-
-		// INDEX
-		{
-			D3D11_BUFFER_DESC bd{
-				.ByteWidth = static_cast<uint32_t>(sizeof(uint32_t) * loader.GetIndexCount()),
-				.Usage = D3D11_USAGE_IMMUTABLE,
-				.BindFlags = D3D11_BIND_INDEX_BUFFER,
-				.CPUAccessFlags = 0,
-			};
-				
-			D3D11_SUBRESOURCE_DATA initData{
-				.pSysMem = loader.GetIndexData(),
-			};
-				
-			indexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONINDEXBUFFER);
-		}
-			
 		// SUBMESHES
 		const int submeshCount = loader.GetSubsetCount();
 		submeshes.resize(loader.GetSubsetCount());
@@ -105,8 +73,6 @@ namespace RocketRace
 				materials[i].textureD3D = TextureManager::GetInstance().Get(ws.c_str())->GetD3DTexture();
 			}
 		}
-
-		format = DXGI_FORMAT_R32_UINT;
 	}
 
 	Mesh Mesh::MakeStormMesh(float dx, float dy, float dz)
@@ -157,40 +123,7 @@ namespace RocketRace
 			5,7,4 // dessus 
 		};
 
-		// Création du vertex buffer et copie des sommets 
-		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
-
-		{
-			D3D11_BUFFER_DESC bd{
-				.ByteWidth = static_cast<UINT>(sizeof(Vertex) * verts.size()),	// D3D11 attend un UINT
-				.Usage = D3D11_USAGE_IMMUTABLE,
-				.BindFlags = D3D11_BIND_VERTEX_BUFFER,
-				.CPUAccessFlags = 0,
-			};
-
-			D3D11_SUBRESOURCE_DATA initData{
-				.pSysMem = verts.data(),
-			};
-
-			mesh.vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
-		}
-
-		{
-			D3D11_BUFFER_DESC bd{
-				.ByteWidth = sizeof(indexBlock),
-				.Usage = D3D11_USAGE_IMMUTABLE,
-				.BindFlags = D3D11_BIND_INDEX_BUFFER,
-				.CPUAccessFlags = 0,
-			};
-
-			D3D11_SUBRESOURCE_DATA initData{
-				.pSysMem = indexBlock,
-			};
-
-			mesh.indexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONINDEXBUFFER);
-
-			mesh.format = DXGI_FORMAT_R16_UINT;
-		}
+		mesh.CreateBuffers(verts, indexBlock, sizeof(indexBlock), DXGI_FORMAT_R16_UINT);
 
 		mesh.submeshes.emplace_back(0, 12, 0);
 
@@ -271,44 +204,35 @@ namespace RocketRace
 			23,22,20 // droite 
 		};
 
-		// Création du vertex buffer et copie des sommets 
-		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
-
-		{
-			D3D11_BUFFER_DESC bd{
-				.ByteWidth = static_cast<UINT>(sizeof(verts)),	// D3D11 attend un UINT
-				.Usage = D3D11_USAGE_IMMUTABLE,
-				.BindFlags = D3D11_BIND_VERTEX_BUFFER,
-				.CPUAccessFlags = 0,
-			};
-
-			D3D11_SUBRESOURCE_DATA initData{
-				.pSysMem = verts,
-			};
-
-			mesh.vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
-		}
-
-		{
-			D3D11_BUFFER_DESC bd{
-				.ByteWidth = sizeof(indexBlock),
-				.Usage = D3D11_USAGE_IMMUTABLE,
-				.BindFlags = D3D11_BIND_INDEX_BUFFER,
-				.CPUAccessFlags = 0,
-			};
-
-			D3D11_SUBRESOURCE_DATA initData{
-				.pSysMem = indexBlock,
-			};
-
-			mesh.indexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONINDEXBUFFER);
-
-			mesh.format = DXGI_FORMAT_R16_UINT;
-		}
+		mesh.CreateBuffers(verts, indexBlock, sizeof(indexBlock), DXGI_FORMAT_R16_UINT);
 
 		mesh.submeshes.emplace_back(0, 36, 0);
 
 		return mesh;
+	}
+
+	// Tampons immuables des sommets et des indices (16 ou 32 bits selon indexFormat)
+	void Mesh::CreateBuffers(std::span<const Vertex> vertices, const void* indices, size_t indexBytes, DXGI_FORMAT indexFormat)
+	{
+		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
+
+		const D3D11_BUFFER_DESC vertexDesc{
+			.ByteWidth = static_cast<UINT>(vertices.size_bytes()),	// D3D11 attend un UINT
+			.Usage = D3D11_USAGE_IMMUTABLE,
+			.BindFlags = D3D11_BIND_VERTEX_BUFFER,
+		};
+		const D3D11_SUBRESOURCE_DATA vertexData{ .pSysMem = vertices.data() };
+		vertexBuffer = DXCreate::Buffer(d3dDevice, vertexDesc, &vertexData, DXE_CREATIONVERTEXBUFFER);
+
+		const D3D11_BUFFER_DESC indexDesc{
+			.ByteWidth = static_cast<UINT>(indexBytes),
+			.Usage = D3D11_USAGE_IMMUTABLE,
+			.BindFlags = D3D11_BIND_INDEX_BUFFER,
+		};
+		const D3D11_SUBRESOURCE_DATA indexData{ .pSysMem = indices };
+		indexBuffer = DXCreate::Buffer(d3dDevice, indexDesc, &indexData, DXE_CREATIONINDEXBUFFER);
+
+		format = indexFormat;
 	}
 
 	void Mesh::InitBoundingBox(const std::vector<Vertex>& vertices)
