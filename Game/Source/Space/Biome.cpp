@@ -119,7 +119,7 @@ namespace RocketRace
 		while (std::getline(file, line)) {
 			std::istringstream lineStream(line);
 			float rotX, rotY, rotZ, rotW;
-			if ( (lineStream >> rotX >> rotY >> rotZ >> rotW) && IsQuatFree(PxQuat(rotX, rotY, rotZ, 1.0f))) {
+			if ( (lineStream >> rotX >> rotY >> rotZ >> rotW) && IsQuatFree(PxQuat(rotX, rotY, rotZ, rotW))) {
 				freeQuatXY.push_back({ rotX, rotY, rotZ, rotW });
 			}
 		}

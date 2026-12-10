@@ -70,13 +70,6 @@ int APIENTRY _tWinMain(
 		::MessageBox(nullptr, message.c_str(), L"Erreur", MB_ICONWARNING);
 		return 99;
 	}
-	catch (int errorCode)	// Autres erreurs du moteur (ex. OBJLoader)
-	{
-		wchar_t errorMessage[MAX_LOADSTRING]; // Un message d'erreur selon le code 
-		::LoadString(hInstance, errorCode, errorMessage, MAX_LOADSTRING);
-		::MessageBox(nullptr, errorMessage, L"Erreur", MB_ICONWARNING);
-		return 99;
-	}
 	catch (const std::exception& error)   // Autres erreurs (ex. OBJLoader)
 	{
 		::MessageBoxA(nullptr, error.what(), "Erreur", MB_ICONWARNING);

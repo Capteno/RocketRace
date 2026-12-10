@@ -407,6 +407,7 @@ namespace RocketRace
 					particleList[j].velocity = particleList[j + 1].velocity;
 					particleList[j].isActive = particleList[j + 1].isActive;
 				}
+				particleList[MAX_PARTICLES - 1].isActive = false;	// la dernière case a été recopiée vers le bas : sinon elle existe deux fois
 			}
 		}
 
