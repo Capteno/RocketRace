@@ -688,9 +688,6 @@
     <FxCompile Include="Shaders\MiniMap.fx">
       <Filter>Shader</Filter>
     </FxCompile>
-    <FxCompile Include="Shaders\MiniPhong.fx">
-      <Filter>Shader</Filter>
-    </FxCompile>
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx">
       <Filter>Shader</Filter>
     </FxCompile>
@@ -710,9 +707,6 @@
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\InvColor.fx">
-      <Filter>Shader\PostFX</Filter>
-    </FxCompile>
-    <FxCompile Include="Shaders\BW.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
     <FxCompile Include="Shaders\Bar.fx">

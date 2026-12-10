@@ -90,11 +90,6 @@ namespace RocketRace
 		variableTexture = effect->GetVariableByName("textureEntree") -> AsShaderResource();
 		variableTexture->SetResource(textureD3D);
 
-		// Le sampler state 
-		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
-
 		// **** Rendu de l’objet 
 		pass->Apply(0, immediateContext);
 		

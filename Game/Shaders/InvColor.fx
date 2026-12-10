@@ -37,8 +37,6 @@ VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 co
 Texture2D textureEntree; // la texture
 Texture2D textureEntree2; // la texture
 
-SamplerState SampleState; // l’état de sampling 
-
 float4 ColorPS(VS_Sortie vs) : SV_Target
 {
 	int dimX, dimY;

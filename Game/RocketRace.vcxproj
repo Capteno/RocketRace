@@ -461,12 +461,10 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
   <ItemGroup>
     <FxCompile Include="Shaders\Bar.fx" />
     <FxCompile Include="Shaders\Bloom.fx" />
-    <FxCompile Include="Shaders\BW.fx" />
     <FxCompile Include="Shaders\CursedRadialBlur.fx" />
     <FxCompile Include="Shaders\FXAA.fx" />
     <FxCompile Include="Shaders\InvColor.fx" />
     <FxCompile Include="Shaders\MiniMap.fx" />
-    <FxCompile Include="Shaders\MiniPhong.fx" />
     <FxCompile Include="Shaders\MiniPhongSMPCF.fx" />
     <FxCompile Include="Shaders\Pixelisation.fx" />
     <FxCompile Include="Shaders\FinishingPostFX.fx" />

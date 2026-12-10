@@ -16,13 +16,6 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 Texture2D textureEntree; // la texture
 SamplerState SampleState; // l’état de sampling 
 
-SamplerState cmpSampler
-{
-	Filter = MIN_MAG_MIP_LINEAR;
-	AddressU = CLAMP;
-	AddressV = CLAMP;
-};
-
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
    

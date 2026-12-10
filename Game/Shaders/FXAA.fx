@@ -32,17 +32,11 @@ VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 co
 	return output;
 }
 
-// Étape 1 : Extraction des zones lumineuses
-float4 LumaPS(VS_Sortie input) : SV_Target
-{
-	return textureEntree.Sample(SampleState, input.Tex);
-}
-
 static const int EDGE_STEP_COUNT = 10;
 static const float EDGE_STEPS[10] = { 1.0, 1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 4.0 };
 static const float EDGE_GUESS = 8.0;
 
-// Étape 2 : Flou
+// Flou FXAA
 float4 BlurPS(VS_Sortie input) : SV_Target
 {    
 	int dimX, dimY;
@@ -203,11 +197,6 @@ float4 BlurPS(VS_Sortie input) : SV_Target
 
 // Techniques
 technique11 FXAAEffect {
-	pass Luma {
-		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
-		SetPixelShader(CompileShader(ps_5_0, LumaPS()));
-	}
-
 	pass Blur {
 		SetVertexShader(CompileShader(vs_5_0, ScreenQuadVS()));
 		SetPixelShader(CompileShader(ps_5_0, BlurPS()));

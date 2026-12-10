@@ -25,7 +25,6 @@ namespace RocketRace
 
 	void RadialBlur::Draw()
 	{
-		ID3DX11EffectSamplerVariable* variableSampler;
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
 
 		// Obtenir le contexte 
@@ -46,10 +45,6 @@ namespace RocketRace
 		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
 		cb->SetConstantBuffer(constantBuffer.Get());
 		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-
-		// Le sampler state 
-		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
 
 		variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());

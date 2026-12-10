@@ -81,7 +81,6 @@ namespace RocketRace
 
 	void ColorEffect::Draw()
 	{
-		ID3DX11EffectSamplerVariable* variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2 = effect->GetVariableByName("textureEntree2")->AsShaderResource();
 
@@ -98,11 +97,6 @@ namespace RocketRace
 		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
 		cb->SetConstantBuffer(constantBuffer.Get());
 		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-
-		// Le sampler state 
-		variableSampler->SetSampler(0, device->GetSamplerState());
-
-		
 
 		// =============== Color ===============
 		immediateContext->ClearRenderTargetView(postFXRTV1.Get(), CLEAR_COLOR);
