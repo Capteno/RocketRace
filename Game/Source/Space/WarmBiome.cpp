@@ -7,6 +7,7 @@
 #include "Resources/OBJLoader.h"
 #include "Resources/OBJLoaderManager.h"
 #include "Space/Animals/Cow.h"
+#include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
 #include "Utils/util.h"
 
@@ -501,12 +502,7 @@ namespace RocketRace
 	// ============================= VACHE ============================= //
 
 	void WarmBiome::CreateCow(PxQuat quat) {
-
-		const PxVec3 centerToPosCow = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-		const PxVec3 positionCow = centerToPosCow * (RADIUS_PLANET + DIFF_RADIUS_COW);
-		const PxQuat rotationCow = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosCow);
-
-		animals.push_back(std::make_unique<Cow>(PxTransform(positionCow, rotationCow), true));
+		animals.push_back(std::make_unique<Cow>(SurfaceTransform(quat, DIFF_RADIUS_COW), true));
 	}
 
 	// ==================================================================================================================================================== //
@@ -525,11 +521,7 @@ namespace RocketRace
 
 			if (lineStream >> rotX >> rotY) {
 
-				const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, 0.0f, 1.0f));
-				const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_COW);
-				const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-				const PxTransform transform(positionOBJ, rotation);
+				const PxTransform transform = SurfaceTransform(PxQuat(rotX, rotY, 0.0f, 1.0f), DIFF_RADIUS_COW);
 				animals[idx]->GetRigidDynamic()->setGlobalPose(transform);
 
 				PxRigidDynamic* dynamicActor = animals[idx]->GetRigidDynamic();

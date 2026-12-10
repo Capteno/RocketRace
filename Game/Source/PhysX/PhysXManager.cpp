@@ -163,30 +163,6 @@ namespace RocketRace
 		return false;
 	}
 
-	PxQuat PhysXManager::GetQuaternionWithPos(PxVec3 centerToPosOBJ) {
-		PxVec3 rotationAxis = UP_PHYSX.cross(centerToPosOBJ);	// On calcule l'axe de rotation nécessaire pour passer de up à centerToPosOBJ
-		rotationAxis.normalize();
-
-		const float dotProduct = UP_PHYSX.dot(centerToPosOBJ);	// On calcule l'angle de rotation entre les deux vecteurs
-		const float angle = PxAcos(dotProduct);					// Inverse du cosinus : arccos -> Permet de calculer l'angle lorsque l'on connaît la valeur du cosinus de cet angle
-
-		const PxQuat rotation(angle, rotationAxis);
-		return rotation;
-	}
-
-	PxVec3 PhysXManager::GetVecCenterPosOBJWithBlenderQuat(PxQuat quatBlender) {
-		// Manipulation à cause des différents repère entre Blender et PhysX
-		quatBlender.x = -quatBlender.x;
-		const float yQuatSave = -quatBlender.y;
-		quatBlender.y = -quatBlender.z;
-		quatBlender.z = yQuatSave;
-
-		PxVec3 centerToPosOBJ = quatBlender.getNormalized().rotate(UP_PHYSX);
-		centerToPosOBJ.x = -centerToPosOBJ.x;
-
-		return centerToPosOBJ;
-	}
-
 	// ==================================================================================================================================================== //
 	// ==================================================================== BOX CREATION ================================================================== //
 	// ==================================================================================================================================================== //

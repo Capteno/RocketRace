@@ -59,8 +59,6 @@ namespace RocketRace
 		// ==================================================================================================================================================== //
 
 		bool IsActorInAreaVehicle(physx::PxRigidActor* actor) const;
-		physx::PxQuat GetQuaternionWithPos(physx::PxVec3 centerToPosOBJ);
-		physx::PxVec3 GetVecCenterPosOBJWithBlenderQuat(physx::PxQuat quatBlender);
 
 		PhysicsBody CreateBoxRigidDynamic(physx::PxTransform transform, physx::PxVec3 size, float density, ObjectType objectType);
 		PhysicsBody  CreateBoxRigidStatic(physx::PxTransform transform, physx::PxVec3 size, bool isTrigger, ObjectType objectType);

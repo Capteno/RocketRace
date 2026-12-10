@@ -10,6 +10,7 @@
 #include "Resources/OBJLoaderManager.h"
 #include "Space/Animals/Penguin.h"
 #include "Space/Animals/PolarBear.h"
+#include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
 #include "Utils/util.h"
 
@@ -850,21 +851,13 @@ namespace RocketRace
 
 	// ======================== PENGUIN =========================//
 	void ColdBiome::CreatePenguin(PxQuat quat) {
-		const PxVec3 centerToPosPenguin = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-		const PxVec3 positionPenguin = centerToPosPenguin * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
-		const PxQuat rotationPenguin = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosPenguin);
-
 		const bool hasHat = std::rand() % 2 == 1;
-		animals.push_back(std::make_unique<Penguin>(PxTransform(positionPenguin, rotationPenguin), false, hasHat));
+		animals.push_back(std::make_unique<Penguin>(SurfaceTransform(quat, DIFF_RADIUS_PENGUIN), false, hasHat));
 		penguins.push_back(animals.back().get());
 	}
 
 	void ColdBiome::CreateBear(PxQuat quat) {
-		const PxVec3 centerToPosBear = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-		const PxVec3 positionBear = centerToPosBear * (RADIUS_PLANET + DIFF_RADIUS_POLARBEAR);
-		const PxQuat rotationBear = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosBear);
-
-		animals.push_back(std::make_unique<PolarBear>(PxTransform(positionBear, rotationBear), false));
+		animals.push_back(std::make_unique<PolarBear>(SurfaceTransform(quat, DIFF_RADIUS_POLARBEAR), false));
 		polarBears.push_back(animals.back().get());
 	}
 
@@ -884,11 +877,7 @@ namespace RocketRace
 
 			if (lineStream >> rotX >> rotY >> rotZ) {
 
-				const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, rotZ, 1.0f));
-				const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_PENGUIN);
-				const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-				const PxTransform transform(positionOBJ, rotation);
+				const PxTransform transform = SurfaceTransform(PxQuat(rotX, rotY, rotZ, 1.0f), DIFF_RADIUS_PENGUIN);
 				penguins[idx]->GetRigidDynamic()->setGlobalPose(transform);
 
 				PxRigidDynamic* dynamicActor = penguins[idx]->GetRigidDynamic();
@@ -915,11 +904,7 @@ namespace RocketRace
 
 			if (lineStream >> rotX >> rotY >> rotZ) {
 
-				const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(PxQuat(rotX, rotY, rotZ, 1.0f));
-				const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + DIFF_RADIUS_POLARBEAR);
-				const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-				const PxTransform transform(positionOBJ, rotation);
+				const PxTransform transform = SurfaceTransform(PxQuat(rotX, rotY, rotZ, 1.0f), DIFF_RADIUS_POLARBEAR);
 				polarBears[idx]->GetRigidDynamic()->setGlobalPose(transform);
 
 				PxRigidDynamic* dynamicActor = polarBears[idx]->GetRigidDynamic();

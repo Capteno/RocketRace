@@ -5,6 +5,7 @@
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/OBJLoader.h"
+#include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
 
 #include <PxPhysicsAPI.h>
@@ -48,15 +49,11 @@ namespace RocketRace
 	}
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(OBJLoader& loader, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool hasRandomRotation) {
-		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-		const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
-		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-		PxTransform transform(positionOBJ, rotation);
+		PxTransform transform = SurfaceTransform(quat, addToRadius);
 
 		if (hasRandomRotation) {	// Rotation aléatoire pour plus de réalisme selon certain cas
 			float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
-			const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
+			const PxQuat randomRotation(randomAngle, transform.p.getNormalized());
 			transform.q = randomRotation * transform.q;
 		}
 		return CreateBiomeCollidersRectWithTransform(loader, transform, size, restitution, objectType, isInBiomeA);
@@ -100,13 +97,7 @@ namespace RocketRace
 	}
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithQuat(OBJLoader& loader, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, ObjectType objectType, bool isInBiomeA) {
-		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-		const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
-		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-		PxTransform transform(positionOBJ, rotation);
-
-		return CreateBiomeCollidersCookedWithTransform(loader, fileName, filePath, transform, objectType, isInBiomeA);
+		return CreateBiomeCollidersCookedWithTransform(loader, fileName, filePath, SurfaceTransform(quat, addToRadius), objectType, isInBiomeA);
 	}
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(OBJLoader& loader, std::string fileName, std::string filePath, PxTransform transform, ObjectType objectType, bool isInBiomeA) {

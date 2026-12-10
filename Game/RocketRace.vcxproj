@@ -208,6 +208,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
       <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="Source\Space\Biome.cpp" />
+    <ClCompile Include="Source\Space\PlanetPlacement.cpp" />
     <ClCompile Include="Source\Space\WarmBiome.cpp" />
     <ClCompile Include="Source\Space\ColdBiome.cpp" />
     <ClCompile Include="Source\Effects\PostFX\Bloom.cpp" />
@@ -365,6 +366,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\EngineDrivetrainSerialization.h" />
     <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\serialization\SerializationCommon.h" />
     <ClInclude Include="Source\Space\Biome.h" />
+    <ClInclude Include="Source\Space\PlanetPlacement.h" />
     <ClInclude Include="Source\Space\WarmBiome.h" />
     <ClInclude Include="Source\Space\ColdBiome.h" />
     <ClInclude Include="Source\Effects\PostFX\Bloom.h" />

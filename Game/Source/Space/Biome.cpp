@@ -11,6 +11,7 @@
 #include "Resources/OBJLoaderManager.h"
 #include "Space/PlanetManager.h"
 #include "Space/SpaceManager.h"
+#include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
 
 #include <PxPhysicsAPI.h>
@@ -340,15 +341,12 @@ namespace RocketRace
 
 	void Biome::CreateVisTrigger(PxQuat quat, OBJLoader& loader, bool isInBiomeA, ObjectType objectType) {
 
-		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 		float diffPos = 0.0f;
 		if (objectType==ObjectType::SuperSuperBoost) {
 			diffPos = 15.0f;
 		}
-		const PxVec3 positionOBJ = (centerToPosOBJ ) * (RADIUS_PLANET + 3.2f + diffPos);
-		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
-		PhysicsBody physicsBody= PhysXManager::GetInstance().CreateBoxRigidStatic(PxTransform(positionOBJ, rotation), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, objectType);
+		PhysicsBody physicsBody= PhysXManager::GetInstance().CreateBoxRigidStatic(SurfaceTransform(quat, 3.2f + diffPos), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, objectType);
 
 		if (physicsBody.Actor()) {
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
@@ -376,7 +374,7 @@ namespace RocketRace
 	}
 
 	bool Biome::IsQuatFree(PxQuat quat) {	
-		const PxVec3 dir = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+		const PxVec3 dir = SurfaceDirection(quat);
 		return std::none_of(visTriggers.begin(), visTriggers.end(), [&dir](const auto& visTrigger) {
 			return visTrigger->GetActor()->getGlobalPose().p.getNormalized().dot(dir) > 0.9999f; // mêmedirection depuis le centre
 			});

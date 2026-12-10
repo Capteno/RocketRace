@@ -214,6 +214,9 @@
     <ClCompile Include="Source\Space\Biome.cpp">
       <Filter>Source\Space</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Space\PlanetPlacement.cpp">
+      <Filter>Source\Space</Filter>
+    </ClCompile>
     <ClCompile Include="Source\UI\UIElement.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
@@ -472,6 +475,9 @@
       <Filter>Source\Space</Filter>
     </ClInclude>
     <ClInclude Include="Source\Space\Biome.h">
+      <Filter>Source\Space</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Space\PlanetPlacement.h">
       <Filter>Source\Space</Filter>
     </ClInclude>
     <ClInclude Include="Source\UI\UIElement.h">
