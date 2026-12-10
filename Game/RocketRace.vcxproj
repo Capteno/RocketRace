@@ -323,7 +323,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
       <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="Source\Space\SpaceManager.cpp" />
-    <ClCompile Include="Source\Render\Texture\TextureManager.cpp" />
     <ClCompile Include="Source\Utils\Clock.cpp" />
     <ClCompile Include="Source\Core\WindowsEngine.cpp" />
     <ClCompile Include="Source\Core\Main.cpp" />

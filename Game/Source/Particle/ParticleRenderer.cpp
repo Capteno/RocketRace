@@ -108,7 +108,7 @@ namespace RocketRace
 		std::wstring ws(textureName.begin(), textureName.end());
 		std::unique_ptr<Panel> panel = std::make_unique<Panel>();
 		panel->textureD3D =
-			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
+			TextureManager::GetInstance().Get(ws.c_str())->GetD3DTexture();
 		// Obtenir la dimension de la texture si requestedDx et requestedDy sont à 0;
 		if (requestedDx == 0.0f && requestedDy == 0.0f)
 		{

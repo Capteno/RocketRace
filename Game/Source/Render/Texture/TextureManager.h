@@ -2,21 +2,20 @@
 #include "Render/Texture/Texture.h"
 #include "Utils/Singleton.h"
 
-#include <memory>
 #include <string>
-#include <vector>
+#include <unordered_map>
+
 namespace RocketRace
 {
-	class DeviceD3D11;
 	class TextureManager : public Singleton<TextureManager>
 	{
 	public:
-		Texture* GetNewTexture(const std::wstring& filename);
-		Texture* GetNewTextureCubeMap(const std::wstring& filename);
-		Texture* GetTexture(const std::wstring& filename) noexcept;
+		// Charge le fichier seulement s'il n'est pas déjà en cache
+		Texture* Get(const std::wstring& filename, bool isCubeMap = false) {
+			return &textures.try_emplace(filename, filename, isCubeMap).first->second;
+		}
 
 	private:
-		// Le tableau de textures
-		std::vector<std::unique_ptr<Texture>> textureList;
+		std::unordered_map<std::wstring, Texture> textures;	// les pointeurs restent valides même quand la table s'agrandit
 	};
-} // namespace RocketRace#pragma once
+} // namespace RocketRace

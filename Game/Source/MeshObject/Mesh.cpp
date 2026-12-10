@@ -102,7 +102,7 @@ namespace RocketRace
 			{
 				const std::wstring ws(materials[i].textureFileName.begin(),
 					materials[i].textureFileName.end());
-				materials[i].textureD3D = TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
+				materials[i].textureD3D = TextureManager::GetInstance().Get(ws.c_str())->GetD3DTexture();
 			}
 		}
 

@@ -223,9 +223,6 @@
     <ClCompile Include="Source\UI\ImGuiManager.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Render\Texture\TextureManager.cpp">
-      <Filter>Source\Render\Texture</Filter>
-    </ClCompile>
     <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp">
       <Filter>Source\GameObject\Vehicle</Filter>
     </ClCompile>

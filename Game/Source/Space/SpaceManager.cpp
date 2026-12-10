@@ -38,8 +38,8 @@ namespace RocketRace
 
 		// Création du mesh
 		auto skybox = std::make_unique<Skybox>();
-		skybox->SetTexture(TextureManager::GetInstance().GetNewTextureCubeMap(DataPath(L"Textures/skyboxChaud.dds")),
-							TextureManager::GetInstance().GetNewTextureCubeMap(DataPath(L"Textures/skyboxFroid.dds")));
+		skybox->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/skyboxChaud.dds"), true),
+							TextureManager::GetInstance().Get(DataPath(L"Textures/skyboxFroid.dds"), true));
 
 		objectSkybox = std::move(skybox);
 	}
@@ -51,7 +51,7 @@ namespace RocketRace
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
 			auto meshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
-			meshStorm->SetTexture(TextureManager::GetInstance().GetNewTexture(DataPath(L"Textures/storm.dds")));
+			meshStorm->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/storm.dds")));
 
 			storm = std::make_unique<GameObject>(std::move(meshStorm), std::move(physicsBody));
 			storm->GetMesh()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
