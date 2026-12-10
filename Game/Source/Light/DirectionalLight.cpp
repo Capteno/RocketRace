@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Light/DirectionalLight.h"
 
 #include "Camera/CameraManager.h"
@@ -19,8 +19,8 @@ namespace RocketRace
 		lightParams.diffuse = diffuse;
 		lightParams.specular = specular;
 
-		XMVECTOR cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
-		XMVECTOR cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
+		const XMVECTOR cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
+		const XMVECTOR cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
 
 		Update(cameraPos, cameraDir);
 	}
@@ -49,6 +49,6 @@ namespace RocketRace
 
 		matViewProj = matView * matProj;
 
-		ExtractFrustumPlanes(matViewProj);
+		frustum.Extract(matViewProj);
 	}
 } // namespace RocketRace

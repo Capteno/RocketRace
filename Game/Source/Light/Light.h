@@ -1,7 +1,6 @@
 #pragma once
 #include "Light/LightParams.h"
-
-#include <vector>
+#include "Utils/Frustum.h"
 
 namespace RocketRace
 {
@@ -16,7 +15,7 @@ namespace RocketRace
 		DirectX::XMVECTOR dirLight	= DirectX::XMVECTOR();
 		DirectX::XMVECTOR upLight	= DirectX::XMVECTOR();
 
-		std::vector<DirectX::XMFLOAT4> planes;
+		Frustum frustum;
 
 		LightParams lightParams;
 
@@ -41,9 +40,6 @@ namespace RocketRace
 
 		ID3D11ShaderResourceView* GetMask() const noexcept { return mask; }
 
-		std::vector<DirectX::XMFLOAT4> GetPlanes() const { return planes; }
-
-		void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
-
+		const Frustum& GetFrustum() const noexcept { return frustum; }
 	};
 } // namespace RocketRace

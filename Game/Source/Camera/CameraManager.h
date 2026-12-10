@@ -5,11 +5,11 @@
 #include "Camera/VehicleCamera.h"
 #include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
+#include "Utils/Frustum.h"
 #include "Utils/Singleton.h"
 
 #include <array>
 #include <variant>
-#include <vector>
 
 namespace RocketRace
 {
@@ -41,7 +41,7 @@ namespace RocketRace
 		bool isVKeyPreviouslyPressed = false;
 		bool isFrustumCullingVisible = false;
 
-		std::vector<DirectX::XMFLOAT4> planes;
+		Frustum frustum;
 
 		DebugView debugView;
 
@@ -78,7 +78,6 @@ namespace RocketRace
 		void UpdateSize();
 		void UpdateSize(int width, int height);
 
-		void ExtractFrustumPlanes(DirectX::XMMATRIX viewProjMatrix);
-		bool IsObjectInFrustum(const BoundingBox& boundingBox) noexcept;
+		bool IsObjectInFrustum(const BoundingBox& boundingBox) const noexcept { return frustum.Intersects(boundingBox); }
 	};
 } // namespace RocketRace

@@ -31,7 +31,7 @@ namespace RocketRace
 		Update();
 
 		matViewProj = matView * matProj;
-		ExtractFrustumPlanes(matViewProj);
+		frustum.Extract(matViewProj);
 	}
 
 	void TunnelFloodlight::Update()
@@ -74,7 +74,7 @@ namespace RocketRace
 
 			matViewProj = matView * matProj;
 
-			ExtractFrustumPlanes(matViewProj);
+			frustum.Extract(matViewProj);
 		}
 		else {
 			lightParams.diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);

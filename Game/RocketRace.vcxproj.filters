@@ -558,6 +558,9 @@
     <ClInclude Include="Source\MeshObject\MiniMapMesh.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Utils\Frustum.h">
+      <Filter>Source\Utils</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Utils\Profiler.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>

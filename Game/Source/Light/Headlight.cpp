@@ -67,6 +67,6 @@ namespace RocketRace
 
 		matViewProj = matView * matProj;
 
-		ExtractFrustumPlanes(matViewProj);
+		frustum.Extract(matViewProj);
 	}
 } // namespace RocketRace
