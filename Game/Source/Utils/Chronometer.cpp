@@ -6,28 +6,28 @@
 namespace RocketRace
 {
 	void Chronometer::Start() noexcept {
-		start_time = std::chrono::high_resolution_clock::now();
-		pause_duration = std::chrono::duration<float>(0);
+		startTime = std::chrono::high_resolution_clock::now();
+		pauseDuration = std::chrono::duration<float>(0);
 		isRunning = true;
 	}
 	void Chronometer::Pause() noexcept {
 		if (isRunning) {
-			pause_time = std::chrono::high_resolution_clock::now();
+			pauseTime = std::chrono::high_resolution_clock::now();
 			isRunning = false;
 		}
 	}
 	void Chronometer::Resume() noexcept {
 		if (!isRunning) {
-			const auto resume_time = std::chrono::high_resolution_clock::now();
-			pause_duration += resume_time - pause_time;
+			const auto resumeTime = std::chrono::high_resolution_clock::now();
+			pauseDuration += resumeTime - pauseTime;
 			isRunning = true;
 		}
 	}
 
 	float Chronometer::Stop() noexcept {
 		if (isRunning) {
-			const auto end_time = std::chrono::high_resolution_clock::now();
-			const std::chrono::duration<float> duration = end_time - start_time - pause_duration;
+			const auto endTime = std::chrono::high_resolution_clock::now();
+			const std::chrono::duration<float> duration = endTime - startTime - pauseDuration;
 			isRunning = false;
 			return duration.count();
 		}
@@ -36,12 +36,12 @@ namespace RocketRace
 
 	float Chronometer::Elapsed() noexcept {
 		if (isRunning) {
-			const auto current_time = std::chrono::high_resolution_clock::now();
-			const std::chrono::duration<float> duration = current_time - start_time - pause_duration;
+			const auto currentTime = std::chrono::high_resolution_clock::now();
+			const std::chrono::duration<float> duration = currentTime - startTime - pauseDuration;
 			return duration.count();
 		}
 		else {
-			const std::chrono::duration<float> duration = pause_time - start_time - pause_duration;
+			const std::chrono::duration<float> duration = pauseTime - startTime - pauseDuration;
 			return duration.count();
 		}
 	}

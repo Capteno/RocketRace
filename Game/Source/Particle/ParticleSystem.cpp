@@ -22,23 +22,23 @@ namespace RocketRace
 
 	ParticleSystem::~ParticleSystem() = default;
 
-	bool ParticleSystem::Initialize(ID3D11Device* device, ID3D11DeviceContext* /*deviceContext*/, std::string textureFilename, XMFLOAT3 posSpawn, float size)
+	bool ParticleSystem::Initialize(ID3D11Device* device, ID3D11DeviceContext* /*deviceContext*/, std::string textureFilename, XMFLOAT3 spawnPosition, float size)
 	{
-		bool result;
-		m_posSpawn = posSpawn;
-		m_particleSize = size;
-		m_Texture = textureFilename;
+		bool isSuccess;
+		posSpawn = spawnPosition;
+		particleSize = size;
+		texture = textureFilename;
 		mesh = std::make_unique<ParticleRenderer>();
 		// Initialize the particle system.
-		result = InitializeParticleSystem();
-		if (!result)
+		isSuccess = InitializeParticleSystem();
+		if (!isSuccess)
 		{
 			return false;
 		}
 
 		// Create the buffers that will be used to render the particles with.
-		result = InitializeBuffers(device);
-		if (!result)
+		isSuccess = InitializeBuffers(device);
+		if (!isSuccess)
 		{
 			return false;
 		}
@@ -59,32 +59,32 @@ namespace RocketRace
 
 	bool ParticleSystem::Frame(float frameTime, ID3D11DeviceContext* deviceContext)
 	{
-		bool result;
+		bool isSuccess;
 		const PxTransform vehicleTransform = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
-		m_posSpawn = XMFLOAT3(-vehicleTransform.p.x,
+		posSpawn = XMFLOAT3(-vehicleTransform.p.x,
 			vehicleTransform.p.y,
 			vehicleTransform.p.z);
-		m_posSpawn.x += vehicleTransform.q.getBasisVector2().x;
-		m_posSpawn.y += -vehicleTransform.q.getBasisVector2().y;
-		m_posSpawn.z += -vehicleTransform.q.getBasisVector2().z;
+		posSpawn.x += vehicleTransform.q.getBasisVector2().x;
+		posSpawn.y += -vehicleTransform.q.getBasisVector2().y;
+		posSpawn.z += -vehicleTransform.q.getBasisVector2().z;
 		const float speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
 		if (VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed<=0) {
-			m_particlesPerFrame = 0;
+			particlesPerFrame = 0;
 		}
 		else {
-			m_particlesPerFrame = (std::min)(static_cast<int>(speed / 2.0f + 1.0f), 40);
+			particlesPerFrame = (std::min)(static_cast<int>(speed / 2.0f + 1.0f), 40);
 		}
 
-		m_particleDeviationX = -vehicleTransform.q.getBasisVector0().x * 1.5f +
+		particleDeviationX = -vehicleTransform.q.getBasisVector0().x * 1.5f +
 							   -vehicleTransform.q.getBasisVector1().x / 3.0f;
-		m_particleDeviationY = vehicleTransform.q.getBasisVector0().y * 1.5f +
+		particleDeviationY = vehicleTransform.q.getBasisVector0().y * 1.5f +
 							   vehicleTransform.q.getBasisVector1().y / 3.0f;
-		m_particleDeviationZ = vehicleTransform.q.getBasisVector0().z * 1.5f +
+		particleDeviationZ = vehicleTransform.q.getBasisVector0().z * 1.5f +
 							   vehicleTransform.q.getBasisVector1().z / 3.0f;
-		m_particleDeviation0 = XMFLOAT3(-vehicleTransform.q.getBasisVector0().x,
+		particleDeviation0 = XMFLOAT3(-vehicleTransform.q.getBasisVector0().x,
 			vehicleTransform.q.getBasisVector0().y, 
 			vehicleTransform.q.getBasisVector0().z);
-		m_particleDeviation1 = XMFLOAT3(-vehicleTransform.q.getBasisVector1().x,
+		particleDeviation1 = XMFLOAT3(-vehicleTransform.q.getBasisVector1().x,
 			vehicleTransform.q.getBasisVector1().y,
 			vehicleTransform.q.getBasisVector1().z);
 		// Release old particles.
@@ -97,8 +97,8 @@ namespace RocketRace
 		UpdateParticles(frameTime);
 
 		// Update the dynamic vertex buffer with the new position of each particle.
-		result = UpdateBuffers(deviceContext);
-		if (!result)
+		isSuccess = UpdateBuffers(deviceContext);
+		if (!isSuccess)
 		{
 			return false;
 		}
@@ -117,37 +117,37 @@ namespace RocketRace
 	bool ParticleSystem::InitializeParticleSystem()
 	{
 		// Set the random deviation of where the particles can be located when emitted.
-		m_particleDeviationX = m_particleSize*2;
-		m_particleDeviationY = m_particleSize /5;
-		m_particleDeviationZ = m_particleSize * 2;
+		particleDeviationX = particleSize*2;
+		particleDeviationY = particleSize /5;
+		particleDeviationZ = particleSize * 2;
 
 		// Set the speed and speed variation of particles.
-		m_particleVelocity = 0.0f;
-		m_particleVelocityVariation = 0.0f;
+		particleVelocity = 0.0f;
+		particleVelocityVariation = 0.0f;
 
 		// Set the physical size of the particles.
-		//m_particleSize = 0.2f;
+		//particleSize = 0.2f;
 
 		// Set the number of particles to emit per second.
-		m_particlesPerSecond = 120.0f;
+		particlesPerSecond = 120.0f;
 
 		// Set the number of particles to emit per frame.
-		m_particlesPerFrame = 2;
+		particlesPerFrame = 2;
 
 		// Create the particle list (value-initialized: every particle starts inactive).
-		m_particleList.assign(MAX_PARTICLES, ParticleType{});
+		particleList.assign(MAX_PARTICLES, ParticleType{});
 		// Initialize the current particle count to zero since none are emitted yet.
-		m_currentParticleCount = 0;
+		currentParticleCount = 0;
 
 		// Clear the initial accumulated time for the particle per second emission rate.
-		m_accumulatedTime = 0.0f;
+		accumulatedTime = 0.0f;
 
 		return true;
 	}
 
 	void ParticleSystem::ShutdownParticleSystem() noexcept
 	{
-		m_particleList.clear();
+		particleList.clear();
 	}
 
 	bool ParticleSystem::InitializeBuffers(ID3D11Device* /*device*/) noexcept
@@ -267,49 +267,49 @@ namespace RocketRace
 
 		//// Set the type of primitive that should be rendered from this vertex buffer.
 		//deviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-		//mesh->UpdateBuffers(m_particleList, m_currentParticleCount, m_particleSize);
+		//mesh->UpdateBuffers(particleList, currentParticleCount, particleSize);
 		mesh->Draw();
 		return;
 	}
 
 	void ParticleSystem::EmitParticles(float frameTime)
 	{
-		bool emitParticle, found;
+		bool isEmitting, isFound;
 		float positionX, positionY, positionZ, velocity, red, green, blue;
 		int index, i, j;
 
 		// Increment the frame time.
-		m_accumulatedTime += frameTime;
+		accumulatedTime += frameTime;
 
 		// Set emit particle to false for now.
-		emitParticle = false;
+		isEmitting = false;
 
 		// Check if it is time to emit a new particle or not.
-		if (m_accumulatedTime > (1.0f / m_particlesPerSecond))
+		if (accumulatedTime > (1.0f / particlesPerSecond))
 		{
-			m_accumulatedTime = 0.0f;
-			emitParticle = true;
+			accumulatedTime = 0.0f;
+			isEmitting = true;
 		}
 		int n = 0;
 		// If there are particles to emit then emit one per frame.
-		while ((emitParticle == true) && (m_currentParticleCount < (MAX_PARTICLES - 1)) && n< m_particlesPerFrame)
+		while ((isEmitting == true) && (currentParticleCount < (MAX_PARTICLES - 1)) && n< particlesPerFrame)
 		{
-			m_currentParticleCount++;
+			currentParticleCount++;
 			n++;
 
 			const float deviation0 = (static_cast<float>(rand()) / RAND_MAX - 0.5f) ;
 			const float deviation1 = (static_cast<float>(rand()) / RAND_MAX - 0.5f) / 3.0f;
 
-			positionX = m_posSpawn.x + deviation0 * m_particleDeviation0.x + deviation1 * m_particleDeviation1.x;
-			positionY = m_posSpawn.y + deviation0 * m_particleDeviation0.y + deviation1 * m_particleDeviation1.y;
-			positionZ = m_posSpawn.z + deviation0 * m_particleDeviation0.z + deviation1 * m_particleDeviation1.z;
+			positionX = posSpawn.x + deviation0 * particleDeviation0.x + deviation1 * particleDeviation1.x;
+			positionY = posSpawn.y + deviation0 * particleDeviation0.y + deviation1 * particleDeviation1.y;
+			positionZ = posSpawn.z + deviation0 * particleDeviation0.z + deviation1 * particleDeviation1.z;
 
 			// Now generate the randomized particle properties.
-			//positionX = m_posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationX;
-			//positionY = m_posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationY;
-			//positionZ = m_posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * m_particleDeviationZ;
+			//positionX = posSpawn.x+ (((float)rand() - (float)rand()) / RAND_MAX) * particleDeviationX;
+			//positionY = posSpawn.y + (((float)rand() - (float)rand()) / RAND_MAX) * particleDeviationY;
+			//positionZ = posSpawn.z + (((float)rand() - (float)rand()) / RAND_MAX) * particleDeviationZ;
 
-			velocity = m_particleVelocity ;
+			velocity = particleVelocity ;
 
 			red = 0;
 			green =0;
@@ -318,12 +318,12 @@ namespace RocketRace
 			// Now since the particles need to be rendered from back to front for blending we have to sort the particle array.
 			// We will sort using Z depth so we need to find where in the list the particle should be inserted.
 			index = 0;
-			found = false;
-			while (!found)
+			isFound = false;
+			while (!isFound)
 			{
-				if ((m_particleList[index].active == false) || (m_particleList[index].positionZ < positionZ))
+				if ((particleList[index].isActive == false) || (particleList[index].positionZ < positionZ))
 				{
-					found = true;
+					isFound = true;
 				}
 				else
 				{
@@ -332,39 +332,39 @@ namespace RocketRace
 			}
 
 			// Now that we know the location to insert into we need to copy the array over by one position from the index to make room for the new particle.
-			i = m_currentParticleCount;
+			i = currentParticleCount;
 			j = i - 1;
 
 			while (i != index)
 			{
-				m_particleList[i].positionX = m_particleList[j].positionX;
-				m_particleList[i].positionY = m_particleList[j].positionY;
-				m_particleList[i].positionZ = m_particleList[j].positionZ;
-				m_particleList[i].red = m_particleList[j].red;
-				m_particleList[i].green = m_particleList[j].green;
-				m_particleList[i].blue = m_particleList[j].blue;
-				m_particleList[i].velocity = m_particleList[j].velocity;
-				m_particleList[i].active = m_particleList[j].active;
-				m_particleList[i].frameCount = m_particleList[j].frameCount;
+				particleList[i].positionX = particleList[j].positionX;
+				particleList[i].positionY = particleList[j].positionY;
+				particleList[i].positionZ = particleList[j].positionZ;
+				particleList[i].red = particleList[j].red;
+				particleList[i].green = particleList[j].green;
+				particleList[i].blue = particleList[j].blue;
+				particleList[i].velocity = particleList[j].velocity;
+				particleList[i].isActive = particleList[j].isActive;
+				particleList[i].frameCount = particleList[j].frameCount;
 				i--;
 				j--;
 			}
 
 			// Now insert it into the particle array in the correct depth order.
-			m_particleList[index].positionX = positionX;
-			m_particleList[index].positionY = positionY;
-			m_particleList[index].positionZ = positionZ;
-			m_particleList[index].red = red;
-			m_particleList[index].green = green;
-			m_particleList[index].blue = blue;
-			m_particleList[index].velocity = velocity;
-			m_particleList[index].active = true;
-			m_particleList[index].frameCount = 0;
+			particleList[index].positionX = positionX;
+			particleList[index].positionY = positionY;
+			particleList[index].positionZ = positionZ;
+			particleList[index].red = red;
+			particleList[index].green = green;
+			particleList[index].blue = blue;
+			particleList[index].velocity = velocity;
+			particleList[index].isActive = true;
+			particleList[index].frameCount = 0;
 		}
 		mesh->ClearSprites();
-		for (int k = 0; k < m_currentParticleCount; k++) {
-			if(m_particleList[k].active)
-				mesh->AddPanel(m_Texture, XMFLOAT3(m_particleList[k].positionX, m_particleList[k].positionY, m_particleList[k].positionZ), m_particleSize, m_particleSize);
+		for (int k = 0; k < currentParticleCount; k++) {
+			if(particleList[k].isActive)
+				mesh->AddPanel(texture, XMFLOAT3(particleList[k].positionX, particleList[k].positionY, particleList[k].positionZ), particleSize, particleSize);
 		}
 		return;
 	}
@@ -373,9 +373,9 @@ namespace RocketRace
 		int i;
 
 		// Each frame we update all the particles by making them move downwards using their position, velocity, and the frame time.
-		for (i = 0; i < m_currentParticleCount; i++)
+		for (i = 0; i < currentParticleCount; i++)
 		{
-			m_particleList[i].positionY = m_particleList[i].positionY - (m_particleList[i].velocity * frameTime);
+			particleList[i].positionY = particleList[i].positionY - (particleList[i].velocity * frameTime);
 		}
 
 		return;
@@ -387,25 +387,25 @@ namespace RocketRace
 		// Kill all the particles that have gone below a certain height range.
 		for (i = 0; i < MAX_PARTICLES; i++)
 		{
-			m_particleList[i].frameCount++;
-			if ((m_particleList[i].active == true) && 
-				(m_particleList[i].frameCount >=30 || 
-					XMVectorGetX(XMVector3Length(XMVectorSet(m_particleList[i].positionX, m_particleList[i].positionY, m_particleList[i].positionZ, 1) - XMLoadFloat3(&m_posSpawn))) > 1))
+			particleList[i].frameCount++;
+			if ((particleList[i].isActive == true) && 
+				(particleList[i].frameCount >=30 || 
+					XMVectorGetX(XMVector3Length(XMVectorSet(particleList[i].positionX, particleList[i].positionY, particleList[i].positionZ, 1) - XMLoadFloat3(&posSpawn))) > 1))
 			{
-				m_particleList[i].active = false;
-				m_currentParticleCount--;
+				particleList[i].isActive = false;
+				currentParticleCount--;
 
 				// Now shift all the live particles back up the array to erase the destroyed particle and keep the array sorted correctly.
 				for (j = i; j < MAX_PARTICLES - 1; j++)
 				{
-					m_particleList[j].positionX = m_particleList[j + 1].positionX;
-					m_particleList[j].positionY = m_particleList[j + 1].positionY;
-					m_particleList[j].positionZ = m_particleList[j + 1].positionZ;
-					m_particleList[j].red = m_particleList[j + 1].red;
-					m_particleList[j].green = m_particleList[j + 1].green;
-					m_particleList[j].blue = m_particleList[j + 1].blue;
-					m_particleList[j].velocity = m_particleList[j + 1].velocity;
-					m_particleList[j].active = m_particleList[j + 1].active;
+					particleList[j].positionX = particleList[j + 1].positionX;
+					particleList[j].positionY = particleList[j + 1].positionY;
+					particleList[j].positionZ = particleList[j + 1].positionZ;
+					particleList[j].red = particleList[j + 1].red;
+					particleList[j].green = particleList[j + 1].green;
+					particleList[j].blue = particleList[j + 1].blue;
+					particleList[j].velocity = particleList[j + 1].velocity;
+					particleList[j].isActive = particleList[j + 1].isActive;
 				}
 			}
 		}
@@ -426,42 +426,42 @@ namespace RocketRace
 		//// Now build the vertex array from the particle list array.  Each particle is a quad made out of two triangles.
 		//index = 0;
 
-		//for (i = 0; i < m_currentParticleCount; i++)
+		//for (i = 0; i < currentParticleCount; i++)
 		//{
 		//    // Bottom left.
-		//    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
+		//    m_vertices[index].position = XMFLOAT3(particleList[i].positionX - particleSize, particleList[i].positionY - particleSize, particleList[i].positionZ);
 		//    m_vertices[index].texture = XMFLOAT2(0.0f, 1.0f);
-		//    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+		//    m_vertices[index].color = XMFLOAT4(particleList[i].red, particleList[i].green, particleList[i].blue, 1.0f);
 		//    index++;
 
 		//    // Top left.
-		//    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
+		//    m_vertices[index].position = XMFLOAT3(particleList[i].positionX - particleSize, particleList[i].positionY + particleSize, particleList[i].positionZ);
 		//    m_vertices[index].texture = XMFLOAT2(0.0f, 0.0f);
-		//    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+		//    m_vertices[index].color = XMFLOAT4(particleList[i].red, particleList[i].green, particleList[i].blue, 1.0f);
 		//    index++;
 
 		//    // Bottom right.
-		//    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
+		//    m_vertices[index].position = XMFLOAT3(particleList[i].positionX + particleSize, particleList[i].positionY - particleSize, particleList[i].positionZ);
 		//    m_vertices[index].texture = XMFLOAT2(1.0f, 1.0f);
-		//    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+		//    m_vertices[index].color = XMFLOAT4(particleList[i].red, particleList[i].green, particleList[i].blue, 1.0f);
 		//    index++;
 
 		//    // Bottom right.
-		//    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY - m_particleSize, m_particleList[i].positionZ);
+		//    m_vertices[index].position = XMFLOAT3(particleList[i].positionX + particleSize, particleList[i].positionY - particleSize, particleList[i].positionZ);
 		//    m_vertices[index].texture = XMFLOAT2(1.0f, 1.0f);
-		//    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+		//    m_vertices[index].color = XMFLOAT4(particleList[i].red, particleList[i].green, particleList[i].blue, 1.0f);
 		//    index++;
 
 		//    // Top left.
-		//    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX - m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
+		//    m_vertices[index].position = XMFLOAT3(particleList[i].positionX - particleSize, particleList[i].positionY + particleSize, particleList[i].positionZ);
 		//    m_vertices[index].texture = XMFLOAT2(0.0f, 0.0f);
-		//    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+		//    m_vertices[index].color = XMFLOAT4(particleList[i].red, particleList[i].green, particleList[i].blue, 1.0f);
 		//    index++;
 
 		//    // Top right.
-		//    m_vertices[index].position = XMFLOAT3(m_particleList[i].positionX + m_particleSize, m_particleList[i].positionY + m_particleSize, m_particleList[i].positionZ);
+		//    m_vertices[index].position = XMFLOAT3(particleList[i].positionX + particleSize, particleList[i].positionY + particleSize, particleList[i].positionZ);
 		//    m_vertices[index].texture = XMFLOAT2(1.0f, 0.0f);
-		//    m_vertices[index].color = XMFLOAT4(m_particleList[i].red, m_particleList[i].green, m_particleList[i].blue, 1.0f);
+		//    m_vertices[index].color = XMFLOAT4(particleList[i].red, particleList[i].green, particleList[i].blue, 1.0f);
 		//    index++;
 		//}
 

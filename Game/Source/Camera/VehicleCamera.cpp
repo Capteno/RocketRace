@@ -12,10 +12,10 @@ using namespace physx;
 
 namespace RocketRace
 {
-	void VehicleCamera::Init(float width, float height, CameraType _camType, PxRigidBody* _vehicle) {
-		if (_vehicle != nullptr) {
-			vehicle = _vehicle;
-			camType = _camType;
+	void VehicleCamera::Init(float width, float height, CameraType type, PxRigidBody* vehicleBody) {
+		if (vehicleBody != nullptr) {
+			vehicle = vehicleBody;
+			camType = type;
 			position = PxVec3ToXMVECTOR(PXtoDX(vehicle->getGlobalPose().p));
 
 			Update();
@@ -23,21 +23,21 @@ namespace RocketRace
 		}
 	}
 
-	void VehicleCamera::Update(bool instant) {
+	void VehicleCamera::Update(bool isInstant) {
 		if (vehicle != nullptr) {
 			PxTransform transformCamera;
 
 			// Détection de mouvement brusque
-			const float AngularVeloM = vehicle->getAngularVelocity().magnitude();
-			if (AngularVeloM >= ENTRY_ABRUPT && !isAbrupt) {
+			const float angularVeloM = vehicle->getAngularVelocity().magnitude();
+			if (angularVeloM >= ENTRY_ABRUPT && !isAbrupt) {
 				isAbrupt = true;
 			}
-			else if (AngularVeloM < EXIT_ABRUPT && isAbrupt){
+			else if (angularVeloM < EXIT_ABRUPT && isAbrupt){
 				isAbrupt = false;
 			}
 
 			// Choix du déplacement de la caméra
-			if (camType == CameraType::Level || camType == CameraType::FirstPerson || instant) {
+			if (camType == CameraType::Level || camType == CameraType::FirstPerson || isInstant) {
 				transformCamera = GetTransformCamera();
 			}
 			else if (isAbrupt) {
@@ -60,8 +60,8 @@ namespace RocketRace
 
 			up				= PxVec3ToXMVECTOR( PXtoDX(transformCamera.q.getBasisVector1()) );
 
-			pMatView		= XMMatrixLookAtLH(position, position + direction, up);
-			pMatViewProj	= (pMatView) * (pMatProj);
+			matView		= XMMatrixLookAtLH(position, position + direction, up);
+			matViewProj	= (matView) * (matProj);
 		}
 	}
 
@@ -185,7 +185,7 @@ namespace RocketRace
 		direction	= PxVec3ToXMVECTOR(PXtoDX(-vehicle->getGlobalPose().q.getBasisVector1() + vehicle->getGlobalPose().q.getBasisVector2()));
 		up			= PxVec3ToXMVECTOR(PXtoDX(vehicle->getGlobalPose().q.getBasisVector2()));
 
-		pMatView = XMMatrixLookAtLH(position, position + direction, up);
-		pMatViewProj = (pMatView) * (pMatProj);
+		matView = XMMatrixLookAtLH(position, position + direction, up);
+		matViewProj = (matView) * (matProj);
 	}
 } // namespace RocketRace

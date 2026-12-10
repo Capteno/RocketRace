@@ -6,27 +6,27 @@ namespace RocketRace
 	{
 	public:
 		Vertex() = default;
-		Vertex(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT3& normal, const
-			DirectX::XMFLOAT2& texCoord = DirectX::XMFLOAT2(0.0f, 0.0f)) noexcept;
+		Vertex(const DirectX::XMFLOAT3& newPosition, const DirectX::XMFLOAT3& newNormal, const
+			DirectX::XMFLOAT2& newTexCoord = DirectX::XMFLOAT2(0.0f, 0.0f)) noexcept;
 
-		void Set(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT3& normal, const DirectX::XMFLOAT2& texCoord) noexcept;
-		void SetPosition(const DirectX::XMFLOAT3& position) noexcept;
-		void SetNormal(const DirectX::XMFLOAT3& normal) noexcept;
-		void SetTexCoord(const DirectX::XMFLOAT2& texCoord) noexcept;
-		void SetPositionFromBin(const DirectX::XMFLOAT3& position) noexcept;
-		void SetNormalFromBin(const DirectX::XMFLOAT3& normal) noexcept;
-		void SetTexCoordFromBin(const DirectX::XMFLOAT2& texCoord) noexcept;
+		void Set(const DirectX::XMFLOAT3& newPosition, const DirectX::XMFLOAT3& newNormal, const DirectX::XMFLOAT2& newTexCoord) noexcept;
+		void SetPosition(const DirectX::XMFLOAT3& newPosition) noexcept;
+		void SetNormal(const DirectX::XMFLOAT3& newNormal) noexcept;
+		void SetTexCoord(const DirectX::XMFLOAT2& newTexCoord) noexcept;
+		void SetPositionFromBin(const DirectX::XMFLOAT3& newPosition) noexcept;
+		void SetNormalFromBin(const DirectX::XMFLOAT3& newNormal) noexcept;
+		void SetTexCoordFromBin(const DirectX::XMFLOAT2& newTexCoord) noexcept;
 
-		DirectX::XMFLOAT3 GetPosition() const noexcept { return m_Position; }
-		DirectX::XMFLOAT3 GetNormal() const noexcept { return m_Normal; }
-		DirectX::XMFLOAT2 GetTexCoord() const noexcept { return m_TexCoord; }
+		DirectX::XMFLOAT3 GetPosition() const noexcept { return position; }
+		DirectX::XMFLOAT3 GetNormal() const noexcept { return normal; }
+		DirectX::XMFLOAT2 GetTexCoord() const noexcept { return texCoord; }
 
 	public:
 		static UINT numElements;
 		static D3D11_INPUT_ELEMENT_DESC layout[];
 	private:
-		DirectX::XMFLOAT3 m_Position;
-		DirectX::XMFLOAT3 m_Normal;
-		DirectX::XMFLOAT2 m_TexCoord;
+		DirectX::XMFLOAT3 position;
+		DirectX::XMFLOAT3 normal;
+		DirectX::XMFLOAT2 texCoord;
 	};
 } // namespace RocketRace

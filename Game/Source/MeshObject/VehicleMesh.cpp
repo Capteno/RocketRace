@@ -9,7 +9,7 @@
 #include "MeshObject/MeshObject.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/TextureManager.h"
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 #include "Resources/resource.h"
 
 #include <d3dx11effect.h>
@@ -25,22 +25,22 @@ namespace RocketRace
 		XMMATRIX matTranslationInv = XMMatrixIdentity();
 
 		if (i == 0 || i == 1 || i == 2) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontLeft);
+			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::FrontLeft);
 			matWheelTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
 			matTranslationInv = XMMatrixTranslation(-posWheelFrontLeft.x, -posWheelFrontLeft.y, -posWheelFrontLeft.z);
 		}
 		else if (i == 3 || i == 4 || i == 5) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackLeft);
+			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::BackLeft);
 			matWheelTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
 			matTranslationInv = XMMatrixTranslation(-posWheelBackLeft.x, -posWheelBackLeft.y, -posWheelBackLeft.z);
 		}
 		else if (i == 14 || i == 15 || i == 16) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::FrontRight);
+			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::FrontRight);
 			matWheelTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
 			matTranslationInv = XMMatrixTranslation(-posWheelFrontRight.x, -posWheelFrontRight.y, -posWheelFrontRight.z);
 		}
 		else if (i == 17 || i == 18 || i == 19) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::BackRight);
+			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::BackRight);
 			matWheelTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
 			matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
 		}

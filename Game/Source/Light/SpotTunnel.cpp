@@ -15,11 +15,11 @@ using namespace physx;
 
 namespace RocketRace
 {
-	void SpotTunnel::Init(float _angle, int timeInit, int _delay)
+	void SpotTunnel::Init(float angle, int timeInit, int newDelay)
 	{
-		deviationAngle = _angle;
+		deviationAngle = angle;
 		time = timeInit;
-		delay = _delay;
+		delay = newDelay;
 
 		lightParams.isSpot = true;
 		matProj = XMMatrixPerspectiveFovLH(SPOT_FOV, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
@@ -77,8 +77,8 @@ namespace RocketRace
 			dirLight = -deviation;
 			upLight = XMVectorSet(-forward.x, forward.y, forward.z, 0.0f);
 
-			lightParams.Position = posLight;
-			lightParams.Diffuse = GetColor();
+			lightParams.position = posLight;
+			lightParams.diffuse = GetColor();
 
 			matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 
@@ -87,7 +87,7 @@ namespace RocketRace
 			ExtractFrustumPlanes(matViewProj);
 		}
 		else {
-			lightParams.Diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
+			lightParams.diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
 		}
 	}
 

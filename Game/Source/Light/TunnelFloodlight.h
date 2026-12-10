@@ -3,14 +3,14 @@
 
 namespace RocketRace
 {
-	class ProjTunnel : public Light
+	class TunnelFloodlight : public Light
 	{
 	private:
 		float deviationAngle = 0.0f;
 
 	public:
-		ProjTunnel() = default;
-		~ProjTunnel() = default;
+		TunnelFloodlight() = default;
+		~TunnelFloodlight() = default;
 
 		void Init(float angle);
 		void Update();

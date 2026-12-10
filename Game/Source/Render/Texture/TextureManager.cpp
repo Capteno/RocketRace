@@ -11,48 +11,48 @@ namespace RocketRace
 		filename)
 	{
 		// On vérifie si la texture est déjà dans notre liste
-		Texture* pTexture = GetTexture(filename);
+		Texture* texture = GetTexture(filename);
 		// Si non, on la crée
-		if (!pTexture)
+		if (!texture)
 		{
-			auto texture = std::make_unique<Texture>(filename);
-			pTexture = texture.get();
+			auto newTexture = std::make_unique<Texture>(filename);
+			texture = newTexture.get();
 			// Puis, il est ajouté à la scène
-			TextureList.push_back(std::move(texture));
+			textureList.push_back(std::move(newTexture));
 		}
-		assert(pTexture);
-		return pTexture;
+		assert(texture);
+		return texture;
 	}
 
 	Texture* TextureManager::GetNewTextureCubeMap(const std::wstring&
 		filename)
 	{
 		// On vérifie si la texture est déjà dans notre liste
-		Texture* pTexture = GetTexture(filename);
+		Texture* texture = GetTexture(filename);
 		// Si non, on la crée
-		if (!pTexture)
+		if (!texture)
 		{
-			auto texture = std::make_unique<Texture>(filename, true);
-			pTexture = texture.get();
+			auto newTexture = std::make_unique<Texture>(filename, true);
+			texture = newTexture.get();
 			// Puis, il est ajouté à la scène
-			TextureList.push_back(std::move(texture));
+			textureList.push_back(std::move(newTexture));
 		}
-		assert(pTexture);
-		return pTexture;
+		assert(texture);
+		return texture;
 	}
 
 	Texture* TextureManager::GetTexture(const std::wstring&
 		filename) noexcept
 	{
-		Texture* pTexture = nullptr;
-		for (auto& texture : TextureList)
+		Texture* texture = nullptr;
+		for (auto& newTexture : textureList)
 		{
-			if (texture->GetFilename() == filename)
+			if (newTexture->GetFilename() == filename)
 			{
-				pTexture = texture.get();
+				texture = newTexture.get();
 				break;
 			}
 		}
-		return pTexture;
+		return texture;
 	}
 } // namespace RocketRace

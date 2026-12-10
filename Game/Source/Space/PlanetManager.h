@@ -12,36 +12,36 @@
 
 namespace RocketRace
 {
-	enum BiomeType {
-		eBiomeWarm,
-		eBiomeCold
+	enum class BiomeType {
+		Warm,
+		Cold
 	};
 
 	class PlanetManager : public Singleton<PlanetManager>
 	{
 	private:
-		std::vector<std::unique_ptr<GameObject>> pMountains;
-		std::unique_ptr<GameObject> pSphere;
+		std::vector<std::unique_ptr<GameObject>> mountains;
+		std::unique_ptr<GameObject> sphere;
 
 		WarmBiome biomeWarm;                           // Biome A
 		ColdBiome biomeCold;                           // Biome B
-		Biome* pCurrentBiome = &biomeWarm;              // On commence dans le Biome A
-		Biome* pOtherBiome = &biomeCold;
+		Biome* currentBiome = &biomeWarm;              // On commence dans le Biome A
+		Biome* otherBiome = &biomeCold;
 
-		std::unique_ptr<GameObject> pEquator;
+		std::unique_ptr<GameObject> equator;
 
 		bool isChangingBiome = false;
 
 	public:
 		// Getters
-		const std::vector<std::unique_ptr<GameObject>>& GetMountains() const noexcept { return pMountains; }
-		GameObject*               GetSphere() noexcept         { return pSphere.get(); }
+		const std::vector<std::unique_ptr<GameObject>>& GetMountains() const noexcept { return mountains; }
+		GameObject*               GetSphere() noexcept         { return sphere.get(); }
 		WarmBiome*                     GetBiomeWarm() noexcept      { return &biomeWarm; }
 		ColdBiome*                     GetBiomeCold() noexcept      { return &biomeCold; }
-		Biome*                          GetCurrentBiome() noexcept   { return pCurrentBiome; }
-		GameObject*               GetEquator() noexcept       { return pEquator.get(); }
+		Biome*                          GetCurrentBiome() noexcept   { return currentBiome; }
+		GameObject*               GetEquator() noexcept       { return equator.get(); }
 
-		void SetIsChangingBiome(bool _bool) noexcept { isChangingBiome = _bool; }
+		void SetChangingBiome(bool value) noexcept { isChangingBiome = value; }
 
 		void InitAllObjects();
 		void InitSphere();

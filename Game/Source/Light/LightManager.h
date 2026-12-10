@@ -3,7 +3,7 @@
 #include "Light/DirectionalLight.h"
 #include "Light/Headlight.h"
 #include "Light/LightParams.h"
-#include "Light/ProjTunnel.h"
+#include "Light/TunnelFloodlight.h"
 #include "Light/SpotTunnel.h"
 #include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
@@ -27,8 +27,8 @@ namespace RocketRace
 		Headlight headlightL = Headlight();
 		Headlight headlightR = Headlight();
 
-		ProjTunnel projTunnelL = ProjTunnel();
-		ProjTunnel projTunnelR = ProjTunnel();
+		TunnelFloodlight tunnelFloodlightL = TunnelFloodlight();
+		TunnelFloodlight tunnelFloodlightR = TunnelFloodlight();
 
 		std::array<Light*, lightCount> lights
 		{
@@ -39,19 +39,19 @@ namespace RocketRace
 			&spot3,
 			&headlightL,
 			&headlightR,
-			&projTunnelL,
-			&projTunnelR
+			&tunnelFloodlightL,
+			&tunnelFloodlightR
 		};
 
-		bool seeShadowMap = false;
+		bool isShadowMapVisible = false;
 
 	public:
 		void Init();
 
 		void Update();
 
-		void SetSeeShadowMap(bool see) noexcept { seeShadowMap = see; }
-		bool GetSeeShadowMap() const noexcept { return seeShadowMap; }
+		void SetShadowMapVisible(bool value) noexcept { isShadowMapVisible = value; }
+		bool IsShadowMapVisible() const noexcept { return isShadowMapVisible; }
 
 		void GetLightParams(LightParams* lightParams, DirectX::XMMATRIX matWorld) noexcept {
 			for (size_t i = 0; i < lightCount; ++i)

@@ -9,32 +9,32 @@
 
 namespace RocketRace
 {
-	Implementation::Implementation() {
-		mpStudioSystem = NULL;
-		AudioManager::GetInstance().ErrorCheck(FMOD::Studio::System::create(&mpStudioSystem));
-		AudioManager::GetInstance().ErrorCheck(mpStudioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, NULL));
+	AudioImplementation::AudioImplementation() {
+		studioSystem = NULL;
+		AudioManager::GetInstance().ErrorCheck(FMOD::Studio::System::create(&studioSystem));
+		AudioManager::GetInstance().ErrorCheck(studioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, NULL));
 
-		mpSystem = NULL;
-		AudioManager::GetInstance().ErrorCheck(mpStudioSystem->getCoreSystem(&mpSystem));
+		system = NULL;
+		AudioManager::GetInstance().ErrorCheck(studioSystem->getCoreSystem(&system));
 	}
 
-	Implementation::~Implementation() {
-		AudioManager::GetInstance().ErrorCheck(mpStudioSystem->unloadAll());
-		AudioManager::GetInstance().ErrorCheck(mpStudioSystem->release());
+	AudioImplementation::~AudioImplementation() {
+		AudioManager::GetInstance().ErrorCheck(studioSystem->unloadAll());
+		AudioManager::GetInstance().ErrorCheck(studioSystem->release());
 	}
 
-	void Implementation::Update() {
-		std::vector<ChannelMap::iterator> pStoppedChannels;
-		for (auto it = mChannels.begin(), itEnd = mChannels.end(); it != itEnd; ++it) {
-			bool bIsPlaying = false;
-			it->second->isPlaying(&bIsPlaying);
-			if (!bIsPlaying) {
-				pStoppedChannels.push_back(it);
+	void AudioImplementation::Update() {
+		std::vector<ChannelMap::iterator> stoppedChannels;
+		for (auto it = channels.begin(), itEnd = channels.end(); it != itEnd; ++it) {
+			bool isPlaying = false;
+			it->second->isPlaying(&isPlaying);
+			if (!isPlaying) {
+				stoppedChannels.push_back(it);
 			}
 		}
-		for (auto& it : pStoppedChannels) {
-			mChannels.erase(it);
+		for (auto& it : stoppedChannels) {
+			channels.erase(it);
 		}
-		AudioManager::GetInstance().ErrorCheck(mpStudioSystem->update());
+		AudioManager::GetInstance().ErrorCheck(studioSystem->update());
 	}
 } // namespace RocketRace

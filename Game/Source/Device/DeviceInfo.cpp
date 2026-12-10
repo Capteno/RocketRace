@@ -11,51 +11,51 @@
 namespace RocketRace
 {
 	// Pour obtenir les informations à partir d’un numéro d’adaptateur
-	// 0 = courant = CURRENT_ADAPTER
+	// 0 = courant = DeviceInfoType::CurrentAdapter
 	DeviceInfo::DeviceInfo(int adapterIndex)
 	{
-		const ComPtr<IDXGIFactory> pFactory = DXCreate::DXGIFactory(0);
-		ComPtr<IDXGIAdapter> pAdapter;
-		ComPtr<IDXGIOutput> pOutput;
-		valid = false;
+		const ComPtr<IDXGIFactory> factory = DXCreate::DXGIFactory(0);
+		ComPtr<IDXGIAdapter> adapter;
+		ComPtr<IDXGIOutput> output;
+		isValid = false;
 
-		if (FAILED(pFactory->EnumAdapters(adapterIndex, pAdapter.GetAddressOf()))) return;
+		if (FAILED(factory->EnumAdapters(adapterIndex, adapter.GetAddressOf()))) return;
 		// Obtenir les informations de la première sortie de l’adaptateur
 		// (Le moniteur)
-		if (FAILED(pAdapter->EnumOutputs(0, pOutput.GetAddressOf()))) return;
+		if (FAILED(adapter->EnumOutputs(0, output.GetAddressOf()))) return;
 		// Obtenir la description de l’état courant
 		DXGI_OUTPUT_DESC outDesc;
-		pOutput->GetDesc(&outDesc);
+		output->GetDesc(&outDesc);
 		width = outDesc.DesktopCoordinates.right - outDesc.DesktopCoordinates.left;
 		height = outDesc.DesktopCoordinates.bottom - outDesc.DesktopCoordinates.top;
-		valid = true;
+		isValid = true;
 
-		DXGI_ADAPTER_DESC Desc;
-		pAdapter->GetDesc(&Desc);
+		DXGI_ADAPTER_DESC desc;
+		adapter->GetDesc(&desc);
 		// Mémoire dédiée (en megabytes).
-		memory = static_cast<int>(Desc.DedicatedVideoMemory / 1024 / 1024);
+		memory = static_cast<int>(desc.DedicatedVideoMemory / 1024 / 1024);
 		// Nom de la carte video.
-		wcscpy_s(mapName, 100, Desc.Description);
+		wcscpy_s(mapName, 100, desc.Description);
 	}
 
 	DeviceInfo::DeviceInfo(DXGI_MODE_DESC modeDesc)
 	{
 		// Énumération des adaptateurs
-		const ComPtr<IDXGIFactory> pFactory = DXCreate::DXGIFactory(0);
-		ComPtr<IDXGIAdapter> pAdapter;
-		std::vector<ComPtr<IDXGIAdapter>> vAdapters;
+		const ComPtr<IDXGIFactory> factory = DXCreate::DXGIFactory(0);
+		ComPtr<IDXGIAdapter> adapter;
+		std::vector<ComPtr<IDXGIAdapter>> adapters;
 		for (UINT i = 0;
-			pFactory->EnumAdapters(i, pAdapter.ReleaseAndGetAddressOf()) != DXGI_ERROR_NOT_FOUND; ++i)
+			factory->EnumAdapters(i, adapter.ReleaseAndGetAddressOf()) != DXGI_ERROR_NOT_FOUND; ++i)
 		{
-			vAdapters.push_back(pAdapter);
+			adapters.push_back(adapter);
 		}
-		// On travaille presque toujours avec vAdapters[0]
+		// On travaille presque toujours avec adapters[0]
 		// à moins d’avoir plusieurs cartes non-hybrides
 		*this = DeviceInfo(0);
 		// Obtenir la sortie 0 - le moniteur principal
-		const ComPtr<IDXGIOutput> pOutput = DXCreate::Output(vAdapters[0].Get(), 0, 0);
+		const ComPtr<IDXGIOutput> output = DXCreate::Output(adapters[0].Get(), 0, 0);
 
 		// Obtenir le mode le plus intéressant
-		ThrowIfFailed(pOutput->FindClosestMatchingMode(&modeDesc, &mode, nullptr));
+		ThrowIfFailed(output->FindClosestMatchingMode(&modeDesc, &mode, nullptr));
 	}
 }

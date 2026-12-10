@@ -12,25 +12,25 @@ namespace RocketRace
 	bool InputManager::Init(HINSTANCE hInstance, HWND hWnd)
 	{
 		// Un seul objet DirectInput est permis 
-		if (!pDirectInput)
+		if (!directInput)
 		{
 			// Objet DirectInput 
-			pDirectInput = DXCreate::DirectInput(hInstance, DIRECTINPUT_CREATION_ERROR);
+			directInput = DXCreate::DirectInput(hInstance, DIRECTINPUT_CREATION_ERROR);
 			// Objet Clavier 
-			pKeyboard = DXCreate::DirectInputDevice(pDirectInput.Get(), GUID_SysKeyboard, KEYBOARD_CREATION_ERROR);
-			ThrowIfFailed(pKeyboard->SetDataFormat(&c_dfDIKeyboard), KEYBOARD_FORMAT_CREATION_ERROR);
+			keyboard = DXCreate::DirectInputDevice(directInput.Get(), GUID_SysKeyboard, KEYBOARD_CREATION_ERROR);
+			ThrowIfFailed(keyboard->SetDataFormat(&c_dfDIKeyboard), KEYBOARD_FORMAT_CREATION_ERROR);
 
-			pKeyboard->SetCooperativeLevel(hWnd,
+			keyboard->SetCooperativeLevel(hWnd,
 				DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
 
-			pKeyboard->Acquire();
+			keyboard->Acquire();
 			// Objet Souris 
-			pMouse = DXCreate::DirectInputDevice(pDirectInput.Get(), GUID_SysMouse, 0);
-			ThrowIfFailed(pMouse->SetDataFormat(&c_dfDIMouse));
+			mouse = DXCreate::DirectInputDevice(directInput.Get(), GUID_SysMouse, 0);
+			ThrowIfFailed(mouse->SetDataFormat(&c_dfDIMouse));
 
-			pMouse->SetCooperativeLevel(hWnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
+			mouse->SetCooperativeLevel(hWnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
 
-			pMouse->Acquire();
+			mouse->Acquire();
 			// Objet Joystick 
 		}
 
@@ -46,7 +46,7 @@ namespace RocketRace
 		memcpy(previousKeyboardBuffer, keyboardBuffer, sizeof(keyboardBuffer));
 
 		// Get the new state
-		pKeyboard->GetDeviceState(sizeof(keyboardBuffer), &keyboardBuffer);
+		keyboard->GetDeviceState(sizeof(keyboardBuffer), &keyboardBuffer);
 	}
 
 	bool InputManager::IsKeyPressed(UINT key) noexcept
@@ -64,7 +64,7 @@ namespace RocketRace
 		HWND hWnd = GetActiveWindow();
 		RECT rect;
 		previousMouseState = mouseState;
-		pMouse->GetDeviceState(sizeof(mouseState), &mouseState);
+		mouse->GetDeviceState(sizeof(mouseState), &mouseState);
 		POINT cursorPos;
 		if (GetCursorPos(&cursorPos))
 		{
@@ -80,22 +80,22 @@ namespace RocketRace
 
 	void InputManager::Acquire() noexcept
 	{
-		pKeyboard->Acquire();
-		pMouse->Acquire();
+		keyboard->Acquire();
+		mouse->Acquire();
 	}
 
 	InputManager::~InputManager() {
-		if (pKeyboard)
+		if (keyboard)
 		{
-			pKeyboard->Unacquire();
+			keyboard->Unacquire();
 		}
-		if (pMouse)
+		if (mouse)
 		{
-			pMouse->Unacquire();
+			mouse->Unacquire();
 		}
-		if (pJoystick)
+		if (joystick)
 		{
-			pJoystick->Unacquire();
+			joystick->Unacquire();
 		}
 	}
 } // namespace RocketRace

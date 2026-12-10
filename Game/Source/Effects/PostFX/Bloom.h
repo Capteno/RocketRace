@@ -8,13 +8,13 @@ namespace RocketRace
 {
 	class Bloom : public PostFX
 	{
-		ComPtr<ID3D11Texture2D> pPostFXTexture1;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRV1;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTV1;
+		ComPtr<ID3D11Texture2D> postFXTexture1;
+		ComPtr<ID3D11ShaderResourceView> postFXSRV1;
+		ComPtr<ID3D11RenderTargetView> postFXRTV1;
 
-		ComPtr<ID3D11Texture2D> pPostFXTexture2;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRV2;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTV2;
+		ComPtr<ID3D11Texture2D> postFXTexture2;
+		ComPtr<ID3D11ShaderResourceView> postFXSRV2;
+		ComPtr<ID3D11RenderTargetView> postFXRTV2;
 
 		ID3DX11EffectPass* extractPass = nullptr;
 		ID3DX11EffectPass* blurHPass = nullptr;
@@ -27,9 +27,9 @@ namespace RocketRace
 
 		struct PostFXParams // toujours un multiple de 16 pour les constantes
 		{
-			float		BloomIntensityHL;		// Intensité du bloom des headlights.
-			float		BloomIntensityRL;		// Intensité du bloom des rearlights.
-			int			BlurRadius;				// Rayon de flou.
+			float		bloomIntensityHL;		// Intensité du bloom des headlights.
+			float		bloomIntensityRL;		// Intensité du bloom des rearlights.
+			int			blurRadius;				// Rayon de flou.
 			float		padding;			// Ne sert à rien, garanti le multiple de 16
 		};
 

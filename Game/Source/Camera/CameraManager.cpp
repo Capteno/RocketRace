@@ -18,37 +18,38 @@ using namespace physx;
 namespace RocketRace
 {
 	void CameraManager::HandleCameraChange() {
-		if (WindowsEngine::GetInstance().GetGameState() != GAME) return;
+		if (WindowsEngine::GetInstance().GetGameState() != GameState::Game) return;
 
 		if (true && InputManager::GetInstance().IsKeyPressed(DIK_L) && currentTypeCamera != CameraType::Level) {		// Passer à la level caméra
 			currentTypeCamera = CameraType::Level;
-			pCurrentCamera = &levelCamera;
-			pCurrentVehicleCamera = &levelCamera;
+			currentCamera = &levelCamera;
+			currentVehicleCamera = &levelCamera;
 		}
 		else if (true && InputManager::GetInstance().IsKeyPressed(DIK_F) && currentTypeCamera != CameraType::Free) {	// Passer à la free caméra
 			currentTypeCamera = CameraType::Free;
-			pCurrentCamera = &freeCamera;
+			currentCamera = &freeCamera;
 		}
 		else if (InputManager::GetInstance().IsKeyPressed(DIK_V)) {		// Passer à la first / thirs person camera
 			if (currentTypeCamera == CameraType::Level || currentTypeCamera == CameraType::Free) {	// Third Person par défaut si on est en level / free cam
-				currentTypeCamera = CameraType::FirstPerson;
-				pCurrentCamera = &thirdPersonCamera;
-				pCurrentVehicleCamera = &thirdPersonCamera;
-				pCurrentVehicleCamera->Update(true);
+				currentTypeCamera = CameraType::ThirdPerson;
+				currentCamera = &thirdPersonCamera;
+				currentVehicleCamera = &thirdPersonCamera;
+				currentVehicleCamera->Update(true);
+				isVKeyPreviouslyPressed = true;
 			}
 			else {	// Passage de 3ème à 1ère OU 1ère à 3ème
 				if (!isVKeyPreviouslyPressed) {
 
 					if (currentTypeCamera == CameraType::FirstPerson) {
 						currentTypeCamera = CameraType::ThirdPerson;
-						pCurrentCamera = &thirdPersonCamera;
-						pCurrentVehicleCamera = &thirdPersonCamera;
-						pCurrentVehicleCamera->Update(true);
+						currentCamera = &thirdPersonCamera;
+						currentVehicleCamera = &thirdPersonCamera;
+						currentVehicleCamera->Update(true);
 					}
 					else {
 						currentTypeCamera = CameraType::FirstPerson;
-						pCurrentCamera = &firstPersonCamera;
-						pCurrentVehicleCamera = &firstPersonCamera;
+						currentCamera = &firstPersonCamera;
+						currentVehicleCamera = &firstPersonCamera;
 					}
 					isVKeyPreviouslyPressed = true;
 				}
@@ -59,19 +60,19 @@ namespace RocketRace
 		}
 
 		if (InputManager::GetInstance().IsKeyPressed(DIK_B) && (currentTypeCamera == CameraType::FirstPerson || currentTypeCamera == CameraType::ThirdPerson)) { // Passer à la back caméra
-			lastCamera = currentTypeCamera;
+			lastCameraType = currentTypeCamera;
 			currentTypeCamera = CameraType::Back;
-			pLastCamera = pCurrentCamera;
-			pCurrentCamera = &backCamera;
-			pCurrentVehicleCamera = &backCamera;
-			pCurrentVehicleCamera->Update(true);
+			lastCamera = currentCamera;
+			currentCamera = &backCamera;
+			currentVehicleCamera = &backCamera;
+			currentVehicleCamera->Update(true);
 		}
 
 		if (InputManager::GetInstance().IsKeyReleased(DIK_B) && currentTypeCamera == CameraType::Back) {
-			currentTypeCamera = lastCamera;
-			pCurrentCamera = pLastCamera;
-			pCurrentVehicleCamera = dynamic_cast<VehicleCamera*>(pCurrentCamera);
-			pCurrentVehicleCamera->Update(true);
+			currentTypeCamera = lastCameraType;
+			currentCamera = lastCamera;
+			currentVehicleCamera = dynamic_cast<VehicleCamera*>(currentCamera);
+			currentVehicleCamera->Update(true);
 		}
 	}
 
@@ -97,9 +98,9 @@ namespace RocketRace
 			PxRaycastBuffer hit;
 
 			const PxHitFlags flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL | PxHitFlag::eUV | PxHitFlag::eMESH_BOTH_SIDES | PxHitFlag::eANY_HIT;
-			const bool status = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags);
+			const bool hasHit = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags);
 
-			if (status) {	// Contact détecté
+			if (hasHit) {	// Contact détecté
 				const PxVec3 hitPosition = hit.block.position;
 				const PxVec3 hitNormal = hit.block.normal;
 				const PxVec3 newPositionCamera = hitPosition + hitNormal.getNormalized() * 0.5f;
@@ -107,10 +108,10 @@ namespace RocketRace
 				// === On vérifie que le hit n'est pas avec un objet que l'on ne veut pas gérer === //
 				const PxRigidActor* actor = hit.block.shape->getActor(); 
 				if (actor) {
-					PxShape* pShape = nullptr;
-					actor->getShapes(&pShape, 1);
-					if (!pShape) return;
-					const PxU32 word0 = pShape->getSimulationFilterData().word0;
+					PxShape* shape = nullptr;
+					actor->getShapes(&shape, 1);
+					if (!shape) return;
+					const PxU32 word0 = shape->getSimulationFilterData().word0;
 					if (word0 == ToIndex(ObjectType::Vehicle) || word0 == ToIndex(ObjectType::Planet) || word0 == ToIndex(ObjectType::GoalCow) ||
 						word0 == ToIndex(ObjectType::ExitWall) || word0 == ToIndex(ObjectType::Cow)	|| word0 == ToIndex(ObjectType::PolarBear)	|| word0 == ToIndex(ObjectType::Penguin)			){
 						return; 
@@ -120,25 +121,25 @@ namespace RocketRace
 				// === On indique et on met à jour la position de la caméra === //
 				if (currentTypeCamera == CameraType::ThirdPerson) {
 					thirdPersonCamera.SetUpdatedPosition(PXtoDX(newPositionCamera));
-					thirdPersonCamera.SetIsContact(true);
+					thirdPersonCamera.SetContact(true);
 				}
 				else if (currentTypeCamera == CameraType::Back) {
 					backCamera.SetUpdatedPosition(PXtoDX(newPositionCamera));
-					backCamera.SetIsContact(true);
+					backCamera.SetContact(true);
 				}
 			}
 			else {	// Aucun contact détecté
-				thirdPersonCamera.SetIsContact(false);
-				backCamera.SetIsContact(false);
+				thirdPersonCamera.SetContact(false);
+				backCamera.SetContact(false);
 			}
 		}
 	}
 
-	void CameraManager::HandleMovementFreeCamera(const float ElapsedTime) {
+	void CameraManager::HandleMovementFreeCamera(const float elapsedTime) {
 
 		XMVECTOR position = freeCamera.GetPosition();
 		const XMVECTOR direction = freeCamera.GetDirection();
-		const float speed = SPEED * ElapsedTime * 1.5f;
+		const float speed = SPEED * elapsedTime * 1.5f;
 
 		// Déplacements de la caméra en fonction des touches directionnelles
 		if ((InputManager::GetInstance().IsKeyPressed(DIK_W) || InputManager::GetInstance().IsKeyPressed(DIK_Z))) {
@@ -166,23 +167,23 @@ namespace RocketRace
 		freeCamera.SetPosition(position);
 	}
 
-	void CameraManager::HandleRotationKeyboardFreeCamera(const float ElapsedTime) {
+	void CameraManager::HandleRotationKeyboardFreeCamera(const float elapsedTime) {
 
-		const float yawSpeed = 0.8f * SPEED * ElapsedTime;
-		const float pitchSpeed = 0.8f * SPEED * ElapsedTime;
+		const float yawSpeed = 0.8f * SPEED * elapsedTime;
+		const float pitchSpeed = 0.8f * SPEED * elapsedTime;
 
 		// Rotation de la caméra avec les touches de direction
 		if (InputManager::GetInstance().IsKeyPressed(DIK_LEFT)) {
-			freeCamera.Rotate(ElapsedTime, -yawSpeed, 0.0f);		// Rotation gauche
+			freeCamera.Rotate(elapsedTime, -yawSpeed, 0.0f);		// Rotation gauche
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_RIGHT)) {
-			freeCamera.Rotate(ElapsedTime, yawSpeed, 0.0f);		// Rotation droite
+			freeCamera.Rotate(elapsedTime, yawSpeed, 0.0f);		// Rotation droite
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_UP) && XMVectorGetY(freeCamera.GetDirection()) < DIR_Y_MAX_FREE) {
-			freeCamera.Rotate(ElapsedTime, 0.0f, -pitchSpeed);	// Rotation haut
+			freeCamera.Rotate(elapsedTime, 0.0f, -pitchSpeed);	// Rotation haut
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_DOWN) && XMVectorGetY(freeCamera.GetDirection()) > DIR_Y_MIN_FREE) {
-			freeCamera.Rotate(ElapsedTime, 0.0f, pitchSpeed);		// Rotation bas
+			freeCamera.Rotate(elapsedTime, 0.0f, pitchSpeed);		// Rotation bas
 		}
 	}
 
@@ -235,7 +236,7 @@ namespace RocketRace
 		{
 			return UIManager::GetInstance().GetMatViewProj();
 		}
-		return pCurrentCamera->GetMatViewProj();
+		return currentCamera->GetMatViewProj();
 	}
 
 	void CameraManager::Init() {
@@ -244,31 +245,31 @@ namespace RocketRace
 		width = static_cast<float>(WindowsEngine::GetInstance().GetDevice()->GetWidth());
 		height = static_cast<float>(WindowsEngine::GetInstance().GetDevice()->GetHeight());
 
-		PxRigidBody* pPhysXVehicle = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mPhysXState.physxActor.rigidBody;
+		PxRigidBody* physXVehicle = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mPhysXState.physxActor.rigidBody;
 
 		freeCamera.Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 							XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
 							XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, CameraType::Free);
 
-		levelCamera.Init(width, height, CameraType::Level, pPhysXVehicle);
-		firstPersonCamera.Init(width, height, CameraType::FirstPerson, pPhysXVehicle);
-		thirdPersonCamera.Init(width, height, CameraType::ThirdPerson, pPhysXVehicle);
-		backCamera.Init(width, height, CameraType::Back, pPhysXVehicle);
+		levelCamera.Init(width, height, CameraType::Level, physXVehicle);
+		firstPersonCamera.Init(width, height, CameraType::FirstPerson, physXVehicle);
+		thirdPersonCamera.Init(width, height, CameraType::ThirdPerson, physXVehicle);
+		backCamera.Init(width, height, CameraType::Back, physXVehicle);
 
-		ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
+		ExtractFrustumPlanes(currentCamera->GetMatViewProj());
 
-		pCurrentVehicleCamera->SetStart();
+		currentVehicleCamera->SetStart();
 	}
 
 	void CameraManager::HandleCameras(float elapsedTime) {
 		HandleCameraChange();
 		HandleContactsCamera();
 
-		if (seeFrustumCulling) {
-			ExtractFrustumPlanes(pCurrentVehicleCamera->GetMatViewProj());
+		if (isFrustumCullingVisible) {
+			ExtractFrustumPlanes(currentVehicleCamera->GetMatViewProj());
 		}
 		else {
-			ExtractFrustumPlanes(pCurrentCamera->GetMatViewProj());
+			ExtractFrustumPlanes(currentCamera->GetMatViewProj());
 		}
 
 		if (currentTypeCamera == CameraType::Free) {
@@ -276,10 +277,10 @@ namespace RocketRace
 			HandleRotationKeyboardFreeCamera(elapsedTime);
 			HandleRotationMouseFreeCamera();
 			freeCamera.Update();
-			pCurrentVehicleCamera->Update();
+			currentVehicleCamera->Update();
 		}
 		else {
-			pCurrentCamera->Update();
+			currentCamera->Update();
 		}
 	}
 
@@ -291,18 +292,18 @@ namespace RocketRace
 		backCamera.UpdateSize(width, height);
 	}
 
-	void CameraManager::UpdateSize(int _width, int _height) {
-		width = static_cast<float>(_width);	// pixels -> flottants pour la projection
-		height = static_cast<float>(_height);
+	void CameraManager::UpdateSize(int newWidth, int newHeight) {
+		width = static_cast<float>(newWidth);	// pixels -> flottants pour la projection
+		height = static_cast<float>(newHeight);
 		UpdateSize();
 	}
 
 	void CameraManager::ResetToThirdPersonCamera() {
 		currentTypeCamera = CameraType::ThirdPerson;
-		pCurrentCamera = &thirdPersonCamera;
-		pCurrentVehicleCamera = &thirdPersonCamera;
+		currentCamera = &thirdPersonCamera;
+		currentVehicleCamera = &thirdPersonCamera;
 
-		pCurrentVehicleCamera->SetStart();
+		currentVehicleCamera->SetStart();
 	}
 
 	void CameraManager::ExtractFrustumPlanes(XMMATRIX viewProjMatrix) {

@@ -30,31 +30,31 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 _brushColor, XMINT4 _backgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, const std::function<void()>& _f) {
+	void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 newBrushColor, XMINT4 newBackgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, const std::function<void()>& action) {
 
-		auto pText = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y, fonts[fontId].get(), _brushColor, _backgroundColor); 
-		pText->Align(alignmentLine, alignmentCol);
+		auto text = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y, fonts[fontId].get(), newBrushColor, newBackgroundColor); 
+		text->Align(alignmentLine, alignmentCol);
 		
-		const size_t key = mesh->AddSpriteText(pText->GetTextureView(), position.x, position.y);
+		const size_t key = mesh->AddSpriteText(text->GetTextureView(), position.x, position.y);
 		const XMFLOAT2 textPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 textSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
-		uiObjects.try_emplace(id, std::make_unique<UIText>(std::move(pText), textPos, textSize, _brushColor, _backgroundColor, key, _f));
+		uiObjects.try_emplace(id, std::make_unique<UIText>(std::move(text), textPos, textSize, newBrushColor, newBackgroundColor, key, action));
 	}
 
-	void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& _f) {
+	void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& action) {
 		const size_t key = mesh->AddSprite(texture, position.x, position.y, size.x, size.y);
 		const XMFLOAT2 imagePos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 imageSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
-		uiObjects.try_emplace(id, std::make_unique<UIImage>(imagePos, imageSize, key, _f));
+		uiObjects.try_emplace(id, std::make_unique<UIImage>(imagePos, imageSize, key, action));
 	}
-	void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& _f) {
+	void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& action) {
 		const size_t key = bar->AddSprite(texture, position.x, position.y, size.x, size.y);
 		const XMFLOAT2 bartPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 barSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
-		uiBars.try_emplace(id, std::make_unique<UIImage>(bartPos, barSize, key, _f));
+		uiBars.try_emplace(id, std::make_unique<UIImage>(bartPos, barSize, key, action));
 	}
 
 	void UIManager::Init() {
@@ -62,30 +62,30 @@ namespace RocketRace
 		// Création d’un objet sprite
 		// Création de l’afficheur de sprites et ajout des sprites
 		// Initialisation de l'afficheur de texte
-		std::unique_ptr<SpriteRenderer> pSpriteRenderer = std::make_unique<SpriteRenderer>();
+		std::unique_ptr<SpriteRenderer> spriteRenderer = std::make_unique<SpriteRenderer>();
 		TextRenderer::Init();
-		SetMesh(std::move(pSpriteRenderer));
+		SetMesh(std::move(spriteRenderer));
 
 		// Récupération de la police
 		int found;
-		pFontCollection = std::make_unique<Gdiplus::PrivateFontCollection>();	// Après TextRenderer::Init() : GDI+ doit être démarré
-		pFontCollection->AddFontFile(DataPath(L"Fonts/BAUHS93.ttf").c_str());
+		fontCollection = std::make_unique<Gdiplus::PrivateFontCollection>();	// Après TextRenderer::Init() : GDI+ doit être démarré
+		fontCollection->AddFontFile(DataPath(L"Fonts/BAUHS93.ttf").c_str());
 		Gdiplus::FontFamily fontFamily;
-		pFontCollection->GetFamilies(1, &fontFamily, &found);
+		fontCollection->GetFamilies(1, &fontFamily, &found);
 
 		if (found > 0) {
-			auto pFont1 = std::make_unique<Gdiplus::Font>(&fontFamily, 26.0f,
+			auto font1 = std::make_unique<Gdiplus::Font>(&fontFamily, 26.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-			AddFont("regular", std::move(pFont1));
-			auto pFont2 = std::make_unique<Gdiplus::Font>(&fontFamily, 40.0f,
+			AddFont("regular", std::move(font1));
+			auto font2 = std::make_unique<Gdiplus::Font>(&fontFamily, 40.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-			AddFont("big", std::move(pFont2));
-			auto pFont3 = std::make_unique<Gdiplus::Font>(&fontFamily, 60.0f,
+			AddFont("big", std::move(font2));
+			auto font3 = std::make_unique<Gdiplus::Font>(&fontFamily, 60.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-			AddFont("verybig", std::move(pFont3));
-			auto pFont4 = std::make_unique<Gdiplus::Font>(&fontFamily, 100.0f,
+			AddFont("verybig", std::move(font3));
+			auto font4 = std::make_unique<Gdiplus::Font>(&fontFamily, 100.0f,
 				Gdiplus::FontStyleRegular, Gdiplus::UnitPixel);
-			AddFont("gigantic", std::move(pFont4));
+			AddFont("gigantic", std::move(font4));
 		}
 
 		// Initialisation de la taille de la fenêtre
@@ -94,8 +94,8 @@ namespace RocketRace
 		UpdateSize(originalWidth, originalHeight);
 
 		// Creation de la barre
-		std::unique_ptr<SpriteRenderer> pSpriteRenderer2 = std::make_unique<SpriteRenderer>("Bar");
-		bar = std::move(pSpriteRenderer2);
+		std::unique_ptr<SpriteRenderer> spriteRenderer2 = std::make_unique<SpriteRenderer>("Bar");
+		bar = std::move(spriteRenderer2);
 		AddUIBar("stormBar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), DataPath("Textures/bar.dds")); 
 		AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), DataPath("Textures/skull.dds"));
 		AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), DataPath("Textures/car.dds"));
@@ -115,13 +115,13 @@ namespace RocketRace
 
 		//Compte a rebourd
 		AddUIText("countdown", XMINT2(width / 2 - 75, height / 2 + 75), XMINT2(150, 150),
-			XMINT4(255, 255, 0, 0), XMINT4(0, 255, 255, 255), "gigantic", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 255, 0, 0), XMINT4(0, 255, 255, 255), "gigantic", AlignmentLine::Center, AlignmentCol::Center);
 
 		// Informations
 		AddUIText("chrono", XMINT2(0, height-50), XMINT2(400, 50),
-			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
+			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::Bottom, AlignmentCol::Left);
 		AddUIText("speed", XMINT2(0, height), XMINT2(400, 50),
-			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::BOT, AlignmentCol::LEFT);
+			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "regular", AlignmentLine::Bottom, AlignmentCol::Left);
 
 		// Compteur de vitesse - Dysfonctionnel
 		AddUIImage("speedPanel", XMINT2(width - 200, height), XMINT2(200, 200), DataPath("Textures/speed.dds"));
@@ -130,66 +130,66 @@ namespace RocketRace
 		// **** PAUSE ****
 		// Bouton pause
 		AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, pauseAction);
 		UpdateUIText("pauseButton", std::wstring(L"||"));
 
 		// Fond semi transparent
 		AddUIText("backgroundPause", XMINT2(0, height), XMINT2(width, height),
-			XMINT4(0, 255, 255, 255), XMINT4(64, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(0, 255, 255, 255), XMINT4(64, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center);
 
 		// Menu pause
 		AddUIText("pauseMenu", XMINT2(width / 2 - 75, height / 2-100), XMINT2(150, 50),
-			XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("pauseMenu", std::wstring(L"Pause"));
 		AddUIText("resumeButton", XMINT2(width / 2 - 175, height / 2 + 50), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_pause);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, pauseAction);
 		UpdateUIText("resumeButton", std::wstring(L"Resume"));
 		AddUIText("restartButton", XMINT2(width / 2 + 25, height / 2 + 50), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, restartAction);
 		UpdateUIText("restartButton", std::wstring(L"Restart"));
 		AddUIText("quitButton", XMINT2(width / 2 - 175, height / 2 + 170), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_quit);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, quitAction);
 		UpdateUIText("quitButton", std::wstring(L"Quit Game"));
 		AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 170), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_fullscreen);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, fullScreenAction);
 		UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
 
 		// Réglages son
 		AddUIImage("soundBG", XMINT2(width-70, height / 2 + 160), XMINT2(50, 200), DataPath("Textures/soundBG.dds"));
 		AddUIText("soundPlus", XMINT2(width - 70, height / 2 +35), XMINT2(50, 50),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeUp);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center, volumeUpAction);
 		UpdateUIText("soundPlus", std::wstring(L"+"));
 		AddUIText("soundPlusDisabled", XMINT2(width - 70, height / 2 + 35), XMINT2(50, 50),
-			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
 		AddUIImage("sound", XMINT2(width - 65, height/2+80), XMINT2(40, 40), DataPath("Textures/sound.dds"));
 		AddUIText("soundMinus", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_volumeDown);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::Center, AlignmentCol::Center, volumeDownAction);
 		UpdateUIText("soundMinus", std::wstring(L"-"));
 		AddUIText("soundMinusDisabled", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
-			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("soundMinusDisabled", std::wstring(L"-"));
 
 		//Ecran titre
 		AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewTitleScreen.dds"));
 		AddUIText("titlescreenButton", XMINT2(300, height - 125), XMINT2(150, 100),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_play);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::Center, AlignmentCol::Center, playAction);
 		UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
 
 		//Ecran de fin
 		AddUIImage("victoryscreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewLostscreen.dds"));
 		AddUIText("victoryscreenText", XMINT2(width - 550, height / 2-100), XMINT2(400, 100),
-			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("victoryscreenText", std::wstring(L"Game Over"));
 		AddUIText("victoryscreenButton", XMINT2(width - 450, height / 2 + 75), XMINT2(200, 150),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL, f_restart);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center, restartAction);
 		UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
 		AddUIText("victoryscreenTimer", XMINT2(width - 700, height - 150), XMINT2(700, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center);
 		AddUIText("victoryscreenBestScore", XMINT2(width - 700, height-100), XMINT2(700, 100),
-			XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 128, 128, 128), XMINT4(0, 0, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center);
 		AddUIText("victoryscreenNewBestScore", XMINT2(width - 700, height - 100), XMINT2(700, 100),
-			XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+			XMINT4(255, 20, 255, 20), XMINT4(0, 0, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("victoryscreenNewBestScore", std::wstring(L"New Best Score !"));
 
 		UpdateUI();
@@ -198,7 +198,7 @@ namespace RocketRace
 		timeHalfTurnText = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), 800, 400,
 			fonts["gigantic"].get(), XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0));
 		timeHalfTurn = 0.0f;
-		timeHalfTurnText->Align(AlignmentLine::CENTERLINE, AlignmentCol::CENTERCOL);
+		timeHalfTurnText->Align(AlignmentLine::Center, AlignmentCol::Center);
 
 		// Création de la minimap
 		OBJLoader loaderPlanet;
@@ -229,44 +229,44 @@ namespace RocketRace
 		loaderLava.Load(LoadParams{ "BiomeChaud_Lave.obj", DataPath("Models/BiomeChaud/DeathZones/Lave/") });
 
 		// Mise à jour de la scale des objets de la minimap
-		std::unique_ptr<MiniMapMesh> pPlanetDX = std::make_unique<MiniMapMesh>(loaderPlanet);
-		pPlanetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f)/ 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain111 = std::make_unique<MiniMapMesh>(loaderMountain111);
-		pMountain111->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain112 = std::make_unique<MiniMapMesh>(loaderMountain112);
-		pMountain112->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain121 = std::make_unique<MiniMapMesh>(loaderMountain121);
-		pMountain121->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain122 = std::make_unique<MiniMapMesh>(loaderMountain122);
-		pMountain122->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain211 = std::make_unique<MiniMapMesh>(loaderMountain211);
-		pMountain211->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain212 = std::make_unique<MiniMapMesh>(loaderMountain212);
-		pMountain212->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain221 = std::make_unique<MiniMapMesh>(loaderMountain221);
-		pMountain221->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pMountain222 = std::make_unique<MiniMapMesh>(loaderMountain222);
-		pMountain222->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pRock1 = std::make_unique<MiniMapMesh>(loaderRock1);
-		pRock1->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pRock2 = std::make_unique<MiniMapMesh>(loaderRock2);
-		pRock2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> pLava = std::make_unique<MiniMapMesh>(loaderLava);
-		pLava->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> planetDX = std::make_unique<MiniMapMesh>(loaderPlanet);
+		planetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f)/ 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain111 = std::make_unique<MiniMapMesh>(loaderMountain111);
+		mountain111->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain112 = std::make_unique<MiniMapMesh>(loaderMountain112);
+		mountain112->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain121 = std::make_unique<MiniMapMesh>(loaderMountain121);
+		mountain121->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain122 = std::make_unique<MiniMapMesh>(loaderMountain122);
+		mountain122->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain211 = std::make_unique<MiniMapMesh>(loaderMountain211);
+		mountain211->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain212 = std::make_unique<MiniMapMesh>(loaderMountain212);
+		mountain212->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain221 = std::make_unique<MiniMapMesh>(loaderMountain221);
+		mountain221->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> mountain222 = std::make_unique<MiniMapMesh>(loaderMountain222);
+		mountain222->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> rock1 = std::make_unique<MiniMapMesh>(loaderRock1);
+		rock1->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> rock2 = std::make_unique<MiniMapMesh>(loaderRock2);
+		rock2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
+		std::unique_ptr<MiniMapMesh> lava = std::make_unique<MiniMapMesh>(loaderLava);
+		lava->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
 
 		// Ajout des tours ou l'objet est présent
-		obstaclesMiniMap.emplace_back(std::move(pMountain111),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain112),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain121),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain122),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain211),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain212),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain221),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pMountain222),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pPlanetDX),		std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(pRock1),		std::pair<int, int>(1, END_TURN_ROCK));
-		obstaclesMiniMap.emplace_back(std::move(pRock2),		std::pair<int, int>(1, END_TURN_AVALANCHE));
-		obstaclesMiniMap.emplace_back(std::move(pLava),			std::pair<int, int>(3, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain111),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain112),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain121),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain122),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain211),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain212),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain221),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(mountain222),	std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(planetDX),		std::pair<int, int>(0, INT_MAX));
+		obstaclesMiniMap.emplace_back(std::move(rock1),		std::pair<int, int>(1, END_TURN_ROCK));
+		obstaclesMiniMap.emplace_back(std::move(rock2),		std::pair<int, int>(1, END_TURN_AVALANCHE));
+		obstaclesMiniMap.emplace_back(std::move(lava),			std::pair<int, int>(3, INT_MAX));
 	}
 
 	void UIManager::HandleInputs() {
@@ -274,12 +274,12 @@ namespace RocketRace
 		UIManager::GetInstance().DetectHoverOnButton(InputManager::GetInstance().mouseX, InputManager::GetInstance().mouseY);
 
 		if (InputManager::GetInstance().IsKeyReleased(DIK_ESCAPE)) {
-			f_pause();
+			pauseAction();
 		}
-		if (InputManager::GetInstance().IsKeyReleased(DIK_BACK) && WindowsEngine::GetInstance().GetGameState()==PAUSE) {
-			f_restart();
+		if (InputManager::GetInstance().IsKeyReleased(DIK_BACK) && WindowsEngine::GetInstance().GetGameState() == GameState::Pause) {
+			restartAction();
 		}
-		if (InputManager::GetInstance().is_leftbutton_released()) {
+		if (InputManager::GetInstance().IsLeftButtonReleased()) {
 			UIManager::GetInstance().DetectClickOnButton(InputManager::GetInstance().mouseX, InputManager::GetInstance().mouseY);
 		}	// Est-il temps de rendre l’image ?
 	}
@@ -287,7 +287,7 @@ namespace RocketRace
 	void UIManager::UpdateBonusMalusUI() {
 		std::multimap<int, std::string> map;
 		if (BonusMalusManager::GetInstance().GetResizeTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetResizeTime(), "resize" });
-		if (BonusMalusManager::GetInstance().GetPixelisationTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetPixelisationTime(), "pixelisation" });
+		if (BonusMalusManager::GetInstance().GetPixelationTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetPixelationTime(), "pixelisation" });
 		if (BonusMalusManager::GetInstance().GetColorEffectTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetColorEffectTime(), "colorEffect" });
 		if (BonusMalusManager::GetInstance().GetNightTime() > 0) map.insert(std::pair{ BonusMalusManager::GetInstance().GetNightTime(), "night" });
 
@@ -342,22 +342,22 @@ namespace RocketRace
 
 		switch (WindowsEngine::GetInstance().GetGameState())
 		{
-		case TITLESCREEN: //Affichage de l'écran titre
+		case GameState::TitleScreen: //Affichage de l'écran titre
 			ShowUIObject("titlescreen");
 			ShowUIObject("titlescreenButton");
 
-			AudioManager::GetInstance().SetIsGameScreen(false);
+			AudioManager::GetInstance().SetGameScreen(false);
 			countdown = std::chrono::duration<float>(3);
 			startTime = std::chrono::high_resolution_clock::time_point();
 			break;
-		case COUNTDOWN:
+		case GameState::Countdown:
 			if (startTime == std::chrono::high_resolution_clock::time_point()) {
 				startTime = std::chrono::high_resolution_clock::now();
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 			}
 			countdown = startTime - std::chrono::high_resolution_clock::now() + std::chrono::duration<float>(3.5);
 			if (countdown.count() >= 1.0) {
-				firstCallEndscreen = true;
+				isFirstEndScreenCall = true;
 
 				ShowUIObject("miniMap");
 				/*int n = SpaceManager::GetInstance().GetPercent();
@@ -382,15 +382,15 @@ namespace RocketRace
 				break;
 			}
 			else {
-				WindowsEngine::GetInstance().SetGameState(GAME);
+				WindowsEngine::GetInstance().SetGameState(GameState::Game);
 				Chronometer::GetInstance().Start();
 				AudioManager::GetInstance().OnPlay(false);
 				CameraManager::GetInstance().GetCurrentVehicleCamera()->SetCamSpeed(0.15f);
 			}
 			[[fallthrough]];	// Fin du compte à rebours : on affiche l'UI de jeu dès cette image
-		case GAME: //Affichage de l'UI en jeu
+		case GameState::Game: //Affichage de l'UI en jeu
 
-			firstCallEndscreen = true;
+			isFirstEndScreenCall = true;
 
 			ShowUIObject("miniMap");
 
@@ -409,12 +409,12 @@ namespace RocketRace
 
 			UpdateUIText("chrono",std::format(L"Elapsed Time : {:.3f} sec", Chronometer::GetInstance().Elapsed()));
 
-			AudioManager::GetInstance().SetIsGameScreen(true);
+			AudioManager::GetInstance().SetGameScreen(true);
 
 			break;
-		case PAUSE: //Affichage de l'UI de pause et de l'UI en jeu
+		case GameState::Pause: //Affichage de l'UI de pause et de l'UI en jeu
 
-			firstCallEndscreen = true;
+			isFirstEndScreenCall = true;
 
 			ShowUIObject("miniMap");
 
@@ -436,7 +436,7 @@ namespace RocketRace
 			ShowUIObject("quitButton");
 			ShowUIObject("backgroundPause");
 			ShowUIObject("fullscreenButton");
-			if (WindowsEngine::GetInstance().GetFullScreenState()) {
+			if (WindowsEngine::GetInstance().IsFullScreen()) {
 				UpdateUIText("fullscreenButton", std::wstring(L"Windowed mode"));
 			}
 			else {
@@ -453,10 +453,10 @@ namespace RocketRace
 			AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
 			AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
 			AudioManager::GetInstance().SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
-			AudioManager::GetInstance().SetIsGameScreen(false);
+			AudioManager::GetInstance().SetGameScreen(false);
 
 			break;
-		case ENDSCREEN: //Affichage de l'écran de fin
+		case GameState::EndScreen: //Affichage de l'écran de fin
 
 			ShowUIObject("victoryscreen");
 			ShowUIObject("victoryscreenText");
@@ -468,28 +468,28 @@ namespace RocketRace
 				ShowUIObject("victoryscreenBestScore");
 				UpdateUIText("victoryscreenBestScore", std::format(L"Personal Best : {:.3f} sec", WindowsEngine::GetInstance().GetBestScore()));
 
-				if (firstCallEndscreen) { 
+				if (isFirstEndScreenCall) { 
 					AudioManager::GetInstance().StopAllEvents();	
-					firstCallEndscreen = false; 
+					isFirstEndScreenCall = false; 
 
 					AudioManager::GetInstance().PlayLoadedEvent("event:/OST/Defeat");
-					AudioManager::GetInstance().SetVolumeEvent("event:/OST/Defeat", AudioManager::GetInstance().PercentagetodB(AudioManager::GetInstance().GetCurrentVolume()));
+					AudioManager::GetInstance().SetVolumeEvent("event:/OST/Defeat", AudioManager::GetInstance().PercentageToDb(AudioManager::GetInstance().GetCurrentVolume()));
 				}
 
 			}
 			else {
 				ShowUIObject("victoryscreenNewBestScore");
 
-				if (firstCallEndscreen) { 
+				if (isFirstEndScreenCall) { 
 					AudioManager::GetInstance().StopAllEvents(); 
-					firstCallEndscreen = false; 
+					isFirstEndScreenCall = false; 
 
 					AudioManager::GetInstance().PlayLoadedEvent("event:/OST/NewRecord");
-					AudioManager::GetInstance().SetVolumeEvent("event:/OST/NewRecord", AudioManager::GetInstance().PercentagetodB(AudioManager::GetInstance().GetCurrentVolume()));
+					AudioManager::GetInstance().SetVolumeEvent("event:/OST/NewRecord", AudioManager::GetInstance().PercentageToDb(AudioManager::GetInstance().GetCurrentVolume()));
 				}
 			}
 
-			AudioManager::GetInstance().SetIsGameScreen(false);
+			AudioManager::GetInstance().SetGameScreen(false);
 
 			break;
 		default:
@@ -501,7 +501,7 @@ namespace RocketRace
 	void UIManager::DetectClickOnButton(long x, long y) {
 		for (const auto& pair : uiObjects) {
 			if (pair.second->IsButton() && pair.second->IsPressed(static_cast<float>(x) / width, static_cast<float>(y) / height))
-				pair.second->f();
+				pair.second->onClick();
 		}
 	}
 	void UIManager::DetectHoverOnButton(long x, long y) {
@@ -542,7 +542,7 @@ namespace RocketRace
 
 	void UIManager::Render(){
 		if (!isDisplayed) return;
-		if (WindowsEngine::GetInstance().GetGameState() == PAUSE || WindowsEngine::GetInstance().GetGameState() == GAME)
+		if (WindowsEngine::GetInstance().GetGameState() == GameState::Pause || WindowsEngine::GetInstance().GetGameState() == GameState::Game)
 			bar->Draw();
 		mesh->Draw();
 

@@ -3,9 +3,9 @@
 namespace RocketRace
 {
 
-	enum DEVICEINFO_TYPE
+	enum class DeviceInfoType
 	{
-		CURRENT_ADAPTER
+		CurrentAdapter
 	};
 
 	class DeviceInfo
@@ -16,7 +16,7 @@ namespace RocketRace
 
 		DeviceInfo(DXGI_MODE_DESC modeDesc);
 
-		bool IsValid() const noexcept { return valid; }
+		bool IsValid() const noexcept { return isValid; }
 		int GetWidth() const noexcept { return width; }
 		int GetHeight() const noexcept { return height; }
 		int GetMemory() const noexcept { return memory; }
@@ -24,7 +24,7 @@ namespace RocketRace
 		void GetDesc(DXGI_MODE_DESC& modeDesc) noexcept { modeDesc = mode; }
 
 	private:
-		bool valid = false;
+		bool isValid = false;
 		int width = 0;
 		int height = 0;
 		int memory = 0;

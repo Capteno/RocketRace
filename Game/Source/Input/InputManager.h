@@ -20,12 +20,12 @@ namespace RocketRace
 		bool IsKeyReleased(UINT key) noexcept;
 		const DIMOUSESTATE& MouseState() noexcept { return mouseState; }
 		const DIMOUSESTATE& PreviousMouseState() noexcept { return previousMouseState; }
-		bool is_leftbutton_pressed() const noexcept { if (mouseState.rgbButtons[0]) return true;   return false; }
-		bool is_rightbutton_pressed() const noexcept { if (mouseState.rgbButtons[1]) return true;   return false; }
-		bool is_middlebutton_pressed() const noexcept { if (mouseState.rgbButtons[2]) return true;   return false; }
-		bool is_leftbutton_released() const noexcept { if (!mouseState.rgbButtons[0] && previousMouseState.rgbButtons[0]) return true;   return false; }
-		bool is_rightbutton_released() const noexcept { if (!mouseState.rgbButtons[1] && previousMouseState.rgbButtons[1]) return true;   return false; }
-		bool is_middlebutton_released() const noexcept { if (!mouseState.rgbButtons[2] && previousMouseState.rgbButtons[2]) return true;   return false; }
+		bool IsLeftButtonPressed() const noexcept { if (mouseState.rgbButtons[0]) return true;   return false; }
+		bool IsRightButtonPressed() const noexcept { if (mouseState.rgbButtons[1]) return true;   return false; }
+		bool IsMiddleButtonPressed() const noexcept { if (mouseState.rgbButtons[2]) return true;   return false; }
+		bool IsLeftButtonReleased() const noexcept { if (!mouseState.rgbButtons[0] && previousMouseState.rgbButtons[0]) return true;   return false; }
+		bool IsRightButtonReleased() const noexcept { if (!mouseState.rgbButtons[1] && previousMouseState.rgbButtons[1]) return true;   return false; }
+		bool IsMiddleButtonReleased() const noexcept { if (!mouseState.rgbButtons[2] && previousMouseState.rgbButtons[2]) return true;   return false; }
 		void Acquire() noexcept;
 
 	protected:
@@ -33,10 +33,10 @@ namespace RocketRace
 		DIMOUSESTATE previousMouseState;
 
 	private:
-		ComPtr<IDirectInput8> pDirectInput;
-		ComPtr<IDirectInputDevice8> pKeyboard;
-		ComPtr<IDirectInputDevice8> pMouse;
-		ComPtr<IDirectInputDevice8> pJoystick;
+		ComPtr<IDirectInput8> directInput;
+		ComPtr<IDirectInputDevice8> keyboard;
+		ComPtr<IDirectInputDevice8> mouse;
+		ComPtr<IDirectInputDevice8> joystick;
 		char keyboardBuffer[256] = "";
 		char previousKeyboardBuffer[256] = "";
 	};

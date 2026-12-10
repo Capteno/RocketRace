@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include "Light/LightId.h"
 #include "MeshObject/Object3D.h"
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 
 #include <string>
 #include <vector>

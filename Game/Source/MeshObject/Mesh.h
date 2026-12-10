@@ -1,5 +1,7 @@
 ﻿#pragma once
-#include "Resources/Loader.h"
+#include "MeshObject/BoundingBox.h"
+#include "MeshObject/Material.h"
+#include "Resources/ILoader.h"
 #include "MeshObject/Vertex.h"
 
 #include <wrl/client.h>
@@ -8,36 +10,6 @@ using Microsoft::WRL::ComPtr;
 
 namespace RocketRace
 {
-	struct BoundingBox {
-		float xMin, xMax, yMin, yMax, zMin, zMax;
-	};
-
-	BoundingBox TransformBox(const BoundingBox& local, DirectX::FXMMATRIX world) noexcept;
-
-	class Material
-	{
-	public:
-		std::string TextureFileName;
-		std::string MaterialName;
-
-		ID3D11ShaderResourceView* pTextureD3D;
-
-		DirectX::XMFLOAT4 Ambient;
-		DirectX::XMFLOAT4 Diffuse;
-		DirectX::XMFLOAT4 Specular;
-		float Power;
-		bool transparent;
-		Material() noexcept
-		{
-			Ambient = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
-			Diffuse = DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f);
-			Specular = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f);
-			transparent = false;
-			Power = 4;
-			pTextureD3D = NULL;
-		}
-	};
-
 	struct Submesh
 	{
 		UINT startIndex;     // premier indice dans l'index buffer
@@ -56,13 +28,13 @@ namespace RocketRace
 		Mesh( Mesh&&)					= default;
 		Mesh& operator=(Mesh&&)			= default;
 
-		BoundingBox AABB = BoundingBox();
+		BoundingBox aabb = BoundingBox();
 
 		std::vector<Submesh> submeshes; // Vecteur des submeshes
 		std::vector<Material> materials; // Vecteur des matériaux
 
-		ComPtr<ID3D11Buffer> pVertexBuffer;
-		ComPtr<ID3D11Buffer> pIndexBuffer;
+		ComPtr<ID3D11Buffer> vertexBuffer;
+		ComPtr<ID3D11Buffer> indexBuffer;
 
 		DXGI_FORMAT format = DXGI_FORMAT_R32_UINT;
 

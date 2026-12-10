@@ -12,16 +12,16 @@ namespace RocketRace
 	{
 	private:
 
-		std::vector<ParticleType> m_particleList;
-		std::string m_Texture;
-		float m_particleDeviationX = 0.0f, m_particleDeviationY = 0.0f, m_particleDeviationZ = 0.0f;
-		DirectX::XMFLOAT3 m_particleDeviation0{}, m_particleDeviation1{};
-		float m_particleVelocity = 0.0f, m_particleVelocityVariation = 0.0f;
-		float m_particleSize = 0.0f, m_particlesPerSecond = 0.0f;
-		int m_currentParticleCount = 0;
-		float m_accumulatedTime = 0.0f;
-		int m_particlesPerFrame = 0;
-		DirectX::XMFLOAT3 m_posSpawn{};
+		std::vector<ParticleType> particleList;
+		std::string texture;
+		float particleDeviationX = 0.0f, particleDeviationY = 0.0f, particleDeviationZ = 0.0f;
+		DirectX::XMFLOAT3 particleDeviation0{}, particleDeviation1{};
+		float particleVelocity = 0.0f, particleVelocityVariation = 0.0f;
+		float particleSize = 0.0f, particlesPerSecond = 0.0f;
+		int currentParticleCount = 0;
+		float accumulatedTime = 0.0f;
+		int particlesPerFrame = 0;
+		DirectX::XMFLOAT3 posSpawn{};
 
 		std::unique_ptr<ParticleRenderer> mesh;
 

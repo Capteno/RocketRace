@@ -18,47 +18,47 @@ namespace RocketRace
 
 	UINT Vertex::numElements = ARRAYSIZE(Vertex::layout);
 
-	Vertex::Vertex(const XMFLOAT3& _position, const XMFLOAT3& _normal, const XMFLOAT2& texCoord /*= XMFLOAT2(0.0f, 0.0f)*/) noexcept :
-		m_Position{_position},
-		m_Normal{_normal},
-		m_TexCoord{texCoord} 
+	Vertex::Vertex(const XMFLOAT3& newPosition, const XMFLOAT3& newNormal, const XMFLOAT2& newTexCoord /*= XMFLOAT2(0.0f, 0.0f)*/) noexcept :
+		position{newPosition},
+		normal{newNormal},
+		texCoord{newTexCoord} 
 	{
 	}
 
-	void Vertex::Set(const DirectX::XMFLOAT3& position, const DirectX::XMFLOAT3& normal, const DirectX::XMFLOAT2& texCoord) noexcept
+	void Vertex::Set(const DirectX::XMFLOAT3& newPosition, const DirectX::XMFLOAT3& newNormal, const DirectX::XMFLOAT2& newTexCoord) noexcept
 	{
-		m_Position = position;
-		m_Normal = normal;
-		m_TexCoord = texCoord;
+		position = newPosition;
+		normal = newNormal;
+		texCoord = newTexCoord;
 	}
 
-	void Vertex::SetPosition(const XMFLOAT3& position) noexcept
+	void Vertex::SetPosition(const XMFLOAT3& newPosition) noexcept
 	{
-		m_Position = position;
+		position = newPosition;
 	}
 
-	void Vertex::SetNormal(const XMFLOAT3& normal) noexcept
+	void Vertex::SetNormal(const XMFLOAT3& newNormal) noexcept
 	{
-		m_Normal = normal;
+		normal = newNormal;
 	}
 
-	void Vertex::SetTexCoord(const XMFLOAT2& texCoord) noexcept
+	void Vertex::SetTexCoord(const XMFLOAT2& newTexCoord) noexcept
 	{
-		m_TexCoord = texCoord;
+		texCoord = newTexCoord;
 	}
 
-	void Vertex::SetPositionFromBin(const XMFLOAT3& position) noexcept
+	void Vertex::SetPositionFromBin(const XMFLOAT3& newPosition) noexcept
 	{
-		m_Position = XMFLOAT3(position.x, position.z, position.y);
+		position = XMFLOAT3(newPosition.x, newPosition.z, newPosition.y);
 	}
 
-	void Vertex::SetNormalFromBin(const XMFLOAT3& normal) noexcept
+	void Vertex::SetNormalFromBin(const XMFLOAT3& newNormal) noexcept
 	{
-		m_Normal = XMFLOAT3(normal.x, normal.z, normal.y);
+		normal = XMFLOAT3(newNormal.x, newNormal.z, newNormal.y);
 	}
 
-	void Vertex::SetTexCoordFromBin(const XMFLOAT2& texCoord) noexcept
+	void Vertex::SetTexCoordFromBin(const XMFLOAT2& newTexCoord) noexcept
 	{
-		m_TexCoord = texCoord;
+		texCoord = newTexCoord;
 	}
 }

@@ -16,15 +16,6 @@
 using namespace DirectX;
 namespace RocketRace
 {
-	// Definir l’organisation de notre sommet
-	D3D11_INPUT_ELEMENT_DESC SpriteVertex::layout[] =
-	{
-	{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,
-	D3D11_INPUT_PER_VERTEX_DATA, 0},
-	{ "TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0, 12,
-	D3D11_INPUT_PER_VERTEX_DATA, 0}
-	};
-	UINT SpriteVertex::numElements = ARRAYSIZE(layout);
 	SpriteVertex SpriteRenderer::verts[6] = {
 		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
 		SpriteVertex(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
@@ -36,61 +27,61 @@ namespace RocketRace
 
 	SpriteRenderer::SpriteRenderer(std::string s)
 	{
-		pDevice = WindowsEngine::GetInstance().GetDevice();
+		device = WindowsEngine::GetInstance().GetDevice();
 
 		shaderName = s;
 		// Création du vertex buffer et copie des sommets
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
+		ID3D11Device* d3dDevice = device->GetD3DDevice();
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
 		bd.ByteWidth = sizeof(verts);
 		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bd.CPUAccessFlags = 0;
-		D3D11_SUBRESOURCE_DATA InitData;
-		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = verts;
-		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+		D3D11_SUBRESOURCE_DATA initData;
+		ZeroMemory(&initData, sizeof(initData));
+		initData.pSysMem = verts;
+		vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
 		// Initialisation de l’effet
 		InitEffect();
 	}
 	void SpriteRenderer::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
+		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice());
 
 		// Pour l’effet
-		pEffect = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetEffect();
-		pVertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetInputLayout();
-		pTechnique = pEffect->GetTechniqueByIndex(0);
-		pPass = pTechnique->GetPassByIndex(0);
+		effect = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetEffect();
+		vertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetInputLayout();
+		technique = effect->GetTechniqueByIndex(0);
+		pass = technique->GetPassByIndex(0);
 	}
 
 	void SpriteRenderer::Draw()
 	{
 		// Obtenir le contexte
-		ID3D11DeviceContext* pImmediateContext =
-			pDevice->GetImmediateContext();
+		ID3D11DeviceContext* immediateContext =
+			device->GetImmediateContext();
 		// Choisir la topologie des primitives
-		pImmediateContext->IASetPrimitiveTopology(
+		immediateContext->IASetPrimitiveTopology(
 			D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		// Source des sommets
 		UINT stride = sizeof(SpriteVertex);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride,
+		immediateContext->IASetVertexBuffers(0, 1, vertexBuffer.GetAddressOf(), &stride,
 			&offset);
 		// input layout des sommets
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		immediateContext->IASetInputLayout(vertexLayout);
 		// Le sampler state
 		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pDevice->GetSamplerState());
-		ID3DX11EffectConstantBuffer* pCB =
-			pEffect->GetConstantBufferByName("param");
+		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
+		variableSampler->SetSampler(0, device->GetSamplerState());
+		ID3DX11EffectConstantBuffer* cb =
+			effect->GetConstantBufferByName("param");
 		ID3DX11EffectShaderResourceVariable* variableTexture;
 		variableTexture =
-			pEffect->GetVariableByName("textureEntree")->AsShaderResource();
-		pDevice->EnableAlphaBlend();
-		pDevice->DisableDepthBuffer();
+			effect->GetVariableByName("textureEntree")->AsShaderResource();
+		device->EnableAlphaBlend();
+		device->DisableDepthBuffer();
 		// Faire le rendu de tous nos sprites
 		for (int i = 0; i < tabSprites.size(); ++i)
 		{
@@ -100,125 +91,125 @@ namespace RocketRace
 				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matScaling * tabSprites[i].first->matRotation *
 					tabSprites[i].first->matTranslation);
 				sp.percentage = tabSprites[i].first->val;
-				if (tabSprites[i].first->bPanel) {
+				if (tabSprites[i].first->isPanel) {
 					const XMMATRIX& viewProj =
 						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 					sp.matWVP *= viewProj;
 				}
-				pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr,
+				immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr,
 					&sp, 0, 0);
-				pCB->SetConstantBuffer(pConstantBuffer.Get());
+				cb->SetConstantBuffer(constantBuffer.Get());
 				// Activation de la texture
-				variableTexture->SetResource(tabSprites[i].first->pTextureD3D);
-				pPass->Apply(0, pImmediateContext);
+				variableTexture->SetResource(tabSprites[i].first->textureD3D);
+				pass->Apply(0, immediateContext);
 				// **** Rendu de l’objet
-				pImmediateContext->Draw(6, 0);
+				immediateContext->Draw(6, 0);
 			}
 		}
-		pDevice->DisableAlphaBlend();
-		pDevice->EnableDepthBuffer();
+		device->DisableAlphaBlend();
+		device->EnableDepthBuffer();
 	}
 
-	size_t SpriteRenderer::AddSprite(std::string TextureName,
-		int _x, int _y,
-		int _dx, int _dy)
+	size_t SpriteRenderer::AddSprite(std::string textureName,
+		int requestedX, int requestedY,
+		int requestedDx, int requestedDy)
 	{
 		float x, y, dx, dy;
 		float factorX, factorY;
 		
-		std::wstring ws(TextureName.begin(), TextureName.end());
-		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();
-		pSprite->pTextureD3D =
+		std::wstring ws(textureName.begin(), textureName.end());
+		std::unique_ptr<Sprite> sprite = std::make_unique<Sprite>();
+		sprite->textureD3D =
 			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
-		// Obtenir les dimensions de la texture si _dx et _dy sont à 0;
-		if (_dx == 0 && _dy == 0)
+		// Obtenir les dimensions de la texture si requestedDx et requestedDy sont à 0;
+		if (requestedDx == 0 && requestedDy == 0)
 		{
 			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(pSprite->pTextureD3D, 0)->GetDesc(&desc);
+			DXCreate::TextureFromView(sprite->textureD3D, 0)->GetDesc(&desc);
 			dx = static_cast<float>(desc.Width);
 			dy = static_cast<float>(desc.Height);
 		}
 		else
 		{
-			dx = static_cast<float>(_dx);
-			dy = static_cast<float>(_dy);
+			dx = static_cast<float>(requestedDx);
+			dy = static_cast<float>(requestedDy);
 		}
 		// Dimension en facteur
-		factorX = dx * 2.0f / pDevice->GetWidth();
-		factorY = dy * 2.0f / pDevice->GetHeight();
+		factorX = dx * 2.0f / device->GetWidth();
+		factorY = dy * 2.0f / device->GetHeight();
 		// Position en coordonnées logiques
 		// 0,0 pixel = -1,1
-		x = static_cast<float>(_x);
-		y = static_cast<float>(_y);
-		float posX = x * 2.0f / pDevice->GetWidth() - 1.0f;
-		float posY = 1.0f - y * 2.0f / pDevice->GetHeight();
-		pSprite->matScaling = XMMatrixScaling(factorX, factorY, 1.0f);
-		pSprite->matRotation = XMMatrixIdentity();
-		pSprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
+		x = static_cast<float>(requestedX);
+		y = static_cast<float>(requestedY);
+		float posX = x * 2.0f / device->GetWidth() - 1.0f;
+		float posY = 1.0f - y * 2.0f / device->GetHeight();
+		sprite->matScaling = XMMatrixScaling(factorX, factorY, 1.0f);
+		sprite->matRotation = XMMatrixIdentity();
+		sprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
 		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(pSprite), true });
+		tabSprites.push_back(std::pair{ std::move(sprite), true });
 		return n;
 	}
-	size_t SpriteRenderer::AddPanel(const std::string& TextureName,
-		const XMFLOAT3& _position,
-		float _dx, float _dy)
+	size_t SpriteRenderer::AddPanel(const std::string& textureName,
+		const XMFLOAT3& position,
+		float requestedDx, float requestedDy)
 	{
 		// Initialisation de la texture
-		std::wstring ws(TextureName.begin(), TextureName.end());
-		std::unique_ptr<CPanel> pPanel = std::make_unique<CPanel>();
-		pPanel->pTextureD3D =
+		std::wstring ws(textureName.begin(), textureName.end());
+		std::unique_ptr<Panel> panel = std::make_unique<Panel>();
+		panel->textureD3D =
 			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
-		// Obtenir la dimension de la texture si _dx et _dy sont à 0;
-		if (_dx == 0.0f && _dy == 0.0f)
+		// Obtenir la dimension de la texture si requestedDx et requestedDy sont à 0;
+		if (requestedDx == 0.0f && requestedDy == 0.0f)
 		{
 			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(pPanel->pTextureD3D, 0)->GetDesc(&desc);
-			pPanel->dimension.x = static_cast<float>(desc.Width);
-			pPanel->dimension.y = static_cast<float>(desc.Height);
+			DXCreate::TextureFromView(panel->textureD3D, 0)->GetDesc(&desc);
+			panel->dimension.x = static_cast<float>(desc.Width);
+			panel->dimension.y = static_cast<float>(desc.Height);
 			// Dimension en facteur
-			pPanel->dimension.x = pPanel->dimension.x * 2.0f / pDevice->GetWidth();
-			pPanel->dimension.y = pPanel->dimension.y * 2.0f / pDevice->GetHeight();
+			panel->dimension.x = panel->dimension.x * 2.0f / device->GetWidth();
+			panel->dimension.y = panel->dimension.y * 2.0f / device->GetHeight();
 		}
 		else
 		{
-			pPanel->dimension.x = static_cast<float>(_dx);
-			pPanel->dimension.y = static_cast<float>(_dy);
+			panel->dimension.x = static_cast<float>(requestedDx);
+			panel->dimension.y = static_cast<float>(requestedDy);
 		}
 		// Position en coordonnées du monde
-		pPanel->position = _position;
-		pPanel->matScaling = XMMatrixScaling(pPanel->dimension.x, pPanel->dimension.y, 1.0f);
-		pPanel->matRotation = XMMatrixIdentity();
-		pPanel->matTranslation = XMMatrixTranslation(pPanel->position.x, pPanel->position.y, pPanel->position.z);
+		panel->position = position;
+		panel->matScaling = XMMatrixScaling(panel->dimension.x, panel->dimension.y, 1.0f);
+		panel->matRotation = XMMatrixIdentity();
+		panel->matTranslation = XMMatrixTranslation(panel->position.x, panel->position.y, panel->position.z);
 		// On l’ajoute à notre vecteur
 		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(pPanel), true });
+		tabSprites.push_back(std::pair{ std::move(panel), true });
 		return n;
 	}
 	size_t SpriteRenderer::AddSpriteText(
-		ID3D11ShaderResourceView* pTexture, int _x, int _y)
+		ID3D11ShaderResourceView* texture, int requestedX, int requestedY)
 	{
-		std::unique_ptr<CSprite> pSprite = std::make_unique<CSprite>();
-		pSprite->pTextureD3D = pTexture;
+		std::unique_ptr<Sprite> sprite = std::make_unique<Sprite>();
+		sprite->textureD3D = texture;
 		// Obtenir la dimension de la texture;
 		D3D11_TEXTURE2D_DESC desc;
-		DXCreate::TextureFromView(pSprite->pTextureD3D, 0)->GetDesc(&desc);
+		DXCreate::TextureFromView(sprite->textureD3D, 0)->GetDesc(&desc);
 		const float dx = static_cast<float>(desc.Width);
 		const float dy = static_cast<float>(desc.Height);
 		// Dimension en facteur
-		const float factorX = dx * 2.0f / pDevice->GetWidth();
-		const float factorY = dy * 2.0f / pDevice->GetHeight();
+		const float factorX = dx * 2.0f / device->GetWidth();
+		const float factorY = dy * 2.0f / device->GetHeight();
 		// Position en coordonnées logiques, 0,0 pixel = -1,1
-		const float x = static_cast<float>(_x);
-		const float y = static_cast<float>(_y);
-		const float posX = x * 2.0f / pDevice->GetWidth() - 1.0f;
-		const float posY = 1.0f - y * 2.0f / pDevice->GetHeight();
-		pSprite->matScaling = XMMatrixScaling(factorX, factorY, 1.0f);
-		pSprite->matRotation = XMMatrixIdentity();
-		pSprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
+		const float x = static_cast<float>(requestedX);
+		const float y = static_cast<float>(requestedY);
+		const float posX = x * 2.0f / device->GetWidth() - 1.0f;
+		const float posY = 1.0f - y * 2.0f / device->GetHeight();
+		sprite->matScaling = XMMatrixScaling(factorX, factorY, 1.0f);
+		sprite->matRotation = XMMatrixIdentity();
+		sprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
 		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(pSprite), true });
+		tabSprites.push_back(std::pair{ std::move(sprite), true });
 		return n;
 	}
 

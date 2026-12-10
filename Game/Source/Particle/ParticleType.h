@@ -7,7 +7,7 @@ namespace RocketRace
 		float positionX, positionY, positionZ;
 		float red, green, blue;
 		float velocity;
-		bool active;
+		bool isActive;
 		int frameCount;
 	};
 } // namespace RocketRace

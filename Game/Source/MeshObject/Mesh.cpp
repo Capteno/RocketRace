@@ -12,7 +12,7 @@ namespace RocketRace
 {
 	Mesh::Mesh(const ILoader& loader)
 	{
-		ID3D11Device* pD3DDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
+		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
 
 		// SOMMETS
 		const size_t vertexCount = loader.GetVertexCount();
@@ -32,11 +32,11 @@ namespace RocketRace
 				.CPUAccessFlags = 0,
 			};
 
-			D3D11_SUBRESOURCE_DATA InitData{
+			D3D11_SUBRESOURCE_DATA initData{
 				.pSysMem = vertices.data(),
 			};
 
-			pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+			vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
 		}
 
 		// INDEX
@@ -48,23 +48,23 @@ namespace RocketRace
 				.CPUAccessFlags = 0,
 			};
 				
-			D3D11_SUBRESOURCE_DATA InitData{
+			D3D11_SUBRESOURCE_DATA initData{
 				.pSysMem = loader.GetIndexData(),
 			};
 				
-			pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
+			indexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONINDEXBUFFER);
 		}
 			
 		// SUBMESHES
-		const int SubmeshCount = loader.GetSubsetCount();
+		const int submeshCount = loader.GetSubsetCount();
 		submeshes.resize(loader.GetSubsetCount());
-		std::vector<int> SubsetIndex;
-		loader.CopySubsetIndex(SubsetIndex);
+		std::vector<int> subsetIndex;
+		loader.CopySubsetIndex(subsetIndex);
 
-		for (int i = 0; i < SubmeshCount; ++i)
+		for (int i = 0; i < submeshCount; ++i)
 		{
-			submeshes[i].startIndex = SubsetIndex[i];
-			submeshes[i].indexCount = SubsetIndex[i + 1] - SubsetIndex[i];
+			submeshes[i].startIndex = subsetIndex[i];
+			submeshes[i].indexCount = subsetIndex[i + 1] - subsetIndex[i];
 		}
 
 		// MATERIAUX
@@ -73,12 +73,12 @@ namespace RocketRace
 		for (int32_t i = 0; i < loader.GetMaterialCount(); ++i)
 		{
 			Material mat;
-			loader.GetMaterial(i, mat.TextureFileName,
-				mat.MaterialName,
-				mat.Ambient,
-				mat.Diffuse,
-				mat.Specular,
-				mat.Power);
+			loader.GetMaterial(i, mat.textureFileName,
+				mat.materialName,
+				mat.ambient,
+				mat.diffuse,
+				mat.specular,
+				mat.power);
 			materials.push_back(mat);
 		}
 
@@ -88,7 +88,7 @@ namespace RocketRace
 			int32_t index;
 			for (index = 0; index < materials.size(); ++index)
 			{
-				if (materials[index].MaterialName == loader.GetMaterialName(i))
+				if (materials[index].materialName == loader.GetMaterialName(i))
 					break;
 			}
 			if (index >= materials.size()) index = 0; // valeur de défaut
@@ -98,11 +98,11 @@ namespace RocketRace
 		// material texture
 		for (uint32_t i = 0; i < materials.size(); ++i)
 		{
-			if (materials[i].TextureFileName.length() > 0)
+			if (materials[i].textureFileName.length() > 0)
 			{
-				const std::wstring ws(materials[i].TextureFileName.begin(),
-					materials[i].TextureFileName.end());
-				materials[i].pTextureD3D = TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
+				const std::wstring ws(materials[i].textureFileName.begin(),
+					materials[i].textureFileName.end());
+				materials[i].textureD3D = TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
 			}
 		}
 
@@ -149,7 +149,7 @@ namespace RocketRace
 
 		mesh.InitBoundingBox(verts);
 
-		uint16_t index_block[12] =
+		uint16_t indexBlock[12] =
 		{
 			0,1,2, // dessous 
 			0,2,3, // dessous 
@@ -158,7 +158,7 @@ namespace RocketRace
 		};
 
 		// Création du vertex buffer et copie des sommets 
-		ID3D11Device* pD3DDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
+		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
 
 		{
 			D3D11_BUFFER_DESC bd{
@@ -168,26 +168,26 @@ namespace RocketRace
 				.CPUAccessFlags = 0,
 			};
 
-			D3D11_SUBRESOURCE_DATA InitData{
+			D3D11_SUBRESOURCE_DATA initData{
 				.pSysMem = verts.data(),
 			};
 
-			mesh.pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+			mesh.vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
 		}
 
 		{
 			D3D11_BUFFER_DESC bd{
-				.ByteWidth = sizeof(index_block),
+				.ByteWidth = sizeof(indexBlock),
 				.Usage = D3D11_USAGE_IMMUTABLE,
 				.BindFlags = D3D11_BIND_INDEX_BUFFER,
 				.CPUAccessFlags = 0,
 			};
 
-			D3D11_SUBRESOURCE_DATA InitData{
-				.pSysMem = index_block,
+			D3D11_SUBRESOURCE_DATA initData{
+				.pSysMem = indexBlock,
 			};
 
-			mesh.pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
+			mesh.indexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONINDEXBUFFER);
 
 			mesh.format = DXGI_FORMAT_R16_UINT;
 		}
@@ -255,7 +255,7 @@ namespace RocketRace
 			Vertex(point[2], n5, XMFLOAT2(0.0f, 1.0f))
 		};
 
-		uint16_t index_block[36] =
+		uint16_t indexBlock[36] =
 		{
 			2,1,0, // devant 
 			3,2,0, // devant 
@@ -272,7 +272,7 @@ namespace RocketRace
 		};
 
 		// Création du vertex buffer et copie des sommets 
-		ID3D11Device* pD3DDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
+		ID3D11Device* d3dDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
 
 		{
 			D3D11_BUFFER_DESC bd{
@@ -282,26 +282,26 @@ namespace RocketRace
 				.CPUAccessFlags = 0,
 			};
 
-			D3D11_SUBRESOURCE_DATA InitData{
+			D3D11_SUBRESOURCE_DATA initData{
 				.pSysMem = verts,
 			};
 
-			mesh.pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+			mesh.vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
 		}
 
 		{
 			D3D11_BUFFER_DESC bd{
-				.ByteWidth = sizeof(index_block),
+				.ByteWidth = sizeof(indexBlock),
 				.Usage = D3D11_USAGE_IMMUTABLE,
 				.BindFlags = D3D11_BIND_INDEX_BUFFER,
 				.CPUAccessFlags = 0,
 			};
 
-			D3D11_SUBRESOURCE_DATA InitData{
-				.pSysMem = index_block,
+			D3D11_SUBRESOURCE_DATA initData{
+				.pSysMem = indexBlock,
 			};
 
-			mesh.pIndexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONINDEXBUFFER);
+			mesh.indexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONINDEXBUFFER);
 
 			mesh.format = DXGI_FORMAT_R16_UINT;
 		}
@@ -316,48 +316,19 @@ namespace RocketRace
 		constexpr float big = std::numeric_limits<float>::max();
 		constexpr float low = std::numeric_limits<float>::lowest();
 
-		AABB = {big, low, big, low, big, low};
+		aabb = {big, low, big, low, big, low};
 
 		for (const auto& vertex : vertices) {	// creer AABB de l'objet avec les coordonnées maximales et minimales de ses sommets
 			const DirectX::XMFLOAT3& pos = vertex.GetPosition();
 
-			AABB.xMin = std::min(pos.x, AABB.xMin);
-			AABB.xMax = std::max(pos.x, AABB.xMax);
+			aabb.xMin = std::min(pos.x, aabb.xMin);
+			aabb.xMax = std::max(pos.x, aabb.xMax);
 			
-			AABB.yMin = std::min(pos.y, AABB.yMin);
-			AABB.yMax = std::max(pos.y, AABB.yMax);
+			aabb.yMin = std::min(pos.y, aabb.yMin);
+			aabb.yMax = std::max(pos.y, aabb.yMax);
 			
-			AABB.zMin = std::min(pos.z, AABB.zMin);
-			AABB.zMax = std::max(pos.z, AABB.zMax);
+			aabb.zMin = std::min(pos.z, aabb.zMin);
+			aabb.zMax = std::max(pos.z, aabb.zMax);
 		}
-	}
-	BoundingBox TransformBox(const BoundingBox& local, DirectX::FXMMATRIX world) noexcept
-	{
-		constexpr float big = std::numeric_limits<float>::max();
-		constexpr float low = std::numeric_limits<float>::lowest();
-
-		BoundingBox AABBWorld = {big, low, big, low, big, low};
-
-		float x[2] = {local.xMin, local.xMax};
-		float y[2] = {local.yMin, local.yMax};
-		float z[2] = {local.zMin, local.zMax};
-
-		for (auto xx : x) {
-			for (auto yy : y) {
-				for (auto zz : z) {
-					XMFLOAT3 p;
-					XMStoreFloat3(&p, XMVector3Transform(XMVectorSet(xx, yy, zz, 1.f), world));
-
-					AABBWorld.xMin = std::min(AABBWorld.xMin, p.x);
-					AABBWorld.yMin = std::min(AABBWorld.yMin, p.y);
-					AABBWorld.zMin = std::min(AABBWorld.zMin, p.z);
-
-					AABBWorld.xMax = std::max(AABBWorld.xMax, p.x);
-					AABBWorld.yMax = std::max(AABBWorld.yMax, p.y);
-					AABBWorld.zMax = std::max(AABBWorld.zMax, p.z);
-				}
-			}
-		}
-		return AABBWorld;
 	}
 }

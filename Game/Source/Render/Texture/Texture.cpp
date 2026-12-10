@@ -16,19 +16,19 @@ namespace RocketRace
 	{
 	}
 
-	Texture::Texture(const std::wstring& filename)
-		: m_Filename(filename)
+	Texture::Texture(const std::wstring& file)
+		: filename(file)
 	{
-		ID3D11Device* pDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
+		ID3D11Device* device = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
 		// Charger la texture en ressource
-		m_Texture = DXCreate::DDSTexture(pDevice, m_Filename, DXE_TEXTUREFILENOTFOUND);
+		texture = DXCreate::DDSTexture(device, filename, DXE_TEXTUREFILENOTFOUND);
 	}
 
-	Texture::Texture(const std::wstring& filename, bool /*autre*/)
-		: m_Filename(filename)
+	Texture::Texture(const std::wstring& file, bool /*autre*/)
+		: filename(file)
 	{
-		ID3D11Device* pDevice = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
+		ID3D11Device* device = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
 		// Charger la texture cube en ressource
-		m_Texture = DXCreate::DDSTextureCube(pDevice, m_Filename, DXE_TEXTUREFILENOTFOUND);
+		texture = DXCreate::DDSTextureCube(device, filename, DXE_TEXTUREFILENOTFOUND);
 	}
 }

@@ -8,8 +8,8 @@ namespace RocketRace
 	private:
 		void InitEffect();
 
-		ID3D11ShaderResourceView* pTextureD3DSun = nullptr;
-		ID3D11ShaderResourceView* pTextureD3DMoon = nullptr;
+		ID3D11ShaderResourceView* textureD3DSun = nullptr;
+		ID3D11ShaderResourceView* textureD3DMoon = nullptr;
 
 		struct ShadersParams
 		{
@@ -22,6 +22,6 @@ namespace RocketRace
 
 		void Draw() override;
 
-		void SetTexture(Texture* pTexture, Texture* pTexture2) noexcept;
+		void SetTexture(Texture* texture, Texture* texture2) noexcept;
 	};
 }

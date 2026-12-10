@@ -34,7 +34,7 @@ namespace RocketRace
 {
 	#define MAX_LOADSTRING 100
 
-	enum GameState { TITLESCREEN, COUNTDOWN, GAME, PAUSE, ENDSCREEN, LOADING };
+	enum class GameState { TitleScreen, Countdown, Game, Pause, EndScreen, Loading };
 
 	// Le moteur : fenêtre Windows, boucle de jeu, et propriétaire de tous les managers.
 	// Variable locale de WinMain : les managers sont construits dans l'ordre de leur déclaration
@@ -47,33 +47,33 @@ namespace RocketRace
 		void Run();
 		~WindowsEngine();
 
-		DeviceD3D11* GetDevice() const noexcept { return pDevice.get(); }
+		DeviceD3D11* GetDevice() const noexcept { return device.get(); }
 		HWND GetHWND() const noexcept { return hMainWnd; }
 
 		GameState GetGameState() const noexcept { return gameState; }
-		void SetGameState(GameState _gameState) noexcept { gameState = _gameState; }
+		void SetGameState(GameState value) noexcept { gameState = value; }
 
-		void SetIsNight(bool _isNight) noexcept { isNight = _isNight; }
-		bool GetIsNight() noexcept { return isNight; }
+		void SetNight(bool value) noexcept { isNight = value; }
+		bool IsNight() noexcept { return isNight; }
 
 		void SaveScore(float score);
 		float GetBestScore() noexcept { return bestScore; }
 
-		void Quit() noexcept { bLoop = false; }
+		void Quit() noexcept { isRunning = false; }
 
-		bool GetFullScreenState() {
+		bool IsFullScreen() {
 			BOOL b;
-			pDevice->GetSwapChain()->GetFullscreenState(&b, nullptr);
+			device->GetSwapChain()->GetFullscreenState(&b, nullptr);
 			return b;
 		}
 		void ChangeFullScreen() {
 			BOOL b;
-			pDevice->GetSwapChain()->GetFullscreenState(&b, nullptr);
-			pDevice->GetSwapChain()->SetFullscreenState(!b, nullptr);
+			device->GetSwapChain()->GetFullscreenState(&b, nullptr);
+			device->GetSwapChain()->SetFullscreenState(!b, nullptr);
 		}
 
-		bool HasFocus() const noexcept { return windowHasFocus; }
-		void SetFocus(bool focus) noexcept { windowHasFocus = focus; }
+		bool HasFocus() const noexcept { return hasWindowFocus; }
+		void SetFocus(bool value) noexcept { hasWindowFocus = value; }
 
 		void RandomResize();
 		void SetResize(int posX, int posY, int width, int height) noexcept;
@@ -93,9 +93,9 @@ namespace RocketRace
 		static LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);	// Callback : doit être statique
 
 		// Boucle de jeu
-		void UpdateFrame(bool earlyPresent = true);
-		void Animation(bool earlyPresent = true);
-		void UpdateScene(float ElapsedTime);
+		void UpdateFrame(bool isEarlyPresent = true);
+		void Animation(bool isEarlyPresent = true);
+		void UpdateScene(float elapsedTime);
 		void RenderScene();
 		bool UpdateInputs();
 
@@ -115,15 +115,15 @@ namespace RocketRace
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
 		HACCEL hAccelTable = nullptr;			// handle Windows de la table des accélérateurs
 		HWND hMainWnd = nullptr;				// handle Windows de la fenêtre principale
-		TCHAR szWindowClass[MAX_LOADSTRING]{};	// le nom de la classe de fenêtre principale
-		bool windowHasFocus = true;
+		TCHAR windowClass[MAX_LOADSTRING]{};	// le nom de la classe de fenêtre principale
+		bool hasWindowFocus = true;
 
-		Clock m_Clock;
-		int64_t NextTime = 0;					//
-		int64_t PreviousCounterTime = 0;		//	Variables pour le temps de l’animation
+		Clock clock;
+		int64_t nextTime = 0;					//
+		int64_t previousCounterTime = 0;		//	Variables pour le temps de l’animation
 
-		GameState gameState = TITLESCREEN;
-		bool bLoop = true;
+		GameState gameState = GameState::TitleScreen;
+		bool isRunning = true;
 		float bestScore = 0;
 		bool isNight = false;
 
@@ -134,7 +134,7 @@ namespace RocketRace
 		std::uniform_int_distribution<> disWidth;
 		std::uniform_int_distribution<> disHeight;
 
-		std::unique_ptr<DeviceD3D11> pDevice;	// Le dispositif de rendu : déclaré avant les managers, détruit après eux
+		std::unique_ptr<DeviceD3D11> device;	// Le dispositif de rendu : déclaré avant les managers, détruit après eux
 
 		// Les managers, accessibles partout via X::GetInstance().
 		// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.

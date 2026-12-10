@@ -13,7 +13,7 @@ namespace RocketRace
 	private:
 		physx::PxRigidBody* vehicle = nullptr;
 
-		enum ReferenceFrame {
+		enum class ReferenceFrame {
 			VehicleFrame,
 			VelocityFrame,
 		};
@@ -23,7 +23,7 @@ namespace RocketRace
 
 		bool isAbrupt = false;
 
-		ReferenceFrame referenceFrame = VehicleFrame;
+		ReferenceFrame referenceFrame = ReferenceFrame::VehicleFrame;
 
 		float camSpeed = 0.15f;
 
@@ -32,16 +32,16 @@ namespace RocketRace
 
 		~VehicleCamera() { vehicle = nullptr; }
 
-		void Init(float width, float height, CameraType camType, physx::PxRigidBody* _vehicle);
+		void Init(float width, float height, CameraType camType, physx::PxRigidBody* vehicleBody);
 
-		void Update(bool instant = false);
+		void Update(bool isInstant = false);
 
 		physx::PxTransform GetTransformCamera();
 
 		physx::PxTransform GetTransformCameraAbrupt();
 		physx::PxTransform GetTransformCameraSmooth(physx::PxTransform transformCamera);
 
-		void SetIsContact(bool value) noexcept { isContact = value; }
+		void SetContact(bool value) noexcept { isContact = value; }
 		void SetUpdatedPosition(physx::PxVec3 value) { updatedPosition = value; }
 		void SetStart();
 

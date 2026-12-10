@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Resources/OBJLoader.h"
 
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 #include "Utils/util.h"
 
 #include <cerrno>
@@ -21,7 +21,7 @@ namespace
 {
 	// fonctions de conversion  ref:CodeGURU
 	template <class T>
-	bool from_string(T& t,
+	bool FromString(T& t,
 		const std::string& s,
 		std::ios_base& (*f)(std::ios_base&))
 	{
@@ -48,15 +48,15 @@ namespace
 	}
 
 	template <class T>
-	void ExtractVertex(const std::string& s, T& f1, T& f2, T& f3, bool bTC, bool bN)
+	void ExtractVertex(const std::string& s, T& f1, T& f2, T& f3, bool hasTexCoord, bool hasNormal)
 	{
 		std::istringstream iss(s);
 		iss >> std::dec >> f1;
-		if (bTC || bN)
+		if (hasTexCoord || hasNormal)
 		{
 			iss.get();
-			if (bTC) iss >> std::dec >> f2;
-			if (bN)
+			if (hasTexCoord) iss >> std::dec >> f2;
+			if (hasNormal)
 			{
 				iss.get();
 				iss >> std::dec >> f3;
@@ -71,9 +71,9 @@ namespace RocketRace
 	void OBJLoader::Load(const LoadParams& param, bool isPhysX)
 	{
 		// On suppose que tout est au même endroit 
-		modelPath = param.PathName;
-		sourcePath = param.PathName + param.FileName;
-		const std::filesystem::path binFilePath = CachePath(modelPath + param.FileName, "_Mesh.cache");
+		modelPath = param.pathName;
+		sourcePath = param.pathName + param.fileName;
+		const std::filesystem::path binFilePath = CachePath(modelPath + param.fileName, "_Mesh.cache");
 
 		if ( !isPhysX && LoadFromBinary(binFilePath)) {
 			//Successfully loaded from binary
@@ -81,20 +81,20 @@ namespace RocketRace
 		}
 
 		// Les indices de OBJ commencent à 1
-		Position.emplace_back(0.0f, 0.0f, 0.0f);
-		TexCoord.emplace_back(0.0f, 0.0f);
-		Normals.emplace_back(0.0f, 0.0f, 0.0f);
+		positions.emplace_back(0.0f, 0.0f, 0.0f);
+		texCoords.emplace_back(0.0f, 0.0f);
+		normals.emplace_back(0.0f, 0.0f, 0.0f);
 
-		SubsetCount = 0;
-		MaterialCount = 0;
-		bNormals = false;
-		bTexCoord = false;
-		bInvertCulling = param.bInvertCulling;
-		bLeftHanded = param.bLeftHanded;
+		subsetCount = 0;
+		materialCount = 0;
+		hasNormals = false;
+		hasTexCoords = false;
+		isCullingInverted = param.isCullingInverted;
+		isLeftHanded = param.isLeftHanded;
 
-		ReadOBJFile(modelPath + param.FileName);
+		ReadOBJFile(modelPath + param.fileName);
 
-		if (OBJMaterialLib.length() > 0)
+		if (objMaterialLib.length() > 0)
 		{
 			ReadMaterialFile();
 		}
@@ -104,20 +104,20 @@ namespace RocketRace
 	}
 
 	void OBJLoader::GetMaterial(
-		int _i,
-		std::string& _TextureFileName,
-		std::string& _MaterialName,
-		XMFLOAT4& _Ambient,
-		XMFLOAT4& _Diffuse,
-		XMFLOAT4& _Specular,
-		float& _Power) const
+		int index,
+		std::string& outTextureFileName,
+		std::string& outMaterialName,
+		XMFLOAT4& outAmbient,
+		XMFLOAT4& outDiffuse,
+		XMFLOAT4& outSpecular,
+		float& outPower) const
 	{
-		_TextureFileName = material[_i].TextureFileName;
-		_MaterialName = material[_i].MaterialName;
-		_Ambient = material[_i].Ambient;
-		_Diffuse = material[_i].Diffuse;
-		_Specular = material[_i].Specular;
-		_Power = material[_i].Power;
+		outTextureFileName = material[index].textureFileName;
+		outMaterialName = material[index].materialName;
+		outAmbient = material[index].ambient;
+		outDiffuse = material[index].diffuse;
+		outSpecular = material[index].specular;
+		outPower = material[index].power;
 	}
 
 	bool OBJLoader::ReadOBJFile(const std::string& fileName)
@@ -166,19 +166,19 @@ namespace RocketRace
 			str.clear();
 		}
 
-		SubsetIndex.push_back(static_cast<int>(tabIndex.size()));
+		subsetIndex.push_back(static_cast<int>(tabIndex.size()));
 
 		return true;
 	}
 
 	bool OBJLoader::ReadMaterialFile()
 	{
-		std::ifstream file( OBJMaterialLib, std::ifstream::in);
+		std::ifstream file( objMaterialLib, std::ifstream::in);
 
 		// Partie 1 - Lecture du fichier materiel en tampon
 		if (!file.is_open())
 		{
-			std::cerr << "ChargeurOBJ : impossible d'ouvrir le fichier de matériaux \"" << OBJMaterialLib
+			std::cerr << "ChargeurOBJ : impossible d'ouvrir le fichier de matériaux \"" << objMaterialLib
 				<< "\" : " << std::generic_category().message(errno) << '\n';
 
 			return false;
@@ -223,14 +223,14 @@ namespace RocketRace
 		return true;
 	}
 
-	void OBJLoader::ProcessOBJLine(const std::string& Instr)
+	void OBJLoader::ProcessOBJLine(const std::string& instr)
 	{
 		OBJVertexInfo faceVertex;
-		int nbrSlash = 0;
+		int slashCount = 0;
 		std::string sPoly;
 
 		char car;
-		std::istringstream iss(Instr);
+		std::istringstream iss(instr);
 
 		car = static_cast<char>(iss.get());
 		switch (car)
@@ -248,7 +248,7 @@ namespace RocketRace
 				Extract(iss, x, y, z);
 
 				// Si le modèle est main droite, on inverse le Z
-				Position.emplace_back(x, y, bLeftHanded ? z : z * -1.0f);
+				positions.emplace_back(x, y, isLeftHanded ? z : z * -1.0f);
 			}
 
 			if (car == 't')	//vt - coordonnées d'application de texture
@@ -259,9 +259,9 @@ namespace RocketRace
 				Extract(iss, tu, tv);
 
 				// Si le modèle est main droite, on inverse le tv
-				TexCoord.emplace_back(tu, bLeftHanded ? tv : 1.0f - tv);
+				texCoords.emplace_back(tu, isLeftHanded ? tv : 1.0f - tv);
 
-				bTexCoord = true;
+				hasTexCoords = true;
 			}
 
 			if (car == 'n')	// vn - normale
@@ -275,9 +275,9 @@ namespace RocketRace
 				vt = XMVector3Normalize(vt);
 				XMStoreFloat3(&v, vt);
 
-				Normals.emplace_back(v.x, v.y, bLeftHanded ? v.z : v.z * -1.0f);
+				normals.emplace_back(v.x, v.y, isLeftHanded ? v.z : v.z * -1.0f);
 
-				bNormals = true;
+				hasNormals = true;
 			}
 			break;
 
@@ -288,8 +288,8 @@ namespace RocketRace
 
 		//	// On ne prend pas en note le nom du groupe (il est optionnel)
 		//	// ... Mais ça pourrait être intéressant pour des animations spécifiques.
-		//	SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
-		//	SubsetCount++;
+		//	subsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+		//	subsetCount++;
 		//	materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
 		//	break;
 
@@ -303,14 +303,14 @@ namespace RocketRace
 				sPoly += car;				// Construire la chaine polygone
 				if (car == '/')
 				{
-					nbrSlash++;
+					slashCount++;
 				}// Compter les /
 				car = static_cast<char>(iss.get());			// Caractère suivant
 			}
 
-			if (nbrSlash > 6)
+			if (slashCount > 6)
 			{
-				throw 25; // Pas un triangle
+				throw std::runtime_error("Bad triangle format.");; // Pas un triangle
 			}
 
 			// Identifier les 3 sommets
@@ -318,23 +318,23 @@ namespace RocketRace
 			for (int i = 0; i < 3; ++i)
 			{
 				ExtractVertex(sPoly,
-					faceVertex.PositionIndex,
-					faceVertex.TextCoordIndex,
-					faceVertex.NormalIndex,
-					bTexCoord, bNormals);
+					faceVertex.positionIndex,
+					faceVertex.texCoordIndex,
+					faceVertex.normalIndex,
+					hasTexCoords, hasNormals);
 
 				// Les indices peuvent être relatifs à la fin
-				if (faceVertex.PositionIndex < 0)
+				if (faceVertex.positionIndex < 0)
 				{
-					faceVertex.PositionIndex = static_cast<int>(Position.size()) + faceVertex.PositionIndex;
+					faceVertex.positionIndex = static_cast<int>(positions.size()) + faceVertex.positionIndex;
 				}
-				if (faceVertex.NormalIndex < 0)
+				if (faceVertex.normalIndex < 0)
 				{
-					faceVertex.NormalIndex = static_cast<int>(Normals.size()) + faceVertex.NormalIndex;
+					faceVertex.normalIndex = static_cast<int>(normals.size()) + faceVertex.normalIndex;
 				}
-				if (faceVertex.TextCoordIndex < 0)
+				if (faceVertex.texCoordIndex < 0)
 				{
-					faceVertex.TextCoordIndex = static_cast<int>(TexCoord.size()) + faceVertex.TextCoordIndex;
+					faceVertex.texCoordIndex = static_cast<int>(texCoords.size()) + faceVertex.texCoordIndex;
 				}
 
 				const size_t pos = sPoly.find(' ');
@@ -354,7 +354,7 @@ namespace RocketRace
 				tabIndexTemp[i] = index;
 			}
 
-			if (bInvertCulling)
+			if (isCullingInverted)
 			{
 				const int temp = tabIndexTemp[0];
 				tabIndexTemp[0] = tabIndexTemp[2];
@@ -374,26 +374,26 @@ namespace RocketRace
 			iss >> test;
 			if (test == "tllib")
 			{
-				iss >> OBJMaterialLib;
+				iss >> objMaterialLib;
 			}
-			if (OBJMaterialLib[0] == '.')
+			if (objMaterialLib[0] == '.')
 			{
-				OBJMaterialLib.erase(0, 1);
+				objMaterialLib.erase(0, 1);
 			}
-			if (OBJMaterialLib[0] == '/')
+			if (objMaterialLib[0] == '/')
 			{
-				OBJMaterialLib.erase(0, 1);
+				objMaterialLib.erase(0, 1);
 			}
 
-			OBJMaterialLib = modelPath + OBJMaterialLib;
+			objMaterialLib = modelPath + objMaterialLib;
 		}
 
 		break;
 
 		case 'u':	//usemtl - which material to use
 		{
-			SubsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
-			SubsetCount++;
+			subsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+			subsetCount++;
 			materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
 
 			std::string str;
@@ -401,7 +401,7 @@ namespace RocketRace
 			if (str == "semtl")
 			{
 				iss >> str;
-				materialName[SubsetCount - 1] = str;
+				materialName[subsetCount - 1] = str;
 			};
 
 			
@@ -414,10 +414,10 @@ namespace RocketRace
 		}
 	}
 
-	void OBJLoader::ProcessMATLine(const std::string& Instr)
+	void OBJLoader::ProcessMATLine(const std::string& instr)
 	{
 		char car;
-		std::istringstream iss(Instr);
+		std::istringstream iss(instr);
 
 		car = static_cast<char>(iss.get());
 		switch (car)
@@ -429,16 +429,16 @@ namespace RocketRace
 		case 'd':   // d - Tranparence , peut aussi être Tr
 		{
 			car = static_cast<char>(iss.get()); // Oter le blanc
-			float Transparency;
-			iss >> Transparency;
+			float transparency;
+			iss >> transparency;
 
-			material[MaterialCount - 1].Ambient.w = Transparency;
-			material[MaterialCount - 1].Diffuse.w = Transparency;
-			material[MaterialCount - 1].Specular.w = Transparency;
+			material[materialCount - 1].ambient.w = transparency;
+			material[materialCount - 1].diffuse.w = transparency;
+			material[materialCount - 1].specular.w = transparency;
 
-			if (Transparency < 1.0f)
+			if (transparency < 1.0f)
 			{
-				material[MaterialCount - 1].Transparent = true;
+				material[materialCount - 1].isTransparent = true;
 			}
 		}
 		break;
@@ -449,25 +449,25 @@ namespace RocketRace
 			if (car == 'a')	// Couleur ambiante
 			{
 				car = static_cast<char>(iss.get());	// blanc de trop
-				iss >> material[MaterialCount - 1].Ambient.x;
-				iss >> material[MaterialCount - 1].Ambient.y;
-				iss >> material[MaterialCount - 1].Ambient.z;
+				iss >> material[materialCount - 1].ambient.x;
+				iss >> material[materialCount - 1].ambient.y;
+				iss >> material[materialCount - 1].ambient.z;
 			}
 
 			if (car == 'd')	// Couleur diffuse
 			{
 				car = static_cast<char>(iss.get());	// blanc de trop
-				iss >> material[MaterialCount - 1].Diffuse.x;
-				iss >> material[MaterialCount - 1].Diffuse.y;
-				iss >> material[MaterialCount - 1].Diffuse.z;
+				iss >> material[materialCount - 1].diffuse.x;
+				iss >> material[materialCount - 1].diffuse.y;
+				iss >> material[materialCount - 1].diffuse.z;
 			}
 
 			if (car == 's')	// Couleur speculaire
 			{
 				car = static_cast<char>(iss.get());	// blanc de trop
-				iss >> material[MaterialCount - 1].Specular.x;
-				iss >> material[MaterialCount - 1].Specular.y;
-				iss >> material[MaterialCount - 1].Specular.z;
+				iss >> material[materialCount - 1].specular.x;
+				iss >> material[materialCount - 1].specular.y;
+				iss >> material[materialCount - 1].specular.z;
 			}
 			break;
 
@@ -478,7 +478,7 @@ namespace RocketRace
 
 			if (str == "ap_Kd")
 			{
-				material[MaterialCount - 1].TextureFileName = modelPath;
+				material[materialCount - 1].textureFileName = modelPath;
 				iss.get();	// oter blanc
 
 				// Nom du fichier (et chemin) Lecture «car. par car.» parce qu'il peut y avoir des blancs
@@ -486,14 +486,14 @@ namespace RocketRace
 
 				while (!iss.eof())
 				{
-					material[MaterialCount - 1].TextureFileName += car;
+					material[materialCount - 1].textureFileName += car;
 					car = static_cast<char>(iss.get());
 				}
 			}
 
 			if (str == "ap_d")
 			{
-				material[MaterialCount - 1].Transparent = true;
+				material[materialCount - 1].isTransparent = true;
 			}
 
 		}
@@ -511,8 +511,8 @@ namespace RocketRace
 				// Nouveau matériau
 				OBJMaterial tempMat;
 				material.push_back(tempMat);
-				iss >> material[MaterialCount].MaterialName;
-				MaterialCount++;
+				iss >> material[materialCount].materialName;
+				materialCount++;
 			}
 
 		}
@@ -524,7 +524,7 @@ namespace RocketRace
 
 			if (car == 's')
 			{
-				iss >> material[MaterialCount - 1].Power;
+				iss >> material[materialCount - 1].power;
 			}
 
 		}
@@ -535,16 +535,16 @@ namespace RocketRace
 			if (car == 'r')
 			{
 				car = static_cast<char>(iss.get());	// Oter le blanc
-				float Transparency;
-				iss >> Transparency;
+				float transparency;
+				iss >> transparency;
 
-				material[MaterialCount - 1].Ambient.w = Transparency;
-				material[MaterialCount - 1].Diffuse.w = Transparency;
-				material[MaterialCount - 1].Specular.w = Transparency;
+				material[materialCount - 1].ambient.w = transparency;
+				material[materialCount - 1].diffuse.w = transparency;
+				material[materialCount - 1].specular.w = transparency;
 
-				if (Transparency > 0.0f)
+				if (transparency > 0.0f)
 				{
-					material[MaterialCount - 1].Transparent = true;
+					material[materialCount - 1].isTransparent = true;
 				}
 			}
 			break;
@@ -558,21 +558,21 @@ namespace RocketRace
 	int OBJLoader::FindVertex(const OBJVertexInfo& vertex) noexcept
 	{
 		int index = 0;  // Pas trouvé
-		bool found = false;
+		bool isFound = false;
 
-		while (index < tabVertexInfo.size() && !found)
+		while (index < tabVertexInfo.size() && !isFound)
 		{
-			if (tabVertexInfo[index].PositionIndex == vertex.PositionIndex &&
-				tabVertexInfo[index].NormalIndex == vertex.NormalIndex)
+			if (tabVertexInfo[index].positionIndex == vertex.positionIndex &&
+				tabVertexInfo[index].normalIndex == vertex.normalIndex)
 			{
-				found = true;
+				isFound = true;
 			}
 			else
 			{
 				index++;
 			}
 		}
-		if (!found)
+		if (!isFound)
 		{
 			index = -1;
 		}
@@ -588,19 +588,19 @@ namespace RocketRace
 		}
 
 		// Serialize positions
-		const size_t positionCount = Position.size();
+		const size_t positionCount = positions.size();
 		outFile.write(reinterpret_cast<const char*>(&positionCount), sizeof(positionCount));
-		outFile.write(reinterpret_cast<const char*>(Position.data()), positionCount * sizeof(XMFLOAT3));
+		outFile.write(reinterpret_cast<const char*>(positions.data()), positionCount * sizeof(XMFLOAT3));
 
 		// Serialize texture coordinates
-		const size_t texCoordCount = TexCoord.size();
+		const size_t texCoordCount = texCoords.size();
 		outFile.write(reinterpret_cast<const char*>(&texCoordCount), sizeof(texCoordCount));
-		outFile.write(reinterpret_cast<const char*>(TexCoord.data()), texCoordCount * sizeof(XMFLOAT2));
+		outFile.write(reinterpret_cast<const char*>(texCoords.data()), texCoordCount * sizeof(XMFLOAT2));
 
 		// Serialize normals
-		const size_t normalCount = Normals.size();
+		const size_t normalCount = normals.size();
 		outFile.write(reinterpret_cast<const char*>(&normalCount), sizeof(normalCount));
-		outFile.write(reinterpret_cast<const char*>(Normals.data()), normalCount * sizeof(XMFLOAT3));
+		outFile.write(reinterpret_cast<const char*>(normals.data()), normalCount * sizeof(XMFLOAT3));
 
 		// Serialize vertex info
 		const size_t vertexInfoCount = tabVertexInfo.size();
@@ -613,45 +613,45 @@ namespace RocketRace
 		outFile.write(reinterpret_cast<const char*>(tabIndex.data()), indexCount * sizeof(int));
 
 		// Serialize subindices
-		const size_t subsetIndexCount = SubsetIndex.size();
+		const size_t subsetIndexCount = subsetIndex.size();
 		outFile.write(reinterpret_cast<const char*>(&subsetIndexCount), sizeof(subsetIndexCount));
-		outFile.write(reinterpret_cast<const char*>(SubsetIndex.data()), subsetIndexCount * sizeof(int));
+		outFile.write(reinterpret_cast<const char*>(subsetIndex.data()), subsetIndexCount * sizeof(int));
 
 		// Serialize materials
-		//size_t materialCount = material.size();
-		//outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
-		//outFile.write(reinterpret_cast<const char*>(material.data()), materialCount * sizeof(OBJMaterial));
+		//size_t binMaterialCount = material.size();
+		//outFile.write(reinterpret_cast<const char*>(&binMaterialCount), sizeof(binMaterialCount));
+		//outFile.write(reinterpret_cast<const char*>(material.data()), binMaterialCount * sizeof(OBJMaterial));
 		// Materials
-		const size_t materialCount = material.size();
-		outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
+		const size_t binMaterialCount = material.size();
+		outFile.write(reinterpret_cast<const char*>(&binMaterialCount), sizeof(binMaterialCount));
 		for (const auto& mat : material) {
 			// Write strings
-			const size_t textureNameLength = mat.TextureFileName.size();
+			const size_t textureNameLength = mat.textureFileName.size();
 			outFile.write(reinterpret_cast<const char*>(&textureNameLength), sizeof(textureNameLength));
-			outFile.write(mat.TextureFileName.data(), textureNameLength);
+			outFile.write(mat.textureFileName.data(), textureNameLength);
 
-			const size_t materialNameLength = mat.MaterialName.size();
+			const size_t materialNameLength = mat.materialName.size();
 			outFile.write(reinterpret_cast<const char*>(&materialNameLength), sizeof(materialNameLength));
-			outFile.write(mat.MaterialName.data(), materialNameLength);
+			outFile.write(mat.materialName.data(), materialNameLength);
 
 			// Write other properties
-			outFile.write(reinterpret_cast<const char*>(&mat.Ambient), sizeof(mat.Ambient));
-			outFile.write(reinterpret_cast<const char*>(&mat.Diffuse), sizeof(mat.Diffuse));
-			outFile.write(reinterpret_cast<const char*>(&mat.Specular), sizeof(mat.Specular));
-			outFile.write(reinterpret_cast<const char*>(&mat.Power), sizeof(mat.Power));
-			outFile.write(reinterpret_cast<const char*>(&mat.Transparent), sizeof(mat.Transparent));
+			outFile.write(reinterpret_cast<const char*>(&mat.ambient), sizeof(mat.ambient));
+			outFile.write(reinterpret_cast<const char*>(&mat.diffuse), sizeof(mat.diffuse));
+			outFile.write(reinterpret_cast<const char*>(&mat.specular), sizeof(mat.specular));
+			outFile.write(reinterpret_cast<const char*>(&mat.power), sizeof(mat.power));
+			outFile.write(reinterpret_cast<const char*>(&mat.isTransparent), sizeof(mat.isTransparent));
 		}
 
-		// Serialize MaterialCount
-		outFile.write(reinterpret_cast<const char*>(&MaterialCount), sizeof(MaterialCount));
+		// Serialize materialCount
+		outFile.write(reinterpret_cast<const char*>(&materialCount), sizeof(materialCount));
 
 		// Serialize other relevant fields
-		outFile.write(reinterpret_cast<const char*>(&SubsetCount), sizeof(SubsetCount));
+		outFile.write(reinterpret_cast<const char*>(&subsetCount), sizeof(subsetCount));
 
 		// Material Library String
-		const size_t materialLibLength = OBJMaterialLib.size();
+		const size_t materialLibLength = objMaterialLib.size();
 		outFile.write(reinterpret_cast<const char*>(&materialLibLength), sizeof(materialLibLength));
-		outFile.write(OBJMaterialLib.data(), materialLibLength);
+		outFile.write(objMaterialLib.data(), materialLibLength);
 
 		// Material Names Vector
 		const size_t materialNameCount = materialName.size();
@@ -673,20 +673,20 @@ namespace RocketRace
 		// Deserialize positions
 		size_t positionCount;
 		inFile.read(reinterpret_cast<char*>(&positionCount), sizeof(positionCount));
-		Position.resize(positionCount);
-		inFile.read(reinterpret_cast<char*>(Position.data()), positionCount * sizeof(XMFLOAT3));
+		positions.resize(positionCount);
+		inFile.read(reinterpret_cast<char*>(positions.data()), positionCount * sizeof(XMFLOAT3));
 
 		// Deserialize texture coordinates
 		size_t texCoordCount;
 		inFile.read(reinterpret_cast<char*>(&texCoordCount), sizeof(texCoordCount));
-		TexCoord.resize(texCoordCount);
-		inFile.read(reinterpret_cast<char*>(TexCoord.data()), texCoordCount * sizeof(XMFLOAT2));
+		texCoords.resize(texCoordCount);
+		inFile.read(reinterpret_cast<char*>(texCoords.data()), texCoordCount * sizeof(XMFLOAT2));
 
 		// Deserialize normals
 		size_t normalCount;
 		inFile.read(reinterpret_cast<char*>(&normalCount), sizeof(normalCount));
-		Normals.resize(normalCount);
-		inFile.read(reinterpret_cast<char*>(Normals.data()), normalCount * sizeof(XMFLOAT3));
+		normals.resize(normalCount);
+		inFile.read(reinterpret_cast<char*>(normals.data()), normalCount * sizeof(XMFLOAT3));
 
 		// Deserialize vertex info
 		size_t vertexInfoCount;
@@ -703,21 +703,21 @@ namespace RocketRace
 		// Deserialize subsetIndices
 		size_t subsetIndexCount;
 		inFile.read(reinterpret_cast<char*>(&subsetIndexCount), sizeof(subsetIndexCount));
-		SubsetIndex.resize(subsetIndexCount);
-		inFile.read(reinterpret_cast<char*>(SubsetIndex.data()), subsetIndexCount * sizeof(int));
+		subsetIndex.resize(subsetIndexCount);
+		inFile.read(reinterpret_cast<char*>(subsetIndex.data()), subsetIndexCount * sizeof(int));
 
 		//// Deserialize materials
-		//size_t materialCount;
-		//inFile.read(reinterpret_cast<char*>(&materialCount), sizeof(materialCount));
-		//material.resize(materialCount);
-		//inFile.read(reinterpret_cast<char*>(material.data()), materialCount * sizeof(OBJMaterial));
+		//size_t binMaterialCount;
+		//inFile.read(reinterpret_cast<char*>(&binMaterialCount), sizeof(binMaterialCount));
+		//material.resize(binMaterialCount);
+		//inFile.read(reinterpret_cast<char*>(material.data()), binMaterialCount * sizeof(OBJMaterial));
 		// Materials
-		size_t materialCount;
-		inFile.read(reinterpret_cast<char*>(&materialCount), sizeof(materialCount));
-		if (materialCount > 1'000) {
+		size_t binMaterialCount;
+		inFile.read(reinterpret_cast<char*>(&binMaterialCount), sizeof(binMaterialCount));
+		if (binMaterialCount > 1'000) {
 			throw std::runtime_error("Unrealistic material count in binary file.");
 		}
-		material.resize(materialCount);
+		material.resize(binMaterialCount);
 
 		for (auto& mat : material) {
 			// Read strings
@@ -726,36 +726,36 @@ namespace RocketRace
 			if (textureNameLength > 1'000) {
 				throw std::runtime_error("Unrealistic texture name length in binary file.");
 			}
-			mat.TextureFileName.resize(textureNameLength);
-			inFile.read(mat.TextureFileName.data(), textureNameLength);
+			mat.textureFileName.resize(textureNameLength);
+			inFile.read(mat.textureFileName.data(), textureNameLength);
 
 			size_t materialNameLength;
 			inFile.read(reinterpret_cast<char*>(&materialNameLength), sizeof(materialNameLength));
 			if (materialNameLength > 1'000) {
 				throw std::runtime_error("Unrealistic material name length in binary file.");
 			}
-			mat.MaterialName.resize(materialNameLength);
-			inFile.read(mat.MaterialName.data(), materialNameLength);
+			mat.materialName.resize(materialNameLength);
+			inFile.read(mat.materialName.data(), materialNameLength);
 
 			// Read other properties
-			inFile.read(reinterpret_cast<char*>(&mat.Ambient), sizeof(mat.Ambient));
-			inFile.read(reinterpret_cast<char*>(&mat.Diffuse), sizeof(mat.Diffuse));
-			inFile.read(reinterpret_cast<char*>(&mat.Specular), sizeof(mat.Specular));
-			inFile.read(reinterpret_cast<char*>(&mat.Power), sizeof(mat.Power));
-			inFile.read(reinterpret_cast<char*>(&mat.Transparent), sizeof(mat.Transparent));
+			inFile.read(reinterpret_cast<char*>(&mat.ambient), sizeof(mat.ambient));
+			inFile.read(reinterpret_cast<char*>(&mat.diffuse), sizeof(mat.diffuse));
+			inFile.read(reinterpret_cast<char*>(&mat.specular), sizeof(mat.specular));
+			inFile.read(reinterpret_cast<char*>(&mat.power), sizeof(mat.power));
+			inFile.read(reinterpret_cast<char*>(&mat.isTransparent), sizeof(mat.isTransparent));
 		}
 
-		// MaterialCount
-		inFile.read(reinterpret_cast<char*>(&MaterialCount), sizeof(MaterialCount));
+		// materialCount
+		inFile.read(reinterpret_cast<char*>(&materialCount), sizeof(materialCount));
 
 		// Deserialize other relevant fields
-		inFile.read(reinterpret_cast<char*>(&SubsetCount), sizeof(SubsetCount));
+		inFile.read(reinterpret_cast<char*>(&subsetCount), sizeof(subsetCount));
 
 		// Material Library String
 		size_t materialLibLength;
 		inFile.read(reinterpret_cast<char*>(&materialLibLength), sizeof(materialLibLength));
-		OBJMaterialLib.resize(materialLibLength);
-		inFile.read(OBJMaterialLib.data(), materialLibLength);
+		objMaterialLib.resize(materialLibLength);
+		inFile.read(objMaterialLib.data(), materialLibLength);
 
 		// Material Names Vector
 		size_t materialNameCount;

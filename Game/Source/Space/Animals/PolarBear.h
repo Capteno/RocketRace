@@ -24,7 +24,7 @@ namespace RocketRace
 		PolarBear(physx::PxTransform tranform, bool isInBiomeA);
 		~PolarBear() = default;
 
-		void SetIsHit(bool _bool) noexcept { isHit = _bool; }
+		void SetHit(bool value) noexcept { isHit = value; }
 
 		virtual void Update() override;
 	};

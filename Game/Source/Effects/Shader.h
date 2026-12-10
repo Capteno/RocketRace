@@ -14,10 +14,10 @@ namespace RocketRace
 	private:
 		std::string name;
 
-		ComPtr<ID3DX11Effect> pEffect;
-		ComPtr<ID3D11InputLayout> pVertexLayout;
+		ComPtr<ID3DX11Effect> effect;
+		ComPtr<ID3D11InputLayout> vertexLayout;
 
-		void CreateInputLayout(ID3DX11EffectPass* pILPass, const D3D11_INPUT_ELEMENT_DESC* layout, UINT numElements);
+		void CreateInputLayout(ID3DX11EffectPass* ilPass, const D3D11_INPUT_ELEMENT_DESC* layout, UINT numElements);
 
 	public:
 		Shader(const std::string& name, const D3D11_INPUT_ELEMENT_DESC* layout, UINT numElements);
@@ -25,7 +25,7 @@ namespace RocketRace
 		Shader(const Shader&) = delete;
 		Shader& operator=(const Shader&) = delete;
 
-		ID3DX11Effect* GetEffect() const noexcept { return pEffect.Get(); }
-		ID3D11InputLayout* GetInputLayout() const noexcept { return pVertexLayout.Get(); }
+		ID3DX11Effect* GetEffect() const noexcept { return effect.Get(); }
+		ID3D11InputLayout* GetInputLayout() const noexcept { return vertexLayout.Get(); }
 	};
 } // namespace RocketRace

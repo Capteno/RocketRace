@@ -7,7 +7,7 @@
 #include "GameObject/Vehicle/Vehicle.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "PhysX/PlanetFilterShader.h"
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 #include "Resources/OBJLoader.h"
 #include "Space/PlanetManager.h"
 #include "Space/SpaceManager.h"
@@ -87,8 +87,8 @@ namespace RocketRace
 		sceneDesc.cpuDispatcher = pxDispatcher;
 		sceneDesc.filterShader = PlanetFilterShader;
 		//sceneDesc.filterShader = PxDefaultSimulationFilterShader;
-		sceneDesc.simulationEventCallback = myCallback.get();
-		sceneDesc.contactModifyCallback = myCallback.get();
+		sceneDesc.simulationEventCallback = contactListener.get();
+		sceneDesc.contactModifyCallback = contactListener.get();
 
 		pxScene = pxPhysics->createScene(sceneDesc);
 		PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();
@@ -98,7 +98,7 @@ namespace RocketRace
 			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
 			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 		}
-		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.6f);
+		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.1f);
 	}
 
 	void PhysXManager::StepPhysics() {
@@ -120,13 +120,13 @@ namespace RocketRace
 
 	bool PhysXManager::IsActorInAreaVehicle(PxRigidActor* actor) const {
 
-		if (PhysXDisabled) { return false; }
+		if (isPhysXDisabled) { return false; }
 
 		if (actor == nullptr) { return false; }
 
-		PxShape* pShape = nullptr;
-		actor->getShapes(&pShape, 1);
-		if (pShape && pShape->getSimulationFilterData().word0 == ToIndex(ObjectType::GoalCow)) { return true; }
+		PxShape* shape = nullptr;
+		actor->getShapes(&shape, 1);
+		if (shape && shape->getSimulationFilterData().word0 == ToIndex(ObjectType::GoalCow)) { return true; }
 
 		const bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Free || CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Level;
 
@@ -192,32 +192,33 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	PhysicsBody PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, ObjectType objectType) {
-		const PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
-		PxRigidDynamic* pBoxRigidDynamic = PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
-		if (pBoxRigidDynamic) {
-			PxShape* pShape = nullptr;
-			pBoxRigidDynamic->getShapes(&pShape, 1);
-			pShape->setSimulationFilterData(PxFilterData(ToIndex(objectType), 0, 0, 0));
-			pShape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
-			pShape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
+		const PxBoxGeometry boxGeometry(size.x, size.y, size.z);
+		PxRigidDynamic* boxRigidDynamic = PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
+		if (boxRigidDynamic) {
+			PxShape* shape = nullptr;
+			boxRigidDynamic->getShapes(&shape, 1);
+			shape->setSimulationFilterData(PxFilterData(ToIndex(objectType), 0, 0, 0));
+			shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
+			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 		}
-		return PhysicsBody(pBoxRigidDynamic);
+		return PhysicsBody(boxRigidDynamic);
 	}
 
 	PhysicsBody PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, ObjectType objectType) {
 		const PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
-		PxRigidStatic* pBoxRigidStatic = PxCreateStatic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial());
+		PxRigidStatic* boxRigidStatic = PxCreateStatic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial());
 
-		if (pBoxRigidStatic) {
-			PxShape* pShape = nullptr;
-			pBoxRigidStatic->getShapes(&pShape, 1);
+		if (boxRigidStatic) {
+			PxShape* shape = nullptr;
+			boxRigidStatic->getShapes(&shape, 1);
 
-			PxShapeFlags flags = pShape->getFlags();
+			PxShapeFlags flags = shape->getFlags();
 
 			if (!isTrigger) {
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-				pShape->setMaterials(&wallMaterial, 1);
+				shape->setMaterials(&wallMaterial, 1);
+				wallMaterial->release();
 
 				flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
 				flags |= PxShapeFlag::eSIMULATION_SHAPE;
@@ -229,13 +230,13 @@ namespace RocketRace
 				flags |= PxShapeFlag::eTRIGGER_SHAPE;
 
 			}
-			pShape->setFlags(flags);
+			shape->setFlags(flags);
 
 			PxFilterData boxRigidStaticFilterData;
 			boxRigidStaticFilterData.word0 = ToIndex(objectType);
-			pShape->setSimulationFilterData(boxRigidStaticFilterData);
+			shape->setSimulationFilterData(boxRigidStaticFilterData);
 		}
-		return PhysicsBody(pBoxRigidStatic);
+		return PhysicsBody(boxRigidStatic);
 	}
 
 	// ==================================================================================================================================================== //
@@ -243,37 +244,38 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	PhysicsBody PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, ObjectType objectType) {
-		PxRigidDynamic* pSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
-		if (pSphereRigidDynamic) {
-			PxShape* pShapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
-			if (pShapeSphereRigidDynamic) {
+		PxRigidDynamic* sphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+		if (sphereRigidDynamic) {
+			PxShape* shapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+			if (shapeSphereRigidDynamic) {
 				PxFilterData sphereRigidDynamicFilterData;
 				sphereRigidDynamicFilterData.word0 = ToIndex(objectType);
-				pShapeSphereRigidDynamic->setSimulationFilterData(sphereRigidDynamicFilterData);
-				pSphereRigidDynamic->attachShape(*pShapeSphereRigidDynamic);
-				pShapeSphereRigidDynamic->release();
+				shapeSphereRigidDynamic->setSimulationFilterData(sphereRigidDynamicFilterData);
+				sphereRigidDynamic->attachShape(*shapeSphereRigidDynamic);
+				shapeSphereRigidDynamic->release();
 			}
 		}
-		return PhysicsBody(pSphereRigidDynamic);
+		return PhysicsBody(sphereRigidDynamic);
 	}
 
 	PhysicsBody PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, ObjectType objectType) {
-		PxRigidStatic* pSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-		if (pSphereRigidStatic) {
-			PxShape* pShapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
-			if (pShapeSphereRigidStatic) {
+		PxRigidStatic* sphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		if (sphereRigidStatic) {
+			PxShape* shapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+			if (shapeSphereRigidStatic) {
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions afjust last coordinate for less bounciness
 				//wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-				pShapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
+				shapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
+				wallMaterial->release();
 
 				PxFilterData sphereRigidStaticFilterData;
 				sphereRigidStaticFilterData.word0 = ToIndex(objectType);
-				pShapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
-				pSphereRigidStatic->attachShape(*pShapeSphereRigidStatic);
-				pShapeSphereRigidStatic->release();
+				shapeSphereRigidStatic->setSimulationFilterData(sphereRigidStaticFilterData);
+				sphereRigidStatic->attachShape(*shapeSphereRigidStatic);
+				shapeSphereRigidStatic->release();
 			}
 		}
-		return PhysicsBody (pSphereRigidStatic);
+		return PhysicsBody (sphereRigidStatic);
 	}
 
 	// ==================================================================================================================================================== //
@@ -290,21 +292,21 @@ namespace RocketRace
 		}
 
 		// Create a static actor with the triangle mesh
-		PxRigidDynamic* pRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
-		if (pRigidCookedDynamic) {
+		PxRigidDynamic* rigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+		if (rigidCookedDynamic) {
 			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
 			const PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
-			PxShape* pShapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
-			if (pShapeRigidCookedDynamic) {
+			if (shapeRigidCookedDynamic) {
 				PxFilterData rigidStaticFilterData;
 				rigidStaticFilterData.word0 = ToIndex(objectType);
-				pShapeRigidCookedDynamic->setSimulationFilterData(rigidStaticFilterData);
-				pRigidCookedDynamic->attachShape(*pShapeRigidCookedDynamic);
-				pShapeRigidCookedDynamic->release();
+				shapeRigidCookedDynamic->setSimulationFilterData(rigidStaticFilterData);
+				rigidCookedDynamic->attachShape(*shapeRigidCookedDynamic);
+				shapeRigidCookedDynamic->release();
 			}
 		}
-		return PhysicsBody(pRigidCookedDynamic);
+		return PhysicsBody(rigidCookedDynamic);
 	}
 
 	PhysicsBody PhysXManager::CreateStaticWithCooking(PxTransform transform, std::string fileName, std::string filePath, float diffScale, bool isSceneQueryNeeded, ObjectType objectType) {
@@ -316,19 +318,20 @@ namespace RocketRace
 		}
 
 		// Create a static actor with the triangle mesh
-		PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-		if (pRigidCookedStatic) {
+		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		if (rigidCookedStatic) {
 			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale), PxQuat(PxIdentity)); // scaling
 			const PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
-			PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
-			if (pShapeRigidCookedStatic) {
+			if (shapeRigidCookedStatic) {
 
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions adjust last coordinate for less bounciness
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-				pShapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+				shapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
+				wallMaterial->release();
 
-				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+				PxShapeFlags flags = shapeRigidCookedStatic->getFlags();
 				if (!isSceneQueryNeeded) {
 					flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
 				}
@@ -336,16 +339,16 @@ namespace RocketRace
 					flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
 				}
 
-				pShapeRigidCookedStatic->setFlags(flags);
+				shapeRigidCookedStatic->setFlags(flags);
 
 				PxFilterData rigidStaticFilterData;
 				rigidStaticFilterData.word0 = ToIndex(objectType);
-				pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
-				pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
-				pShapeRigidCookedStatic->release();
+				shapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
+				rigidCookedStatic->attachShape(*shapeRigidCookedStatic);
+				shapeRigidCookedStatic->release();
 			}
 		}
-		return PhysicsBody(pRigidCookedStatic);
+		return PhysicsBody(rigidCookedStatic);
 	}
 
 	// ==================================================================================================================================================== //
@@ -409,14 +412,14 @@ namespace RocketRace
 		}
 
 		// Create a static actor with the triangle mesh
-		PxRigidStatic* pRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-		if (pRigidCookedStatic) {
+		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		if (rigidCookedStatic) {
 			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
 			const PxConvexMeshGeometry geom(convexMesh, scaleObjPhysX);
-			PxShape* pShapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
-			if (pShapeRigidCookedStatic) {
-				PxShapeFlags flags = pShapeRigidCookedStatic->getFlags();
+			if (shapeRigidCookedStatic) {
+				PxShapeFlags flags = shapeRigidCookedStatic->getFlags();
 				if (!isSceneQueryNeeded) {
 					flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
 				}
@@ -427,16 +430,16 @@ namespace RocketRace
 					flags &= ~PxShapeFlag::eTRIGGER_SHAPE;
 					flags |= PxShapeFlag::eSIMULATION_SHAPE;
 				}
-				pShapeRigidCookedStatic->setFlags(flags);
+				shapeRigidCookedStatic->setFlags(flags);
 
 				PxFilterData rigidStaticFilterData;
 				rigidStaticFilterData.word0 = ToIndex(objectType);
-				pShapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
-				pRigidCookedStatic->attachShape(*pShapeRigidCookedStatic);
-				pShapeRigidCookedStatic->release();
+				shapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
+				rigidCookedStatic->attachShape(*shapeRigidCookedStatic);
+				shapeRigidCookedStatic->release();
 			}
 		}
-		return PhysicsBody(pRigidCookedStatic);
+		return PhysicsBody(rigidCookedStatic);
 
 	}
 

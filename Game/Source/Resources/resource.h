@@ -1,6 +1,6 @@
-//{{NO_DEPENDENCIES}}
+﻿//{{NO_DEPENDENCIES}}
 // fichier Include Microsoft Visual C++.
-// Utilis� par RocketRace.rc
+// Utilisé par RocketRace.rc
 //
 #define IDC_MYICON                      2
 #define IDD_ROCKETRACE_DIALOG        102

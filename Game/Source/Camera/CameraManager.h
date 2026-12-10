@@ -33,13 +33,13 @@ namespace RocketRace
 		std::array<Camera*, cameraTypeCount> cameras{ &freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera };
 
 		CameraType      currentTypeCamera = CameraType::ThirdPerson;
-		CameraType      lastCamera = CameraType::ThirdPerson;
-		Camera*         pCurrentCamera          = &thirdPersonCamera;
-		VehicleCamera* pCurrentVehicleCamera  = &thirdPersonCamera;
-		Camera*         pLastCamera             = &thirdPersonCamera;
+		CameraType      lastCameraType = CameraType::ThirdPerson;
+		Camera*         currentCamera          = &thirdPersonCamera;
+		VehicleCamera* currentVehicleCamera  = &thirdPersonCamera;
+		Camera*         lastCamera             = &thirdPersonCamera;
 
 		bool isVKeyPreviouslyPressed = false;
-		bool seeFrustumCulling = false;
+		bool isFrustumCullingVisible = false;
 
 		std::vector<DirectX::XMFLOAT4> planes;
 
@@ -54,8 +54,8 @@ namespace RocketRace
 		VehicleCamera& GetBackCamera() noexcept             { return backCamera; }
 		CameraType      GetCurrentCameraType() noexcept      { return currentTypeCamera; }
 		Camera&         GetCamera(CameraType cameraType) noexcept { return *cameras[ToIndex(cameraType)]; }
-		Camera*         GetCurrentCamera() noexcept          { return pCurrentCamera; }
-		VehicleCamera* GetCurrentVehicleCamera() noexcept  { return pCurrentVehicleCamera; }
+		Camera*         GetCurrentCamera() noexcept          { return currentCamera; }
+		VehicleCamera* GetCurrentVehicleCamera() noexcept  { return currentVehicleCamera; }
 
 		DirectX::XMMATRIX GetCurrentMatViewProj();
 
@@ -64,14 +64,14 @@ namespace RocketRace
 		float GetWidth() const noexcept { return width; }
 		float GetHeight() const noexcept { return height; }
 
-		bool GetSeeFrustumCulling() const noexcept { return seeFrustumCulling; }
-		void SetSeeFrustumCulling(bool _boolean) noexcept { seeFrustumCulling = _boolean; }
+		bool IsFrustumCullingVisible() const noexcept { return isFrustumCullingVisible; }
+		void SetFrustumCullingVisible(bool value) noexcept { isFrustumCullingVisible = value; }
 
 		// Gestion des caméras
 		void HandleCameraChange();
 		void HandleContactsCamera();
-		void HandleMovementFreeCamera(const float ElapsedTime);
-		void HandleRotationKeyboardFreeCamera(const float ElapsedTime);
+		void HandleMovementFreeCamera(const float elapsedTime);
+		void HandleRotationKeyboardFreeCamera(const float elapsedTime);
 		void HandleRotationMouseFreeCamera();
 
 		// Initialisation des caméras

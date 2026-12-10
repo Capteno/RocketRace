@@ -25,10 +25,10 @@ namespace RocketRace
 
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
-			std::unique_ptr<MeshObject> pDirectXOBJ = std::make_unique<MeshObject>(loader);
-			pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			std::unique_ptr<MeshObject> directXOBJ = std::make_unique<MeshObject>(loader);
+			directXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
-			return std::make_unique<GameObject>(std::move(pDirectXOBJ), std::move(physicsBody));
+			return std::make_unique<GameObject>(std::move(directXOBJ), std::move(physicsBody));
 		}
 		return nullptr;
 	}
@@ -39,22 +39,22 @@ namespace RocketRace
 		if (physicsBody.Actor()) {
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
-			std::unique_ptr<MeshObject> pDirectXOBJ = std::make_unique<MeshObject>(loader);
-			pDirectXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale));
+			std::unique_ptr<MeshObject> directXOBJ = std::make_unique<MeshObject>(loader);
+			directXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale));
 
-			return std::make_unique<GameObject>(std::move(pDirectXOBJ), std::move(physicsBody));
+			return std::make_unique<GameObject>(std::move(directXOBJ), std::move(physicsBody));
 		}
 		return nullptr;
 	}
 
-	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(OBJLoader& loader, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool needRotationRandom) {
+	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(OBJLoader& loader, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool hasRandomRotation) {
 		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
 		const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + addToRadius);
 		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
 
 		PxTransform transform(positionOBJ, rotation);
 
-		if (needRotationRandom) {	// Rotation aléatoire pour plus de réalisme selon certain cas
+		if (hasRandomRotation) {	// Rotation aléatoire pour plus de réalisme selon certain cas
 			float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
 			const PxQuat randomRotation(randomAngle, centerToPosOBJ.getNormalized());
 			transform.q = randomRotation * transform.q;
@@ -63,38 +63,40 @@ namespace RocketRace
 	}
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithTransform(OBJLoader& loader, PxTransform transform, PxVec3 size, float restitution, ObjectType objectType, bool isInBiomeA) {
-		PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-		if (pPhysX) {
-			PxShape* pShapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
-			if (pShapePhysX) {
+		PxRigidStatic* physX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		if (physX) {
+			PxShape* shapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
+			if (shapePhysX) {
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, restitution);
-				pShapePhysX->setMaterials(&wallMaterial, 1);
+				shapePhysX->setMaterials(&wallMaterial, 1);
+				wallMaterial->release();
+
 				PxFilterData filterData;
 				filterData.word0 = ToIndex(objectType);
-				pShapePhysX->setSimulationFilterData(filterData);
-				pPhysX->attachShape(*pShapePhysX);
-				pShapePhysX->release();
+				shapePhysX->setSimulationFilterData(filterData);
+				physX->attachShape(*shapePhysX);
+				shapePhysX->release();
 			}
 
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*pPhysX); }
+			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physX); }
 
-			std::unique_ptr<MeshObject> pMesh = std::make_unique<MeshObject>(loader);
-			//pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
-			pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-			PhysicsBody physicsBody{pPhysX};
-			return std::make_unique<GameObject>(std::move(pMesh), std::move(physicsBody));
+			std::unique_ptr<MeshObject> mesh = std::make_unique<MeshObject>(loader);
+			//mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
+			mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			PhysicsBody physicsBody{physX};
+			return std::make_unique<GameObject>(std::move(mesh), std::move(physicsBody));
 		}
 		return nullptr;
 	}
 
-	std::unique_ptr<Object3D> CreationWithBlender::CreateBackSetBlender(OBJLoader& loader, PxVec3 pos) {
+	std::unique_ptr<Object3D> CreationWithBlender::CreateBackdrop(OBJLoader& loader, PxVec3 pos) {
 		XMMATRIX matTranslation = XMMatrixTranslation(pos.x, pos.y, pos.z);
 
-		std::unique_ptr<MeshObject> pMesh = std::make_unique<MeshObject>(loader);
-		pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		pMesh->UpdateMatTranslation(matTranslation);
+		std::unique_ptr<MeshObject> mesh = std::make_unique<MeshObject>(loader);
+		mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		mesh->UpdateMatTranslation(matTranslation);
 
-		return pMesh;
+		return mesh;
 	}
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithQuat(OBJLoader& loader, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, ObjectType objectType, bool isInBiomeA) {
@@ -109,16 +111,16 @@ namespace RocketRace
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(OBJLoader& loader, std::string fileName, std::string filePath, PxTransform transform, ObjectType objectType, bool isInBiomeA) {
 		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(transform, fileName, filePath, 0.3f, true, objectType);
-		//PxRigidStatic* pPhysX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		//PxRigidStatic* physX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 		if (physicsBody.Actor()) {
 
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
-			std::unique_ptr<MeshObject> pMesh = std::make_unique<MeshObject>(loader);
-			//pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
-			pMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			std::unique_ptr<MeshObject> mesh = std::make_unique<MeshObject>(loader);
+			//mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
+			mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
-			return std::make_unique<GameObject>(std::move(pMesh), std::move(physicsBody));
+			return std::make_unique<GameObject>(std::move(mesh), std::move(physicsBody));
 		}
 		return nullptr;
 	}

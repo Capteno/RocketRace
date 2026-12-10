@@ -10,7 +10,7 @@ namespace RocketRace
 	class VehicleManager : public Singleton<VehicleManager>
 	{
 	private:
-		std::unique_ptr<Vehicle> pVehicle;
+		std::unique_ptr<Vehicle> vehicle;
 
 	public:
 		void Init();
@@ -18,9 +18,9 @@ namespace RocketRace
 		void HandleInput();
 		void SideUpVehicle();
 
-		Vehicle* GetVehicle() noexcept { return pVehicle.get(); }
+		Vehicle* GetVehicle() noexcept { return vehicle.get(); }
 
-		enum Wheel
+		enum class Wheel
 		{
 			FrontRight = 1,
 			FrontLeft = 2,

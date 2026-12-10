@@ -6,7 +6,7 @@ namespace RocketRace
 	{
 		LARGE_INTEGER counterFrequency;
 		::QueryPerformanceFrequency(&counterFrequency);
-		m_SecPerCount = 1.0f / static_cast<float>(counterFrequency.QuadPart);
+		secPerCount = 1.0f / static_cast<float>(counterFrequency.QuadPart);
 	}
 	int64_t Clock::GetTimeCount() const noexcept
 	{
@@ -16,6 +16,6 @@ namespace RocketRace
 	}
 	float Clock::GetTimeBetweenCounts(int64_t start, int64_t stop) const noexcept
 	{
-		return static_cast<float>(stop - start) * m_SecPerCount;
+		return static_cast<float>(stop - start) * secPerCount;
 	}
 } // namespace RocketRace 

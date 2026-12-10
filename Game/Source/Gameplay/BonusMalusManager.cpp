@@ -13,7 +13,7 @@ namespace RocketRace
 {
 	void BonusMalusManager::Init() noexcept
 	{
-		timePixelisation	= -1;
+		pixelationTime	= -1;
 		timeResize			= -1;
 		timeColorEffect		= -1;
 		timeNight			= -1;
@@ -24,7 +24,7 @@ namespace RocketRace
 	}
 	void BonusMalusManager::Reset() noexcept
 	{
-		if (timePixelisation >= 0)	timePixelisation	= 0;
+		if (pixelationTime >= 0)	pixelationTime	= 0;
 		if (timeResize >= 1)		timeResize			= 1;
 		if (timeColorEffect >= 0)	timeColorEffect		= 0;
 		if (timeNight >= 0)			timeNight			= 0;
@@ -37,7 +37,7 @@ namespace RocketRace
 	void BonusMalusManager::Resize()
 	{
 		if (timeResize == -1) {
-			isFullScreen = WindowsEngine::GetInstance().GetFullScreenState();
+			isFullScreen = WindowsEngine::GetInstance().IsFullScreen();
 
 			RECT rc;
 			GetWindowRect(WindowsEngine::GetInstance().GetHWND(), &rc);
@@ -51,52 +51,52 @@ namespace RocketRace
 		timeResize = RESIZE_DURATION;
 	}
 
-	void BonusMalusManager::Pixelisation() noexcept
+	void BonusMalusManager::Pixelation() noexcept
 	{
-		timePixelisation = BONUS_MALUS_DURATION;
-		PostFXManager::GetInstance().SetPixelisation(true);
+		pixelationTime = BONUS_MALUS_DURATION;
+		PostFXManager::GetInstance().SetPixelationEnabled(true);
 	}
 
 	void BonusMalusManager::ColorEffect() noexcept
 	{
 		timeColorEffect = BONUS_MALUS_DURATION;
-		PostFXManager::GetInstance().SetInvColor(true);
+		PostFXManager::GetInstance().SetInvColorEnabled(true);
 	}
 
 	void BonusMalusManager::Night() noexcept
 	{
 		timeNight = BONUS_MALUS_DURATION;
 		LightManager::GetInstance().Night();
-		PostFXManager::GetInstance().SetBloom(true);
-		WindowsEngine::GetInstance().SetIsNight(true);
+		PostFXManager::GetInstance().SetBloomEnabled(true);
+		WindowsEngine::GetInstance().SetNight(true);
 	}
 
 	void BonusMalusManager::Boost() noexcept
 	{
 		timeBoost = BOOST_BLUR_DURATION;
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingBoost(true);
+		VehicleManager::GetInstance().GetVehicle()->SetTakingBoost(true);
 	}
 
 	void BonusMalusManager::SuperBoost() noexcept
 	{
 		timeSuperBoost = BOOST_BLUR_DURATION;
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperBoost(true);
+		VehicleManager::GetInstance().GetVehicle()->SetTakingSuperBoost(true);
 	}
 
 	void BonusMalusManager::SuperSuperBoost() noexcept
 	{
 		timeSuperSuperBoost = BOOST_BLUR_DURATION;
-		VehicleManager::GetInstance().GetVehicle()->SetIsTakingSuperSuperBoost(true);
+		VehicleManager::GetInstance().GetVehicle()->SetTakingSuperSuperBoost(true);
 	}
 
 	void BonusMalusManager::Update()
 	{
 		// ============ Pixelisation ============
-		if (timePixelisation >= 0)
+		if (pixelationTime >= 0)
 		{
-			if (timePixelisation == 0) PostFXManager::GetInstance().SetPixelisation(false);
+			if (pixelationTime == 0) PostFXManager::GetInstance().SetPixelationEnabled(false);
 
-			timePixelisation--;
+			pixelationTime--;
 		}
 
 		// ============ Resize ============
@@ -104,7 +104,7 @@ namespace RocketRace
 		{
 			timeResize--;
 
-			if (timeResize > 0 && WindowsEngine::GetInstance().GetFullScreenState() == true) {
+			if (timeResize > 0 && WindowsEngine::GetInstance().IsFullScreen() == true) {
 				WindowsEngine::GetInstance().GetDevice()->GetSwapChain()->SetFullscreenState(false, nullptr);
 			}
 
@@ -133,7 +133,7 @@ namespace RocketRace
 
 			if (timeColorEffect == 0)
 			{
-				PostFXManager::GetInstance().SetInvColor(false);
+				PostFXManager::GetInstance().SetInvColorEnabled(false);
 				PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(0);
 			}
 			timeColorEffect--;
@@ -144,8 +144,8 @@ namespace RocketRace
 		{
 			if (timeNight == 0) {
 				LightManager::GetInstance().Day();
-				PostFXManager::GetInstance().SetBloom(false);
-				WindowsEngine::GetInstance().SetIsNight(false);
+				PostFXManager::GetInstance().SetBloomEnabled(false);
+				WindowsEngine::GetInstance().SetNight(false);
 			}
 			timeNight--;
 		}

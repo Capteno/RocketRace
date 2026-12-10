@@ -14,8 +14,8 @@ namespace RocketRace
 		std::unique_ptr<SpriteRenderer> mesh;
 
 	public:
-		void SetMesh(std::unique_ptr<SpriteRenderer> _mesh) noexcept {
-			mesh = std::move(_mesh);
+		void SetMesh(std::unique_ptr<SpriteRenderer> newMesh) noexcept {
+			mesh = std::move(newMesh);
 		}
 		void Init();
 		void Quit() noexcept;

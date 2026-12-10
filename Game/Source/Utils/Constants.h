@@ -154,18 +154,18 @@ namespace RocketRace
 																				//
 	const     physx::PxQuat		INIT_ROT_VEHICLE =									//
 							physx::PxQuat(physx::PxPi, physx::PxVec3(0.0f, 1.0f, 0.0f)) *			//
-							physx::PxQuat(-2.4f*physx::PxPi/6.0f, physx::PxVec3(1.0f, 0.0f, 0.0f));	//
+							physx::PxQuat(2.4f*physx::PxPi/6.0f, physx::PxVec3(1.0f, 0.0f, 0.0f));	//
 	const	  physx::PxTransform	INIT_TRANSFORM_VEHICLE(								//
 							physx::PxVec3(	0.0f,										//
 									210.0f,										// 
-									563.0f),									//
+									-563.0f),									//
 									INIT_ROT_VEHICLE);							//
 																				//
 	// ================================= VACHE ================================	//  
 																				//
 	constexpr float			FORCE_COW			= 80000.0f;						//
-	constexpr float			DENSITY_COW		= 10.0f;						//
-	constexpr float			DIFF_RADIUS_COW	= -2.0f;						//
+	constexpr float			DENSITY_COW			= 10.0f;						//
+	constexpr float			DIFF_RADIUS_COW		= -2.0f;						//
 																				// 
 	// ================================= PENGUIN ============================== //  
 																				//
@@ -181,8 +181,8 @@ namespace RocketRace
 																				// 
 	// ================================ TUNNEL ================================	// 
 																				//
-	const	  physx::PxTransform	INIT_TRANSFORM_TUNNEL(								//
-							physx::PxVec3(	0.0f, 0.0f, RADIUS_PLANET));				//
+	const	  physx::PxTransform	INIT_TRANSFORM_TUNNEL(						//
+					physx::PxVec3(	0.0f, 0.0f, RADIUS_PLANET));				//
 	constexpr float			X_TUNNEL			= 38.0f;						//
 	constexpr float			Y_TUNNEL			= 280.0f;						//
 	constexpr float			Z_TUNNEL			= 130.0f;						//

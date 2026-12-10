@@ -21,30 +21,30 @@ namespace RocketRace
 {
 	Vehicle::Vehicle()
 	{
-		gPhysics = PhysXManager::GetInstance().GetPhysics();
-		gScene = PhysXManager::GetInstance().GetScene();
+		physics = PhysXManager::GetInstance().GetPhysics();
+		scene = PhysXManager::GetInstance().GetScene();
 
 		//PxMaterial* vehicleMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); //décommenter pour encore plus de rebond!
 		//vehicleMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-		//gMaterial = vehicleMaterial;
-		gMaterial = PhysXManager::GetInstance().GetMaterial();
+		//material = vehicleMaterial;
+		material = PhysXManager::GetInstance().GetMaterial();
 
-		gFoundation = PhysXManager::GetInstance().GetFoundation();
+		foundation = PhysXManager::GetInstance().GetFoundation();
 
 	}
 
-	Vehicle::Vehicle(std::unique_ptr<Object3D> _mesh) {
-		mesh = std::move(_mesh);
+	Vehicle::Vehicle(std::unique_ptr<Object3D> newMesh) {
+		mesh = std::move(newMesh);
 
-		gPhysics = PhysXManager::GetInstance().GetPhysics();
-		gScene = PhysXManager::GetInstance().GetScene();
+		physics = PhysXManager::GetInstance().GetPhysics();
+		scene = PhysXManager::GetInstance().GetScene();
 
 		//PxMaterial* vehicleMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); //décommenter pour encore plus de rebond!
 		//vehicleMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-		//gMaterial = vehicleMaterial;
-		gMaterial = PhysXManager::GetInstance().GetMaterial();
+		//material = vehicleMaterial;
+		material = PhysXManager::GetInstance().GetMaterial();
 
-		gFoundation = PhysXManager::GetInstance().GetFoundation();
+		foundation = PhysXManager::GetInstance().GetFoundation();
 
 		Init();
 	}
@@ -54,16 +54,16 @@ namespace RocketRace
 		Cleanup();
 	}
 
-	void Vehicle::initMaterialFrictionTable() noexcept
+	void Vehicle::InitMaterialFrictionTable() noexcept
 	{
 		//Each physx material can be mapped to a tire friction value on a per tire basis.
 		//If a material is encountered that is not mapped to a friction value, the friction value used is the specified default value.
 		//In this snippet there is only a single material so there can only be a single mapping between material and friction.
 		//In this snippet the same mapping is used by all tires.
-		gPhysXMaterialFrictions[0].friction = 1.0f;
-		gPhysXMaterialFrictions[0].material = gMaterial;
-		gPhysXDefaultMaterialFriction = 1.0f;
-		gNbPhysXMaterialFrictions = 1;
+		physXMaterialFrictions[0].friction = 1.0f;
+		physXMaterialFrictions[0].material = material;
+		physXDefaultMaterialFriction = 1.0f;
+		physXMaterialFrictionCount = 1;
 	}
 
 	void Vehicle::UpdateMaterialFrictionTable(bool isOnIce) {
@@ -71,44 +71,44 @@ namespace RocketRace
 		//isOnIce = !isOnIce;
 
 		if (isOnIce) {
-			gPhysXDefaultMaterialFriction = 0.4f;
+			physXDefaultMaterialFriction = 0.4f;
 
 		}
 		else {
-			gPhysXDefaultMaterialFriction = 1.0f;
+			physXDefaultMaterialFriction = 1.0f;
 		}
 
-		setPhysXIntegrationParams(gVehicle.mBaseParams.axleDescription,
-			gPhysXMaterialFrictions, gNbPhysXMaterialFrictions, gPhysXDefaultMaterialFriction,
-			gVehicle.mPhysXParams);
+		setPhysXIntegrationParams(vehicle.mBaseParams.axleDescription,
+			physXMaterialFrictions, physXMaterialFrictionCount, physXDefaultMaterialFriction,
+			vehicle.mPhysXParams);
 	}
 
 	bool Vehicle::Init()
 	{
 		static const EngineDriveVehicle defaultVehicle{};	// ~20 Ko : en static plutôt que temporaire sur la pile (C6262)
-		gVehicle = defaultVehicle;
+		vehicle = defaultVehicle;
 
-		PxInitVehicleExtension(*gFoundation);
+		PxInitVehicleExtension(*foundation);
 
-		initMaterialFrictionTable();
+		InitMaterialFrictionTable();
 
 		//Load the params from json or set directly.
-		if (!readBaseParamsFromJsonFile(gVehicleDataPath.c_str(), "Base.json", gVehicle.mBaseParams))
+		if (!readBaseParamsFromJsonFile(vehicleDataPath.c_str(), "Base.json", vehicle.mBaseParams))
 			return false;
-		setPhysXIntegrationParams(gVehicle.mBaseParams.axleDescription,
-			gPhysXMaterialFrictions, gNbPhysXMaterialFrictions, gPhysXDefaultMaterialFriction,
-			gVehicle.mPhysXParams);
-		if (!readEngineDrivetrainParamsFromJsonFile(gVehicleDataPath.c_str(), "EngineDrive.json",
-			gVehicle.mEngineDriveParams))
+		setPhysXIntegrationParams(vehicle.mBaseParams.axleDescription,
+			physXMaterialFrictions, physXMaterialFrictionCount, physXDefaultMaterialFriction,
+			vehicle.mPhysXParams);
+		if (!readEngineDrivetrainParamsFromJsonFile(vehicleDataPath.c_str(), "EngineDrive.json",
+			vehicle.mEngineDriveParams))
 			return false;
 
 		//Set the states to default.
-		if (!gVehicle.initialize(*gPhysics, PxCookingParams(PxTolerancesScale()), *gMaterial, EngineDriveVehicle::eDIFFTYPE_FOURWHEELDRIVE))
+		if (!vehicle.initialize(*physics, PxCookingParams(PxTolerancesScale()), *material, EngineDriveVehicle::eDIFFTYPE_FOURWHEELDRIVE))
 		{
 			return false;
 		}
 
-		rigidBody = gVehicle.mPhysXState.physxActor.rigidBody;
+		rigidBody = vehicle.mPhysXState.physxActor.rigidBody;
 
 		for (PxU32 i = 0; i < 1; i++) // il faut laisser 1 pour le vehicule
 		{
@@ -127,14 +127,14 @@ namespace RocketRace
 			shape->setSimulationFilterData(vehicleFilterData);
 		}
 
-		gVehicle.setUpActor(*gScene, INIT_TRANSFORM_VEHICLE, gVehicleName);
+		vehicle.setUpActor(*scene, INIT_TRANSFORM_VEHICLE, vehicleName);
 
 		//Set the vehicle in 1st gear.
-		gVehicle.mEngineDriveState.gearboxState.currentGear = gVehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
-		gVehicle.mEngineDriveState.gearboxState.targetGear = gVehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
+		vehicle.mEngineDriveState.gearboxState.currentGear = vehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
+		vehicle.mEngineDriveState.gearboxState.targetGear = vehicle.mEngineDriveParams.gearBoxParams.neutralGear + 1;
 
 		//Set the vehicle to use the automatic gearbox.
-		gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
+		vehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
 
 		//Set up the simulation context.
 		//The snippet is set up with
@@ -142,21 +142,21 @@ namespace RocketRace
 		//b) x as the lateral axis
 		//c) y as the vertical axis.
 		//d) metres  as the lengthscale.
-		gVehicleSimulationContext.setToDefault();
-		gVehicleSimulationContext.frame.lngAxis = PxVehicleAxes::ePosZ;
-		gVehicleSimulationContext.frame.latAxis = PxVehicleAxes::ePosX;
-		gVehicleSimulationContext.frame.vrtAxis = PxVehicleAxes::ePosY;
-		gVehicleSimulationContext.scale.scale = 1.0f;
-		gVehicleSimulationContext.gravity = PxVec3(0.0f, 0.0f, 0.0f);
-		gVehicleSimulationContext.physxScene = gScene;
-		gVehicleSimulationContext.physxActorUpdateMode = PxVehiclePhysXActorUpdateMode::eAPPLY_VELOCITY;
+		vehicleSimulationContext.setToDefault();
+		vehicleSimulationContext.frame.lngAxis = PxVehicleAxes::ePosZ;
+		vehicleSimulationContext.frame.latAxis = PxVehicleAxes::ePosX;
+		vehicleSimulationContext.frame.vrtAxis = PxVehicleAxes::ePosY;
+		vehicleSimulationContext.scale.scale = 1.0f;
+		vehicleSimulationContext.gravity = PxVec3(0.0f, 0.0f, 0.0f);
+		vehicleSimulationContext.physxScene = scene;
+		vehicleSimulationContext.physxActorUpdateMode = PxVehiclePhysXActorUpdateMode::eAPPLY_VELOCITY;
 
 		return true;
 	}
 
 	void Vehicle::Cleanup()
 	{
-		gVehicle.destroy();
+		vehicle.destroy();
 
 		PxCloseVehicleExtension();
 	}
@@ -191,9 +191,9 @@ namespace RocketRace
 
 		//Forward integrate the vehicle by a single timestep.
 		//Apply substepping at low forward speed to improve simulation fidelity.
-		const PxU8 nbSubsteps = (forwardSpeed < 5.0f ? 6 : 2);
-		gVehicle.mComponentSequence.setSubsteps(gVehicle.mComponentSequenceSubstepGroupHandle, nbSubsteps);
-		gVehicle.step(timestep, gVehicleSimulationContext);
+		const PxU8 substepCount = (forwardSpeed < 5.0f ? 6 : 2);
+		vehicle.mComponentSequence.setSubsteps(vehicle.mComponentSequenceSubstepGroupHandle, substepCount);
+		vehicle.step(timestep, vehicleSimulationContext);
 	}
 
 	void Vehicle::Update() {
@@ -219,25 +219,25 @@ namespace RocketRace
 	}
 
 	void Vehicle::HandleInput() noexcept {
-		if (pressKeyAccel) {
-			gVehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
-			gVehicle.mCommandState.throttle = 1.0f;
+		if (isAccelKeyPressed) {
+			vehicle.mTransmissionCommandState.targetGear = PxVehicleEngineDriveTransmissionCommandState::eAUTOMATIC_GEAR;
+			vehicle.mCommandState.throttle = 1.0f;
 		}
-		else if (pressKeyBrake) {
-			gVehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
-			gVehicle.mCommandState.throttle = 1.0f;
+		else if (isBrakeKeyPressed) {
+			vehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
+			vehicle.mCommandState.throttle = 1.0f;
 			PostFXManager::GetInstance().GetBloomPostFX().get()->SetBloomIntensityRL(2.0);
 		}
 		else {
-			gVehicle.mCommandState.throttle = 0.0f;
+			vehicle.mCommandState.throttle = 0.0f;
 			PostFXManager::GetInstance().GetBloomPostFX().get()->SetBloomIntensityRL(1.0);
 		}
 
-		if (pressKeyLeft)
-			gVehicle.mCommandState.steer = 1.0f;
-		else if (pressKeyRight)
-			gVehicle.mCommandState.steer = -1.0f;
+		if (isLeftKeyPressed)
+			vehicle.mCommandState.steer = 1.0f;
+		else if (isRightKeyPressed)
+			vehicle.mCommandState.steer = -1.0f;
 		else
-			gVehicle.mCommandState.steer = 0.0f;
+			vehicle.mCommandState.steer = 0.0f;
 	}
 } // namespace RocketRace

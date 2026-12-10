@@ -21,10 +21,10 @@ namespace RocketRace
 		bool isHit = false;
 
 	public:
-		Penguin(physx::PxTransform tranform, bool isInBiomeA, bool withHat);
+		Penguin(physx::PxTransform tranform, bool isInBiomeA, bool hasHat);
 		~Penguin() = default;
 
-		void SetIsHit(bool _bool) noexcept { isHit = _bool; }
+		void SetHit(bool value) noexcept { isHit = value; }
 
 		virtual void Update() override;
 	};

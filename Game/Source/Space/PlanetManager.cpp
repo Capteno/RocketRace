@@ -56,10 +56,10 @@ namespace RocketRace
 			OBJLoader loaderPlanet;
 			loaderPlanet.Load(LoadParams{ "PlaneteEau.obj", DataPath("Models/Global/") });
 
-			std::unique_ptr<MeshObject> pPlanetDX = std::make_unique<MeshObject>(loaderPlanet);
-			pPlanetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
+			std::unique_ptr<MeshObject> planetDX = std::make_unique<MeshObject>(loaderPlanet);
+			planetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
-			pSphere = std::make_unique<GameObject>(std::move(pPlanetDX), std::move(physicsBody));
+			sphere = std::make_unique<GameObject>(std::move(planetDX), std::move(physicsBody));
 		}
 	}
 
@@ -83,31 +83,31 @@ namespace RocketRace
 		loaderMountain221.Load(LoadParams{ "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
 		loaderMountain222.Load(LoadParams{ "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain111, "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain112, "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain111, "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain112, "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain121, "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain122, "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain121, "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain122, "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain211, "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain212, "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain211, "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain212, "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain221, "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		pMountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain222, "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain221, "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain222, "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 	}
 
 	void PlanetManager::InitTriggerEquator() {
 		OBJLoader loaderTriggerEquator;
 		loaderTriggerEquator.Load(LoadParams{ "PlanTriggerEquateur.obj", DataPath("Models/Global/") });
 
-		pEquator = CreationWithBlender::CreateGlobalCollidersCooked(loaderTriggerEquator, "PlanTriggerEquateur.obj", DataPath("Models/Global/"), ObjectType::DeadZone, true);
+		equator = CreationWithBlender::CreateGlobalCollidersCooked(loaderTriggerEquator, "PlanTriggerEquateur.obj", DataPath("Models/Global/"), ObjectType::DeadZone, true);
 	}
 	// ==================================================================================================================================================== //
 	// ====================================================================== RUNNING ===================================================================== //
 	// ==================================================================================================================================================== //
 
 	void PlanetManager::SimulateGravity() {
-		pCurrentBiome->SimulateGravity();
+		currentBiome->SimulateGravity();
 	}
 
 	void PlanetManager::Update() {
@@ -118,54 +118,54 @@ namespace RocketRace
 
 			UpdateSoundsNewBiome();								// Mis à jour des sons/OST du nouveau biome
 
-			SetIsChangingBiome(false);
+			SetChangingBiome(false);
 		}
 		else {
-			pCurrentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome actuel & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+			currentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome actuel & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
 		}
-		pCurrentBiome->Update();
+		currentBiome->Update();
 	}
 
 	void PlanetManager::UpdateCurrentBiome() noexcept {
-		Biome* temp = pCurrentBiome;
-		pCurrentBiome = pOtherBiome;
-		pOtherBiome = temp;
+		Biome* temp = currentBiome;
+		currentBiome = otherBiome;
+		otherBiome = temp;
 	}
 
 	void PlanetManager::UpdatePhysXActors() {
-		pOtherBiome->RemoveAllActorsFromPhysXScene();			// On enlève tous les acteurs du biome que l'on vient de quitter
-		pCurrentBiome->AddDynamicsActorsToPhysXScene();			// On ajoute tous les acteurs dynamiques au biome courant
-		pCurrentBiome->AddStaticActorsToPhysXScene();			// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+		otherBiome->RemoveAllActorsFromPhysXScene();			// On enlève tous les acteurs du biome que l'on vient de quitter
+		currentBiome->AddDynamicsActorsToPhysXScene();			// On ajoute tous les acteurs dynamiques au biome courant
+		currentBiome->AddStaticActorsToPhysXScene();			// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
 
-		if (pCurrentBiome->GetAnimals().size() > 0)
-			pCurrentBiome->ReplaceAnimals();					// On replace les animaus qu'on a envoyé dans l'espace intergalactique (pauvre vache)
+		if (currentBiome->GetAnimals().size() > 0)
+			currentBiome->ReplaceAnimals();					// On replace les animaus qu'on a envoyé dans l'espace intergalactique (pauvre vache)
 
-		pCurrentBiome->ReplaceBonusMalus();						// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
+		currentBiome->ReplaceBonusMalus();						// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
 	}
 
 	void PlanetManager::UpdateSoundsNewBiome() {
-		if (pCurrentBiome == &biomeWarm) { AudioManager::GetInstance().OnEntryBiomeWarm(); }
+		if (currentBiome == &biomeWarm) { AudioManager::GetInstance().OnEntryBiomeWarm(); }
 		else { AudioManager::GetInstance().OnEntryBiomeCold(); }
 	}
 
 	void PlanetManager::Draw() {
 
-		for (auto& mountain : pMountains) {
+		for (auto& mountain : mountains) {
 			mountain->GetMesh()->Draw();
 		}
 
-		pSphere->GetMesh()->Draw();
-		pCurrentBiome->Draw();
+		sphere->GetMesh()->Draw();
+		currentBiome->Draw();
 	}
 
 	void PlanetManager::DrawShadowMap(LightId lightId) {
 
-		for (auto& mountain : pMountains) {
+		for (auto& mountain : mountains) {
 			mountain->GetMesh()->DrawShadowMap(lightId);
 		}
 
-		pSphere->GetMesh()->DrawShadowMap(lightId);
+		sphere->GetMesh()->DrawShadowMap(lightId);
 
-		pCurrentBiome->DrawShadowMap(lightId);
+		currentBiome->DrawShadowMap(lightId);
 	}
 } // namespace RocketRace

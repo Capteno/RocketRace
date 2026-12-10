@@ -5,7 +5,7 @@
 #include "Light/LightManager.h"
 #include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 #include "Resources/resource.h"
 #include "Utils/DXCreate.h"
 

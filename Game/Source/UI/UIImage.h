@@ -8,12 +8,12 @@ namespace RocketRace
 	class UIImage : public UIElement
 	{
 	public :
-		UIImage(DirectX::XMFLOAT2 _position, DirectX::XMFLOAT2 _size, size_t k, const std::function<void()>& _f)
+		UIImage(DirectX::XMFLOAT2 position, DirectX::XMFLOAT2 size, size_t k, const std::function<void()>& action)
 		{
-			positionRatio = _position;
-			sizeRatio = _size;
+			positionRatio = position;
+			sizeRatio = size;
 			key = k;
-			f = _f;
+			onClick = action;
 		}
 	};
 } // namespace RocketRace

@@ -37,9 +37,9 @@ namespace RocketRace
 		void InitTrees();
 		void InitHaybales();
 		void InitBarriers();
-		void InitPlots();
+		void InitCones();
 
-		void InitBoostsMysteries();
+		void InitBoostsAndMysteryBoxes();
 
 		void InitAnimals();
 		void InitCows();

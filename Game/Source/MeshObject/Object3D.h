@@ -16,20 +16,20 @@ namespace RocketRace
 	class Object3D {
 	protected:
 		Transform transform;
-		BoundingBox AABBWorld = BoundingBox();
+		BoundingBox aabbWorld = BoundingBox();
 
-		DeviceD3D11* pDevice = nullptr;
+		DeviceD3D11* device = nullptr;
 
 		const Mesh* mesh = nullptr;
 
 		// Pour les effets et shaders
-		ComPtr<ID3D11Buffer> pConstantBuffer;
+		ComPtr<ID3D11Buffer> constantBuffer;
 
 		// Shader
-		ID3DX11Effect* pEffect = nullptr;
-		ID3DX11EffectTechnique* pTechnique = nullptr;
-		ID3DX11EffectPass* pPass = nullptr;
-		ID3D11InputLayout* pVertexLayout = nullptr;
+		ID3DX11Effect* effect = nullptr;
+		ID3DX11EffectTechnique* technique = nullptr;
+		ID3DX11EffectPass* pass = nullptr;
+		ID3D11InputLayout* vertexLayout = nullptr;
 
 	public:
 		Object3D() noexcept;
@@ -38,7 +38,7 @@ namespace RocketRace
 		virtual void Draw() = 0;
 		virtual void DrawShadowMap(LightId /*lightId*/) {}	// Seuls les maillages qui projettent une ombre la redéfinissent
 
-		const BoundingBox& GetBoundingBox() noexcept { return AABBWorld; }
+		const BoundingBox& GetBoundingBox() noexcept { return aabbWorld; }
 		void UpdateBoundingBoxWorld();
 
 		void UpdateMatScaling(DirectX::XMMATRIX newMatScaling) {

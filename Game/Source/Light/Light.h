@@ -20,7 +20,7 @@ namespace RocketRace
 
 		LightParams lightParams;
 
-		ID3D11ShaderResourceView* pMask = nullptr;
+		ID3D11ShaderResourceView* mask = nullptr;
 
 		float currentHeight = 0;
 
@@ -33,13 +33,13 @@ namespace RocketRace
 		DirectX::XMVECTOR GetDirLight() const noexcept { return dirLight; }
 		DirectX::XMVECTOR GetUpLight() const noexcept { return upLight; }
 
-		void SetAmbient(DirectX::XMVECTOR ambient) noexcept { lightParams.Ambient = ambient; }
-		void SetDiffuse(DirectX::XMVECTOR diffuse) noexcept { lightParams.Diffuse = diffuse; }
-		void SetSpecular(DirectX::XMVECTOR specular) noexcept { lightParams.Specular = specular; }
+		void SetAmbient(DirectX::XMVECTOR ambient) noexcept { lightParams.ambient = ambient; }
+		void SetDiffuse(DirectX::XMVECTOR diffuse) noexcept { lightParams.diffuse = diffuse; }
+		void SetSpecular(DirectX::XMVECTOR specular) noexcept { lightParams.specular = specular; }
 
 		LightParams GetLightParams(DirectX::XMMATRIX matWorld) noexcept;
 
-		ID3D11ShaderResourceView* GetMask() const noexcept { return pMask; }
+		ID3D11ShaderResourceView* GetMask() const noexcept { return mask; }
 
 		std::vector<DirectX::XMFLOAT4> GetPlanes() const { return planes; }
 

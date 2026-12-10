@@ -2,7 +2,7 @@
 #include "Device/DeviceD3D11.h"
 #include "Light/LightId.h"
 #include "MeshObject/MeshObject.h"
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 
 namespace RocketRace
 {

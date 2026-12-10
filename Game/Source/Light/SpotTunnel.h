@@ -18,7 +18,7 @@ namespace RocketRace
 		SpotTunnel() = default;
 		~SpotTunnel() = default;
 
-		void Init(float angle, int timeInit, int _delay);
+		void Init(float angle, int timeInit, int newDelay);
 		void Update();
 		DirectX::XMVECTOR GetColor() const noexcept;
 		void SetTimeDelay(int value) noexcept { timeDelay = value; }

@@ -1,5 +1,5 @@
 #include "stdafx.h"
-#include "Light/ProjTunnel.h"
+#include "Light/TunnelFloodlight.h"
 
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "UI/UIManager.h"
@@ -15,9 +15,9 @@ using namespace physx;
 
 namespace RocketRace
 {
-	void ProjTunnel::Init(float _angle)
+	void TunnelFloodlight::Init(float angle)
 	{
-		deviationAngle = _angle;
+		deviationAngle = angle;
 
 		lightParams.isProj = true;
 		matProj = XMMatrixPerspectiveFovLH(PROJ_FOV, 2.0f, PROJ_NEAR_PLANE, PROJ_FAR_PLANE);
@@ -34,12 +34,12 @@ namespace RocketRace
 		ExtractFrustumPlanes(matViewProj);
 	}
 
-	void ProjTunnel::Update()
+	void TunnelFloodlight::Update()
 	{
 		const bool isInTunnel = VehicleManager::GetInstance().GetVehicle()->IsInTunnel();
 
 		if (isInTunnel) {
-			pMask = UIManager::GetInstance().GetTextureTimeHalfTurn();
+			mask = UIManager::GetInstance().GetTextureTimeHalfTurn();
 
 			PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 			PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
@@ -67,8 +67,8 @@ namespace RocketRace
 
 
 
-			lightParams.Position = posLight;
-			lightParams.Diffuse = XMVECTOR{ 1.0f, 1.0f, 1.0f, 0.0f };
+			lightParams.position = posLight;
+			lightParams.diffuse = XMVECTOR{ 1.0f, 1.0f, 1.0f, 0.0f };
 
 			matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 
@@ -77,7 +77,7 @@ namespace RocketRace
 			ExtractFrustumPlanes(matViewProj);
 		}
 		else {
-			lightParams.Diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
+			lightParams.diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
 		}
 	}
 } // namespace RocketRace

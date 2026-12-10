@@ -33,8 +33,8 @@ namespace RocketRace
 {
 	float Biome::time = 0;
 
-	void Biome::EraseAllBoostsMysteries() {
-		EraseAllMysteries();
+	void Biome::EraseAllBoostsAndMysteryBoxes() {
+		EraseAllMysteryBoxes();
 		EraseAllBoosts();
 	}
 
@@ -63,10 +63,10 @@ namespace RocketRace
 
 	void Biome::EraseAllBoosts() {
 		std::erase_if(visTriggers, [](const std::unique_ptr<GameObject>& visTrigger) {
-			PxShape* pShape = nullptr;
-			visTrigger.get()->GetActor()->getShapes(&pShape, 1);
-			if (!pShape) return false;
-			const PxU32 word0 = pShape->getSimulationFilterData().word0;
+			PxShape* shape = nullptr;
+			visTrigger.get()->GetActor()->getShapes(&shape, 1);
+			if (!shape) return false;
+			const PxU32 word0 = shape->getSimulationFilterData().word0;
 			return word0 == ToIndex(ObjectType::Boost) || word0 == ToIndex(ObjectType::SuperBoost) || word0 == ToIndex(ObjectType::SuperSuperBoost);
 		});
 	}
@@ -75,7 +75,7 @@ namespace RocketRace
 	// =================================================================== MYSTERIES BOX ================================================================== //
 	// ==================================================================================================================================================== //
 
-	void Biome::InitMysteriesBox(std::string filePath, bool isInBiomeA) {
+	void Biome::InitMysteryBoxes(std::string filePath, bool isInBiomeA) {
 		std::ifstream file(filePath);
 		if (!file.is_open()) { return; }
 
@@ -96,26 +96,25 @@ namespace RocketRace
 		for (size_t i = 0; i <= NB_POS_MYSTERIES_BOX; ++i) { numbers.push_back(i); }
 
 		std::shuffle(numbers.begin(), numbers.end(), gen);
-		std::vector<size_t> random_numbers(numbers.begin(), numbers.begin() + NB_MYSTERIES_BOX);
+		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + NB_MYSTERIES_BOX);
 
 		for (size_t i = 0; i < NB_MYSTERIES_BOX; ++i) {
-			const size_t index = random_numbers[i];
+			const size_t index = randomNumbers[i];
 			if (index < allQuatXY.size()) {
 				CreateVisTrigger(
 					PxQuat(allQuatXY[index].x, allQuatXY[index].y, allQuatXY[index].z, allQuatXY[index].w), 
 					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
 					isInBiomeA,
-					ObjectType::MysterieBox);
+					ObjectType::MysteryBox);
 			}
 		}
 	}
 
-	void Biome::AddMysteriesBox(std::string filePath, bool isInBiomeA) {
+	void Biome::AddMysteryBoxes(std::string filePath, bool isInBiomeA) {
 		std::ifstream file(filePath);
 		if (!file.is_open()) { return; }
 
 		std::vector<PxVec4> freeQuatXY;
-
 		std::string line;
 		while (std::getline(file, line)) {
 			std::istringstream lineStream(line);
@@ -132,25 +131,25 @@ namespace RocketRace
 		for (size_t i = 0; i <= freeQuatXY.size(); ++i) { numbers.push_back(i); }
 
 		std::shuffle(numbers.begin(), numbers.end(), gen);
-		std::vector<size_t> random_numbers(numbers.begin(), numbers.begin() + nbMysterieBoxTaken);
+		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + takenMysteryBoxCount);
 
-		for (unsigned int i = 0; i < nbMysterieBoxTaken; ++i) {
-			const size_t index = random_numbers[i];
+		for (unsigned int i = 0; i < takenMysteryBoxCount; ++i) {
+			const size_t index = randomNumbers[i];
 			if (index < freeQuatXY.size()) {
 				CreateVisTrigger(
 					PxQuat(freeQuatXY[index].x, freeQuatXY[index].y, freeQuatXY[index].z, freeQuatXY[index].w), 
 					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
 					isInBiomeA,
-					ObjectType::MysterieBox);
+					ObjectType::MysteryBox);
 			}
 		}
 	}
 
-	void Biome::EraseAllMysteries() {
+	void Biome::EraseAllMysteryBoxes() {
 		std::erase_if(visTriggers, [](const std::unique_ptr<GameObject>& visTrigger) {
-			PxShape* pShape = nullptr;
-			visTrigger.get()->GetActor()->getShapes(&pShape, 1);
-			return pShape && pShape->getSimulationFilterData().word0 == ToIndex(ObjectType::MysterieBox);
+			PxShape* shape = nullptr;
+			visTrigger.get()->GetActor()->getShapes(&shape, 1);
+			return shape && shape->getSimulationFilterData().word0 == ToIndex(ObjectType::MysteryBox);
 		});
 	}
 
@@ -165,11 +164,11 @@ namespace RocketRace
 	}
 
 	void Biome::RemoveAllActorsFromPhysXScene() {
-		PxScene* pScene = PhysXManager::GetInstance().GetScene();
+		PxScene* scene = PhysXManager::GetInstance().GetScene();
 
-		PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
-		std::vector<PxRigidActor*> actors(nbActors);
-		pScene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
+		PxU32 actorCount = scene->getNbActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC);
+		std::vector<PxRigidActor*> actors(actorCount);
+		scene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), actorCount);
 
 		for (auto& actor : actors) {
 
@@ -177,7 +176,7 @@ namespace RocketRace
 				actor != PlanetManager::GetInstance().GetSphere()->GetActor()		&&		
 				actor != SpaceManager::GetInstance().GetStorm()->GetActor()		&&
 				actor != PlanetManager::GetInstance().GetEquator()->GetActor())		{
-				pScene->removeActor(*actor);
+				scene->removeActor(*actor);
 			}
 		}
 	}
@@ -194,19 +193,19 @@ namespace RocketRace
 	}
 
 	void Biome::RemoveStaticActorsFromPhysXScene() {
-		PxScene* pScene = PhysXManager::GetInstance().GetScene();
+		PxScene* scene = PhysXManager::GetInstance().GetScene();
 
 		// Faire une méthode pour avoir tous les acteurs statiques
-		PxU32 nbActors = pScene->getNbActors(PxActorTypeFlag::eRIGID_STATIC);
-		std::vector<PxRigidActor*> actors(nbActors);
-		pScene->getActors(PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), nbActors);
+		PxU32 actorCount = scene->getNbActors(PxActorTypeFlag::eRIGID_STATIC);
+		std::vector<PxRigidActor*> actors(actorCount);
+		scene->getActors(PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), actorCount);
 
 		for (auto& actor : actors) {
 
 			if (actor != PlanetManager::GetInstance().GetSphere()->GetActor()		&&
 				actor != SpaceManager::GetInstance().GetStorm()->GetActor()		&&
 				actor != PlanetManager::GetInstance().GetEquator()->GetActor()	){
-				pScene->removeActor(*actor);
+				scene->removeActor(*actor);
 			}
 		}
 	}
@@ -236,8 +235,8 @@ namespace RocketRace
 			}
 		});
 
-		const auto& pMountains = PlanetManager::GetInstance().GetMountains();
-		std::for_each(pMountains.begin(), pMountains.end(), [](auto& mountain) {
+		const auto& mountains = PlanetManager::GetInstance().GetMountains();
+		std::for_each(mountains.begin(), mountains.end(), [](auto& mountain) {
 			if (PhysXManager::GetInstance().IsActorInAreaVehicle(mountain->GetActor())) {
 				PhysXManager::GetInstance().GetScene()->addActor(*mountain->GetActor());
 			}
@@ -252,7 +251,6 @@ namespace RocketRace
 		}
 
 		for (auto& visTrigger : visTriggers) {
-
 			// === ROTATION POUR PHYSX === //
 			PxTransform currentTransform = visTrigger->GetActor()->getGlobalPose();
 			PxVec3 upAxis = currentTransform.p.getNormalized();
@@ -260,7 +258,7 @@ namespace RocketRace
 			currentTransform.q = rotation * currentTransform.q;
 
 			// === OSCILLATION PHYSX === //
-			float displacement = AMPLITUDE_OSCI * sinf(SPEED_OSCI * time);
+			float displacement = AMPLITUDE_OSCI * (sinf(SPEED_OSCI * time) - sinf(SPEED_OSCI * (time-0.01f)));
 			PxVec3 oscillatedPosition = currentTransform.p + (upAxis * displacement);
 			currentTransform.p = oscillatedPosition;
 
@@ -277,40 +275,37 @@ namespace RocketRace
 
 		const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
-		for (auto& pCollider : colliders) {
-			GameObject* gameObject = pCollider.first.get();
-			std::pair<unsigned int, unsigned int> turnInfos = pCollider.second;
+		for (auto& collider : colliders) {
+			GameObject* gameObject = collider.first.get();
+			std::pair<unsigned int, unsigned int> turnInfos = collider.second;
 
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
 				gameObject->GetMesh()->Draw();
 			}
 		}
 
-		for (auto& pBackSet : backSets) {
-			pBackSet->Draw();
+		for (auto& backdrop : backdrops) {
+			backdrop->Draw();
 		}
 
 		for (auto& animal : animals) {
 			animal->GetMesh()->Draw();
 		}
 
-		for (auto& pVisTrigger : visTriggers) {
+		for (auto& visTrigger : visTriggers) {
 
 			// === ROTATION POUR DIRECTX11 === //
-			PxTransform currentTransform = pVisTrigger->GetActor()->getGlobalPose();
-			PxVec3 upAxis = currentTransform.p.getNormalized();
+			PxTransform currentTransform = visTrigger->GetActor()->getGlobalPose();
 			XMFLOAT4 quaternion(-currentTransform.q.x, currentTransform.q.y, currentTransform.q.z, -currentTransform.q.w);
 			XMVECTOR xmQuaternion = XMLoadFloat4(&quaternion);
 			XMMATRIX rotationMatrix = XMMatrixRotationQuaternion(xmQuaternion);
 
 			// === OSCILLATION DIRECTX11 === //
-			float displacement = AMPLITUDE_OSCI * sinf(SPEED_OSCI * time);
-			PxVec3 oscillatedPosition = currentTransform.p + (upAxis * displacement);
-			XMMATRIX translationMatrix = XMMatrixTranslation(-oscillatedPosition.x, oscillatedPosition.y, oscillatedPosition.z);
+			const XMMATRIX translationMatrix = XMMatrixTranslation(-currentTransform.p.x, currentTransform.p.y, currentTransform.p.z);
 
 			// === MAJ MATRICES === //
-			pVisTrigger->GetMesh()->UpdateMatRotationTranslation(rotationMatrix, translationMatrix);
-			pVisTrigger->GetMesh()->Draw();
+			visTrigger->GetMesh()->UpdateMatRotationTranslation(rotationMatrix, translationMatrix);
+			visTrigger->GetMesh()->Draw();
 		}
 	}
 
@@ -318,9 +313,9 @@ namespace RocketRace
 
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
-		for (auto& pCollider : colliders) {
-			GameObject* gameObject = pCollider.first.get();
-			std::pair<int, int> turnInfos = pCollider.second;
+		for (auto& collider : colliders) {
+			GameObject* gameObject = collider.first.get();
+			std::pair<int, int> turnInfos = collider.second;
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
 				gameObject->GetMesh()->DrawShadowMap(lightId);
 			}
@@ -330,12 +325,12 @@ namespace RocketRace
 			animal->GetMesh()->DrawShadowMap(lightId);
 		}
 
-		for (auto& pBackSet : backSets) {
-			pBackSet->DrawShadowMap(lightId);
+		for (auto& backdrop : backdrops) {
+			backdrop->DrawShadowMap(lightId);
 		}
 
-		for (auto& pVisTrigger : visTriggers) {
-			pVisTrigger->GetMesh()->DrawShadowMap(lightId);
+		for (auto& visTrigger : visTriggers) {
+			visTrigger->GetMesh()->DrawShadowMap(lightId);
 		}
 	}
 
@@ -358,13 +353,13 @@ namespace RocketRace
 		if (physicsBody.Actor()) {
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
-			std::unique_ptr<MeshObject> pDirectX = std::make_unique<MeshObject>(loader);
-			pDirectX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
+			std::unique_ptr<MeshObject> directX = std::make_unique<MeshObject>(loader);
+			directX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
-			auto pVisTrigger = std::make_unique<GameObject>(std::move(pDirectX), std::move(physicsBody));
-			pVisTrigger.get()->GetActor()->userData = pVisTrigger.get();
+			auto visTrigger = std::make_unique<GameObject>(std::move(directX), std::move(physicsBody));
+			visTrigger.get()->GetActor()->userData = visTrigger.get();
 
-			visTriggers.push_back(std::move(pVisTrigger));
+			visTriggers.push_back(std::move(visTrigger));
 		}
 	}
 
@@ -380,16 +375,10 @@ namespace RocketRace
 		}
 	}
 
-	bool Biome::IsQuatFree(PxQuat quat) {
-		const PxVec3 centerToPosOBJ = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
-		const PxVec3 positionOBJ = centerToPosOBJ * (RADIUS_PLANET + 3.0f);
-		const PxQuat rotation = PhysXManager::GetInstance().GetQuaternionWithPos(centerToPosOBJ);
-
-		auto it = std::find_if(visTriggers.begin(), visTriggers.end(), [&positionOBJ, &rotation](const auto& visTrigger) {
-			return visTrigger->GetActor()->getGlobalPose().p == positionOBJ /* &&
-				visTrigger->GetActor()->getGlobalPose().q == rotation*/;
+	bool Biome::IsQuatFree(PxQuat quat) {	
+		const PxVec3 dir = PhysXManager::GetInstance().GetVecCenterPosOBJWithBlenderQuat(quat);
+		return std::none_of(visTriggers.begin(), visTriggers.end(), [&dir](const auto& visTrigger) {
+			return visTrigger->GetActor()->getGlobalPose().p.getNormalized().dot(dir) > 0.9999f; // mêmedirection depuis le centre
 			});
-
-		return it == visTriggers.end();		// Si on trouve un élément, cela signifie qu'il n'est pas libre
 	}
 } // namespace RocketRace

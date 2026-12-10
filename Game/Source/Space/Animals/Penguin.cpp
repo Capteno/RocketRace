@@ -19,9 +19,9 @@ namespace RocketRace
 {
 	namespace
 	{
-		std::unique_ptr<Object3D> MakePenguinMesh(bool withHat) {
+		std::unique_ptr<Object3D> MakePenguinMesh(bool hasHat) {
 			std::unique_ptr<MeshObject> m;
-			if (!withHat) {
+			if (!hasHat) {
 				m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguin());
 			}
 			else {
@@ -32,8 +32,8 @@ namespace RocketRace
 		}
 	}
 
-	Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool withHat) :
-		GameObject(MakePenguinMesh(withHat), PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, ObjectType::Penguin))
+	Penguin::Penguin(PxTransform transform, bool isInBiomeA, bool hasHat) :
+		GameObject(MakePenguinMesh(hasHat), PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, PxVec3(1.0f, 1.0f, 1.0f), DENSITY_PENGUIN, ObjectType::Penguin))
 	{
 		// === Création de la hitbox === //
 		if (physicsBody.Actor())

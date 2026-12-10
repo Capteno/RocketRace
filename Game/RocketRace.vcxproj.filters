@@ -199,6 +199,12 @@
     <ClCompile Include="Source\UI\SpriteRenderer.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
+    <ClCompile Include="Source\UI\SpriteVertex.cpp">
+      <Filter>Source\UI</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshObject\BoundingBox.cpp">
+      <Filter>Source\MeshObject</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Utils\Chronometer.cpp">
       <Filter>Source\Utils</Filter>
     </ClCompile>
@@ -232,7 +238,7 @@
     <ClCompile Include="Source\Input\InputManager.cpp">
       <Filter>Source\Input</Filter>
     </ClCompile>
-    <ClCompile Include="Source\PhysX\HandleContact.cpp">
+    <ClCompile Include="Source\PhysX\ContactListener.cpp">
       <Filter>Source\PhysX</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\SpaceManager.cpp">
@@ -331,7 +337,7 @@
     <ClCompile Include="Source\Effects\PostFX\RadialBlur.cpp">
       <Filter>Source\Effects\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Light\ProjTunnel.cpp">
+    <ClCompile Include="Source\Light\TunnelFloodlight.cpp">
       <Filter>Source\Light</Filter>
     </ClCompile>
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp">
@@ -420,7 +426,10 @@
     <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\physxintegration\PhysXIntegration.h">
       <Filter>ThirdParty\PhysX\snippetvehicle2common\physxintegration</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Resources\Loader.h">
+    <ClInclude Include="Source\Resources\ILoader.h">
+      <Filter>Source\Resources</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Resources\LoadParams.h">
       <Filter>Source\Resources</Filter>
     </ClInclude>
     <ClInclude Include="Source\Resources\OBJLoader.h">
@@ -457,6 +466,9 @@
       <Filter>ThirdParty\ImGui</Filter>
     </ClInclude>
     <ClInclude Include="Source\UI\SpriteRenderer.h">
+      <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\UI\SpriteVertex.h">
       <Filter>Source\UI</Filter>
     </ClInclude>
     <ClInclude Include="Source\UI\TextRenderer.h">
@@ -504,7 +516,7 @@
     <ClInclude Include="Source\Input\InputManager.h">
       <Filter>Source\Input</Filter>
     </ClInclude>
-    <ClInclude Include="Source\PhysX\HandleContact.h">
+    <ClInclude Include="Source\PhysX\ContactListener.h">
       <Filter>Source\PhysX</Filter>
     </ClInclude>
     <ClInclude Include="Source\Space\SpaceManager.h">
@@ -624,13 +636,19 @@
     <ClInclude Include="Source\Effects\PostFX\RadialBlur.h">
       <Filter>Source\Effects\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Light\ProjTunnel.h">
+    <ClInclude Include="Source\Light\TunnelFloodlight.h">
       <Filter>Source\Light</Filter>
     </ClInclude>
     <ClInclude Include="Source\GameObject\PhysicsBody.h">
       <Filter>Source\GameObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\MeshObject\Mesh.h">
+      <Filter>Source\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\MeshObject\BoundingBox.h">
+      <Filter>Source\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\MeshObject\Material.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\MeshObject\MeshRenderer.h">
@@ -642,6 +660,7 @@
     <ClInclude Include="Source\MeshObject\MeshManager.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
+    <ClInclude Include="resource.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Icons\Planet.ico">

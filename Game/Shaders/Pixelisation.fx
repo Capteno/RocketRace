@@ -25,11 +25,13 @@ SamplerState clampSampler
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 {
-	int2 cTexint = int2(vs.coordTex * 64);
+	int pixel = 18;
+	int2 resolution = int2(1920, 1080);
+	float2 tex = vs.coordTex * resolution;
+	tex = int2(tex / pixel) * pixel;
+	tex = tex / resolution;
     
-	float2 ctx2 = float2(cTexint) / 64.0;
-    
-	return textureEntree.Sample(clampSampler, ctx2);
+	return textureEntree.Sample(clampSampler, tex);
 }
 
 technique11 MiniPhong

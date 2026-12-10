@@ -6,15 +6,15 @@
 
 namespace RocketRace
 {
-	inline std::function<void()> f_pause = []() noexcept {
+	inline std::function<void()> pauseAction = []() noexcept {
 		switch (WindowsEngine::GetInstance().GetGameState()) {
-			case GAME:
-				WindowsEngine::GetInstance().SetGameState(PAUSE);
+			case GameState::Game:
+				WindowsEngine::GetInstance().SetGameState(GameState::Pause);
 				Chronometer::GetInstance().Pause();
 				break;
 
-			case PAUSE:
-				WindowsEngine::GetInstance().SetGameState(GAME);
+			case GameState::Pause:
+				WindowsEngine::GetInstance().SetGameState(GameState::Game);
 				Chronometer::GetInstance().Resume();
 				break;
 
@@ -23,12 +23,12 @@ namespace RocketRace
 		}
 	};
 
-	inline std::function<void()> f_restart = []() {
+	inline std::function<void()> restartAction = []() {
 		BonusMalusManager::GetInstance().Reset();
 		BonusMalusManager::GetInstance().Update();
 
 		SpaceManager::GetInstance().RestartGame();
-		WindowsEngine::GetInstance().SetGameState(COUNTDOWN);
+		WindowsEngine::GetInstance().SetGameState(GameState::Countdown);
 
 		CameraManager::GetInstance().ResetToThirdPersonCamera();
 
@@ -42,25 +42,25 @@ namespace RocketRace
 		UIManager::GetInstance().ResetTimeHalfTurn();
 	};
 
-	inline std::function<void()> f_quit = []() noexcept {
+	inline std::function<void()> quitAction = []() noexcept {
 		WindowsEngine::GetInstance().Quit();
 	};
 
-	inline std::function<void()> f_fullscreen = []() {
+	inline std::function<void()> fullScreenAction = []() {
 		WindowsEngine::GetInstance().ChangeFullScreen();
 	};
 
-	inline std::function<void()> f_play = []() {
-		WindowsEngine::GetInstance().SetGameState(COUNTDOWN);
+	inline std::function<void()> playAction = []() {
+		WindowsEngine::GetInstance().SetGameState(GameState::Countdown);
 		AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
 	};
 
-	inline std::function<void()> f_volumeUp = []() {
+	inline std::function<void()> volumeUpAction = []() {
 		AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 		AudioManager::GetInstance().RaiseVolume();
 	};
 
-	inline std::function<void()> f_volumeDown = []() {
+	inline std::function<void()> volumeDownAction = []() {
 		AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
 		AudioManager::GetInstance().DecreaseVolume();
 	};

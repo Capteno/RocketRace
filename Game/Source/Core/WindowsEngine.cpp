@@ -37,14 +37,14 @@ namespace RocketRace
 
 		InitWindow();											// Fenêtre et DirectInput
 		
-		pDevice = std::make_unique<DeviceD3D11>(CDS_FULL_SCREEN, hMainWnd);	// Initialisation du dispositif de rendu
+		device = std::make_unique<DeviceD3D11>(DisplayMode::FullScreen, hMainWnd);	// Initialisation du dispositif de rendu
 		pendingWidth = pendingHeight = 0;
 
 		InitRandom();
 
 		LoadingScreen::GetInstance().Init();
 
-		pDevice->Present();
+		device->Present();
 		ReadScore();
 
 		OBJLoaderManager::GetInstance().InitLoaders();			// Initialisation de tous les chargeurs OBJ redondant
@@ -74,8 +74,8 @@ namespace RocketRace
 		PROFILE_BEGIN("1 FRAME");
 		PROFILE_END("1 FRAME");
 
-		NextTime = m_Clock.GetTimeCount();						// Initialisation du temps de l'animation
-		PreviousCounterTime = NextTime;							// Initialisation du temps de l'animation
+		nextTime = clock.GetTimeCount();						// Initialisation du temps de l'animation
+		previousCounterTime = nextTime;							// Initialisation du temps de l'animation
 		LoadingScreen::GetInstance().Quit();
 		RenderScene();											// Preparation de la première image
 
@@ -94,14 +94,14 @@ namespace RocketRace
 
 	bool WindowsEngine::InitAppInstance() noexcept
 	{
-		TCHAR szTitle[MAX_LOADSTRING];					// Le texte de la barre de titre
+		TCHAR title[MAX_LOADSTRING];					// Le texte de la barre de titre
 
 		// Initialise les chaînes globales
-		LoadString(hAppInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
-		LoadString(hAppInstance, IDC_ROCKETRACE, szWindowClass, MAX_LOADSTRING);
+		LoadString(hAppInstance, IDS_APP_TITLE, title, MAX_LOADSTRING);
+		LoadString(hAppInstance, IDC_ROCKETRACE, windowClass, MAX_LOADSTRING);
 
 		MyRegisterClass(hAppInstance); // Enregistre la classe de fenêtre
-		hMainWnd = CreateWindow(szWindowClass, szTitle, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hAppInstance, NULL); // Crée la fenêtre principale
+		hMainWnd = CreateWindow(windowClass, title, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hAppInstance, NULL); // Crée la fenêtre principale
 
 		if (!hMainWnd)
 		{
@@ -128,7 +128,7 @@ namespace RocketRace
 		wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
 		wcex.hbrBackground = 0;
 		wcex.lpszMenuName = 0;      //MAKEINTRESOURCE(IDC_ROCKETRACE);    CREER DES PROBLEMES EN FULLSCREEN AVEC IMGUI
-		wcex.lpszClassName = szWindowClass;
+		wcex.lpszClassName = windowClass;
 		wcex.hIconSm = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
 		return RegisterClassEx(&wcex);
 	}
@@ -146,43 +146,43 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WindowsEngine::Run() {
-		while (bLoop)
+		while (isRunning)
 		{
 			UpdateFrame();
 		}
 	}
 
-	void WindowsEngine::UpdateFrame(bool earlyPresent) {
+	void WindowsEngine::UpdateFrame(bool isEarlyPresent) {
 		ProcessMessages(); // Conditions d'arrêt, interface, messages Windows
 
-		if (bLoop) {
-			Animation(earlyPresent);
+		if (isRunning) {
+			Animation(isEarlyPresent);
 		}
 	}
 
-	void WindowsEngine::Animation(bool earlyPresent) {
-		const int64_t CurrentCounterTime = m_Clock.GetTimeCount();	// Méthode pour lire l’heure et calculer le temps écoulé
-		const float ElapsedTime = m_Clock.GetTimeBetweenCounts(PreviousCounterTime, CurrentCounterTime);
+	void WindowsEngine::Animation(bool isEarlyPresent) {
+		const int64_t currentCounterTime = clock.GetTimeCount();	// Méthode pour lire l’heure et calculer le temps écoulé
+		const float elapsedTime = clock.GetTimeBetweenCounts(previousCounterTime, currentCounterTime);
 
-		if (ElapsedTime > FRAME_INTERVAL || !earlyPresent) {
+		if (elapsedTime > FRAME_INTERVAL || !isEarlyPresent) {
 			PROFILE_BEGIN("1 FRAME");
-			if (earlyPresent)
-				pDevice->Present();
+			if (isEarlyPresent)
+				device->Present();
 
 			ApplyPendingResize();
 
-			UpdateScene(ElapsedTime);	// On met à jour la scène
+			UpdateScene(elapsedTime);	// On met à jour la scène
 			RenderScene();				// On rend l’image sur la surface de travail (tampon d’arrière plan) 
 
-			if (!earlyPresent)
-				pDevice->Present(); // Utile pendant les resize de fenêtre
+			if (!isEarlyPresent)
+				device->Present(); // Utile pendant les resize de fenêtre
 
-			PreviousCounterTime = CurrentCounterTime; // Calcul du temps du prochain affichage
+			previousCounterTime = currentCounterTime; // Calcul du temps du prochain affichage
 			PROFILE_END("1 FRAME");
 		}
 	}
 
-	void WindowsEngine::UpdateScene(float ElapsedTime) {
+	void WindowsEngine::UpdateScene(float elapsedTime) {
 		PROFILE("UPDATE");
 
 		BonusMalusManager::GetInstance().Update();			// On met à jour les bonus/malus
@@ -192,12 +192,12 @@ namespace RocketRace
 		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
 
-		if (gameState == GAME || gameState == COUNTDOWN) {
-			CameraManager::GetInstance().HandleCameras(ElapsedTime);
+		if (gameState == GameState::Game || gameState == GameState::Countdown) {
+			CameraManager::GetInstance().HandleCameras(elapsedTime);
 			LightManager::GetInstance().Update();				// On met à jour les lumières
 		}
 
-		if (gameState == GAME) {
+		if (gameState == GameState::Game) {
 			PhysXManager::GetInstance().StepPhysics();		// On simule la physique
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			ParticleManager::GetInstance().Update();			// On met à jour les particules
@@ -209,12 +209,12 @@ namespace RocketRace
 
 	void WindowsEngine::RenderScene() {
 		PROFILE("RENDER");
-		if (gameState == LOADING) {
+		if (gameState == GameState::Loading) {
 			LoadingScreen::GetInstance().Draw();
 			return;
 		}
 
-		if (gameState == GAME || gameState == PAUSE || gameState == COUNTDOWN) {
+		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
 
 			// ===== Shadow Maps =====
 			BeginRenderShadowMaps();
@@ -232,7 +232,7 @@ namespace RocketRace
 		// ===== Scene & Post FX =====
 		PostFXManager::GetInstance().BeginRenderPostFX();
 
-		if (gameState == GAME || gameState == PAUSE || gameState == COUNTDOWN) {
+		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
 			SpaceManager::GetInstance().Draw(); // On dessine la scène
 
 			BeginRenderTransparent();
@@ -245,7 +245,7 @@ namespace RocketRace
 
 		PostFXManager::GetInstance().EndRenderPostFX();
 
-		if (gameState == GAME || gameState == PAUSE || gameState == COUNTDOWN) {
+		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
 			// ===== UI =====
 			BeginRenderMiniMap();
 			UIManager::GetInstance().UpdateMiniMap();
@@ -267,12 +267,12 @@ namespace RocketRace
 		MSG msg;
 
 		// Y-a-t'il un message Windows à traiter?
-		if (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+		while (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
 		{
 			// Est-ce un message de fermeture ?
 			if (msg.message == WM_QUIT)
 			{
-				bLoop = false;
+				isRunning = false;
 			}
 
 			// distribuer le message
@@ -282,7 +282,7 @@ namespace RocketRace
 				::DispatchMessage(&msg);
 			}
 		}
-		return bLoop;
+		return isRunning;
 	}
 
 	//  WM_COMMAND	- traite le menu de l'application
@@ -312,29 +312,29 @@ namespace RocketRace
 
 		case WM_SETFOCUS:
 		{
-			WindowsEngine* const pEngine = instance;	// nullptr si le moteur est déjà détruit (ex. MessageBox d'erreur de WinMain)
-			if (pEngine && !pEngine->HasFocus()) {
+			WindowsEngine* const engine = instance;	// nullptr si le moteur est déjà détruit (ex. MessageBox d'erreur de WinMain)
+			if (engine && !engine->HasFocus()) {
 				InputManager::GetInstance().Acquire();
-				pEngine->SetFocus(true);
+				engine->SetFocus(true);
 			}
 
 			return DefWindowProc(hWnd, message, wParam, lParam);
 		}
 		case WM_KILLFOCUS:
 		{
-			WindowsEngine* const pEngine = instance;
-			if (pEngine && pEngine->HasFocus()) {
-				pEngine->SetFocus(false);
+			WindowsEngine* const engine = instance;
+			if (engine && engine->HasFocus()) {
+				engine->SetFocus(false);
 			}
 			break;
 		}
 		case WM_ACTIVATEAPP:
 		{
 			// Ca fix le alt-tab pendant le chargement
-			WindowsEngine* const pEngine = instance;
-			if (pEngine && pEngine->GetDevice()) 
+			WindowsEngine* const engine = instance;
+			if (engine && engine->GetDevice()) 
 			{
-				pEngine->GetDevice()->GetSwapChain()->GetFullscreenState(nullptr, nullptr);
+				engine->GetDevice()->GetSwapChain()->GetFullscreenState(nullptr, nullptr);
 			}
 			break;
 		}
@@ -350,19 +350,19 @@ namespace RocketRace
 		}
 		case WM_TIMER:
 		{
-			WindowsEngine* pEngine = instance;
-			if (wParam == TIMER && pEngine)
+			WindowsEngine* engine = instance;
+			if (wParam == TIMER && engine)
 			{
-				pEngine->UpdateFrame(false);
+				engine->UpdateFrame(false);
 			}
 			break;
 		}
 		case WM_SIZE:
 		{
-			WindowsEngine* pEngine = instance;
-			if (pEngine && wParam != SIZE_MINIMIZED) {
-				pEngine->pendingWidth = LOWORD(lParam);
-				pEngine->pendingHeight = HIWORD(lParam);
+			WindowsEngine* engine = instance;
+			if (engine && wParam != SIZE_MINIMIZED) {
+				engine->pendingWidth = LOWORD(lParam);
+				engine->pendingHeight = HIWORD(lParam);
 			}
 			return 0;
 		}
@@ -373,39 +373,39 @@ namespace RocketRace
 	}
 
 	void WindowsEngine::BeginRenderMiniMap() {
-		pDevice->SetViewPort(static_cast<int>(pDevice->GetHeight()/2.75f), static_cast<int>(pDevice->GetHeight()/ 2.75f));
+		device->SetViewPort(static_cast<int>(device->GetHeight()/2.75f), static_cast<int>(device->GetHeight()/ 2.75f));
 	}
 	void WindowsEngine::EndRenderMiniMap() {
-		pDevice->SetViewPort(pDevice->GetWidth(), pDevice->GetHeight());
+		device->SetViewPort(device->GetWidth(), device->GetHeight());
 	}
 
 	void WindowsEngine::BeginRenderTransparent() {
-		pDevice->EnableAlphaBlend();
-		pDevice->DisableDepthBuffer();
+		device->EnableAlphaBlend();
+		device->DisableDepthBuffer();
 	}
 
 	void WindowsEngine::EndRenderTransparent() {
-		pDevice->DisableAlphaBlend();
-		pDevice->EnableDepthBuffer();
+		device->DisableAlphaBlend();
+		device->EnableDepthBuffer();
 	}
 
 	void WindowsEngine::BeginRenderShadowMaps() {
-		pDevice->SetViewPort(2048, 2048);
-		pDevice->DisableClipping();
+		device->SetViewPort(2048, 2048);
+		device->DisableClipping();
 	}
 
 	void WindowsEngine::MidRenderShadowMaps(LightId lightId) {
 
-		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
-		ID3D11DepthStencilView* pShadowMapDSV = pDevice->GetShadowMapDSV(lightId);
+		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
+		ID3D11DepthStencilView* shadowMapDSV = device->GetShadowMapDSV(lightId);
 
-		pImmediateContext->ClearDepthStencilView(pShadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
-		pImmediateContext->OMSetRenderTargets(0, nullptr, pShadowMapDSV);
+		immediateContext->ClearDepthStencilView(shadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
+		immediateContext->OMSetRenderTargets(0, nullptr, shadowMapDSV);
 	}
 
 	void WindowsEngine::EndRenderShadowMaps() {
-		pDevice->SetViewPort(pDevice->GetWidth(), pDevice->GetHeight());
-		pDevice->EnableClipping();
+		device->SetViewPort(device->GetWidth(), device->GetHeight());
+		device->EnableClipping();
 	}
 
 	// ==================================================================================================================================================== //
@@ -438,8 +438,8 @@ namespace RocketRace
 		const int height = disHeight(gen);
 
 		// Position de la fenêtre
-		const int maxPosX = pDevice->GetScreenWidth() - width;
-		const int maxPosY = pDevice->GetScreenHeight() - height;
+		const int maxPosX = device->GetScreenWidth() - width;
+		const int maxPosY = device->GetScreenHeight() - height;
 
 		disPosX = std::uniform_int_distribution<>(0, maxPosX);
 		disPosY = std::uniform_int_distribution<>(0, maxPosY);
@@ -459,9 +459,9 @@ namespace RocketRace
 	{
 		if (pendingWidth == 0 || pendingHeight == 0) return;
 
-		if (pendingWidth == pDevice->GetWidth() && pendingHeight == pDevice->GetHeight()) return;
+		if (pendingWidth == device->GetWidth() && pendingHeight == device->GetHeight()) return;
 
-		pDevice->UpdateSize(pendingWidth, pendingHeight);
+		device->UpdateSize(pendingWidth, pendingHeight);
 		PostFXManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
 		CameraManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
 		UIManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
@@ -470,11 +470,11 @@ namespace RocketRace
 	void WindowsEngine::InitRandom() {
 		gen = std::mt19937(rd());
 
-		const int minWidth = static_cast<int>(MIN_WIDTH * pDevice->GetScreenWidth());
-		const int minHeight = static_cast<int>(MIN_HEIGHT * pDevice->GetScreenHeight());
+		const int minWidth = static_cast<int>(MIN_WIDTH * device->GetScreenWidth());
+		const int minHeight = static_cast<int>(MIN_HEIGHT * device->GetScreenHeight());
 
-		const int maxWidth = static_cast<int>(MAX_WIDTH * pDevice->GetScreenWidth());
-		const int maxHeight = static_cast<int>(MAX_HEIGHT * pDevice->GetScreenHeight());
+		const int maxWidth = static_cast<int>(MAX_WIDTH * device->GetScreenWidth());
+		const int maxHeight = static_cast<int>(MAX_HEIGHT * device->GetScreenHeight());
 
 		disWidth = std::uniform_int_distribution<>(minWidth, maxWidth);
 		disHeight = std::uniform_int_distribution<>(minHeight, maxHeight);
@@ -484,8 +484,8 @@ namespace RocketRace
 	{
 		// Un swap chain relâché en plein écran n'est jamais détruit et garde le device en vie (doc DXGI).
 		// À faire ici, avant la destruction des managers
-		if (pDevice) {
-			pDevice->GetSwapChain()->SetFullscreenState(FALSE, nullptr);
+		if (device) {
+			device->GetSwapChain()->SetFullscreenState(FALSE, nullptr);
 		}
 	}
 } // namespace RocketRace

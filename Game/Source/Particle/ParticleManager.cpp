@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Particle/ParticleManager.h"
 
 #include "Core/WindowsEngine.h"
@@ -18,13 +18,13 @@ namespace RocketRace
 		systems.push_back(std::move(particleSystem));
 	}
 	void ParticleManager::Update() {
-		if (WindowsEngine::GetInstance().GetGameState() != GAME) return;
+		if (WindowsEngine::GetInstance().GetGameState() != GameState::Game) return;
 		for (auto& system : systems) {
 			system->Frame(0.016f, WindowsEngine::GetInstance().GetDevice()->GetImmediateContext());
 		}
 	}
 	void ParticleManager::Render() {
-		if (WindowsEngine::GetInstance().GetGameState() != GAME && WindowsEngine::GetInstance().GetGameState() != PAUSE) return;
+		if (WindowsEngine::GetInstance().GetGameState() != GameState::Game && WindowsEngine::GetInstance().GetGameState() != GameState::Pause) return;
 		for (auto& system : systems) {
 			system->Render(WindowsEngine::GetInstance().GetDevice()->GetImmediateContext());
 		}

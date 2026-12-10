@@ -12,8 +12,8 @@ namespace RocketRace
 	class SpaceManager : public Singleton<SpaceManager>
 	{
 	private:
-		std::unique_ptr<Skybox> pObjectSkybox;
-		std::unique_ptr<GameObject> pStorm;
+		std::unique_ptr<Skybox> objectSkybox;
+		std::unique_ptr<GameObject> storm;
 
 		unsigned int level = 0;
 		bool isStormHemisphereTop = true;
@@ -21,8 +21,8 @@ namespace RocketRace
 	public:
 		float GetPercent(); // Distance en pourcentage entre le véhicule et la tempete
 
-		GameObject* GetStorm() noexcept { return pStorm.get(); }
-		bool GetIsStormHemisphereTop() const noexcept { return isStormHemisphereTop; }
+		GameObject* GetStorm() noexcept { return storm.get(); }
+		bool IsStormHemisphereTop() const noexcept { return isStormHemisphereTop; }
 
 		int  GetCurrentLevel() const noexcept { return level; }
 		void RestartLevel() noexcept { level = 1; VehicleManager::GetInstance().GetVehicle()->RestartLevel(); }

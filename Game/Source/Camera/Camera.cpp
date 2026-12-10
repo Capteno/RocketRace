@@ -8,29 +8,29 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	void Camera::Init(	const XMVECTOR& position_in,
-						const XMVECTOR& direction_in,
-						const XMVECTOR& up_in, 
+	void Camera::Init(	const XMVECTOR& newPosition,
+						const XMVECTOR& newDirection,
+						const XMVECTOR& newUp, 
 						float width, float height, 
-						CameraType _camType) {
+						CameraType type) {
 
-		camType = _camType;
+		camType = type;
 
-		position = position_in;
-		direction = XMVector3Normalize(direction_in);
-		up = XMVector3Normalize(up_in);
+		position = newPosition;
+		direction = XMVector3Normalize(newDirection);
+		up = XMVector3Normalize(newUp);
 
 		// Définir les matrices de vue et de projection
-		pMatView = XMMatrixLookAtLH(position_in, direction_in, up_in);
+		matView = XMMatrixLookAtLH(newPosition, newDirection, newUp);
 
 		UpdateSize(width, height);
 	}
 
 	void Camera::Update(bool /*instant*/) {
 		// Matrice de la vision
-		pMatView = XMMatrixLookAtLH(position, position + direction, up);
+		matView = XMMatrixLookAtLH(position, position + direction, up);
 		// Recalculer matViewProj
-		pMatViewProj = (pMatView) * (pMatProj);
+		matViewProj = (matView) * (matProj);
 	}
 
 	void Camera::Rotate(float deltaTime, float yaw, float pitch) noexcept {
@@ -64,7 +64,7 @@ namespace RocketRace
 
 				const float farPlane = (camType == CameraType::Free ) ? FAR_PLANE_FREE : FAR_PLANE;
 
-				pMatProj = XMMatrixPerspectiveFovLH(
+				matProj = XMMatrixPerspectiveFovLH(
 					fieldOfView,
 					aspectRatio,
 					NEAR_PLANE,
@@ -72,7 +72,7 @@ namespace RocketRace
 			}
 			else {
 				const float halfHeight = height / RATIO_HEIGHT;
-				pMatProj = XMMatrixOrthographicOffCenterLH(-halfHeight, halfHeight, -halfHeight, halfHeight, NEAR_PLANE, FAR_PLANE_FREE);
+				matProj = XMMatrixOrthographicOffCenterLH(-halfHeight, halfHeight, -halfHeight, halfHeight, NEAR_PLANE, FAR_PLANE_FREE);
 			}
 		}
 		Update();

@@ -24,7 +24,7 @@ namespace RocketRace
 		std::map<std::string, std::unique_ptr<UIElement>> uiBars;
 
 		// Doit vivre aussi longtemps que les polices créées à partir d'elle (déclarée avant fonts : détruite après)
-		std::unique_ptr<Gdiplus::PrivateFontCollection> pFontCollection;
+		std::unique_ptr<Gdiplus::PrivateFontCollection> fontCollection;
 		std::unique_ptr<Gdiplus::Font> font;
 		std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
 		int width = 0;
@@ -37,7 +37,7 @@ namespace RocketRace
 		DirectX::XMVECTOR camPosition = DirectX::XMVECTOR();
 		DirectX::XMMATRIX matViewProj = DirectX::XMMATRIX();
 		std::unique_ptr<SpriteRenderer> bar;
-		bool firstCallEndscreen = true;
+		bool isFirstEndScreenCall = true;
 		std::vector<std::pair<std::unique_ptr<Object3D>, std::pair<int, int>>>  obstaclesMiniMap;      // Obstacles
 		bool isDisplayed = true;
 
@@ -56,14 +56,14 @@ namespace RocketRace
 		DirectX::XMMATRIX GetMatViewProj() noexcept { return matViewProj; }
 		DirectX::XMVECTOR GetPosition() noexcept { return camPosition; }
 
-		void SetMesh(std::unique_ptr<SpriteRenderer> _mesh) noexcept {
-			mesh = std::move(_mesh);
+		void SetMesh(std::unique_ptr<SpriteRenderer> newMesh) noexcept {
+			mesh = std::move(newMesh);
 		}
-		void SetFont(std::unique_ptr<Gdiplus::Font> _font) noexcept {
-			font = std::move(_font);
+		void SetFont(std::unique_ptr<Gdiplus::Font> newFont) noexcept {
+			font = std::move(newFont);
 		}
-		void AddFont(std::string id, std::unique_ptr<Gdiplus::Font> _font) {
-			fonts.insert(std::pair{ id, std::move(_font) });
+		void AddFont(std::string id, std::unique_ptr<Gdiplus::Font> newFont) {
+			fonts.insert(std::pair{ id, std::move(newFont) });
 		}
 		void UpdateSize(int w, int h) noexcept {
 			width = w;
@@ -86,9 +86,9 @@ namespace RocketRace
 		void UpdateMiniMap();
 
 		void Init();
-		void AddUIText(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 _brushColor, DirectX::XMINT4 _backgroundColor, std::string fontId, AlignmentLine, AlignmentCol, const std::function<void()>& _f = nullptr);
-		void AddUIImage(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& _f = nullptr);
-		void AddUIBar(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& _f = nullptr);
+		void AddUIText(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 newBrushColor, DirectX::XMINT4 newBackgroundColor, std::string fontId, AlignmentLine, AlignmentCol, const std::function<void()>& action = nullptr);
+		void AddUIImage(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& action = nullptr);
+		void AddUIBar(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& action = nullptr);
 		void HandleInputs();
 		void UpdateUI();
 		void DetectClickOnButton(long x, long y);

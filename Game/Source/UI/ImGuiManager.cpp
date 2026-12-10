@@ -87,12 +87,15 @@ namespace RocketRace
 		if (ImGui::Button("SuperBoost"))
 			BonusMalusManager::GetInstance().SuperBoost();
 
-		bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
-		if (ImGui::Checkbox("PhysX Disabled !", &PhysXDisabled))
-			PhysXManager::GetInstance().SetPhysXDisabled(PhysXDisabled);
+		if (ImGui::Button("ReplaceBonusMalus"))
+			PlanetManager::GetInstance().GetBiomeWarm()->ReplaceBonusMalus();
 
-		bool bMute = AudioManager::GetInstance().GetMute();
-		if (ImGui::Checkbox("Mute", &bMute))
+		bool isPhysXDisabled = PhysXManager::GetInstance().IsPhysXDisabled();
+		if (ImGui::Checkbox("PhysX Disabled !", &isPhysXDisabled))
+			PhysXManager::GetInstance().SetPhysXDisabled(isPhysXDisabled);
+
+		bool isMuted = AudioManager::GetInstance().IsMuted();
+		if (ImGui::Checkbox("Mute", &isMuted))
 		{
 			AudioManager::GetInstance().OnMute();
 		}
@@ -114,19 +117,19 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("Contact"))
 		{
-			HandleContact* handleContact = PhysXManager::GetInstance().GetHandleContact();
+			ContactListener* contactListener = PhysXManager::GetInstance().GetContactListener();
 
-			bool stormContact = handleContact->GetStormContact();
-			if (ImGui::Checkbox("Storm Contact", &stormContact))
-				handleContact->SetStormContact(stormContact);
+			bool isStormContactEnabled = contactListener->IsStormContactEnabled();
+			if (ImGui::Checkbox("Storm Contact", &isStormContactEnabled))
+				contactListener->SetStormContactEnabled(isStormContactEnabled);
 
-			bool deadZoneContact = handleContact->GetDeadZoneContact();
-			if (ImGui::Checkbox("DeadZone Contact", &deadZoneContact))
-				handleContact->SetDeadZoneContact(deadZoneContact);
+			bool isDeadZoneContactEnabled = contactListener->IsDeadZoneContactEnabled();
+			if (ImGui::Checkbox("DeadZone Contact", &isDeadZoneContactEnabled))
+				contactListener->SetDeadZoneContactEnabled(isDeadZoneContactEnabled);
 
-			bool PhysXDisabled = PhysXManager::GetInstance().GetPhysXDisabled();
-			if (ImGui::Checkbox("PhysX Disabled", &PhysXDisabled))
-				PhysXManager::GetInstance().SetPhysXDisabled(PhysXDisabled);
+			bool isPhysXDisabled = PhysXManager::GetInstance().IsPhysXDisabled();
+			if (ImGui::Checkbox("PhysX Disabled", &isPhysXDisabled))
+				PhysXManager::GetInstance().SetPhysXDisabled(isPhysXDisabled);
 		}
 	}
 
@@ -138,7 +141,7 @@ namespace RocketRace
 				BonusMalusManager::GetInstance().Resize();
 
 			if (ImGui::Button("Pixel"))
-				BonusMalusManager::GetInstance().Pixelisation();
+				BonusMalusManager::GetInstance().Pixelation();
 
 			if (ImGui::Button("Color"))
 				BonusMalusManager::GetInstance().ColorEffect();
@@ -150,18 +153,18 @@ namespace RocketRace
 
 			if (ImGui::Button("Random")) {
 
-				const int nbRandomMalus = std::rand() % 100;
+				const int randomMalusCount = std::rand() % 100;
 
-				if (nbRandomMalus < 25) {
+				if (randomMalusCount < 25) {
 					//BonusMalusManager::GetInstance().Resize();
 				}
-				else if (nbRandomMalus < 50) {
+				else if (randomMalusCount < 50) {
 					BonusMalusManager::GetInstance().ColorEffect();
 				}
-				else if (nbRandomMalus < 75) {
-					BonusMalusManager::GetInstance().Pixelisation();
+				else if (randomMalusCount < 75) {
+					BonusMalusManager::GetInstance().Pixelation();
 				}
-				else if (nbRandomMalus < 100) {
+				else if (randomMalusCount < 100) {
 					BonusMalusManager::GetInstance().Night();
 				}
 			}
@@ -173,40 +176,40 @@ namespace RocketRace
 		if (ImGui::CollapsingHeader("Vehicle"))
 		{
 			// Vehicle
-			Vehicle* pVehicle = VehicleManager::GetInstance().GetVehicle();
+			Vehicle* vehicle = VehicleManager::GetInstance().GetVehicle();
 
-			PxTransform transform = pVehicle->GetRigidDynamic()->getGlobalPose();
+			PxTransform transform = vehicle->GetRigidDynamic()->getGlobalPose();
 			ImGui::Text("Position : %.2f %.2f %.2f", transform.p.x, transform.p.y, transform.p.z);
 			ImGui::Text("Rotation : %.2f %.2f %.2f %.2f", transform.q.x, transform.q.y, transform.q.z, transform.q.w);
 
-			PxBounds3 bounds = pVehicle->GetRigidDynamic()->getWorldBounds();
+			PxBounds3 bounds = vehicle->GetRigidDynamic()->getWorldBounds();
 			ImGui::Text("Bounds : %.2f %.2f %.2f %.2f %.2f %.2f", bounds.minimum.x, bounds.minimum.y, bounds.minimum.z, bounds.maximum.x, bounds.maximum.y, bounds.maximum.z);
 
-			PxVec3 velo = pVehicle->GetRigidDynamic()->getLinearVelocity();
+			PxVec3 velo = vehicle->GetRigidDynamic()->getLinearVelocity();
 			ImGui::Text("Linear Velocity : %.2f %.2f %.2f", velo.x, velo.y, velo.z);
 
-			float speed = pVehicle->GetCurrentSpeed();
+			float speed = vehicle->GetCurrentSpeed();
 			ImGui::Text("Speed : %.2f", speed);
 
-			PxVec3 veloAngleA = pVehicle->GetRigidDynamic()->getAngularAcceleration();
+			PxVec3 veloAngleA = vehicle->GetRigidDynamic()->getAngularAcceleration();
 			ImGui::Text("Angular Acceleration : %.2f %.2f %.2f", veloAngleA.x, veloAngleA.y, veloAngleA.z);
 
-			PxReal veloAngleAM = pVehicle->GetRigidDynamic()->getAngularAcceleration().magnitude();
+			PxReal veloAngleAM = vehicle->GetRigidDynamic()->getAngularAcceleration().magnitude();
 			ImGui::Text("Angular Acceleration Magnitude : %.2f", veloAngleAM);
 
-			PxReal veloAngleD = pVehicle->GetRigidDynamic()->getAngularDamping();
+			PxReal veloAngleD = vehicle->GetRigidDynamic()->getAngularDamping();
 			ImGui::Text("Angular Damping : %.2f", veloAngleD);
 
-			PxVec3 veloAngleV = pVehicle->GetRigidDynamic()->getAngularVelocity();
+			PxVec3 veloAngleV = vehicle->GetRigidDynamic()->getAngularVelocity();
 			ImGui::Text("Angular Velocity : %.2f %.2f %.2f", veloAngleV.x, veloAngleV.y, veloAngleV.z);
 
-			PxReal veloAngleVM = pVehicle->GetRigidDynamic()->getAngularVelocity().magnitude();
+			PxReal veloAngleVM = vehicle->GetRigidDynamic()->getAngularVelocity().magnitude();
 			ImGui::Text("Angular Velocity Magnitude : %.2f", veloAngleVM);
 
-			int gear = pVehicle->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear;
+			int gear = vehicle->GetVehiclePX()->mEngineDriveState.gearboxState.currentGear;
 			ImGui::Text("Gear : %i", gear);
 
-			float rpm = pVehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
+			float rpm = vehicle->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
 			ImGui::Text("RPM : %.2f", rpm);
 
 			const float percent = 1 - SpaceManager::GetInstance().GetPercent();
@@ -221,18 +224,18 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("Camera"))
 		{
-			bool seeFrustumCulling = CameraManager::GetInstance().GetSeeFrustumCulling();
-			if (ImGui::Checkbox("See Frustrum Culling", &seeFrustumCulling))
-				CameraManager::GetInstance().SetSeeFrustumCulling(seeFrustumCulling);
+			bool isFrustumCullingVisible = CameraManager::GetInstance().IsFrustumCullingVisible();
+			if (ImGui::Checkbox("See Frustrum Culling", &isFrustumCullingVisible))
+				CameraManager::GetInstance().SetFrustumCullingVisible(isFrustumCullingVisible);
 
-			bool seeShadowMap = LightManager::GetInstance().GetSeeShadowMap();
-			if (ImGui::Checkbox("See Shadow Map", &seeShadowMap))
-				LightManager::GetInstance().SetSeeShadowMap(seeShadowMap);
+			bool isShadowMapVisible = LightManager::GetInstance().IsShadowMapVisible();
+			if (ImGui::Checkbox("See Shadow Map", &isShadowMapVisible))
+				LightManager::GetInstance().SetShadowMapVisible(isShadowMapVisible);
 
-			Camera* pCurrentCamera = CameraManager::GetInstance().GetCurrentCamera();
-			XMVECTOR position = pCurrentCamera->GetPosition();
-			XMVECTOR direction = pCurrentCamera->GetDirection();
-			XMVECTOR up = pCurrentCamera->GetUp();
+			Camera* currentCamera = CameraManager::GetInstance().GetCurrentCamera();
+			XMVECTOR position = currentCamera->GetPosition();
+			XMVECTOR direction = currentCamera->GetDirection();
+			XMVECTOR up = currentCamera->GetUp();
 
 			ImGui::Text("Position : %.2f %.2f %.2f", XMVectorGetX(position), XMVectorGetY(position), XMVectorGetZ(position));
 			ImGui::Text("Direction : %.2f %.2f %.2f", XMVectorGetX(direction), XMVectorGetY(direction), XMVectorGetZ(direction));
@@ -289,8 +292,8 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("Autres"))
 		{
-			bool bFullScreen = WindowsEngine::GetInstance().GetFullScreenState();
-			ImGui::Text("FullScreen : %s", bFullScreen ? "true" : "false");
+			bool isFullScreen = WindowsEngine::GetInstance().IsFullScreen();
+			ImGui::Text("FullScreen : %s", isFullScreen ? "true" : "false");
 		}
 	}
 
@@ -311,88 +314,88 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("PostFX"))
 		{
-			bool bFXAA = PostFXManager::GetInstance().GetFXAA();
-			if (ImGui::Checkbox("FXAA", &bFXAA))
-				PostFXManager::GetInstance().SetFXAA(bFXAA);
+			bool isFXAAEnabled = PostFXManager::GetInstance().IsFXAAEnabled();
+			if (ImGui::Checkbox("FXAA", &isFXAAEnabled))
+				PostFXManager::GetInstance().SetFXAAEnabled(isFXAAEnabled);
 
-			std::unique_ptr<FXAA>& pFXAA = PostFXManager::GetInstance().GetFXAAPostFX();
+			std::unique_ptr<FXAA>& fxaa = PostFXManager::GetInstance().GetFXAAPostFX();
 
-			if (bFXAA)
+			if (isFXAAEnabled)
 			{
 				ImGui::Separator();
 
-				float fxaaContrastThreshold = pFXAA.get()->GetContrastThreshold();
+				float fxaaContrastThreshold = fxaa.get()->GetContrastThreshold();
 				if (ImGui::SliderFloat("Contrast Threshold", &fxaaContrastThreshold, 0.0312f, 0.0833f))
-					pFXAA.get()->SetContrastThreshold(fxaaContrastThreshold);
+					fxaa.get()->SetContrastThreshold(fxaaContrastThreshold);
 
-				float fxaaRelativeThreshold = pFXAA.get()->GetRelativeThreshold();
+				float fxaaRelativeThreshold = fxaa.get()->GetRelativeThreshold();
 				if (ImGui::SliderFloat("Relative Threshold", &fxaaRelativeThreshold, 0.063f, 0.333f))
-					pFXAA.get()->SetRelativeThreshold(fxaaRelativeThreshold);
+					fxaa.get()->SetRelativeThreshold(fxaaRelativeThreshold);
 
-				float fxaaSubpixelBlending = pFXAA.get()->GetSubpixelBlending();
+				float fxaaSubpixelBlending = fxaa.get()->GetSubpixelBlending();
 				if (ImGui::SliderFloat("Subpixel Blending", &fxaaSubpixelBlending, 0.0f, 1.0f))
-					pFXAA.get()->SetSubpixelBlending(fxaaSubpixelBlending);
+					fxaa.get()->SetSubpixelBlending(fxaaSubpixelBlending);
 
 				ImGui::Separator();
 			}
 
-			bool bBlooom = PostFXManager::GetInstance().GetBloom();
-			if (ImGui::Checkbox("Bloom", &bBlooom))
-				PostFXManager::GetInstance().SetBloom(bBlooom);
+			bool isBloomEnabled = PostFXManager::GetInstance().IsBloomEnabled();
+			if (ImGui::Checkbox("Bloom", &isBloomEnabled))
+				PostFXManager::GetInstance().SetBloomEnabled(isBloomEnabled);
 
-			std::unique_ptr<Bloom>& pBloom = PostFXManager::GetInstance().GetBloomPostFX();
+			std::unique_ptr<Bloom>& bloom = PostFXManager::GetInstance().GetBloomPostFX();
 
-			if (bBlooom)
+			if (isBloomEnabled)
 			{
 				ImGui::Separator();
 
-				float bloomIntensityHL = pBloom.get()->GetBloomIntensityHL();
+				float bloomIntensityHL = bloom.get()->GetBloomIntensityHL();
 				if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensityHL, 0.0f, 5.0f))
-					pBloom.get()->SetBloomIntensityHL(bloomIntensityHL);
+					bloom.get()->SetBloomIntensityHL(bloomIntensityHL);
 
-				float bloomIntensityRL = pBloom.get()->GetBloomIntensityRL();
+				float bloomIntensityRL = bloom.get()->GetBloomIntensityRL();
 				if (ImGui::SliderFloat("Bloom Intensity RL", &bloomIntensityRL, 0.0f, 5.0f))
-					pBloom.get()->SetBloomIntensityRL(bloomIntensityRL);
+					bloom.get()->SetBloomIntensityRL(bloomIntensityRL);
 
-				int BlurRadius = pBloom.get()->GetBlurRadius();
-				if (ImGui::SliderInt("Blur Radius", &BlurRadius, 1, 50))
-					pBloom.get()->SetBlurRadius(BlurRadius);
+				int blurRadius = bloom.get()->GetBlurRadius();
+				if (ImGui::SliderInt("Blur Radius", &blurRadius, 1, 50))
+					bloom.get()->SetBlurRadius(blurRadius);
 
 				ImGui::Separator();
 			}
 
-			bool bPixelisation = PostFXManager::GetInstance().GetPixelisation();
-			if (ImGui::Checkbox("Pixelisation", &bPixelisation))
-				PostFXManager::GetInstance().SetPixelisation(bPixelisation);
+			bool isPixelationEnabled = PostFXManager::GetInstance().IsPixelationEnabled();
+			if (ImGui::Checkbox("Pixelisation", &isPixelationEnabled))
+				PostFXManager::GetInstance().SetPixelationEnabled(isPixelationEnabled);
 
-			bool bDistortion = PostFXManager::GetInstance().GetDistortion();
-			if (ImGui::Checkbox("Distortion", &bDistortion))
-				PostFXManager::GetInstance().SetDistortion(bDistortion);
+			bool isDistortionEnabled = PostFXManager::GetInstance().IsDistortionEnabled();
+			if (ImGui::Checkbox("Distortion", &isDistortionEnabled))
+				PostFXManager::GetInstance().SetDistortionEnabled(isDistortionEnabled);
 
-			bool bRadialBlur = PostFXManager::GetInstance().GetRadialBlur();
-			if (ImGui::Checkbox("Radial Blur", &bRadialBlur))
-				PostFXManager::GetInstance().SetRadialBlur(bRadialBlur);
+			bool isRadialBlurEnabled = PostFXManager::GetInstance().IsRadialBlurEnabled();
+			if (ImGui::Checkbox("Radial Blur", &isRadialBlurEnabled))
+				PostFXManager::GetInstance().SetRadialBlurEnabled(isRadialBlurEnabled);
 
-			std::unique_ptr<RadialBlur>& pRadialBlur = PostFXManager::GetInstance().GetRadialBlurPostFX();
+			std::unique_ptr<RadialBlur>& radialBlur = PostFXManager::GetInstance().GetRadialBlurPostFX();
 
-			if (bRadialBlur)
+			if (isRadialBlurEnabled)
 			{
 				ImGui::Separator();
 
-				float blurLevel = pRadialBlur.get()->GetBlurLevel();
+				float blurLevel = radialBlur.get()->GetBlurLevel();
 				if (ImGui::SliderFloat("Blur level", &blurLevel, 0.0f, 10.0f))
-					pRadialBlur.get()->SetBlurLevel(blurLevel);
+					radialBlur.get()->SetBlurLevel(blurLevel);
 
 				ImGui::Separator();
 			}
 
-			bool bCursedRadialBlur = PostFXManager::GetInstance().GetCursedRadialBlur();
-			if (ImGui::Checkbox("Cursed Radial Blur", &bCursedRadialBlur))
-				PostFXManager::GetInstance().SetCursedRadialBlur(bCursedRadialBlur);
+			bool isCursedRadialBlurEnabled = PostFXManager::GetInstance().IsCursedRadialBlurEnabled();
+			if (ImGui::Checkbox("Cursed Radial Blur", &isCursedRadialBlurEnabled))
+				PostFXManager::GetInstance().SetCursedRadialBlurEnabled(isCursedRadialBlurEnabled);
 
-			bool bInvColor = PostFXManager::GetInstance().GetInvColor();
-			if (ImGui::Checkbox("Invert Color", &bInvColor))
-				PostFXManager::GetInstance().SetInvColor(bInvColor);
+			bool isInvColorEnabled = PostFXManager::GetInstance().IsInvColorEnabled();
+			if (ImGui::Checkbox("Invert Color", &isInvColorEnabled))
+				PostFXManager::GetInstance().SetInvColorEnabled(isInvColorEnabled);
 		}
 	}
 } // namespace RocketRace

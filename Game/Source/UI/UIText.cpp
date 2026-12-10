@@ -12,13 +12,13 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	UIText::UIText(std::unique_ptr<TextRenderer> _textRenderer, XMFLOAT2 _position, XMFLOAT2 _size, XMINT4 _brushColor, XMINT4 _backgroundColor, size_t k, const std::function<void()>& _f)
-		: textRenderer(std::move(_textRenderer)), brushColor(_brushColor), backgroundColor(_backgroundColor){
-		positionRatio = _position;
-		sizeRatio = _size;
+	UIText::UIText(std::unique_ptr<TextRenderer> newTextRenderer, XMFLOAT2 position, XMFLOAT2 size, XMINT4 newBrushColor, XMINT4 newBackgroundColor, size_t k, const std::function<void()>& action)
+		: textRenderer(std::move(newTextRenderer)), brushColor(newBrushColor), backgroundColor(newBackgroundColor){
+		positionRatio = position;
+		sizeRatio = size;
 		isDisplayed = true;
 		key = k;
-		f = _f;
+		onClick = action;
 	}
 
 	void UIText::Update(const std::wstring& str) {

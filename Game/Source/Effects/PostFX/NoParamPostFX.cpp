@@ -13,36 +13,36 @@ namespace RocketRace
 {
 	void NoParamPostFX::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(pDevice->GetD3DDevice());
+		constantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(device->GetD3DDevice());
 
 		// ================== Shader ==================
-		pEffect = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetEffect();
-		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetInputLayout();
+		effect = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetEffect();
+		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetInputLayout();
 
-		pTechnique = pEffect->GetTechniqueByIndex(0);
-		pPass = pTechnique->GetPassByIndex(0);
+		technique = effect->GetTechniqueByIndex(0);
+		pass = technique->GetPassByIndex(0);
 	}
 	void NoParamPostFX::Draw()
 	{
 		// Obtenir le contexte 
-		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
-		SetupRenderContext(pImmediateContext);
+		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
+		SetupRenderContext(immediateContext);
 
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pDevice->GetSamplerState());
+		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
+		variableSampler->SetSampler(0, device->GetSamplerState());
 
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
-		variablePostFXTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
+		variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
 
 		// **** Rendu de l’objet 
-		pPass->Apply(0, pImmediateContext);
+		pass->Apply(0, immediateContext);
 
-		pImmediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->DrawIndexed(6, 0, 0);
 
 		DXCreate::DetachTexture(variablePostFXTexture);
-		pPass->Apply(0, pImmediateContext);
+		pass->Apply(0, immediateContext);
 	}
 }

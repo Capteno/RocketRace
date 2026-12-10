@@ -15,11 +15,11 @@ using namespace physx;
 
 namespace RocketRace
 {
-	void Headlight::Init(Side _type)
+	void Headlight::Init(Side newSide)
 	{
-		type = _type;
+		side = newSide;
 
-		lightParams.Specular	= HEADLIGHT_SPECULAR;
+		lightParams.specular	= HEADLIGHT_SPECULAR;
 		lightParams.isSpot		= true;
 		lightParams.isReductionAmbient = true;
 		lightParams.maxDistanceAmbient = 2.0;
@@ -31,19 +31,19 @@ namespace RocketRace
 
 	void Headlight::Update()
 	{
-		if (WindowsEngine::GetInstance().GetIsNight()) {
-			lightParams.Ambient = HEADLIGHT_AMBIENT;
-			lightParams.Diffuse = HEADLIGHT_DIFFUSE;
+		if (WindowsEngine::GetInstance().IsNight()) {
+			lightParams.ambient = HEADLIGHT_AMBIENT;
+			lightParams.diffuse = HEADLIGHT_DIFFUSE;
 		}
 		else {
-			lightParams.Ambient = XMVECTOR{ 0.0f, 0.0f, 0.0f, 0.0f };
-			lightParams.Diffuse = XMVECTOR{ 0.0f, 0.0f, 0.0f, 0.0f };
+			lightParams.ambient = XMVECTOR{ 0.0f, 0.0f, 0.0f, 0.0f };
+			lightParams.diffuse = XMVECTOR{ 0.0f, 0.0f, 0.0f, 0.0f };
 		}
 
 		const PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 		const PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
 
-		const PxVec3 lateral = (type == Side::RIGHT_SIDE) ? -rot.getBasisVector0() : rot.getBasisVector0();
+		const PxVec3 lateral = (side == Side::Right) ? -rot.getBasisVector0() : rot.getBasisVector0();
 		const PxVec3 up = rot.getBasisVector1();
 		const PxVec3 forward = rot.getBasisVector2();
 
@@ -53,13 +53,13 @@ namespace RocketRace
 		dirLight	= PxVec3ToXMVECTOR(PXtoDX(forward));
 		upLight		= PxVec3ToXMVECTOR(PXtoDX(up));
 
-		const float angleDeviation = (type == Side::RIGHT_SIDE) ? HEADLIGHT_ANGLE_DEV : -HEADLIGHT_ANGLE_DEV;
+		const float angleDeviation = (side == Side::Right) ? HEADLIGHT_ANGLE_DEV : -HEADLIGHT_ANGLE_DEV;
 
 		const XMMATRIX rotationMatrix = XMMatrixRotationAxis(upLight, angleDeviation);
 		dirLight = XMVector3Transform(dirLight, rotationMatrix);
 		dirLight = XMVectorAdd(dirLight, -0.10f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
 
-		lightParams.Position = posLight;
+		lightParams.position = posLight;
 		matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
 
 		matViewProj = matView * matProj;

@@ -15,25 +15,25 @@ namespace RocketRace
 		float z;
 	};
 
-	struct Implementation {
-		Implementation();
-		~Implementation();
+	struct AudioImplementation {
+		AudioImplementation();
+		~AudioImplementation();
 
 		void Update();
 
-		FMOD::Studio::System* mpStudioSystem;
-		FMOD::System* mpSystem;
+		FMOD::Studio::System* studioSystem;
+		FMOD::System* system;
 
-		int mnNextChannelId = 0;
+		int nextChannelId = 0;
 
 		typedef std::map<std::string, FMOD::Sound*> SoundMap;
 		typedef std::map<int, FMOD::Channel*> ChannelMap;
 		typedef std::map<std::string, FMOD::Studio::EventInstance*> EventMap;
 		typedef std::map<std::string, FMOD::Studio::Bank*> BankMap;
 
-		BankMap mBanks;
-		EventMap mEvents;
-		SoundMap mSounds;
-		ChannelMap mChannels;
+		BankMap banks;
+		EventMap events;
+		SoundMap sounds;
+		ChannelMap channels;
 	};
 } // namespace RocketRace

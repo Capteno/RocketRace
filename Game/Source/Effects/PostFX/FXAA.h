@@ -8,11 +8,6 @@ namespace RocketRace
 {
 	class FXAA : public PostFX
 	{
-		ComPtr<ID3D11Texture2D> pPostFXTexture1;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRV1;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTV1;
-
-		ID3DX11EffectPass* LumaPass = nullptr;
 		ID3DX11EffectPass* blurPass = nullptr;
 
 		// Trims the algorithm from processing darks.
@@ -61,7 +56,6 @@ namespace RocketRace
 		float GetSubpixelBlending() const noexcept { return subpixelBlending; }
 
 		void InitEffect() override;
-		void UpdateSize();
 		void Draw() override;
 	};
 }

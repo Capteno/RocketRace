@@ -20,12 +20,12 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void AudioManager::Init() {
-		sgpImplementation = std::make_unique<Implementation>();
+		implementation = std::make_unique<AudioImplementation>();
 
 		LoadBanks();
 		LoadEvents();
 		OnTitleScreen();
-		SetVolumeAllEvents(PercentagetodB(currentVolume));
+		SetVolumeAllEvents(PercentageToDb(currentVolume));
 	}
 
 	// ==================================================================================================================================================== //
@@ -46,14 +46,14 @@ namespace RocketRace
 		LoadBank(DataPath("Audio/Banks/Desktop/Master.strings.bank"),    FMOD_STUDIO_LOAD_BANK_NORMAL);
 	}
 
-	void AudioManager::LoadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
-		auto tFoundIt = sgpImplementation->mBanks.find(strBankName);
-		if (tFoundIt != sgpImplementation->mBanks.end())
+	void AudioManager::LoadBank(const std::string& bankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
+		auto it = implementation->banks.find(bankName);
+		if (it != implementation->banks.end())
 			return;
-		FMOD::Studio::Bank* pBank;
-		AudioManager::ErrorCheck(sgpImplementation->mpStudioSystem->loadBankFile(strBankName.c_str(), flags, &pBank));
-		if (pBank) {
-			sgpImplementation->mBanks[strBankName] = pBank;
+		FMOD::Studio::Bank* bank;
+		AudioManager::ErrorCheck(implementation->studioSystem->loadBankFile(bankName.c_str(), flags, &bank));
+		if (bank) {
+			implementation->banks[bankName] = bank;
 		}
 	}
 
@@ -102,94 +102,94 @@ namespace RocketRace
 		LoadEvent("event:/Menu/Hover");
 	}
 
-	void AudioManager::LoadEvent(const std::string& strEventName) {
-		auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundit != sgpImplementation->mEvents.end())
+	void AudioManager::LoadEvent(const std::string& eventName) {
+		auto it = implementation->events.find(eventName);
+		if (it != implementation->events.end())
 			return;
-		FMOD::Studio::EventDescription* pEventDescription = NULL;
-		FMOD_RESULT result = sgpImplementation->mpStudioSystem->getEvent(strEventName.c_str(), &pEventDescription);
-		AudioManager::ErrorCheck(result, strEventName);
-		if (pEventDescription) {
-			FMOD::Studio::EventInstance* pEventInstance = NULL;
-			AudioManager::ErrorCheck(pEventDescription->createInstance(&pEventInstance), strEventName);
-			if (pEventInstance) {
-				sgpImplementation->mEvents[strEventName] = pEventInstance;
+		FMOD::Studio::EventDescription* eventDescription = NULL;
+		FMOD_RESULT result = implementation->studioSystem->getEvent(eventName.c_str(), &eventDescription);
+		AudioManager::ErrorCheck(result, eventName);
+		if (eventDescription) {
+			FMOD::Studio::EventInstance* eventInstance = NULL;
+			AudioManager::ErrorCheck(eventDescription->createInstance(&eventInstance), eventName);
+			if (eventInstance) {
+				implementation->events[eventName] = eventInstance;
 			}
 		}
 	}
 
-	void AudioManager::LoadSound(const std::string& strSoundName, bool b3d, bool bLooping, bool bStream) {
-		auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
-		if (tFoundIt != sgpImplementation->mSounds.end())
+	void AudioManager::LoadSound(const std::string& soundName, bool is3d, bool isLooping, bool isStream) {
+		auto it = implementation->sounds.find(soundName);
+		if (it != implementation->sounds.end())
 			return;
 
-		FMOD_MODE eMode = FMOD_DEFAULT;
-		eMode |= b3d ? FMOD_3D : FMOD_2D;
-		eMode |= bLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF;
-		eMode |= bStream ? FMOD_CREATESTREAM : FMOD_CREATECOMPRESSEDSAMPLE;
+		FMOD_MODE mode = FMOD_DEFAULT;
+		mode |= is3d ? FMOD_3D : FMOD_2D;
+		mode |= isLooping ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF;
+		mode |= isStream ? FMOD_CREATESTREAM : FMOD_CREATECOMPRESSEDSAMPLE;
 
-		FMOD::Sound* pSound = nullptr;
-		AudioManager::ErrorCheck(sgpImplementation->mpSystem->createSound(strSoundName.c_str(), eMode, nullptr, &pSound), strSoundName);
-		if (pSound) {
-			sgpImplementation->mSounds[strSoundName] = pSound;
+		FMOD::Sound* sound = nullptr;
+		AudioManager::ErrorCheck(implementation->system->createSound(soundName.c_str(), mode, nullptr, &sound), soundName);
+		if (sound) {
+			implementation->sounds[soundName] = sound;
 		}
 
 	}
 
-	void AudioManager::UnLoadSound(const std::string& strSoundName) {
-		auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
-		if (tFoundIt == sgpImplementation->mSounds.end())
+	void AudioManager::UnloadSound(const std::string& soundName) {
+		auto it = implementation->sounds.find(soundName);
+		if (it == implementation->sounds.end())
 			return;
 
-		AudioManager::ErrorCheck(tFoundIt->second->release(), strSoundName);
-		sgpImplementation->mSounds.erase(tFoundIt);
+		AudioManager::ErrorCheck(it->second->release(), soundName);
+		implementation->sounds.erase(it);
 	}
 
 	// ==================================================================================================================================================== //
 	// ====================================================================== SETTERS ===================================================================== //
 	// ==================================================================================================================================================== //
 
-	void AudioManager::SetChannel3dPosition(int nChannelId, const Vector3& vPosition) {
-		auto tFoundIt = sgpImplementation->mChannels.find(nChannelId);
-		if (tFoundIt == sgpImplementation->mChannels.end())
+	void AudioManager::SetChannel3dPosition(int channelId, const Vector3& sourcePosition) {
+		auto it = implementation->channels.find(channelId);
+		if (it == implementation->channels.end())
 			return;
 
-		FMOD_VECTOR position = VectorToFmod(vPosition);
-		AudioManager::ErrorCheck(tFoundIt->second->set3DAttributes(&position, NULL));
+		FMOD_VECTOR position = VectorToFmod(sourcePosition);
+		AudioManager::ErrorCheck(it->second->set3DAttributes(&position, NULL));
 	}
 
-	void AudioManager::SetChannelVolume(int nChannelId, float fVolumedB) {
-		auto tFoundIt = sgpImplementation->mChannels.find(nChannelId);
-		if (tFoundIt == sgpImplementation->mChannels.end())
+	void AudioManager::SetChannelVolume(int channelId, float volumeDb) {
+		auto it = implementation->channels.find(channelId);
+		if (it == implementation->channels.end())
 			return;
 
-		AudioManager::ErrorCheck(tFoundIt->second->setVolume(dbToVolume(fVolumedB)));
+		AudioManager::ErrorCheck(it->second->setVolume(DbToVolume(volumeDb)));
 	}
 
-	void AudioManager::SetVolumeEvent(const std::string& strEventName, float fVolumedB) {
-		auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundit == sgpImplementation->mEvents.end()) { return; }
+	void AudioManager::SetVolumeEvent(const std::string& eventName, float volumeDb) {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end()) { return; }
 
-		AudioManager::ErrorCheck(tFoundit->second->setVolume(dbToVolume(fVolumedB)));
+		AudioManager::ErrorCheck(it->second->setVolume(DbToVolume(volumeDb)));
 	}
 
-	void AudioManager::SetVolumeAllEvents(float fVolumedB) {
-		for (auto& it : sgpImplementation->mEvents)
+	void AudioManager::SetVolumeAllEvents(float volumeDb) {
+		for (auto& it : implementation->events)
 		{
 			float v;
 			it.second->getVolume(&v);
-			if (VolumeTodB(v) > -80)
-				AudioManager::ErrorCheck(it.second->setVolume(dbToVolume(fVolumedB)));
+			if (VolumeToDb(v) > -80)
+				AudioManager::ErrorCheck(it.second->setVolume(DbToVolume(volumeDb)));
 		}
 	}
 
-	void AudioManager::SetEventParameter(const std::string& strEventName, const std::string& strParameterName, float fValue) {
-		auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundIt == sgpImplementation->mEvents.end()) {
+	void AudioManager::SetEventParameter(const std::string& eventName, const std::string& parameterName, float value) {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end()) {
 			return;
 		}
 
-		if (AudioManager::ErrorCheck(tFoundIt->second->setParameterByName(strParameterName.c_str(), fValue)) != FMOD_OK) {
+		if (AudioManager::ErrorCheck(it->second->setParameterByName(parameterName.c_str(), value)) != FMOD_OK) {
 			return;
 		}
 	}
@@ -198,24 +198,24 @@ namespace RocketRace
 	// ====================================================================== GETTERS ===================================================================== //
 	// ==================================================================================================================================================== //
 
-	FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const std::string& strEventName) const {
-		auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundIt == sgpImplementation->mEvents.end())
+	FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const std::string& eventName) const {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end())
 			return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
 
 		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
-		tFoundIt->second->getPlaybackState(&state);
+		it->second->getPlaybackState(&state);
 
 		return state;
 	}
 
-	void AudioManager::GetEventParameter(const std::string& strEventName, const std::string& strParameterName, float* parameter) {
-		auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundIt == sgpImplementation->mEvents.end()) {
+	void AudioManager::GetEventParameter(const std::string& eventName, const std::string& parameterName, float* parameter) {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end()) {
 			return;
 		}
 
-		if (AudioManager::ErrorCheck(tFoundIt->second->getParameterByName(strParameterName.c_str(), parameter)) != FMOD_OK) {
+		if (AudioManager::ErrorCheck(it->second->getParameterByName(parameterName.c_str(), parameter)) != FMOD_OK) {
 			return;
 		}
 	}
@@ -224,50 +224,50 @@ namespace RocketRace
 	// ======================================================================== PLAY ====================================================================== //
 	// ==================================================================================================================================================== //
 
-	void AudioManager::PlayEvent(const std::string& strEventName) {
-		auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundit == sgpImplementation->mEvents.end()) {
-			LoadEvent(strEventName);
-			tFoundit = sgpImplementation->mEvents.find(strEventName);
-			if (tFoundit == sgpImplementation->mEvents.end())
+	void AudioManager::PlayEvent(const std::string& eventName) {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end()) {
+			LoadEvent(eventName);
+			it = implementation->events.find(eventName);
+			if (it == implementation->events.end())
 				return;
 		}
-		tFoundit->second->start();
+		it->second->start();
 	}
 
-	void AudioManager::PlayLoadedEvent(const std::string& strEventName) {
-		auto tFoundit = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundit == sgpImplementation->mEvents.end()) { return; }
-		tFoundit->second->start();
+	void AudioManager::PlayLoadedEvent(const std::string& eventName) {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end()) { return; }
+		it->second->start();
 	}
 
-	int AudioManager::PlaySound(const std::string& strSoundName, const Vector3& vPosition, float fVolumedB) {
-		int nChannelId = sgpImplementation->mnNextChannelId++;
-		auto tFoundIt = sgpImplementation->mSounds.find(strSoundName);
-		if (tFoundIt == sgpImplementation->mSounds.end())
+	int AudioManager::PlaySound(const std::string& soundName, const Vector3& sourcePosition, float volumeDb) {
+		int channelId = implementation->nextChannelId++;
+		auto it = implementation->sounds.find(soundName);
+		if (it == implementation->sounds.end())
 		{
-			LoadSound(strSoundName);
-			tFoundIt = sgpImplementation->mSounds.find(strSoundName);
-			if (tFoundIt == sgpImplementation->mSounds.end())
+			LoadSound(soundName);
+			it = implementation->sounds.find(soundName);
+			if (it == implementation->sounds.end())
 			{
-				return nChannelId;
+				return channelId;
 			}
 		}
-		FMOD::Channel* pChannel = nullptr;
-		AudioManager::ErrorCheck(sgpImplementation->mpSystem->playSound(tFoundIt->second, nullptr, true, &pChannel), strSoundName);
-		if (pChannel)
+		FMOD::Channel* channel = nullptr;
+		AudioManager::ErrorCheck(implementation->system->playSound(it->second, nullptr, true, &channel), soundName);
+		if (channel)
 		{
 			FMOD_MODE currMode;
-			tFoundIt->second->getMode(&currMode);
+			it->second->getMode(&currMode);
 			if (currMode & FMOD_3D) {
-				FMOD_VECTOR position = VectorToFmod(vPosition);
-				AudioManager::ErrorCheck(pChannel->set3DAttributes(&position, nullptr), strSoundName);
+				FMOD_VECTOR position = VectorToFmod(sourcePosition);
+				AudioManager::ErrorCheck(channel->set3DAttributes(&position, nullptr), soundName);
 			}
-			AudioManager::ErrorCheck(pChannel->setVolume(dbToVolume(fVolumedB)), strSoundName);
-			AudioManager::ErrorCheck(pChannel->setPaused(false), strSoundName);
-			sgpImplementation->mChannels[nChannelId] = pChannel;
+			AudioManager::ErrorCheck(channel->setVolume(DbToVolume(volumeDb)), soundName);
+			AudioManager::ErrorCheck(channel->setPaused(false), soundName);
+			implementation->channels[channelId] = channel;
 		}
-		return nChannelId;
+		return channelId;
 	}
 
 	// ==================================================================================================================================================== //
@@ -275,24 +275,24 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void AudioManager::StopAllEvents() {
-		for (auto& it : sgpImplementation->mEvents) {
+		for (auto& it : implementation->events) {
 			ErrorCheck(it.second->stop(FMOD_STUDIO_STOP_ALLOWFADEOUT));
-			it.second->setVolume(-80.0f);
+			it.second->setVolume(0.0f);
 		}
 	}
 
-	void AudioManager::StopEvent(const std::string& strEventName, bool bImmediate) {
-		auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundIt == sgpImplementation->mEvents.end())
+	void AudioManager::StopEvent(const std::string& eventName, bool isImmediate) {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end())
 			return;
 
-		FMOD_STUDIO_STOP_MODE eMode;
-		eMode = bImmediate ? FMOD_STUDIO_STOP_IMMEDIATE : FMOD_STUDIO_STOP_ALLOWFADEOUT;
-		ErrorCheck(tFoundIt->second->stop(eMode), strEventName);
+		FMOD_STUDIO_STOP_MODE mode;
+		mode = isImmediate ? FMOD_STUDIO_STOP_IMMEDIATE : FMOD_STUDIO_STOP_ALLOWFADEOUT;
+		ErrorCheck(it->second->stop(mode), eventName);
 	}
 
 	void AudioManager::StopAllChannels() {
-		for (auto& it : sgpImplementation->mChannels) {
+		for (auto& it : implementation->channels) {
 			it.second->stop();
 		}
 	}
@@ -315,7 +315,7 @@ namespace RocketRace
 
 			UpdateDB();
 
-			sgpImplementation->Update();
+			implementation->Update();
 		}
 	}
 
@@ -342,7 +342,7 @@ namespace RocketRace
 			SetVolumeEvent("event:/DistanceSounds/Thunder", -80.0f);
 		}
 		else {
-			const float dB = PercentagetodB(currentVolume);
+			const float dB = PercentageToDb(currentVolume);
 			SetVolumeEvent("event:/DistanceSounds/Thunder", dB);
 		}
 	}
@@ -351,16 +351,16 @@ namespace RocketRace
 		if (percent > 0.2 || !isGameScreen) {
 			SetVolumeEvent("event:/DistanceSounds/Storm", -80.0f);
 
-			SetVolumeEvent("event:/FrequenceSounds/Birds", PercentagetodB(currentVolume));
-			SetVolumeEvent("event:/FrequenceSounds/OhOhOh", PercentagetodB(currentVolume));
+			SetVolumeEvent("event:/FrequenceSounds/Birds", PercentageToDb(currentVolume));
+			SetVolumeEvent("event:/FrequenceSounds/OhOhOh", PercentageToDb(currentVolume));
 
 			if (!isRadioOn) {
-				SetVolumeEvent("event:/OST/OST Biome Chaud", PercentagetodB(currentVolume));
-				SetVolumeEvent("event:/OST/OST Biome Froid", PercentagetodB(currentVolume));
+				SetVolumeEvent("event:/OST/OST Biome Chaud", PercentageToDb(currentVolume));
+				SetVolumeEvent("event:/OST/OST Biome Froid", PercentageToDb(currentVolume));
 			} 
 		}
 		else {
-			const float dB = PercentagetodB(currentVolume * (1.0f - percent / 0.2f));
+			const float dB = PercentageToDb(currentVolume * (1.0f - percent / 0.2f));
 
 			SetVolumeEvent("event:/DistanceSounds/Storm", dB);
 
@@ -368,7 +368,7 @@ namespace RocketRace
 			SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
 
 			if (!isRadioOn) {
-				const float dbOST = PercentagetodB(currentVolume*percent);
+				const float dbOST = PercentageToDb(currentVolume*percent);
 				SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
 				SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
 			}
@@ -385,7 +385,7 @@ namespace RocketRace
 			SetVolumeEvent("event:/DistanceSounds/Heart", -80.0f);
 		}
 		else {
-			SetVolumeEvent("event:/DistanceSounds/Heart", PercentagetodB(currentVolume));
+			SetVolumeEvent("event:/DistanceSounds/Heart", PercentageToDb(currentVolume));
 		}
 	}
 
@@ -394,9 +394,9 @@ namespace RocketRace
 			if (!isRadioOn) {
 				PlayLoadedEvent("event:/Radio/Changement");
 
-				if (currentRadio == 1) { PlayLoadedEvent("event:/Radio/Radio1");        SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume)); }
-				else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2");   SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume)); }
-				else if (currentRadio == 3) { PlayLoadedEvent("event:/Radio/Radio3");   SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume)); }
+				if (currentRadio == 1) { PlayLoadedEvent("event:/Radio/Radio1");        SetVolumeEvent("event:/Radio/Radio1", PercentageToDb(currentVolume)); }
+				else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2");   SetVolumeEvent("event:/Radio/Radio2", PercentageToDb(currentVolume)); }
+				else if (currentRadio == 3) { PlayLoadedEvent("event:/Radio/Radio3");   SetVolumeEvent("event:/Radio/Radio3", PercentageToDb(currentVolume)); }
 
 				SetVolumeEvent("event:/OST/OST Biome Chaud", -80.0f);
 				SetVolumeEvent("event:/OST/OST Biome Froid", -80.0f);
@@ -408,8 +408,8 @@ namespace RocketRace
 
 				PlayLoadedEvent("event:/Radio/Changement");
 
-				SetVolumeEvent("event:/OST/OST Biome Chaud", PercentagetodB(currentVolume));
-				SetVolumeEvent("event:/OST/OST Biome Froid", PercentagetodB(currentVolume));
+				SetVolumeEvent("event:/OST/OST Biome Chaud", PercentageToDb(currentVolume));
+				SetVolumeEvent("event:/OST/OST Biome Froid", PercentageToDb(currentVolume));
 			}
 			isRadioOn = !isRadioOn;
 		}
@@ -423,8 +423,8 @@ namespace RocketRace
 					PlayLoadedEvent("event:/Radio/Changement");
 					PlayLoadedEvent("event:/Radio/Radio2");
 
-					SetVolumeEvent("event:/Radio/Changement", PercentagetodB(currentVolume));
-					SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume));
+					SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
+					SetVolumeEvent("event:/Radio/Radio2", PercentageToDb(currentVolume));
 
 					currentRadio = 2;
 					break;
@@ -435,8 +435,8 @@ namespace RocketRace
 					PlayLoadedEvent("event:/Radio/Changement");
 					PlayLoadedEvent("event:/Radio/Radio3");
 
-					SetVolumeEvent("event:/Radio/Changement", PercentagetodB(currentVolume));
-					SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume));
+					SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
+					SetVolumeEvent("event:/Radio/Radio3", PercentageToDb(currentVolume));
 
 					currentRadio = 3;
 					break;
@@ -447,8 +447,8 @@ namespace RocketRace
 					PlayLoadedEvent("event:/Radio/Changement");
 					PlayLoadedEvent("event:/Radio/Radio1");
 
-					SetVolumeEvent("event:/Radio/Changement", PercentagetodB(currentVolume));
-					SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume));
+					SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
+					SetVolumeEvent("event:/Radio/Radio1", PercentageToDb(currentVolume));
 
 					currentRadio = 1;
 					break;
@@ -460,38 +460,38 @@ namespace RocketRace
 	}
 
 	void AudioManager::UpdateDB() {
-		SetVolumeEvent("event:/Vehicles/Car Engine", PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/Vehicles/Car Engine", PercentageToDb(currentVolume));
 
-		SetVolumeEvent("event:/ContactSounds/Statics/Hay",          PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Statics/HardObject",   PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Statics/Hay",          PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Statics/HardObject",   PercentageToDb(currentVolume));
 
-		SetVolumeEvent("event:/ContactSounds/Animaux/Cow",      PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Animaux/Penguin",  PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Animaux/Bear",     PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Animaux/Cow",      PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Animaux/Penguin",  PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Animaux/Bear",     PercentageToDb(currentVolume));
 
-		SetVolumeEvent("event:/ContactSounds/GOAL",  PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Boost", PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Malus", PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/GOAL",  PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Boost", PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Malus", PercentageToDb(currentVolume));
 
-		SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight",      PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad",  PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight good", PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight",      PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Bad",  PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/ContactSounds/Spotlight/Spotlight Good", PercentageToDb(currentVolume));
 
-		SetVolumeEvent("event:/OST/Defeat",     PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/OST/NewRecord",  PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/OST/Defeat",     PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/OST/NewRecord",  PercentageToDb(currentVolume));
 
-		if (currentRadio == 1) {      SetVolumeEvent("event:/Radio/Radio1", PercentagetodB(currentVolume)); }
-		else if (currentRadio == 2) { SetVolumeEvent("event:/Radio/Radio2", PercentagetodB(currentVolume)); }
-		else if (currentRadio == 3) { SetVolumeEvent("event:/Radio/Radio3", PercentagetodB(currentVolume)); }
+		if (currentRadio == 1) {      SetVolumeEvent("event:/Radio/Radio1", PercentageToDb(currentVolume)); }
+		else if (currentRadio == 2) { SetVolumeEvent("event:/Radio/Radio2", PercentageToDb(currentVolume)); }
+		else if (currentRadio == 3) { SetVolumeEvent("event:/Radio/Radio3", PercentageToDb(currentVolume)); }
 
-		SetVolumeEvent("event:/Event/EruptionVolcan",   PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/Event/321",              PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/Event/Klaxon",           PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/Event/Go",               PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/Event/DecaleGo",         PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/Event/EruptionVolcan",   PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/Event/321",              PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/Event/Klaxon",           PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/Event/Go",               PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/Event/DecaleGo",         PercentageToDb(currentVolume));
 
-		SetVolumeEvent("event:/Menu/Volume",   PercentagetodB(currentVolume));
-		SetVolumeEvent("event:/Menu/Hover",    PercentagetodB(currentVolume));
+		SetVolumeEvent("event:/Menu/Volume",   PercentageToDb(currentVolume));
+		SetVolumeEvent("event:/Menu/Hover",    PercentageToDb(currentVolume));
 	}
 
 	// ==================================================================================================================================================== //
@@ -523,9 +523,9 @@ namespace RocketRace
 			AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
 		}
 		else {
-			AudioManager::GetInstance().SetVolumeAllEvents(PercentagetodB(currentVolume));
+			AudioManager::GetInstance().SetVolumeAllEvents(PercentageToDb(currentVolume));
 		}
-		sgpImplementation->Update();
+		implementation->Update();
 	}
 
 	void AudioManager::OnEntryBiomeWarm() {
@@ -562,36 +562,36 @@ namespace RocketRace
 	// ======================================================================= UTILS ====================================================================== //
 	// ==================================================================================================================================================== //
 
-	FMOD_VECTOR AudioManager::VectorToFmod(const Vector3& vPosition) noexcept {
-		FMOD_VECTOR fVec;
-		fVec.x = vPosition.x;
-		fVec.y = vPosition.y;
-		fVec.z = vPosition.z;
-		return fVec;
+	FMOD_VECTOR AudioManager::VectorToFmod(const Vector3& sourcePosition) noexcept {
+		FMOD_VECTOR fmodVector;
+		fmodVector.x = sourcePosition.x;
+		fmodVector.y = sourcePosition.y;
+		fmodVector.z = sourcePosition.z;
+		return fmodVector;
 	}
 
-	float AudioManager::dbToVolume(float dB) noexcept {
+	float AudioManager::DbToVolume(float dB) noexcept {
 		return powf(10.0f, 0.05f * dB);
 	}
 
-	float AudioManager::VolumeTodB(float volume) noexcept {
+	float AudioManager::VolumeToDb(float volume) noexcept {
 			return 20.0f * log10f(volume);
 	}
 
-	bool AudioManager::IsEventPlaying(const std::string& strEventName) const {
-		auto tFoundIt = sgpImplementation->mEvents.find(strEventName);
-		if (tFoundIt == sgpImplementation->mEvents.end())
+	bool AudioManager::IsEventPlaying(const std::string& eventName) const {
+		auto it = implementation->events.find(eventName);
+		if (it == implementation->events.end())
 			return false;
 
 		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
-		tFoundIt->second->getPlaybackState(&state);
+		it->second->getPlaybackState(&state);
 
 		return state == FMOD_STUDIO_PLAYBACK_PLAYING;
 	}
 
-	int AudioManager::ErrorCheck(FMOD_RESULT result, const std::string& strEventName) {
+	int AudioManager::ErrorCheck(FMOD_RESULT result, const std::string& eventName) {
 		if (result != FMOD_OK) {
-			std::cout << "FMOD ERROR " << result << "   " << strEventName << std::endl;
+			std::cout << "FMOD ERROR " << result << "   " << eventName << std::endl;
 			return 1;
 		}
 
@@ -600,7 +600,7 @@ namespace RocketRace
 		return 0;
 	}
 
-	float AudioManager::PercentagetodB(float percentage) noexcept {
+	float AudioManager::PercentageToDb(float percentage) noexcept {
 		return -40 + log10f(percentage + 1) * 40 / log10f(7);
 	}
 

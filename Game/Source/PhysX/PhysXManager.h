@@ -2,7 +2,7 @@
 
 #include "GameObject/ObjectType.h"
 #include "GameObject/PhysicsBody.h"
-#include "PhysX/HandleContact.h"
+#include "PhysX/ContactListener.h"
 #include "Resources/OBJLoader.h"
 #include "Utils/Singleton.h"
 
@@ -28,13 +28,13 @@ namespace RocketRace
 		physx::PxMaterial*				pxMaterial = NULL;
 		physx::PxPvd*						pxPvd = NULL;
 
-		std::unique_ptr<HandleContact> myCallback = std::make_unique<HandleContact>();
+		std::unique_ptr<ContactListener> contactListener = std::make_unique<ContactListener>();
 
-		bool PhysXDisabled = false;
+		bool isPhysXDisabled = false;
 
 	public:
-		void SetPhysXDisabled(bool disabled) noexcept { PhysXDisabled = disabled; }
-		bool GetPhysXDisabled() const noexcept { return PhysXDisabled; }
+		void SetPhysXDisabled(bool value) noexcept { isPhysXDisabled = value; }
+		bool IsPhysXDisabled() const noexcept { return isPhysXDisabled; }
 
 		~PhysXManager();
 
@@ -44,7 +44,7 @@ namespace RocketRace
 
 		// Getters objets PhysX
 		physx::PxDefaultAllocator      GetDefaultAllocator() noexcept      { return pxAllocator; }
-		physx::PxDefaultErrorCallback  GeDefaultErrorCallback() noexcept   { return pxErrorCallback; }
+		physx::PxDefaultErrorCallback  GetDefaultErrorCallback() noexcept   { return pxErrorCallback; }
 		physx::PxFoundation*           GetFoundation() noexcept            { return pxFoundation; }
 		physx::PxPhysics*              GetPhysics() noexcept               { return pxPhysics; }
 		physx::PxDefaultCpuDispatcher* GetDefaultCpuDispatcher() noexcept  { return pxDispatcher; }
@@ -52,7 +52,7 @@ namespace RocketRace
 		physx::PxMaterial*             GetMaterial() noexcept              { return pxMaterial; }
 		physx::PxPvd*                  GetPvd() noexcept                   { return pxPvd; }
 
-		HandleContact* GetHandleContact() noexcept { return myCallback.get(); }
+		ContactListener* GetContactListener() noexcept { return contactListener.get(); }
 
 		// ==================================================================================================================================================== //
 		// ======================================================================== UTILS ===================================================================== //

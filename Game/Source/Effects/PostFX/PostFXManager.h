@@ -16,75 +16,75 @@ namespace RocketRace
 	class PostFXManager : public Singleton<PostFXManager>
 	{
 	private:
-		ID3D11Device* pD3DDevice = nullptr;
-		DeviceD3D11* pDevice = nullptr;
+		ID3D11Device* d3dDevice = nullptr;
+		DeviceD3D11* device = nullptr;
 
-		ComPtr<ID3D11Texture2D> pPostFXTextureA;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRVA;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTVA;
+		ComPtr<ID3D11Texture2D> postFXTextureA;
+		ComPtr<ID3D11ShaderResourceView> postFXSRVA;
+		ComPtr<ID3D11RenderTargetView> postFXRTVA;
 
-		ComPtr<ID3D11Texture2D> pPostFXTextureB;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRVB;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTVB;
+		ComPtr<ID3D11Texture2D> postFXTextureB;
+		ComPtr<ID3D11ShaderResourceView> postFXSRVB;
+		ComPtr<ID3D11RenderTargetView> postFXRTVB;
 
-		enum TextureIndex {
-			TEXTURE_A,
-			TEXTURE_B
+		enum class TextureIndex {
+			A,
+			B
 		};
 
-		TextureIndex currentTexture = TEXTURE_A;
+		TextureIndex currentTexture = TextureIndex::A;
 
-		std::unique_ptr<NoParamPostFX> pFinishingPostFX;
+		std::unique_ptr<NoParamPostFX> finishingPostFX;
 
-		std::unique_ptr<NoParamPostFX>	pPixelisation;
-		std::unique_ptr<NoParamPostFX>	pDistortion;
-		std::unique_ptr<RadialBlur>		pRadialBlur;
-		std::unique_ptr<NoParamPostFX>	pCursedRadialBlur;
-		std::unique_ptr<ColorEffect>	pInvColor;
-		std::unique_ptr<Bloom>			pBloom;
-		std::unique_ptr<FXAA>			pFXAA;
+		std::unique_ptr<NoParamPostFX>	pixelation;
+		std::unique_ptr<NoParamPostFX>	distortion;
+		std::unique_ptr<RadialBlur>		radialBlur;
+		std::unique_ptr<NoParamPostFX>	cursedRadialBlur;
+		std::unique_ptr<ColorEffect>	invColor;
+		std::unique_ptr<Bloom>			bloom;
+		std::unique_ptr<FXAA>			fxaa;
 
-		bool bPixelisation		= false;
-		bool bDistortion		= false;
-		bool bRadialBlur		= false;
-		bool bCursedRadialBlur	= false;
-		bool bBloom				= false;
-		bool bFXAA				= true;
-		bool bInvColor			= false;
+		bool isPixelationEnabled		= false;
+		bool isDistortionEnabled		= false;
+		bool isRadialBlurEnabled		= false;
+		bool isCursedRadialBlurEnabled	= false;
+		bool isBloomEnabled				= false;
+		bool isFXAAEnabled				= true;
+		bool isInvColorEnabled			= false;
 
 	public:
-		void SetPixelisation(bool b) noexcept		{ bPixelisation = b; }
-		void SetDistortion(bool b) noexcept			{ bDistortion = b; }
-		void SetRadialBlur(bool b) noexcept			{ bRadialBlur = b; }
-		void SetCursedRadialBlur(bool b) noexcept	{ bCursedRadialBlur = b; }
-		void SetBloom(bool b) noexcept				{ bBloom = b; }
-		void SetFXAA(bool b) noexcept				{ bFXAA = b; }
-		void SetInvColor(bool b) noexcept			{ bInvColor = b; }
+		void SetPixelationEnabled(bool value) noexcept		{ isPixelationEnabled = value; }
+		void SetDistortionEnabled(bool value) noexcept			{ isDistortionEnabled = value; }
+		void SetRadialBlurEnabled(bool value) noexcept			{ isRadialBlurEnabled = value; }
+		void SetCursedRadialBlurEnabled(bool value) noexcept	{ isCursedRadialBlurEnabled = value; }
+		void SetBloomEnabled(bool value) noexcept				{ isBloomEnabled = value; }
+		void SetFXAAEnabled(bool value) noexcept				{ isFXAAEnabled = value; }
+		void SetInvColorEnabled(bool value) noexcept			{ isInvColorEnabled = value; }
 
-		bool GetPixelisation() const noexcept		{ return bPixelisation; }
-		bool GetDistortion() const noexcept			{ return bDistortion; }
-		bool GetRadialBlur() const noexcept			{ return bRadialBlur; }
-		bool GetCursedRadialBlur() const noexcept	{ return bCursedRadialBlur; }
-		bool GetBloom() const noexcept				{ return bBloom; }
-		bool GetFXAA() const noexcept				{ return bFXAA; }
-		bool GetInvColor() const noexcept			{ return bInvColor; }
+		bool IsPixelationEnabled() const noexcept		{ return isPixelationEnabled; }
+		bool IsDistortionEnabled() const noexcept			{ return isDistortionEnabled; }
+		bool IsRadialBlurEnabled() const noexcept			{ return isRadialBlurEnabled; }
+		bool IsCursedRadialBlurEnabled() const noexcept	{ return isCursedRadialBlurEnabled; }
+		bool IsBloomEnabled() const noexcept				{ return isBloomEnabled; }
+		bool IsFXAAEnabled() const noexcept				{ return isFXAAEnabled; }
+		bool IsInvColorEnabled() const noexcept			{ return isInvColorEnabled; }
 
-		std::unique_ptr<FXAA>& GetFXAAPostFX() noexcept { return pFXAA; }
-		std::unique_ptr<Bloom>& GetBloomPostFX() noexcept { return pBloom; }
-		std::unique_ptr<RadialBlur>& GetRadialBlurPostFX() noexcept { return pRadialBlur; }
+		std::unique_ptr<FXAA>& GetFXAAPostFX() noexcept { return fxaa; }
+		std::unique_ptr<Bloom>& GetBloomPostFX() noexcept { return bloom; }
+		std::unique_ptr<RadialBlur>& GetRadialBlurPostFX() noexcept { return radialBlur; }
 
 		void Init();
 
 		void UpdateSize(int width, int height);
 
-		void SwitchTexture() noexcept { currentTexture = (currentTexture == TEXTURE_A) ? TEXTURE_B : TEXTURE_A; }
+		void SwitchTexture() noexcept { currentTexture = (currentTexture == TextureIndex::A) ? TextureIndex::B : TextureIndex::A; }
 
 		ID3D11ShaderResourceView* GetCurrentSRV() const noexcept { 
-			return (currentTexture == TEXTURE_A) ? pPostFXSRVB.Get() : pPostFXSRVA.Get(); 
+			return (currentTexture == TextureIndex::A) ? postFXSRVB.Get() : postFXSRVA.Get(); 
 		}
 
 		ID3D11RenderTargetView* GetCurrentRTV() noexcept {
-			return (currentTexture == TEXTURE_A) ? pPostFXRTVA.Get() : pPostFXRTVB.Get(); 
+			return (currentTexture == TextureIndex::A) ? postFXRTVA.Get() : postFXRTVB.Get(); 
 		}
 
 		void BeginRenderPostFX();

@@ -12,8 +12,8 @@ namespace RocketRace
 	void LoadingScreen::Init() {
 		width = WindowsEngine::GetInstance().GetDevice()->GetWidth();
 		height = WindowsEngine::GetInstance().GetDevice()->GetHeight();
-		std::unique_ptr<SpriteRenderer> pSpriteRenderer = std::make_unique<SpriteRenderer>();
-		SetMesh(std::move(pSpriteRenderer));
+		std::unique_ptr<SpriteRenderer> spriteRenderer = std::make_unique<SpriteRenderer>();
+		SetMesh(std::move(spriteRenderer));
 		mesh->AddSprite(DataPath("Textures/NewLoadingScreen.dds"), 0, height, width, height);
 		Draw();
 	}

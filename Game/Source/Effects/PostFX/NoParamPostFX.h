@@ -10,7 +10,7 @@ namespace RocketRace
 		std::string fxName;
 
 	public:
-		NoParamPostFX(const std::string& _fxName) : fxName(_fxName) {
+		NoParamPostFX(const std::string& name) : fxName(name) {
 			InitEffect();
 		}
 		virtual ~NoParamPostFX() = default;

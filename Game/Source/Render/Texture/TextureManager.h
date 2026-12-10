@@ -17,6 +17,6 @@ namespace RocketRace
 
 	private:
 		// Le tableau de textures
-		std::vector<std::unique_ptr<Texture>> TextureList;
+		std::vector<std::unique_ptr<Texture>> textureList;
 	};
 } // namespace RocketRace#pragma once

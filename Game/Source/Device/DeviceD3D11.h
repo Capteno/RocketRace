@@ -7,10 +7,10 @@
 namespace RocketRace
 {
 	// Constantes pour mode fenêtré ou plein écran 
-	enum CDS_MODE
+	enum class DisplayMode
 	{
-		CDS_WINDOWED,
-		CDS_FULL_SCREEN
+		Windowed,
+		FullScreen
 	};
 
 	// 
@@ -28,36 +28,36 @@ namespace RocketRace
 		uint32_t widthWindow = 0;
 		uint32_t heightWindow = 0;
 
-		ComPtr<ID3D11Device> pD3DDevice;
-		ComPtr<ID3D11DeviceContext> pImmediateContext;
-		ComPtr<IDXGISwapChain> pSwapChain;
-		ComPtr<ID3D11RenderTargetView> pRenderTargetView;
+		ComPtr<ID3D11Device> d3dDevice;
+		ComPtr<ID3D11DeviceContext> immediateContext;
+		ComPtr<IDXGISwapChain> swapChain;
+		ComPtr<ID3D11RenderTargetView> renderTargetView;
 
-		ComPtr<ID3D11Texture2D> pDepthTexture;
-		ComPtr<ID3D11DepthStencilView> pDepthStencilView;
-		ComPtr<ID3D11DepthStencilState> pDepthStencilState;
-		ComPtr<ID3D11DepthStencilState> pDepthStencilStateDisabled;
+		ComPtr<ID3D11Texture2D> depthTexture;
+		ComPtr<ID3D11DepthStencilView> depthStencilView;
+		ComPtr<ID3D11DepthStencilState> depthStencilState;
+		ComPtr<ID3D11DepthStencilState> depthStencilStateDisabled;
 
-		ComPtr<ID3D11Texture2D> pShadowMaps;
-		ComPtr<ID3D11ShaderResourceView> pShadowMapsSRV;
+		ComPtr<ID3D11Texture2D> shadowMaps;
+		ComPtr<ID3D11ShaderResourceView> shadowMapsSRV;
 
 		std::array<ComPtr<ID3D11DepthStencilView>, lightCount> shadowMapsDSV;
 
-		ComPtr<ID3D11RasterizerState> mSolidCullBackRS;
-		ComPtr<ID3D11RasterizerState> mSolidCullBackRSNoClip;
+		ComPtr<ID3D11RasterizerState> solidCullBackRS;
+		ComPtr<ID3D11RasterizerState> solidCullBackRSNoClip;
 
 		// Pour le mélange alpha (transparence)
 		ComPtr<ID3D11BlendState> alphaBlendEnable;
 		ComPtr<ID3D11BlendState> alphaBlendDisable;
 
-		ComPtr<ID3D11SamplerState> pSampleState;
+		ComPtr<ID3D11SamplerState> sampleState;
 
 		ComPtr<ID3D11Debug> debug;
 
 		void InitBlendStates();
 		void CreateSamplerState();
 	public:
-		DeviceD3D11(const CDS_MODE cdsMode, const HWND hWnd);
+		DeviceD3D11(const DisplayMode displayMode, const HWND hWnd);
 		~DeviceD3D11();
 
 		DeviceD3D11(const DeviceD3D11&) = delete;
@@ -69,13 +69,13 @@ namespace RocketRace
 		uint32_t GetScreenWidth()	const noexcept { return widthScreen; }
 		uint32_t GetScreenHeight()	const noexcept { return heightScreen; }
 
-		ID3D11Device* GetD3DDevice()						noexcept { return pD3DDevice.Get(); }
-		ID3D11DeviceContext* GetImmediateContext()			noexcept { return pImmediateContext.Get(); }
-		IDXGISwapChain* GetSwapChain()						noexcept { return pSwapChain.Get(); }
-		ID3D11RenderTargetView* GetRenderTargetView()		noexcept { return pRenderTargetView.Get(); }
-		ID3D11DepthStencilView* GetDepthStencilView()		noexcept { return pDepthStencilView.Get(); }
-		ID3D11DepthStencilState* GetDepthStencilState()		noexcept { return pDepthStencilState.Get(); }
-		ID3D11SamplerState* GetSamplerState()				noexcept { return pSampleState.Get(); }
+		ID3D11Device* GetD3DDevice()						noexcept { return d3dDevice.Get(); }
+		ID3D11DeviceContext* GetImmediateContext()			noexcept { return immediateContext.Get(); }
+		IDXGISwapChain* GetSwapChain()						noexcept { return swapChain.Get(); }
+		ID3D11RenderTargetView* GetRenderTargetView()		noexcept { return renderTargetView.Get(); }
+		ID3D11DepthStencilView* GetDepthStencilView()		noexcept { return depthStencilView.Get(); }
+		ID3D11DepthStencilState* GetDepthStencilState()		noexcept { return depthStencilState.Get(); }
+		ID3D11SamplerState* GetSamplerState()				noexcept { return sampleState.Get(); }
 
 		ID3D11Texture2D* GetShadowMaps() noexcept;
 		ID3D11DepthStencilView* GetShadowMapDSV(LightId lightId) noexcept;

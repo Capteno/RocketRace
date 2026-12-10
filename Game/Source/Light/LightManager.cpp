@@ -20,11 +20,11 @@ namespace RocketRace
 		spot2.Init(0.0f, 10, 30);
 		spot3.Init(-0.4f, 20, 15);
 
-		headlightL.Init(Headlight::LEFT_SIDE);
-		headlightR.Init(Headlight::RIGHT_SIDE);
+		headlightL.Init(Headlight::Side::Left);
+		headlightR.Init(Headlight::Side::Right);
 
-		projTunnelL.Init(DirectX::XM_PI / 2.0);
-		projTunnelR.Init(-DirectX::XM_PI / 2.0);
+		tunnelFloodlightL.Init(DirectX::XM_PI / 2.0);
+		tunnelFloodlightR.Init(-DirectX::XM_PI / 2.0);
 	}
 
 	void LightManager::Update() {
@@ -32,7 +32,7 @@ namespace RocketRace
 		XMVECTOR cameraPos;
 		XMVECTOR cameraDir;
 
-		if (seeShadowMap) {
+		if (isShadowMapVisible) {
 			cameraPos = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetPosition();
 			cameraDir = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetDirection();
 		}
@@ -48,17 +48,17 @@ namespace RocketRace
 		spot3.Update();
 		headlightL.Update();
 		headlightR.Update();
-		projTunnelL.Update();
-		projTunnelR.Update();
+		tunnelFloodlightL.Update();
+		tunnelFloodlightR.Update();
 	}
 
 	bool LightManager::IsObjectInFrustum(const BoundingBox& boundingBox, LightId lightId) {
-		std::vector<XMFLOAT4> Planes = lights[ToIndex(lightId)]->GetPlanes();
+		std::vector<XMFLOAT4> planes = lights[ToIndex(lightId)]->GetPlanes();
 
 		for (int i = 0; i < 6; i++)
 		{
 			// Check each plane of the frustum
-			const XMFLOAT4& plane = Planes[i];
+			const XMFLOAT4& plane = planes[i];
 
 			// Find the positive and negative vertex
 			XMFLOAT3 positive, negative;

@@ -12,19 +12,18 @@ namespace RocketRace
 		int time = 0;
 
 		DirectX::XMVECTOR GetColor() const noexcept;
-		void UpdateSize();
 
-		ComPtr<ID3D11Texture2D> pPostFXTexture1;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRV1;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTV1;
+		ComPtr<ID3D11Texture2D> postFXTexture1;
+		ComPtr<ID3D11ShaderResourceView> postFXSRV1;
+		ComPtr<ID3D11RenderTargetView> postFXRTV1;
 
-		ComPtr<ID3D11Texture2D> pPostFXTexture2;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRV2;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTV2;
+		ComPtr<ID3D11Texture2D> postFXTexture2;
+		ComPtr<ID3D11ShaderResourceView> postFXSRV2;
+		ComPtr<ID3D11RenderTargetView> postFXRTV2;
 
-		ComPtr<ID3D11Texture2D> pPostFXTexture3;
-		ComPtr<ID3D11ShaderResourceView> pPostFXSRV3;
-		ComPtr<ID3D11RenderTargetView> pPostFXRTV3;
+		ComPtr<ID3D11Texture2D> postFXTexture3;
+		ComPtr<ID3D11ShaderResourceView> postFXSRV3;
+		ComPtr<ID3D11RenderTargetView> postFXRTV3;
 
 		ID3DX11EffectPass* colorPass = nullptr;
 		ID3DX11EffectPass* blurHPass = nullptr;
@@ -47,6 +46,6 @@ namespace RocketRace
 
 		void Draw() override;
 
-		
+		void UpdateSize();
 	};
 }

@@ -59,7 +59,7 @@ namespace RocketRace
 		void InitBigCones(std::string filePath, std::string fileName, int endTurn);
 		void InitFlags();
 
-		void InitBoostsMysteries();
+		void InitBoostsAndMysteryBoxes();
 
 		void InitAnimals();
 		void InitPenguins();

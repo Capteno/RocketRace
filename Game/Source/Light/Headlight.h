@@ -6,21 +6,21 @@ namespace RocketRace
 	class Headlight : public Light
 	{
 	public:
-		enum Side
+		enum class Side
 		{
-			LEFT_SIDE,
-			RIGHT_SIDE
+			Left,
+			Right
 		};
 
 	private:
-		Side type = Side::LEFT_SIDE;
+		Side side = Side::Left;
 		float deviationAngle = 0.0f;
 
 	public:
 		Headlight() = default;
 		~Headlight() = default;
 
-		void Init(Side type);
+		void Init(Side newSide);
 		void Update();
 	};
 } // namespace RocketRace

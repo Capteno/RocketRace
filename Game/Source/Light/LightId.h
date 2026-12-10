@@ -15,8 +15,8 @@ namespace RocketRace
 		Spot3,
 		HeadlightL,
 		HeadlightR,
-		ProjL,
-		ProjR,
+		FloodlightL,
+		FloodlightR,
 		Count
 	};
 

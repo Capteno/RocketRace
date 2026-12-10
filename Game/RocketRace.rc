@@ -28,7 +28,7 @@ LANGUAGE LANG_FRENCH, SUBLANG_FRENCH_CANADIAN
 
 // Icon with lowest ID value placed first to ensure application icon
 // remains consistent on all systems.
-IDI_ROCKETRACE       ICON                    "Icons\\Planet.ico"
+IDI_ROCKETRACE          ICON                    "Icons\\Planet.ico"
 
 IDI_SMALL               ICON                    "Icons\\Planet.ico"
 
@@ -117,15 +117,14 @@ STRINGTABLE
 BEGIN
     IDS_APP_TITLE           "RocketRace"
     DXE_ERRORCREATIONDEVICE "Erreur dans la création du dispositif"
-    DXE_ERRORGETBUFFER 
-                            "Erreur dans l'obtention du tampon d'arriere plan"
+    DXE_ERRORGETBUFFER      "Erreur dans l'obtention du tampon d'arriere plan"
     DXE_ERRORCREATIONRENDERTARGET 
                             "Erreur dans la création du render target view"
-    DXE_FILE_PS          "Erreur compilation ou existence du fichier PS"
+    DXE_FILE_PS             "Erreur compilation ou existence du fichier PS"
     DXE_CREATION_PS         "Erreur création du PS"
-    IDC_ROCKETRACE       "ROCKETRACE"
+    IDC_ROCKETRACE          "ROCKETRACE"
     DXE_CREATIONLAYOUT      "Erreur de création du layout"
-    DXE_FILE_VS          "Erreur compilation ou existence du fichier VS"
+    DXE_FILE_VS             "Erreur compilation ou existence du fichier VS"
 END
 
 STRINGTABLE
@@ -136,12 +135,14 @@ BEGIN
     DXE_ERRORCREATIONTEXTURE "Erreur de création de texture"
     DXE_ERRORCREATIONDEPTHSTENCILTARGET 
                             "Erreur de création du depth stencil view"
-    DXE_ERRORCREATION_FX   "Erreur de création du fichier FX"
+    DXE_ERRORCREATION_FX    "Erreur de création du fichier FX"
     DXE_TEXTUREFILENOTFOUND "Erreur fichier texture introuvable"
     DIRECTINPUT_CREATION_ERROR "Erreur de création du DirectInput"
     KEYBOARD_CREATION_ERROR "Erreur de création du clavier"
     KEYBOARD_FORMAT_CREATION_ERROR "Erreur dans le format du clavier"
     DXE_ERRORCREATION_BLENDSTATE "Erreur de création du BlendState"
+    DXE_ERRORCREATIONSHADERRESOURCEVIEW 
+                            "Erreur de création de la ShaderResourceView"
 END
 
 #endif    // Français (Canada) resources

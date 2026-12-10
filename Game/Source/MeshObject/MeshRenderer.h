@@ -27,7 +27,7 @@ namespace RocketRace
 			DirectX::XMVECTOR	vSMat{};			// la valeur spéculaire du matériau
 
 			float		power = 0.0f;				// la puissance de spécularité
-			float		bTex = 0.0f;				// Texture ou materiau
+			float		hasTexture = 0.0f;				// Texture ou materiau
 			DirectX::XMFLOAT2	padding{};			// Ne sert à rien, garanti le multiple de 16
 		};
 
@@ -46,17 +46,17 @@ namespace RocketRace
 		void DrawShadowRange(const Mesh& mesh, size_t first, size_t last, DirectX::FXMMATRIX world, LightId lightId);
 
 		// Phong : "MiniPhongSMPCF"
-		ID3DX11Effect* pEffect = nullptr;
-		ID3DX11EffectPass* pPass = nullptr;
-		ID3D11InputLayout* pVertexLayout = nullptr;
-		ComPtr<ID3D11Buffer> pConstantBuffer;
+		ID3DX11Effect* effect = nullptr;
+		ID3DX11EffectPass* pass = nullptr;
+		ID3D11InputLayout* vertexLayout = nullptr;
+		ComPtr<ID3D11Buffer> constantBuffer;
 
 		// Ombres : "ShadowMap", passes 0/1/2 = normal/spot/proj
-		ID3DX11Effect * pEffectSM = nullptr;
-		ID3DX11EffectPass* pPassSM = nullptr;
-		ID3DX11EffectPass* pPassSMSpot = nullptr;
-		ID3DX11EffectPass* pPassSMProj = nullptr;
-		ID3D11InputLayout* pVertexLayoutSM = nullptr;
-		ComPtr<ID3D11Buffer> pConstantBufferSM;
+		ID3DX11Effect * effectSM = nullptr;
+		ID3DX11EffectPass* passSM = nullptr;
+		ID3DX11EffectPass* passSMSpot = nullptr;
+		ID3DX11EffectPass* passSMProj = nullptr;
+		ID3D11InputLayout* vertexLayoutSM = nullptr;
+		ComPtr<ID3D11Buffer> constantBufferSM;
 	};
 }

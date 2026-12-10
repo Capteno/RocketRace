@@ -7,7 +7,7 @@ namespace RocketRace
 	class BonusMalusManager : public Singleton<BonusMalusManager>
 	{
 	private:
-		int timePixelisation	= -1;
+		int pixelationTime	= -1;
 		int timeResize			= -1;
 		int timeColorEffect		= -1;
 		int timeNight			= -1;
@@ -24,7 +24,7 @@ namespace RocketRace
 
 	public:
 		int GetResizeTime() const noexcept			{ return timeResize; }
-		int GetPixelisationTime() const noexcept		{ return timePixelisation; }
+		int GetPixelationTime() const noexcept		{ return pixelationTime; }
 		int GetColorEffectTime() const noexcept		{ return timeColorEffect; }
 		int GetNightTime() const noexcept			{ return timeNight; }
 
@@ -32,7 +32,7 @@ namespace RocketRace
 		void Reset() noexcept;
 
 		void Resize();
-		void Pixelisation() noexcept;
+		void Pixelation() noexcept;
 		void ColorEffect() noexcept;
 		void Night() noexcept;
 		void Boost() noexcept;

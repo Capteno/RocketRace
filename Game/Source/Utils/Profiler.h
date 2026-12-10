@@ -26,7 +26,7 @@ namespace RocketRace
 			durations[id] = std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTimes[id]).count() / 1000.0f;
 		}
 
-		void End_Add(const std::string& id) {
+		void EndAdd(const std::string& id) {
 			const auto endTime = std::chrono::high_resolution_clock::now();
 			durations[id] += std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTimes[id]).count() / 1000.0f;
 		}
@@ -48,15 +48,15 @@ namespace RocketRace
 		}
 	};
 
-	struct Profile_Add {
+	struct ProfileAdd {
 		const char* name;
 
-		Profile_Add(const char* name) : name(name) {
+		ProfileAdd(const char* name) : name(name) {
 			Profiler::GetInstance().Start(name);
 		}
 
-		~Profile_Add() {
-			Profiler::GetInstance().End_Add(name);
+		~ProfileAdd() {
+			Profiler::GetInstance().EndAdd(name);
 		}
 	};
 
@@ -73,8 +73,8 @@ namespace RocketRace
 	Profiler::GetInstance().Start(id);
 
 	#define PROFILE_ADD_END(id) \
-	Profiler::GetInstance().End_Add(id);
+	Profiler::GetInstance().EndAdd(id);
 
 	#define PROFILE_ADD(id) \
-	Profile_Add profile_add(id);
+	ProfileAdd profileAdd(id);
 } // namespace RocketRace

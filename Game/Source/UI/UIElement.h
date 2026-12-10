@@ -13,7 +13,7 @@ namespace RocketRace
 		size_t key = 0;
 		bool isHovered = false;
 	public:
-		std::function<void()> f = nullptr;
+		std::function<void()> onClick = nullptr;
 		bool isDisplayed = false;
 		UIElement() = default;
 		virtual ~UIElement() = default;
@@ -24,7 +24,7 @@ namespace RocketRace
 		virtual void RemoveHoverAnimation() {}
 		bool IsPressed(float x, float y) const noexcept;
 		bool IsHovered() const noexcept { return isHovered; }
-		bool IsButton() const noexcept { return static_cast<bool>(f); }
+		bool IsButton() const noexcept { return static_cast<bool>(onClick); }
 		size_t GetKey() const noexcept { return key; }
 
 	};

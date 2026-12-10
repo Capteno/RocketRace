@@ -16,7 +16,7 @@ namespace RocketRace
 		DirectX::XMINT4 backgroundColor;
 		std::wstring text;
 	public:
-		UIText(std::unique_ptr<TextRenderer>, DirectX::XMFLOAT2, DirectX::XMFLOAT2, DirectX::XMINT4, DirectX::XMINT4, size_t, const std::function<void()>& _f);
+		UIText(std::unique_ptr<TextRenderer>, DirectX::XMFLOAT2, DirectX::XMFLOAT2, DirectX::XMINT4, DirectX::XMINT4, size_t, const std::function<void()>& action);
 		void Update(const std::wstring& str) override;
 		void HoverAnimation() override;
 		void RemoveHoverAnimation() override;

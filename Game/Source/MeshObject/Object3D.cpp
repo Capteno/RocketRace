@@ -16,9 +16,9 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	Object3D::Object3D() noexcept { pDevice = WindowsEngine::GetInstance().GetDevice(); }
+	Object3D::Object3D() noexcept { device = WindowsEngine::GetInstance().GetDevice(); }
 
 	void Object3D::UpdateBoundingBoxWorld() {
-		AABBWorld = TransformBox(mesh->AABB, transform.World());
+		aabbWorld = TransformBox(mesh->aabb, transform.World());
 	}
 }

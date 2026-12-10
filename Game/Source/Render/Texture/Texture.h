@@ -9,16 +9,16 @@ namespace RocketRace
 	{
 	public:
 		Texture() noexcept;
-		Texture(const std::wstring& filename, bool other);
-		Texture(const std::wstring& filename);
+		Texture(const std::wstring& file, bool isCubeMap);
+		Texture(const std::wstring& file);
 		Texture(const Texture&) = delete;				// une texture = un fichier chargé une fois (TextureManager)
 		Texture& operator=(const Texture&) = delete;
 
-		const std::wstring& GetFilename() const noexcept { return m_Filename; }
-		ID3D11ShaderResourceView* GetD3DTexture() noexcept { return m_Texture.Get(); }
+		const std::wstring& GetFilename() const noexcept { return filename; }
+		ID3D11ShaderResourceView* GetD3DTexture() noexcept { return texture.Get(); }
 
 	private:
-		std::wstring m_Filename;
-		ComPtr<ID3D11ShaderResourceView> m_Texture;
+		std::wstring filename;
+		ComPtr<ID3D11ShaderResourceView> texture;
 	};
 }

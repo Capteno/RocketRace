@@ -28,48 +28,48 @@ namespace RocketRace
 
 	ParticleRenderer::ParticleRenderer()
 	{
-		pDevice = WindowsEngine::GetInstance().GetDevice();
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
+		device = WindowsEngine::GetInstance().GetDevice();
+		ID3D11Device* d3dDevice = device->GetD3DDevice();
 		D3D11_BUFFER_DESC bd;
 		ZeroMemory(&bd, sizeof(bd));
 		bd.Usage = D3D11_USAGE_IMMUTABLE;
 		bd.ByteWidth = sizeof(verts);
 		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
 		bd.CPUAccessFlags = 0;
-		D3D11_SUBRESOURCE_DATA InitData;
-		ZeroMemory(&InitData, sizeof(InitData));
-		InitData.pSysMem = verts;
-		pVertexBuffer = DXCreate::Buffer(pD3DDevice, bd, &InitData, DXE_CREATIONVERTEXBUFFER);
+		D3D11_SUBRESOURCE_DATA initData;
+		ZeroMemory(&initData, sizeof(initData));
+		initData.pSysMem = verts;
+		vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
 		// Initialisation de l’effet
 		InitEffect();
 	}
 	void ParticleRenderer::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
+		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice());
 
 		// Pour l’effet
-		pEffect = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetEffect();
-		pVertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetInputLayout();
+		effect = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetEffect();
+		vertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>("Sprite1").GetInputLayout();
 
-		pTechnique = pEffect->GetTechniqueByIndex(0);
-		pPass = pTechnique->GetPassByIndex(0);
+		technique = effect->GetTechniqueByIndex(0);
+		pass = technique->GetPassByIndex(0);
 	}
 
 	void ParticleRenderer::Draw()
 	{
 		// Obtenir le contexte
-		ID3D11DeviceContext* ctx = pDevice->GetImmediateContext();
+		ID3D11DeviceContext* ctx = device->GetImmediateContext();
 		
 		ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		constexpr UINT stride = sizeof(SpriteVertex);
 		constexpr UINT offset = 0;
-		ctx->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
-		ctx->IASetInputLayout(pVertexLayout);
-		pEffect->GetVariableByName("SampleState")->AsSampler()->SetSampler(0, pDevice->GetSamplerState());
+		ctx->IASetVertexBuffers(0, 1, vertexBuffer.GetAddressOf(), &stride, &offset);
+		ctx->IASetInputLayout(vertexLayout);
+		effect->GetVariableByName("SampleState")->AsSampler()->SetSampler(0, device->GetSamplerState());
 
-		ID3DX11EffectConstantBuffer* pCB = pEffect->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer.Get());
-		ID3DX11EffectShaderResourceVariable* variableTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
+		cb->SetConstantBuffer(constantBuffer.Get());
+		ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		
 		Camera& camera = *CameraManager::GetInstance().GetCurrentCamera();
 		const XMMATRIX viewProj = camera.GetMatViewProj();
@@ -92,50 +92,50 @@ namespace RocketRace
 				};
 
 				sp.matWVP = XMMatrixTranspose(sprite->matScaling * rotation* sprite->matTranslation * viewProj);
-				ctx->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-				variableTexture->SetResource(sprite->pTextureD3D);
-				pPass->Apply(0, ctx);
+				ctx->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
+				variableTexture->SetResource(sprite->textureD3D);
+				pass->Apply(0, ctx);
 				ctx->Draw(6, 0);
 			}
 		}
 	}
 
-	size_t ParticleRenderer::AddPanel(const std::string& TextureName,
-		const XMFLOAT3& _position,
-		float _dx, float _dy)
+	size_t ParticleRenderer::AddPanel(const std::string& textureName,
+		const XMFLOAT3& position,
+		float requestedDx, float requestedDy)
 	{
 		// Initialisation de la texture
-		std::wstring ws(TextureName.begin(), TextureName.end());
-		std::unique_ptr<CPanel> pPanel = std::make_unique<CPanel>();
-		pPanel->pTextureD3D =
+		std::wstring ws(textureName.begin(), textureName.end());
+		std::unique_ptr<Panel> panel = std::make_unique<Panel>();
+		panel->textureD3D =
 			TextureManager::GetInstance().GetNewTexture(ws.c_str())->GetD3DTexture();
-		// Obtenir la dimension de la texture si _dx et _dy sont à 0;
-		if (_dx == 0.0f && _dy == 0.0f)
+		// Obtenir la dimension de la texture si requestedDx et requestedDy sont à 0;
+		if (requestedDx == 0.0f && requestedDy == 0.0f)
 		{
 			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(pPanel->pTextureD3D, 0)->GetDesc(&desc);
-			pPanel->dimension.x = static_cast<float>(desc.Width);
-			pPanel->dimension.y = static_cast<float>(desc.Height);
+			DXCreate::TextureFromView(panel->textureD3D, 0)->GetDesc(&desc);
+			panel->dimension.x = static_cast<float>(desc.Width);
+			panel->dimension.y = static_cast<float>(desc.Height);
 			// Dimension en facteur
-			pPanel->dimension.x = pPanel->dimension.x * 2.0f / pDevice->GetWidth();
-			pPanel->dimension.y = pPanel->dimension.y * 2.0f / pDevice->GetHeight();
+			panel->dimension.x = panel->dimension.x * 2.0f / device->GetWidth();
+			panel->dimension.y = panel->dimension.y * 2.0f / device->GetHeight();
 		}
 		else
 		{
-			pPanel->dimension.x = static_cast<float>(_dx);
-			pPanel->dimension.y = static_cast<float>(_dy);
+			panel->dimension.x = static_cast<float>(requestedDx);
+			panel->dimension.y = static_cast<float>(requestedDy);
 		}
 		// Position en coordonnées du monde
-		pPanel->position = XMVectorSet(_position.x, _position.y, _position.z, 1);
-		pPanel->matScaling = XMMatrixScaling(pPanel->dimension.x,
-			pPanel->dimension.y, 1.0f);
-		pPanel->matTranslation = XMMatrixTranslation(_position.x, _position.y, _position.z);
-		pPanel->matPosDim = XMMatrixScaling(pPanel->dimension.x,
-			pPanel->dimension.y, 1.0f) *
-			XMMatrixTranslation(_position.x, _position.y, _position.z);
+		panel->position = XMVectorSet(position.x, position.y, position.z, 1);
+		panel->matScaling = XMMatrixScaling(panel->dimension.x,
+			panel->dimension.y, 1.0f);
+		panel->matTranslation = XMMatrixTranslation(position.x, position.y, position.z);
+		panel->matPosDim = XMMatrixScaling(panel->dimension.x,
+			panel->dimension.y, 1.0f) *
+			XMMatrixTranslation(position.x, position.y, position.z);
 		// On l’ajoute à notre vecteur
 		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(pPanel), true });
+		tabSprites.push_back(std::pair{ std::move(panel), true });
 		return n;
 	}
 	

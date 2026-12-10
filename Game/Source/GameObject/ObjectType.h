@@ -28,7 +28,7 @@ namespace RocketRace
 		Boost = 11,
 		SuperBoost = 12,
 		SuperSuperBoost = 13,
-		MysterieBox = 14,
+		MysteryBox = 14,
 		GoalCow = 15,
 
 		// === Animaux === //

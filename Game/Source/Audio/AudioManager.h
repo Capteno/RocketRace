@@ -16,42 +16,42 @@ namespace RocketRace
 	private:
 		bool isMuted            = false;
 		bool isRadioOn          = false;
-		bool needUpdate         = true;
+		bool isUpdateNeeded         = true;
 		bool isGameScreen       = false; // Besoin de ça car WindowsEngine.h dans le AudioManager.cpp -> conflit ambigu "byte" 
 		int  currentRadio       = 1;
 		float  currentVolume    = 3.0f;
 
 	public:
-		bool GetMute() const noexcept { return isMuted; }
+		bool IsMuted() const noexcept { return isMuted; }
 		float  GetCurrentVolume() const noexcept { return currentVolume; }
-		void SetMute(bool mute) { isMuted = mute; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
-		void SetIsGameScreen(bool _bool) noexcept { isGameScreen = _bool; }
+		void SetMuted(bool value) { isMuted = value; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
+		void SetGameScreen(bool value) noexcept { isGameScreen = value; }
 		void TurnOffRadio() noexcept { isRadioOn = false; }
 
-		std::unique_ptr<Implementation> sgpImplementation;
+		std::unique_ptr<AudioImplementation> implementation;
 
 		void Init();
 		void LoadBanks();
-		void LoadBank(const std::string& strBankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
-		void LoadEvents();    void LoadEvent(const std::string& strEventName);
-		void LoadSound(const std::string& strSoundName, bool b3d = true, bool bLooping = false, bool bStream = false);
-		void UnLoadSound(const std::string& strSoundName);
+		void LoadBank(const std::string& bankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags);
+		void LoadEvents();    void LoadEvent(const std::string& eventName);
+		void LoadSound(const std::string& soundName, bool is3d = true, bool isLooping = false, bool isStream = false);
+		void UnloadSound(const std::string& soundName);
 
-		void SetChannel3dPosition(int nChannelId, const Vector3& vPosition);
-		void SetChannelVolume(int nChannelId, float fVolumedB);
-		void SetVolumeEvent(const std::string& strEventName, float fVolumedB);
-		void SetVolumeAllEvents(float fVolumedB);
-		void SetEventParameter(const std::string& strEventName, const std::string& strParameterName, float fValue);
+		void SetChannel3dPosition(int channelId, const Vector3& sourcePosition);
+		void SetChannelVolume(int channelId, float volumeDb);
+		void SetVolumeEvent(const std::string& eventName, float volumeDb);
+		void SetVolumeAllEvents(float volumeDb);
+		void SetEventParameter(const std::string& eventName, const std::string& parameterName, float value);
 
-		FMOD_STUDIO_PLAYBACK_STATE GetEventPlaybackState(const std::string& strEventName) const;
-		void GetEventParameter(const std::string& strEventName, const std::string& strEventParameter, float* parameter);
+		FMOD_STUDIO_PLAYBACK_STATE GetEventPlaybackState(const std::string& eventName) const;
+		void GetEventParameter(const std::string& eventName, const std::string& eventParameter, float* parameter);
 
-		void PlayEvent(const std::string& strEventName);
-		void PlayLoadedEvent(const std::string& strEventName);
-		int  PlaySound(const std::string& strSoundName, const Vector3& vPos = Vector3{ 0, 0, 0 }, float fVolumedB = 0.0f);
+		void PlayEvent(const std::string& eventName);
+		void PlayLoadedEvent(const std::string& eventName);
+		int  PlaySound(const std::string& soundName, const Vector3& sourcePosition = Vector3{ 0, 0, 0 }, float volumeDb = 0.0f);
 
 		void StopAllEvents();
-		void StopEvent(const std::string& strEventName, bool bImmediate = false);
+		void StopEvent(const std::string& eventName, bool isImmediate = false);
 		void StopAllChannels();
 
 		void Update();
@@ -70,13 +70,13 @@ namespace RocketRace
 		void OnVehicleEntryTunnel();
 		void OnVehicleExitTunnel();
 
-		FMOD_VECTOR VectorToFmod(const Vector3& vPosition) noexcept;
-		float dbToVolume(float db) noexcept;
-		float VolumeTodB(float volume) noexcept;
-		bool  IsEventPlaying(const std::string& strEventName) const;
-		int   ErrorCheck(FMOD_RESULT result, const std::string& strEventName = "");
+		FMOD_VECTOR VectorToFmod(const Vector3& sourcePosition) noexcept;
+		float DbToVolume(float db) noexcept;
+		float VolumeToDb(float volume) noexcept;
+		bool  IsEventPlaying(const std::string& eventName) const;
+		int   ErrorCheck(FMOD_RESULT result, const std::string& eventName = "");
 
-		float PercentagetodB(float percentage) noexcept;
+		float PercentageToDb(float percentage) noexcept;
 		void  RaiseVolume();
 		void  DecreaseVolume();
 	};

@@ -151,10 +151,12 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Effects\PostFX\PostFX.cpp" />
     <ClCompile Include="Source\GameObject\GameObject.cpp" />
     <ClCompile Include="Source\GameObject\PhysicsBody.cpp" />
+    <ClCompile Include="Source\MeshObject\BoundingBox.cpp" />
     <ClCompile Include="Source\MeshObject\Mesh.cpp" />
     <ClCompile Include="Source\MeshObject\MeshRenderer.cpp" />
     <ClCompile Include="Source\Particle\ParticleRenderer.cpp" />
     <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
+    <ClCompile Include="Source\UI\SpriteVertex.cpp" />
     <ClCompile Include="Source\UI\TextRenderer.cpp" />
     <ClCompile Include="Source\Audio\AudioImplementation.cpp" />
     <ClCompile Include="Source\Audio\AudioManager.cpp" />
@@ -229,14 +231,14 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Space\Animals\Penguin.cpp" />
     <ClCompile Include="Source\Space\Animals\PolarBear.cpp" />
     <ClCompile Include="Source\Effects\PostFX\PostFXManager.cpp" />
-    <ClCompile Include="Source\Light\ProjTunnel.cpp" />
+    <ClCompile Include="Source\Light\TunnelFloodlight.cpp" />
     <ClCompile Include="Source\Effects\PostFX\RadialBlur.cpp" />
     <ClCompile Include="Source\Effects\Shader.cpp" />
     <ClCompile Include="Source\Light\SpotTunnel.cpp" />
     <ClCompile Include="Source\MeshObject\StormMesh.cpp" />
     <ClCompile Include="Source\Camera\Camera.cpp" />
     <ClCompile Include="Source\Utils\Chronometer.cpp" />
-    <ClCompile Include="Source\PhysX\HandleContact.cpp" />
+    <ClCompile Include="Source\PhysX\ContactListener.cpp" />
     <ClCompile Include="Source\Input\InputManager.cpp" />
     <ClCompile Include="Source\Resources\OBJLoader.cpp" />
     <ClCompile Include="Source\Device\DeviceD3D11.cpp" />
@@ -346,13 +348,17 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Camera\VehicleCamera.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="resource.h" />
     <ClInclude Include="Source\GameObject\PhysicsBody.h" />
     <ClInclude Include="Source\GameObject\Transform.h" />
+    <ClInclude Include="Source\MeshObject\BoundingBox.h" />
+    <ClInclude Include="Source\MeshObject\Material.h" />
     <ClInclude Include="Source\MeshObject\Mesh.h" />
     <ClInclude Include="Source\MeshObject\MeshManager.h" />
     <ClInclude Include="Source\MeshObject\MeshRenderer.h" />
     <ClInclude Include="Source\Particle\ParticleRenderer.h" />
     <ClInclude Include="Source\UI\SpriteRenderer.h" />
+    <ClInclude Include="Source\UI\SpriteVertex.h" />
     <ClInclude Include="Source\UI\TextRenderer.h" />
     <ClInclude Include="Source\Audio\AudioImplementation.h" />
     <ClInclude Include="Source\Audio\AudioManager.h" />
@@ -389,7 +395,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Effects\PostFX\PostFXManager.h" />
     <ClInclude Include="Source\Utils\Profiler.h" />
     <ClInclude Include="Source\Effects\PostFX\PostFX.h" />
-    <ClInclude Include="Source\Light\ProjTunnel.h" />
+    <ClInclude Include="Source\Light\TunnelFloodlight.h" />
     <ClInclude Include="Source\Effects\PostFX\RadialBlur.h" />
     <ClInclude Include="Source\Effects\Shader.h" />
     <ClInclude Include="Source\Effects\ShaderManager.h" />
@@ -399,9 +405,10 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\MeshObject\StormMesh.h" />
     <ClInclude Include="Source\Camera\Camera.h" />
     <ClInclude Include="Source\Utils\Chronometer.h" />
-    <ClInclude Include="Source\PhysX\HandleContact.h" />
+    <ClInclude Include="Source\PhysX\ContactListener.h" />
     <ClInclude Include="Source\Input\InputManager.h" />
-    <ClInclude Include="Source\Resources\Loader.h" />
+    <ClInclude Include="Source\Resources\ILoader.h" />
+    <ClInclude Include="Source\Resources\LoadParams.h" />
     <ClInclude Include="Source\Resources\OBJLoader.h" />
     <ClInclude Include="Source\Device\DeviceD3D11.h" />
     <ClInclude Include="Source\Device\DeviceInfo.h" />

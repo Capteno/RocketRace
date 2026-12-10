@@ -14,10 +14,10 @@ namespace RocketRace
 	{
 		dirLight = dir;
 
-		lightParams.Position = position;
-		lightParams.Ambient = ambient;
-		lightParams.Diffuse = diffuse;
-		lightParams.Specular = specular;
+		lightParams.position = position;
+		lightParams.ambient = ambient;
+		lightParams.diffuse = diffuse;
+		lightParams.specular = specular;
 
 		XMVECTOR cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 		XMVECTOR cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();

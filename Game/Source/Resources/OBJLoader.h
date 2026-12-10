@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Resources/Loader.h"
+#include "Resources/ILoader.h"
 
 #include <filesystem>
 #include <string>
@@ -15,39 +15,39 @@ namespace RocketRace
 		{
 		public:
 			OBJVertexInfo() noexcept
-				: PositionIndex()
-				, TextCoordIndex()
-				, NormalIndex()
+				: positionIndex()
+				, texCoordIndex()
+				, normalIndex()
 			{ }
 
-			int PositionIndex;
-			int TextCoordIndex;
-			int NormalIndex;
+			int positionIndex;
+			int texCoordIndex;
+			int normalIndex;
 		};
 
 		class OBJMaterial
 		{
 		public:
-			std::string TextureFileName;
-			std::string MaterialName;
+			std::string textureFileName;
+			std::string materialName;
 
-			DirectX::XMFLOAT4 Ambient;
-			DirectX::XMFLOAT4 Diffuse;
-			DirectX::XMFLOAT4 Specular;
-			float Power;
-			bool Transparent;
+			DirectX::XMFLOAT4 ambient;
+			DirectX::XMFLOAT4 diffuse;
+			DirectX::XMFLOAT4 specular;
+			float power;
+			bool isTransparent;
 
 			OBJMaterial() noexcept
-				: Ambient(DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f))
-				, Diffuse(DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f))
-				, Specular(DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f))
-				, Power(1.0f)
-				, Transparent(false)
+				: ambient(DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f))
+				, diffuse(DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f))
+				, specular(DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f))
+				, power(1.0f)
+				, isTransparent(false)
 			{
 			}
 			~OBJMaterial() {
-				TextureFileName = std::string();
-				MaterialName = std::string();
+				textureFileName = std::string();
+				materialName = std::string();
 			}
 		};
 
@@ -61,23 +61,23 @@ namespace RocketRace
 		size_t GetVertexCount() const noexcept override { return tabVertexInfo.size(); }
 		size_t GetIndexCount() const noexcept override { return tabIndex.size(); }
 		const void* GetIndexData() const noexcept override { return tabIndex.data(); }
-		int GetSubsetCount() const noexcept override { return SubsetCount; }
+		int GetSubsetCount() const noexcept override { return subsetCount; }
 		size_t GetMaterialCount() const noexcept override { return material.size(); }
-		void GetMaterial(int _i,
-			std::string& _TextureFileName,
-			std::string& _MaterialName,
-			DirectX::XMFLOAT4& _Ambient,
-			DirectX::XMFLOAT4& _Diffuse,
-			DirectX::XMFLOAT4& _Specular,
-			float& _Power) const override;
+		void GetMaterial(int index,
+			std::string& outTextureFileName,
+			std::string& outMaterialName,
+			DirectX::XMFLOAT4& outAmbient,
+			DirectX::XMFLOAT4& outDiffuse,
+			DirectX::XMFLOAT4& outSpecular,
+			float& outPower) const override;
 
 		const std::string& GetMaterialName(int i) const noexcept override { return materialName[i]; };
 
-		void CopySubsetIndex(std::vector<int>& dest) const override { dest = SubsetIndex; }
+		void CopySubsetIndex(std::vector<int>& dest) const override { dest = subsetIndex; }
 
-		const DirectX::XMFLOAT3& GetPosition(size_t vertexIndex) const noexcept override { return Position[tabVertexInfo[vertexIndex].PositionIndex]; }
-		const DirectX::XMFLOAT2& GetTexCoord(size_t vertexIndex) const noexcept override { return TexCoord[tabVertexInfo[vertexIndex].TextCoordIndex]; }
-		const DirectX::XMFLOAT3& GetNormal(size_t vertexIndex) const noexcept override { return Normals[tabVertexInfo[vertexIndex].NormalIndex]; }
+		const DirectX::XMFLOAT3& GetPosition(size_t vertexIndex) const noexcept override { return positions[tabVertexInfo[vertexIndex].positionIndex]; }
+		const DirectX::XMFLOAT2& GetTexCoord(size_t vertexIndex) const noexcept override { return texCoords[tabVertexInfo[vertexIndex].texCoordIndex]; }
+		const DirectX::XMFLOAT3& GetNormal(size_t vertexIndex) const noexcept override { return normals[tabVertexInfo[vertexIndex].normalIndex]; }
 
 		void SaveToBinary(const std::filesystem::path& binFilePath) const;
 		bool LoadFromBinary(const std::filesystem::path& binFilePath);
@@ -96,26 +96,26 @@ namespace RocketRace
 		std::string sourcePath;
 
 		// *** Les sommets 
-		std::vector<DirectX::XMFLOAT3> Position;				// Tableau des positions ( v )
-		std::vector<DirectX::XMFLOAT2> TexCoord;				// Tableau des coordonnées de texture ( vt )
-		std::vector<DirectX::XMFLOAT3> Normals;				// Tableau des normales ( vn )
+		std::vector<DirectX::XMFLOAT3> positions;				// Tableau des positions ( v )
+		std::vector<DirectX::XMFLOAT2> texCoords;				// Tableau des coordonnées de texture ( vt )
+		std::vector<DirectX::XMFLOAT3> normals;				// Tableau des normales ( vn )
 
 		std::vector<OBJVertexInfo> tabVertexInfo;	// Sommets par index  no/no/no
 		std::vector<int> tabIndex;					// Index pour les polygones (triangles)
 
 		// *** Les sous-objets
-		std::vector<int> SubsetIndex;			// index
-		int SubsetCount = 0;					// nombre de sous objets
+		std::vector<int> subsetIndex;			// index
+		int subsetCount = 0;					// nombre de sous objets
 
 		// *** Indicateurs
-		bool bTexCoord = false;   // Il y a des coordonnées de texture
-		bool bNormals = false;	  // Il y a des normales
-		bool bInvertCulling = false;
-		bool bLeftHanded = false;
+		bool hasTexCoords = false;   // Il y a des coordonnées de texture
+		bool hasNormals = false;	  // Il y a des normales
+		bool isCullingInverted = false;
+		bool isLeftHanded = false;
 
 		// *** Materiaux - Dans le fichier OBJ
-		std::string OBJMaterialLib;			// Nom de la bibliotheque materiaux
-		int MaterialCount = 0;			// Nombre de materiaux
+		std::string objMaterialLib;			// Nom de la bibliotheque materiaux
+		int materialCount = 0;			// Nombre de materiaux
 		std::vector<std::string> materialName;	// Nom des materiaux
 
 		// *** Materiaux - Dans le fichier MTL

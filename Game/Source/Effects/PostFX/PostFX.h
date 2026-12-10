@@ -11,20 +11,20 @@ namespace RocketRace
 			DirectX::XMFLOAT4	padding;			// Ne sert à rien, garanti le multiple de 16
 		};
 
-		DeviceD3D11* pDevice = nullptr;
+		DeviceD3D11* device = nullptr;
 
 		// Pour l'objet 3D
-		ComPtr<ID3D11Buffer> pVertexBuffer;
-		ComPtr<ID3D11Buffer> pIndexBuffer;
+		ComPtr<ID3D11Buffer> vertexBuffer;
+		ComPtr<ID3D11Buffer> indexBuffer;
 
 		// Pour les effets et shaders
-		ComPtr<ID3D11Buffer> pConstantBuffer;
+		ComPtr<ID3D11Buffer> constantBuffer;
 
-		ID3DX11Effect* pEffect = nullptr;
-		ID3DX11EffectTechnique* pTechnique = nullptr;
-		ID3DX11EffectPass* pPass = nullptr;
+		ID3DX11Effect* effect = nullptr;
+		ID3DX11EffectTechnique* technique = nullptr;
+		ID3DX11EffectPass* pass = nullptr;
 
-		ID3D11InputLayout* pVertexLayout = nullptr;
+		ID3D11InputLayout* vertexLayout = nullptr;
 
 	public:
 		PostFX();
@@ -43,13 +43,13 @@ namespace RocketRace
 			// Source des sommets 
 			constexpr UINT stride = sizeof(Vertex);
 			constexpr UINT offset = 0;
-			ctx->IASetVertexBuffers(0, 1, pVertexBuffer.GetAddressOf(), &stride, &offset);
+			ctx->IASetVertexBuffers(0, 1, vertexBuffer.GetAddressOf(), &stride, &offset);
 
 			// Source des index 
-			ctx->IASetIndexBuffer(pIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+			ctx->IASetIndexBuffer(indexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
 
 			// input layout des sommets 
-			ctx->IASetInputLayout(pVertexLayout);
+			ctx->IASetInputLayout(vertexLayout);
 		}		
 	};
 }

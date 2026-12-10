@@ -24,7 +24,7 @@ namespace RocketRace
 	// BUT : Constructeur d’une classe de bloc 
 	// PARAMÈTRES: 
 	// dx, dy, dz:dimension en x, y, et z 
-	// pDevice: pointeur sur notre objet dispositif 
+	// device: pointeur sur notre objet dispositif 
 	Skybox::Skybox()
 	{
 		mesh = &MeshManager::GetInstance().Get("Skybox", Mesh::MakeSkyboxMesh);
@@ -34,21 +34,21 @@ namespace RocketRace
 	void Skybox::Draw()
 	{
 		// Obtenir le contexte 
-		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
+		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 
 		// Choisir la topologie des primitives 
-		pImmediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+		immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
 		// Source des sommets 
 		constexpr UINT stride = sizeof(Vertex);
 		constexpr UINT offset = 0;
-		pImmediateContext->IASetVertexBuffers(0, 1, mesh->pVertexBuffer.GetAddressOf(), &stride, &offset);
+		immediateContext->IASetVertexBuffers(0, 1, mesh->vertexBuffer.GetAddressOf(), &stride, &offset);
 
 		// Source des index 
-		pImmediateContext->IASetIndexBuffer(mesh->pIndexBuffer.Get(), mesh->format, 0);
+		immediateContext->IASetIndexBuffer(mesh->indexBuffer.Get(), mesh->format, 0);
 
 		// input layout des sommets 
-		pImmediateContext->IASetInputLayout(pVertexLayout);
+		immediateContext->IASetInputLayout(vertexLayout);
 
 		// Initialiser et sélectionner les « constantes » du VS
 		ShadersParams sp;
@@ -56,48 +56,48 @@ namespace RocketRace
 		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
 		sp.viewProj = XMMatrixTranspose(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj());
 
-		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
+		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
-		ID3DX11EffectConstantBuffer* pCB = pEffect->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer.Get());
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
+		cb->SetConstantBuffer(constantBuffer.Get());
 
 		// Activation de la texture 
 		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
+		variableTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 
 		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) {
-			variableTexture->SetResource(pTextureD3DSun);
+			variableTexture->SetResource(textureD3DSun);
 		}
 		else {
-			variableTexture->SetResource(pTextureD3DMoon);
+			variableTexture->SetResource(textureD3DMoon);
 		}
 
 		// Le sampler state 
 		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, pDevice->GetSamplerState());
+		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
+		variableSampler->SetSampler(0, device->GetSamplerState());
 
 		// **** Rendu de l’objet 
-		pPass->Apply(0, pImmediateContext);
-		pImmediateContext->DrawIndexed(mesh->submeshes[0].indexCount, mesh->submeshes[0].startIndex, 0);
+		pass->Apply(0, immediateContext);
+		immediateContext->DrawIndexed(mesh->submeshes[0].indexCount, mesh->submeshes[0].startIndex, 0);
 	}
 
 	void Skybox::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(pDevice->GetD3DDevice());
+		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice());
 
 		// Pour l’effet 
-		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("Skybox").GetEffect();
-		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Skybox").GetInputLayout();
+		effect = ShaderManager::GetInstance().GetShader<Vertex>("Skybox").GetEffect();
+		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Skybox").GetInputLayout();
 
-		pTechnique = pEffect->GetTechniqueByIndex(0);
-		pPass = pTechnique->GetPassByIndex(0);
+		technique = effect->GetTechniqueByIndex(0);
+		pass = technique->GetPassByIndex(0);
 	}
 
-	void Skybox::SetTexture(Texture* pTexture, Texture* pTexture2) noexcept
+	void Skybox::SetTexture(Texture* texture, Texture* texture2) noexcept
 	{
-		pTextureD3DSun = pTexture->GetD3DTexture();
-		pTextureD3DMoon = pTexture2->GetD3DTexture();
+		textureD3DSun = texture->GetD3DTexture();
+		textureD3DMoon = texture2->GetD3DTexture();
 	}
 }

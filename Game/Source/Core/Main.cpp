@@ -18,12 +18,12 @@ int APIENTRY _tWinMain(
 	_In_ HINSTANCE hInstance,
 	_In_opt_ HINSTANCE hPrevInstance,
 	_In_ LPTSTR    lpCmdLine,
-	_In_ int       nCmdShow)
+	_In_ int       cmdShow)
 {
 	// Pour ne pas avoir d'avertissement
 	UNREFERENCED_PARAMETER(hPrevInstance);
 	UNREFERENCED_PARAMETER(lpCmdLine);
-	UNREFERENCED_PARAMETER(nCmdShow);
+	UNREFERENCED_PARAMETER(cmdShow);
 
 #ifdef _DEBUG
 	AllocConsole();                                   // ouvre une fenêtre console à côté du jeu
@@ -59,11 +59,11 @@ int APIENTRY _tWinMain(
 	}
 	catch (const DXError& error)	// Échec d'un appel DirectX / COM (ThrowIfFailed, DXCreate)
 	{
-		wchar_t szErrMsg[MAX_LOADSTRING] = L"Erreur DirectX";
-		if (error.code != 0) { ::LoadString(hInstance, error.code, szErrMsg, MAX_LOADSTRING); }
+		wchar_t errorMessage[MAX_LOADSTRING] = L"Erreur DirectX";
+		if (error.code != 0) { ::LoadString(hInstance, error.code, errorMessage, MAX_LOADSTRING); }
 
 		const std::wstring message = std::format(L"{}\n\nHRESULT : 0x{:08X}\n{} (ligne {})",
-			szErrMsg,
+			errorMessage,
 			static_cast<unsigned long>(error.hr),
 			std::filesystem::path(error.location.file_name()).filename().wstring(),
 			error.location.line());
@@ -72,10 +72,14 @@ int APIENTRY _tWinMain(
 	}
 	catch (int errorCode)	// Autres erreurs du moteur (ex. OBJLoader)
 	{
-		wchar_t szErrMsg[MAX_LOADSTRING]; // Un message d'erreur selon le code 
-		::LoadString(hInstance, errorCode, szErrMsg, MAX_LOADSTRING);
-		::MessageBox(nullptr, szErrMsg, L"Erreur", MB_ICONWARNING);
+		wchar_t errorMessage[MAX_LOADSTRING]; // Un message d'erreur selon le code 
+		::LoadString(hInstance, errorCode, errorMessage, MAX_LOADSTRING);
+		::MessageBox(nullptr, errorMessage, L"Erreur", MB_ICONWARNING);
 		return 99;
 	}
-
+	catch (const std::exception& error)   // Autres erreurs (ex. OBJLoader)
+	{
+		::MessageBoxA(nullptr, error.what(), "Erreur", MB_ICONWARNING);
+		return 99;
+	}
 }

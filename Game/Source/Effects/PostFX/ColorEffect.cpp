@@ -18,22 +18,24 @@ namespace RocketRace
 {
 	void ColorEffect::InitEffect()
 	{
-		pConstantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(pDevice->GetD3DDevice());
+		constantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(device->GetD3DDevice());
 
 		// ================== Shader ==================
-		pEffect = ShaderManager::GetInstance().GetShader<Vertex>("InvColor").GetEffect();
-		pVertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("InvColor").GetInputLayout();
+		effect = ShaderManager::GetInstance().GetShader<Vertex>("InvColor").GetEffect();
+		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("InvColor").GetInputLayout();
 
-		colorPass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("Color");
-		blurHPass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("BlurHorizontal");
-		blurVPass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("BlurVertical");
-		combinePass = pEffect->GetTechniqueByName("ColorEffect")->GetPassByName("Combine");
+		colorPass = effect->GetTechniqueByName("ColorEffect")->GetPassByName("Color");
+		blurHPass = effect->GetTechniqueByName("ColorEffect")->GetPassByName("BlurHorizontal");
+		blurVPass = effect->GetTechniqueByName("ColorEffect")->GetPassByName("BlurVertical");
+		combinePass = effect->GetTechniqueByName("ColorEffect")->GetPassByName("Combine");
+
+		UpdateSize();
 	}
 
 	void ColorEffect::UpdateSize()
 	{
-		int width = pDevice->GetWidth();
-		int height = pDevice->GetHeight();
+		int width = device->GetWidth();
+		int height = device->GetHeight();
 
 		D3D11_TEXTURE2D_DESC postFXDesc;
 		ZeroMemory(&postFXDesc, sizeof(postFXDesc));
@@ -62,107 +64,105 @@ namespace RocketRace
 		srvDesc.Texture2D.MipLevels = 1;
 		srvDesc.Texture2D.MostDetailedMip = 0;
 
-		ID3D11Device* pD3DDevice = pDevice->GetD3DDevice();
+		ID3D11Device* d3dDevice = device->GetD3DDevice();
 
-		pPostFXTexture1 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
-		pPostFXRTV1 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture1.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
-		pPostFXSRV1 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture1.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+		postFXTexture1 = DXCreate::Texture2D(d3dDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
+		postFXRTV1 = DXCreate::RenderTargetView(d3dDevice, postFXTexture1.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
+		postFXSRV1 = DXCreate::ShaderResourceView(d3dDevice, postFXTexture1.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
 
-		pPostFXTexture2 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
-		pPostFXRTV2 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture2.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
-		pPostFXSRV2 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture2.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+		postFXTexture2 = DXCreate::Texture2D(d3dDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
+		postFXRTV2 = DXCreate::RenderTargetView(d3dDevice, postFXTexture2.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
+		postFXSRV2 = DXCreate::ShaderResourceView(d3dDevice, postFXTexture2.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
 
-		pPostFXTexture3 = DXCreate::Texture2D(pD3DDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
-		pPostFXRTV3 = DXCreate::RenderTargetView(pD3DDevice, pPostFXTexture3.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
-		pPostFXSRV3 = DXCreate::ShaderResourceView(pD3DDevice, pPostFXTexture3.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+		postFXTexture3 = DXCreate::Texture2D(d3dDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
+		postFXRTV3 = DXCreate::RenderTargetView(d3dDevice, postFXTexture3.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
+		postFXSRV3 = DXCreate::ShaderResourceView(d3dDevice, postFXTexture3.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
 	}
 
 	void ColorEffect::Draw()
 	{
-		ID3DX11EffectSamplerVariable* variableSampler = pEffect->GetVariableByName("SampleState")->AsSampler();
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture = pEffect->GetVariableByName("textureEntree")->AsShaderResource();
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2 = pEffect->GetVariableByName("textureEntree2")->AsShaderResource();
-
-		UpdateSize();
+		ID3DX11EffectSamplerVariable* variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
+		ID3DX11EffectShaderResourceVariable* variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
+		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2 = effect->GetVariableByName("textureEntree2")->AsShaderResource();
 
 		time++;
 
 		// Obtenir le contexte 
-		ID3D11DeviceContext* pImmediateContext = pDevice->GetImmediateContext();
-		SetupRenderContext(pImmediateContext);
+		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
+		SetupRenderContext(immediateContext);
 
 		// Le constant buffer
 		PostFXParams sp;
 		sp.color = GetColor();
 
-		ID3DX11EffectConstantBuffer* pCB = pEffect->GetConstantBufferByName("param");
-		pCB->SetConstantBuffer(pConstantBuffer.Get());
-		pImmediateContext->UpdateSubresource(pConstantBuffer.Get(), 0, nullptr, &sp, 0, 0);
+		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
+		cb->SetConstantBuffer(constantBuffer.Get());
+		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Le sampler state 
-		variableSampler->SetSampler(0, pDevice->GetSamplerState());
+		variableSampler->SetSampler(0, device->GetSamplerState());
 
 		
 
 		// =============== Color ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV1.Get(), CLEAR_COLOR);
-		pImmediateContext->OMSetRenderTargets(1, pPostFXRTV1.GetAddressOf(), nullptr);
+		immediateContext->ClearRenderTargetView(postFXRTV1.Get(), CLEAR_COLOR);
+		immediateContext->OMSetRenderTargets(1, postFXRTV1.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
 
 		// **** Rendu de l’objet 
-		colorPass->Apply(0, pImmediateContext);
+		colorPass->Apply(0, immediateContext);
 
-		pImmediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->DrawIndexed(6, 0, 0);
 
 		DXCreate::DetachTexture(variablePostFXTexture);
-		colorPass->Apply(0, pImmediateContext);
+		colorPass->Apply(0, immediateContext);
 
 		// =============== Flou horizontal ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV2.Get(), CLEAR_COLOR);
-		pImmediateContext->OMSetRenderTargets(1, pPostFXRTV2.GetAddressOf(), nullptr);
+		immediateContext->ClearRenderTargetView(postFXRTV2.Get(), CLEAR_COLOR);
+		immediateContext->OMSetRenderTargets(1, postFXRTV2.GetAddressOf(), nullptr);
 
-		variablePostFXTexture->SetResource(pPostFXSRV1.Get());
+		variablePostFXTexture->SetResource(postFXSRV1.Get());
 
 		// **** Rendu de l’objet 
-		blurHPass->Apply(0, pImmediateContext);
+		blurHPass->Apply(0, immediateContext);
 
-		pImmediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->DrawIndexed(6, 0, 0);
 
 		DXCreate::DetachTexture(variablePostFXTexture);
-		blurHPass->Apply(0, pImmediateContext);
+		blurHPass->Apply(0, immediateContext);
 
 		// =============== Flou vertical ===============
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV3.Get(), CLEAR_COLOR);
-		pImmediateContext->OMSetRenderTargets(1, pPostFXRTV3.GetAddressOf(), nullptr);
+		immediateContext->ClearRenderTargetView(postFXRTV3.Get(), CLEAR_COLOR);
+		immediateContext->OMSetRenderTargets(1, postFXRTV3.GetAddressOf(), nullptr);
 
-		variablePostFXTexture->SetResource(pPostFXSRV2.Get());
+		variablePostFXTexture->SetResource(postFXSRV2.Get());
 
 		// **** Rendu de l’objet 
-		blurVPass->Apply(0, pImmediateContext);
+		blurVPass->Apply(0, immediateContext);
 
-		pImmediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->DrawIndexed(6, 0, 0);
 
 		DXCreate::DetachTexture(variablePostFXTexture);
-		blurVPass->Apply(0, pImmediateContext);
+		blurVPass->Apply(0, immediateContext);
 
 		// =============== Combine ===============
-		ID3D11RenderTargetView* pPostFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
+		ID3D11RenderTargetView* postFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
 
-		pImmediateContext->ClearRenderTargetView(pPostFXRTV, CLEAR_COLOR);
-		pImmediateContext->OMSetRenderTargets(1, &pPostFXRTV, nullptr);
+		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
+		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
 
-		variablePostFXTexture->SetResource(pPostFXSRV3.Get());
-		variablePostFXTexture2->SetResource(pPostFXSRV1.Get());
+		variablePostFXTexture->SetResource(postFXSRV3.Get());
+		variablePostFXTexture2->SetResource(postFXSRV1.Get());
 
 		// **** Rendu de l’objet 
-		combinePass->Apply(0, pImmediateContext);
+		combinePass->Apply(0, immediateContext);
 
-		pImmediateContext->DrawIndexed(6, 0, 0);
+		immediateContext->DrawIndexed(6, 0, 0);
 
 		DXCreate::DetachTexture(variablePostFXTexture);
 		DXCreate::DetachTexture(variablePostFXTexture2);
-		combinePass->Apply(0, pImmediateContext);
+		combinePass->Apply(0, immediateContext);
 	}
 
 	XMVECTOR ColorEffect::GetColor() const noexcept

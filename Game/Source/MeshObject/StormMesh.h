@@ -10,7 +10,7 @@ namespace RocketRace
 	private:
 		void InitEffect();
 
-		ID3D11ShaderResourceView* pTextureD3D = nullptr;
+		ID3D11ShaderResourceView* textureD3D = nullptr;
 
 	public:
 		StormMesh(const float dx, const float dy, const float dz);
@@ -18,6 +18,6 @@ namespace RocketRace
 		
 		void Draw() override;
 
-		void SetTexture(Texture* pTexture) noexcept;
+		void SetTexture(Texture* texture) noexcept;
 	};
 }
