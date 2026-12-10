@@ -6,11 +6,6 @@ namespace RocketRace
 {
 	class PostFX {
 	protected:
-		struct PostFXParams // toujours un multiple de 16 pour les constantes
-		{
-			DirectX::XMFLOAT4	padding;			// Ne sert à rien, garanti le multiple de 16
-		};
-
 		DeviceD3D11* device = nullptr;
 
 		// Pour l'objet 3D
@@ -21,7 +16,6 @@ namespace RocketRace
 		ComPtr<ID3D11Buffer> constantBuffer;
 
 		ID3DX11Effect* effect = nullptr;
-		ID3DX11EffectTechnique* technique = nullptr;
 		ID3DX11EffectPass* pass = nullptr;
 
 		ID3D11InputLayout* vertexLayout = nullptr;
@@ -30,8 +24,6 @@ namespace RocketRace
 		PostFX();
 
 		virtual ~PostFX() = default;
-
-		virtual void InitEffect() = 0;
 
 		virtual void Draw() = 0;
 

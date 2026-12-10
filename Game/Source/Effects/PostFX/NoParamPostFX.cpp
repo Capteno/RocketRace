@@ -11,38 +11,27 @@
 
 namespace RocketRace
 {
-	void NoParamPostFX::InitEffect()
-	{
-		constantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(device->GetD3DDevice());
-
-		// ================== Shader ==================
+	NoParamPostFX::NoParamPostFX(const std::string& name) : fxName(name) {
 		effect = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetEffect();
+		pass = effect->GetTechniqueByIndex(0)->GetPassByIndex(0);
 		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetInputLayout();
-
-		technique = effect->GetTechniqueByIndex(0);
-		pass = technique->GetPassByIndex(0);
 	}
+
 	void NoParamPostFX::Draw()
 	{
-		// Obtenir le contexte 
-		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-		SetupRenderContext(immediateContext);
-
-		// Le sampler state 
-		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
+		ID3D11DeviceContext* ctx = device->GetImmediateContext();
+		SetupRenderContext(ctx);
 
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
 		variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
 
 		// **** Rendu de l’objet 
-		pass->Apply(0, immediateContext);
+		pass->Apply(0, ctx);
 
-		immediateContext->DrawIndexed(6, 0, 0);
+		ctx->DrawIndexed(6, 0, 0);
 
 		DXCreate::DetachTexture(variablePostFXTexture);
-		pass->Apply(0, immediateContext);
+		pass->Apply(0, ctx);
 	}
 }

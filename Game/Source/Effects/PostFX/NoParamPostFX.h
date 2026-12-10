@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Effects/PostFX/PostFX.h"
 
 #include <string>
@@ -10,12 +10,8 @@ namespace RocketRace
 		std::string fxName;
 
 	public:
-		NoParamPostFX(const std::string& name) : fxName(name) {
-			InitEffect();
-		}
+		NoParamPostFX(const std::string& name);
 		virtual ~NoParamPostFX() = default;
-
-		void InitEffect() override;
 
 		void Draw() override;
 	};

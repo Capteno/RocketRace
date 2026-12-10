@@ -47,7 +47,7 @@ namespace RocketRace
 		float GetBloomIntensityRL() const noexcept { return bloomIntensityRL; }
 		int GetBlurRadius() const noexcept { return blurRadius; }
 
-		void InitEffect() override;
+		void InitEffect();
 		void UpdateSize();
 
 		void Draw() override;

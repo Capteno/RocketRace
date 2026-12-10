@@ -34,8 +34,6 @@ namespace RocketRace
 		// =============== Combinaison ===============
 		ID3D11RenderTargetView* postFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
 
-		// On efface la surface de rendu 
-		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
 
 		// Le constant buffer

@@ -22,7 +22,7 @@ namespace RocketRace
 		void SetBlurLevel(float value) noexcept { blurLevel = value; }
 		float GetBlurLevel() const noexcept { return blurLevel; }
 
-		void InitEffect() override;
+		void InitEffect();
 		void Draw() override;
 	};
 }

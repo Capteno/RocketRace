@@ -34,8 +34,8 @@ VS_Sortie ScreenQuadVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 co
 	return sortie;
 }
 
-Texture2D textureEntree; // la texture
-Texture2D textureEntree2; // la texture
+Texture2D textureEntree; // entrée de la passe (scène, contours ou halo)
+Texture2D textureEntree2; // contours nets (passe Combine)
 
 float4 ColorPS(VS_Sortie vs) : SV_Target
 {
@@ -58,7 +58,6 @@ float4 ColorPS(VS_Sortie vs) : SV_Target
 	float4 couleur = textureEntree.Sample(cmpSampler, vs.coordTex);
     
 	return abs(Color - couleur);
-
 }
 
 // Étape 2 : Flou horizontal
@@ -101,12 +100,12 @@ float4 BlurVerticalPS(VS_Sortie input) : SV_Target
 	return blurredColor / sumWeights;
 }
 
-// Étape 4 : Combinaison avec la scène originale
+// Étape 4 : halo flou + contours nets. La scène n'est pas réaffichée : contours sur fond noir, voulu.
 float4 CombinePS(VS_Sortie input) : SV_Target
 {
-	float4 original = textureEntree.Sample(cmpSampler, input.coordTex);
-	float4 blurred = textureEntree2.Sample(cmpSampler, input.coordTex);
-	return original + blurred; // Ajouter le bloom à la scène
+	float4 halo = textureEntree.Sample(cmpSampler, input.coordTex);
+	float4 edges = textureEntree2.Sample(cmpSampler, input.coordTex);
+	return halo + edges;
 }
 
 technique11 ColorEffect

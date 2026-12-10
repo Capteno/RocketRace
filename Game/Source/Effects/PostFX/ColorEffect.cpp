@@ -84,8 +84,6 @@ namespace RocketRace
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2 = effect->GetVariableByName("textureEntree2")->AsShaderResource();
 
-		time++;
-
 		// Obtenir le contexte 
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 		SetupRenderContext(immediateContext);
@@ -99,7 +97,6 @@ namespace RocketRace
 		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// =============== Color ===============
-		immediateContext->ClearRenderTargetView(postFXRTV1.Get(), CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, postFXRTV1.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
@@ -113,7 +110,6 @@ namespace RocketRace
 		colorPass->Apply(0, immediateContext);
 
 		// =============== Flou horizontal ===============
-		immediateContext->ClearRenderTargetView(postFXRTV2.Get(), CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, postFXRTV2.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(postFXSRV1.Get());
@@ -127,7 +123,6 @@ namespace RocketRace
 		blurHPass->Apply(0, immediateContext);
 
 		// =============== Flou vertical ===============
-		immediateContext->ClearRenderTargetView(postFXRTV3.Get(), CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, postFXRTV3.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(postFXSRV2.Get());
@@ -143,7 +138,6 @@ namespace RocketRace
 		// =============== Combine ===============
 		ID3D11RenderTargetView* postFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
 
-		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
 
 		variablePostFXTexture->SetResource(postFXSRV3.Get());
@@ -161,11 +155,12 @@ namespace RocketRace
 
 	XMVECTOR ColorEffect::GetColor() const noexcept
 	{
-		float speed = 0.02f;
-		float intensity = 1.0f;
+		const float speed = 0.01f * FRAMES_PER_SECOND;	// cycles par seconde (0,02 par image à 60 FPS)
+		const float intensity = 1.0f;
+		const float time = std::chrono::duration<float>(std::chrono::steady_clock::now() - startTime).count();
 
 		// Fréquence de variation
-		float omega = speed * 2.0f * XM_PI;
+		const float omega = speed * 2.0f * XM_PI;
 
 		// RGB basé sur les sinusoïdes déphasées
 		float r = intensity * (sin(omega * time) + 1.0f) / 2.0f;              // Rouge

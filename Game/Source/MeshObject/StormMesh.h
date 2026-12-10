@@ -8,16 +8,22 @@ namespace RocketRace
 	// BUT : Classe de bloc 
 	class StormMesh : public Object3D {
 	private:
-		void InitEffect();
+		ID3D11ShaderResourceView* stormTexture = nullptr;
 
-		ID3D11ShaderResourceView* textureD3D = nullptr;
+		struct StormParams
+		{
+			DirectX::XMMATRIX	matWorldViewProj{};
+		};
 
 	public:
 		StormMesh(const float dx, const float dy, const float dz);
-		virtual ~StormMesh() override;
+		virtual ~StormMesh() override = default;
 		
 		void Draw() override;
 
-		void SetTexture(Texture* texture) noexcept;
+		void SetTexture(Texture* texture) noexcept
+		{
+			stormTexture = texture->GetD3DTexture();
+		}
 	};
 }

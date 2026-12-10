@@ -12,9 +12,14 @@ cbuffer param
 }
 
 // Textures et samplers
-Texture2D textureEntree : register(t0); // Texture contenant la scène initiale.
-Texture2D textureEntree2 : register(t1); // Texture contenant la scène initiale.
-SamplerState SampleState : register(s0); // Sampler pour les textures.
+Texture2D textureEntree; // Texture contenant la scène initiale.
+Texture2D textureEntree2; // Texture du bloom flouté (passe Combine).
+SamplerState SampleState // linéaire en CLAMP : un post-effet ne doit pas lire le bord opposé de l'écran
+{
+	Filter = MIN_MAG_MIP_LINEAR;
+	AddressU = Clamp;
+	AddressV = Clamp;
+};
 
 struct VS_Sortie
 {

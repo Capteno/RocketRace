@@ -14,13 +14,11 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 }
 
 Texture2D textureEntree; // la texture
-SamplerState SampleState; // l’état de sampling 
-
-SamplerState clampSampler
+SamplerState SampleState // linéaire en CLAMP : un post-effet ne doit pas lire le bord opposé de l'écran
 {
 	Filter = MIN_MAG_MIP_LINEAR;
-	AddressU = Mirror;
-	AddressV = Mirror;
+	AddressU = Clamp;
+	AddressV = Clamp;
 };
 
 float4 MiniPhongPS(VS_Sortie vs) : SV_Target
@@ -31,7 +29,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
 	tex = int2(tex / pixel) * pixel;
 	tex = tex / resolution;
     
-	return textureEntree.Sample(clampSampler, tex);
+	return textureEntree.Sample(SampleState, tex);
 }
 
 technique11 MiniPhong

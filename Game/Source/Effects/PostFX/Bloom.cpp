@@ -73,16 +73,12 @@ namespace RocketRace
 
 	void Bloom::Draw()
 	{
-		ID3DX11EffectSamplerVariable* variableSampler = effect->GetVariableByName("SampleState")->AsSampler();
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
 		ID3DX11EffectShaderResourceVariable* variablePostFXTexture2 = effect->GetVariableByName("textureEntree2")->AsShaderResource();
 
 		// Obtenir le contexte 
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 		SetupRenderContext(immediateContext);
-
-		// Le sampler state  
-		variableSampler->SetSampler(0, device->GetSamplerState());
 
 		// Le constant buffer
 		PostFXParams sp;
@@ -95,7 +91,6 @@ namespace RocketRace
 		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// =============== Extraction des zones lumineuses ===============
-		immediateContext->ClearRenderTargetView(postFXRTV1.Get(), CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, postFXRTV1.GetAddressOf(), nullptr);
 		
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
@@ -108,7 +103,6 @@ namespace RocketRace
 		extractPass->Apply(0, immediateContext);
 
 		// =============== Flou horizontal ===============
-		immediateContext->ClearRenderTargetView(postFXRTV2.Get(), CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, postFXRTV2.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(postFXSRV1.Get());
@@ -121,7 +115,6 @@ namespace RocketRace
 		blurHPass->Apply(0, immediateContext);
 
 		// =============== Flou vertical ===============
-		immediateContext->ClearRenderTargetView(postFXRTV1.Get(), CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, postFXRTV1.GetAddressOf(), nullptr);
 
 		variablePostFXTexture->SetResource(postFXSRV2.Get());
@@ -136,8 +129,6 @@ namespace RocketRace
 		// =============== Combinaison ===============
 		ID3D11RenderTargetView* postFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
 
-		// On efface la surface de rendu 
-		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
 		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
 
 		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());

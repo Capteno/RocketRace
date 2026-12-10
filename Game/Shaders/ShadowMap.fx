@@ -8,7 +8,7 @@ struct VS_Sortie
 	float4 Pos : SV_Position;
 };
 
-Texture2D textureEntree : register(t0); // la texture
+Texture2D textureEntree; // masque du projecteur (passe 3)
 SamplerState SampleState; // l’état de sampling 
 
 VS_Sortie ShadowMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coordTex : TEXCOORD)
@@ -18,10 +18,6 @@ VS_Sortie ShadowMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 	sortie.Pos = mul(Pos, matLightWorldViewProj);
 
 	return sortie;
-}
-
-void ShadowMapPS(VS_Sortie vs)
-{
 }
 
 void ShadowMapSpotPS(VS_Sortie vs)
@@ -53,7 +49,7 @@ technique11 ShadowMap
 	pass pass0
 	{
 		SetVertexShader(CompileShader(vs_5_0, ShadowMapVS()));
-		SetPixelShader(CompileShader(ps_5_0, ShadowMapPS()));
+		SetPixelShader(NULL); // profondeur seule : aucun pixel shader
 	}
 	pass pass1
 	{

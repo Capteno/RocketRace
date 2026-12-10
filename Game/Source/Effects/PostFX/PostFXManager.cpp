@@ -96,9 +96,6 @@ namespace RocketRace
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 		ID3D11RenderTargetView* postFXRTV = GetCurrentRTV();
 
-		// On efface la surface de rendu 
-		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
-
 		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
 	}
 

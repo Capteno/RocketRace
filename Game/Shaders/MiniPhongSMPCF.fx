@@ -44,7 +44,6 @@ struct VS_Sortie
 	float3 vDirCam : TEXCOORD19;
 	float2 coordTex : TEXCOORD20;
 	float3 posWorld : TEXCOORD21;
-	float3 posLightWorld[NB_LIGHTS] : TEXCOORD22;
 };
 
 float LinearizeDepth(float depth, float nearPlane, float farPlane)
@@ -63,7 +62,7 @@ SamplerComparisonState cmpSampler
    ComparisonFunc = LESS_EQUAL;
 };
 
-float2 texOffset(int u, int v)
+float2 texOffset(float u, float v)
 {
 	return float2(u * 1.0f / 2048, v * 1.0f / 2048);
 }
@@ -83,7 +82,6 @@ VS_Sortie MiniPhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 coo
 	{
 		sortie.PosLight[i] = mul(Pos, lights[i].matWorldViewProj);
 		sortie.vDirLum[i] = lights[i].Position.xyz - PosWorld;
-		sortie.posLightWorld[i] = lights[i].Position.xyz;
 	}
 	sortie.posWorld = PosWorld;
 
@@ -207,7 +205,7 @@ float4 MiniPhongPS(VS_Sortie vs) : SV_Target
     
 	for (int i = 0; i < NB_LIGHTS; i++)
 	{
-		float distanceFactor = (lights[i].maxDistanceAmbient - length(vs.posLightWorld[i] - vs.posWorld)) / lights[i].maxDistanceAmbient;
+		float distanceFactor = (lights[i].maxDistanceAmbient - length(lights[i].Position.xyz - vs.posWorld)) / lights[i].maxDistanceAmbient;
 		distanceFactor = saturate(distanceFactor);
 		distanceFactor = (exp(distanceFactor) - 1.0f) / (exp(1.0f) - 1.0f);
         

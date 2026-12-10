@@ -55,7 +55,7 @@ namespace RocketRace
 		float GetRelativeThreshold() const noexcept { return relativeThreshold; }
 		float GetSubpixelBlending() const noexcept { return subpixelBlending; }
 
-		void InitEffect() override;
+		void InitEffect();
 		void Draw() override;
 	};
 }

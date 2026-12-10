@@ -4,12 +4,14 @@
 
 #include <d3dx11effect.h>
 
+#include <chrono>
+
 namespace RocketRace
 {
 	class ColorEffect : public PostFX
 	{
 	private:
-		int time = 0;
+		std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();	// le cycle de couleurs suit le temps réel, pas le nombre d'images
 
 		DirectX::XMVECTOR GetColor() const noexcept;
 
@@ -42,7 +44,7 @@ namespace RocketRace
 
 		virtual ~ColorEffect() = default;
 
-		void InitEffect() override;
+		void InitEffect();
 
 		void Draw() override;
 
