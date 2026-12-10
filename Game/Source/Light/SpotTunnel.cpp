@@ -25,6 +25,7 @@ namespace RocketRace
 		matProj = XMMatrixPerspectiveFovLH(SPOT_FOV, 1.0f, SPOT_NEAR_PLANE, SPOT_FAR_PLANE);
 		lightParams.nearPlane = SPOT_NEAR_PLANE;
 		lightParams.farPlane = SPOT_FAR_PLANE;
+		lightParams.attenuationRange = SPOT_ATTENUATION_RANGE;
 
 		posLight = XMVectorSet(0.0f, 0.0f, 0.0f, 1.0f);
 		dirLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);

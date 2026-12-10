@@ -27,6 +27,7 @@ namespace RocketRace
 		matProj = XMMatrixPerspectiveFovLH(HEADLIGHT_FOV, 1.0f, HEADLIGHT_NEAR_PLANE, HEADLIGHT_FAR_PLANE);
 		lightParams.nearPlane = HEADLIGHT_NEAR_PLANE;
 		lightParams.farPlane = HEADLIGHT_FAR_PLANE;
+		lightParams.attenuationRange = HEADLIGHT_ATTENUATION_RANGE;
 
 		Update();
 	}

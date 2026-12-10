@@ -14,8 +14,9 @@ namespace RocketRace
 		float isProj = false;					// Est-ce une lumière projetée ?
 		float isReductionAmbient = false;		// Est-ce une réduction de l'ambiante ?
 		float maxDistanceAmbient = false;		// Distance maximale pour la réduction de l'ambiante
-		float nearPlane = 0.0f;					// Plans de la projection : atténuation des spots avec la distance
+		float nearPlane = 0.0f;					// Plans de la projection : retrouver la vraie distance depuis la shadow map (spots)
 		float farPlane = 0.0f;
-		DirectX::XMFLOAT2 padding{};			// Ne sert à rien, garanti le multiple de 16
+		float attenuationRange = 0.0f;			// Distance où un spot s'éteint, indépendante des plans
+		float padding = 0.0f;					// Ne sert à rien, garanti le multiple de 16
 	};
 } // namespace RocketRace

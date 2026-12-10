@@ -314,6 +314,7 @@ namespace RocketRace
 																				//
 	constexpr float		HEADLIGHT_NEAR_PLANE = 1.8f;							//
 	constexpr float		HEADLIGHT_FAR_PLANE = 200.0f;							//
+	constexpr float		HEADLIGHT_ATTENUATION_RANGE = 275.0f;					// distance où la lumière s'éteint (réglée à l'œil)
 	constexpr float		HEADLIGHT_FOV = DirectX::XM_PI / 6.0f;							//
 	constexpr float		HEADLIGHT_ANGLE_DEV = 0.08f;							//
 																				//
@@ -321,6 +322,7 @@ namespace RocketRace
 																				//
 	constexpr float		SPOT_NEAR_PLANE = 1.0f;									//
 	constexpr float		SPOT_FAR_PLANE = 20.0f;									//
+	constexpr float		SPOT_ATTENUATION_RANGE = 50.0f;							// distance où la lumière s'éteint (réglée à l'œil)
 	constexpr float		SPOT_FOV = DirectX::XM_PI / 2.5f;								//
 																				//
 	// --------------------------------- Proj --------------------------------- //

@@ -9,9 +9,10 @@ struct LightParams
 	bool isProj; // Booléen pour la présence d’une projection
 	bool isReductionAmbient; // Booléen pour la réduction de l’ambiante
 	float maxDistanceAmbient; // Distance maximale pour la réduction de l’ambiante
-	float nearPlane; // Plans de la projection : atténuation des spots avec la distance
+	float nearPlane; // Plans de la projection : retrouver la vraie distance depuis la shadow map (spots)
 	float farPlane;
-	float2 padding; // Ne sert à rien, garanti le multiple de 16
+	float attenuationRange; // Distance où un spot s'éteint, indépendante des plans
+	float padding; // Ne sert à rien, garanti le multiple de 16
 };
 
 static const int NB_LIGHTS = 9;
@@ -177,7 +178,8 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 		const float nearPlane = lights[nSM].nearPlane;
 		const float farPlane = lights[nSM].farPlane;
 		float depth = LinearizeDepth(PosLight.z, nearPlane, farPlane);
-		float distanceFactor = (farPlane - depth) / (farPlane - nearPlane);
+		const float range = lights[nSM].attenuationRange;
+		float distanceFactor = (range - depth) / (range - nearPlane);
 		distanceFactor = smoothstep(0.0, 1.0, distanceFactor);
 		distanceFactor = distanceFactor * distanceFactor * distanceFactor;
         
