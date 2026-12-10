@@ -9,6 +9,8 @@ namespace RocketRace
 	class StormMesh : public Object3D {
 	private:
 		ID3D11ShaderResourceView* stormTexture = nullptr;
+		ID3DX11EffectConstantBuffer* paramsVariable = nullptr;
+		ID3DX11EffectShaderResourceVariable* textureVariable = nullptr;
 
 		struct StormParams
 		{

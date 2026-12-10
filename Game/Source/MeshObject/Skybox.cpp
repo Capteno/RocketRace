@@ -59,24 +59,18 @@ namespace RocketRace
 		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Nous n’avons qu’un seul CBuffer 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
-		cb->SetConstantBuffer(constantBuffer.Get());
+		paramsVariable->SetConstantBuffer(constantBuffer.Get());
 
 		// Activation de la texture 
-		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
-
 		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) {
-			variableTexture->SetResource(textureD3DSun);
+			textureVariable->SetResource(textureD3DSun);
 		}
 		else {
-			variableTexture->SetResource(textureD3DMoon);
+			textureVariable->SetResource(textureD3DMoon);
 		}
 
 		// Le sampler state 
-		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
+		samplerVariable->SetSampler(0, device->GetSamplerState());
 
 		// **** Rendu de l’objet 
 		pass->Apply(0, immediateContext);
@@ -93,6 +87,9 @@ namespace RocketRace
 
 		technique = effect->GetTechniqueByIndex(0);
 		pass = technique->GetPassByIndex(0);
+		paramsVariable = effect->GetConstantBufferByName("Params");
+		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 	}
 
 	void Skybox::SetTexture(Texture* texture, Texture* texture2) noexcept

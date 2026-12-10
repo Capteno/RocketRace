@@ -54,6 +54,9 @@ namespace RocketRace
 		vertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetInputLayout();
 		technique = effect->GetTechniqueByIndex(0);
 		pass = technique->GetPassByIndex(0);
+		paramsVariable = effect->GetConstantBufferByName("Params");
+		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 	}
 
 	void SpriteRenderer::Draw()
@@ -72,14 +75,7 @@ namespace RocketRace
 		// input layout des sommets
 		immediateContext->IASetInputLayout(vertexLayout);
 		// Le sampler state
-		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
-		ID3DX11EffectConstantBuffer* cb =
-			effect->GetConstantBufferByName("Params");
-		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture =
-			effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		samplerVariable->SetSampler(0, device->GetSamplerState());
 		device->EnableAlphaBlend();
 		device->DisableDepthBuffer();
 		// Faire le rendu de tous nos sprites
@@ -98,9 +94,9 @@ namespace RocketRace
 				}
 				immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr,
 					&sp, 0, 0);
-				cb->SetConstantBuffer(constantBuffer.Get());
+				paramsVariable->SetConstantBuffer(constantBuffer.Get());
 				// Activation de la texture
-				variableTexture->SetResource(tabSprites[i].first->textureD3D);
+				textureVariable->SetResource(tabSprites[i].first->textureD3D);
 				pass->Apply(0, immediateContext);
 				// **** Rendu de l’objet
 				immediateContext->Draw(6, 0);

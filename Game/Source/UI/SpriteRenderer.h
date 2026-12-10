@@ -21,6 +21,9 @@ namespace RocketRace
 		ID3DX11Effect* effect = nullptr;
 		ID3DX11EffectTechnique* technique = nullptr;
 		ID3DX11EffectPass* pass = nullptr;
+		ID3DX11EffectConstantBuffer* paramsVariable = nullptr;
+		ID3DX11EffectShaderResourceVariable* textureVariable = nullptr;
+		ID3DX11EffectSamplerVariable* samplerVariable = nullptr;
 
 		ID3D11InputLayout* vertexLayout = nullptr;
 

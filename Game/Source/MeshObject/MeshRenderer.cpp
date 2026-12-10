@@ -19,6 +19,10 @@ namespace RocketRace
 		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Phong").GetInputLayout();
 		ID3DX11EffectTechnique* technique = effect->GetTechniqueByIndex(0);
 		pass = technique->GetPassByIndex(0);
+		paramsVariable = effect->GetConstantBufferByName("Params");
+		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		shadowMapsVariable = effect->GetVariableByName("ShadowMaps")->AsShaderResource();
+		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 
 		constantBufferSM = DXCreate::CreateConstantBuffer<ShadowMapShadersParams>(device);
 		effectSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetEffect();
@@ -27,6 +31,8 @@ namespace RocketRace
 		passSM = techniqueSM->GetPassByIndex(0);
 		passSMSpot = techniqueSM->GetPassByIndex(1);
 		passSMProj = techniqueSM->GetPassByIndex(2);
+		paramsVariableSM = effectSM->GetConstantBufferByName("Params");
+		textureVariableSM = effectSM->GetVariableByName("sourceTexture")->AsShaderResource();
 	}
 
 	void MeshRenderer::Draw(const Mesh& mesh, DirectX::FXMMATRIX world)
@@ -79,16 +85,11 @@ namespace RocketRace
 		LightManager::GetInstance().GetLightParams(sp.lights, world);
 
 		// Le sampler state
-		ID3DX11EffectSamplerVariable* variableSampler;
-		variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
+		samplerVariable->SetSampler(0, device->GetSamplerState());
 
-		ID3DX11EffectShaderResourceVariable* variableTextureSM;
-		variableTextureSM = effect->GetVariableByName("ShadowMaps")->AsShaderResource();
-		variableTextureSM->SetResource(WindowsEngine::GetInstance().GetDevice()->GetShadowMapsSRV());
+		shadowMapsVariable->SetResource(WindowsEngine::GetInstance().GetDevice()->GetShadowMapsSRV());
 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
-		cb->SetConstantBuffer(constantBuffer.Get());
+		paramsVariable->SetConstantBuffer(constantBuffer.Get());
 
 		// Dessiner les sous-objets non-transparents
 		for (size_t i = first; i < last; ++i)
@@ -108,10 +109,7 @@ namespace RocketRace
 				// Activation de la texture ou non
 				if (mat.textureD3D != nullptr)
 				{
-					ID3DX11EffectShaderResourceVariable* variableTexture;
-					variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
-
-					variableTexture->SetResource(mat.textureD3D);
+					textureVariable->SetResource(mat.textureD3D);
 					sp.hasTexture = 1;
 				}
 				else
@@ -125,7 +123,7 @@ namespace RocketRace
 			}
 		}
 
-		DXCreate::DetachTexture(variableTextureSM);
+		DXCreate::DetachTexture(shadowMapsVariable);
 		pass->Apply(0, ctx);
 	}
 
@@ -145,14 +143,11 @@ namespace RocketRace
 		sp.matLightWorldViewProj = XMMatrixTranspose(world * lightViewProj);
 
 		// Nous n’avons qu’un seul CBuffer
-		ID3DX11EffectConstantBuffer* cb = effectSM->GetConstantBufferByName("Params");
-		cb->SetConstantBuffer(constantBufferSM.Get());
+		paramsVariableSM->SetConstantBuffer(constantBufferSM.Get());
 		ctx->UpdateSubresource(constantBufferSM.Get(), 0, nullptr, &sp, 0, 0);
 
 		// Activation de la texture 
-		ID3DX11EffectShaderResourceVariable* variableTexture;
-		variableTexture = effectSM->GetVariableByName("sourceTexture")->AsShaderResource();
-		variableTexture->SetResource(LightManager::GetInstance().GetMask(lightId));
+		textureVariableSM->SetResource(LightManager::GetInstance().GetMask(lightId));
 
 		// Dessiner les sous-objets non-transparents
 		for (size_t i = first; i < last; ++i)

@@ -50,6 +50,10 @@ namespace RocketRace
 		ID3DX11EffectPass* pass = nullptr;
 		ID3D11InputLayout* vertexLayout = nullptr;
 		ComPtr<ID3D11Buffer> constantBuffer;
+		ID3DX11EffectConstantBuffer* paramsVariable = nullptr;
+		ID3DX11EffectShaderResourceVariable* textureVariable = nullptr;
+		ID3DX11EffectShaderResourceVariable* shadowMapsVariable = nullptr;
+		ID3DX11EffectSamplerVariable* samplerVariable = nullptr;
 
 		// Ombres : "ShadowMap", passes 0/1/2 = normal/spot/proj
 		ID3DX11Effect * effectSM = nullptr;
@@ -58,5 +62,7 @@ namespace RocketRace
 		ID3DX11EffectPass* passSMProj = nullptr;
 		ID3D11InputLayout* vertexLayoutSM = nullptr;
 		ComPtr<ID3D11Buffer> constantBufferSM;
+		ID3DX11EffectConstantBuffer* paramsVariableSM = nullptr;
+		ID3DX11EffectShaderResourceVariable* textureVariableSM = nullptr;
 	};
 }

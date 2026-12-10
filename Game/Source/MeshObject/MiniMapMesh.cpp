@@ -30,6 +30,9 @@ namespace RocketRace
 		effect = ShaderManager::GetInstance().GetShader<Vertex>("MiniMap").GetEffect();
 		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("MiniMap").GetInputLayout();
 		pass = effect->GetTechniqueByIndex(0)->GetPassByIndex(0);
+		paramsVariable = effect->GetConstantBufferByName("Params");
+		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 	}
 
 	void MiniMapMesh::Draw() {
@@ -42,11 +45,9 @@ namespace RocketRace
 		constexpr UINT offset = 0;
 		ctx->IASetVertexBuffers(0, 1, mesh->vertexBuffer.GetAddressOf(), &stride, &offset);
 
-		ID3DX11EffectSamplerVariable* variableSampler = effect->GetVariableByName("anisotropicWrap")->AsSampler();
-		variableSampler->SetSampler(0, device->GetSamplerState());
+		samplerVariable->SetSampler(0, device->GetSamplerState());
 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
-		cb->SetConstantBuffer(constantBuffer.Get());
+		paramsVariable->SetConstantBuffer(constantBuffer.Get());
 
 		const XMMATRIX viewProj = UIManager::GetInstance().GetMatViewProj();
 		MiniMapParams sp;
@@ -60,8 +61,7 @@ namespace RocketRace
 
 				if (mat.textureD3D != nullptr)
 				{
-					ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
-					variableTexture->SetResource(mat.textureD3D);
+					textureVariable->SetResource(mat.textureD3D);
 					sp.hasTexture = 1;
 				}
 				else

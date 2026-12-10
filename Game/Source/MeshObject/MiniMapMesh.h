@@ -14,6 +14,10 @@ namespace RocketRace
 			DirectX::XMFLOAT3	padding{};			// Ne sert à rien, garanti le multiple de 16
 		};
 
+		ID3DX11EffectConstantBuffer* paramsVariable = nullptr;
+		ID3DX11EffectShaderResourceVariable* textureVariable = nullptr;
+		ID3DX11EffectSamplerVariable* samplerVariable = nullptr;
+
 	public :
 		MiniMapMesh(const ILoader& loader);
 		~MiniMapMesh() = default;

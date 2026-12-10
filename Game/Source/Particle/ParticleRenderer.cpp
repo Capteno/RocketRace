@@ -53,6 +53,9 @@ namespace RocketRace
 
 		technique = effect->GetTechniqueByIndex(0);
 		pass = technique->GetPassByIndex(0);
+		paramsVariable = effect->GetConstantBufferByName("Params");
+		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 	}
 
 	void ParticleRenderer::Draw()
@@ -65,11 +68,9 @@ namespace RocketRace
 		constexpr UINT offset = 0;
 		ctx->IASetVertexBuffers(0, 1, vertexBuffer.GetAddressOf(), &stride, &offset);
 		ctx->IASetInputLayout(vertexLayout);
-		effect->GetVariableByName("anisotropicWrap")->AsSampler()->SetSampler(0, device->GetSamplerState());
+		samplerVariable->SetSampler(0, device->GetSamplerState());
 
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("Params");
-		cb->SetConstantBuffer(constantBuffer.Get());
-		ID3DX11EffectShaderResourceVariable* variableTexture = effect->GetVariableByName("sourceTexture")->AsShaderResource();
+		paramsVariable->SetConstantBuffer(constantBuffer.Get());
 		
 		Camera& camera = *CameraManager::GetInstance().GetCurrentCamera();
 		const XMMATRIX viewProj = camera.GetMatViewProj();
@@ -93,7 +94,7 @@ namespace RocketRace
 
 				sp.matWVP = XMMatrixTranspose(sprite->matScaling * rotation* sprite->matTranslation * viewProj);
 				ctx->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-				variableTexture->SetResource(sprite->textureD3D);
+				textureVariable->SetResource(sprite->textureD3D);
 				pass->Apply(0, ctx);
 				ctx->Draw(6, 0);
 			}
