@@ -37,7 +37,7 @@ float4 StormPS(VSOutput vs) : SV_Target
 
 technique11 Storm
 {
-	pass pass0
+	pass Storm
 	{
 		SetVertexShader(CompileShader(vs_5_0, StormVS()));
 		SetPixelShader(CompileShader(ps_5_0, StormPS()));

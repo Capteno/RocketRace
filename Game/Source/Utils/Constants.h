@@ -283,6 +283,8 @@ namespace RocketRace
 																				//
 	// ==================================================================== DIRECTX11 ===================================================================== //
 																				//
+	constexpr int		SHADOW_MAP_SIZE = 2048;									// taille des shadow maps (carrées), indépendante de la fenêtre
+																				//
 	// ---------------------------- Directionnelle ---------------------------- //
 																				// 	
 	constexpr DirectX::XMVECTOR	INIT_POS_SUNLIGHT	{ 0.0f, 1000000.0f, 0.0f, 1.0f };	//

@@ -6,6 +6,7 @@ cbuffer Params
 struct VSOutput
 {
 	float4 Pos : SV_Position;
+	float4 clipPos : TEXCOORD0; // = Pos, lisible dans le PS : la position dans la shadow map sans connaître sa taille
 };
 
 Texture2D sourceTexture; // masque du projecteur (passe 3)
@@ -16,28 +17,23 @@ VSOutput ShadowMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv :
 	VSOutput output = (VSOutput) 0;
     
 	output.Pos = mul(Pos, matLightWorldViewProj);
+	output.clipPos = output.Pos;
 
 	return output;
 }
 
 void ShadowMapSpotPS(VSOutput vs)
 {
-	float2 fragPos = vs.Pos.xy;
-	fragPos = fragPos / 2048.0f;
-    
-	fragPos = fragPos * 2.0f - 1.0f;
-
-	float distance = length(fragPos);
+	const float2 ndc = vs.clipPos.xy / vs.clipPos.w; // [-1, 1]
+	float distance = length(ndc);
     
 	clip(1.0 - distance);
 }
 
 void ShadowMapProjPS(VSOutput vs)
 {
-	float2 fragPos = vs.Pos.xy;
-	fragPos = fragPos / 2048.0f;
-    
-	float4 color = sourceTexture.Sample(linearClamp, fragPos);
+	const float2 uv = vs.clipPos.xy / vs.clipPos.w * float2(0.5, -0.5) + 0.5; // [0, 1], y vers le bas
+	float4 color = sourceTexture.Sample(linearClamp, uv);
     
 	bool mask = color.r <= 0.0f;
 	if (!mask)

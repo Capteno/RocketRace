@@ -51,7 +51,7 @@ float4 CursedRadialBlurPS(VSOutput vs) : SV_Target
 
 technique11 CursedRadialBlur
 {
-	pass pass0
+	pass CursedRadialBlur
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, CursedRadialBlurPS()));

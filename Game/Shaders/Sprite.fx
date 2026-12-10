@@ -26,7 +26,7 @@ float4 SpritePS(VSOutput vs) : SV_Target
 }
 technique11 Sprite
 {
-	pass pass0
+	pass Sprite
 	{
 		SetVertexShader(CompileShader(vs_5_0, SpriteVS()));
 		SetPixelShader(CompileShader(ps_5_0, SpritePS()));

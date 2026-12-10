@@ -39,7 +39,7 @@ float4 MiniMapPS(VSOutput vs) : SV_Target
 
 technique11 MiniMap
 {
-	pass pass0
+	pass MiniMap
 	{
 		SetVertexShader(CompileShader(vs_5_0, MiniMapVS()));
 		SetPixelShader(CompileShader(ps_5_0, MiniMapPS()));

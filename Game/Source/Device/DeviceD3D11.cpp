@@ -149,6 +149,7 @@ namespace RocketRace
 		depthStencilView.Reset();
 		depthTexture.Reset();
 		solidCullBackRS.Reset();
+		sampleState.Reset();
 		solidCullBackRSNoClip.Reset();
 		depthStencilState.Reset();
 		depthStencilStateDisabled.Reset();
@@ -260,14 +261,14 @@ namespace RocketRace
 			&descDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
 	}
 
-	void DeviceD3D11::CreateShadowMap()	// Shadow map à taille fixe (2048), indépendante de la fenêtre
+	void DeviceD3D11::CreateShadowMap()	// Shadow map à taille fixe (SHADOW_MAP_SIZE), indépendante de la fenêtre
 	{
 
 		// ================== Texture ==================
 		D3D11_TEXTURE2D_DESC shadowMapDesc;
 		ZeroMemory(&shadowMapDesc, sizeof(shadowMapDesc));
-		shadowMapDesc.Width = 2048;
-		shadowMapDesc.Height = 2048;
+		shadowMapDesc.Width = SHADOW_MAP_SIZE;
+		shadowMapDesc.Height = SHADOW_MAP_SIZE;
 		shadowMapDesc.MipLevels = 1;
 		shadowMapDesc.ArraySize = lightCount;
 		shadowMapDesc.Format = DXGI_FORMAT_R32_TYPELESS;

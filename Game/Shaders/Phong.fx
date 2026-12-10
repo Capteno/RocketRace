@@ -9,13 +9,15 @@ struct LightParams
 	bool isProj; // Booléen pour la présence d’une projection
 	bool isReductionAmbient; // Booléen pour la réduction de l’ambiante
 	float maxDistanceAmbient; // Distance maximale pour la réduction de l’ambiante
-	//float2 remplissage; // Ne sert à rien, garanti le multiple de 16
+	float nearPlane; // Plans de la projection : atténuation des spots avec la distance
+	float farPlane;
+	float2 padding; // Ne sert à rien, garanti le multiple de 16
 };
 
 static const int NB_LIGHTS = 9;
 
-static const float3 colorHeadlight = float3(1.0, 0.886850, 0.0); // Jaune
-static const float3 colorRearlight = float3(1.0, 0.172802, 0.210455); // Rouge
+static const float3 HEADLIGHT_MATERIAL_KEY = float3(1.0, 0.886850, 0.0); // couleur ambiante du matériau des phares (modèle Blender) : sert à les reconnaître
+static const float3 REARLIGHT_MATERIAL_KEY = float3(1.0, 0.172802, 0.210455); // idem pour les feux arrière
 
 cbuffer Params
 {
@@ -32,7 +34,7 @@ cbuffer Params
     
 	float       puissance;              // la puissance de spécularité
 	float       bTex;                   // Booléen pour la présence de texture
-	float2      remplissage;            // Ne sert à rien, garanti le multiple de 16
+	float2      padding;                // Ne sert à rien, garanti le multiple de 16
 }
 
 struct VSOutput
@@ -61,11 +63,6 @@ SamplerComparisonState shadowSampler
    // sampler comparison state
    ComparisonFunc = LESS_EQUAL;
 };
-
-float2 texOffset(float u, float v)
-{
-	return float2(u * 1.0f / 2048, v * 1.0f / 2048);
-}
 
 VSOutput PhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
@@ -154,11 +151,15 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 	float bias = max(0.003 * orientation, 0.001);
 	PosLight.z -= bias;
     
+	float width, height, count;
+	ShadowMaps.GetDimensions(width, height, count);
+	const float2 texelSize = 1.0 / float2(width, height);
+
 	float sum = 0;
     
 	for (float y = -1.5; y <= 1.5; y += 1.0) {
 		for (float x = -1.5; x <= 1.5; x += 1.0) {
-			float2 uv = PosLight.xy + texOffset(x, y);
+			float2 uv = PosLight.xy + float2(x, y) * texelSize;
 			sum += ShadowMaps.SampleCmpLevelZero(shadowSampler, float3(uv, nSM), PosLight.z);
 		}
 	}
@@ -173,8 +174,10 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 		float d = saturate(length(PosLight.xy));
 		d = smoothstep(0.0, 1.0, d);
         
-		float depth = LinearizeDepth(PosLight.z, 1.0, 200.0);
-		float distanceFactor = (200.0 - depth) / (200.0 - 1.0);
+		const float nearPlane = lights[nSM].nearPlane;
+		const float farPlane = lights[nSM].farPlane;
+		float depth = LinearizeDepth(PosLight.z, nearPlane, farPlane);
+		float distanceFactor = (farPlane - depth) / (farPlane - nearPlane);
 		distanceFactor = smoothstep(0.0, 1.0, distanceFactor);
 		distanceFactor = distanceFactor * distanceFactor * distanceFactor;
         
@@ -213,8 +216,8 @@ float4 PhongPS(VSOutput vs) : SV_Target
 		couleurFinale += Shadow(N, V, normalize(vs.vDirLum[i]), lights[i].Ambient, lights[i].Diffuse, lights[i].Specular, bTex, couleurTexture, vs.PosLight[i], lights[i].isSpot, lights[i].isProj, lights[i].isReductionAmbient, distanceFactor, i);
 	}
     
-	bool isHeadlight = abs(vAMat.r - colorHeadlight.r) < 0.01 && abs(vAMat.g - colorHeadlight.g) < 0.01 && abs(vAMat.b - colorHeadlight.b) < 0.01;
-	bool isRearlight = abs(vAMat.r - colorRearlight.r) < 0.01 && abs(vAMat.g - colorRearlight.g) < 0.01 && abs(vAMat.b - colorRearlight.b) < 0.01;
+	bool isHeadlight = abs(vAMat.r - HEADLIGHT_MATERIAL_KEY.r) < 0.01 && abs(vAMat.g - HEADLIGHT_MATERIAL_KEY.g) < 0.01 && abs(vAMat.b - HEADLIGHT_MATERIAL_KEY.b) < 0.01;
+	bool isRearlight = abs(vAMat.r - REARLIGHT_MATERIAL_KEY.r) < 0.01 && abs(vAMat.g - REARLIGHT_MATERIAL_KEY.g) < 0.01 && abs(vAMat.b - REARLIGHT_MATERIAL_KEY.b) < 0.01;
     
 	if (isHeadlight) 
 	{
@@ -230,7 +233,7 @@ float4 PhongPS(VSOutput vs) : SV_Target
 
 technique11 Phong
 {
-	pass pass0
+	pass Phong
 	{
 		SetVertexShader(CompileShader(vs_5_0, PhongVS()));
 		SetPixelShader(CompileShader(ps_5_0, PhongPS()));

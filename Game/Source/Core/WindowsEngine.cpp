@@ -390,7 +390,7 @@ namespace RocketRace
 	}
 
 	void WindowsEngine::BeginRenderShadowMaps() {
-		device->SetViewPort(2048, 2048);
+		device->SetViewPort(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
 		device->DisableClipping();
 	}
 

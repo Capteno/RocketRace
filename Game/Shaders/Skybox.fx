@@ -34,7 +34,7 @@ float4 SkyBoxPS(VSOutput vs) : SV_Target
 }
 technique11 SkyBox
 {
-	pass pass0
+	pass SkyBox
 	{
 		SetVertexShader(CompileShader(vs_5_0, SkyBoxVS()));
 		SetPixelShader(CompileShader(ps_5_0, SkyBoxPS()));

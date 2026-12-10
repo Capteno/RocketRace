@@ -1,6 +1,6 @@
 #include "PostFX.fxh"
 
-static const int BlurRadius = 20;
+static const int BLUR_RADIUS = 20;
 
 cbuffer Params
 {
@@ -50,9 +50,9 @@ float4 BlurHorizontalPS(VSOutput input) : SV_Target
 	float sumWeights = 0.0;
 
 	// Appliquer un flou gaussien horizontal
-	for (int i = -BlurRadius; i <= BlurRadius; i++)
+	for (int i = -BLUR_RADIUS; i <= BLUR_RADIUS; i++)
 	{
-		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
+		float weight = exp(-0.5 * ((float) i / BLUR_RADIUS) * ((float) i / BLUR_RADIUS));
 		blurredColor += 4 * sourceTexture.Sample(linearClamp, input.uv + float2(i, 0.0) * texelSize) * weight;
 		sumWeights += weight;
 	}
@@ -70,9 +70,9 @@ float4 BlurVerticalPS(VSOutput input) : SV_Target
 	float sumWeights = 0.0;
 
 	// Appliquer un flou gaussien vertical
-	for (int i = -BlurRadius; i <= BlurRadius; i++)
+	for (int i = -BLUR_RADIUS; i <= BLUR_RADIUS; i++)
 	{
-		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
+		float weight = exp(-0.5 * ((float) i / BLUR_RADIUS) * ((float) i / BLUR_RADIUS));
 		blurredColor += sourceTexture.Sample(linearClamp, input.uv + float2(0.0, i) * texelSize) * weight;
 		sumWeights += weight;
 	}

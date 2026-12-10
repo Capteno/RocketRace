@@ -7,7 +7,7 @@ float4 FinishingPS(VSOutput vs) : SV_Target
 
 technique11 Finishing
 {
-	pass pass0
+	pass Finishing
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, FinishingPS()));

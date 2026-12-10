@@ -1,13 +1,13 @@
 #include "PostFX.fxh"
 
-static const float distortion_level = 2.0;
+static const float DISTORTION_LEVEL = 2.0;
 
 float2 distort(float2 p)
 {
 	float theta = atan2(p.y, p.x);
 	float r = length(p);
     
-	r = pow(r, distortion_level);
+	r = pow(r, DISTORTION_LEVEL);
     
 	p.x = r * cos(theta);
 	p.y = r * sin(theta);
@@ -31,7 +31,7 @@ float4 DistortionPS(VSOutput vs) : SV_Target
 
 technique11 Distortion
 {
-	pass pass0
+	pass Distortion
 	{
 		SetVertexShader(CompileShader(vs_5_0, FullscreenVS()));
 		SetPixelShader(CompileShader(ps_5_0, DistortionPS()));

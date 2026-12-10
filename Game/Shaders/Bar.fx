@@ -2,7 +2,7 @@ cbuffer Params
 {
 	float4x4 matWVP; // la matrice de travail
 	float percentage; // le pourcentage de remplissage de la barre
-	float3 remplissage; // Ne sert à rien, garanti le multiple de 16
+	float3 padding; // Ne sert à rien, garanti le multiple de 16
 }
 struct VSOutput
 {
@@ -40,7 +40,7 @@ float4 BarPS(VSOutput vs) : SV_Target
 }
 technique11 Bar
 {
-	pass pass0
+	pass Bar
 	{
 		SetVertexShader(CompileShader(vs_5_0, BarVS()));
 		SetPixelShader(CompileShader(ps_5_0, BarPS()));

@@ -1,7 +1,7 @@
 #include "PostFX.fxh"
 
-static const float3 COLOR_HEADLIGHT = float3(1.0, 1.0, 0.2); // Jaune
-static const float3 COLOR_REARLIGHT = float3(1.0, 0.2, 0.2); // Rouge
+static const float3 HEADLIGHT_GLOW = float3(1.0, 1.0, 0.2); // couleur du halo des phares (jaune)
+static const float3 REARLIGHT_GLOW = float3(1.0, 0.2, 0.2); // couleur du halo des feux arrière (rouge)
 
 static const float DIFFUSION = 10.0f; // Coefficient de diffusion pour le bloom.
 
@@ -10,7 +10,7 @@ cbuffer Params
 	float BloomIntensityHL; // Intensité du bloom des headlights
 	float BloomIntensityRL; // Intensité du bloom des rearlights
 	int   BlurRadius; // Rayon du flou gaussien.
-	float remplissage; // Ne sert à rien, garanti le multiple de 16
+	float padding; // Ne sert à rien, garanti le multiple de 16
 }
 
 Texture2D bloomTexture; // Texture du bloom flouté (passe Combine).
@@ -25,11 +25,11 @@ float4 ExtractBrightAreasPS(VSOutput input) : SV_Target
     
 	if (isHeadlight)
 	{
-		return float4(COLOR_HEADLIGHT * BloomIntensityHL / DIFFUSION, 0.0);
+		return float4(HEADLIGHT_GLOW * BloomIntensityHL / DIFFUSION, 0.0);
 	}
 	else if (isRearlight)
 	{
-		return float4(COLOR_REARLIGHT * BloomIntensityRL / DIFFUSION, 0.0);
+		return float4(REARLIGHT_GLOW * BloomIntensityRL / DIFFUSION, 0.0);
 	}
 	else 
 	{
