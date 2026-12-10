@@ -49,9 +49,6 @@ namespace RocketRace
 		// Méthodes d'accès aux caméras
 		Camera&         GetFreeCamera() noexcept             { return freeCamera; }
 		VehicleCamera& GetLevelCamera() noexcept            { return levelCamera; }
-		VehicleCamera& GetFirstPersonCamera() noexcept      { return firstPersonCamera; }
-		VehicleCamera& GetThirdPersonCamera() noexcept      { return thirdPersonCamera; }
-		VehicleCamera& GetBackCamera() noexcept             { return backCamera; }
 		CameraType      GetCurrentCameraType() noexcept      { return currentTypeCamera; }
 		Camera&         GetCamera(CameraType cameraType) noexcept { return *cameras[ToIndex(cameraType)]; }
 		Camera*         GetCurrentCamera() noexcept          { return currentCamera; }

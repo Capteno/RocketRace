@@ -223,9 +223,6 @@
     <ClCompile Include="Source\UI\ImGuiManager.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Device\DeviceInfo.cpp">
-      <Filter>Source\Device</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Render\Texture\TextureManager.cpp">
       <Filter>Source\Render\Texture</Filter>
     </ClCompile>
@@ -258,9 +255,6 @@
     </ClCompile>
     <ClCompile Include="Source\Space\Animals\Cow.cpp">
       <Filter>Source\Space\Animals</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Audio\AudioImplementation.cpp">
-      <Filter>Source\Audio</Filter>
     </ClCompile>
     <ClCompile Include="Source\Audio\AudioManager.cpp">
       <Filter>Source\Audio</Filter>
@@ -495,9 +489,6 @@
     <ClInclude Include="Source\UI\ImGuiManager.h">
       <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Device\DeviceInfo.h">
-      <Filter>Source\Device</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Render\Texture\TextureManager.h">
       <Filter>Source\Render\Texture</Filter>
     </ClInclude>
@@ -533,9 +524,6 @@
     </ClInclude>
     <ClInclude Include="Source\Space\Animals\Cow.h">
       <Filter>Source\Space\Animals</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Audio\AudioImplementation.h">
-      <Filter>Source\Audio</Filter>
     </ClInclude>
     <ClInclude Include="Source\Audio\AudioManager.h">
       <Filter>Source\Audio</Filter>

@@ -46,19 +46,4 @@ namespace RocketRace
 	{
 		texCoord = newTexCoord;
 	}
-
-	void Vertex::SetPositionFromBin(const XMFLOAT3& newPosition) noexcept
-	{
-		position = XMFLOAT3(newPosition.x, newPosition.z, newPosition.y);
-	}
-
-	void Vertex::SetNormalFromBin(const XMFLOAT3& newNormal) noexcept
-	{
-		normal = XMFLOAT3(newNormal.x, newNormal.z, newNormal.y);
-	}
-
-	void Vertex::SetTexCoordFromBin(const XMFLOAT2& newTexCoord) noexcept
-	{
-		texCoord = newTexCoord;
-	}
 }

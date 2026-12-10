@@ -113,7 +113,6 @@ namespace RocketRace
 		void InitRandom();
 
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
-		HACCEL hAccelTable = nullptr;			// handle Windows de la table des accélérateurs
 		HWND hMainWnd = nullptr;				// handle Windows de la fenêtre principale
 		TCHAR windowClass[MAX_LOADSTRING]{};	// le nom de la classe de fenêtre principale
 		bool hasWindowFocus = true;

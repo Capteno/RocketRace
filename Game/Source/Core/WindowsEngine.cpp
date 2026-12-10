@@ -108,8 +108,6 @@ namespace RocketRace
 			return false;
 		}
 
-		hAccelTable = LoadAccelerators(hAppInstance, MAKEINTRESOURCE(IDC_ROCKETRACE)); // Charge les raccourcis clavier
-
 		return true;
 	}
 
@@ -127,7 +125,7 @@ namespace RocketRace
 		wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_ROCKETRACE));
 		wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
 		wcex.hbrBackground = 0;
-		wcex.lpszMenuName = 0;      //MAKEINTRESOURCE(IDC_ROCKETRACE);    CREER DES PROBLEMES EN FULLSCREEN AVEC IMGUI
+		wcex.lpszMenuName = 0;      // pas de menu : il pose problème en plein écran avec ImGui
 		wcex.lpszClassName = windowClass;
 		wcex.hIconSm = LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
 		return RegisterClassEx(&wcex);
@@ -276,16 +274,12 @@ namespace RocketRace
 			}
 
 			// distribuer le message
-			if (!::TranslateAccelerator(msg.hwnd, hAccelTable, &msg))
-			{
-				::TranslateMessage(&msg);
-				::DispatchMessage(&msg);
-			}
+			::TranslateMessage(&msg);
+			::DispatchMessage(&msg);
 		}
 		return isRunning;
 	}
 
-	//  WM_COMMAND	- traite le menu de l'application
 	//  WM_PAINT	- dessine la fenêtre principale
 	//  WM_DESTROY	- génère un message d'arrêt et retourne
 	LRESULT CALLBACK WindowsEngine::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)

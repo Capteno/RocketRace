@@ -90,7 +90,6 @@ namespace RocketRace
 		bool ReadMaterialFile();
 		void ProcessOBJLine(const std::string& str);
 		void ProcessMATLine(const std::string& str);
-		int FindVertex(const OBJVertexInfo& vertex) noexcept;
 
 		std::string modelPath;
 		std::string sourcePath;

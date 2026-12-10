@@ -13,9 +13,6 @@ namespace RocketRace
 		void SetPosition(const DirectX::XMFLOAT3& newPosition) noexcept;
 		void SetNormal(const DirectX::XMFLOAT3& newNormal) noexcept;
 		void SetTexCoord(const DirectX::XMFLOAT2& newTexCoord) noexcept;
-		void SetPositionFromBin(const DirectX::XMFLOAT3& newPosition) noexcept;
-		void SetNormalFromBin(const DirectX::XMFLOAT3& newNormal) noexcept;
-		void SetTexCoordFromBin(const DirectX::XMFLOAT2& newTexCoord) noexcept;
 
 		DirectX::XMFLOAT3 GetPosition() const noexcept { return position; }
 		DirectX::XMFLOAT3 GetNormal() const noexcept { return normal; }

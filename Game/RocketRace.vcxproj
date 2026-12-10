@@ -158,7 +158,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
     <ClCompile Include="Source\UI\SpriteVertex.cpp" />
     <ClCompile Include="Source\UI\TextRenderer.cpp" />
-    <ClCompile Include="Source\Audio\AudioImplementation.cpp" />
     <ClCompile Include="Source\Audio\AudioManager.cpp" />
     <ClCompile Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
@@ -242,7 +241,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Input\InputManager.cpp" />
     <ClCompile Include="Source\Resources\OBJLoader.cpp" />
     <ClCompile Include="Source\Device\DeviceD3D11.cpp" />
-    <ClCompile Include="Source\Device\DeviceInfo.cpp" />
     <ClCompile Include="Source\GameObject\Vehicle\Vehicle.cpp" />
     <ClCompile Include="Source\UI\ImGuiManager.cpp" />
     <ClCompile Include="..\ThirdParty\ImGui\imgui.cpp">
@@ -360,7 +358,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\UI\SpriteRenderer.h" />
     <ClInclude Include="Source\UI\SpriteVertex.h" />
     <ClInclude Include="Source\UI\TextRenderer.h" />
-    <ClInclude Include="Source\Audio\AudioImplementation.h" />
     <ClInclude Include="Source\Audio\AudioManager.h" />
     <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\base\Base.h" />
     <ClInclude Include="..\ThirdParty\PhysX\snippetvehicle2common\enginedrivetrain\EngineDrivetrain.h" />
@@ -412,7 +409,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Resources\LoadParams.h" />
     <ClInclude Include="Source\Resources\OBJLoader.h" />
     <ClInclude Include="Source\Device\DeviceD3D11.h" />
-    <ClInclude Include="Source\Device\DeviceInfo.h" />
     <ClInclude Include="Source\GameObject\GameObject.h" />
     <ClInclude Include="Source\GameObject\ObjectType.h" />
     <ClInclude Include="Source\GameObject\Vehicle\Vehicle.h" />

@@ -341,13 +341,6 @@ namespace RocketRace
 
 				sPoly = sPoly.substr(pos + 1);
 
-				//int index = FindVertex(faceVertex);
-				//if (index == -1)
-				//{
-				//	tabVertexInfo.push_back(faceVertex);
-				//	index = static_cast<int>(tabVertexInfo.size()) - 1;
-				//}
-
 				tabVertexInfo.push_back(faceVertex);
 				const int index = static_cast<int>(tabVertexInfo.size()) - 1;
 
@@ -553,31 +546,6 @@ namespace RocketRace
 			break;
 		}
 
-	}
-
-	int OBJLoader::FindVertex(const OBJVertexInfo& vertex) noexcept
-	{
-		int index = 0;  // Pas trouvé
-		bool isFound = false;
-
-		while (index < tabVertexInfo.size() && !isFound)
-		{
-			if (tabVertexInfo[index].positionIndex == vertex.positionIndex &&
-				tabVertexInfo[index].normalIndex == vertex.normalIndex)
-			{
-				isFound = true;
-			}
-			else
-			{
-				index++;
-			}
-		}
-		if (!isFound)
-		{
-			index = -1;
-		}
-
-		return index;
 	}
 
 	// Serialize and save to binary (cache optionnel : en cas d'échec d'écriture, le modèle sera relu depuis l'OBJ)

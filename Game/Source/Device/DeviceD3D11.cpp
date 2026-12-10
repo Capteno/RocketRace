@@ -1,7 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Device/DeviceD3D11.h"
 
-#include "Device/DeviceInfo.h"
 #include "Light/LightId.h"
 #include "resource.h"
 #include "Utils/Constants.h"
@@ -60,10 +59,16 @@ namespace RocketRace
 		DXGI_SWAP_CHAIN_DESC sd;
 		ZeroMemory(&sd, sizeof(sd));
 
-		// Obtenir les informations de l’adaptateur de défaut (ie sur l'ecran)
-		const DeviceInfo deviceInfo(static_cast<int>(DeviceInfoType::CurrentAdapter));
-		widthScreen = deviceInfo.GetWidth();
-		heightScreen = deviceInfo.GetHeight();
+		// Taille de l'écran principal : sortie 0 (le moniteur) de l'adaptateur 0
+		ComPtr<IDXGIAdapter> adapter;
+		ComPtr<IDXGIOutput> output;
+		if (SUCCEEDED(DXCreate::DXGIFactory(0)->EnumAdapters(0, adapter.GetAddressOf())) && SUCCEEDED(adapter->EnumOutputs(0, output.GetAddressOf())))
+		{
+			DXGI_OUTPUT_DESC outputDesc;
+			output->GetDesc(&outputDesc);
+			widthScreen = static_cast<uint32_t>(outputDesc.DesktopCoordinates.right - outputDesc.DesktopCoordinates.left);
+			heightScreen = static_cast<uint32_t>(outputDesc.DesktopCoordinates.bottom - outputDesc.DesktopCoordinates.top);
+		}
 
 		// Obtenir les informations sur la fenêtre
 		RECT rc;

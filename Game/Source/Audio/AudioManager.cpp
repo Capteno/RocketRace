@@ -1,7 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Audio/AudioManager.h"
 
-#include "Audio/AudioImplementation.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Input/InputManager.h"
 #include "Space/SpaceManager.h"
@@ -11,7 +10,7 @@
 
 #include <cmath>
 #include <iostream>
-#include <memory>
+#include <vector>
 
 namespace RocketRace
 {
@@ -20,12 +19,20 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void AudioManager::Init() {
-		implementation = std::make_unique<AudioImplementation>();
+		ErrorCheck(FMOD::Studio::System::create(&studioSystem));
+		ErrorCheck(studioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, NULL));
+		ErrorCheck(studioSystem->getCoreSystem(&system));
 
 		LoadBanks();
 		LoadEvents();
 		OnTitleScreen();
 		SetVolumeAllEvents(PercentageToDb(currentVolume));
+	}
+
+	AudioManager::~AudioManager() {
+		if (!studioSystem) return;	// Init jamais appelé
+		ErrorCheck(studioSystem->unloadAll());
+		ErrorCheck(studioSystem->release());
 	}
 
 	// ==================================================================================================================================================== //
@@ -47,13 +54,13 @@ namespace RocketRace
 	}
 
 	void AudioManager::LoadBank(const std::string& bankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
-		auto it = implementation->banks.find(bankName);
-		if (it != implementation->banks.end())
+		auto it = banks.find(bankName);
+		if (it != banks.end())
 			return;
 		FMOD::Studio::Bank* bank;
-		AudioManager::ErrorCheck(implementation->studioSystem->loadBankFile(bankName.c_str(), flags, &bank));
+		AudioManager::ErrorCheck(studioSystem->loadBankFile(bankName.c_str(), flags, &bank));
 		if (bank) {
-			implementation->banks[bankName] = bank;
+			banks[bankName] = bank;
 		}
 	}
 
@@ -103,24 +110,24 @@ namespace RocketRace
 	}
 
 	void AudioManager::LoadEvent(const std::string& eventName) {
-		auto it = implementation->events.find(eventName);
-		if (it != implementation->events.end())
+		auto it = events.find(eventName);
+		if (it != events.end())
 			return;
 		FMOD::Studio::EventDescription* eventDescription = NULL;
-		FMOD_RESULT result = implementation->studioSystem->getEvent(eventName.c_str(), &eventDescription);
+		FMOD_RESULT result = studioSystem->getEvent(eventName.c_str(), &eventDescription);
 		AudioManager::ErrorCheck(result, eventName);
 		if (eventDescription) {
 			FMOD::Studio::EventInstance* eventInstance = NULL;
 			AudioManager::ErrorCheck(eventDescription->createInstance(&eventInstance), eventName);
 			if (eventInstance) {
-				implementation->events[eventName] = eventInstance;
+				events[eventName] = eventInstance;
 			}
 		}
 	}
 
 	void AudioManager::LoadSound(const std::string& soundName, bool is3d, bool isLooping, bool isStream) {
-		auto it = implementation->sounds.find(soundName);
-		if (it != implementation->sounds.end())
+		auto it = sounds.find(soundName);
+		if (it != sounds.end())
 			return;
 
 		FMOD_MODE mode = FMOD_DEFAULT;
@@ -129,20 +136,20 @@ namespace RocketRace
 		mode |= isStream ? FMOD_CREATESTREAM : FMOD_CREATECOMPRESSEDSAMPLE;
 
 		FMOD::Sound* sound = nullptr;
-		AudioManager::ErrorCheck(implementation->system->createSound(soundName.c_str(), mode, nullptr, &sound), soundName);
+		AudioManager::ErrorCheck(system->createSound(soundName.c_str(), mode, nullptr, &sound), soundName);
 		if (sound) {
-			implementation->sounds[soundName] = sound;
+			sounds[soundName] = sound;
 		}
 
 	}
 
 	void AudioManager::UnloadSound(const std::string& soundName) {
-		auto it = implementation->sounds.find(soundName);
-		if (it == implementation->sounds.end())
+		auto it = sounds.find(soundName);
+		if (it == sounds.end())
 			return;
 
 		AudioManager::ErrorCheck(it->second->release(), soundName);
-		implementation->sounds.erase(it);
+		sounds.erase(it);
 	}
 
 	// ==================================================================================================================================================== //
@@ -150,8 +157,8 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void AudioManager::SetChannel3dPosition(int channelId, const Vector3& sourcePosition) {
-		auto it = implementation->channels.find(channelId);
-		if (it == implementation->channels.end())
+		auto it = channels.find(channelId);
+		if (it == channels.end())
 			return;
 
 		FMOD_VECTOR position = VectorToFmod(sourcePosition);
@@ -159,22 +166,22 @@ namespace RocketRace
 	}
 
 	void AudioManager::SetChannelVolume(int channelId, float volumeDb) {
-		auto it = implementation->channels.find(channelId);
-		if (it == implementation->channels.end())
+		auto it = channels.find(channelId);
+		if (it == channels.end())
 			return;
 
 		AudioManager::ErrorCheck(it->second->setVolume(DbToVolume(volumeDb)));
 	}
 
 	void AudioManager::SetVolumeEvent(const std::string& eventName, float volumeDb) {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end()) { return; }
+		auto it = events.find(eventName);
+		if (it == events.end()) { return; }
 
 		AudioManager::ErrorCheck(it->second->setVolume(DbToVolume(volumeDb)));
 	}
 
 	void AudioManager::SetVolumeAllEvents(float volumeDb) {
-		for (auto& it : implementation->events)
+		for (auto& it : events)
 		{
 			float v;
 			it.second->getVolume(&v);
@@ -184,8 +191,8 @@ namespace RocketRace
 	}
 
 	void AudioManager::SetEventParameter(const std::string& eventName, const std::string& parameterName, float value) {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end()) {
+		auto it = events.find(eventName);
+		if (it == events.end()) {
 			return;
 		}
 
@@ -199,8 +206,8 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const std::string& eventName) const {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end())
+		auto it = events.find(eventName);
+		if (it == events.end())
 			return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
 
 		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
@@ -210,8 +217,8 @@ namespace RocketRace
 	}
 
 	void AudioManager::GetEventParameter(const std::string& eventName, const std::string& parameterName, float* parameter) {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end()) {
+		auto it = events.find(eventName);
+		if (it == events.end()) {
 			return;
 		}
 
@@ -225,36 +232,36 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void AudioManager::PlayEvent(const std::string& eventName) {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end()) {
+		auto it = events.find(eventName);
+		if (it == events.end()) {
 			LoadEvent(eventName);
-			it = implementation->events.find(eventName);
-			if (it == implementation->events.end())
+			it = events.find(eventName);
+			if (it == events.end())
 				return;
 		}
 		it->second->start();
 	}
 
 	void AudioManager::PlayLoadedEvent(const std::string& eventName) {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end()) { return; }
+		auto it = events.find(eventName);
+		if (it == events.end()) { return; }
 		it->second->start();
 	}
 
 	int AudioManager::PlaySound(const std::string& soundName, const Vector3& sourcePosition, float volumeDb) {
-		int channelId = implementation->nextChannelId++;
-		auto it = implementation->sounds.find(soundName);
-		if (it == implementation->sounds.end())
+		int channelId = nextChannelId++;
+		auto it = sounds.find(soundName);
+		if (it == sounds.end())
 		{
 			LoadSound(soundName);
-			it = implementation->sounds.find(soundName);
-			if (it == implementation->sounds.end())
+			it = sounds.find(soundName);
+			if (it == sounds.end())
 			{
 				return channelId;
 			}
 		}
 		FMOD::Channel* channel = nullptr;
-		AudioManager::ErrorCheck(implementation->system->playSound(it->second, nullptr, true, &channel), soundName);
+		AudioManager::ErrorCheck(system->playSound(it->second, nullptr, true, &channel), soundName);
 		if (channel)
 		{
 			FMOD_MODE currMode;
@@ -265,7 +272,7 @@ namespace RocketRace
 			}
 			AudioManager::ErrorCheck(channel->setVolume(DbToVolume(volumeDb)), soundName);
 			AudioManager::ErrorCheck(channel->setPaused(false), soundName);
-			implementation->channels[channelId] = channel;
+			channels[channelId] = channel;
 		}
 		return channelId;
 	}
@@ -275,15 +282,15 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void AudioManager::StopAllEvents() {
-		for (auto& it : implementation->events) {
+		for (auto& it : events) {
 			ErrorCheck(it.second->stop(FMOD_STUDIO_STOP_ALLOWFADEOUT));
 			it.second->setVolume(0.0f);
 		}
 	}
 
 	void AudioManager::StopEvent(const std::string& eventName, bool isImmediate) {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end())
+		auto it = events.find(eventName);
+		if (it == events.end())
 			return;
 
 		FMOD_STUDIO_STOP_MODE mode;
@@ -292,7 +299,7 @@ namespace RocketRace
 	}
 
 	void AudioManager::StopAllChannels() {
-		for (auto& it : implementation->channels) {
+		for (auto& it : channels) {
 			it.second->stop();
 		}
 	}
@@ -315,8 +322,24 @@ namespace RocketRace
 
 			UpdateDB();
 
-			implementation->Update();
+			UpdateFmod();
 		}
+	}
+
+	// Oublie les canaux terminés puis fait avancer FMOD
+	void AudioManager::UpdateFmod() {
+		std::vector<std::map<int, FMOD::Channel*>::iterator> stoppedChannels;
+		for (auto it = channels.begin(), itEnd = channels.end(); it != itEnd; ++it) {
+			bool isPlaying = false;
+			it->second->isPlaying(&isPlaying);
+			if (!isPlaying) {
+				stoppedChannels.push_back(it);
+			}
+		}
+		for (auto& it : stoppedChannels) {
+			channels.erase(it);
+		}
+		ErrorCheck(studioSystem->update());
 	}
 
 	void AudioManager::UpdateEngineSound() {
@@ -525,7 +548,7 @@ namespace RocketRace
 		else {
 			AudioManager::GetInstance().SetVolumeAllEvents(PercentageToDb(currentVolume));
 		}
-		implementation->Update();
+		UpdateFmod();
 	}
 
 	void AudioManager::OnEntryBiomeWarm() {
@@ -579,8 +602,8 @@ namespace RocketRace
 	}
 
 	bool AudioManager::IsEventPlaying(const std::string& eventName) const {
-		auto it = implementation->events.find(eventName);
-		if (it == implementation->events.end())
+		auto it = events.find(eventName);
+		if (it == events.end())
 			return false;
 
 		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;

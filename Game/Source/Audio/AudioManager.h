@@ -1,17 +1,22 @@
 ﻿#pragma once
 
-#include "Audio/AudioImplementation.h"
 #include "Utils/Singleton.h"
 
 #include <fmod_studio.hpp>
 
 #include <iostream>
+#include <map>
 #include <math.h>
-#include <memory>
 #include <string>
 
 namespace RocketRace
 {
+	struct Vector3 {
+		float x;
+		float y;
+		float z;
+	};
+
 	class AudioManager : public Singleton<AudioManager> {
 	private:
 		bool isMuted            = false;
@@ -21,14 +26,25 @@ namespace RocketRace
 		int  currentRadio       = 1;
 		float  currentVolume    = 3.0f;
 
+		FMOD::Studio::System* studioSystem = nullptr;
+		FMOD::System* system = nullptr;
+		int nextChannelId = 0;
+
+		std::map<std::string, FMOD::Studio::Bank*> banks;
+		std::map<std::string, FMOD::Studio::EventInstance*> events;
+		std::map<std::string, FMOD::Sound*> sounds;
+		std::map<int, FMOD::Channel*> channels;
+
+		void UpdateFmod();
+
 	public:
+		~AudioManager();
+
 		bool IsMuted() const noexcept { return isMuted; }
 		float  GetCurrentVolume() const noexcept { return currentVolume; }
 		void SetMuted(bool value) { isMuted = value; if (!isMuted) { SetVolumeAllEvents(currentVolume); } }
 		void SetGameScreen(bool value) noexcept { isGameScreen = value; }
 		void TurnOffRadio() noexcept { isRadioOn = false; }
-
-		std::unique_ptr<AudioImplementation> implementation;
 
 		void Init();
 		void LoadBanks();

@@ -33,53 +33,6 @@ IDI_ROCKETRACE          ICON                    "Icons\\Planet.ico"
 IDI_SMALL               ICON                    "Icons\\Planet.ico"
 
 
-/////////////////////////////////////////////////////////////////////////////
-//
-// Menu
-//
-
-IDC_ROCKETRACE MENU
-BEGIN
-    POPUP "&Fichier"
-    BEGIN
-        MENUITEM "&Quitter",                    IDM_EXIT
-    END
-    POPUP "&?"
-    BEGIN
-        MENUITEM "&À propos de ...",            IDM_ABOUT
-    END
-END
-
-
-/////////////////////////////////////////////////////////////////////////////
-//
-// Accelerator
-//
-
-IDC_ROCKETRACE ACCELERATORS
-BEGIN
-    "?",            IDM_ABOUT,              ASCII,  ALT
-    "/",            IDM_ABOUT,              ASCII,  ALT
-END
-
-
-/////////////////////////////////////////////////////////////////////////////
-//
-// Dialog
-//
-
-IDD_ABOUTBOX DIALOG 22, 17, 230, 75
-STYLE DS_SETFONT | DS_MODALFRAME | WS_CAPTION | WS_SYSMENU
-CAPTION "À propos de"
-FONT 8, "System"
-BEGIN
-    ICON            IDI_ROCKETRACE,IDC_MYICON,14,9,16,16
-    LTEXT           "RocketRace version 1.0",IDC_STATIC,49,10,119,8,SS_NOPREFIX
-    LTEXT           "Copyright (C) 2007",IDC_STATIC,49,20,119,8
-    DEFPUSHBUTTON   "OK",IDOK,195,6,30,11,WS_GROUP
-END
-
-
 #ifdef APSTUDIO_INVOKED
 /////////////////////////////////////////////////////////////////////////////
 //
