@@ -1,15 +1,10 @@
 ﻿#pragma once
 #include "Effects/PostFX/PostFX.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
 
 namespace RocketRace
 {
 	class FXAA : public PostFX
 	{
-		ID3DX11EffectPass* blurPass = nullptr;
-
 		// Trims the algorithm from processing darks.
 		//   0.0833 - upper limit (default, the start of visible unfiltered edges)
 		//   0.0625 - high quality (faster)
@@ -42,9 +37,7 @@ namespace RocketRace
 		};
 
 	public:
-		FXAA() {
-			InitEffect();
-		}
+		FXAA();
 		virtual ~FXAA() = default;
 
 		void SetContrastThreshold(float value) noexcept { contrastThreshold = value; }
@@ -55,7 +48,6 @@ namespace RocketRace
 		float GetRelativeThreshold() const noexcept { return relativeThreshold; }
 		float GetSubpixelBlending() const noexcept { return subpixelBlending; }
 
-		void InitEffect();
 		void Draw() override;
 	};
 }

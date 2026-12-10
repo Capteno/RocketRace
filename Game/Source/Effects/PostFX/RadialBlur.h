@@ -14,15 +14,12 @@ namespace RocketRace
 		};
 
 	public:
-		RadialBlur() {
-			InitEffect();
-		}
+		RadialBlur();
 		virtual ~RadialBlur() = default;
 
 		void SetBlurLevel(float value) noexcept { blurLevel = value; }
 		float GetBlurLevel() const noexcept { return blurLevel; }
 
-		void InitEffect();
 		void Draw() override;
 	};
 }

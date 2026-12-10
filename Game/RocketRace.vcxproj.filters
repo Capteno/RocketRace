@@ -594,6 +594,9 @@
     <ClInclude Include="Source\Effects\PostFX\Bloom.h">
       <Filter>Source\Effects\PostFX</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Effects\PostFX\RenderTarget.h">
+      <Filter>Source\Effects\PostFX</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Particle\ParticleType.h">
       <Filter>Source\Particle</Filter>
     </ClInclude>

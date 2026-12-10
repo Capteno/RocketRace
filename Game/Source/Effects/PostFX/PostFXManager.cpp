@@ -9,7 +9,6 @@
 #include "Effects/PostFX/RadialBlur.h"
 #include "resource.h"
 #include "Utils/Constants.h"
-#include "Utils/DXCreate.h"
 
 #include <memory>
 
@@ -38,40 +37,8 @@ namespace RocketRace
 		invColor->UpdateSize();
 		bloom->UpdateSize();
 
-		D3D11_TEXTURE2D_DESC postFXDesc;
-		ZeroMemory(&postFXDesc, sizeof(postFXDesc));
-		postFXDesc.Width = width;
-		postFXDesc.Height = height;
-		postFXDesc.MipLevels = 1;
-		postFXDesc.ArraySize = 1;
-		postFXDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		postFXDesc.SampleDesc.Count = 1;
-		postFXDesc.SampleDesc.Quality = 0;
-		postFXDesc.Usage = D3D11_USAGE_DEFAULT;
-		postFXDesc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
-		postFXDesc.CPUAccessFlags = 0;
-		postFXDesc.MiscFlags = 0;
-
-		D3D11_RENDER_TARGET_VIEW_DESC descPostFXRTV;
-		ZeroMemory(&descPostFXRTV, sizeof(descPostFXRTV));
-		descPostFXRTV.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		descPostFXRTV.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
-		descPostFXRTV.Texture2D.MipSlice = 0;
-
-		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
-		ZeroMemory(&srvDesc, sizeof(srvDesc));
-		srvDesc.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
-		srvDesc.ViewDimension = D3D11_SRV_DIMENSION_TEXTURE2D;
-		srvDesc.Texture2D.MipLevels = 1;
-		srvDesc.Texture2D.MostDetailedMip = 0;
-
-		postFXTextureA = DXCreate::Texture2D(d3dDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
-		postFXRTVA = DXCreate::RenderTargetView(d3dDevice, postFXTextureA.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
-		postFXSRVA = DXCreate::ShaderResourceView(d3dDevice, postFXTextureA.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
-
-		postFXTextureB = DXCreate::Texture2D(d3dDevice, postFXDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
-		postFXRTVB = DXCreate::RenderTargetView(d3dDevice, postFXTextureB.Get(), &descPostFXRTV, DXE_ERRORCREATIONRENDERTARGET);
-		postFXSRVB = DXCreate::ShaderResourceView(d3dDevice, postFXTextureB.Get(), &srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+		targetA.Create(d3dDevice, width, height);
+		targetB.Create(d3dDevice, width, height);
 	}
 
 	void PostFXManager::BeginRenderPostFX()
@@ -89,31 +56,18 @@ namespace RocketRace
 		immediateContext->OMSetRenderTargets(1, &postFXRTV, depthStencilView);
 	}
 
-	void PostFXManager::PreparePostFX()
-	{
-		SwitchTexture();
-
-		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-		ID3D11RenderTargetView* postFXRTV = GetCurrentRTV();
-
-		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
-	}
-
 	void PostFXManager::EndRenderPostFX()
 	{
 		SwitchTexture();
 
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 		ID3D11RenderTargetView* renderTargetView = device->GetRenderTargetView();
-
-		// On efface la surface de rendu 
-		immediateContext->ClearRenderTargetView(renderTargetView, CLEAR_COLOR);
 		ID3D11DepthStencilView* depthStencilView = device->GetDepthStencilView();
 
-		//device->EnableDepthBuffer();
-		immediateContext->OMSetRenderTargets(1, &renderTargetView, depthStencilView);
+		finishingPostFX->DrawTo(renderTargetView);	// couvre tout l'écran : pas besoin de l'effacer avant
 
-		finishingPostFX->Draw();
+		// La suite (minicarte, interface) dessine à l'écran avec un tampon de profondeur vide
+		immediateContext->OMSetRenderTargets(1, &renderTargetView, depthStencilView);
 		immediateContext->ClearDepthStencilView(depthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 	}
 
@@ -121,43 +75,43 @@ namespace RocketRace
 	{
 		if (isBloomEnabled)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			bloom->Draw();
 		}
 
 		if (isPixelationEnabled)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			pixelation->Draw();
 		}
 
 		if (isDistortionEnabled)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			distortion->Draw();
 		}
 
 		if (isRadialBlurEnabled || radialBlur.get()->GetBlurLevel() > 0.0)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			radialBlur->Draw();
 		}
 
 		if (isCursedRadialBlurEnabled)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			cursedRadialBlur->Draw();
 		}
 
 		if (isInvColorEnabled)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			invColor->Draw();
 		}
 
 		if (isFXAAEnabled)
 		{
-			PreparePostFX();
+			SwitchTexture();
 			fxaa->Draw();
 		}
 	}

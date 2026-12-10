@@ -1,8 +1,6 @@
 ﻿#pragma once
 #include "Effects/PostFX/PostFX.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
+#include "Effects/PostFX/RenderTarget.h"
 
 #include <chrono>
 
@@ -15,17 +13,9 @@ namespace RocketRace
 
 		DirectX::XMVECTOR GetColor() const noexcept;
 
-		ComPtr<ID3D11Texture2D> postFXTexture1;
-		ComPtr<ID3D11ShaderResourceView> postFXSRV1;
-		ComPtr<ID3D11RenderTargetView> postFXRTV1;
-
-		ComPtr<ID3D11Texture2D> postFXTexture2;
-		ComPtr<ID3D11ShaderResourceView> postFXSRV2;
-		ComPtr<ID3D11RenderTargetView> postFXRTV2;
-
-		ComPtr<ID3D11Texture2D> postFXTexture3;
-		ComPtr<ID3D11ShaderResourceView> postFXSRV3;
-		ComPtr<ID3D11RenderTargetView> postFXRTV3;
+		RenderTarget edgesTarget;	// contours colorés nets
+		RenderTarget blurTarget;	// flou horizontal
+		RenderTarget haloTarget;	// flou complet
 
 		ID3DX11EffectPass* colorPass = nullptr;
 		ID3DX11EffectPass* blurHPass = nullptr;
@@ -38,13 +28,8 @@ namespace RocketRace
 		};
 
 	public:
-		ColorEffect() {
-			InitEffect();
-		}
-
+		ColorEffect();
 		virtual ~ColorEffect() = default;
-
-		void InitEffect();
 
 		void Draw() override;
 

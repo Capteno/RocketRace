@@ -2,55 +2,21 @@
 #include "Effects/PostFX/RadialBlur.h"
 
 #include "Effects/PostFX/PostFXManager.h"
-#include "Effects/Shader.h"
-#include "Effects/ShaderManager.h"
-#include "MeshObject/Vertex.h"
-#include "Utils/Constants.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
 
 namespace RocketRace
 {
-	void RadialBlur::InitEffect()
+	RadialBlur::RadialBlur()
 	{
-		constantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(device->GetD3DDevice());
-
-		// ================== Shader ==================
-		effect = ShaderManager::GetInstance().GetShader<Vertex>("RadialBlur").GetEffect();
-
+		LoadEffect("RadialBlur");
+		CreateParams<PostFXParams>();
 		pass = effect->GetTechniqueByName("RadialBlur")->GetPassByName("RadialBlur");
 	}
 
 	void RadialBlur::Draw()
 	{
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
+		UpdateParams(PostFXParams{ .blurLevel = blurLevel });
 
-		// Obtenir le contexte 
-		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-		SetupRenderContext(immediateContext);
-
-		// =============== Combinaison ===============
-		ID3D11RenderTargetView* postFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
-
-		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
-
-		// Le constant buffer
-		PostFXParams sp;
-		sp.blurLevel = blurLevel;
-
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
-		cb->SetConstantBuffer(constantBuffer.Get());
-		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-
-		variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
-
-		// **** Rendu de l’objet 
-		pass->Apply(0, immediateContext);
-		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
-
-		DXCreate::DetachTexture(variablePostFXTexture);
-		pass->Apply(0, immediateContext);
+		PostFXManager& manager = PostFXManager::GetInstance();
+		DrawPass(pass, manager.GetCurrentRTV(), manager.GetCurrentSRV());
 	}
 }

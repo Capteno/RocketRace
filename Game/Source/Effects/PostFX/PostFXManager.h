@@ -6,7 +6,7 @@
 #include "Effects/PostFX/FXAA.h"
 #include "Effects/PostFX/NoParamPostFX.h"
 #include "Effects/PostFX/RadialBlur.h"
-#include "Utils/DXCreate.h"
+#include "Effects/PostFX/RenderTarget.h"
 #include "Utils/Singleton.h"
 
 #include <memory>
@@ -19,13 +19,8 @@ namespace RocketRace
 		ID3D11Device* d3dDevice = nullptr;
 		DeviceD3D11* device = nullptr;
 
-		ComPtr<ID3D11Texture2D> postFXTextureA;
-		ComPtr<ID3D11ShaderResourceView> postFXSRVA;
-		ComPtr<ID3D11RenderTargetView> postFXRTVA;
-
-		ComPtr<ID3D11Texture2D> postFXTextureB;
-		ComPtr<ID3D11ShaderResourceView> postFXSRVB;
-		ComPtr<ID3D11RenderTargetView> postFXRTVB;
+		RenderTarget targetA;
+		RenderTarget targetB;
 
 		enum class TextureIndex {
 			A,
@@ -80,16 +75,14 @@ namespace RocketRace
 		void SwitchTexture() noexcept { currentTexture = (currentTexture == TextureIndex::A) ? TextureIndex::B : TextureIndex::A; }
 
 		ID3D11ShaderResourceView* GetCurrentSRV() const noexcept { 
-			return (currentTexture == TextureIndex::A) ? postFXSRVB.Get() : postFXSRVA.Get(); 
+			return (currentTexture == TextureIndex::A) ? targetB.srv.Get() : targetA.srv.Get();
 		}
 
 		ID3D11RenderTargetView* GetCurrentRTV() noexcept {
-			return (currentTexture == TextureIndex::A) ? postFXRTVA.Get() : postFXRTVB.Get(); 
+			return (currentTexture == TextureIndex::A) ? targetA.rtv.Get() : targetB.rtv.Get();
 		}
 
 		void BeginRenderPostFX();
-
-		void PreparePostFX();
 
 		void EndRenderPostFX();
 

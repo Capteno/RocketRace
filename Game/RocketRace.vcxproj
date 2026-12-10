@@ -372,6 +372,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Space\WarmBiome.h" />
     <ClInclude Include="Source\Space\ColdBiome.h" />
     <ClInclude Include="Source\Effects\PostFX\Bloom.h" />
+    <ClInclude Include="Source\Effects\PostFX\RenderTarget.h" />
     <ClInclude Include="Source\Gameplay\BonusMalusManager.h" />
     <ClInclude Include="Source\Camera\CameraManager.h" />
     <ClInclude Include="Source\Camera\CameraType.h" />

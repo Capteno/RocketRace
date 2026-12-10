@@ -2,35 +2,22 @@
 #include "Effects/PostFX/NoParamPostFX.h"
 
 #include "Effects/PostFX/PostFXManager.h"
-#include "Effects/Shader.h"
-#include "Effects/ShaderManager.h"
-#include "MeshObject/Vertex.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
 
 namespace RocketRace
 {
-	NoParamPostFX::NoParamPostFX(const std::string& name) : fxName(name) {
-		effect = ShaderManager::GetInstance().GetShader<Vertex>(fxName).GetEffect();
+	NoParamPostFX::NoParamPostFX(const std::string& name)
+	{
+		LoadEffect(name);
 		pass = effect->GetTechniqueByIndex(0)->GetPassByIndex(0);
 	}
 
 	void NoParamPostFX::Draw()
 	{
-		ID3D11DeviceContext* ctx = device->GetImmediateContext();
-		SetupRenderContext(ctx);
+		DrawTo(PostFXManager::GetInstance().GetCurrentRTV());
+	}
 
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
-		variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
-
-		// **** Rendu de l’objet 
-		pass->Apply(0, ctx);
-
-		ctx->Draw(3, 0); // triangle plein écran (FullscreenVS)
-
-		DXCreate::DetachTexture(variablePostFXTexture);
-		pass->Apply(0, ctx);
+	void NoParamPostFX::DrawTo(ID3D11RenderTargetView* target)
+	{
+		DrawPass(pass, target, PostFXManager::GetInstance().GetCurrentSRV());
 	}
 }

@@ -2,56 +2,21 @@
 #include "Effects/PostFX/FXAA.h"
 
 #include "Effects/PostFX/PostFXManager.h"
-#include "Effects/Shader.h"
-#include "Effects/ShaderManager.h"
-#include "MeshObject/Vertex.h"
-#include "Utils/Constants.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
 
 namespace RocketRace
 {
-	void FXAA::InitEffect()
+	FXAA::FXAA()
 	{
-		constantBuffer = DXCreate::CreateConstantBuffer<PostFXParams>(device->GetD3DDevice());
-
-		// ================== Shader ==================
-		effect = ShaderManager::GetInstance().GetShader<Vertex>("FXAA").GetEffect();
-		blurPass = effect->GetTechniqueByName("FXAAEffect")->GetPassByName("Blur");
+		LoadEffect("FXAA");
+		CreateParams<PostFXParams>();
+		pass = effect->GetTechniqueByName("FXAAEffect")->GetPassByName("Blur");
 	}
 
 	void FXAA::Draw()
 	{
-		ID3DX11EffectShaderResourceVariable* variablePostFXTexture;
+		UpdateParams(PostFXParams{ .contrastTreshold = contrastThreshold, .relativeThreshold = relativeThreshold, .subpixelBlending = subpixelBlending });
 
-		// Obtenir le contexte 
-		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-		SetupRenderContext(immediateContext);
-
-		// =============== Combinaison ===============
-		ID3D11RenderTargetView* postFXRTV = PostFXManager::GetInstance().GetCurrentRTV();
-
-		immediateContext->OMSetRenderTargets(1, &postFXRTV, nullptr);
-
-		// Le constant buffer
-		PostFXParams sp;
-		sp.contrastTreshold = contrastThreshold;
-		sp.relativeThreshold = relativeThreshold;
-		sp.subpixelBlending = subpixelBlending;
-
-		ID3DX11EffectConstantBuffer* cb = effect->GetConstantBufferByName("param");
-		cb->SetConstantBuffer(constantBuffer.Get());
-		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-
-		variablePostFXTexture = effect->GetVariableByName("textureEntree")->AsShaderResource();
-		variablePostFXTexture->SetResource(PostFXManager::GetInstance().GetCurrentSRV());
-
-		// **** Rendu de l’objet 
-		blurPass->Apply(0, immediateContext);
-		immediateContext->Draw(3, 0); // triangle plein écran (FullscreenVS)
-
-		DXCreate::DetachTexture(variablePostFXTexture);
-		blurPass->Apply(0, immediateContext);
+		PostFXManager& manager = PostFXManager::GetInstance();
+		DrawPass(pass, manager.GetCurrentRTV(), manager.GetCurrentSRV());
 	}
 }

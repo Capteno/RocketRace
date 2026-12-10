@@ -1,5 +1,10 @@
 ﻿#pragma once 
 #include "Device/DeviceD3D11.h"
+#include "Utils/DXCreate.h"
+
+#include <d3dx11effect.h>
+
+#include <string>
 
 namespace RocketRace
 {
@@ -12,18 +17,34 @@ namespace RocketRace
 		ID3DX11Effect* effect = nullptr;
 		ID3DX11EffectPass* pass = nullptr;
 
+		// Lues une seule fois au chargement, pas à chaque image
+		ID3DX11EffectShaderResourceVariable* sourceTexture = nullptr;	// textureEntree
+		ID3DX11EffectShaderResourceVariable* sourceTexture2 = nullptr;	// textureEntree2 (Bloom et InvColor)
+
+		void LoadEffect(const std::string& name);
+
+		// Crée le constant buffer « param » et le lie à l'effet une fois pour toutes
+		template <class Params>
+		void CreateParams()
+		{
+			constantBuffer = DXCreate::CreateConstantBuffer<Params>(device->GetD3DDevice());
+			effect->GetConstantBufferByName("param")->SetConstantBuffer(constantBuffer.Get());
+		}
+
+		template <class Params>
+		void UpdateParams(const Params& params)
+		{
+			device->GetImmediateContext()->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &params, 0, 0);
+		}
+
+		// Une passe plein écran : lit source (et source2), écrit dans target
+		void DrawPass(ID3DX11EffectPass* fxPass, ID3D11RenderTargetView* target,
+			ID3D11ShaderResourceView* source, ID3D11ShaderResourceView* source2 = nullptr);
+
 	public:
 		PostFX();
-
 		virtual ~PostFX() = default;
 
 		virtual void Draw() = 0;
-
-		// Pas de vertex buffer : FullscreenVS (PostFX.fxh) génère le triangle à partir de SV_VertexID.
-		void SetupRenderContext(ID3D11DeviceContext* ctx)
-		{
-			ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-			ctx->IASetInputLayout(nullptr);
-		}
 	};
 }

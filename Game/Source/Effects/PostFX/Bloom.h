@@ -1,20 +1,13 @@
 ﻿#pragma once
 #include "Effects/PostFX/PostFX.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
+#include "Effects/PostFX/RenderTarget.h"
 
 namespace RocketRace
 {
 	class Bloom : public PostFX
 	{
-		ComPtr<ID3D11Texture2D> postFXTexture1;
-		ComPtr<ID3D11ShaderResourceView> postFXSRV1;
-		ComPtr<ID3D11RenderTargetView> postFXRTV1;
-
-		ComPtr<ID3D11Texture2D> postFXTexture2;
-		ComPtr<ID3D11ShaderResourceView> postFXSRV2;
-		ComPtr<ID3D11RenderTargetView> postFXRTV2;
+		RenderTarget brightTarget;	// zones lumineuses, puis bloom flouté
+		RenderTarget blurTarget;	// flou horizontal
 
 		ID3DX11EffectPass* extractPass = nullptr;
 		ID3DX11EffectPass* blurHPass = nullptr;
@@ -34,9 +27,7 @@ namespace RocketRace
 		};
 
 	public:
-		Bloom() {
-			InitEffect();
-		}
+		Bloom();
 		virtual ~Bloom() = default;
 
 		void SetBloomIntensityHL(float value) noexcept { bloomIntensityHL = value; }
@@ -47,7 +38,6 @@ namespace RocketRace
 		float GetBloomIntensityRL() const noexcept { return bloomIntensityRL; }
 		int GetBlurRadius() const noexcept { return blurRadius; }
 
-		void InitEffect();
 		void UpdateSize();
 
 		void Draw() override;
