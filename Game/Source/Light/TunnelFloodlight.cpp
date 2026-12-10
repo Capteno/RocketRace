@@ -26,12 +26,8 @@ namespace RocketRace
 		dirLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
 		upLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
-		matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-
+		UpdateView();
 		Update();
-
-		matViewProj = matView * matProj;
-		frustum.Extract(matViewProj);
 	}
 
 	void TunnelFloodlight::Update()
@@ -65,16 +61,10 @@ namespace RocketRace
 			dirLight = -deviation;
 			upLight = posNorm;
 
-
-
 			lightParams.position = posLight;
 			lightParams.diffuse = XMVECTOR{ 1.0f, 1.0f, 1.0f, 0.0f };
 
-			matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-
-			matViewProj = matView * matProj;
-
-			frustum.Extract(matViewProj);
+			UpdateView();
 		}
 		else {
 			lightParams.diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);

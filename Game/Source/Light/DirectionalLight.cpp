@@ -45,10 +45,6 @@ namespace RocketRace
 		upLight = XMVectorSet(XMVectorGetX(cameraDir), 0.0f, XMVectorGetZ(cameraDir), 1.0f);
 		upLight = XMVector3Transform(upLight, XMMatrixRotationY(XM_PI / 4.0f));
 
-		matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-
-		matViewProj = matView * matProj;
-
-		frustum.Extract(matViewProj);
+		UpdateView();
 	}
 } // namespace RocketRace

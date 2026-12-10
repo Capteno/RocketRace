@@ -31,12 +31,8 @@ namespace RocketRace
 		dirLight = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);
 		upLight = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
 
-		matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-
+		UpdateView();
 		Update();
-
-		matViewProj = matView * matProj;
-		frustum.Extract(matViewProj);
 	}
 
 	void SpotTunnel::Update()
@@ -83,11 +79,7 @@ namespace RocketRace
 			lightParams.position = posLight;
 			lightParams.diffuse = GetColor();
 
-			matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-
-			matViewProj = matView * matProj;
-
-			frustum.Extract(matViewProj);
+			UpdateView();
 		}
 		else {
 			lightParams.diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);

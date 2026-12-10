@@ -23,6 +23,14 @@ namespace RocketRace
 
 		float currentHeight = 0;
 
+		// view, view×proj et frustum à partir de posLight, dirLight et upLight
+		void UpdateView() noexcept
+		{
+			matView = DirectX::XMMatrixLookAtLH(posLight, DirectX::XMVectorAdd(posLight, dirLight), upLight);
+			matViewProj = matView * matProj;
+			frustum.Extract(matViewProj);
+		}
+
 	public:
 		DirectX::XMMATRIX GetMatView() const noexcept { return matView; }
 		DirectX::XMMATRIX GetMatProj() const noexcept { return matProj; }

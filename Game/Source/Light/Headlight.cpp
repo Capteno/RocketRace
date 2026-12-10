@@ -63,10 +63,6 @@ namespace RocketRace
 		dirLight = XMVectorAdd(dirLight, -0.10f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
 
 		lightParams.position = posLight;
-		matView = XMMatrixLookAtLH(posLight, posLight + dirLight, upLight);
-
-		matViewProj = matView * matProj;
-
-		frustum.Extract(matViewProj);
+		UpdateView();
 	}
 } // namespace RocketRace
