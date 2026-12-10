@@ -6,7 +6,7 @@
 #include "MeshObject/MeshObject.h"
 #include "MeshObject/Vertex.h"
 #include "Resources/ILoader.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "UI/UIManager.h"
 #include "Utils/DXCreate.h"
 

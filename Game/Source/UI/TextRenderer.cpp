@@ -2,7 +2,7 @@
 #include "UI/TextRenderer.h"
 
 #include "Device/DeviceD3D11.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <gdiplus.h>

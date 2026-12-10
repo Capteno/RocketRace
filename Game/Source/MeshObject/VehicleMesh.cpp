@@ -10,7 +10,7 @@
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/TextureManager.h"
 #include "Resources/ILoader.h"
-#include "Resources/resource.h"
+#include "resource.h"
 
 #include <d3dx11effect.h>
 

@@ -3,7 +3,7 @@
 
 #include "Device/DeviceInfo.h"
 #include "Light/LightId.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
 #include "Utils/DXError.h"

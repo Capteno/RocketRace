@@ -76,7 +76,7 @@
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
       <WarningLevel>Level4</WarningLevel>
       <SDLCheck>true</SDLCheck>
@@ -113,7 +113,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
       <PrecompiledHeader>Use</PrecompiledHeader>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
       <MultiProcessorCompilation>true</MultiProcessorCompilation>
-      <AdditionalIncludeDirectories>$(ProjectDir)Source;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(ProjectDir)Source;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
       <WarningLevel>Level4</WarningLevel>
@@ -435,7 +435,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\PhysX\PhysXManager.h" />
     <ClInclude Include="Source\PhysX\PlanetFilterShader.h" />
     <ClInclude Include="Source\Space\PlanetManager.h" />
-    <ClInclude Include="Source\Resources\resource.h" />
     <ClInclude Include="Source\Utils\Singleton.h" />
     <ClInclude Include="Source\MeshObject\Skybox.h" />
     <ClInclude Include="Source\MeshObject\Vertex.h" />
@@ -457,9 +456,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <None Include="Icons\Planet.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ResourceCompile Include="RocketRace.rc">
-      <AdditionalIncludeDirectories>$(ProjectDir)Source\Resources;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-    </ResourceCompile>
+    <ResourceCompile Include="RocketRace.rc" />
   </ItemGroup>
   <ItemGroup>
     <FxCompile Include="Shaders\Bar.fx" />

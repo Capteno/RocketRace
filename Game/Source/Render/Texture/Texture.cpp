@@ -3,7 +3,7 @@
 
 #include "Core/WindowsEngine.h"
 #include "Device/DeviceD3D11.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <strsafe.h>

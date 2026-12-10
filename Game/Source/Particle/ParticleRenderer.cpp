@@ -5,7 +5,7 @@
 #include "Core/WindowsEngine.h"
 #include "Effects/ShaderManager.h"
 #include "Render/Texture/TextureManager.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "UI/SpriteRenderer.h"
 #include "Utils/DXCreate.h"
 

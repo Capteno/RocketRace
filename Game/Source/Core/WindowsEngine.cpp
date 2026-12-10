@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Core/WindowsEngine.h"
 
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/Constants.h"
 #include "Utils/util.h"
 

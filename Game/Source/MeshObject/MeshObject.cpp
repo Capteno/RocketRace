@@ -6,7 +6,7 @@
 #include "Light/LightId.h"
 #include "MeshObject/Vertex.h"
 #include "Resources/ILoader.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>

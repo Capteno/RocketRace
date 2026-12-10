@@ -369,9 +369,6 @@
     <ClInclude Include="Source\MeshObject\Vertex.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Resources\resource.h">
-      <Filter>Source\Resources</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Utils\Singleton.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>

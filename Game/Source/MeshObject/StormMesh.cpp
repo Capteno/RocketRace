@@ -8,7 +8,7 @@
 #include "MeshObject/MeshRenderer.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/Texture.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>

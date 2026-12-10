@@ -9,7 +9,7 @@ namespace RocketRace
 	struct DXError
 	{
 		HRESULT hr;						// raison donnée par DirectX (ex. 0x80070057 = E_INVALIDARG)
-		int code;						// code de Ressource/resource.h (DXE_...), 0 si aucun
+		int code;						// code de resource.h (DXE_...), 0 si aucun
 		std::source_location location;	// fichier, ligne et fonction de l'appel qui a échoué
 	};
 

@@ -7,7 +7,7 @@
 #include "Effects/PostFX/FXAA.h"
 #include "Effects/PostFX/NoParamPostFX.h"
 #include "Effects/PostFX/RadialBlur.h"
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
 

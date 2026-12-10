@@ -1,7 +1,7 @@
 #include "stdafx.h"
 #include "Input/InputManager.h"
 
-#include "Resources/resource.h"
+#include "resource.h"
 #include "Utils/DXCreate.h"
 #include "Utils/DXError.h"
 
