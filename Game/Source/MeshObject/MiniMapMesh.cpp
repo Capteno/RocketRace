@@ -5,7 +5,6 @@
 #include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "MeshObject/Vertex.h"
-#include "Resources/ILoader.h"
 #include "resource.h"
 #include "UI/UIManager.h"
 #include "Utils/DXCreate.h"
@@ -18,7 +17,7 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	MiniMapMesh::MiniMapMesh(const ILoader& loader) : MeshObject{loader}
+	MiniMapMesh::MiniMapMesh(const Mesh& sourceMesh) : MeshObject{sourceMesh}
 	{
 		InitEffect();
 	}

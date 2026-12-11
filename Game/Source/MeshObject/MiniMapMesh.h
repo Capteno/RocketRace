@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "MeshObject/MeshObject.h"
-#include "Resources/ILoader.h"
 namespace RocketRace
 {
 	class MiniMapMesh : public MeshObject
@@ -19,7 +18,7 @@ namespace RocketRace
 		ID3DX11EffectSamplerVariable* samplerVariable = nullptr;
 
 	public :
-		MiniMapMesh(const ILoader& loader);
+		explicit MiniMapMesh(const Mesh& sourceMesh);
 		~MiniMapMesh() = default;
 
 		void InitEffect();

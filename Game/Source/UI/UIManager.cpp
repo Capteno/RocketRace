@@ -5,8 +5,8 @@
 #include "Camera/CameraType.h"
 #include "Core/WindowsEngine.h"
 #include "Gameplay/BonusMalusManager.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MiniMapMesh.h"
-#include "Resources/OBJLoader.h"
 #include "UI/functions.h"
 #include "UI/TextRenderer.h"
 #include "UI/UIImage.h"
@@ -200,73 +200,28 @@ namespace RocketRace
 		timeHalfTurn = 0.0f;
 		timeHalfTurnText->Align(AlignmentLine::Center, AlignmentCol::Center);
 
-		// Création de la minimap
-		OBJLoader loaderPlanet;
-		OBJLoader loaderMountain111;
-		OBJLoader loaderMountain112;
-		OBJLoader loaderMountain121;
-		OBJLoader loaderMountain122;
-		OBJLoader loaderMountain211;
-		OBJLoader loaderMountain212;
-		OBJLoader loaderMountain221;
-		OBJLoader loaderMountain222;
-		OBJLoader loaderRock1;
-		OBJLoader loaderRock2;
-		OBJLoader loaderLava;
-
-		//Importation des montagnes, de la planète et des objets temporaires
-		loaderPlanet.Load(LoadParams{ "Planete.obj", DataPath("Models/Global/") });
-		loaderMountain111.Load(LoadParams{ "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain112.Load(LoadParams{ "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain121.Load(LoadParams{ "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain122.Load(LoadParams{ "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain211.Load(LoadParams{ "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain212.Load(LoadParams{ "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain221.Load(LoadParams{ "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain222.Load(LoadParams{ "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderRock1.Load(LoadParams{ "BiomeFroid_BigRock.obj", DataPath("Models/BiomeFroid/Roches/") });
-		loaderRock2.Load(LoadParams{ "BiomeFroid_Avalanche.obj", DataPath("Models/BiomeFroid/Roches/") });
-		loaderLava.Load(LoadParams{ "BiomeChaud_Lave.obj", DataPath("Models/BiomeChaud/DeathZones/Lave/") });
-
-		// Mise à jour de la scale des objets de la minimap
-		std::unique_ptr<MiniMapMesh> planetDX = std::make_unique<MiniMapMesh>(loaderPlanet);
-		planetDX->UpdateMatScaling(XMMatrixScaling((RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f) / 6.5f, (RADIUS_PLANET - 0.2f)/ 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain111 = std::make_unique<MiniMapMesh>(loaderMountain111);
-		mountain111->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain112 = std::make_unique<MiniMapMesh>(loaderMountain112);
-		mountain112->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain121 = std::make_unique<MiniMapMesh>(loaderMountain121);
-		mountain121->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain122 = std::make_unique<MiniMapMesh>(loaderMountain122);
-		mountain122->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain211 = std::make_unique<MiniMapMesh>(loaderMountain211);
-		mountain211->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain212 = std::make_unique<MiniMapMesh>(loaderMountain212);
-		mountain212->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain221 = std::make_unique<MiniMapMesh>(loaderMountain221);
-		mountain221->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> mountain222 = std::make_unique<MiniMapMesh>(loaderMountain222);
-		mountain222->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> rock1 = std::make_unique<MiniMapMesh>(loaderRock1);
-		rock1->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> rock2 = std::make_unique<MiniMapMesh>(loaderRock2);
-		rock2->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-		std::unique_ptr<MiniMapMesh> lava = std::make_unique<MiniMapMesh>(loaderLava);
-		lava->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f, RADIUS_PLANET / 6.5f));
-
-		// Ajout des tours ou l'objet est présent
-		obstaclesMiniMap.emplace_back(std::move(mountain111),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain112),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain121),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain122),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain211),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain212),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain221),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(mountain222),	std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(planetDX),		std::pair<int, int>(0, INT_MAX));
-		obstaclesMiniMap.emplace_back(std::move(rock1),		std::pair<int, int>(1, END_TURN_ROCK));
-		obstaclesMiniMap.emplace_back(std::move(rock2),		std::pair<int, int>(1, END_TURN_AVALANCHE));
-		obstaclesMiniMap.emplace_back(std::move(lava),			std::pair<int, int>(3, INT_MAX));
+		// Création de la minimap : modèle, tours où l'objet est présent (premier, dernier) et rayon
+		struct MiniMapObject { const char* file; const char* dir; int firstTurn; int lastTurn; float radius; };
+		static constexpr MiniMapObject MINI_MAP_OBJECTS[] = {
+			{ "ChaineMontagnes1-1-1.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes1-1-2.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes1-2-1.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes1-2-2.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes2-1-1.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes2-1-2.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes2-2-1.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "ChaineMontagnes2-2-2.obj",	"Models/Global/ChaineMontagnes/",		0, INT_MAX,				RADIUS_PLANET },
+			{ "Planete.obj",				"Models/Global/",						0, INT_MAX,				RADIUS_PLANET - 0.2f },
+			{ "BiomeFroid_BigRock.obj",		"Models/BiomeFroid/Roches/",			1, END_TURN_ROCK,		RADIUS_PLANET },
+			{ "BiomeFroid_Avalanche.obj",	"Models/BiomeFroid/Roches/",			1, END_TURN_AVALANCHE,	RADIUS_PLANET },
+			{ "BiomeChaud_Lave.obj",		"Models/BiomeChaud/DeathZones/Lave/",	3, INT_MAX,				RADIUS_PLANET },
+		};
+		for (const auto& [file, dir, firstTurn, lastTurn, radius] : MINI_MAP_OBJECTS) {
+			auto object = std::make_unique<MiniMapMesh>(MeshManager::GetInstance().Get(file, DataPath(dir)));
+			const float scale = radius / 6.5f;
+			object->UpdateMatScaling(XMMatrixScaling(scale, scale, scale));
+			obstaclesMiniMap.emplace_back(std::move(object), std::pair{ firstTurn, lastTurn });
+		}
 	}
 
 	void UIManager::HandleInputs() {
