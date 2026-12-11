@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "UI/SpriteRenderer.h"
+#include "Render/QuadRenderer.h"
 
 #include <memory>
 #include <string>
@@ -7,25 +7,10 @@
 
 namespace RocketRace
 {
-	class ParticleRenderer
+	class ParticleRenderer : public QuadRenderer
 	{
 	private:
-		DeviceD3D11* device = nullptr;
-
-		// Pour l'objet 3D
-		ComPtr<ID3D11Buffer> vertexBuffer;
-
-		// Pour les effets et shaders
 		ComPtr<ID3D11Buffer> constantBuffer;
-
-		ID3DX11Effect* effect = nullptr;
-		ID3DX11EffectTechnique* technique = nullptr;
-		ID3DX11EffectPass* pass = nullptr;
-		ID3DX11EffectConstantBuffer* paramsVariable = nullptr;
-		ID3DX11EffectShaderResourceVariable* textureVariable = nullptr;
-		ID3DX11EffectSamplerVariable* samplerVariable = nullptr;
-
-		ID3D11InputLayout* vertexLayout = nullptr;
 
 	public:
 		ParticleRenderer();
@@ -62,10 +47,6 @@ namespace RocketRace
 				isPanel = true;
 			}
 		};
-
-		static SpriteVertex verts[6];
-
-		virtual void InitEffect();
 
 		std::vector<std::pair<std::unique_ptr<Panel>, bool>> tabSprites;
 

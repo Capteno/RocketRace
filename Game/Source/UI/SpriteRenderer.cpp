@@ -2,10 +2,7 @@
 #include "UI/SpriteRenderer.h"
 
 #include "Camera/CameraManager.h"
-#include "Core/WindowsEngine.h"
-#include "Effects/ShaderManager.h"
 #include "Render/Texture/TextureManager.h"
-#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>
@@ -16,47 +13,10 @@
 using namespace DirectX;
 namespace RocketRace
 {
-	SpriteVertex SpriteRenderer::verts[6] = {
-		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
-		SpriteVertex(XMFLOAT3(0.0f, 1.0f, 0.0f), XMFLOAT2(0.0f, 0.0f)),
-		SpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
-		SpriteVertex(XMFLOAT3(0.0f, 0.0f, 0.0f), XMFLOAT2(0.0f, 1.0f)),
-		SpriteVertex(XMFLOAT3(1.0f, 1.0f, 0.0f), XMFLOAT2(1.0f, 0.0f)),
-		SpriteVertex(XMFLOAT3(1.0f, 0.0f, 0.0f), XMFLOAT2(1.0f, 1.0f))
-	};
-
-	SpriteRenderer::SpriteRenderer(std::string s)
+	SpriteRenderer::SpriteRenderer(std::string s) :
+		QuadRenderer(s),
+		constantBuffer(DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice()))
 	{
-		device = WindowsEngine::GetInstance().GetDevice();
-
-		shaderName = s;
-		// Création du vertex buffer et copie des sommets
-		ID3D11Device* d3dDevice = device->GetD3DDevice();
-		D3D11_BUFFER_DESC bd;
-		ZeroMemory(&bd, sizeof(bd));
-		bd.Usage = D3D11_USAGE_IMMUTABLE;
-		bd.ByteWidth = sizeof(verts);
-		bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
-		bd.CPUAccessFlags = 0;
-		D3D11_SUBRESOURCE_DATA initData;
-		ZeroMemory(&initData, sizeof(initData));
-		initData.pSysMem = verts;
-		vertexBuffer = DXCreate::Buffer(d3dDevice, bd, &initData, DXE_CREATIONVERTEXBUFFER);
-		// Initialisation de l’effet
-		InitEffect();
-	}
-	void SpriteRenderer::InitEffect()
-	{
-		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice());
-
-		// Pour l’effet
-		effect = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetEffect();
-		vertexLayout = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName).GetInputLayout();
-		technique = effect->GetTechniqueByIndex(0);
-		pass = technique->GetPassByIndex(0);
-		paramsVariable = effect->GetConstantBufferByName("Params");
-		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
-		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 	}
 
 	void SpriteRenderer::Draw()
@@ -64,18 +24,7 @@ namespace RocketRace
 		// Obtenir le contexte
 		ID3D11DeviceContext* immediateContext =
 			device->GetImmediateContext();
-		// Choisir la topologie des primitives
-		immediateContext->IASetPrimitiveTopology(
-			D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-		// Source des sommets
-		UINT stride = sizeof(SpriteVertex);
-		constexpr UINT offset = 0;
-		immediateContext->IASetVertexBuffers(0, 1, vertexBuffer.GetAddressOf(), &stride,
-			&offset);
-		// input layout des sommets
-		immediateContext->IASetInputLayout(vertexLayout);
-		// Le sampler state
-		samplerVariable->SetSampler(0, device->GetSamplerState());
+		BeginDraw(immediateContext);
 		device->EnableAlphaBlend();
 		device->DisableDepthBuffer();
 		// Faire le rendu de tous nos sprites
@@ -99,7 +48,7 @@ namespace RocketRace
 				textureVariable->SetResource(tabSprites[i].first->textureD3D);
 				pass->Apply(0, immediateContext);
 				// **** Rendu de l’objet
-				immediateContext->Draw(6, 0);
+				DrawQuad(immediateContext);
 			}
 		}
 		device->DisableAlphaBlend();
