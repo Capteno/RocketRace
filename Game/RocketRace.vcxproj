@@ -339,6 +339,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\UI\UIManager.cpp" />
     <ClCompile Include="Source\UI\UIText.cpp" />
     <ClCompile Include="Source\Utils\util.cpp" />
+    <ClCompile Include="Source\Space\Animals\Animal.cpp" />
     <ClCompile Include="Source\Space\Animals\Cow.cpp" />
     <ClCompile Include="Source\GameObject\Vehicle\VehicleManager.cpp" />
     <ClCompile Include="Source\MeshObject\VehicleMesh.cpp" />
@@ -439,6 +440,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Render\Texture\Texture.h" />
     <ClInclude Include="Source\UI\UIImage.h" />
     <ClInclude Include="Source\UI\UIText.h" />
+    <ClInclude Include="Source\Space\Animals\Animal.h" />
     <ClInclude Include="Source\Space\Animals\Cow.h" />
     <ClInclude Include="Source\GameObject\Vehicle\VehicleManager.h" />
     <ClInclude Include="Source\MeshObject\VehicleMesh.h" />

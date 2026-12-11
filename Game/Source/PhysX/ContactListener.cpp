@@ -5,9 +5,7 @@
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Gameplay/BonusMalusManager.h"
-#include "Space/Animals/Cow.h"
-#include "Space/Animals/Penguin.h"
-#include "Space/Animals/PolarBear.h"
+#include "Space/Animals/Animal.h"
 #include "Space/PlanetManager.h"
 #include "Utils/Chronometer.h"
 #include "Utils/Constants.h"
@@ -54,14 +52,14 @@ namespace RocketRace
 		PxActor* actor0 = shape0->getActor();
 
 		if (actor0) {
-			Cow* cow = static_cast<Cow*>(actor0->userData);
+			Animal* cow = static_cast<Animal*>(actor0->userData);
 
 			if (cow) { cow->SetHit(true); }   // Si l'actor 0 est la vache
 			else {                                  // Si l'actor 1 est la vache
 				PxActor* actor1 = shape1->getActor();
 
 				if (actor1) {
-					cow = static_cast<Cow*>(actor1->userData);
+					cow = static_cast<Animal*>(actor1->userData);
 					if (cow) { cow->SetHit(true); }
 				}
 			}
@@ -73,14 +71,14 @@ namespace RocketRace
 		PxActor* actor0 = shape0->getActor();
 
 		if (actor0) {
-			Penguin* penguin = static_cast<Penguin*>(actor0->userData);
+			Animal* penguin = static_cast<Animal*>(actor0->userData);
 
 			if (penguin) { penguin->SetHit(true); }   // Si l'actor 0 est le pingouin
 			else {                                      // Si l'actor 1 est le pingouin
 				PxActor* actor1 = shape1->getActor();
 
 				if (actor1) {
-					penguin = static_cast<Penguin*>(actor1->userData);
+					penguin = static_cast<Animal*>(actor1->userData);
 					if (penguin) { penguin->SetHit(true); }
 				}
 			}
@@ -92,14 +90,14 @@ namespace RocketRace
 		PxActor* actor0 = shape0->getActor();
 
 		if (actor0) {
-			PolarBear* polarBear = static_cast<PolarBear*>(actor0->userData);
+			Animal* polarBear = static_cast<Animal*>(actor0->userData);
 
 			if (polarBear) { polarBear->SetHit(true); }   // Si l'actor 0 est l'ours
 			else {                                          // Si l'actor 1 est l'ours
 				PxActor* actor1 = shape1->getActor();
 
 				if (actor1) {
-					polarBear = static_cast<PolarBear*>(actor1->userData);
+					polarBear = static_cast<Animal*>(actor1->userData);
 					if (polarBear) { polarBear->SetHit(true); }
 				}
 			}

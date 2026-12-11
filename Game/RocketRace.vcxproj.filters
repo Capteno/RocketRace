@@ -250,6 +250,9 @@
     <ClCompile Include="Source\MeshObject\Object3D.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Space\Animals\Animal.cpp">
+      <Filter>Source\Space\Animals</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Space\Animals\Cow.cpp">
       <Filter>Source\Space\Animals</Filter>
     </ClCompile>
@@ -518,6 +521,9 @@
     </ClInclude>
     <ClInclude Include="Source\MeshObject\VehicleMesh.h">
       <Filter>Source\MeshObject</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Space\Animals\Animal.h">
+      <Filter>Source\Space\Animals</Filter>
     </ClInclude>
     <ClInclude Include="Source\Space\Animals\Cow.h">
       <Filter>Source\Space\Animals</Filter>
