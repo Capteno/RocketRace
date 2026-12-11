@@ -220,11 +220,11 @@ namespace RocketRace
 		else if (isBrakeKeyPressed) {
 			vehicle.mTransmissionCommandState.targetGear = PxVehicleDirectDriveTransmissionCommandState::eREVERSE;
 			vehicle.mCommandState.throttle = 1.0f;
-			PostFXManager::GetInstance().GetBloomPostFX().get()->SetBloomIntensityRL(2.0);
+			PostFXManager::GetInstance().GetBloom().SetBloomIntensityRL(2.0);
 		}
 		else {
 			vehicle.mCommandState.throttle = 0.0f;
-			PostFXManager::GetInstance().GetBloomPostFX().get()->SetBloomIntensityRL(1.0);
+			PostFXManager::GetInstance().GetBloom().SetBloomIntensityRL(1.0);
 		}
 
 		if (isLeftKeyPressed)

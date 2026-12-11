@@ -115,12 +115,12 @@ namespace RocketRace
 			float blurLevel = 1.0f * (cos(timeRainbowOutline / 100.0f * 2.0f * XM_PI) + 0.8f);
 			blurLevel = blurLevel < 0.0f ? 0.0f : blurLevel;
 
-			PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(blurLevel);
+			PostFXManager::GetInstance().GetRadialBlur().SetBlurLevel(blurLevel);
 
 			if (timeRainbowOutline == 0)
 			{
 				PostFXManager::GetInstance().SetRainbowOutlineEnabled(false);
-				PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(0);
+				PostFXManager::GetInstance().GetRadialBlur().SetBlurLevel(0);
 			}
 			timeRainbowOutline--;
 		}
@@ -140,7 +140,7 @@ namespace RocketRace
 		for (size_t tier = 0; tier < BOOST_TIER_COUNT; ++tier) {
 			if (boostTimes[tier] >= 0) {
 				const float intensity = static_cast<float>(tier + 1);	// 1, 2 ou 3
-				PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(intensity * boostTimes[tier] / BOOST_BLUR_DURATION);
+				PostFXManager::GetInstance().GetRadialBlur().SetBlurLevel(intensity * boostTimes[tier] / BOOST_BLUR_DURATION);
 				boostTimes[tier]--;
 			}
 		}

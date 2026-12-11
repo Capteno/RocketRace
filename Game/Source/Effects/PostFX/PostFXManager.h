@@ -64,9 +64,9 @@ namespace RocketRace
 		bool IsFXAAEnabled() const noexcept				{ return isFXAAEnabled; }
 		bool IsRainbowOutlineEnabled() const noexcept			{ return isRainbowOutlineEnabled; }
 
-		std::unique_ptr<FXAA>& GetFXAAPostFX() noexcept { return fxaa; }
-		std::unique_ptr<Bloom>& GetBloomPostFX() noexcept { return bloom; }
-		std::unique_ptr<RadialBlur>& GetRadialBlurPostFX() noexcept { return radialBlur; }
+		FXAA& GetFXAA() noexcept { return *fxaa; }
+		Bloom& GetBloom() noexcept { return *bloom; }
+		RadialBlur& GetRadialBlur() noexcept { return *radialBlur; }
 
 		void Init();
 

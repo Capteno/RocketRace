@@ -318,23 +318,23 @@ namespace RocketRace
 			if (ImGui::Checkbox("FXAA", &isFXAAEnabled))
 				PostFXManager::GetInstance().SetFXAAEnabled(isFXAAEnabled);
 
-			std::unique_ptr<FXAA>& fxaa = PostFXManager::GetInstance().GetFXAAPostFX();
+			FXAA& fxaa = PostFXManager::GetInstance().GetFXAA();
 
 			if (isFXAAEnabled)
 			{
 				ImGui::Separator();
 
-				float fxaaContrastThreshold = fxaa.get()->GetContrastThreshold();
+				float fxaaContrastThreshold = fxaa.GetContrastThreshold();
 				if (ImGui::SliderFloat("Contrast Threshold", &fxaaContrastThreshold, 0.0312f, 0.0833f))
-					fxaa.get()->SetContrastThreshold(fxaaContrastThreshold);
+					fxaa.SetContrastThreshold(fxaaContrastThreshold);
 
-				float fxaaRelativeThreshold = fxaa.get()->GetRelativeThreshold();
+				float fxaaRelativeThreshold = fxaa.GetRelativeThreshold();
 				if (ImGui::SliderFloat("Relative Threshold", &fxaaRelativeThreshold, 0.063f, 0.333f))
-					fxaa.get()->SetRelativeThreshold(fxaaRelativeThreshold);
+					fxaa.SetRelativeThreshold(fxaaRelativeThreshold);
 
-				float fxaaSubpixelBlending = fxaa.get()->GetSubpixelBlending();
+				float fxaaSubpixelBlending = fxaa.GetSubpixelBlending();
 				if (ImGui::SliderFloat("Subpixel Blending", &fxaaSubpixelBlending, 0.0f, 1.0f))
-					fxaa.get()->SetSubpixelBlending(fxaaSubpixelBlending);
+					fxaa.SetSubpixelBlending(fxaaSubpixelBlending);
 
 				ImGui::Separator();
 			}
@@ -343,23 +343,23 @@ namespace RocketRace
 			if (ImGui::Checkbox("Bloom", &isBloomEnabled))
 				PostFXManager::GetInstance().SetBloomEnabled(isBloomEnabled);
 
-			std::unique_ptr<Bloom>& bloom = PostFXManager::GetInstance().GetBloomPostFX();
+			Bloom& bloom = PostFXManager::GetInstance().GetBloom();
 
 			if (isBloomEnabled)
 			{
 				ImGui::Separator();
 
-				float bloomIntensityHL = bloom.get()->GetBloomIntensityHL();
+				float bloomIntensityHL = bloom.GetBloomIntensityHL();
 				if (ImGui::SliderFloat("Bloom Intensity", &bloomIntensityHL, 0.0f, 5.0f))
-					bloom.get()->SetBloomIntensityHL(bloomIntensityHL);
+					bloom.SetBloomIntensityHL(bloomIntensityHL);
 
-				float bloomIntensityRL = bloom.get()->GetBloomIntensityRL();
+				float bloomIntensityRL = bloom.GetBloomIntensityRL();
 				if (ImGui::SliderFloat("Bloom Intensity RL", &bloomIntensityRL, 0.0f, 5.0f))
-					bloom.get()->SetBloomIntensityRL(bloomIntensityRL);
+					bloom.SetBloomIntensityRL(bloomIntensityRL);
 
-				int blurRadius = bloom.get()->GetBlurRadius();
+				int blurRadius = bloom.GetBlurRadius();
 				if (ImGui::SliderInt("Blur Radius", &blurRadius, 1, 50))
-					bloom.get()->SetBlurRadius(blurRadius);
+					bloom.SetBlurRadius(blurRadius);
 
 				ImGui::Separator();
 			}
@@ -376,15 +376,15 @@ namespace RocketRace
 			if (ImGui::Checkbox("Radial Blur", &isRadialBlurEnabled))
 				PostFXManager::GetInstance().SetRadialBlurEnabled(isRadialBlurEnabled);
 
-			std::unique_ptr<RadialBlur>& radialBlur = PostFXManager::GetInstance().GetRadialBlurPostFX();
+			RadialBlur& radialBlur = PostFXManager::GetInstance().GetRadialBlur();
 
 			if (isRadialBlurEnabled)
 			{
 				ImGui::Separator();
 
-				float blurLevel = radialBlur.get()->GetBlurLevel();
+				float blurLevel = radialBlur.GetBlurLevel();
 				if (ImGui::SliderFloat("Blur level", &blurLevel, 0.0f, 10.0f))
-					radialBlur.get()->SetBlurLevel(blurLevel);
+					radialBlur.SetBlurLevel(blurLevel);
 
 				ImGui::Separator();
 			}
