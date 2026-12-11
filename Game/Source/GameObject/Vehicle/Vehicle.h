@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include "Gameplay/BoostTier.h"
 #include "MeshObject/Object3D.h"
 #include "Utils/util.h"
 
@@ -7,6 +8,7 @@
 #include <snippetvehicle2common/enginedrivetrain/EngineDrivetrain.h>
 #include <snippetvehicle2common/physxintegration/PhysXIntegration.h>
 
+#include <array>
 #include <cmath>
 #include <memory>
 
@@ -44,14 +46,7 @@ namespace RocketRace
 
 		float GetCurrentSpeed() const noexcept { return speed; }
 
-		bool IsTakingBoost() const noexcept { return isTakingBoost; }
-		void SetTakingBoost(const bool value) noexcept { isTakingBoost = value; }
-
-		bool IsTakingSuperBoost() const noexcept { return isTakingSuperBoost; }
-		void SetTakingSuperBoost(const bool value) noexcept { isTakingSuperBoost = value; }
-
-		bool IsTakingSuperSuperBoost() const noexcept { return isTakingSuperSuperBoost; }
-		void SetTakingSuperSuperBoost(const bool value) noexcept { isTakingSuperSuperBoost = value; }
+		void TakeBoost(BoostTier tier) noexcept { pendingBoosts[ToIndex(tier)] = true; }	// appliqué au prochain StepPhysics
 
 		bool IsInTunnel() const noexcept { return isInTunnel; }
 		void SetInTunnel(const bool value) noexcept { isInTunnel = value; }
@@ -103,9 +98,7 @@ namespace RocketRace
 		int level = 1;
 
 		//bool isOnIce = false;
-		bool isTakingBoost = false;
-		bool isTakingSuperBoost = false;
-		bool isTakingSuperSuperBoost = false;
+		std::array<bool, BOOST_TIER_COUNT> pendingBoosts = {};
 		bool isInTunnel = false;
 
 		void Boost(int maxSpeed);

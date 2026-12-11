@@ -131,22 +131,17 @@ namespace RocketRace
 				return;
 			}
 
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Boost)) {
-				BonusMalusManager::GetInstance().Boost();
-				PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
-				return;
-			}
-
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::SuperBoost)) {
-				BonusMalusManager::GetInstance().SuperBoost();
-				PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
-				return;
-			}
-
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::SuperSuperBoost)) {
-				BonusMalusManager::GetInstance().SuperSuperBoost();
-				PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
-				return;
+			constexpr std::pair<ObjectType, BoostTier> boosts[] = {
+				{ ObjectType::Boost,			BoostTier::Boost },
+				{ ObjectType::SuperBoost,		BoostTier::SuperBoost },
+				{ ObjectType::SuperSuperBoost,	BoostTier::SuperSuperBoost },
+			};
+			for (const auto& [boostType, tier] : boosts) {
+				if (IsPair(filterData0, filterData1, ObjectType::Vehicle, boostType)) {
+					BonusMalusManager::GetInstance().Boost(tier);
+					PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
+					return;
+				}
 			}
 
 			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::MysteryBox)) {
@@ -194,7 +189,7 @@ namespace RocketRace
 	void ContactListener::OnTriggerMysteryBox(PxShape* triggerShape) {
 		const int randomCount = std::rand() % 100;
 
-		if (randomCount < PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(); }
+		if (randomCount < PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(BoostTier::Boost); }
 		else {
 			AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 

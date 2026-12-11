@@ -18,9 +18,7 @@ namespace RocketRace
 		timeRainbowOutline		= -1;
 		timeNight			= -1;
 
-		timeBoost = -1;
-		timeSuperBoost = -1;
-		timeSuperSuperBoost = -1;
+		boostTimes.fill(-1);
 	}
 	void BonusMalusManager::Reset() noexcept
 	{
@@ -29,9 +27,9 @@ namespace RocketRace
 		if (timeRainbowOutline >= 0)	timeRainbowOutline		= 0;
 		if (timeNight >= 0)			timeNight			= 0;
 
-		if (timeBoost >= 0)			timeBoost = 0;
-		if (timeSuperBoost >= 0)	timeSuperBoost = 0;
-		if (timeSuperSuperBoost >= 0)	timeSuperSuperBoost = 0;
+		for (int& time : boostTimes) {
+			if (time >= 0) time = 0;
+		}
 	}
 
 	void BonusMalusManager::Resize()
@@ -71,22 +69,10 @@ namespace RocketRace
 		WindowsEngine::GetInstance().SetNight(true);
 	}
 
-	void BonusMalusManager::Boost() noexcept
+	void BonusMalusManager::Boost(BoostTier tier) noexcept
 	{
-		timeBoost = BOOST_BLUR_DURATION;
-		VehicleManager::GetInstance().GetVehicle()->SetTakingBoost(true);
-	}
-
-	void BonusMalusManager::SuperBoost() noexcept
-	{
-		timeSuperBoost = BOOST_BLUR_DURATION;
-		VehicleManager::GetInstance().GetVehicle()->SetTakingSuperBoost(true);
-	}
-
-	void BonusMalusManager::SuperSuperBoost() noexcept
-	{
-		timeSuperSuperBoost = BOOST_BLUR_DURATION;
-		VehicleManager::GetInstance().GetVehicle()->SetTakingSuperSuperBoost(true);
+		boostTimes[ToIndex(tier)] = BOOST_BLUR_DURATION;
+		VehicleManager::GetInstance().GetVehicle()->TakeBoost(tier);
 	}
 
 	void BonusMalusManager::Update()
@@ -150,25 +136,13 @@ namespace RocketRace
 			timeNight--;
 		}
 
-		// ============ Boost ============
-		if (timeBoost >= 0)
-		{
-			PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(1.0f * timeBoost / BOOST_BLUR_DURATION);
-			timeBoost--;
-		}
-
-		// ============ SuperBoost ============
-		if (timeSuperBoost >= 0)
-		{
-			PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(2.0f * timeSuperBoost / BOOST_BLUR_DURATION);
-			timeSuperBoost--;
-		}
-
-		// ============ SuperSuperBoost ============
-		if (timeSuperSuperBoost >= 0)
-		{
-			PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(3.0f * timeSuperSuperBoost / BOOST_BLUR_DURATION);
-			timeSuperSuperBoost--;
+		// ============ Boosts ============ (le plus fort l'emporte s'ils se chevauchent)
+		for (size_t tier = 0; tier < BOOST_TIER_COUNT; ++tier) {
+			if (boostTimes[tier] >= 0) {
+				const float intensity = static_cast<float>(tier + 1);	// 1, 2 ou 3
+				PostFXManager::GetInstance().GetRadialBlurPostFX().get()->SetBlurLevel(intensity * boostTimes[tier] / BOOST_BLUR_DURATION);
+				boostTimes[tier]--;
+			}
 		}
 	}
 } // namespace RocketRace

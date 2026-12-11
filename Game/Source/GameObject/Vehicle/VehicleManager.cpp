@@ -79,7 +79,7 @@ namespace RocketRace
 				BonusMalusManager::GetInstance().Resize();
 			}
 			if (InputManager::GetInstance().IsKeyReleased(DIK_5)) {
-				BonusMalusManager::GetInstance().Boost();
+				BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
 			}
 		}
 	}

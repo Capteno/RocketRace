@@ -618,6 +618,9 @@
     <ClInclude Include="Source\Gameplay\BonusMalusManager.h">
       <Filter>Source\Gameplay</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Gameplay\BoostTier.h">
+      <Filter>Source\Gameplay</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Camera\CameraType.h">
       <Filter>Source\Camera</Filter>
     </ClInclude>

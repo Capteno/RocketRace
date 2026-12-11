@@ -1,6 +1,9 @@
 #pragma once
 
+#include "Gameplay/BoostTier.h"
 #include "Utils/Singleton.h"
+
+#include <array>
 
 namespace RocketRace
 {
@@ -12,9 +15,7 @@ namespace RocketRace
 		int timeRainbowOutline		= -1;
 		int timeNight			= -1;
 
-		int timeBoost			= -1;
-		int timeSuperBoost		= -1;
-		int timeSuperSuperBoost = -1;
+		std::array<int, BOOST_TIER_COUNT> boostTimes = { -1, -1, -1 };	// un flou par niveau, ils peuvent se chevaucher
 
 		bool isFullScreen		= false;
 		int previousPosX		= 0;
@@ -35,9 +36,7 @@ namespace RocketRace
 		void Pixelation() noexcept;
 		void RainbowOutline() noexcept;
 		void Night() noexcept;
-		void Boost() noexcept;
-		void SuperBoost() noexcept;
-		void SuperSuperBoost() noexcept;
+		void Boost(BoostTier tier) noexcept;
 
 		void Update();
 	};

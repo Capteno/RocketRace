@@ -82,10 +82,10 @@ namespace RocketRace
 		ImGui::Text("Percent : %.2f", percent);
 
 		if (ImGui::Button("Boost"))
-			BonusMalusManager::GetInstance().Boost();
+			BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
 
 		if (ImGui::Button("SuperBoost"))
-			BonusMalusManager::GetInstance().SuperBoost();
+			BonusMalusManager::GetInstance().Boost(BoostTier::SuperBoost);
 
 		if (ImGui::Button("ReplaceBonusMalus"))
 			PlanetManager::GetInstance().GetBiomeWarm()->ReplaceBonusMalus();

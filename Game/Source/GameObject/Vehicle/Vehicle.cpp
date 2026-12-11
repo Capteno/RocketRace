@@ -169,18 +169,12 @@ namespace RocketRace
 		speed				= linearVelocity.magnitude();
 		forwardSpeed		= linearVelocity.dot(forwardVector);
 
-		if (isTakingBoost) {
-			Boost(35);
-			isTakingBoost = false;
-		}
-
-		if (isTakingSuperBoost) {
-			Boost(60);
-			isTakingSuperBoost = false;
-		}
-		if (isTakingSuperSuperBoost) {
-			Boost(100);
-			isTakingSuperSuperBoost = false;
+		constexpr int boostMaxSpeeds[BOOST_TIER_COUNT] = { 35, 60, 100 };
+		for (size_t tier = 0; tier < BOOST_TIER_COUNT; ++tier) {
+			if (pendingBoosts[tier]) {
+				Boost(boostMaxSpeeds[tier]);
+				pendingBoosts[tier] = false;
+			}
 		}
 
 		if (false)
