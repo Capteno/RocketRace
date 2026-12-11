@@ -18,9 +18,7 @@
 
 #include <climits>
 #include <cstdlib>
-#include <fstream>
 #include <memory>
-#include <sstream>
 #include <string>
 #include <vector>
 
@@ -209,33 +207,22 @@ namespace RocketRace
 	// =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
 	// ==================================================================================================================================================== //
 	void ColdBiome::InitHouses() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_House.txt"));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_House.txt"))) {
+			OBJLoader loader;
+			loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdHouse();
 
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				OBJLoader loader;
-				loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdHouse();
-
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						PxVec3(5.9f, 4.0f, 6.0f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					PxVec3(5.9f, 4.0f, 6.0f),
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 
 		OBJLoader loaderHouse1;
 		loaderHouse1.Load(LoadParams{ "BiomeFroid_House1.obj", DataPath("Models/BiomeFroid/Maison/") });
@@ -285,33 +272,22 @@ namespace RocketRace
 	}
 
 	void ColdBiome::InitIgloos() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Igloo.txt"));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Igloo.txt"))) {
+			OBJLoader loader;
+			loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdIgloo();
 
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				OBJLoader loader;
-				loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdIgloo();
-
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						PxVec3(5.9f, 4.0f, 6.0f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					PxVec3(5.9f, 4.0f, 6.0f),
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitCastle() {
@@ -334,146 +310,66 @@ namespace RocketRace
 
 	void ColdBiome::InitWall1() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdWall1();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur1.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur1.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitWall2() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdWall2();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur2.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur2.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitWall3() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdWall3();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur3.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur3.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitWall4() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdWall4();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur4.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur4Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur4.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur4Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitWall5() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdWall5();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur5.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur5Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur5.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Mur5Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitTower1() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdTower1();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour1.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour1.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitTower2() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdTower2();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour2.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour2.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitTower3() {
 		OBJLoader loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdTower3();
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour3.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				const PxQuat quat = PxQuat(rotX, rotY, rotZ, rotW);
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour3.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(loader, "BiomeFroid_Tour3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	// ==================================================================================================================================================== //
@@ -481,252 +377,166 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::InitForest() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Sapin.txt"));
-
-		if (!file.is_open()) {
-			return;
-		}
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				std::vector<OBJLoader*> vecTrees = OBJLoaderManager::GetInstance().GetForestLoaders();
-				const int randomCount = std::rand() % vecTrees.size();
-				OBJLoader loader = *vecTrees[randomCount];
-				PxVec3 size;
-				if (randomCount == 0 || randomCount == 1 || randomCount == 2 || randomCount == 15) {
-					size = PxVec3(1.1f, 4.0f, 1.1f);
-				}
-				else if (randomCount == 3 || randomCount == 4 || randomCount == 5 || randomCount == 6 || randomCount == 7 || randomCount == 8 || randomCount == 9 || randomCount == 13 || randomCount == 14 || randomCount == 17) {
-					size = PxVec3(0.75f, 4.0f, 0.75f);
-				}
-				else if (randomCount == 10 || randomCount == 11) {
-					size = PxVec3(1.25f, 4.0f, 1.25f);
-				}
-				else if (randomCount == 12) { //grosse souche arbre10
-					size = PxVec3(1.5f, 1.5f, 1.5f);
-				}
-				else if (randomCount == 16) { //longue branche arbre14
-					size = PxVec3(7.0f, 1.0f, 0.75f);
-				}
-				else if (randomCount == 18) { //longue souche arbre16
-					size = PxVec3(2.0f, 2.0f, 3.5f);
-				}
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						size,
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Sapin.txt"))) {
+			std::vector<OBJLoader*> vecTrees = OBJLoaderManager::GetInstance().GetForestLoaders();
+			const int randomCount = std::rand() % vecTrees.size();
+			OBJLoader loader = *vecTrees[randomCount];
+			PxVec3 size;
+			if (randomCount == 0 || randomCount == 1 || randomCount == 2 || randomCount == 15) {
+				size = PxVec3(1.1f, 4.0f, 1.1f);
 			}
+			else if (randomCount == 3 || randomCount == 4 || randomCount == 5 || randomCount == 6 || randomCount == 7 || randomCount == 8 || randomCount == 9 || randomCount == 13 || randomCount == 14 || randomCount == 17) {
+				size = PxVec3(0.75f, 4.0f, 0.75f);
+			}
+			else if (randomCount == 10 || randomCount == 11) {
+				size = PxVec3(1.25f, 4.0f, 1.25f);
+			}
+			else if (randomCount == 12) { //grosse souche arbre10
+				size = PxVec3(1.5f, 1.5f, 1.5f);
+			}
+			else if (randomCount == 16) { //longue branche arbre14
+				size = PxVec3(7.0f, 1.0f, 0.75f);
+			}
+			else if (randomCount == 18) { //longue souche arbre16
+				size = PxVec3(2.0f, 2.0f, 3.5f);
+			}
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					size,
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitTrees() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Rowtree.txt"));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Rowtree.txt"))) {
+			std::vector<OBJLoader*> vecTrees = OBJLoaderManager::GetInstance().GetTreeLoaders();
+			const int randomCount = std::rand() % vecTrees.size();
+			OBJLoader loader = *vecTrees[randomCount];
 
-		if (!file.is_open()) {
-			return;
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					PxVec3(1.1f, 4.0f, 1.1f),
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				std::vector<OBJLoader*> vecTrees = OBJLoaderManager::GetInstance().GetTreeLoaders();
-				const int randomCount = std::rand() % vecTrees.size();
-				OBJLoader loader = *vecTrees[randomCount];
-
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						PxVec3(1.1f, 4.0f, 1.1f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
-		}
-		file.close();
 	}
 
 	void ColdBiome::InitChristmasTrees() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_ArbreNoel.txt"));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_ArbreNoel.txt"))) {
+			OBJLoader loader;
+			loader = *OBJLoaderManager::GetInstance().GetLoaderBiomeColdTreeChristmas();
 
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				OBJLoader loader;
-				loader = *OBJLoaderManager::GetInstance().GetLoaderBiomeColdTreeChristmas();
-
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						PxVec3(4.0f, 4.0f, 4.0f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					PxVec3(4.0f, 4.0f, 4.0f),
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitGifts() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Gift.txt"));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Gift.txt"))) {
+			OBJLoader loader;
+			loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdGift();
 
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				OBJLoader loader;
-				loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdGift();
-
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						PxVec3(1.0f, 1.0f, 1.0f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					PxVec3(1.0f, 1.0f, 1.0f),
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitSnowman() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Snowman.txt"));
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Snowman.txt"))) {
+			OBJLoader loader;
+			loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdSnowman();
 
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				OBJLoader loader;
-				loader = *OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdSnowman();
-
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						loader,
-						PxVec3(1.2f, 1.2f, 1.2f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						-0.3f,
-						ObjectType::HardObject,
-						false,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					loader,
+					PxVec3(1.2f, 1.2f, 1.2f),
+					quat,
+					0.5f,
+					-0.3f,
+					ObjectType::HardObject,
+					false,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitBarriers(std::string filePath, std::string fileName, int endTurn) {
-		std::ifstream file(filePath + fileName);
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdBarrier(),
-						PxVec3(0.75f, 1.5f, 4.0f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						+0.0f,
-						ObjectType::HardObject,
-						false,
-						false
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, endTurn));
-			}
+		for (const PxQuat& quat : ReadPlacements(filePath + fileName)) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdBarrier(),
+					PxVec3(0.75f, 1.5f, 4.0f),
+					quat,
+					0.5f,
+					+0.0f,
+					ObjectType::HardObject,
+					false,
+					false
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, endTurn));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitSmallCones(std::string filePath, std::string fileName, int endTurn) {
-		std::ifstream file(filePath+fileName);
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdSmallCone(),
-						PxVec3(0.75f, 0.75f, 0.75f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						+0.0f,
-						ObjectType::HardObject,
-						false,
-						false
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, endTurn));
-			}
+		for (const PxQuat& quat : ReadPlacements(filePath+fileName)) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdSmallCone(),
+					PxVec3(0.75f, 0.75f, 0.75f),
+					quat,
+					0.5f,
+					+0.0f,
+					ObjectType::HardObject,
+					false,
+					false
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, endTurn));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitBigCones(std::string filePath, std::string fileName, int endTurn) {
-		std::ifstream file(filePath + fileName);
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdBigCone(),
-						PxVec3(1.0f, 1.0f, 1.0f),
-						PxQuat(rotX, rotY, rotZ, 1.0f),
-						0.5f,
-						+0.0f,
-						ObjectType::HardObject,
-						false,
-						false
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, endTurn));
-			}
+		for (const PxQuat& quat : ReadPlacements(filePath + fileName)) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdBigCone(),
+					PxVec3(1.0f, 1.0f, 1.0f),
+					quat,
+					0.5f,
+					+0.0f,
+					ObjectType::HardObject,
+					false,
+					false
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, endTurn));
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitFlags() {
@@ -746,35 +556,15 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::InitPenguins() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				CreatePenguin(PxQuat(rotX, rotY, rotZ, 1.0f));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"))) {
+			CreatePenguin(quat);
 		}
-		file.close();
 	}
 
 	void ColdBiome::InitBears() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-				CreateBear(PxQuat(rotX, rotY, rotZ, 1.0f));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"))) {
+			CreateBear(quat);
 		}
-		file.close();
 	}
 
 	// ==================================================================================================================================================== //
@@ -782,29 +572,13 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::InitTriggChangeBiome() {
-		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ChangingBiome);
-
-		if (physicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-			invTriggers.push_back(std::move(physicsBody));
-		}
+		AddTrigger(TRANSFORM_TRIGGER_BA, ObjectType::ChangingBiome);
 	}
 
 	void ColdBiome::InitTriggTunnel() {
 		//***
-		PhysicsBody entryPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::EntryTunnel);
-
-		if (entryPhysicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*entryPhysicsBody.Actor());
-			invTriggers.push_back(std::move(entryPhysicsBody));
-		}
-
-		PhysicsBody exitPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_COLD_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ExitTunnel);
-
-		if (exitPhysicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*exitPhysicsBody.Actor());
-			invTriggers.push_back(std::move(exitPhysicsBody));
-		}
+		AddTrigger(TRANSFORM_TRIGGER_TUNNEL_COLD_BA, ObjectType::EntryTunnel);
+		AddTrigger(TRANSFORM_TRIGGER_TUNNEL_COLD_AB, ObjectType::ExitTunnel);
 	}
 
 	// ==================================================================================================================================================== //
@@ -866,57 +640,17 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::ReplacePenguins() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		unsigned int idx = 0;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-
-				const PxTransform transform = SurfaceTransform(PxQuat(rotX, rotY, rotZ, 1.0f), DIFF_RADIUS_PENGUIN);
-				penguins[idx]->GetRigidDynamic()->setGlobalPose(transform);
-
-				PxRigidDynamic* dynamicActor = penguins[idx]->GetRigidDynamic();
-
-				if (dynamicActor) {
-					dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
-					dynamicActor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
-				}
-			}
-			++idx;
+		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"));
+		for (size_t idx = 0; idx < quats.size(); ++idx) {
+			ResetAnimal(*penguins[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_PENGUIN));
 		}
-		file.close();
 	}
 
 	void ColdBiome::ReplacePolarBears() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		unsigned int idx = 0;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ;
-
-			if (lineStream >> rotX >> rotY >> rotZ) {
-
-				const PxTransform transform = SurfaceTransform(PxQuat(rotX, rotY, rotZ, 1.0f), DIFF_RADIUS_POLARBEAR);
-				polarBears[idx]->GetRigidDynamic()->setGlobalPose(transform);
-
-				PxRigidDynamic* dynamicActor = polarBears[idx]->GetRigidDynamic();
-
-				if (dynamicActor) {
-					dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
-					dynamicActor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
-				}
-			}
-			++idx;
+		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"));
+		for (size_t idx = 0; idx < quats.size(); ++idx) {
+			ResetAnimal(*polarBears[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_POLARBEAR));
 		}
-		file.close();
 	}
 
 	void ColdBiome::ReplaceBonusMalus() {

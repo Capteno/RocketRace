@@ -34,6 +34,19 @@ namespace RocketRace
 {
 	float Biome::time = 0;
 
+	std::vector<PxQuat> ReadPlacements(const std::string& path) {
+		std::vector<PxQuat> quats;
+		std::ifstream file(path);
+		std::string line;
+		while (std::getline(file, line)) {
+			std::istringstream lineStream(line);
+			PxQuat quat;
+			lineStream >> quat.x >> quat.y >> quat.z >> quat.w;
+			if (lineStream) { quats.push_back(quat); }	// ligne incomplète ou vide : ignorée
+		}
+		return quats;
+	}
+
 	void Biome::EraseAllBoostsAndMysteryBoxes() {
 		EraseAllMysteryBoxes();
 		EraseAllBoosts();
@@ -44,22 +57,12 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void Biome::InitBoosts(std::string filePath, ObjectType objectType, bool isInBiomeA) {
-		std::ifstream file(filePath);
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				CreateVisTrigger(PxQuat(rotX, rotY, rotZ, 1.0f),
-					*OBJLoaderManager::GetInstance().GetOBJLoaderBoost(),
-					isInBiomeA,
-					objectType);
-			}
+		for (const PxQuat& quat : ReadPlacements(filePath)) {
+			CreateVisTrigger(quat,
+				*OBJLoaderManager::GetInstance().GetOBJLoaderBoost(),
+				isInBiomeA,
+				objectType);
 		}
-		file.close();
 	}
 
 	void Biome::EraseAllBoosts() {
@@ -77,19 +80,7 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void Biome::InitMysteryBoxes(std::string filePath, bool isInBiomeA) {
-		std::ifstream file(filePath);
-		if (!file.is_open()) { return; }
-
-		std::vector<PxVec4> allQuatXY;
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW)
-				allQuatXY.push_back({ rotX, rotY, rotZ, rotW });
-		}
-		file.close();
+		const std::vector<PxQuat> allQuats = ReadPlacements(filePath);
 
 		std::random_device rd;
 		std::mt19937 gen(rd());
@@ -101,9 +92,9 @@ namespace RocketRace
 
 		for (size_t i = 0; i < NB_MYSTERIES_BOX; ++i) {
 			const size_t index = randomNumbers[i];
-			if (index < allQuatXY.size()) {
+			if (index < allQuats.size()) {
 				CreateVisTrigger(
-					PxQuat(allQuatXY[index].x, allQuatXY[index].y, allQuatXY[index].z, allQuatXY[index].w), 
+					allQuats[index], 
 					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
 					isInBiomeA,
 					ObjectType::MysteryBox);
@@ -112,33 +103,22 @@ namespace RocketRace
 	}
 
 	void Biome::AddMysteryBoxes(std::string filePath, bool isInBiomeA) {
-		std::ifstream file(filePath);
-		if (!file.is_open()) { return; }
-
-		std::vector<PxVec4> freeQuatXY;
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-			if ( (lineStream >> rotX >> rotY >> rotZ >> rotW) && IsQuatFree(PxQuat(rotX, rotY, rotZ, rotW))) {
-				freeQuatXY.push_back({ rotX, rotY, rotZ, rotW });
-			}
-		}
-		file.close();
+		std::vector<PxQuat> freeQuats = ReadPlacements(filePath);
+		std::erase_if(freeQuats, [this](const PxQuat& quat) { return !IsQuatFree(quat); });
 
 		std::random_device rd;
 		std::mt19937 gen(rd());
 		std::vector<size_t> numbers;
-		for (size_t i = 0; i <= freeQuatXY.size(); ++i) { numbers.push_back(i); }
+		for (size_t i = 0; i <= freeQuats.size(); ++i) { numbers.push_back(i); }
 
 		std::shuffle(numbers.begin(), numbers.end(), gen);
 		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + takenMysteryBoxCount);
 
 		for (unsigned int i = 0; i < takenMysteryBoxCount; ++i) {
 			const size_t index = randomNumbers[i];
-			if (index < freeQuatXY.size()) {
+			if (index < freeQuats.size()) {
 				CreateVisTrigger(
-					PxQuat(freeQuatXY[index].x, freeQuatXY[index].y, freeQuatXY[index].z, freeQuatXY[index].w), 
+					freeQuats[index], 
 					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
 					isInBiomeA,
 					ObjectType::MysteryBox);
@@ -339,14 +319,30 @@ namespace RocketRace
 	// ======================================================================= UTILS ====================================================================== //
 	// ==================================================================================================================================================== //
 
+	void Biome::AddTrigger(const PxTransform& transform, ObjectType objectType) {
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(transform, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, objectType);
+
+		if (physicsBody.Actor()) {
+			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
+			invTriggers.push_back(std::move(physicsBody));
+		}
+	}
+
+	void Biome::ResetAnimal(GameObject& animal, const PxTransform& transform) {
+		PxRigidDynamic* actor = animal.GetRigidDynamic();
+		actor->setGlobalPose(transform);
+		actor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+		actor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
+	}
+
 	void Biome::CreateVisTrigger(PxQuat quat, OBJLoader& loader, bool isInBiomeA, ObjectType objectType) {
 
 		float diffPos = 0.0f;
-		if (objectType==ObjectType::SuperSuperBoost) {
+		if (objectType == ObjectType::SuperSuperBoost) {
 			diffPos = 15.0f;
 		}
 
-		PhysicsBody physicsBody= PhysXManager::GetInstance().CreateBoxRigidStatic(SurfaceTransform(quat, 3.2f + diffPos), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, objectType);
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(SurfaceTransform(quat, 3.2f + diffPos), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, objectType);
 
 		if (physicsBody.Actor()) {
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }

@@ -15,9 +15,7 @@
 
 #include <climits>
 #include <cstdlib>
-#include <fstream>
 #include <memory>
-#include <sstream>
 #include <string>
 #include <vector>
 
@@ -213,34 +211,15 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::InitHouses() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/Biomechaud_Maison.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY;
-			if (lineStream >> rotX >> rotY) {
-				CreateHouse(PxQuat(rotX, rotY, 0.0f, 1.0f));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/Biomechaud_Maison.txt"))) {
+			CreateHouse(quat);
 		}
-		file.close();
 	}
 
 	void WarmBiome::InitStores() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/Biomechaud_Store.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY;
-
-			if (lineStream >> rotX >> rotY) {
-				CreateStore(PxQuat(rotX, rotY, 0.0f, 1.0f));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/Biomechaud_Store.txt"))) {
+			CreateStore(quat);
 		}
-		file.close();
 	}
 
 	// ==================================================================================================================================================== //
@@ -248,58 +227,30 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::InitTrees() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Arbre.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY;
-
-			if (lineStream >> rotX >> rotY) {
-				CreateTree(PxQuat(rotX, rotY, 0.0f, 1.0f), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Arbre.txt"))) {
+			CreateTree(quat, std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 
-		std::ifstream fileTemp(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_ArbreTemp.txt"));
-		if (!fileTemp.is_open()) { return; }
-
-		std::string lineTemp;
-		while (std::getline(fileTemp, lineTemp)) {
-			std::istringstream lineStream(lineTemp);
-			float rotX, rotY;
-
-			if (lineStream >> rotX >> rotY) {
-				CreateTree(PxQuat(rotX, rotY, 0.0f, 1.0f), std::pair<int, int>(1, 1));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_ArbreTemp.txt"))) {
+			CreateTree(quat, std::pair<int, int>(1, 1));
 		}
-		fileTemp.close();
 	}
 
 	void WarmBiome::InitBarriers() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Barriere.txt"));
-		if (!file.is_open()) { return; }
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Barriere.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmBarrier(),
+					PxVec3(0.75f, 4.0f, 10.0f),
+					quat,
+					0.5f,
+					+2.0f,
+					ObjectType::HardObject,
+					true,
+					false
+				);
 
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY;
-			if (lineStream >> rotX >> rotY) {
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmBarrier(),
-						PxVec3(0.75f, 4.0f, 10.0f),
-						PxQuat(rotX, rotY, 0.0f, 1.0f),
-						0.5f,
-						+2.0f,
-						ObjectType::HardObject,
-						true,
-						false
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 
 		OBJLoader loaderBarrier1;
 		OBJLoader loaderBarrier2;
@@ -314,29 +265,19 @@ namespace RocketRace
 	}
 
 	void WarmBiome::InitHaybales() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Ballot.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY, rotZ, rotW;
-
-			if (lineStream >> rotX >> rotY >> rotZ >> rotW) {
-				auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
-						*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmBale(),
-						PxVec3(2.0f, 2.0f, 3.85f),
-						PxQuat(rotX, rotY, 0.0f, 1.0f),
-						0.5f,
-						1.5f,
-						ObjectType::HayBale,
-						true,
-						true
-					);
-				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Ballot.txt"))) {
+			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
+					*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmBale(),
+					PxVec3(2.0f, 2.0f, 3.85f),
+					quat,
+					0.5f,
+					1.5f,
+					ObjectType::HayBale,
+					true,
+					true
+				);
+			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-		file.close();
 	}
 
 	void WarmBiome::InitFlags() {
@@ -363,19 +304,9 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::InitCows() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY;
-
-			if (lineStream >> rotX >> rotY) {
-				CreateCow(PxQuat(rotX, rotY, 0.0f, 1.0f));
-			}
+		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"))) {
+			CreateCow(quat);
 		}
-		file.close();
 	}
 
 	// ==================================================================================================================================================== //
@@ -383,37 +314,16 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::InitTriggChangeBiome() {
-		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ChangingBiome);
-
-		if (physicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-			invTriggers.push_back(std::move(physicsBody));
-		}
+		AddTrigger(TRANSFORM_TRIGGER_AB, ObjectType::ChangingBiome);
 	}
 
 	void WarmBiome::InitTriggGoalCow() {
-		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_GOAL_COW, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::GoalCow);
-
-		if (physicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-			invTriggers.push_back(std::move(physicsBody));
-		}
+		AddTrigger(TRANSFORM_TRIGGER_GOAL_COW, ObjectType::GoalCow);
 	}
 
 	void WarmBiome::InitTriggTunnel() {
-		PhysicsBody entryPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_WARM_AB, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::EntryTunnel);
-
-		if (entryPhysicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*entryPhysicsBody.Actor());
-			invTriggers.push_back(std::move(entryPhysicsBody));
-		}
-
-		PhysicsBody exitPhysicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(TRANSFORM_TRIGGER_TUNNEL_WARM_BA, PxVec3(X_TRIGGER, Y_TRIGGER, Z_TRIGGER), true, ObjectType::ExitTunnel);
-
-		if (exitPhysicsBody.Actor()) {
-			PhysXManager::GetInstance().GetScene()->addActor(*exitPhysicsBody.Actor());
-			invTriggers.push_back(std::move(exitPhysicsBody));
-		}
+		AddTrigger(TRANSFORM_TRIGGER_TUNNEL_WARM_AB, ObjectType::EntryTunnel);
+		AddTrigger(TRANSFORM_TRIGGER_TUNNEL_WARM_BA, ObjectType::ExitTunnel);
 	}
 
 	// ==================================================================================================================================================== //
@@ -510,30 +420,10 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::ReplaceCows() {
-		std::ifstream file(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"));
-		if (!file.is_open()) { return; }
-
-		std::string line;
-		unsigned int idx = 0;
-		while (std::getline(file, line)) {
-			std::istringstream lineStream(line);
-			float rotX, rotY;
-
-			if (lineStream >> rotX >> rotY) {
-
-				const PxTransform transform = SurfaceTransform(PxQuat(rotX, rotY, 0.0f, 1.0f), DIFF_RADIUS_COW);
-				animals[idx]->GetRigidDynamic()->setGlobalPose(transform);
-
-				PxRigidDynamic* dynamicActor = animals[idx]->GetRigidDynamic();
-
-				if (dynamicActor) {
-					dynamicActor->setLinearVelocity(PxVec3(0.0f, 0.0f, 0.0f));
-					dynamicActor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
-				}
-			}
-			++idx;
+		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"));
+		for (size_t idx = 0; idx < quats.size(); ++idx) {
+			ResetAnimal(*animals[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_COW));
 		}
-		file.close();
 	}
 
 	void WarmBiome::ReplaceBonusMalus() {

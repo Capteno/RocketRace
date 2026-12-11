@@ -12,6 +12,9 @@
 
 namespace RocketRace
 {
+	// Un quaternion (x y z w, non normalisé) par ligne d'un .txt exporté de Blender
+	std::vector<physx::PxQuat> ReadPlacements(const std::string& path);
+
 	class Biome
 	{
 	private:
@@ -27,18 +30,17 @@ namespace RocketRace
 
 		unsigned int takenMysteryBoxCount = 0;
 
+		void AddTrigger(const physx::PxTransform& transform, ObjectType objectType);		// trigger invisible, ajouté tout de suite à la scène
+		static void ResetAnimal(GameObject& animal, const physx::PxTransform& transform);	// repose l\'animal, vitesses à zéro
+
 	public:
 		Biome() = default;
 		~Biome() = default;
 
 		// Getters
-		const std::vector<PhysicsBody>&							GetInvTriggers() const noexcept { return invTriggers; }
-		const std::vector<std::unique_ptr<GameObject>>&   GetVisTriggers() const noexcept { return visTriggers; }
-		std::vector<std::unique_ptr<GameObject>>&         GetVisTriggersToDelete() noexcept { return visTriggersToDelete; }
-		const std::vector<std::unique_ptr<GameObject>>&  GetAnimals()     const noexcept { return animals; }
-		const std::vector<std::unique_ptr<Object3D>>&			GetBackdrops()    const noexcept { return backdrops; }
-		const std::vector<std::pair<std::unique_ptr<GameObject>, std::pair<int, int>>>& GetColliders() const noexcept { return colliders; }
-
+		std::vector<std::unique_ptr<GameObject>>&			GetVisTriggersToDelete() noexcept { return visTriggersToDelete; }
+		const std::vector<std::unique_ptr<GameObject>>&		GetAnimals()     const noexcept { return animals; }
+		
 		virtual void Init() = 0;
 		virtual void ReplaceAnimals() = 0;
 		virtual void ReplaceBonusMalus() = 0;
