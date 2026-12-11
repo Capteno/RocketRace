@@ -31,13 +31,13 @@ namespace RocketRace
 			const PxFilterData filterData1    = shape1->getSimulationFilterData();
 
 			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Penguin)) {
-				OnContactModifyPenguin(shape0, shape1);
+				OnContactModifyAnimal(shape0, shape1, "event:/ContactSounds/Animaux/Penguin");
 			}
 			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Cow)) {
-				OnContactModifyCow(shape0, shape1);
+				OnContactModifyAnimal(shape0, shape1, "event:/ContactSounds/Animaux/Cow");
 			}
 			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::PolarBear)) {
-				OnContactModifyPolarBear(shape0, shape1);
+				OnContactModifyAnimal(shape0, shape1, "event:/ContactSounds/Animaux/Bear");
 			}
 			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::HayBale)) {
 				AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
@@ -48,61 +48,16 @@ namespace RocketRace
 		}
 	}
 
-	void ContactListener::OnContactModifyCow(const PxShape* shape0, const PxShape* shape1) {
-		PxActor* actor0 = shape0->getActor();
-
-		if (actor0) {
-			Animal* cow = static_cast<Animal*>(actor0->userData);
-
-			if (cow) { cow->SetHit(true); }   // Si l'actor 0 est la vache
-			else {                                  // Si l'actor 1 est la vache
-				PxActor* actor1 = shape1->getActor();
-
-				if (actor1) {
-					cow = static_cast<Animal*>(actor1->userData);
-					if (cow) { cow->SetHit(true); }
-				}
+	// Marque comme touché l'animal porté par l'un des deux acteurs, puis joue son cri
+	void ContactListener::OnContactModifyAnimal(const PxShape* shape0, const PxShape* shape1, const char* sound) {
+		if (PxActor* actor0 = shape0->getActor()) {
+			Animal* animal = static_cast<Animal*>(actor0->userData);
+			if (!animal) {
+				if (PxActor* actor1 = shape1->getActor()) animal = static_cast<Animal*>(actor1->userData);
 			}
+			if (animal) animal->SetHit(true);
 		}
-		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Cow");
-	}
-
-	void ContactListener::OnContactModifyPenguin(const PxShape* shape0, const PxShape* shape1) {
-		PxActor* actor0 = shape0->getActor();
-
-		if (actor0) {
-			Animal* penguin = static_cast<Animal*>(actor0->userData);
-
-			if (penguin) { penguin->SetHit(true); }   // Si l'actor 0 est le pingouin
-			else {                                      // Si l'actor 1 est le pingouin
-				PxActor* actor1 = shape1->getActor();
-
-				if (actor1) {
-					penguin = static_cast<Animal*>(actor1->userData);
-					if (penguin) { penguin->SetHit(true); }
-				}
-			}
-		}
-		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Penguin");
-	}
-
-	void ContactListener::OnContactModifyPolarBear(const PxShape* shape0, const PxShape* shape1) {
-		PxActor* actor0 = shape0->getActor();
-
-		if (actor0) {
-			Animal* polarBear = static_cast<Animal*>(actor0->userData);
-
-			if (polarBear) { polarBear->SetHit(true); }   // Si l'actor 0 est l'ours
-			else {                                          // Si l'actor 1 est l'ours
-				PxActor* actor1 = shape1->getActor();
-
-				if (actor1) {
-					polarBear = static_cast<Animal*>(actor1->userData);
-					if (polarBear) { polarBear->SetHit(true); }
-				}
-			}
-		}
-		AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Animaux/Bear");
+		AudioManager::GetInstance().PlayLoadedEvent(sound);
 	}
 
 	// ==================================================================================================================================================== //

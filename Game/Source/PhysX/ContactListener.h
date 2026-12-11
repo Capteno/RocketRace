@@ -23,9 +23,7 @@ namespace RocketRace
 		void SetInIceZone(bool value) noexcept { isInIceZone = value; }
 
 		void onContactModify(physx::PxContactModifyPair* const pairs, physx::PxU32 pairCount); 
-		void OnContactModifyCow(const physx::PxShape* shape0, const physx::PxShape* shape1);
-		void OnContactModifyPenguin(const physx::PxShape* shape0, const physx::PxShape* shape1);
-		void OnContactModifyPolarBear(const physx::PxShape* shape0, const physx::PxShape* shape1);
+		void OnContactModifyAnimal(const physx::PxShape* shape0, const physx::PxShape* shape1, const char* sound);
 
 		void onTrigger(physx::PxTriggerPair* pairs, physx::PxU32 count) override;
 		void OnTriggerPair(const physx::PxTriggerPair& current);
