@@ -14,6 +14,11 @@
 
 namespace RocketRace
 {
+	namespace
+	{
+		constexpr const char* RADIO_EVENTS[] = { "event:/Radio/Radio1", "event:/Radio/Radio2", "event:/Radio/Radio3" };
+	}
+
 	// ==================================================================================================================================================== //
 	// ================================================================== INITIALISATION ================================================================== //
 	// ==================================================================================================================================================== //
@@ -76,9 +81,7 @@ namespace RocketRace
 		LoadEvent("event:/FrequenceSounds/OhOhOh");
 
 		LoadEvent("event:/Radio/Changement");
-		LoadEvent("event:/Radio/Radio1");
-		LoadEvent("event:/Radio/Radio2");
-		LoadEvent("event:/Radio/Radio3");
+		for (const char* radio : RADIO_EVENTS) LoadEvent(radio);
 
 		LoadEvent("event:/ContactSounds/Statics/Hay");
 		LoadEvent("event:/ContactSounds/Statics/HardObject");
@@ -414,20 +417,17 @@ namespace RocketRace
 
 	void AudioManager::UpdateRadio() {
 		if (InputManager::GetInstance().IsKeyReleased(DIK_R)) {
+			const char* radio = RADIO_EVENTS[currentRadio];
 			if (!isRadioOn) {
 				PlayLoadedEvent("event:/Radio/Changement");
-
-				if (currentRadio == 1) { PlayLoadedEvent("event:/Radio/Radio1");        SetVolumeEvent("event:/Radio/Radio1", PercentageToDb(currentVolume)); }
-				else if (currentRadio == 2) { PlayLoadedEvent("event:/Radio/Radio2");   SetVolumeEvent("event:/Radio/Radio2", PercentageToDb(currentVolume)); }
-				else if (currentRadio == 3) { PlayLoadedEvent("event:/Radio/Radio3");   SetVolumeEvent("event:/Radio/Radio3", PercentageToDb(currentVolume)); }
+				PlayLoadedEvent(radio);
+				SetVolumeEvent(radio, PercentageToDb(currentVolume));
 
 				SetVolumeEvent("event:/OST/OST Biome Chaud", -80.0f);
 				SetVolumeEvent("event:/OST/OST Biome Froid", -80.0f);
 			}
 			else {
-				if (currentRadio == 1)      { StopEvent("event:/Radio/Radio1"); }
-				else if (currentRadio == 2) { StopEvent("event:/Radio/Radio2"); }
-				else if (currentRadio == 3) { StopEvent("event:/Radio/Radio3"); }
+				StopEvent(radio);
 
 				PlayLoadedEvent("event:/Radio/Changement");
 
@@ -437,48 +437,17 @@ namespace RocketRace
 			isRadioOn = !isRadioOn;
 		}
 
+		// Radio suivante, en boucle
 		if (InputManager::GetInstance().IsKeyReleased(DIK_E) && isRadioOn) {
-			switch (currentRadio) {
+			StopEvent(RADIO_EVENTS[currentRadio]);
+			currentRadio = (currentRadio + 1) % std::size(RADIO_EVENTS);
+			const char* radio = RADIO_EVENTS[currentRadio];
 
-				case 1:
-					StopEvent("event:/Radio/Radio1");
+			PlayLoadedEvent("event:/Radio/Changement");
+			PlayLoadedEvent(radio);
 
-					PlayLoadedEvent("event:/Radio/Changement");
-					PlayLoadedEvent("event:/Radio/Radio2");
-
-					SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
-					SetVolumeEvent("event:/Radio/Radio2", PercentageToDb(currentVolume));
-
-					currentRadio = 2;
-					break;
-
-				case 2:
-					StopEvent("event:/Radio/Radio2");
-
-					PlayLoadedEvent("event:/Radio/Changement");
-					PlayLoadedEvent("event:/Radio/Radio3");
-
-					SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
-					SetVolumeEvent("event:/Radio/Radio3", PercentageToDb(currentVolume));
-
-					currentRadio = 3;
-					break;
-
-				case 3:
-					StopEvent("event:/Radio/Radio3");
-
-					PlayLoadedEvent("event:/Radio/Changement");
-					PlayLoadedEvent("event:/Radio/Radio1");
-
-					SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
-					SetVolumeEvent("event:/Radio/Radio1", PercentageToDb(currentVolume));
-
-					currentRadio = 1;
-					break;
-
-				default:
-					break;
-			}
+			SetVolumeEvent("event:/Radio/Changement", PercentageToDb(currentVolume));
+			SetVolumeEvent(radio, PercentageToDb(currentVolume));
 		}
 	}
 
@@ -503,9 +472,7 @@ namespace RocketRace
 		SetVolumeEvent("event:/OST/Defeat",     PercentageToDb(currentVolume));
 		SetVolumeEvent("event:/OST/NewRecord",  PercentageToDb(currentVolume));
 
-		if (currentRadio == 1) {      SetVolumeEvent("event:/Radio/Radio1", PercentageToDb(currentVolume)); }
-		else if (currentRadio == 2) { SetVolumeEvent("event:/Radio/Radio2", PercentageToDb(currentVolume)); }
-		else if (currentRadio == 3) { SetVolumeEvent("event:/Radio/Radio3", PercentageToDb(currentVolume)); }
+		SetVolumeEvent(RADIO_EVENTS[currentRadio], PercentageToDb(currentVolume));
 
 		SetVolumeEvent("event:/Event/EruptionVolcan",   PercentageToDb(currentVolume));
 		SetVolumeEvent("event:/Event/321",              PercentageToDb(currentVolume));

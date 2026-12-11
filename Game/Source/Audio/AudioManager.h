@@ -23,7 +23,7 @@ namespace RocketRace
 		bool isRadioOn          = false;
 		bool isUpdateNeeded         = true;
 		bool isGameScreen       = false; // Besoin de ça car WindowsEngine.h dans le AudioManager.cpp -> conflit ambigu "byte" 
-		int  currentRadio       = 1;
+		size_t currentRadio     = 0;	// index dans RADIO_EVENTS (AudioManager.cpp)
 		float  currentVolume    = 3.0f;
 
 		FMOD::Studio::System* studioSystem = nullptr;
