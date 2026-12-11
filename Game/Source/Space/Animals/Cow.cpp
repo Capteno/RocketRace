@@ -3,9 +3,9 @@
 
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
-#include "Resources/OBJLoaderManager.h"
 #include "Utils/Constants.h"
 
 #include <PxPhysicsAPI.h>
@@ -22,7 +22,7 @@ namespace RocketRace
 	{
 		std::unique_ptr<Object3D> MakeCowMesh()
 		{
-			auto m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeWarmCow());
+			auto m = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("BiomeChaud_Vache.obj", DataPath("Models/BiomeChaud/Animaux/")));
 			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 			return m;
 		}
@@ -51,7 +51,6 @@ namespace RocketRace
 	}
 
 	void Cow::Update() {
-
 		// ============== Hurté par la voiture ================ //
 		if (isHit) {
 			PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();

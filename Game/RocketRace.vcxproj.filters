@@ -247,9 +247,6 @@
     <ClCompile Include="Source\MeshObject\VehicleMesh.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Resources\OBJLoaderManager.cpp">
-      <Filter>Source\Resources</Filter>
-    </ClCompile>
     <ClCompile Include="Source\MeshObject\Object3D.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
@@ -521,9 +518,6 @@
     </ClInclude>
     <ClInclude Include="Source\MeshObject\VehicleMesh.h">
       <Filter>Source\MeshObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Resources\OBJLoaderManager.h">
-      <Filter>Source\Resources</Filter>
     </ClInclude>
     <ClInclude Include="Source\Space\Animals\Cow.h">
       <Filter>Source\Space\Animals</Filter>

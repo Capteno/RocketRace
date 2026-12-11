@@ -5,10 +5,9 @@
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Light/LightId.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
-#include "Resources/OBJLoader.h"
-#include "Resources/OBJLoaderManager.h"
 #include "Space/PlanetManager.h"
 #include "Space/SpaceManager.h"
 #include "Space/PlanetPlacement.h"
@@ -59,7 +58,7 @@ namespace RocketRace
 	void Biome::InitBoosts(std::string filePath, ObjectType objectType, bool isInBiomeA) {
 		for (const PxQuat& quat : ReadPlacements(filePath)) {
 			CreateVisTrigger(quat,
-				*OBJLoaderManager::GetInstance().GetOBJLoaderBoost(),
+				MeshManager::GetInstance().Get("bolt.obj", DataPath("Models/Global/Utils/")),
 				isInBiomeA,
 				objectType);
 		}
@@ -95,7 +94,7 @@ namespace RocketRace
 			if (index < allQuats.size()) {
 				CreateVisTrigger(
 					allQuats[index], 
-					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
+					MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
 					isInBiomeA,
 					ObjectType::MysteryBox);
 			}
@@ -119,7 +118,7 @@ namespace RocketRace
 			if (index < freeQuats.size()) {
 				CreateVisTrigger(
 					freeQuats[index], 
-					*OBJLoaderManager::GetInstance().GetOBJLoaderMalus(),
+					MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
 					isInBiomeA,
 					ObjectType::MysteryBox);
 			}
@@ -152,7 +151,6 @@ namespace RocketRace
 		scene->getActors(PxActorTypeFlag::eRIGID_DYNAMIC | PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), actorCount);
 
 		for (auto& actor : actors) {
-
 			if (actor != VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()	&&		
 				actor != PlanetManager::GetInstance().GetSphere()->GetActor()		&&		
 				actor != SpaceManager::GetInstance().GetStorm()->GetActor()		&&
@@ -182,7 +180,6 @@ namespace RocketRace
 		scene->getActors(PxActorTypeFlag::eRIGID_STATIC, reinterpret_cast<PxActor**>(&actors[0]), actorCount);
 
 		for (auto& actor : actors) {
-
 			if (actor != PlanetManager::GetInstance().GetSphere()->GetActor()		&&
 				actor != SpaceManager::GetInstance().GetStorm()->GetActor()		&&
 				actor != PlanetManager::GetInstance().GetEquator()->GetActor()	){
@@ -253,7 +250,6 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	void Biome::Draw() {
-
 		const unsigned int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 		for (auto& collider : colliders) {
@@ -274,7 +270,6 @@ namespace RocketRace
 		}
 
 		for (auto& visTrigger : visTriggers) {
-
 			// === ROTATION POUR DIRECTX11 === //
 			PxTransform currentTransform = visTrigger->GetActor()->getGlobalPose();
 			XMFLOAT4 quaternion(-currentTransform.q.x, currentTransform.q.y, currentTransform.q.z, -currentTransform.q.w);
@@ -291,7 +286,6 @@ namespace RocketRace
 	}
 
 	void Biome::DrawShadowMap(LightId lightId) {
-
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 
 		for (auto& collider : colliders) {
@@ -335,8 +329,7 @@ namespace RocketRace
 		actor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
 	}
 
-	void Biome::CreateVisTrigger(PxQuat quat, OBJLoader& loader, bool isInBiomeA, ObjectType objectType) {
-
+	void Biome::CreateVisTrigger(PxQuat quat, const Mesh& mesh, bool isInBiomeA, ObjectType objectType) {
 		float diffPos = 0.0f;
 		if (objectType == ObjectType::SuperSuperBoost) {
 			diffPos = 15.0f;
@@ -347,7 +340,7 @@ namespace RocketRace
 		if (physicsBody.Actor()) {
 			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
-			std::unique_ptr<MeshObject> directX = std::make_unique<MeshObject>(loader);
+			std::unique_ptr<MeshObject> directX = std::make_unique<MeshObject>(mesh);
 			directX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));
 
 			auto visTrigger = std::make_unique<GameObject>(std::move(directX), std::move(physicsBody));

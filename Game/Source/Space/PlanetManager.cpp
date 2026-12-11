@@ -5,10 +5,10 @@
 #include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
 #include "Resources/CreationWithBlender.h"
-#include "Resources/OBJLoader.h"
 #include "Utils/Constants.h"
 #include "Utils/util.h"
 
@@ -53,10 +53,7 @@ namespace RocketRace
 			// ============================================= //
 
 			// Création du mesh
-			OBJLoader loaderPlanet;
-			loaderPlanet.Load(LoadParams{ "PlaneteEau.obj", DataPath("Models/Global/") });
-
-			std::unique_ptr<MeshObject> planetDX = std::make_unique<MeshObject>(loaderPlanet);
+			std::unique_ptr<MeshObject> planetDX = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("PlaneteEau.obj", DataPath("Models/Global/")));
 			planetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
 			sphere = std::make_unique<GameObject>(std::move(planetDX), std::move(physicsBody));
@@ -64,43 +61,21 @@ namespace RocketRace
 	}
 
 	void PlanetManager::InitMountains() {
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		OBJLoader loaderMountain111;
-		OBJLoader loaderMountain112;
-		OBJLoader loaderMountain121;
-		OBJLoader loaderMountain122;
-		OBJLoader loaderMountain211;
-		OBJLoader loaderMountain212;
-		OBJLoader loaderMountain221;
-		OBJLoader loaderMountain222;
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		loaderMountain111.Load(LoadParams{ "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain112.Load(LoadParams{ "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain121.Load(LoadParams{ "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain122.Load(LoadParams{ "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain211.Load(LoadParams{ "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain212.Load(LoadParams{ "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain221.Load(LoadParams{ "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/") });
-		loaderMountain222.Load(LoadParams{ "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/") });
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain111, "ChaineMontagnes1-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain112, "ChaineMontagnes1-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain121, "ChaineMontagnes1-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain122, "ChaineMontagnes1-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain211, "ChaineMontagnes2-1-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain212, "ChaineMontagnes2-1-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain221, "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
-		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(loaderMountain222, "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes2-2-1.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
+		mountains.push_back(CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/")), "ChaineMontagnes2-2-2.obj", DataPath("Models/Global/ChaineMontagnes/"), ObjectType::HardObject, true));
 	}
 
 	void PlanetManager::InitTriggerEquator() {
-		OBJLoader loaderTriggerEquator;
-		loaderTriggerEquator.Load(LoadParams{ "PlanTriggerEquateur.obj", DataPath("Models/Global/") });
-
-		equator = CreationWithBlender::CreateGlobalCollidersCooked(loaderTriggerEquator, "PlanTriggerEquateur.obj", DataPath("Models/Global/"), ObjectType::DeadZone, true);
+		equator = CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("PlanTriggerEquateur.obj", DataPath("Models/Global/")), "PlanTriggerEquateur.obj", DataPath("Models/Global/"), ObjectType::DeadZone, true);
 	}
 	// ==================================================================================================================================================== //
 	// ====================================================================== RUNNING ===================================================================== //
@@ -149,7 +124,6 @@ namespace RocketRace
 	}
 
 	void PlanetManager::Draw() {
-
 		for (auto& mountain : mountains) {
 			mountain->GetMesh()->Draw();
 		}
@@ -159,7 +133,6 @@ namespace RocketRace
 	}
 
 	void PlanetManager::DrawShadowMap(LightId lightId) {
-
 		for (auto& mountain : mountains) {
 			mountain->GetMesh()->DrawShadowMap(lightId);
 		}

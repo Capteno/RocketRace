@@ -3,9 +3,9 @@
 
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
-#include "Resources/OBJLoaderManager.h"
 #include "Utils/Constants.h"
 
 #include <PxPhysicsAPI.h>
@@ -20,7 +20,7 @@ namespace RocketRace
 	namespace
 	{
 		std::unique_ptr<Object3D> MakePolarBearMesh() {
-			auto m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPolarBear());
+			auto m = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("BiomeFroid_PolarBear.obj", DataPath("Models/BiomeFroid/Animaux/")));
 			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 			return m;
 		}
@@ -41,7 +41,6 @@ namespace RocketRace
 	}
 
 	void PolarBear::Update() {
-
 		// ============== Hurté par la voiture ================ //
 		if (isHit) {
 			PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();

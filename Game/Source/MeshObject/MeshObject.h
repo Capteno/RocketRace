@@ -12,6 +12,7 @@ namespace RocketRace
 	public:
 		MeshObject() = delete;
 		MeshObject(const ILoader& loader);
+		explicit MeshObject(const Mesh& sourceMesh);
 
 		void Draw() override;
 		void DrawShadowMap(LightId lightId) override;

@@ -47,8 +47,6 @@ namespace RocketRace
 		device->Present();
 		ReadScore();
 
-		OBJLoaderManager::GetInstance().InitLoaders();			// Initialisation de tous les chargeurs OBJ redondant
-
 		PhysXManager::GetInstance().InitPhysics();			// Initialisation de PhysX
 
 		PostFXManager::GetInstance().Init();

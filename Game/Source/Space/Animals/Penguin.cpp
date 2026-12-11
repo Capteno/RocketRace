@@ -3,9 +3,9 @@
 
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
+#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
-#include "Resources/OBJLoaderManager.h"
 #include "Utils/Constants.h"
 
 #include <PxPhysicsAPI.h>
@@ -22,10 +22,10 @@ namespace RocketRace
 		std::unique_ptr<Object3D> MakePenguinMesh(bool hasHat) {
 			std::unique_ptr<MeshObject> m;
 			if (!hasHat) {
-				m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguin());
+				m = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("BiomeFroid_Penguin.obj", DataPath("Models/BiomeFroid/Animaux/")));
 			}
 			else {
-				m = std::make_unique<MeshObject>(*OBJLoaderManager::GetInstance().GetOBJLoaderBiomeColdPenguinWithHat());
+				m = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("BiomeFroid_PenguinWithHat.obj", DataPath("Models/BiomeFroid/Animaux/")));
 			}
 			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 			return m;
@@ -48,7 +48,6 @@ namespace RocketRace
 	}
 
 	void Penguin::Update() {
-
 		// ============== Hurté par la voiture ================ //
 		if (isHit) {
 			PxVec3 forward = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().q.getBasisVector2().getNormalized();

@@ -15,7 +15,6 @@
 #include "Particle/ParticleManager.h"
 #include "PhysX/PhysXManager.h"
 #include "Render/Texture/TextureManager.h"
-#include "Resources/OBJLoaderManager.h"
 #include "Space/PlanetManager.h"
 #include "Space/SpaceManager.h"
 #include "UI/ImGuiManager.h"
@@ -145,7 +144,6 @@ namespace RocketRace
 		TextureManager		textureManager;
 		MeshManager			meshManager;
 		ShaderManager		shaderManager;
-		OBJLoaderManager	objLoaderManager;
 		CameraManager		cameraManager;
 		LightManager		lightManager;
 		MeshRenderer		meshRenderer;

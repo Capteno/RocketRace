@@ -2,7 +2,7 @@
 
 #include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
-#include "Resources/OBJLoader.h"
+#include "MeshObject/Mesh.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -14,15 +14,15 @@ namespace RocketRace
 	class CreationWithBlender
 	{
 	public:
-		static std::unique_ptr<GameObject> CreateGlobalCollidersCooked(OBJLoader& loader, std::string fileName, std::string filePath, ObjectType objectType, bool isSceneQueryNeeded);
+		static std::unique_ptr<GameObject> CreateGlobalCollidersCooked(const Mesh& mesh, std::string fileName, std::string filePath, ObjectType objectType, bool isSceneQueryNeeded);
 
-		static std::unique_ptr<GameObject> CreateBiomeCollidersCooked(OBJLoader& loader, std::string fileName, std::string filePath, float diffScale, ObjectType objectType, bool isSceneQueryNeeded, bool isInBiomeA);
-		static std::unique_ptr<GameObject> CreateBiomeCollidersCookedWithQuat(OBJLoader& loader, std::string fileName, std::string filePath, physx::PxQuat quat, float addToRadius, ObjectType objectType, bool isInBiomeA);
-		static std::unique_ptr<GameObject> CreateBiomeCollidersCookedWithTransform(OBJLoader& loader, std::string fileName, std::string filePath, physx::PxTransform transform, ObjectType objectType, bool isInBiomeA);
+		static std::unique_ptr<GameObject> CreateBiomeCollidersCooked(const Mesh& mesh, std::string fileName, std::string filePath, float diffScale, ObjectType objectType, bool isSceneQueryNeeded, bool isInBiomeA);
+		static std::unique_ptr<GameObject> CreateBiomeCollidersCookedWithQuat(const Mesh& mesh, std::string fileName, std::string filePath, physx::PxQuat quat, float addToRadius, ObjectType objectType, bool isInBiomeA);
+		static std::unique_ptr<GameObject> CreateBiomeCollidersCookedWithTransform(const Mesh& mesh, std::string fileName, std::string filePath, physx::PxTransform transform, ObjectType objectType, bool isInBiomeA);
 
-		static std::unique_ptr<GameObject> CreateBiomeCollidersRectWithQuat(OBJLoader& loader, physx::PxVec3 size, physx::PxQuat quat, physx::PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool hasRandomRotation);
-		static std::unique_ptr<GameObject> CreateBiomeCollidersRectWithTransform(OBJLoader& loader, physx::PxTransform transform, physx::PxVec3 size, float restitution, ObjectType objectType, bool isInBiomeA);
+		static std::unique_ptr<GameObject> CreateBiomeCollidersRectWithQuat(const Mesh& mesh, physx::PxVec3 size, physx::PxQuat quat, physx::PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool hasRandomRotation);
+		static std::unique_ptr<GameObject> CreateBiomeCollidersRectWithTransform(const Mesh& mesh, physx::PxTransform transform, physx::PxVec3 size, float restitution, ObjectType objectType, bool isInBiomeA);
 
-		static std::unique_ptr<Object3D> CreateBackdrop(OBJLoader& loader, physx::PxVec3 pos);
+		static std::unique_ptr<Object3D> CreateBackdrop(const Mesh& mesh, physx::PxVec3 pos);
 	};
 } // namespace RocketRace

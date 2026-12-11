@@ -18,9 +18,11 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	MeshObject::MeshObject(const ILoader& loader)
+	MeshObject::MeshObject(const ILoader& loader) : MeshObject(MeshManager::GetInstance().Get(loader)) {}
+
+	MeshObject::MeshObject(const Mesh& sourceMesh)
 	{
-		mesh = &MeshManager::GetInstance().Get(loader);
+		mesh = &sourceMesh;
 		UpdateBoundingBoxWorld();
 	}
 

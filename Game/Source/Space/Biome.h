@@ -2,7 +2,7 @@
 #include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
-#include "Resources/OBJLoader.h"
+#include "MeshObject/Mesh.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -68,7 +68,7 @@ namespace RocketRace
 		void Draw();
 		void DrawShadowMap(LightId lightId);
 
-		void CreateVisTrigger(physx::PxQuat quat, OBJLoader& loader, bool isInBiomeA, ObjectType objectType);
+		void CreateVisTrigger(physx::PxQuat quat, const Mesh& mesh, bool isInBiomeA, ObjectType objectType);
 		void RemoveVisTrigger(void* userdata);
 		bool IsQuatFree(physx::PxQuat quat);
 	};
