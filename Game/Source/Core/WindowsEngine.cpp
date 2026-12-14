@@ -3,15 +3,13 @@
 
 #include "resource.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 #include "Utils/util.h"
 
 #include <ImGui/imgui.h>
 
-#include <cstdlib>
-#include <ctime>
 #include <fstream>
 #include <memory>
-#include <random>
 
 #define TIMER 1
 #define TIMERSYS 2
@@ -33,14 +31,11 @@ namespace RocketRace
 
 	bool WindowsEngine::Initialize() {
 		PROFILE_BEGIN("INIT");
-		std::srand(static_cast<unsigned>(std::time(0)));			// Pour générer des nombres aléatoires
 
 		InitWindow();											// Fenêtre et DirectInput
 		
 		device = std::make_unique<DeviceD3D11>(DisplayMode::FullScreen, hMainWnd);	// Initialisation du dispositif de rendu
 		pendingWidth = pendingHeight = 0;
-
-		InitRandom();
 
 		LoadingScreen::GetInstance().Init();
 
@@ -424,19 +419,16 @@ namespace RocketRace
 	}
 
 	void WindowsEngine::RandomResize() {
-		// Dimensions de la fenêtre
-		const int width = disWidth(gen);
-		const int height = disHeight(gen);
+		const int screenWidth = device->GetScreenWidth();
+		const int screenHeight = device->GetScreenHeight();
 
-		// Position de la fenêtre
-		const int maxPosX = device->GetScreenWidth() - width;
-		const int maxPosY = device->GetScreenHeight() - height;
+		// Dimensions de la fenêtre, en fraction de l'écran
+		const int width = Random::Int(static_cast<int>(MIN_WIDTH * screenWidth), static_cast<int>(MAX_WIDTH * screenWidth));
+		const int height = Random::Int(static_cast<int>(MIN_HEIGHT * screenHeight), static_cast<int>(MAX_HEIGHT * screenHeight));
 
-		disPosX = std::uniform_int_distribution<>(0, maxPosX);
-		disPosY = std::uniform_int_distribution<>(0, maxPosY);
-
-		const int posX = disPosX(gen);
-		const int posY = disPosY(gen);
+		// Position de la fenêtre : entièrement dans l'écran
+		const int posX = Random::Int(0, screenWidth - width);
+		const int posY = Random::Int(0, screenHeight - height);
 
 		SetResize(posX, posY, width, height);
 	}
@@ -456,19 +448,6 @@ namespace RocketRace
 		PostFXManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
 		CameraManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
 		UIManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
-	}
-
-	void WindowsEngine::InitRandom() {
-		gen = std::mt19937(rd());
-
-		const int minWidth = static_cast<int>(MIN_WIDTH * device->GetScreenWidth());
-		const int minHeight = static_cast<int>(MIN_HEIGHT * device->GetScreenHeight());
-
-		const int maxWidth = static_cast<int>(MAX_WIDTH * device->GetScreenWidth());
-		const int maxHeight = static_cast<int>(MAX_HEIGHT * device->GetScreenHeight());
-
-		disWidth = std::uniform_int_distribution<>(minWidth, maxWidth);
-		disHeight = std::uniform_int_distribution<>(minHeight, maxHeight);
 	}
 
 	WindowsEngine::~WindowsEngine()

@@ -6,10 +6,10 @@
 #include "PhysX/PhysXManager.h"
 #include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 
 #include <PxPhysicsAPI.h>
 
-#include <cstdlib>
 #include <memory>
 #include <string>
 
@@ -51,7 +51,7 @@ namespace RocketRace
 		PxTransform transform = SurfaceTransform(quat, addToRadius);
 
 		if (hasRandomRotation) {	// Rotation aléatoire pour plus de réalisme selon certain cas
-			float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
+			const float randomAngle = Random::Float(0.0f, 2.0f * PxPi);
 			const PxQuat randomRotation(randomAngle, transform.p.getNormalized());
 			transform.q = randomRotation * transform.q;
 		}

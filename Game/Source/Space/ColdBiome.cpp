@@ -11,12 +11,12 @@
 #include "Space/Animals/PolarBear.h"
 #include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 #include "Utils/util.h"
 
 #include <PxPhysicsAPI.h>
 
 #include <climits>
-#include <cstdlib>
 #include <memory>
 #include <string>
 #include <vector>
@@ -353,7 +353,7 @@ namespace RocketRace
 
 	void ColdBiome::InitForest() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Sapin.txt"))) {
-			const int randomCount = std::rand() % std::size(FOREST_TREES);
+			const int randomCount = Random::Int(0, static_cast<int>(std::size(FOREST_TREES)) - 1);
 			const Mesh& mesh = MeshManager::GetInstance().Get(FOREST_TREES[randomCount], DataPath(TREES_DIR));
 			PxVec3 size;
 			if (randomCount == 0 || randomCount == 1 || randomCount == 2 || randomCount == 15) {
@@ -390,7 +390,7 @@ namespace RocketRace
 
 	void ColdBiome::InitTrees() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Rowtree.txt"))) {
-			const int randomCount = std::rand() % std::size(ROW_TREES);
+			const int randomCount = Random::Int(0, static_cast<int>(std::size(ROW_TREES)) - 1);
 			const Mesh& mesh = MeshManager::GetInstance().Get(ROW_TREES[randomCount], DataPath(TREES_DIR));
 
 			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
@@ -554,7 +554,7 @@ namespace RocketRace
 	// ============================= MAISON ============================= //
 
 	void ColdBiome::CreateHouse(PxQuat quat) {
-		const int randomCount = std::rand() % 2;
+		const int randomCount = Random::Int(0, 1);
 
 		if (randomCount == 0) { CreateHouse1(quat); }
 		else { CreateHouse2(quat); }
@@ -590,7 +590,7 @@ namespace RocketRace
 
 	// ======================== PENGUIN =========================//
 	void ColdBiome::CreatePenguin(PxQuat quat) {
-		const bool hasHat = std::rand() % 2 == 1;
+		const bool hasHat = Random::Int(0, 1) == 1;
 		animals.push_back(std::make_unique<Penguin>(SurfaceTransform(quat, DIFF_RADIUS_PENGUIN), false, hasHat));
 		penguins.push_back(animals.back().get());
 	}

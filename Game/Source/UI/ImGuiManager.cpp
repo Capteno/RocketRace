@@ -10,12 +10,12 @@
 #include "GameObject/Vehicle/Vehicle.h"
 #include "Utils/Constants.h"
 #include "Utils/Profiler.h"
+#include "Utils/Random.h"
 #include "Utils/util.h"
 
 #include <PxPhysicsAPI.h>
 
 #include <cmath>
-#include <cstdlib>
 #include <string>
 #include <utility>
 #include <vector>
@@ -152,7 +152,7 @@ namespace RocketRace
 
 			if (ImGui::Button("Random")) {
 
-				const int randomMalusCount = std::rand() % 100;
+				const int randomMalusCount = Random::Int(0, 99);
 
 				if (randomMalusCount < 25) {
 					//BonusMalusManager::GetInstance().Resize();

@@ -8,12 +8,12 @@
 #include "Space/Animals/Cow.h"
 #include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 #include "Utils/util.h"
 
 #include <PxPhysicsAPI.h>
 
 #include <climits>
-#include <cstdlib>
 #include <memory>
 #include <vector>
 
@@ -278,7 +278,7 @@ namespace RocketRace
 	// ============================= MAISON ============================= //
 
 	void WarmBiome::CreateHouse(PxQuat quat) {
-		const int randomCount = std::rand() % 2;
+		const int randomCount = Random::Int(0, 1);
 		const PxVec3 size;
 		OBJLoader loader;
 
@@ -333,7 +333,7 @@ namespace RocketRace
 	// ============================= ARBRE ============================= //
 
 	void WarmBiome::CreateTree(PxQuat quat, std::pair <int, int> pair) {
-		const int randomCount = std::rand() % 2;
+		const int randomCount = Random::Int(0, 1);
 		const Mesh& mesh = MeshManager::GetInstance().Get(randomCount == 0 ? "BiomeChaud_Arbre1.obj" : "BiomeChaud_Arbre2.obj", DataPath("Models/BiomeChaud/Arbres/"));
 
 		auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(

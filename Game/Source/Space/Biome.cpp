@@ -12,6 +12,7 @@
 #include "Space/SpaceManager.h"
 #include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -20,7 +21,6 @@
 #include <cstdlib>
 #include <fstream>
 #include <memory>
-#include <random>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -80,12 +80,10 @@ namespace RocketRace
 	void Biome::InitMysteryBoxes(std::string filePath, bool isInBiomeA) {
 		const std::vector<PxQuat> allQuats = ReadPlacements(filePath);
 
-		std::random_device rd;
-		std::mt19937 gen(rd());
 		std::vector<size_t> numbers;
 		for (size_t i = 0; i <= NB_POS_MYSTERIES_BOX; ++i) { numbers.push_back(i); }
 
-		std::shuffle(numbers.begin(), numbers.end(), gen);
+		std::shuffle(numbers.begin(), numbers.end(), Random::Engine());
 		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + NB_MYSTERIES_BOX);
 
 		for (size_t i = 0; i < NB_MYSTERIES_BOX; ++i) {
@@ -104,12 +102,10 @@ namespace RocketRace
 		std::vector<PxQuat> freeQuats = ReadPlacements(filePath);
 		std::erase_if(freeQuats, [this](const PxQuat& quat) { return !IsQuatFree(quat); });
 
-		std::random_device rd;
-		std::mt19937 gen(rd());
 		std::vector<size_t> numbers;
 		for (size_t i = 0; i <= freeQuats.size(); ++i) { numbers.push_back(i); }
 
-		std::shuffle(numbers.begin(), numbers.end(), gen);
+		std::shuffle(numbers.begin(), numbers.end(), Random::Engine());
 		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + takenMysteryBoxCount);
 
 		for (unsigned int i = 0; i < takenMysteryBoxCount; ++i) {

@@ -3,11 +3,11 @@
 
 #include "MeshObject/MeshManager.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 #include "Utils/util.h"
 
 #include <PxPhysicsAPI.h>
 
-#include <cstdlib>
 
 using namespace physx;
 
@@ -17,7 +17,7 @@ namespace RocketRace
 	{
 		PxTransform RandomizeRotation(PxTransform t)
 		{
-			float randomAngle = static_cast<float>(std::rand()) / RAND_MAX * PxPi * 2.0f;
+			const float randomAngle = Random::Float(0.0f, 2.0f * PxPi);
 			const PxQuat randomRotation(randomAngle, t.p.getNormalized());
 			t.q = randomRotation * t.q;
 			return t;

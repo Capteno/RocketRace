@@ -10,10 +10,10 @@
 #include "Space/PlanetManager.h"
 #include "Utils/Chronometer.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 
 #include <PxPhysicsAPI.h>
 
-#include <cstdlib>
 
 using namespace physx;
 
@@ -140,13 +140,13 @@ namespace RocketRace
 	}
 
 	void ContactListener::OnTriggerMysteryBox(PxShape* triggerShape) {
-		const int randomCount = std::rand() % 100;
+		const int randomCount = Random::Int(0, 99);
 
 		if (randomCount < PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(BoostTier::Boost); }
 		else {
 			AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 
-			const int randomMalusCount = std::rand() % 100;
+			const int randomMalusCount = Random::Int(0, 99);
 
 			// -- Else if pour le moment peut changer -- //
 

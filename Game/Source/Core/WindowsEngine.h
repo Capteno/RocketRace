@@ -27,7 +27,6 @@
 #include <chrono>
 #include <cstdint>
 #include <memory>
-#include <random>
 
 namespace RocketRace
 {
@@ -109,7 +108,6 @@ namespace RocketRace
 		void EndRenderTransparent();
 
 		void ReadScore();
-		void InitRandom();
 
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
 		HWND hMainWnd = nullptr;				// handle Windows de la fenêtre principale
@@ -122,13 +120,6 @@ namespace RocketRace
 		bool isRunning = true;
 		float bestScore = 0;
 		bool isNight = false;
-
-		std::random_device rd;
-		std::mt19937 gen;
-		std::uniform_int_distribution<> disPosX;
-		std::uniform_int_distribution<> disPosY;
-		std::uniform_int_distribution<> disWidth;
-		std::uniform_int_distribution<> disHeight;
 
 		std::unique_ptr<DeviceD3D11> device;	// Le dispositif de rendu : déclaré avant les managers, détruit après eux
 

@@ -5,11 +5,11 @@
 #include "Particle/ParticleRenderer.h"
 #include "Particle/ParticleType.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 
 #include <PxPhysicsAPI.h>
 
 #include <algorithm>
-#include <cstdlib>
 #include <memory>
 #include <string>
 
@@ -101,8 +101,8 @@ namespace RocketRace
 			currentParticleCount++;
 			n++;
 
-			const float deviation0 = (static_cast<float>(rand()) / RAND_MAX - 0.5f) ;
-			const float deviation1 = (static_cast<float>(rand()) / RAND_MAX - 0.5f) / 3.0f;
+			const float deviation0 = Random::Float(-0.5f, 0.5f);
+			const float deviation1 = Random::Float(-0.5f, 0.5f) / 3.0f;
 
 			positionX = posSpawn.x + deviation0 * particleDeviation0.x + deviation1 * particleDeviation1.x;
 			positionY = posSpawn.y + deviation0 * particleDeviation0.y + deviation1 * particleDeviation1.y;
