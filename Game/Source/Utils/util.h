@@ -30,7 +30,7 @@ namespace RocketRace
 		// Transformer les coins du frustum en coordonnées monde
 		for (int i = 0; i < 8; ++i) {
 			outCorners[i] = DirectX::XMVector4Transform(frustumCorners[i], matInv);
-			outCorners[i] /= outCorners[i].vector4_f32[3];
+			outCorners[i] = DirectX::XMVectorDivide(outCorners[i], DirectX::XMVectorSplatW(outCorners[i]));	// division perspective
 		}
 	}
 

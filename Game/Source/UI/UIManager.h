@@ -19,6 +19,10 @@ namespace RocketRace
 	class UIManager : public Singleton<UIManager>
 	{
 	private:
+		// En premier : alignés sur 16 octets (SIMD), ils évitent ainsi un trou de remplissage après les membres plus petits
+		DirectX::XMMATRIX matViewProj = DirectX::XMMATRIX();
+		DirectX::XMVECTOR camPosition = DirectX::XMVECTOR();
+
 		// Stockage des objets mesh
 		std::map < std::string, std::unique_ptr<UIElement>> uiObjects;
 		std::map<std::string, std::unique_ptr<UIElement>> uiBars;
@@ -34,8 +38,6 @@ namespace RocketRace
 		// Echelle fenetre / resolution de reference, en flottant (evite la troncature de la division entiere)
 		float ScaleX() const noexcept { return static_cast<float>(width) / originalWidth; }
 		float ScaleY() const noexcept { return static_cast<float>(height) / originalHeight; }
-		DirectX::XMVECTOR camPosition = DirectX::XMVECTOR();
-		DirectX::XMMATRIX matViewProj = DirectX::XMMATRIX();
 		std::unique_ptr<SpriteRenderer> bar;
 		bool isFirstEndScreenCall = true;
 		std::vector<std::pair<std::unique_ptr<Object3D>, std::pair<int, int>>>  obstaclesMiniMap;      // Obstacles

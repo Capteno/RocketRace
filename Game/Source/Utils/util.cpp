@@ -18,7 +18,9 @@ namespace RocketRace
 {
 	PxVec3 XMVECTORToPxVec3(XMVECTOR vector)
 	{
-			return PxVec3(vector.vector4_f32[0], vector.vector4_f32[1], vector.vector4_f32[2]);
+		XMFLOAT3 v;
+		XMStoreFloat3(&v, vector);
+		return PxVec3(v.x, v.y, v.z);
 	}
 
 	XMVECTOR PxVec3ToXMVECTOR(PxVec3 vector) noexcept
@@ -33,7 +35,7 @@ namespace RocketRace
 
 	XMVECTOR PXtoDX(XMVECTOR vector) noexcept
 	{
-		return XMVectorSet(-vector.vector4_f32[0], vector.vector4_f32[1], vector.vector4_f32[2], vector.vector4_f32[3]);
+		return XMVectorSetX(vector, -XMVectorGetX(vector));
 	}
 
 	const std::filesystem::path& ExeDir()

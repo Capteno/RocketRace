@@ -6,8 +6,8 @@ namespace RocketRace
 	class SpotTunnel : public Light
 	{
 	private:
+		DirectX::XMVECTOR color = DirectX::XMVECTOR();	// en premier : aligné sur 16 octets, évite un trou après un float
 		float deviationAngle = 0.0f;
-		DirectX::XMVECTOR color = DirectX::XMVECTOR();
 		int time = 0;
 
 		int timeDelay = 0;

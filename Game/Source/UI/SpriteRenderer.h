@@ -32,8 +32,8 @@ namespace RocketRace
 			float y = abs(cos(angle) * 200.0f);
 			tabSprites[key].first->matScaling = XMMatrixScaling((x + y) * 2.0f / device->GetWidth(), (x + y) * 2.0f / device->GetHeight(), 1);*/
 
-			const float scaleX = tabSprites[key].first->matScaling._11 / 2;
-			const float scaleY = tabSprites[key].first->matScaling._22 / 2;
+			const float scaleX = DirectX::XMVectorGetX(tabSprites[key].first->matScaling.r[0]) / 2;
+			const float scaleY = DirectX::XMVectorGetY(tabSprites[key].first->matScaling.r[1]) / 2;
 			tabSprites[key].first->matRotation = DirectX::XMMatrixTranslation(-scaleX, -scaleY, 0.0f) *DirectX::XMMatrixRotationZ(angle)* DirectX::XMMatrixTranslation(scaleX, scaleY, 0.0f);
 
 		}
