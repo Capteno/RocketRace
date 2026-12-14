@@ -324,7 +324,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
       <PREfastRulesetDirectories />
     </ClCompile>
     <ClCompile Include="Source\Space\SpaceManager.cpp" />
-    <ClCompile Include="Source\Utils\Clock.cpp" />
     <ClCompile Include="Source\Core\WindowsEngine.cpp" />
     <ClCompile Include="Source\Core\Main.cpp" />
     <ClCompile Include="Source\PhysX\PhysXManager.cpp" />
@@ -430,7 +429,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="..\ThirdParty\DirectXTex\DDSTextureLoader11.h" />
     <ClInclude Include="Source\Space\SpaceManager.h" />
     <ClInclude Include="Source\Render\Texture\TextureManager.h" />
-    <ClInclude Include="Source\Utils\Clock.h" />
     <ClInclude Include="Source\Core\WindowsEngine.h" />
     <ClInclude Include="Source\MeshObject\Object3D.h" />
     <ClInclude Include="Source\PhysX\PhysXManager.h" />

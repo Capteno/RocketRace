@@ -71,7 +71,7 @@ namespace RocketRace
 			width = w;
 			height = h;
 		}
-		void ResetCountdown() noexcept {startTime = std::chrono::high_resolution_clock::time_point();}
+		void ResetCountdown() noexcept {startTime = std::chrono::steady_clock::time_point();}
 		void HideAllUI() noexcept { isDisplayed = false; }
 		void ShowAllUI() noexcept { isDisplayed = true; }
 

@@ -306,14 +306,14 @@ namespace RocketRace
 
 			AudioManager::GetInstance().SetGameScreen(false);
 			countdown = std::chrono::duration<float>(3);
-			startTime = std::chrono::high_resolution_clock::time_point();
+			startTime = std::chrono::steady_clock::time_point();
 			break;
 		case GameState::Countdown:
-			if (startTime == std::chrono::high_resolution_clock::time_point()) {
-				startTime = std::chrono::high_resolution_clock::now();
+			if (startTime == std::chrono::steady_clock::time_point()) {
+				startTime = std::chrono::steady_clock::now();
 				SpaceManager::GetInstance().Update();				// On met à jour la scène
 			}
-			countdown = startTime - std::chrono::high_resolution_clock::now() + std::chrono::duration<float>(3.5);
+			countdown = startTime - std::chrono::steady_clock::now() + std::chrono::duration<float>(3.5);
 			if (countdown.count() >= 1.0) {
 				isFirstEndScreenCall = true;
 

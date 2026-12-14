@@ -21,10 +21,10 @@
 #include "UI/LoadingScreen.h"
 #include "UI/UIManager.h"
 #include "Utils/Chronometer.h"
-#include "Utils/Clock.h"
 #include "Utils/Profiler.h"
 #include "Utils/Singleton.h"
 
+#include <chrono>
 #include <cstdint>
 #include <memory>
 #include <random>
@@ -116,9 +116,7 @@ namespace RocketRace
 		TCHAR windowClass[MAX_LOADSTRING]{};	// le nom de la classe de fenêtre principale
 		bool hasWindowFocus = true;
 
-		Clock clock;
-		int64_t nextTime = 0;					//
-		int64_t previousCounterTime = 0;		//	Variables pour le temps de l’animation
+		std::chrono::steady_clock::time_point previousFrameTime;	// début de la dernière image affichée
 
 		GameState gameState = GameState::TitleScreen;
 		bool isRunning = true;

@@ -10,24 +10,24 @@ namespace RocketRace
 {
 	struct Profiler : public Singleton<Profiler> {
 	private:
-		std::unordered_map<std::string, std::chrono::time_point<std::chrono::high_resolution_clock>> startTimes;
+		std::unordered_map<std::string, std::chrono::steady_clock::time_point> startTimes;
 		std::unordered_map<std::string, float > durations;
 
 	public:
 		void Start(const std::string& id) {
-			startTimes[id] = std::chrono::high_resolution_clock::now();
+			startTimes[id] = std::chrono::steady_clock::now();
 
 			if (durations.find(id) == durations.end())
 				durations[id] = 0.0f;
 		}
 
 		void End(const std::string& id) {
-			const auto endTime = std::chrono::high_resolution_clock::now();
+			const auto endTime = std::chrono::steady_clock::now();
 			durations[id] = std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTimes[id]).count() / 1000.0f;
 		}
 
 		void EndAdd(const std::string& id) {
-			const auto endTime = std::chrono::high_resolution_clock::now();
+			const auto endTime = std::chrono::steady_clock::now();
 			durations[id] += std::chrono::duration_cast<std::chrono::microseconds>(endTime - startTimes[id]).count() / 1000.0f;
 		}
 

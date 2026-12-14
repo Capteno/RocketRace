@@ -121,9 +121,6 @@
     <ClCompile Include="Source\MeshObject\Vertex.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Utils\Clock.cpp">
-      <Filter>Source\Utils</Filter>
-    </ClCompile>
     <ClCompile Include="Source\stdafx.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -379,9 +376,6 @@
       <Filter>Source\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\DXError.h">
-      <Filter>Source\Utils</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Utils\Clock.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Source\PhysX\PhysXManager.h">

@@ -9,8 +9,8 @@ namespace RocketRace
 	class Chronometer : public Singleton<Chronometer>
 	{
 	private:
-		std::chrono::high_resolution_clock::time_point startTime;
-		std::chrono::high_resolution_clock::time_point pauseTime;
+		std::chrono::steady_clock::time_point startTime;
+		std::chrono::steady_clock::time_point pauseTime;
 		std::chrono::duration<float> pauseDuration = std::chrono::duration<float>();
 		bool isRunning = false;
 

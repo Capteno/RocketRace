@@ -72,8 +72,7 @@ namespace RocketRace
 		PROFILE_BEGIN("1 FRAME");
 		PROFILE_END("1 FRAME");
 
-		nextTime = clock.GetTimeCount();						// Initialisation du temps de l'animation
-		previousCounterTime = nextTime;							// Initialisation du temps de l'animation
+		previousFrameTime = std::chrono::steady_clock::now();
 		LoadingScreen::GetInstance().Quit();
 		RenderScene();											// Preparation de la première image
 
@@ -157,8 +156,8 @@ namespace RocketRace
 	}
 
 	void WindowsEngine::Animation(bool isEarlyPresent) {
-		const int64_t currentCounterTime = clock.GetTimeCount();	// Méthode pour lire l’heure et calculer le temps écoulé
-		const float elapsedTime = clock.GetTimeBetweenCounts(previousCounterTime, currentCounterTime);
+		const auto now = std::chrono::steady_clock::now();
+		const float elapsedTime = std::chrono::duration<float>(now - previousFrameTime).count();	// en secondes, comme FRAME_INTERVAL
 
 		if (elapsedTime > FRAME_INTERVAL || !isEarlyPresent) {
 			PROFILE_BEGIN("1 FRAME");
@@ -173,7 +172,7 @@ namespace RocketRace
 			if (!isEarlyPresent)
 				device->Present(); // Utile pendant les resize de fenêtre
 
-			previousCounterTime = currentCounterTime; // Calcul du temps du prochain affichage
+			previousFrameTime = now;
 			PROFILE_END("1 FRAME");
 		}
 	}
