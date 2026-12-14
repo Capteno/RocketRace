@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "PhysX/ContactListener.h"
 
+#include "Audio/AudioManager.h"
 #include "Core/WindowsEngine.h"
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
@@ -48,15 +49,12 @@ namespace RocketRace
 		}
 	}
 
-	// Marque comme touché l'animal porté par l'un des deux acteurs, puis joue son cri
+	// IsPair accepte les deux ordres : l'animal est la forme qui n'est pas le véhicule.
+	// Son acteur porte l'Animal dans userData (posé par le constructeur d'Animal).
 	void ContactListener::OnContactModifyAnimal(const PxShape* shape0, const PxShape* shape1, const char* sound) {
-		if (PxActor* actor0 = shape0->getActor()) {
-			Animal* animal = static_cast<Animal*>(actor0->userData);
-			if (!animal) {
-				if (PxActor* actor1 = shape1->getActor()) animal = static_cast<Animal*>(actor1->userData);
-			}
-			if (animal) animal->SetHit(true);
-		}
+		const bool isVehicle0 = shape0->getSimulationFilterData().word0 == ToIndex(ObjectType::Vehicle);
+		const PxActor* animalActor = (isVehicle0 ? shape1 : shape0)->getActor();
+		if (Animal* animal = static_cast<Animal*>(animalActor->userData)) animal->SetHit(true);
 		AudioManager::GetInstance().PlayLoadedEvent(sound);
 	}
 

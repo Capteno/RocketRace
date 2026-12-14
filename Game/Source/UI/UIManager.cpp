@@ -22,7 +22,6 @@
 #include <cstdlib>
 #include <format>
 #include <functional>
-#include <map>
 #include <memory>
 #include <string>
 
@@ -216,9 +215,13 @@ namespace RocketRace
 			{ "BiomeFroid_Avalanche.obj",	"Models/BiomeFroid/Roches/",			1, END_TURN_AVALANCHE,	RADIUS_PLANET },
 			{ "BiomeChaud_Lave.obj",		"Models/BiomeChaud/DeathZones/Lave/",	3, INT_MAX,				RADIUS_PLANET },
 		};
+		// La minimap redessine la planète en réduction, centrée sur l'origine, vue par la caméra de niveau
+		// (placée à RADIUS_PLANET + Y_DIFF_LEVEL du centre) : réduite 6,5 fois, la planète entière tient dans le cadre.
+		// Les modèles ont un rayon de 1, d'où l'échelle rayon / réduction.
+		constexpr float MINI_MAP_REDUCTION = 6.5f;
 		for (const auto& [file, dir, firstTurn, lastTurn, radius] : MINI_MAP_OBJECTS) {
 			auto object = std::make_unique<MiniMapMesh>(MeshManager::GetInstance().Get(file, DataPath(dir)));
-			const float scale = radius / 6.5f;
+			const float scale = radius / MINI_MAP_REDUCTION;
 			object->UpdateMatScaling(XMMatrixScaling(scale, scale, scale));
 			obstaclesMiniMap.emplace_back(std::move(object), std::pair{ firstTurn, lastTurn });
 		}
@@ -322,7 +325,6 @@ namespace RocketRace
 				ShowUIObject("car");*/
 
 				//UpdateBonusMalusUI();
-
 
 				/*ShowUIObject("pauseButton");
 

@@ -1,9 +1,12 @@
 ﻿#include "stdafx.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 
+#include "Audio/AudioManager.h"
+#include "Camera/CameraManager.h"
 #include "Camera/CameraType.h"
-#include "Core/WindowsEngine.h"
 #include "GameObject/Vehicle/Vehicle.h"
+#include "Gameplay/BonusMalusManager.h"
+#include "Input/InputManager.h"
 #include "MeshObject/VehicleMesh.h"
 #include "Resources/OBJLoader.h"
 #include "Utils/Constants.h"

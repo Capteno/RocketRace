@@ -31,7 +31,7 @@ namespace RocketRace
 		unsigned int takenMysteryBoxCount = 0;
 
 		void AddTrigger(const physx::PxTransform& transform, ObjectType objectType);		// trigger invisible, ajouté tout de suite à la scène
-		static void ResetAnimal(GameObject& animal, const physx::PxTransform& transform);	// repose l\'animal, vitesses à zéro
+		static void ResetAnimal(GameObject& animal, const physx::PxTransform& transform);	// repose l'animal, vitesses à zéro
 
 	public:
 		Biome() = default;

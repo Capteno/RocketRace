@@ -17,7 +17,7 @@ namespace RocketRace
 		ID3DX11Effect* effect = nullptr;
 		ID3DX11EffectPass* pass = nullptr;
 
-		// Lues une seule fois au chargement, pas à chaque image
+		// Cherchées une seule fois dans LoadEffect : GetVariableByName parcourt les variables de l'effet par leur nom
 		ID3DX11EffectShaderResourceVariable* sourceTexture = nullptr;
 		ID3DX11EffectShaderResourceVariable* sourceTexture2 = nullptr;	// bloomTexture ou edgesTexture, lue par Bloom et RainbowOutline
 

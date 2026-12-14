@@ -1,8 +1,6 @@
-#pragma once
+﻿#pragma once
 
 #include <PxPhysicsAPI.h>
-
-#include <ctype.h>
 
 namespace RocketRace
 {

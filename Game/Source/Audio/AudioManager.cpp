@@ -437,7 +437,6 @@ namespace RocketRace
 			isRadioOn = !isRadioOn;
 		}
 
-		// Radio suivante, en boucle
 		if (InputManager::GetInstance().IsKeyReleased(DIK_E) && isRadioOn) {
 			StopEvent(RADIO_EVENTS[currentRadio]);
 			currentRadio = (currentRadio + 1) % std::size(RADIO_EVENTS);

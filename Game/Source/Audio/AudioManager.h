@@ -4,9 +4,7 @@
 
 #include <fmod_studio.hpp>
 
-#include <iostream>
 #include <map>
-#include <math.h>
 #include <string>
 
 namespace RocketRace

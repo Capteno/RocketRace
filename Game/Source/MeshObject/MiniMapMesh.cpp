@@ -5,13 +5,10 @@
 #include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "MeshObject/Vertex.h"
-#include "resource.h"
 #include "UI/UIManager.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>
-
-#include <string>
 
 using namespace DirectX;
 

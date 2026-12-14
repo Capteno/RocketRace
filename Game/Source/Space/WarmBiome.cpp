@@ -3,7 +3,6 @@
 
 #include "GameObject/ObjectType.h"
 #include "MeshObject/MeshManager.h"
-#include "PhysX/PhysXManager.h"
 #include "Resources/CreationWithBlender.h"
 #include "Resources/OBJLoader.h"
 #include "Space/Animals/Cow.h"
@@ -16,7 +15,6 @@
 #include <climits>
 #include <cstdlib>
 #include <memory>
-#include <string>
 #include <vector>
 
 using namespace physx;
@@ -209,7 +207,6 @@ namespace RocketRace
 
 			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 		}
-
 
 		auto gameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeChaud_Barriere1.obj", DataPath("Models/BiomeChaud/Reliefs/")), "BiomeChaud_Barriere1.obj", DataPath("Models/BiomeChaud/Reliefs/"), 2.0f, ObjectType::HardObject, false, true);
 		colliders.emplace_back(std::move(gameObject1), std::pair<int, int>(1, 1));

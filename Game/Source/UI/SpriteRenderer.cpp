@@ -13,8 +13,8 @@
 using namespace DirectX;
 namespace RocketRace
 {
-	SpriteRenderer::SpriteRenderer(std::string s) :
-		QuadRenderer(s),
+	SpriteRenderer::SpriteRenderer(const std::string& shaderName) :
+		QuadRenderer(shaderName),
 		constantBuffer(DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice()))
 	{
 	}

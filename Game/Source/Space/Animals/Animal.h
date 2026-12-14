@@ -14,7 +14,7 @@ namespace RocketRace
 	public:
 		void SetHit(bool value) noexcept { isHit = value; }
 
-		virtual void Update() override;
+		void Update() override;
 
 	protected:
 		Animal(const Mesh& mesh, physx::PxTransform transform, physx::PxVec3 halfSize, float density, float force, ObjectType objectType, bool isInBiomeA);

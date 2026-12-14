@@ -1,18 +1,12 @@
 ﻿#include "stdafx.h"
 #include "MeshObject/MeshObject.h"
 
-#include "Core/WindowsEngine.h"
-#include "Light/LightManager.h"
+#include "Camera/CameraManager.h"
 #include "Light/LightId.h"
-#include "MeshObject/Vertex.h"
+#include "Light/LightManager.h"
+#include "MeshObject/MeshManager.h"
+#include "MeshObject/MeshRenderer.h"
 #include "Resources/ILoader.h"
-#include "resource.h"
-#include "Utils/DXCreate.h"
-
-#include <d3dx11effect.h>
-
-#include <string>
-#include <vector>
 
 using namespace DirectX;
 

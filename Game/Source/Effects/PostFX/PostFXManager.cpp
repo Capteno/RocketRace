@@ -7,7 +7,6 @@
 #include "Effects/PostFX/FXAA.h"
 #include "Effects/PostFX/SimplePostFX.h"
 #include "Effects/PostFX/RadialBlur.h"
-#include "resource.h"
 #include "Utils/Constants.h"
 
 #include <memory>
@@ -91,7 +90,7 @@ namespace RocketRace
 			distortion->Draw();
 		}
 
-		if (isRadialBlurEnabled || radialBlur.get()->GetBlurLevel() > 0.0)
+		if (isRadialBlurEnabled || radialBlur->GetBlurLevel() > 0.0)
 		{
 			SwapTargets();
 			radialBlur->Draw();

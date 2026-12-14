@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include "Render/QuadRenderer.h"
 
+#include <DirectXMath.h>
+
 #include <memory>
 #include <string>
 #include <vector>
@@ -12,7 +14,7 @@ namespace RocketRace
 		ComPtr<ID3D11Buffer> constantBuffer;
 
 	public:
-		SpriteRenderer(std::string s = "Sprite");
+		explicit SpriteRenderer(const std::string& shaderName = "Sprite");
 		void Draw();
 		void SetPosDim(int requestedX, int requestedY, int requestedDx = 0, int requestedDy = 0);
 		size_t AddSprite(std::string textureName, int requestedX, int requestedY, int requestedDx = 0, int requestedDy = 0);

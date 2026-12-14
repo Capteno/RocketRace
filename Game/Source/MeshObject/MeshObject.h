@@ -3,8 +3,6 @@
 #include "MeshObject/Object3D.h"
 #include "Resources/ILoader.h"
 
-#include <string>
-#include <vector>
 namespace RocketRace
 {
 	class MeshObject : public Object3D
