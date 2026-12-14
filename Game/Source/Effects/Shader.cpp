@@ -17,7 +17,7 @@ namespace RocketRace
 		effectVSDesc.pShaderVariable->GetShaderDesc(effectVSDesc.ShaderIndex, &effectVSDesc2);
 		const void* vsCodePtr = effectVSDesc2.pBytecode;
 		const uint32_t vsCodeLen = effectVSDesc2.BytecodeLength;
-		vertexLayout = DXCreate::InputLayout(d3dDevice, layout, numElements, vsCodePtr, vsCodeLen, DXE_CREATIONLAYOUT);
+		vertexLayout = DXCreate::InputLayout(d3dDevice, layout, numElements, vsCodePtr, vsCodeLen);
 	}
 
 	Shader::Shader(const std::string& name, const D3D11_INPUT_ELEMENT_DESC* layout, UINT numElements) : name(name)
@@ -26,7 +26,7 @@ namespace RocketRace
 
 		const std::wstring shaderPath = ExeDir() / L"Shaders" / (std::wstring(name.begin(), name.end()) + L".cso");
 
-		effect = DXCreate::Effect(d3dDevice, shaderPath, DXE_ERRORCREATION_FX);
+		effect = DXCreate::Effect(d3dDevice, shaderPath);
 		ID3DX11EffectPass* pass = effect->GetTechniqueByIndex(0)->GetPassByIndex(0);
 
 		CreateInputLayout(pass, layout, numElements);

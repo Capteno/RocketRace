@@ -4,13 +4,10 @@
 #include "stdafx.h"
 
 #include "Core/WindowsEngine.h"
-#include "Utils/DXError.h"
 #include "Utils/util.h"
 
 #include <cstdio>
 #include <filesystem>
-#include <format>
-#include <string>
 
 using namespace RocketRace;
 
@@ -57,20 +54,7 @@ int APIENTRY _tWinMain(
 
 		return 1;
 	}
-	catch (const DXError& error)	// Échec d'un appel DirectX / COM (ThrowIfFailed, DXCreate)
-	{
-		wchar_t errorMessage[MAX_LOADSTRING] = L"Erreur DirectX";
-		if (error.code != 0) { ::LoadString(hInstance, error.code, errorMessage, MAX_LOADSTRING); }
-
-		const std::wstring message = std::format(L"{}\n\nHRESULT : 0x{:08X}\n{} (ligne {})",
-			errorMessage,
-			static_cast<unsigned long>(error.hr),
-			std::filesystem::path(error.location.file_name()).filename().wstring(),
-			error.location.line());
-		::MessageBox(nullptr, message.c_str(), L"Erreur", MB_ICONWARNING);
-		return 99;
-	}
-	catch (const std::exception& error)   // Autres erreurs (ex. OBJLoader)
+	catch (const std::exception& error)	// toutes les erreurs du jeu (DXError, OBJLoader) et de la bibliothèque standard ; what() est en ANSI
 	{
 		::MessageBoxA(nullptr, error.what(), "Erreur", MB_ICONWARNING);
 		return 99;

@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "resource.h"
 #include "Utils/DXCreate.h"
 
 namespace RocketRace
@@ -22,9 +21,9 @@ namespace RocketRace
 			desc.Usage = D3D11_USAGE_DEFAULT;
 			desc.BindFlags = D3D11_BIND_RENDER_TARGET | D3D11_BIND_SHADER_RESOURCE;
 
-			const ComPtr<ID3D11Texture2D> texture = DXCreate::Texture2D(device, desc, nullptr, DXE_ERRORCREATIONTEXTURE);
-			rtv = DXCreate::RenderTargetView(device, texture.Get(), nullptr, DXE_ERRORCREATIONRENDERTARGET);
-			srv = DXCreate::ShaderResourceView(device, texture.Get(), nullptr, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+			const ComPtr<ID3D11Texture2D> texture = DXCreate::Texture2D(device, desc, nullptr);
+			rtv = DXCreate::RenderTargetView(device, texture.Get(), nullptr);
+			srv = DXCreate::ShaderResourceView(device, texture.Get(), nullptr);
 		}
 	};
 }

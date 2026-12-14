@@ -70,7 +70,7 @@ namespace RocketRace
 		if (requestedDx == 0 && requestedDy == 0)
 		{
 			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(sprite->textureD3D, 0)->GetDesc(&desc);
+			DXCreate::TextureFromView(sprite->textureD3D)->GetDesc(&desc);
 			dx = static_cast<float>(desc.Width);
 			dy = static_cast<float>(desc.Height);
 		}
@@ -109,7 +109,7 @@ namespace RocketRace
 		if (requestedDx == 0.0f && requestedDy == 0.0f)
 		{
 			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(panel->textureD3D, 0)->GetDesc(&desc);
+			DXCreate::TextureFromView(panel->textureD3D)->GetDesc(&desc);
 			panel->dimension.x = static_cast<float>(desc.Width);
 			panel->dimension.y = static_cast<float>(desc.Height);
 			// Dimension en facteur
@@ -138,7 +138,7 @@ namespace RocketRace
 		sprite->textureD3D = texture;
 		// Obtenir la dimension de la texture;
 		D3D11_TEXTURE2D_DESC desc;
-		DXCreate::TextureFromView(sprite->textureD3D, 0)->GetDesc(&desc);
+		DXCreate::TextureFromView(sprite->textureD3D)->GetDesc(&desc);
 		const float dx = static_cast<float>(desc.Width);
 		const float dy = static_cast<float>(desc.Height);
 		// Dimension en facteur

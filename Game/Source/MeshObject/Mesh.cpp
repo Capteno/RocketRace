@@ -222,7 +222,7 @@ namespace RocketRace
 			.BindFlags = D3D11_BIND_VERTEX_BUFFER,
 		};
 		const D3D11_SUBRESOURCE_DATA vertexData{ .pSysMem = vertices.data() };
-		vertexBuffer = DXCreate::Buffer(d3dDevice, vertexDesc, &vertexData, DXE_CREATIONVERTEXBUFFER);
+		vertexBuffer = DXCreate::Buffer(d3dDevice, vertexDesc, &vertexData);
 
 		const D3D11_BUFFER_DESC indexDesc{
 			.ByteWidth = static_cast<UINT>(indexBytes),
@@ -230,7 +230,7 @@ namespace RocketRace
 			.BindFlags = D3D11_BIND_INDEX_BUFFER,
 		};
 		const D3D11_SUBRESOURCE_DATA indexData{ .pSysMem = indices };
-		indexBuffer = DXCreate::Buffer(d3dDevice, indexDesc, &indexData, DXE_CREATIONINDEXBUFFER);
+		indexBuffer = DXCreate::Buffer(d3dDevice, indexDesc, &indexData);
 
 		format = indexFormat;
 	}

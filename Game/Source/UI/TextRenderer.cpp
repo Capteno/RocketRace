@@ -2,7 +2,6 @@
 #include "UI/TextRenderer.h"
 
 #include "Device/DeviceD3D11.h"
-#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <gdiplus.h>
@@ -89,7 +88,7 @@ namespace RocketRace
 		data.SysMemPitch = texWidth * 4;
 		data.SysMemSlicePitch = 0;
 		// Création de la texture à partir des données du bitmap
-		texture = DXCreate::Texture2D(deviceD3D11->GetD3DDevice(), texDesc, &data, DXE_ERRORCREATIONTEXTURE);
+		texture = DXCreate::Texture2D(deviceD3D11->GetD3DDevice(), texDesc, &data);
 		// Création d’un « resourve view » pour accéder facilement à la texture
 		// (comme pour les sprites)
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
@@ -98,7 +97,7 @@ namespace RocketRace
 		srvDesc.Texture2D.MipLevels = 1;
 		srvDesc.Texture2D.MostDetailedMip = 0;
 		textureView = DXCreate::ShaderResourceView(device->GetD3DDevice(), texture.Get(),
-			&srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+			&srvDesc);
 		charBitmap->UnlockBits(&bmData);
 	}
 

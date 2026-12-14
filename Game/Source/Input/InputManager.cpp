@@ -1,7 +1,6 @@
 #include "stdafx.h"
 #include "Input/InputManager.h"
 
-#include "resource.h"
 #include "Utils/DXCreate.h"
 #include "Utils/DXError.h"
 
@@ -15,17 +14,17 @@ namespace RocketRace
 		if (!directInput)
 		{
 			// Objet DirectInput 
-			directInput = DXCreate::DirectInput(hInstance, DIRECTINPUT_CREATION_ERROR);
+			directInput = DXCreate::DirectInput(hInstance);
 			// Objet Clavier 
-			keyboard = DXCreate::DirectInputDevice(directInput.Get(), GUID_SysKeyboard, KEYBOARD_CREATION_ERROR);
-			ThrowIfFailed(keyboard->SetDataFormat(&c_dfDIKeyboard), KEYBOARD_FORMAT_CREATION_ERROR);
+			keyboard = DXCreate::DirectInputDevice(directInput.Get(), GUID_SysKeyboard);
+			ThrowIfFailed(keyboard->SetDataFormat(&c_dfDIKeyboard));
 
 			keyboard->SetCooperativeLevel(hWnd,
 				DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);
 
 			keyboard->Acquire();
 			// Objet Souris 
-			mouse = DXCreate::DirectInputDevice(directInput.Get(), GUID_SysMouse, 0);
+			mouse = DXCreate::DirectInputDevice(directInput.Get(), GUID_SysMouse);
 			ThrowIfFailed(mouse->SetDataFormat(&c_dfDIMouse));
 
 			mouse->SetCooperativeLevel(hWnd, DISCL_FOREGROUND | DISCL_NONEXCLUSIVE);

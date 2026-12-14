@@ -3,7 +3,6 @@
 
 #include "Core/WindowsEngine.h"
 #include "Effects/ShaderManager.h"
-#include "resource.h"
 #include "UI/SpriteVertex.h"
 
 using namespace DirectX;
@@ -33,7 +32,7 @@ namespace RocketRace
 		D3D11_SUBRESOURCE_DATA initData{};
 		initData.pSysMem = QUAD_VERTICES;
 
-		vertexBuffer = DXCreate::Buffer(device->GetD3DDevice(), bd, &initData, DXE_CREATIONVERTEXBUFFER);
+		vertexBuffer = DXCreate::Buffer(device->GetD3DDevice(), bd, &initData);
 
 		auto& shader = ShaderManager::GetInstance().GetShader<SpriteVertex>(shaderName);
 		effect = shader.GetEffect();

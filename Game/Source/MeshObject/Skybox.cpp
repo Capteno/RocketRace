@@ -6,7 +6,6 @@
 #include "MeshObject/MeshManager.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/Texture.h"
-#include "resource.h"
 #include "Space/PlanetManager.h"
 #include "Utils/DXCreate.h"
 

@@ -70,7 +70,7 @@ namespace RocketRace
 		if (requestedDx == 0.0f && requestedDy == 0.0f)
 		{
 			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(panel->textureD3D, 0)->GetDesc(&desc);
+			DXCreate::TextureFromView(panel->textureD3D)->GetDesc(&desc);
 			panel->dimension.x = static_cast<float>(desc.Width);
 			panel->dimension.y = static_cast<float>(desc.Height);
 			// Dimension en facteur

@@ -4,7 +4,6 @@
 #include "Core/WindowsEngine.h"
 #include "Effects/ShaderManager.h"
 #include "MeshObject/Vertex.h"
-#include "resource.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>

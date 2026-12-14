@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include "resource.h"
 #include "Utils/DXCreate.h"
 #include "Utils/util.h"
 

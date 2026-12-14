@@ -2,7 +2,6 @@
 #include "Device/DeviceD3D11.h"
 
 #include "Light/LightId.h"
-#include "resource.h"
 #include "Utils/Constants.h"
 #include "Utils/DXCreate.h"
 #include "Utils/DXError.h"
@@ -25,11 +24,11 @@ namespace RocketRace
 		blendDesc.RenderTarget[0].BlendOpAlpha = D3D11_BLEND_OP_ADD;
 		blendDesc.RenderTarget[0].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
 		// On créé l’état alphaBlendEnable
-		alphaBlendEnable = DXCreate::BlendState(d3dDevice.Get(), blendDesc, DXE_ERRORCREATION_BLENDSTATE);
+		alphaBlendEnable = DXCreate::BlendState(d3dDevice.Get(), blendDesc);
 		// Seul le booleen BlendEnable nécessite d’être modifié
 		blendDesc.RenderTarget[0].BlendEnable = FALSE;
 		// On créé l’état alphaBlendDisable
-		alphaBlendDisable = DXCreate::BlendState(d3dDevice.Get(), blendDesc, DXE_ERRORCREATION_BLENDSTATE);
+		alphaBlendDisable = DXCreate::BlendState(d3dDevice.Get(), blendDesc);
 	}
 	// FONCTION : DeviceD3D11, constructeur paramètré 
 	// BUT : Constructeur de notre classe spécifique de dispositif 
@@ -62,7 +61,7 @@ namespace RocketRace
 		// Taille de l'écran principal : sortie 0 (le moniteur) de l'adaptateur 0
 		ComPtr<IDXGIAdapter> adapter;
 		ComPtr<IDXGIOutput> output;
-		if (SUCCEEDED(DXCreate::DXGIFactory(0)->EnumAdapters(0, adapter.GetAddressOf())) && SUCCEEDED(adapter->EnumOutputs(0, output.GetAddressOf())))
+		if (SUCCEEDED(DXCreate::DXGIFactory()->EnumAdapters(0, adapter.GetAddressOf())) && SUCCEEDED(adapter->EnumOutputs(0, output.GetAddressOf())))
 		{
 			DXGI_OUTPUT_DESC outputDesc;
 			output->GetDesc(&outputDesc);
@@ -103,7 +102,7 @@ namespace RocketRace
 		sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 
 		// Création dispositif, chaine d'échange et contexte 
-		DXCreate::DeviceAndSwapChain d3d = DXCreate::DeviceWithSwapChain(createDeviceFlags, featureLevels, numFeatureLevels, sd, DXE_ERRORCREATIONDEVICE);
+		DXCreate::DeviceAndSwapChain d3d = DXCreate::DeviceWithSwapChain(createDeviceFlags, featureLevels, numFeatureLevels, sd);
 		d3dDevice = std::move(d3d.device);
 		immediateContext = std::move(d3d.context);
 		swapChain = std::move(d3d.swapChain);
@@ -128,10 +127,10 @@ namespace RocketRace
 		rsDesc.CullMode = D3D11_CULL_BACK;
 		rsDesc.FrontCounterClockwise = false;
 		rsDesc.DepthClipEnable = true;
-		solidCullBackRS = DXCreate::RasterizerState(d3dDevice.Get(), rsDesc, 0);
+		solidCullBackRS = DXCreate::RasterizerState(d3dDevice.Get(), rsDesc);
 
 		rsDesc.DepthClipEnable = false;
-		solidCullBackRSNoClip = DXCreate::RasterizerState(d3dDevice.Get(), rsDesc, 0);
+		solidCullBackRSNoClip = DXCreate::RasterizerState(d3dDevice.Get(), rsDesc);
 
 		EnableClipping();
 
@@ -189,10 +188,10 @@ namespace RocketRace
 		depthStencilDesc.DepthFunc = D3D11_COMPARISON_LESS_EQUAL;
 		depthStencilDesc.StencilEnable = FALSE;
 
-		depthStencilState = DXCreate::DepthStencilState(d3dDevice.Get(), depthStencilDesc, 0);
+		depthStencilState = DXCreate::DepthStencilState(d3dDevice.Get(), depthStencilDesc);
 		D3D11_DEPTH_STENCIL_DESC depthNoWriteDesc = depthStencilDesc;
 		depthNoWriteDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ZERO; // Bloquer l'écriture dans le Z-buffer
-		depthStencilStateDisabled = DXCreate::DepthStencilState(d3dDevice.Get(), depthNoWriteDesc, 0);
+		depthStencilStateDisabled = DXCreate::DepthStencilState(d3dDevice.Get(), depthNoWriteDesc);
 	}
 
 	void DeviceD3D11::UpdateSize(int width, int height) {
@@ -230,14 +229,14 @@ namespace RocketRace
 		samplerDesc.MinLOD = 0;
 		samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
 		// Création de l’état de sampling
-		sampleState = DXCreate::SamplerState(GetD3DDevice(), samplerDesc, 0);
+		sampleState = DXCreate::SamplerState(GetD3DDevice(), samplerDesc);
 	}
 
 	void DeviceD3D11::CreateRenderTarget() {
 
 		// Création d'un « render target view » 
-		const ComPtr<ID3D11Texture2D> backBuffer = DXCreate::BackBuffer(swapChain.Get(), DXE_ERRORGETBUFFER);
-		renderTargetView = DXCreate::RenderTargetView(d3dDevice.Get(), backBuffer.Get(), nullptr, DXE_ERRORCREATIONRENDERTARGET);
+		const ComPtr<ID3D11Texture2D> backBuffer = DXCreate::BackBuffer(swapChain.Get());
+		renderTargetView = DXCreate::RenderTargetView(d3dDevice.Get(), backBuffer.Get(), nullptr);
 	}
 
 	void DeviceD3D11::CreateDepthStencil(int width, int height) {
@@ -254,7 +253,7 @@ namespace RocketRace
 		depthTextureDesc.BindFlags = D3D11_BIND_DEPTH_STENCIL;
 		depthTextureDesc.CPUAccessFlags = 0;
 		depthTextureDesc.MiscFlags = 0;
-		depthTexture = DXCreate::Texture2D(d3dDevice.Get(), depthTextureDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
+		depthTexture = DXCreate::Texture2D(d3dDevice.Get(), depthTextureDesc, nullptr);
 
 		// Création de la vue du tampon de profondeur (ou de stencil)
 		D3D11_DEPTH_STENCIL_VIEW_DESC descDSView;
@@ -263,7 +262,7 @@ namespace RocketRace
 		descDSView.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 		descDSView.Texture2D.MipSlice = 0;
 		depthStencilView = DXCreate::DepthStencilView(d3dDevice.Get(), depthTexture.Get(),
-			&descDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
+			&descDSView);
 	}
 
 	void DeviceD3D11::CreateShadowMap()	// Shadow map à taille fixe (SHADOW_MAP_SIZE), indépendante de la fenêtre
@@ -284,7 +283,7 @@ namespace RocketRace
 		shadowMapDesc.CPUAccessFlags = 0;
 		shadowMapDesc.MiscFlags = 0;
 
-		shadowMaps = DXCreate::Texture2D(d3dDevice.Get(), shadowMapDesc, nullptr, DXE_ERRORCREATIONTEXTURE);
+		shadowMaps = DXCreate::Texture2D(d3dDevice.Get(), shadowMapDesc, nullptr);
 
 		// ================== ShaderResourceView ==================
 		D3D11_SHADER_RESOURCE_VIEW_DESC srvDesc;
@@ -297,7 +296,7 @@ namespace RocketRace
 		srvDesc.Texture2DArray.ArraySize = lightCount;
 
 		shadowMapsSRV = DXCreate::ShaderResourceView(d3dDevice.Get(), shadowMaps.Get(),
-			&srvDesc, DXE_ERRORCREATIONSHADERRESOURCEVIEW);
+			&srvDesc);
 
 		// ================== DepthStencilView ==================
 		D3D11_DEPTH_STENCIL_VIEW_DESC descShadowMapDSView;
@@ -311,7 +310,7 @@ namespace RocketRace
 		{
 			descShadowMapDSView.Texture2DArray.FirstArraySlice = static_cast<UINT>(i);
 			shadowMapsDSV[i] = DXCreate::DepthStencilView(d3dDevice.Get(), shadowMaps.Get(),
-				&descShadowMapDSView, DXE_ERRORCREATIONDEPTHSTENCILTARGET);
+				&descShadowMapDSView);
 		}
 	}
 
