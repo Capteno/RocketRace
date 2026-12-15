@@ -96,7 +96,9 @@ namespace RocketRace
 		isCullingInverted = param.isCullingInverted;
 		isLeftHanded = param.isLeftHanded;
 
-		ReadOBJFile(modelPath + param.fileName);
+		if (!ReadOBJFile(modelPath + param.fileName)) {
+			throw std::runtime_error("Fichier OBJ introuvable ou vide : " + sourcePath);
+		}
 
 		if (objMaterialLib.length() > 0)
 		{

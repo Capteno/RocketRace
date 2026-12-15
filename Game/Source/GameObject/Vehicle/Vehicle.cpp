@@ -11,6 +11,7 @@
 #include <PxPhysicsAPI.h>
 
 #include <memory>
+#include <stdexcept>
 
 using namespace DirectX;
 using namespace physx;
@@ -48,7 +49,7 @@ namespace RocketRace
 		Cleanup();
 	}
 
-	bool Vehicle::Init()
+	void Vehicle::Init()
 	{
 		static const EngineDriveVehicle defaultVehicle{};	// ~20 Ko : en static plutôt que temporaire sur la pile (C6262)
 		vehicle = defaultVehicle;
@@ -59,19 +60,19 @@ namespace RocketRace
 
 		// ===== Paramètres (json) =====
 		if (!readBaseParamsFromJsonFile(vehicleDataPath.c_str(), "Base.json", vehicle.mBaseParams)) {
-			return false;
+			throw std::runtime_error("Lecture impossible : " + vehicleDataPath + "/Base.json");
 		}
 
 		setPhysXIntegrationParams(vehicle.mBaseParams.axleDescription, physXMaterialFrictions, physXMaterialFrictionCount, physXDefaultMaterialFriction, vehicle.mPhysXParams);
 
 		if (!readEngineDrivetrainParamsFromJsonFile(vehicleDataPath.c_str(), "EngineDrive.json", vehicle.mEngineDriveParams)) {
-			return false;
+			throw std::runtime_error("Lecture impossible : " + vehicleDataPath + "/EngineDrive.json");
 		}
 
 		// ===== États par défaut =====
 		if (!vehicle.initialize(*physics, PxCookingParams(PxTolerancesScale()), *material, EngineDriveVehicle::eDIFFTYPE_FOURWHEELDRIVE))
 		{
-			return false;
+			throw std::runtime_error("Initialisation PhysX du vehicule impossible");
 		}
 
 		rigidBody = vehicle.mPhysXState.physxActor.rigidBody;
@@ -110,8 +111,6 @@ namespace RocketRace
 		vehicleSimulationContext.gravity = PxVec3(0.0f, 0.0f, 0.0f);
 		vehicleSimulationContext.physxScene = scene;
 		vehicleSimulationContext.physxActorUpdateMode = PxVehiclePhysXActorUpdateMode::eAPPLY_VELOCITY;
-
-		return true;
 	}
 
 	void Vehicle::StepPhysics(float timestep)

@@ -71,7 +71,7 @@ namespace RocketRace
 		Vehicle(std::unique_ptr<Drawable> newDrawable);
 		~Vehicle();
 
-		bool Init();
+		void Init();	// lève std::runtime_error si les paramètres du véhicule ne peuvent pas être chargés
 		void StepPhysics(float timestep);
 		void Update();
 		void Cleanup();
