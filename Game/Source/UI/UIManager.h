@@ -18,19 +18,34 @@ namespace RocketRace
 {
 	class UIManager : public Singleton<UIManager>
 	{
+	public:
+		// Identifiants des éléments de l'interface : une faute de frappe ne compile pas
+		enum class ObjectId {
+			Skull, Car,
+			Resize, Pixelation, RainbowOutline, Night,
+			MiniMapArrow,
+			Countdown, Chrono, Speed, SpeedPanel, SpeedArrow,
+			PauseButton, PauseBackground, PauseTitle, ResumeButton, RestartButton, QuitButton, FullScreenButton,
+			SoundBackground, SoundPlus, SoundPlusDisabled, SoundIcon, SoundMinus, SoundMinusDisabled,
+			TitleScreen, PlayButton,
+			EndScreen, EndScreenTitle, PlayAgainButton, EndScreenTime, BestScore, NewBestScore,
+		};
+		enum class BarId { Storm, Resize, Pixelation, RainbowOutline, Night };
+		enum class FontId { Regular, Big, VeryBig, Gigantic };
+
 	private:
 		// En premier : alignés sur 16 octets (SIMD), ils évitent ainsi un trou de remplissage après les membres plus petits
 		DirectX::XMMATRIX matViewProj = DirectX::XMMATRIX();
 		DirectX::XMVECTOR camPosition = DirectX::XMVECTOR();
 
 		// Éléments de l'interface par identifiant : sprites et textes (spriteRenderer), barres (barRenderer)
-		std::map < std::string, std::unique_ptr<UIElement>> uiObjects;
-		std::map<std::string, std::unique_ptr<UIElement>> uiBars;
+		std::map<ObjectId, std::unique_ptr<UIElement>> uiObjects;
+		std::map<BarId, std::unique_ptr<UIElement>> uiBars;
 
 		// Doit vivre aussi longtemps que les polices créées à partir d'elle (déclarée avant fonts : détruite après)
 		std::unique_ptr<Gdiplus::PrivateFontCollection> fontCollection;
 		std::unique_ptr<Gdiplus::Font> font;
-		std::map<std::string, std::unique_ptr<Gdiplus::Font>> fonts;
+		std::map<FontId, std::unique_ptr<Gdiplus::Font>> fonts;
 		int width = 0;
 		int height = 0;
 		int originalWidth = 0;
@@ -61,8 +76,8 @@ namespace RocketRace
 		void SetFont(std::unique_ptr<Gdiplus::Font> newFont) noexcept {
 			font = std::move(newFont);
 		}
-		void AddFont(std::string id, std::unique_ptr<Gdiplus::Font> newFont) {
-			fonts.insert(std::pair{ id, std::move(newFont) });
+		void AddFont(FontId id, std::unique_ptr<Gdiplus::Font> newFont) {
+			fonts.try_emplace(id, std::move(newFont));
 		}
 		void UpdateSize(int w, int h) noexcept {
 			width = w;
@@ -72,22 +87,23 @@ namespace RocketRace
 		void HideAllUI() noexcept { isDisplayed = false; }
 		void ShowAllUI() noexcept { isDisplayed = true; }
 
-		void UpdateUIText(std::string id, const std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
-		void UpdateUITextColor(std::string id, DirectX::XMINT4 color) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->ChangeBrushColor(color); }
-		void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
-		void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }
-		void MoveUIObject(std::string id, float newX, float newY) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Move(uiObjects[id]->GetKey(), newX, newY); } }
-		void RotateUIObject(std::string id, float angle) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Rotate(uiObjects[id]->GetKey(), angle); } }
-		void HideUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { barRenderer->Hide(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = false; } }
-		void ShowUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { barRenderer->Show(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = true; } }
-		void MoveUIBar(std::string id, float newX, float newY) { if (uiBars.find(id) != uiBars.end()) { barRenderer->Move(uiBars[id]->GetKey(), newX, newY); } }
-		void UpdateUIBar(std::string id, float percentage) { if (uiBars.find(id) != uiBars.end()) barRenderer->SetPercentage(uiBars[id]->GetKey(), percentage); }
+		// at() : un élément jamais créé lève une exception au lieu d'être ignoré en silence
+		void UpdateUIText(ObjectId id, const std::wstring& text) { uiObjects.at(id)->Update(text); }
+		void UpdateUITextColor(ObjectId id, DirectX::XMINT4 color) { uiObjects.at(id)->ChangeBrushColor(color); }
+		void HideUIObject(ObjectId id) { UIElement& object = *uiObjects.at(id); spriteRenderer->Hide(object.GetKey()); object.isDisplayed = false; }
+		void ShowUIObject(ObjectId id) { UIElement& object = *uiObjects.at(id); spriteRenderer->Show(object.GetKey()); object.isDisplayed = true; }
+		void MoveUIObject(ObjectId id, float newX, float newY) { spriteRenderer->Move(uiObjects.at(id)->GetKey(), newX, newY); }
+		void RotateUIObject(ObjectId id, float angle) { spriteRenderer->Rotate(uiObjects.at(id)->GetKey(), angle); }
+		void HideUIBar(BarId id) { UIElement& bar = *uiBars.at(id); barRenderer->Hide(bar.GetKey()); bar.isDisplayed = false; }
+		void ShowUIBar(BarId id) { UIElement& bar = *uiBars.at(id); barRenderer->Show(bar.GetKey()); bar.isDisplayed = true; }
+		void MoveUIBar(BarId id, float newX, float newY) { barRenderer->Move(uiBars.at(id)->GetKey(), newX, newY); }
+		void UpdateUIBar(BarId id, float percentage) { barRenderer->SetPercentage(uiBars.at(id)->GetKey(), percentage); }
 		void UpdateMiniMap();
 
 		void Init();
-		void AddUIText(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 newBrushColor, DirectX::XMINT4 newBackgroundColor, std::string fontId, AlignmentLine, AlignmentCol, const std::function<void()>& action = nullptr);
-		void AddUIImage(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& action = nullptr);
-		void AddUIBar(std::string id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& action = nullptr);
+		void AddUIText(ObjectId id, DirectX::XMINT2 position, DirectX::XMINT2 size, DirectX::XMINT4 newBrushColor, DirectX::XMINT4 newBackgroundColor, FontId fontId, AlignmentLine, AlignmentCol, const std::function<void()>& action = nullptr);
+		void AddUIImage(ObjectId id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& action = nullptr);
+		void AddUIBar(BarId id, DirectX::XMINT2 position, DirectX::XMINT2 size, std::string texture, const std::function<void()>& action = nullptr);
 		void HandleInputs();
 		void UpdateUI();
 		void DetectClickOnButton(long x, long y);
