@@ -3,6 +3,7 @@
 
 #include "Core/WindowsEngine.h"
 #include "Device/DeviceD3D11.h"
+#include "Render/Texture/TextureManager.h"
 
 #include <DirectXMath.h>
 

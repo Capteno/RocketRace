@@ -1,7 +1,10 @@
 ﻿#include "stdafx.h"
+#include "Camera/CameraManager.h"
 #include "Core/WindowsEngine.h"
-#include "MeshObject/MeshRenderer.h"
+#include "Device/DeviceD3D11.h"
 #include "Effects/ShaderManager.h"
+#include "Light/LightManager.h"
+#include "MeshObject/MeshRenderer.h"
 #include "Utils/DXCreate.h"
 
 #include <DirectXMath.h>

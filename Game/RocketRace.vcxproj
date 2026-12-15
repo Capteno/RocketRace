@@ -214,6 +214,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Space\ColdBiome.cpp" />
     <ClCompile Include="Source\Effects\PostFX\Bloom.cpp" />
     <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp" />
+    <ClCompile Include="Source\Gameplay\ScoreManager.cpp" />
     <ClCompile Include="Source\Camera\CameraManager.cpp" />
     <ClCompile Include="Source\Effects\PostFX\RainbowOutline.cpp" />
     <ClCompile Include="Source\Resources\CreationWithBlender.cpp" />
@@ -374,6 +375,8 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Effects\PostFX\RenderTarget.h" />
     <ClInclude Include="Source\Gameplay\BonusMalusManager.h" />
     <ClInclude Include="Source\Gameplay\BoostTier.h" />
+    <ClInclude Include="Source\Gameplay\GameState.h" />
+    <ClInclude Include="Source\Gameplay\ScoreManager.h" />
     <ClInclude Include="Source\Camera\CameraManager.h" />
     <ClInclude Include="Source\Camera\CameraType.h" />
     <ClInclude Include="Source\Effects\PostFX\RainbowOutline.h" />

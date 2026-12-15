@@ -8,7 +8,6 @@
 
 #include <ImGui/imgui.h>
 
-#include <fstream>
 #include <memory>
 
 #define TIMER 1
@@ -40,7 +39,7 @@ namespace RocketRace
 		LoadingScreen::GetInstance().Init();
 
 		device->Present();
-		ReadScore();
+		ScoreManager::GetInstance().Load();
 
 		PhysXManager::GetInstance().InitPhysics();			// Initialisation de PhysX
 
@@ -397,26 +396,6 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 	// ======================================================================= AUTRES ===================================================================== //
 	// ==================================================================================================================================================== //
-
-	void WindowsEngine::SaveScore(float score) {
-		if (score > bestScore) {
-			std::ofstream fs(UserDataDir() / L"save.bin", std::ios::out | std::ios::binary | std::ios::trunc);
-			fs.write(reinterpret_cast<const char*>(&score), sizeof score);
-			fs.close();
-			bestScore = score;
-		}
-	}
-
-	void WindowsEngine::ReadScore() {
-		std::ifstream inFile(UserDataDir() / L"save.bin", std::ios::binary);
-		if (!inFile) {
-			bestScore = 0;
-			return ;  // Binary file doesn't exist
-		}
-
-		// Deserialize positions
-		inFile.read(reinterpret_cast<char*>(&bestScore), sizeof(bestScore));
-	}
 
 	void WindowsEngine::RandomResize() {
 		const int screenWidth = device->GetScreenWidth();

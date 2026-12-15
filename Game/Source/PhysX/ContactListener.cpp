@@ -6,8 +6,11 @@
 #include "GameObject/ObjectType.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Gameplay/BonusMalusManager.h"
+#include "Gameplay/GameState.h"
+#include "Gameplay/ScoreManager.h"
 #include "Space/Animals/Animal.h"
 #include "Space/PlanetManager.h"
+#include "UI/UIManager.h"
 #include "Utils/Chronometer.h"
 #include "Utils/Constants.h"
 #include "Utils/Random.h"
@@ -105,7 +108,7 @@ namespace RocketRace
 			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Storm) && isStormContactEnabled) {
 				WindowsEngine::GetInstance().SetGameState(GameState::EndScreen);
 				Chronometer::GetInstance().Pause();
-				WindowsEngine::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
+				ScoreManager::GetInstance().Save(Chronometer::GetInstance().Elapsed());
 				return;
 			}
 
@@ -213,7 +216,7 @@ namespace RocketRace
 		if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
 			WindowsEngine::GetInstance().SetGameState(GameState::EndScreen);
 			Chronometer::GetInstance().Pause();
-			WindowsEngine::GetInstance().SaveScore(Chronometer::GetInstance().Elapsed());
+			ScoreManager::GetInstance().Save(Chronometer::GetInstance().Elapsed());
 		}
 	}
 } // namespace RocketRace

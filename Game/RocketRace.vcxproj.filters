@@ -325,6 +325,9 @@
     <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp">
       <Filter>Source\Gameplay</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\ScoreManager.cpp">
+      <Filter>Source\Gameplay</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Effects\PostFX\RainbowOutline.cpp">
       <Filter>Source\Effects\PostFX</Filter>
     </ClCompile>
@@ -622,6 +625,12 @@
       <Filter>Source\Gameplay</Filter>
     </ClInclude>
     <ClInclude Include="Source\Gameplay\BoostTier.h">
+      <Filter>Source\Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\GameState.h">
+      <Filter>Source\Gameplay</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\ScoreManager.h">
       <Filter>Source\Gameplay</Filter>
     </ClInclude>
     <ClInclude Include="Source\Camera\CameraType.h">

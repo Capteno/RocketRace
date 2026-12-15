@@ -2,6 +2,7 @@
 #include "Particle/ParticleManager.h"
 
 #include "Core/WindowsEngine.h"
+#include "Gameplay/GameState.h"
 #include "Particle/ParticleSystem.h"
 #include "Utils/Constants.h"
 #include "Utils/util.h"

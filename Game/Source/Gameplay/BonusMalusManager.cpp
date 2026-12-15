@@ -1,8 +1,11 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Gameplay/BonusMalusManager.h"
 
 #include "Core/WindowsEngine.h"
 #include "Effects/PostFX/PostFXManager.h"
+#include "GameObject/Vehicle/VehicleManager.h"
+#include "Light/LightManager.h"
+#include "UI/UIManager.h"
 #include "Utils/Constants.h"
 
 #include <cmath>

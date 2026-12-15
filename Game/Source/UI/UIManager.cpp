@@ -2,11 +2,17 @@
 #include "UI/UIManager.h"
 
 #include "Audio/AudioManager.h"
+#include "Camera/CameraManager.h"
 #include "Camera/CameraType.h"
 #include "Core/WindowsEngine.h"
+#include "GameObject/Vehicle/VehicleManager.h"
 #include "Gameplay/BonusMalusManager.h"
+#include "Gameplay/GameState.h"
+#include "Gameplay/ScoreManager.h"
+#include "Input/InputManager.h"
 #include "MeshObject/MeshManager.h"
 #include "MeshObject/MiniMapMesh.h"
+#include "Space/SpaceManager.h"
 #include "UI/functions.h"
 #include "UI/TextRenderer.h"
 #include "UI/UIImage.h"
@@ -421,9 +427,9 @@ namespace RocketRace
 			ShowUIObject("victoryscreenTimer");
 			UpdateUIText("victoryscreenTimer", std::format(L"Time : {:.3f} sec", Chronometer::GetInstance().Elapsed()));
 
-			if (Chronometer::GetInstance().Elapsed() < WindowsEngine::GetInstance().GetBestScore()) {
+			if (Chronometer::GetInstance().Elapsed() < ScoreManager::GetInstance().GetBest()) {
 				ShowUIObject("victoryscreenBestScore");
-				UpdateUIText("victoryscreenBestScore", std::format(L"Personal Best : {:.3f} sec", WindowsEngine::GetInstance().GetBestScore()));
+				UpdateUIText("victoryscreenBestScore", std::format(L"Personal Best : {:.3f} sec", ScoreManager::GetInstance().GetBest()));
 
 				if (isFirstEndScreenCall) { 
 					AudioManager::GetInstance().StopAllEvents();	

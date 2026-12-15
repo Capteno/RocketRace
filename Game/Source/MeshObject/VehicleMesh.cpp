@@ -2,11 +2,11 @@
 #include "MeshObject/VehicleMesh.h"
 
 #include "Camera/CameraManager.h"
-#include "Core/WindowsEngine.h"
 #include "GameObject/Vehicle/VehicleManager.h"
-#include "Light/LightManager.h"
 #include "Light/LightId.h"
+#include "Light/LightManager.h"
 #include "MeshObject/MeshObject.h"
+#include "MeshObject/MeshRenderer.h"
 #include "MeshObject/Vertex.h"
 #include "Render/Texture/TextureManager.h"
 #include "Resources/ILoader.h"

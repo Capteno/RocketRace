@@ -7,6 +7,8 @@
 #include "Effects/ShaderManager.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Gameplay/BonusMalusManager.h"
+#include "Gameplay/GameState.h"
+#include "Gameplay/ScoreManager.h"
 #include "Input/InputManager.h"
 #include "Light/LightId.h"
 #include "Light/LightManager.h"
@@ -32,8 +34,6 @@ namespace RocketRace
 {
 	#define MAX_LOADSTRING 100
 
-	enum class GameState { TitleScreen, Countdown, Game, Pause, EndScreen, Loading };
-
 	// Le moteur : fenêtre Windows, boucle de jeu, et propriétaire de tous les managers.
 	// Variable locale de WinMain : les managers sont construits dans l'ordre de leur déclaration
 	// et détruits dans l'ordre inverse, avant la fin de main.
@@ -53,9 +53,6 @@ namespace RocketRace
 
 		void SetNight(bool value) noexcept { isNight = value; }
 		bool IsNight() noexcept { return isNight; }
-
-		void SaveScore(float score);
-		float GetBestScore() noexcept { return bestScore; }
 
 		void Quit() noexcept { isRunning = false; }
 
@@ -107,8 +104,6 @@ namespace RocketRace
 		void BeginRenderTransparent();
 		void EndRenderTransparent();
 
-		void ReadScore();
-
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
 		HWND hMainWnd = nullptr;				// handle Windows de la fenêtre principale
 		TCHAR windowClass[MAX_LOADSTRING]{};	// le nom de la classe de fenêtre principale
@@ -118,7 +113,6 @@ namespace RocketRace
 
 		GameState gameState = GameState::TitleScreen;
 		bool isRunning = true;
-		float bestScore = 0;
 		bool isNight = false;
 
 		std::unique_ptr<DeviceD3D11> device;	// Le dispositif de rendu : déclaré avant les managers, détruit après eux
@@ -127,6 +121,7 @@ namespace RocketRace
 		// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.
 		Profiler			profiler;
 		Chronometer			chronometer;
+		ScoreManager		scoreManager;
 		InputManager		inputManager;
 		AudioManager		audioManager;
 		PhysXManager		physXManager;
