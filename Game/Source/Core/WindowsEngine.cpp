@@ -1,8 +1,29 @@
 ﻿#include "stdafx.h"
 #include "Core/WindowsEngine.h"
 
+#include "Audio/AudioManager.h"
+#include "Camera/CameraManager.h"
+#include "Effects/PostFX/PostFXManager.h"
+#include "Effects/ShaderManager.h"
+#include "GameObject/Vehicle/VehicleManager.h"
+#include "Gameplay/BonusMalusManager.h"
+#include "Gameplay/ScoreManager.h"
+#include "Input/InputManager.h"
+#include "Light/LightManager.h"
+#include "MeshObject/MeshManager.h"
+#include "MeshObject/MeshRenderer.h"
+#include "Particle/ParticleManager.h"
+#include "PhysX/PhysXManager.h"
+#include "Render/Texture/TextureManager.h"
 #include "resource.h"
+#include "Space/PlanetManager.h"
+#include "Space/SpaceManager.h"
+#include "UI/ImGuiManager.h"
+#include "UI/LoadingScreen.h"
+#include "UI/UIManager.h"
+#include "Utils/Chronometer.h"
 #include "Utils/Constants.h"
+#include "Utils/Profiler.h"
 #include "Utils/Random.h"
 #include "Utils/util.h"
 
@@ -17,6 +38,35 @@ extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg
 
 namespace RocketRace
 {
+	// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.
+	// Chacun s'enregistre dans son Singleton : le reste du code y accède par X::GetInstance().
+	struct WindowsEngine::Managers
+	{
+		Profiler			profiler;
+		Chronometer			chronometer;
+		ScoreManager		scoreManager;
+		InputManager		inputManager;
+		AudioManager		audioManager;
+		PhysXManager		physXManager;
+		TextureManager		textureManager;
+		MeshManager			meshManager;
+		ShaderManager		shaderManager;
+		CameraManager		cameraManager;
+		LightManager		lightManager;
+		MeshRenderer		meshRenderer;
+		VehicleManager		vehicleManager;
+		PlanetManager		planetManager;
+		SpaceManager		spaceManager;
+		ParticleManager		particleManager;
+		BonusMalusManager	bonusMalusManager;
+		PostFXManager		postFXManager;
+		UIManager			uiManager;
+		LoadingScreen		loadingScreen;
+		ImGuiManager		imGuiManager;
+	};
+
+	WindowsEngine::WindowsEngine() : managers(std::make_unique<Managers>()) {}
+
 	// ==================================================================================================================================================== //
 	// ================================================================== INITIALISATION ================================================================== //
 	// ==================================================================================================================================================== //

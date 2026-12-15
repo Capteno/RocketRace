@@ -1,29 +1,8 @@
 ﻿#pragma once
 
-#include "Audio/AudioManager.h"
-#include "Camera/CameraManager.h"
 #include "Device/DeviceD3D11.h"
-#include "Effects/PostFX/PostFXManager.h"
-#include "Effects/ShaderManager.h"
-#include "GameObject/Vehicle/VehicleManager.h"
-#include "Gameplay/BonusMalusManager.h"
 #include "Gameplay/GameState.h"
-#include "Gameplay/ScoreManager.h"
-#include "Input/InputManager.h"
 #include "Light/LightId.h"
-#include "Light/LightManager.h"
-#include "MeshObject/MeshManager.h"
-#include "MeshObject/MeshRenderer.h"
-#include "Particle/ParticleManager.h"
-#include "PhysX/PhysXManager.h"
-#include "Render/Texture/TextureManager.h"
-#include "Space/PlanetManager.h"
-#include "Space/SpaceManager.h"
-#include "UI/ImGuiManager.h"
-#include "UI/LoadingScreen.h"
-#include "UI/UIManager.h"
-#include "Utils/Chronometer.h"
-#include "Utils/Profiler.h"
 #include "Utils/Singleton.h"
 
 #include <chrono>
@@ -40,10 +19,12 @@ namespace RocketRace
 	class WindowsEngine final : public Singleton<WindowsEngine>
 	{
 	public:
+		WindowsEngine();
+		~WindowsEngine();
+
 		void SetWindowsAppInstance(HINSTANCE hInstance) noexcept;
 		bool Initialize();
 		void Run();
-		~WindowsEngine();
 
 		DeviceD3D11* GetDevice() const noexcept { return device.get(); }
 		HWND GetHWND() const noexcept { return hMainWnd; }
@@ -117,29 +98,10 @@ namespace RocketRace
 
 		std::unique_ptr<DeviceD3D11> device;	// Le dispositif de rendu : déclaré avant les managers, détruit après eux
 
-		// Les managers, accessibles partout via X::GetInstance().
-		// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.
-		Profiler			profiler;
-		Chronometer			chronometer;
-		ScoreManager		scoreManager;
-		InputManager		inputManager;
-		AudioManager		audioManager;
-		PhysXManager		physXManager;
-		TextureManager		textureManager;
-		MeshManager			meshManager;
-		ShaderManager		shaderManager;
-		CameraManager		cameraManager;
-		LightManager		lightManager;
-		MeshRenderer		meshRenderer;
-		VehicleManager		vehicleManager;
-		PlanetManager		planetManager;
-		SpaceManager		spaceManager;
-		ParticleManager		particleManager;
-		BonusMalusManager	bonusMalusManager;
-		PostFXManager		postFXManager;
-		UIManager			uiManager;
-		LoadingScreen		loadingScreen;
-		ImGuiManager		imGuiManager;
+		// Tous les managers, définis dans WindowsEngine.cpp (pimpl) : ce fichier n'a pas à inclure leurs en-têtes.
+		// Déclaré après device, donc détruit avant lui.
+		struct Managers;
+		std::unique_ptr<Managers> managers;
 	};
 
 } // namespace RocketRace
