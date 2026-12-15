@@ -1,9 +1,9 @@
 cbuffer Params
 {
 	float4x4	matWorldViewProj;	// la matrice totale
-	float4		vAMat;				// la valeur ambiante du matériau
-	float		bTex;				// Booléen pour la présence de texture
-	float3		padding;			// Ne sert à rien, garanti le multiple de 16
+	float4		vAMat;				// la valeur ambiante du matÃ©riau
+	float		bTex;				// BoolÃ©en pour la prÃ©sence de texture
+	float3		padding;			// Ne sert Ã  rien, garanti le multiple de 16
 }
 
 struct VSOutput

@@ -1,21 +1,21 @@
 #include "PostFX.fxh"
 
 static const float3 HEADLIGHT_GLOW = float3(1.0, 1.0, 0.2); // couleur du halo des phares (jaune)
-static const float3 REARLIGHT_GLOW = float3(1.0, 0.2, 0.2); // couleur du halo des feux arrière (rouge)
+static const float3 REARLIGHT_GLOW = float3(1.0, 0.2, 0.2); // couleur du halo des feux arriÃ¨re (rouge)
 
 static const float DIFFUSION = 10.0f; // Coefficient de diffusion pour le bloom.
 
 cbuffer Params
 {
-	float BloomIntensityHL; // Intensité du bloom des headlights
-	float BloomIntensityRL; // Intensité du bloom des rearlights
+	float BloomIntensityHL; // IntensitÃ© du bloom des headlights
+	float BloomIntensityRL; // IntensitÃ© du bloom des rearlights
 	int   BlurRadius; // Rayon du flou gaussien.
-	float padding; // Ne sert à rien, garanti le multiple de 16
+	float padding; // Ne sert Ã  rien, garanti le multiple de 16
 }
 
-Texture2D bloomTexture; // Texture du bloom flouté (passe Combine).
+Texture2D bloomTexture; // Texture du bloom floutÃ© (passe Combine).
 
-// Étape 1 : Extraction des zones lumineuses
+// Ã‰tape 1 : Extraction des zones lumineuses
 float4 ExtractBrightAreasPS(VSOutput input) : SV_Target
 {
 	float4 color = sourceTexture.Sample(linearClamp, input.uv);
@@ -37,7 +37,7 @@ float4 ExtractBrightAreasPS(VSOutput input) : SV_Target
 	}
 }
 
-// Étape 2 : Flou horizontal
+// Ã‰tape 2 : Flou horizontal
 float4 BlurHorizontalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
@@ -57,7 +57,7 @@ float4 BlurHorizontalPS(VSOutput input) : SV_Target
 	return blurredColor / sumWeights;
 }
 
-// Étape 3 : Flou vertical
+// Ã‰tape 3 : Flou vertical
 float4 BlurVerticalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
@@ -77,12 +77,12 @@ float4 BlurVerticalPS(VSOutput input) : SV_Target
 	return blurredColor / sumWeights;
 }
 
-// Étape 4 : Combinaison avec la scène originale
+// Ã‰tape 4 : Combinaison avec la scÃ¨ne originale
 float4 CombinePS(VSOutput input) : SV_Target
 {
 	float4 original = sourceTexture.Sample(linearClamp, input.uv);
 	float4 blurred = bloomTexture.Sample(linearClamp, input.uv);
-	return original + blurred; // Ajouter le bloom à la scène
+	return original + blurred; // Ajouter le bloom Ã  la scÃ¨ne
 }
 
 // Techniques

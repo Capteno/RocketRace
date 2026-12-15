@@ -2,7 +2,7 @@ cbuffer Params
 {
 	float4x4 matWVP; // la matrice de travail
 	float percentage; // le pourcentage de remplissage de la barre
-	float3 padding; // Ne sert à rien, garanti le multiple de 16
+	float3 padding; // Ne sert Ã  rien, garanti le multiple de 16
 }
 struct VSOutput
 {
@@ -14,12 +14,12 @@ VSOutput BarVS(float4 Pos : POSITION, float2 uv : TEXCOORD)
 	VSOutput output = (VSOutput) 0;
 	output.Pos = mul(Pos, matWVP);
 	//output.Pos.z = output.Pos.w;
-// Coordonnées d’application de texture
+// CoordonnÃ©es dâ€™application de texture
 	output.uv = uv;
 	return output;
 }
 Texture2D sourceTexture; // la texture
-SamplerState anisotropicWrap; // l’état de sampling
+SamplerState anisotropicWrap; // lâ€™Ã©tat de sampling
 float4 BarPS(VSOutput vs) : SV_Target
 {
 	float4 couleurTexture;

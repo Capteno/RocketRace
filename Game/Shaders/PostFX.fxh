@@ -1,4 +1,4 @@
-// Commun à tous les post-effets : triangle plein écran, texture d'entrée et sampler.
+// Commun Ã  tous les post-effets : triangle plein Ã©cran, texture d'entrÃ©e et sampler.
 
 struct VSOutput
 {
@@ -6,7 +6,7 @@ struct VSOutput
 	float2 uv : TEXCOORD0;
 };
 
-// Un seul triangle qui déborde de l'écran, généré sans vertex buffer : côté C++, Draw(3, 0).
+// Un seul triangle qui dÃ©borde de l'Ã©cran, gÃ©nÃ©rÃ© sans vertex buffer : cÃ´tÃ© C++, Draw(3, 0).
 // id 0, 1, 2 -> uv (0,0), (2,0), (0,2) -> Pos (-1,1), (3,1), (-1,-3).
 VSOutput FullscreenVS(uint id : SV_VertexID)
 {
@@ -16,9 +16,9 @@ VSOutput FullscreenVS(uint id : SV_VertexID)
 	return output;
 }
 
-Texture2D sourceTexture; // image d'entrée de la passe
+Texture2D sourceTexture; // image d'entrÃ©e de la passe
 
-SamplerState linearClamp // linéaire en CLAMP : un post-effet ne doit pas lire le bord opposé de l'écran
+SamplerState linearClamp // linÃ©aire en CLAMP : un post-effet ne doit pas lire le bord opposÃ© de l'Ã©cran
 {
 	Filter = MIN_MAG_MIP_LINEAR;
 	AddressU = Clamp;

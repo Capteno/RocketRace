@@ -4,8 +4,8 @@ cbuffer Params
 {
 	float   contrastTreshold;   // Seuil de contraste pour le flou.
 	float   relativeThreshold;  // Seuil de contraste relatif pour le flou.
-	float   subpixelBlending;   // Facteur de mélange des sous-pixels.
-	float   padding;        // Ne sert à rien, garanti le multiple de 16
+	float   subpixelBlending;   // Facteur de mÃ©lange des sous-pixels.
+	float   padding;        // Ne sert Ã  rien, garanti le multiple de 16
 }
 
 // Textures et samplers

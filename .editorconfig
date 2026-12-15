@@ -8,7 +8,8 @@ charset = utf-8-bom
 indent_style = tab
 indent_size = 4
 
-[*.fx]
+[*.{fx,fxh}]
+charset = utf-8
 indent_style = tab
 indent_size = 4
 
@@ -25,3 +26,7 @@ indent_size = 2
 charset = utf-8
 indent_style = space
 indent_size = 2
+
+# rc.exe lit le .rc en cp1252 (#pragma code_page(1252)) et resource.h avec lui : pas d'UTF-8 ici
+[{RocketRace.rc,resource.h}]
+charset = latin1

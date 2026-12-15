@@ -1,6 +1,6 @@
 #include "PostFX.fxh"
 
-static const float PIXEL_SIZE = 18.0; // côté d'un bloc, en pixels d'écran
+static const float PIXEL_SIZE = 18.0; // cÃ´tÃ© d'un bloc, en pixels d'Ã©cran
 
 float4 PixelationPS(VSOutput vs) : SV_Target
 {

@@ -25,7 +25,7 @@ VSOutput SkyBoxVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TE
 }
 
 TextureCube sourceTexture; // la texture
-SamplerState anisotropicWrap; // l’état de sampling 
+SamplerState anisotropicWrap; // lâ€™Ã©tat de sampling 
 
 float4 SkyBoxPS(VSOutput vs) : SV_Target
 {

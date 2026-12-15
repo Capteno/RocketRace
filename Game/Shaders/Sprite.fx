@@ -12,12 +12,12 @@ VSOutput SpriteVS(float4 Pos : POSITION, float2 uv : TEXCOORD)
 	VSOutput output = (VSOutput) 0;
 	output.Pos = mul(Pos, matWVP);
 	//output.Pos.z = output.Pos.w;
-// Coordonnées d’application de texture
+// CoordonnÃ©es dâ€™application de texture
 	output.uv = uv;
 	return output;
 }
 Texture2D sourceTexture; // la texture
-SamplerState anisotropicWrap; // l’état de sampling
+SamplerState anisotropicWrap; // lâ€™Ã©tat de sampling
 float4 SpritePS(VSOutput vs) : SV_Target
 {
 	float4 couleurTexture;

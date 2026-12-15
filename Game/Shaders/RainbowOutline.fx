@@ -4,7 +4,7 @@ static const int BLUR_RADIUS = 20;
 
 cbuffer Params
 {
-	float4 Color; // Couleur à comparer
+	float4 Color; // Couleur Ã  comparer
 }
 
 float ComputeLuminance(float3 color)
@@ -39,7 +39,7 @@ float4 ColorPS(VSOutput vs) : SV_Target
 	return abs(Color - couleur);
 }
 
-// Étape 2 : Flou horizontal
+// Ã‰tape 2 : Flou horizontal
 float4 BlurHorizontalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
@@ -59,7 +59,7 @@ float4 BlurHorizontalPS(VSOutput input) : SV_Target
 	return blurredColor / sumWeights;
 }
 
-// Étape 3 : Flou vertical
+// Ã‰tape 3 : Flou vertical
 float4 BlurVerticalPS(VSOutput input) : SV_Target
 {
 	int dimX, dimY;
@@ -79,7 +79,7 @@ float4 BlurVerticalPS(VSOutput input) : SV_Target
 	return blurredColor / sumWeights;
 }
 
-// Étape 4 : halo flou + contours nets. La scène n'est pas réaffichée : contours sur fond noir, voulu.
+// Ã‰tape 4 : halo flou + contours nets. La scÃ¨ne n'est pas rÃ©affichÃ©e : contours sur fond noir, voulu.
 float4 CombinePS(VSOutput input) : SV_Target
 {
 	float4 halo = sourceTexture.Sample(linearClamp, input.uv);

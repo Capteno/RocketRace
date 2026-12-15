@@ -1,41 +1,41 @@
 struct LightParams
 {
-	float4x4 matWorldViewProj; // les matrices totales des sources d’éclairage
-	float4 Position; // Position de la lumière
+	float4x4 matWorldViewProj; // les matrices totales des sources dâ€™Ã©clairage
+	float4 Position; // Position de la lumiÃ¨re
 	float4 Ambient; // Composante ambiante
 	float4 Diffuse; // Composante diffuse
-	float4 Specular; // Composante spéculaire
-	bool isSpot; // Booléen pour la présence d’un spot
-	bool isProj; // Booléen pour la présence d’une projection
-	bool isReductionAmbient; // Booléen pour la réduction de l’ambiante
-	float maxDistanceAmbient; // Distance maximale pour la réduction de l’ambiante
+	float4 Specular; // Composante spÃ©culaire
+	bool isSpot; // BoolÃ©en pour la prÃ©sence dâ€™un spot
+	bool isProj; // BoolÃ©en pour la prÃ©sence dâ€™une projection
+	bool isReductionAmbient; // BoolÃ©en pour la rÃ©duction de lâ€™ambiante
+	float maxDistanceAmbient; // Distance maximale pour la rÃ©duction de lâ€™ambiante
 	float nearPlane; // Plans de la projection : retrouver la vraie distance depuis la shadow map (spots)
 	float farPlane;
-	float attenuationRange; // Distance où un spot s'éteint, indépendante des plans
-	float padding; // Ne sert à rien, garanti le multiple de 16
+	float attenuationRange; // Distance oÃ¹ un spot s'Ã©teint, indÃ©pendante des plans
+	float padding; // Ne sert Ã  rien, garanti le multiple de 16
 };
 
 static const int NB_LIGHTS = 9;
 
-static const float3 HEADLIGHT_MATERIAL_KEY = float3(1.0, 0.886850, 0.0); // couleur ambiante du matériau des phares (modèle Blender) : sert à les reconnaître
-static const float3 REARLIGHT_MATERIAL_KEY = float3(1.0, 0.172802, 0.210455); // idem pour les feux arrière
+static const float3 HEADLIGHT_MATERIAL_KEY = float3(1.0, 0.886850, 0.0); // couleur ambiante du matÃ©riau des phares (modÃ¨le Blender) : sert Ã  les reconnaÃ®tre
+static const float3 REARLIGHT_MATERIAL_KEY = float3(1.0, 0.172802, 0.210455); // idem pour les feux arriÃ¨re
 
 cbuffer Params
 {
 	float4x4    matWorldViewProj;       // la matrice totale
 	float4x4    matWorld;               // matrice de transformation dans le monde
     
-	float4      vCamera;                // la position de la caméra
+	float4      vCamera;                // la position de la camÃ©ra
     
-	LightParams lights[NB_LIGHTS];      // la position de la source d’éclairage (Point)
+	LightParams lights[NB_LIGHTS];      // la position de la source dâ€™Ã©clairage (Point)
     
-	float4      vAMat;                  // la valeur ambiante du matériau
-	float4      vDMat;                  // la valeur diffuse du matériau
-	float4      vSMat;                  // la valeur spéculaire du matériau
+	float4      vAMat;                  // la valeur ambiante du matÃ©riau
+	float4      vDMat;                  // la valeur diffuse du matÃ©riau
+	float4      vSMat;                  // la valeur spÃ©culaire du matÃ©riau
     
-	float       puissance;              // la puissance de spécularité
-	float       bTex;                   // Booléen pour la présence de texture
-	float2      padding;                // Ne sert à rien, garanti le multiple de 16
+	float       puissance;              // la puissance de spÃ©cularitÃ©
+	float       bTex;                   // BoolÃ©en pour la prÃ©sence de texture
+	float2      padding;                // Ne sert Ã  rien, garanti le multiple de 16
 }
 
 struct VSOutput
@@ -87,7 +87,7 @@ VSOutput PhongVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEX
 }
 
 Texture2D sourceTexture; // la texture
-SamplerState anisotropicWrap; // l’état de sampling 
+SamplerState anisotropicWrap; // lâ€™Ã©tat de sampling 
 
 Texture2DArray ShadowMaps;
 
@@ -100,10 +100,10 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 	// Valeur de la composante diffuse
 	float3 diff = saturate(dot(N, L));
     
-	// R = 2 * (N.L) * N – L
+	// R = 2 * (N.L) * N â€“ L
 	float3 R = normalize(2 * diff * N - L);
     
-	// Calcul de la spécularité
+	// Calcul de la spÃ©cularitÃ©
 	float3 S = pow(saturate(dot(R, V)), puissance);
     
 	if (bTex > 0)

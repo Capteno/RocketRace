@@ -6,11 +6,11 @@ cbuffer Params
 struct VSOutput
 {
 	float4 Pos : SV_Position;
-	float4 clipPos : TEXCOORD0; // = Pos, lisible dans le PS : la position dans la shadow map sans connaître sa taille
+	float4 clipPos : TEXCOORD0; // = Pos, lisible dans le PS : la position dans la shadow map sans connaÃ®tre sa taille
 };
 
 Texture2D sourceTexture; // masque du projecteur (passe 3)
-SamplerState linearClamp; // l’état de sampling 
+SamplerState linearClamp; // lâ€™Ã©tat de sampling 
 
 VSOutput ShadowMapVS(float4 Pos : POSITION, float3 Normale : NORMAL, float2 uv : TEXCOORD)
 {
