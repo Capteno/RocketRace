@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include "Effects/PostFX/PostFX.h"
-#include "Effects/PostFX/RenderTarget.h"
+#include "Render/PostFX/PostFX.h"
+#include "Render/PostFX/RenderTarget.h"
 
 namespace RocketRace
 {

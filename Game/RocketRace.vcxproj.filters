@@ -25,10 +25,7 @@
     <Filter Include="Source\Device">
       <UniqueIdentifier>{582df486-0ddc-4f21-85fe-e820e965d21a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Effects">
-      <UniqueIdentifier>{35005452-4044-4f7e-8376-2540b9ff194b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source\Effects\PostFX">
+    <Filter Include="Source\Render\PostFX">
       <UniqueIdentifier>{74df4f69-cb5e-46b3-adb0-834d753d65ba}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source\GameObject">
@@ -118,8 +115,8 @@
     <ClCompile Include="Source\MeshObject\StormMesh.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\MeshObject\Vertex.cpp">
-      <Filter>Source\MeshObject</Filter>
+    <ClCompile Include="Source\Render\Vertex.cpp">
+      <Filter>Source\Render</Filter>
     </ClCompile>
     <ClCompile Include="Source\stdafx.cpp">
       <Filter>Source</Filter>
@@ -199,11 +196,11 @@
     <ClCompile Include="Source\Render\QuadRenderer.cpp">
       <Filter>Source\Render</Filter>
     </ClCompile>
-    <ClCompile Include="Source\UI\SpriteVertex.cpp">
-      <Filter>Source\UI</Filter>
+    <ClCompile Include="Source\Render\SpriteVertex.cpp">
+      <Filter>Source\Render</Filter>
     </ClCompile>
-    <ClCompile Include="Source\MeshObject\BoundingBox.cpp">
-      <Filter>Source\MeshObject</Filter>
+    <ClCompile Include="Source\Render\BoundingBox.cpp">
+      <Filter>Source\Render</Filter>
     </ClCompile>
     <ClCompile Include="Source\Utils\Chronometer.cpp">
       <Filter>Source\Utils</Filter>
@@ -265,8 +262,8 @@
     <ClCompile Include="Source\Light\LightManager.cpp">
       <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\Shader.cpp">
-      <Filter>Source\Effects</Filter>
+    <ClCompile Include="Source\Render\Shader.cpp">
+      <Filter>Source\Render</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\WarmBiome.cpp">
       <Filter>Source\Space</Filter>
@@ -277,11 +274,11 @@
     <ClCompile Include="Source\MeshObject\MiniMapMesh.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\PostFXManager.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\PostFXManager.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\SimplePostFX.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\SimplePostFX.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
     <ClCompile Include="Source\UI\LoadingScreen.cpp">
       <Filter>Source\UI</Filter>
@@ -295,11 +292,11 @@
     <ClCompile Include="Source\Particle\ParticleSystem.cpp">
       <Filter>Source\Particle</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\Bloom.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\Bloom.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\FXAA.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\FXAA.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\Animals\Penguin.cpp">
       <Filter>Source\Space\Animals</Filter>
@@ -328,23 +325,27 @@
     <ClCompile Include="Source\Gameplay\ScoreManager.cpp">
       <Filter>Source\Gameplay</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\RainbowOutline.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\RainbowOutline.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\RadialBlur.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\RadialBlur.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
     <ClCompile Include="Source\Light\TunnelFloodlight.cpp">
       <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Effects\PostFX\PostFX.cpp">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClCompile Include="Source\Render\PostFX\PostFX.cpp">
+      <Filter>Source\Render\PostFX</Filter>
     </ClCompile>
     <ClCompile Include="Source\GameObject\PhysicsBody.cpp">
       <Filter>Source\GameObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\MeshObject\Mesh.cpp" />
-    <ClCompile Include="Source\MeshObject\MeshRenderer.cpp" />
+    <ClCompile Include="Source\Render\Mesh.cpp">
+      <Filter>Source\Render</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Render\MeshRenderer.cpp">
+      <Filter>Source\Render</Filter>
+    </ClCompile>
     <ClCompile Include="Source\GameObject\GameObject.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -363,8 +364,8 @@
     <ClInclude Include="Source\MeshObject\Drawable.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\Vertex.h">
-      <Filter>Source\MeshObject</Filter>
+    <ClInclude Include="Source\Render\Vertex.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\Singleton.h">
       <Filter>Source\Utils</Filter>
@@ -465,8 +466,8 @@
     <ClInclude Include="Source\Render\QuadRenderer.h">
       <Filter>Source\Render</Filter>
     </ClInclude>
-    <ClInclude Include="Source\UI\SpriteVertex.h">
-      <Filter>Source\UI</Filter>
+    <ClInclude Include="Source\Render\SpriteVertex.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="Source\UI\TextRenderer.h">
       <Filter>Source\UI</Filter>
@@ -549,11 +550,11 @@
     <ClInclude Include="Source\UI\LoadingScreen.h">
       <Filter>Source\UI</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\Shader.h">
-      <Filter>Source\Effects</Filter>
+    <ClInclude Include="Source\Render\Shader.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\ShaderManager.h">
-      <Filter>Source\Effects</Filter>
+    <ClInclude Include="Source\Render\ShaderManager.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="Source\Space\WarmBiome.h">
       <Filter>Source\Space</Filter>
@@ -564,8 +565,8 @@
     <ClInclude Include="Source\MeshObject\MiniMapMesh.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Utils\Frustum.h">
-      <Filter>Source\Utils</Filter>
+    <ClInclude Include="Source\Render\Frustum.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\Profiler.h">
       <Filter>Source\Utils</Filter>
@@ -573,11 +574,11 @@
     <ClInclude Include="Source\Utils\Random.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\PostFXManager.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\PostFXManager.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\PostFX.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\PostFX.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
     <ClInclude Include="Source\Particle\ParticleRenderer.h">
       <Filter>Source\Particle</Filter>
@@ -588,14 +589,14 @@
     <ClInclude Include="Source\Particle\ParticleSystem.h">
       <Filter>Source\Particle</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\FXAA.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\FXAA.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\Bloom.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\Bloom.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\RenderTarget.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\RenderTarget.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
     <ClInclude Include="Source\Particle\ParticleType.h">
       <Filter>Source\Particle</Filter>
@@ -636,14 +637,14 @@
     <ClInclude Include="Source\Camera\CameraType.h">
       <Filter>Source\Camera</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\SimplePostFX.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\SimplePostFX.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\RainbowOutline.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\RainbowOutline.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Effects\PostFX\RadialBlur.h">
-      <Filter>Source\Effects\PostFX</Filter>
+    <ClInclude Include="Source\Render\PostFX\RadialBlur.h">
+      <Filter>Source\Render\PostFX</Filter>
     </ClInclude>
     <ClInclude Include="Source\Light\TunnelFloodlight.h">
       <Filter>Source\Light</Filter>
@@ -651,23 +652,23 @@
     <ClInclude Include="Source\GameObject\PhysicsBody.h">
       <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\Mesh.h">
-      <Filter>Source\MeshObject</Filter>
+    <ClInclude Include="Source\Render\Mesh.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\BoundingBox.h">
-      <Filter>Source\MeshObject</Filter>
+    <ClInclude Include="Source\Render\BoundingBox.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\Material.h">
-      <Filter>Source\MeshObject</Filter>
+    <ClInclude Include="Source\Render\Material.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\MeshRenderer.h">
-      <Filter>Source\MeshObject</Filter>
+    <ClInclude Include="Source\Render\MeshRenderer.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="Source\GameObject\Transform.h">
       <Filter>Source\GameObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\MeshManager.h">
-      <Filter>Source\MeshObject</Filter>
+    <ClInclude Include="Source\Render\MeshManager.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="resource.h" />
   </ItemGroup>

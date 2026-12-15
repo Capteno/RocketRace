@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "UI/SpriteVertex.h"
+#include "Render/SpriteVertex.h"
 
 namespace RocketRace
 {

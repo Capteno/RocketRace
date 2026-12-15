@@ -2,12 +2,12 @@
 #include "MeshObject/StormMesh.h"
 
 #include "Camera/CameraManager.h"
-#include "Effects/ShaderManager.h"
 #include "Light/LightManager.h"
-#include "MeshObject/MeshManager.h"
-#include "MeshObject/MeshRenderer.h"
-#include "MeshObject/Vertex.h"
+#include "Render/MeshManager.h"
+#include "Render/MeshRenderer.h"
+#include "Render/ShaderManager.h"
 #include "Render/Texture/Texture.h"
+#include "Render/Vertex.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>

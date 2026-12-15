@@ -2,8 +2,8 @@
 #include "MeshObject/Drawable.h"
 
 #include "Core/WindowsEngine.h"
-#include "Effects/ShaderManager.h"
-#include "MeshObject/Vertex.h"
+#include "Render/ShaderManager.h"
+#include "Render/Vertex.h"
 #include "Utils/DXCreate.h"
 
 #include <d3dx11effect.h>

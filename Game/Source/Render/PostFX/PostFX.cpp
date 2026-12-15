@@ -1,10 +1,10 @@
 ﻿#include "stdafx.h"
-#include "Effects/PostFX/PostFX.h"
+#include "Render/PostFX/PostFX.h"
 
 #include "Core/WindowsEngine.h"
-#include "Effects/Shader.h"
-#include "Effects/ShaderManager.h"
-#include "MeshObject/Vertex.h"
+#include "Render/Shader.h"
+#include "Render/ShaderManager.h"
+#include "Render/Vertex.h"
 
 namespace RocketRace
 {

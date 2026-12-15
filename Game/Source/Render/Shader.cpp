@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "Effects/Shader.h"
+#include "Render/Shader.h"
 
 #include "Core/WindowsEngine.h"
 #include "Utils/Paths.h"

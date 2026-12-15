@@ -2,7 +2,7 @@
 #include "Device/DeviceD3D11.h"
 #include "GameObject/Transform.h"
 #include "Light/LightId.h"
-#include "MeshObject/Mesh.h"
+#include "Render/Mesh.h"
 
 #include <d3dx11effect.h>
 

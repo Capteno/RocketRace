@@ -2,7 +2,7 @@
 #include "Space/WarmBiome.h"
 
 #include "GameObject/ObjectType.h"
-#include "MeshObject/MeshManager.h"
+#include "Render/MeshManager.h"
 #include "Resources/OBJLoader.h"
 #include "Space/Animals/Cow.h"
 #include "Space/CreationWithBlender.h"

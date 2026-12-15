@@ -2,10 +2,10 @@
 #include "GameObject/Vehicle/Vehicle.h"
 
 #include "Audio/AudioManager.h"
-#include "Effects/PostFX/PostFXManager.h"
 #include "GameObject/ObjectType.h"
 #include "MeshObject/Drawable.h"
 #include "PhysX/PhysXManager.h"
+#include "Render/PostFX/PostFXManager.h"
 #include "Utils/Constants.h"
 
 #include <PxPhysicsAPI.h>

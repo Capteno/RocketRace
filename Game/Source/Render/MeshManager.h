@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "MeshObject/Mesh.h"
+#include "Render/Mesh.h"
 #include "Resources/OBJLoader.h"
 #include "Utils/Singleton.h"
 

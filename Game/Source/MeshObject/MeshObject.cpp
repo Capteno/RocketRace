@@ -4,8 +4,8 @@
 #include "Camera/CameraManager.h"
 #include "Light/LightId.h"
 #include "Light/LightManager.h"
-#include "MeshObject/MeshManager.h"
-#include "MeshObject/MeshRenderer.h"
+#include "Render/MeshManager.h"
+#include "Render/MeshRenderer.h"
 #include "Resources/ILoader.h"
 
 using namespace DirectX;

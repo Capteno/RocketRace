@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
-#include "Effects/PostFX/Bloom.h"
+#include "Render/PostFX/Bloom.h"
 
-#include "Effects/PostFX/PostFXManager.h"
+#include "Render/PostFX/PostFXManager.h"
 
 namespace RocketRace
 {

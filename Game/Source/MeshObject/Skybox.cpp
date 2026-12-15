@@ -2,10 +2,10 @@
 #include "MeshObject/Skybox.h"
 
 #include "Camera/CameraManager.h"
-#include "Effects/ShaderManager.h"
-#include "MeshObject/MeshManager.h"
-#include "MeshObject/Vertex.h"
+#include "Render/MeshManager.h"
+#include "Render/ShaderManager.h"
 #include "Render/Texture/Texture.h"
+#include "Render/Vertex.h"
 #include "Space/PlanetManager.h"
 #include "Utils/DXCreate.h"
 

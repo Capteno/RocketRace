@@ -5,7 +5,7 @@
 #include "Camera/VehicleCamera.h"
 #include "Light/LightId.h"
 #include "MeshObject/Drawable.h"
-#include "Utils/Frustum.h"
+#include "Render/Frustum.h"
 #include "Utils/Singleton.h"
 
 #include <array>

@@ -1,12 +1,12 @@
 ﻿#pragma once
 
 #include "Device/DeviceD3D11.h"
-#include "Effects/PostFX/Bloom.h"
-#include "Effects/PostFX/RainbowOutline.h"
-#include "Effects/PostFX/FXAA.h"
-#include "Effects/PostFX/SimplePostFX.h"
-#include "Effects/PostFX/RadialBlur.h"
-#include "Effects/PostFX/RenderTarget.h"
+#include "Render/PostFX/Bloom.h"
+#include "Render/PostFX/FXAA.h"
+#include "Render/PostFX/RadialBlur.h"
+#include "Render/PostFX/RainbowOutline.h"
+#include "Render/PostFX/RenderTarget.h"
+#include "Render/PostFX/SimplePostFX.h"
 #include "Utils/Singleton.h"
 
 #include <memory>

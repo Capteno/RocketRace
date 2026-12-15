@@ -1,10 +1,10 @@
 ﻿#include "stdafx.h"
 #include "MeshObject/MiniMapMesh.h"
 
-#include "Effects/ShaderManager.h"
-#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
-#include "MeshObject/Vertex.h"
+#include "Render/MeshManager.h"
+#include "Render/ShaderManager.h"
+#include "Render/Vertex.h"
 #include "UI/UIManager.h"
 #include "Utils/DXCreate.h"
 

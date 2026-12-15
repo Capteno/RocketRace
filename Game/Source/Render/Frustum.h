@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "MeshObject/BoundingBox.h"
+#include "Render/BoundingBox.h"
 
 #include <DirectXMath.h>
 

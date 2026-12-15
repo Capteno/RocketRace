@@ -2,8 +2,8 @@
 #include "Render/QuadRenderer.h"
 
 #include "Core/WindowsEngine.h"
-#include "Effects/ShaderManager.h"
-#include "UI/SpriteVertex.h"
+#include "Render/ShaderManager.h"
+#include "Render/SpriteVertex.h"
 
 using namespace DirectX;
 

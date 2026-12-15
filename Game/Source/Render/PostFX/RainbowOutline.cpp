@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
-#include "Effects/PostFX/RainbowOutline.h"
+#include "Render/PostFX/RainbowOutline.h"
 
-#include "Effects/PostFX/PostFXManager.h"
+#include "Render/PostFX/PostFXManager.h"
 #include "Utils/Constants.h"
 
 #include <cmath>

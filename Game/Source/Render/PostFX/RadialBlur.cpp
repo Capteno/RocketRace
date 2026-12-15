@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
-#include "Effects/PostFX/RadialBlur.h"
+#include "Render/PostFX/RadialBlur.h"
 
-#include "Effects/PostFX/PostFXManager.h"
+#include "Render/PostFX/PostFXManager.h"
 
 namespace RocketRace
 {

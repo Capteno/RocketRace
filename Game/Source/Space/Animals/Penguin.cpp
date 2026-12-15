@@ -1,7 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Space/Animals/Penguin.h"
 
-#include "MeshObject/MeshManager.h"
+#include "Render/MeshManager.h"
 #include "Utils/Constants.h"
 #include "Utils/Paths.h"
 

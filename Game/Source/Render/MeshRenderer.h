@@ -2,7 +2,7 @@
 
 #include "Light/LightId.h"
 #include "Light/LightParams.h"
-#include "MeshObject/Mesh.h"
+#include "Render/Mesh.h"
 #include "Utils/Singleton.h"
 
 #include <d3dx11effect.h>

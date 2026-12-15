@@ -1,12 +1,12 @@
 ﻿#include "stdafx.h"
-#include "Effects/PostFX/PostFXManager.h"
+#include "Render/PostFX/PostFXManager.h"
 
 #include "Core/WindowsEngine.h"
-#include "Effects/PostFX/Bloom.h"
-#include "Effects/PostFX/RainbowOutline.h"
-#include "Effects/PostFX/FXAA.h"
-#include "Effects/PostFX/SimplePostFX.h"
-#include "Effects/PostFX/RadialBlur.h"
+#include "Render/PostFX/Bloom.h"
+#include "Render/PostFX/FXAA.h"
+#include "Render/PostFX/RadialBlur.h"
+#include "Render/PostFX/RainbowOutline.h"
+#include "Render/PostFX/SimplePostFX.h"
 #include "Utils/Constants.h"
 
 #include <memory>

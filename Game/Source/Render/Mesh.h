@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include "MeshObject/BoundingBox.h"
-#include "MeshObject/Material.h"
+#include "Render/BoundingBox.h"
+#include "Render/Material.h"
+#include "Render/Vertex.h"
 #include "Resources/ILoader.h"
-#include "MeshObject/Vertex.h"
 
 #include <span>
 

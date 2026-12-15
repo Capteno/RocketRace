@@ -6,9 +6,9 @@
 #include "Light/LightId.h"
 #include "Light/LightManager.h"
 #include "MeshObject/MeshObject.h"
-#include "MeshObject/MeshRenderer.h"
-#include "MeshObject/Vertex.h"
+#include "Render/MeshRenderer.h"
 #include "Render/Texture/TextureManager.h"
+#include "Render/Vertex.h"
 #include "Resources/ILoader.h"
 
 #include <d3dx11effect.h>

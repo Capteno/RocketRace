@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h" 
-#include "MeshObject/Vertex.h" 
+#include "Render/Vertex.h" 
 
 using namespace DirectX;
 

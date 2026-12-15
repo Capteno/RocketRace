@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "MeshObject/BoundingBox.h"
+#include "Render/BoundingBox.h"
 
 #include <algorithm>
 #include <limits>

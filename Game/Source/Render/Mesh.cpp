@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "MeshObject/Mesh.h"
+#include "Render/Mesh.h"
 
 #include "Core/WindowsEngine.h"
 #include "Device/DeviceD3D11.h"

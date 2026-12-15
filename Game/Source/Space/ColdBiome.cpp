@@ -3,9 +3,9 @@
 
 #include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
-#include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
+#include "Render/MeshManager.h"
 #include "Space/Animals/Penguin.h"
 #include "Space/Animals/PolarBear.h"
 #include "Space/CreationWithBlender.h"

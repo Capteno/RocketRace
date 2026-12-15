@@ -2,7 +2,7 @@
 
 #include "GameObject/GameObject.h"
 #include "GameObject/ObjectType.h"
-#include "MeshObject/Mesh.h"
+#include "Render/Mesh.h"
 
 #include <PxPhysicsAPI.h>
 
