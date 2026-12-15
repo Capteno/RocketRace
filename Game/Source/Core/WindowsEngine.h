@@ -10,7 +10,7 @@
 
 namespace RocketRace
 {
-	#define MAX_LOADSTRING 100
+	constexpr int MAX_LOADSTRING = 100;
 
 	// Le moteur : fenêtre Windows, boucle de jeu, et propriétaire de tous les managers.
 	// Variable locale de WinMain : les managers sont construits dans l'ordre de leur déclaration
@@ -22,7 +22,7 @@ namespace RocketRace
 		~WindowsEngine();
 
 		void SetWindowsAppInstance(HINSTANCE hInstance) noexcept;
-		bool Initialize();
+		void Initialize();
 		void Run();
 
 		DeviceD3D11* GetDevice() const noexcept { return device.get(); }
@@ -57,17 +57,17 @@ namespace RocketRace
 
 		// Fenêtre Windows
 		void InitWindow();
-		bool InitAppInstance() noexcept;
+		void InitAppInstance();
 		ATOM MyRegisterClass(HINSTANCE hInstance) noexcept;
-		int Show() noexcept;
-		bool ProcessMessages() noexcept;
+		void Show() noexcept;
+		void ProcessMessages() noexcept;
 		static LRESULT CALLBACK WndProc(HWND, UINT, WPARAM, LPARAM);	// Callback : doit être statique
 
 		// Boucle de jeu
 		void UpdateFrame(bool isEarlyPresent = true);
 		void Animation(bool isEarlyPresent = true);
 		void UpdateScene(float elapsedTime);
-		bool UpdateInputs();
+		void UpdateInputs();
 
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
 		HWND hMainWnd = nullptr;				// handle Windows de la fenêtre principale

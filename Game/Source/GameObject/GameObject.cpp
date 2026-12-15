@@ -21,7 +21,7 @@ namespace RocketRace
 
 		const PxTransform transform = physicsBody.Actor()->getGlobalPose();
 		const XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // PhysX est en repère main droite, le rendu en main gauche : X inversé
-		const XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // ????? pas touché svp
+		const XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // miroir X d'un quaternion : (x, -y, -z, w), écrit sous sa forme opposée (-x, y, z, -w) qui donne la même rotation
 
 		drawable->UpdateMatRotationTranslation(matRotation, matTrans);
 	}

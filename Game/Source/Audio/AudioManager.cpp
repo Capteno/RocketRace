@@ -25,7 +25,7 @@ namespace RocketRace
 
 	void AudioManager::Init() {
 		ErrorCheck(FMOD::Studio::System::create(&studioSystem));
-		ErrorCheck(studioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, NULL));
+		ErrorCheck(studioSystem->initialize(32, FMOD_STUDIO_INIT_LIVEUPDATE, FMOD_INIT_PROFILE_ENABLE, nullptr));
 		ErrorCheck(studioSystem->getCoreSystem(&system));
 
 		LoadBanks();
@@ -116,11 +116,11 @@ namespace RocketRace
 		auto it = events.find(eventName);
 		if (it != events.end())
 			return;
-		FMOD::Studio::EventDescription* eventDescription = NULL;
+		FMOD::Studio::EventDescription* eventDescription = nullptr;
 		FMOD_RESULT result = studioSystem->getEvent(eventName.c_str(), &eventDescription);
 		AudioManager::ErrorCheck(result, eventName);
 		if (eventDescription) {
-			FMOD::Studio::EventInstance* eventInstance = NULL;
+			FMOD::Studio::EventInstance* eventInstance = nullptr;
 			AudioManager::ErrorCheck(eventDescription->createInstance(&eventInstance), eventName);
 			if (eventInstance) {
 				events[eventName] = eventInstance;
@@ -165,7 +165,7 @@ namespace RocketRace
 			return;
 
 		FMOD_VECTOR position = VectorToFmod(sourcePosition);
-		AudioManager::ErrorCheck(it->second->set3DAttributes(&position, NULL));
+		AudioManager::ErrorCheck(it->second->set3DAttributes(&position, nullptr));
 	}
 
 	void AudioManager::SetChannelVolume(int channelId, float volumeDb) {

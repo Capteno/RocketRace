@@ -29,14 +29,18 @@
 #include <ImGui/imgui.h>
 
 #include <memory>
-
-#define TIMER 1
-#define TIMERSYS 2
+#include <system_error>
 
 extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);                // Use ImGui::GetCurrentContext()
 
 namespace RocketRace
 {
+	namespace
+	{
+		constexpr UINT_PTR TIMER = 1;		// fait avancer les images pendant un redimensionnement à la souris
+		constexpr UINT_PTR TIMERSYS = 2;
+	}
+
 	// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.
 	// Chacun s'enregistre dans son Singleton : le reste du code y accède par X::GetInstance().
 	struct WindowsEngine::Managers
@@ -77,7 +81,7 @@ namespace RocketRace
 		hAppInstance = hInstance; // Stocke le handle d'instance de l'application, plusieurs fonctions spécifiques en auront besoin
 	}
 
-	bool WindowsEngine::Initialize() {
+	void WindowsEngine::Initialize() {
 		PROFILE_BEGIN("INIT");
 
 		InitWindow();											// Fenêtre et DirectInput
@@ -118,8 +122,6 @@ namespace RocketRace
 		previousFrameTime = std::chrono::steady_clock::now();
 		LoadingScreen::GetInstance().Quit();
 		FrameRenderer::Render(gameState);	// Preparation de la première image
-
-		return true;
 	}
 
 	void WindowsEngine::InitWindow()
@@ -132,7 +134,7 @@ namespace RocketRace
 		InputManager::GetInstance().Init(hAppInstance, hMainWnd);
 	}
 
-	bool WindowsEngine::InitAppInstance() noexcept
+	void WindowsEngine::InitAppInstance()
 	{
 		TCHAR title[MAX_LOADSTRING];					// Le texte de la barre de titre
 
@@ -141,14 +143,11 @@ namespace RocketRace
 		LoadString(hAppInstance, IDC_ROCKETRACE, windowClass, MAX_LOADSTRING);
 
 		MyRegisterClass(hAppInstance); // Enregistre la classe de fenêtre
-		hMainWnd = CreateWindow(windowClass, title, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hAppInstance, NULL); // Crée la fenêtre principale
+		hMainWnd = CreateWindow(windowClass, title, WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, nullptr, nullptr, hAppInstance, nullptr); // Crée la fenêtre principale
 
-		if (!hMainWnd)
-		{
-			return false;
+		if (!hMainWnd) {
+			throw std::system_error(static_cast<int>(GetLastError()), std::system_category(), "CreateWindow");
 		}
-
-		return true;
 	}
 
 	ATOM WindowsEngine::MyRegisterClass(HINSTANCE hInstance) noexcept
@@ -163,7 +162,7 @@ namespace RocketRace
 		wcex.cbWndExtra = 0;
 		wcex.hInstance = hInstance;
 		wcex.hIcon = LoadIcon(hInstance, MAKEINTRESOURCE(IDI_ROCKETRACE));
-		wcex.hCursor = LoadCursor(NULL, IDC_ARROW);
+		wcex.hCursor = LoadCursor(nullptr, IDC_ARROW);
 		wcex.hbrBackground = 0;
 		wcex.lpszMenuName = 0;      // pas de menu : il pose problème en plein écran avec ImGui
 		wcex.lpszClassName = windowClass;
@@ -171,12 +170,10 @@ namespace RocketRace
 		return RegisterClassEx(&wcex);
 	}
 
-	int WindowsEngine::Show() noexcept
+	void WindowsEngine::Show() noexcept
 	{
 		ShowWindow(hMainWnd, SW_SHOWNORMAL);
 		UpdateWindow(hMainWnd);
-
-		return 0;
 	}
 
 	// ==================================================================================================================================================== //
@@ -245,18 +242,17 @@ namespace RocketRace
 		UIManager::GetInstance().UpdateUI();
 	}
 
-	bool WindowsEngine::UpdateInputs() {
+	void WindowsEngine::UpdateInputs() {
 		InputManager::GetInstance().ReadKeyboardState();
 		InputManager::GetInstance().ReadMouseState();
-		return true;
 	}
 
-	bool WindowsEngine::ProcessMessages() noexcept
+	void WindowsEngine::ProcessMessages() noexcept
 	{
 		MSG msg;
 
 		// Y-a-t'il un message Windows à traiter?
-		while (::PeekMessage(&msg, NULL, 0, 0, PM_REMOVE))
+		while (::PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
 		{
 			// Est-ce un message de fermeture ?
 			if (msg.message == WM_QUIT)
@@ -268,7 +264,6 @@ namespace RocketRace
 			::TranslateMessage(&msg);
 			::DispatchMessage(&msg);
 		}
-		return isRunning;
 	}
 
 	//  WM_PAINT	- dessine la fenêtre principale
@@ -325,7 +320,7 @@ namespace RocketRace
 		}
 		case WM_ENTERSIZEMOVE:
 		{
-			SetTimer(hWnd, TIMER, static_cast<UINT>(RESIZE_TIMER), NULL); // L'interval n'est pas respecté
+			SetTimer(hWnd, TIMER, static_cast<UINT>(RESIZE_TIMER), nullptr); // L'interval n'est pas respecté
 			break;
 		}
 		case WM_EXITSIZEMOVE:

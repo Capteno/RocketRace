@@ -18,7 +18,6 @@
 // Fichiers d'en-tête C++ RunTime
 #include <exception>
 
-// TODO : faites référence ici aux en-têtes supplémentaires nécessaires au programme
 #include <d3d11.h> 
 #include <DirectXMath.h> 
 

@@ -21,12 +21,12 @@ namespace RocketRace
 		// Si l'on enlève inline static il y aura un bug lors du clean up
 		physx::PxDefaultAllocator			pxAllocator;
 		physx::PxDefaultErrorCallback		pxErrorCallback;
-		physx::PxFoundation*				pxFoundation = NULL;
-		physx::PxPhysics*					pxPhysics = NULL;
-		physx::PxDefaultCpuDispatcher*	pxDispatcher = NULL;
-		physx::PxScene*					pxScene = NULL;
-		physx::PxMaterial*				pxMaterial = NULL;
-		physx::PxPvd*						pxPvd = NULL;
+		physx::PxFoundation*				pxFoundation = nullptr;
+		physx::PxPhysics*					pxPhysics = nullptr;
+		physx::PxDefaultCpuDispatcher*	pxDispatcher = nullptr;
+		physx::PxScene*					pxScene = nullptr;
+		physx::PxMaterial*				pxMaterial = nullptr;
+		physx::PxPvd*						pxPvd = nullptr;
 
 		std::unique_ptr<ContactListener> contactListener = std::make_unique<ContactListener>();
 

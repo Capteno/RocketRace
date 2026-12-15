@@ -131,7 +131,7 @@ namespace RocketRace
 		}
 
 		file.seekg(0, std::ios::end);
-		const int dimension = (int)file.tellg();
+		const int dimension = static_cast<int>(file.tellg());
 		file.seekg(0, std::ios::beg);
 		if (dimension <= 0)
 		{
@@ -185,7 +185,7 @@ namespace RocketRace
 		}
 
 		file.seekg(0, std::ios::end);
-		const int dimension = (int)file.tellg();
+		const int dimension = static_cast<int>(file.tellg());
 		file.seekg(0, std::ios::beg);
 		if (dimension <= 0)
 		{

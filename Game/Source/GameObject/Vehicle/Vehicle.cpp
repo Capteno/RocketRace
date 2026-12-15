@@ -115,7 +115,7 @@ namespace RocketRace
 			PxFilterData vehicleFilterData;
 			vehicleFilterData.word0 = ToIndex(ObjectType::Vehicle);
 			//vehicleFilterData.word1 = ObjectType::HardObject;
-			PxShape* shape = NULL;
+			PxShape* shape = nullptr;
 			rigidBody->getShapes(&shape, 1, i);
 
 			shape->setGeometry(PxBoxGeometry(0.841f/0.9f, 0.9f, 2.55f/1.3f));

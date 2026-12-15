@@ -27,7 +27,7 @@ namespace RocketRace
 			specular = DirectX::XMFLOAT4(0.0f, 0.0f, 0.0f, 1.0f);
 			isTransparent = false;
 			power = 4;
-			textureD3D = NULL;
+			textureD3D = nullptr;
 		}
 	};
 } // namespace RocketRace

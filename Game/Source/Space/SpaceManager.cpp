@@ -90,7 +90,7 @@ namespace RocketRace
 
 	void SpaceManager::MoveStorm() {
 
-		const float angle = (1 - std::expf((1 - (int)level) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+		const float angle = (1 - std::expf((1 - static_cast<int>(level)) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
 
 		const PxQuat rotation(-angle, PxVec3(1, 0, 0));
 
