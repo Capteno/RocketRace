@@ -2,11 +2,11 @@
 
 #include "Light/DirectionalLight.h"
 #include "Light/Headlight.h"
-#include "Light/LightParams.h"
-#include "Light/TunnelFloodlight.h"
-#include "Light/SpotTunnel.h"
 #include "Light/LightId.h"
-#include "MeshObject/Object3D.h"
+#include "Light/LightParams.h"
+#include "Light/SpotTunnel.h"
+#include "Light/TunnelFloodlight.h"
+#include "MeshObject/Drawable.h"
 #include "Utils/Constants.h"
 #include "Utils/Singleton.h"
 

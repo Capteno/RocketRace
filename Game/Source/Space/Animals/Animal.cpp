@@ -15,7 +15,7 @@ namespace RocketRace
 {
 	namespace
 	{
-		std::unique_ptr<Object3D> MakeAnimalMesh(const Mesh& mesh) {
+		std::unique_ptr<Drawable> MakeAnimalMesh(const Mesh& mesh) {
 			auto m = std::make_unique<MeshObject>(mesh);
 			m->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 			return m;
@@ -40,6 +40,6 @@ namespace RocketRace
 			physicsBody.AsDynamic()->addForce(forward * hitForce, PxForceMode::eIMPULSE, true);
 			isHit = false;
 		}
-		SyncMeshFromActor();
+		SyncDrawableFromActor();
 	}
 } // namespace RocketRace

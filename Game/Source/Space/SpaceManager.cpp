@@ -54,8 +54,8 @@ namespace RocketRace
 			meshStorm->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/storm.dds")));
 
 			storm = std::make_unique<GameObject>(std::move(meshStorm), std::move(physicsBody));
-			storm->GetMesh()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
-			storm->GetMesh()->UpdateMatScaling(XMMatrixIdentity());
+			storm->GetDrawable()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
+			storm->GetDrawable()->UpdateMatScaling(XMMatrixIdentity());
 		}
 	}
 
@@ -100,7 +100,7 @@ namespace RocketRace
 		storm->GetActor()->setGlobalPose(PxTransform(newPosition, newRotation));
 
 		const XMVECTOR stormRotationQuaternion = XMVectorSet(newRotation.x, newRotation.y, newRotation.z, newRotation.w);
-		storm->GetMesh()->UpdateMatRotation(XMMatrixRotationQuaternion(stormRotationQuaternion));
+		storm->GetDrawable()->UpdateMatRotation(XMMatrixRotationQuaternion(stormRotationQuaternion));
 
 		// Actualisation de la vitesse de rotation
 		if (isStormHemisphereTop && newPosition.y < 0) {
@@ -115,18 +115,18 @@ namespace RocketRace
 
 	void SpaceManager::Draw() {
 
-		//storm->GetMesh()->Draw();
-		VehicleManager::GetInstance().GetVehicle()->GetMesh()->Draw();
+		//storm->GetDrawable()->Draw();
+		VehicleManager::GetInstance().GetVehicle()->GetDrawable()->Draw();
 		PlanetManager::GetInstance().Draw();
 		objectSkybox->Draw();
 	}
 
 	void SpaceManager::DrawTransparent() {
-		storm->GetMesh()->Draw();
+		storm->GetDrawable()->Draw();
 	}
 
 	void SpaceManager::DrawShadowMap(LightId lightId) {
-		VehicleManager::GetInstance().GetVehicle()->GetMesh()->DrawShadowMap(lightId);
+		VehicleManager::GetInstance().GetVehicle()->GetDrawable()->DrawShadowMap(lightId);
 		PlanetManager::GetInstance().DrawShadowMap(lightId);
 	}
 

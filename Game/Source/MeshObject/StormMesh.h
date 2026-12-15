@@ -1,12 +1,12 @@
 ﻿#pragma once 
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "Render/Texture/Texture.h"
 
 namespace RocketRace
 {
 	// Classe : Box
 	// BUT : Classe de bloc 
-	class StormMesh : public Object3D {
+	class StormMesh : public Drawable {
 	private:
 		ID3D11ShaderResourceView* stormTexture = nullptr;
 		ID3DX11EffectConstantBuffer* paramsVariable = nullptr;

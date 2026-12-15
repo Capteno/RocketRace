@@ -1,11 +1,11 @@
 ﻿#pragma once
 #include "Light/LightId.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "Resources/ILoader.h"
 
 namespace RocketRace
 {
-	class MeshObject : public Object3D
+	class MeshObject : public Drawable
 	{
 	public:
 		MeshObject() = delete;

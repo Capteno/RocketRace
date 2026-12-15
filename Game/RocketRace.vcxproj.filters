@@ -247,7 +247,7 @@
     <ClCompile Include="Source\MeshObject\VehicleMesh.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\MeshObject\Object3D.cpp">
+    <ClCompile Include="Source\MeshObject\Drawable.cpp">
       <Filter>Source\MeshObject</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\Animals\Animal.cpp">
@@ -360,7 +360,7 @@
     <ClInclude Include="Source\MeshObject\StormMesh.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\MeshObject\Object3D.h">
+    <ClInclude Include="Source\MeshObject\Drawable.h">
       <Filter>Source\MeshObject</Filter>
     </ClInclude>
     <ClInclude Include="Source\MeshObject\Vertex.h">

@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 
 #include "Core/WindowsEngine.h"
 #include "Effects/ShaderManager.h"
@@ -15,9 +15,9 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	Object3D::Object3D() noexcept { device = WindowsEngine::GetInstance().GetDevice(); }
+	Drawable::Drawable() noexcept { device = WindowsEngine::GetInstance().GetDevice(); }
 
-	void Object3D::UpdateBoundingBoxWorld() {
+	void Drawable::UpdateBoundingBoxWorld() {
 		aabbWorld = TransformBox(mesh->aabb, transform.World());
 	}
 }

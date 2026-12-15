@@ -85,7 +85,7 @@ namespace RocketRace
 		return nullptr;
 	}
 
-	std::unique_ptr<Object3D> CreationWithBlender::CreateBackdrop(const Mesh& mesh, PxVec3 pos) {
+	std::unique_ptr<Drawable> CreationWithBlender::CreateBackdrop(const Mesh& mesh, PxVec3 pos) {
 		XMMATRIX matTranslation = XMMatrixTranslation(pos.x, pos.y, pos.z);
 
 		std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);

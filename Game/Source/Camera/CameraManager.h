@@ -4,7 +4,7 @@
 #include "Camera/CameraType.h"
 #include "Camera/VehicleCamera.h"
 #include "Light/LightId.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "Utils/Frustum.h"
 #include "Utils/Singleton.h"
 

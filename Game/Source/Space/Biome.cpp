@@ -252,7 +252,7 @@ namespace RocketRace
 			std::pair<unsigned int, unsigned int> turnInfos = collider.second;
 
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
-				gameObject->GetMesh()->Draw();
+				gameObject->GetDrawable()->Draw();
 			}
 		}
 
@@ -261,7 +261,7 @@ namespace RocketRace
 		}
 
 		for (auto& animal : animals) {
-			animal->GetMesh()->Draw();
+			animal->GetDrawable()->Draw();
 		}
 
 		for (auto& visTrigger : visTriggers) {
@@ -275,8 +275,8 @@ namespace RocketRace
 			const XMMATRIX translationMatrix = XMMatrixTranslation(-currentTransform.p.x, currentTransform.p.y, currentTransform.p.z);
 
 			// === MAJ MATRICES === //
-			visTrigger->GetMesh()->UpdateMatRotationTranslation(rotationMatrix, translationMatrix);
-			visTrigger->GetMesh()->Draw();
+			visTrigger->GetDrawable()->UpdateMatRotationTranslation(rotationMatrix, translationMatrix);
+			visTrigger->GetDrawable()->Draw();
 		}
 	}
 
@@ -287,12 +287,12 @@ namespace RocketRace
 			GameObject* gameObject = collider.first.get();
 			std::pair<int, int> turnInfos = collider.second;
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
-				gameObject->GetMesh()->DrawShadowMap(lightId);
+				gameObject->GetDrawable()->DrawShadowMap(lightId);
 			}
 		}
 
 		for (auto& animal : animals) {
-			animal->GetMesh()->DrawShadowMap(lightId);
+			animal->GetDrawable()->DrawShadowMap(lightId);
 		}
 
 		for (auto& backdrop : backdrops) {
@@ -300,7 +300,7 @@ namespace RocketRace
 		}
 
 		for (auto& visTrigger : visTriggers) {
-			visTrigger->GetMesh()->DrawShadowMap(lightId);
+			visTrigger->GetDrawable()->DrawShadowMap(lightId);
 		}
 	}
 

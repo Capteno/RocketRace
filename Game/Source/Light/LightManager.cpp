@@ -3,7 +3,7 @@
 
 #include "Camera/CameraManager.h"
 #include "Light/LightId.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 
 
 using namespace DirectX;

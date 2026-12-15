@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Gameplay/BoostTier.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "Utils/Paths.h"
 
 #include <PxPhysicsAPI.h>
@@ -18,7 +18,7 @@ namespace RocketRace
 	{
 	public:
 		Vehicle();
-		Vehicle(std::unique_ptr<Object3D> newMesh);
+		Vehicle(std::unique_ptr<Drawable> newDrawable);
 		~Vehicle();
 
 
@@ -31,7 +31,7 @@ namespace RocketRace
 		void InitMaterialFrictionTable() noexcept;
 		void UpdateMaterialFrictionTable(bool isOnIce);
 
-		Object3D* GetMesh() noexcept { return mesh.get(); }
+		Drawable* GetDrawable() noexcept { return drawable.get(); }
 		physx::PxRigidBody* GetRigidDynamic() noexcept { return rigidBody; }
 		snippetvehicle2::EngineDriveVehicle* GetVehiclePX() noexcept { return &vehicle; }
 		physx::PxVec3 GetPosition() { return rigidBody->getGlobalPose().p; }
@@ -56,7 +56,7 @@ namespace RocketRace
 		void RestartLevel() noexcept { level = 1; }
 
 	private:
-		std::unique_ptr<Object3D> mesh;
+		std::unique_ptr<Drawable> drawable;
 
 		// PhysX objects
 		physx::PxPhysics* physics			= nullptr;

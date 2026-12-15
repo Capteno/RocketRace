@@ -4,7 +4,7 @@
 #include "Audio/AudioManager.h"
 #include "Effects/PostFX/PostFXManager.h"
 #include "GameObject/ObjectType.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "PhysX/PhysXManager.h"
 #include "Utils/Constants.h"
 
@@ -33,8 +33,8 @@ namespace RocketRace
 
 	}
 
-	Vehicle::Vehicle(std::unique_ptr<Object3D> newMesh) {
-		mesh = std::move(newMesh);
+	Vehicle::Vehicle(std::unique_ptr<Drawable> newDrawable) {
+		drawable = std::move(newDrawable);
 
 		physics = PhysXManager::GetInstance().GetPhysics();
 		scene = PhysXManager::GetInstance().GetScene();
@@ -196,7 +196,7 @@ namespace RocketRace
 		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main gauche et physx main droite
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // Conversion main droite à main gauche
 
-		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
+		drawable->UpdateMatRotationTranslation(matRotation, matTrans);
 	}
 
 	void Vehicle::SimulateGravity() {

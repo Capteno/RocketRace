@@ -1,10 +1,10 @@
 ﻿#pragma once 
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "Render/Texture/Texture.h"
 
 namespace RocketRace
 {
-	class Skybox : public Object3D {
+	class Skybox : public Drawable {
 	private:
 		void InitEffect();
 

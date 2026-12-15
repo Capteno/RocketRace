@@ -25,7 +25,7 @@ namespace RocketRace
 		std::vector<std::unique_ptr<GameObject>>  visTriggers;                // Triggers visibles
 		std::vector<std::unique_ptr<GameObject>>  visTriggersToDelete;        // Triggers visibles ramassés, détruits après la simulation PhysX
 		std::vector<std::unique_ptr<GameObject>> animals;
-		std::vector<std::unique_ptr<Object3D>> backdrops;                   // Décors arrières
+		std::vector<std::unique_ptr<Drawable>> backdrops;                   // Décors arrières
 		std::vector<std::pair<std::unique_ptr<GameObject>, std::pair<int, int>>> colliders;  // Obstacles + tours (premier, dernier) où ils sont actifs
 
 		unsigned int takenMysteryBoxCount = 0;

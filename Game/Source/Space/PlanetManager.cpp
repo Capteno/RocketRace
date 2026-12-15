@@ -125,19 +125,19 @@ namespace RocketRace
 
 	void PlanetManager::Draw() {
 		for (auto& mountain : mountains) {
-			mountain->GetMesh()->Draw();
+			mountain->GetDrawable()->Draw();
 		}
 
-		sphere->GetMesh()->Draw();
+		sphere->GetDrawable()->Draw();
 		currentBiome->Draw();
 	}
 
 	void PlanetManager::DrawShadowMap(LightId lightId) {
 		for (auto& mountain : mountains) {
-			mountain->GetMesh()->DrawShadowMap(lightId);
+			mountain->GetDrawable()->DrawShadowMap(lightId);
 		}
 
-		sphere->GetMesh()->DrawShadowMap(lightId);
+		sphere->GetDrawable()->DrawShadowMap(lightId);
 
 		currentBiome->DrawShadowMap(lightId);
 	}

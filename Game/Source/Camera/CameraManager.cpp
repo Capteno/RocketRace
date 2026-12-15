@@ -9,7 +9,7 @@
 #include "Input/InputManager.h"
 #include "Light/LightId.h"
 #include "Light/LightManager.h"
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "PhysX/PhysXManager.h"
 #include "UI/UIManager.h"
 #include "Utils/Constants.h"

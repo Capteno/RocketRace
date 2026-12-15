@@ -9,21 +9,21 @@ using namespace physx;
 
 namespace RocketRace
 {
-	GameObject::GameObject(std::unique_ptr<Object3D> mesh, PhysicsBody body) :
-		mesh(std::move(mesh)), physicsBody(std::move(body))
+	GameObject::GameObject(std::unique_ptr<Drawable> drawable, PhysicsBody body) :
+		drawable(std::move(drawable)), physicsBody(std::move(body))
 	{
-		SyncMeshFromActor();
+		SyncDrawableFromActor();
 	}
 
-	void GameObject::SyncMeshFromActor()
+	void GameObject::SyncDrawableFromActor()
 	{
 		if (!physicsBody.Actor()) return;
 
 		const PxTransform transform = physicsBody.Actor()->getGlobalPose();
-		const XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // Car directX est main droite et physx main gauche
+		const XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // PhysX est en repère main droite, le rendu en main gauche : X inversé
 		const XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // ????? pas touché svp
 
-		mesh->UpdateMatRotationTranslation(matRotation, matTrans);
+		drawable->UpdateMatRotationTranslation(matRotation, matTrans);
 	}
 
 	void GameObject::SimulateGravity()

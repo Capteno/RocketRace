@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "MeshObject/Object3D.h"
+#include "MeshObject/Drawable.h"
 #include "UI/SpriteRenderer.h"
 #include "UI/TextRenderer.h"
 #include "UI/UIElement.h"
@@ -40,7 +40,7 @@ namespace RocketRace
 		float ScaleY() const noexcept { return static_cast<float>(height) / originalHeight; }
 		std::unique_ptr<SpriteRenderer> barRenderer;		// toutes les barres (shader "Bar")
 		bool isFirstEndScreenCall = true;
-		std::vector<std::pair<std::unique_ptr<Object3D>, std::pair<int, int>>>  obstaclesMiniMap;      // Obstacles
+		std::vector<std::pair<std::unique_ptr<Drawable>, std::pair<int, int>>>  obstaclesMiniMap;      // Obstacles
 		bool isDisplayed = true;
 
 		bool isFirstHover = true;

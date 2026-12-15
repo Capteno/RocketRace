@@ -9,11 +9,9 @@
 namespace RocketRace
 {
 	class Texture;
-	// Classe : CObjet3D 
-	// 
-	// BUT : Classe de base de tous nos objets 3D 
-	// 
-	class Object3D {
+	// Base de tout ce qui se dessine : transformation, boîte englobante, shader et Draw().
+	// Le Mesh (géométrie GPU partagée) est seulement référencé.
+	class Drawable {
 	protected:
 		Transform transform;
 		BoundingBox aabbWorld = BoundingBox();
@@ -32,8 +30,8 @@ namespace RocketRace
 		ID3D11InputLayout* vertexLayout = nullptr;
 
 	public:
-		Object3D() noexcept;
-		virtual ~Object3D() = default;
+		Drawable() noexcept;
+		virtual ~Drawable() = default;
 
 		virtual void Draw() = 0;
 		virtual void DrawShadowMap(LightId /*lightId*/) {}	// Seuls les maillages qui projettent une ombre la redéfinissent

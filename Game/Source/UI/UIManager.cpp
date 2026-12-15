@@ -562,11 +562,11 @@ namespace RocketRace
 		if (!isDisplayed) return;
 		const int currentLevel = VehicleManager::GetInstance().GetVehicle()->GetLevel();
 		for (auto& obstacle : obstaclesMiniMap) {
-			Object3D* gameObject = obstacle.first.get();
+			Drawable* drawable = obstacle.first.get();
 			const std::pair<int, int> turnInfos = obstacle.second;
 
 			if (turnInfos.first <= currentLevel && turnInfos.second >= currentLevel) {
-				gameObject->Draw();
+				drawable->Draw();
 			}
 		}
 	}
