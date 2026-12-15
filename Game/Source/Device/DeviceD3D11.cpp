@@ -98,7 +98,6 @@ namespace RocketRace
 		sd.OutputWindow = hWnd;
 		sd.SampleDesc.Count = 1;
 		sd.SampleDesc.Quality = 0;
-		//sd.Flags = DXGI_SWAP_CHAIN_FLAG_ALLOW_MODE_SWITCH;
 		sd.SwapEffect = DXGI_SWAP_EFFECT_DISCARD;
 
 		// Création dispositif, chaine d'échange et contexte 

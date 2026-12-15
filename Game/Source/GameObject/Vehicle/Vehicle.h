@@ -97,7 +97,6 @@ namespace RocketRace
 
 		int level = 1;
 
-		//bool isOnIce = false;
 		std::array<bool, BOOST_TIER_COUNT> pendingBoosts = {};
 		bool isInTunnel = false;
 

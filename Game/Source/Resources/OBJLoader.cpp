@@ -281,18 +281,6 @@ namespace RocketRace
 			}
 			break;
 
-			// Groupe  (Subset)
-		//case 'o':
-		//case 'g':	// g - definir un groupe
-		//	car = iss.get();
-
-		//	// On ne prend pas en note le nom du groupe (il est optionnel)
-		//	// ... Mais ça pourrait être intéressant pour des animations spécifiques.
-		//	subsetIndex.push_back(static_cast<int>(indices.size()));  // Point de départ des indices pour ce subset
-		//	subsetCount++;
-		//	materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
-		//	break;
-
 			// Les sommets et index des polygones (Faces)
 		case 'f':	// f - pour face (en réalité un triangle - presque toujours!!!)
 			car = static_cast<char>(iss.get());		// Sauter le blanc
@@ -585,10 +573,6 @@ namespace RocketRace
 		outFile.write(reinterpret_cast<const char*>(&subsetIndexCount), sizeof(subsetIndexCount));
 		outFile.write(reinterpret_cast<const char*>(subsetIndex.data()), subsetIndexCount * sizeof(int));
 
-		// Serialize materials
-		//size_t binMaterialCount = material.size();
-		//outFile.write(reinterpret_cast<const char*>(&binMaterialCount), sizeof(binMaterialCount));
-		//outFile.write(reinterpret_cast<const char*>(material.data()), binMaterialCount * sizeof(OBJMaterial));
 		// Materials
 		const size_t binMaterialCount = material.size();
 		outFile.write(reinterpret_cast<const char*>(&binMaterialCount), sizeof(binMaterialCount));
@@ -674,11 +658,6 @@ namespace RocketRace
 		subsetIndex.resize(subsetIndexCount);
 		inFile.read(reinterpret_cast<char*>(subsetIndex.data()), subsetIndexCount * sizeof(int));
 
-		//// Deserialize materials
-		//size_t binMaterialCount;
-		//inFile.read(reinterpret_cast<char*>(&binMaterialCount), sizeof(binMaterialCount));
-		//material.resize(binMaterialCount);
-		//inFile.read(reinterpret_cast<char*>(material.data()), binMaterialCount * sizeof(OBJMaterial));
 		// Materials
 		size_t binMaterialCount;
 		inFile.read(reinterpret_cast<char*>(&binMaterialCount), sizeof(binMaterialCount));

@@ -65,7 +65,6 @@ namespace RocketRace
 		InitBarriers();
 		InitHaybales();
 		InitFlags();
-		//InitCones();
 	}
 
 	void WarmBiome::InitAnimals() {

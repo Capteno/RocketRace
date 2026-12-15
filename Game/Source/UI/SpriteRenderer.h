@@ -48,9 +48,6 @@ namespace RocketRace
 			DirectX::XMMATRIX matTranslation = DirectX::XMMATRIX();
 			bool isPanel = false;
 			float percentage = 0.0f;	// remplissage, lu seulement par le shader "Bar"
-			//Attributs pertinents uniquement pout les panneaux
-			/*XMFLOAT3 position;
-			XMFLOAT2 dimension;*/
 			Sprite() noexcept
 				: isPanel(false)
 				, textureD3D(nullptr)

@@ -55,7 +55,6 @@ namespace RocketRace
 		charGraphics->SetSmoothingMode(Gdiplus::SmoothingModeNone);
 		charGraphics->SetPageUnit(Gdiplus::UnitPixel);
 		Gdiplus::TextRenderingHint hint = Gdiplus::TextRenderingHintAntiAlias;
-		//TextRenderingHintSystemDefault;
 		charGraphics->SetTextRenderingHint(hint);
 		// Un brosse noire pour le remplissage
 		// Notez que la brosse aurait pu être passée
@@ -64,9 +63,6 @@ namespace RocketRace
 		gdiBackgroundColor = ToGdiplusColor(backgroundColor);
 		// On efface le bitmap (notez le NOIR TRANSPARENT...)
 		charGraphics->Clear(gdiBackgroundColor);
-		// Nous pourrions ici écrire une valeur initiale sur le bitmap
-		// std ::wstring s=L"Valeur initiale";
-		// charGraphics->DrawString( s.c_str(), s.size(), font, PointF( 0.0f, 0.0f ), blackBrush.get() );
 		// Accéder aux bits du bitmap
 		Gdiplus::BitmapData bmData;
 		Gdiplus::Rect zone{0, 0, static_cast<INT>(texWidth), static_cast<INT>(texHeight)};

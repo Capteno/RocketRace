@@ -392,22 +392,6 @@ namespace RocketRace
 				isFirstEndScreenCall = true;
 
 				ShowUIObject(ObjectId::MiniMapArrow);
-				/*int n = SpaceManager::GetInstance().GetPercent();
-				UpdateUIBar(BarId::Storm, SpaceManager::GetInstance().GetPercent());
-				ShowUIBar(BarId::Storm);
-				ShowUIObject(ObjectId::Skull);
-				ShowUIObject(ObjectId::Car);*/
-
-				//UpdateBonusMalusUI();
-
-				/*ShowUIObject(ObjectId::PauseButton);
-
-				ShowUIObject(ObjectId::Speed);
-				ShowUIObject(ObjectId::Chrono);
-				UpdateUIText(ObjectId::Speed, std::to_wstring((int)abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2)) + L" km/h");
-
-				UpdateUIText(ObjectId::Chrono, L"Elapsed Time : " + std::wstring(s.begin(), s.end()) + L" sec");
-				*/
 				UpdateUIText(ObjectId::Countdown, std::format(L"{:.0f}", countdown.count()));
 				ShowUIObject(ObjectId::Countdown);
 				break;

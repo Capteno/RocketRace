@@ -85,7 +85,7 @@ namespace RocketRace
 	void SpaceManager::Update() {
 		VehicleManager::GetInstance().GetVehicle()->Update();
 		PlanetManager::GetInstance().Update();
-		//MoveStorm();
+		MoveStorm();
 	}
 
 	void SpaceManager::MoveStorm() {
@@ -115,7 +115,6 @@ namespace RocketRace
 
 	void SpaceManager::Draw() {
 
-		//storm->GetDrawable()->Draw();
 		VehicleManager::GetInstance().GetVehicle()->GetDrawable()->Draw();
 		PlanetManager::GetInstance().Draw();
 		objectSkybox->Draw();

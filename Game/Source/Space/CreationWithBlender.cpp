@@ -77,7 +77,6 @@ namespace RocketRace
 			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physX); }
 
 			std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);
-			//mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 			meshObject->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 			PhysicsBody physicsBody{physX};
 			return std::make_unique<GameObject>(std::move(meshObject), std::move(physicsBody));
@@ -91,13 +90,11 @@ namespace RocketRace
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(const Mesh& mesh, std::string fileName, std::string filePath, PxTransform transform, ObjectType objectType, bool isActiveAtStart) {
 		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(transform, fileName, filePath, 0.3f, true, objectType);
-		//PxRigidStatic* physX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 		if (physicsBody.Actor()) {
 
 			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
 			std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);
-			//mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 			meshObject->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
 			return std::make_unique<GameObject>(std::move(meshObject), std::move(physicsBody));

@@ -28,9 +28,6 @@ namespace RocketRace
 			DirectX::XMMATRIX matScaling = DirectX::XMMATRIX();
 			DirectX::XMMATRIX matTranslation = DirectX::XMMATRIX();
 			bool isPanel = false;
-			//Attributs pertinents uniquement pout les panneaux
-			/*XMFLOAT3 position;
-			XMFLOAT2 dimension;*/
 			Sprite() noexcept : isPanel(false), textureD3D(nullptr)
 			{
 			}

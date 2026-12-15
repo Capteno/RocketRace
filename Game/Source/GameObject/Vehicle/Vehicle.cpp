@@ -24,9 +24,6 @@ namespace RocketRace
 		physics = PhysXManager::GetInstance().GetPhysics();
 		scene = PhysXManager::GetInstance().GetScene();
 
-		//PxMaterial* vehicleMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); //décommenter pour encore plus de rebond!
-		//vehicleMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-		//material = vehicleMaterial;
 		material = PhysXManager::GetInstance().GetMaterial();
 
 		foundation = PhysXManager::GetInstance().GetFoundation();
@@ -39,9 +36,6 @@ namespace RocketRace
 		physics = PhysXManager::GetInstance().GetPhysics();
 		scene = PhysXManager::GetInstance().GetScene();
 
-		//PxMaterial* vehicleMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); //décommenter pour encore plus de rebond!
-		//vehicleMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
-		//material = vehicleMaterial;
 		material = PhysXManager::GetInstance().GetMaterial();
 
 		foundation = PhysXManager::GetInstance().GetFoundation();
@@ -67,8 +61,6 @@ namespace RocketRace
 	}
 
 	void Vehicle::UpdateMaterialFrictionTable(bool isOnIce) {
-
-		//isOnIce = !isOnIce;
 
 		if (isOnIce) {
 			physXDefaultMaterialFriction = 0.4f;
@@ -114,7 +106,6 @@ namespace RocketRace
 		{
 			PxFilterData vehicleFilterData;
 			vehicleFilterData.word0 = ToIndex(ObjectType::Vehicle);
-			//vehicleFilterData.word1 = ObjectType::HardObject;
 			PxShape* shape = nullptr;
 			rigidBody->getShapes(&shape, 1, i);
 
@@ -176,9 +167,6 @@ namespace RocketRace
 				pendingBoosts[tier] = false;
 			}
 		}
-
-		if (false)
-			UpdateMaterialFrictionTable(false);
 
 		//Apply the brake, throttle and steer to the command state of the vehicle.
 		HandleInput();

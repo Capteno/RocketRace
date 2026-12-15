@@ -584,8 +584,6 @@ namespace RocketRace
 			return 1;
 		}
 
-		// cout << "FMOD all good" << endl;
-
 		return 0;
 	}
 

@@ -86,7 +86,6 @@ namespace RocketRace
 		pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
 		sceneDesc.cpuDispatcher = pxDispatcher;
 		sceneDesc.filterShader = PlanetFilterShader;
-		//sceneDesc.filterShader = PxDefaultSimulationFilterShader;
 		sceneDesc.simulationEventCallback = contactListener.get();
 		sceneDesc.contactModifyCallback = contactListener.get();
 
@@ -240,7 +239,6 @@ namespace RocketRace
 			PxShape* shapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
 			if (shapeSphereRigidStatic) {
 				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions afjust last coordinate for less bounciness
-				//wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				shapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
 

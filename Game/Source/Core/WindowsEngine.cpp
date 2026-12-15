@@ -357,7 +357,6 @@ namespace RocketRace
 
 	void WindowsEngine::SetResize(int posX, int posY, int width, int height) noexcept {
 		MoveWindow(hMainWnd, posX, posY, width, height, TRUE);
-		//SendMessage(hMainWnd, WM_TIMER, TIMER, 0);
 	}
 
 	void WindowsEngine::ApplyPendingResize()
