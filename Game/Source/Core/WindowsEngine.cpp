@@ -38,7 +38,6 @@ namespace RocketRace
 	namespace
 	{
 		constexpr UINT_PTR TIMER = 1;		// fait avancer les images pendant un redimensionnement à la souris
-		constexpr UINT_PTR TIMERSYS = 2;
 	}
 
 	// Construits dans cet ordre, détruits dans l'ordre inverse : un manager peut utiliser ceux déclarés avant lui.

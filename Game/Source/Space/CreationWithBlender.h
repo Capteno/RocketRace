@@ -22,7 +22,5 @@ namespace RocketRace
 
 		std::unique_ptr<GameObject> CreateBiomeCollidersRectWithQuat(const Mesh& mesh, physx::PxVec3 size, physx::PxQuat quat, physx::PxReal restitution, float addToRadius, ObjectType objectType, bool isActiveAtStart, bool hasRandomRotation);
 		std::unique_ptr<GameObject> CreateBiomeCollidersRectWithTransform(const Mesh& mesh, physx::PxTransform transform, physx::PxVec3 size, float restitution, ObjectType objectType, bool isActiveAtStart);
-
-		std::unique_ptr<Drawable> CreateBackdrop(const Mesh& mesh, physx::PxVec3 pos);
 	}
 } // namespace RocketRace

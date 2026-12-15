@@ -44,7 +44,6 @@ namespace RocketRace
 
 		// Doit vivre aussi longtemps que les polices créées à partir d'elle (déclarée avant fonts : détruite après)
 		std::unique_ptr<Gdiplus::PrivateFontCollection> fontCollection;
-		std::unique_ptr<Gdiplus::Font> font;
 		std::map<FontId, std::unique_ptr<Gdiplus::Font>> fonts;
 		int width = 0;
 		int height = 0;
@@ -68,14 +67,9 @@ namespace RocketRace
 		std::unique_ptr<SpriteRenderer> spriteRenderer;	// images, textes et boutons
 
 	public:
-		SpriteRenderer* GetSpriteRenderer() noexcept { return spriteRenderer.get(); }
-
 		DirectX::XMMATRIX GetMatViewProj() noexcept { return matViewProj; }
 		DirectX::XMVECTOR GetPosition() noexcept { return camPosition; }
 
-		void SetFont(std::unique_ptr<Gdiplus::Font> newFont) noexcept {
-			font = std::move(newFont);
-		}
 		void AddFont(FontId id, std::unique_ptr<Gdiplus::Font> newFont) {
 			fonts.try_emplace(id, std::move(newFont));
 		}
