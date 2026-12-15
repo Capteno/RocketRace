@@ -105,8 +105,8 @@ namespace RocketRace
 		};
 
 		// Normales
-		XMFLOAT3 nDown(0.0f, -1.0f, 0.0f); // dessous
-		XMFLOAT3 nUp(0.0f, 1.0f, 0.0f); // dessus
+		XMFLOAT3 nDown(0.0f, -1.0f, 0.0f);
+		XMFLOAT3 nUp(0.0f, 1.0f, 0.0f);
 
 		std::vector<Vertex> verts{
 			// Le dessus du bloc
@@ -125,10 +125,10 @@ namespace RocketRace
 
 		uint16_t indexBlock[12] =
 		{
-			0,1,2, // dessus
-			0,2,3, // dessus
-			5,6,7, // dessous
-			5,7,4 // dessous
+			0,1,2, // dessous
+			0,2,3, // dessous
+			5,6,7, // dessus
+			5,7,4 // dessus
 		};
 
 		mesh.CreateBuffers(verts, indexBlock, sizeof(indexBlock), DXGI_FORMAT_R16_UINT);

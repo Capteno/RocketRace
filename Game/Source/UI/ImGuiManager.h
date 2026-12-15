@@ -8,12 +8,8 @@ namespace RocketRace
 	{
 	private:
 		ImGuiIO* io = nullptr;
-	public:
-		~ImGuiManager();
 
-		void Init();
-		void Draw();
-
+		// Panneaux repliables de la fenêtre de debug, appelés par Draw
 		void ShowContactInfo();
 		void ShowBonusMalusInfo();
 		void ShowVehicleInfo();
@@ -21,5 +17,12 @@ namespace RocketRace
 		void ShowOtherInfo() const;
 		void ShowProfilerInfo();
 		void ShowPostFXInfo();
+
+	public:
+		// ===== Cycle de vie =====
+		~ImGuiManager();
+
+		void Init();
+		void Draw();
 	};
 } // namespace RocketRace

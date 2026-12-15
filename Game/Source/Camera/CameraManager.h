@@ -20,23 +20,25 @@ namespace RocketRace
 
 	class CameraManager : public Singleton<CameraManager> {
 	private:
-		float 		   width = 1920;
-		float 		   height = 1080;
+		// Taille de la fenêtre
+		float width = 1920;
+		float height = 1080;
 
-		Camera          freeCamera;        // Camera de debug
-		VehicleCamera  levelCamera;       // Caméra vue de dessus
-		VehicleCamera  firstPersonCamera; // First Person Camera
-		VehicleCamera  thirdPersonCamera; // Third Person Camera
-		VehicleCamera  backCamera;        // Camera regardant derrière le véhicule
+		Camera        freeCamera;        // caméra libre de debug
+		VehicleCamera levelCamera;       // vue de dessus
+		VehicleCamera firstPersonCamera; // première personne
+		VehicleCamera thirdPersonCamera; // troisième personne
+		VehicleCamera backCamera;        // regarde derrière le véhicule
 
 		// Accès par CameraType ; même ordre que l'enum
 		std::array<Camera*, cameraTypeCount> cameras{ &freeCamera, &levelCamera, &firstPersonCamera, &thirdPersonCamera, &backCamera };
 
-		CameraType      currentTypeCamera = CameraType::ThirdPerson;
-		CameraType      lastCameraType = CameraType::ThirdPerson;
-		Camera*         currentCamera          = &thirdPersonCamera;
-		VehicleCamera* currentVehicleCamera  = &thirdPersonCamera;
-		Camera*         lastCamera             = &thirdPersonCamera;
+		// Caméra courante et précédente (retour après la caméra arrière)
+		CameraType     currentTypeCamera = CameraType::ThirdPerson;
+		CameraType     lastCameraType = CameraType::ThirdPerson;
+		Camera*        currentCamera = &thirdPersonCamera;
+		VehicleCamera* currentVehicleCamera = &thirdPersonCamera;
+		Camera*        lastCamera = &thirdPersonCamera;
 
 		bool isVKeyPreviouslyPressed = false;
 		bool isFrustumCullingVisible = false;
@@ -45,14 +47,31 @@ namespace RocketRace
 
 		DebugView debugView;
 
+		// Changement de caméra et collisions
+		void HandleCameraChange();
+		void HandleContactsCamera();
+
+		// Contrôle de la caméra libre
+		void HandleMovementFreeCamera(const float elapsedTime);
+		void HandleRotationKeyboardFreeCamera(const float elapsedTime);
+		void HandleRotationMouseFreeCamera();
+
+		void UpdateSize();
+
 	public:
-		// Méthodes d'accès aux caméras
-		Camera&         GetFreeCamera() noexcept             { return freeCamera; }
-		VehicleCamera& GetLevelCamera() noexcept            { return levelCamera; }
-		CameraType      GetCurrentCameraType() noexcept      { return currentTypeCamera; }
-		Camera&         GetCamera(CameraType cameraType) noexcept { return *cameras[ToIndex(cameraType)]; }
-		Camera*         GetCurrentCamera() noexcept          { return currentCamera; }
-		VehicleCamera* GetCurrentVehicleCamera() noexcept  { return currentVehicleCamera; }
+		// ===== Cycle de vie =====
+		void Init();
+		void HandleCameras(float elapsedTime);
+		void ResetToThirdPersonCamera();
+		void UpdateSize(int width, int height);
+
+		// ===== Accesseurs =====
+		Camera&        GetFreeCamera() noexcept { return freeCamera; }
+		VehicleCamera& GetLevelCamera() noexcept { return levelCamera; }
+		CameraType     GetCurrentCameraType() noexcept { return currentTypeCamera; }
+		Camera&        GetCamera(CameraType cameraType) noexcept { return *cameras[ToIndex(cameraType)]; }
+		Camera*        GetCurrentCamera() noexcept { return currentCamera; }
+		VehicleCamera* GetCurrentVehicleCamera() noexcept { return currentVehicleCamera; }
 
 		DirectX::XMMATRIX GetCurrentMatViewProj();
 
@@ -61,22 +80,9 @@ namespace RocketRace
 		float GetWidth() const noexcept { return width; }
 		float GetHeight() const noexcept { return height; }
 
+		// ===== Frustum culling =====
 		bool IsFrustumCullingVisible() const noexcept { return isFrustumCullingVisible; }
 		void SetFrustumCullingVisible(bool value) noexcept { isFrustumCullingVisible = value; }
-
-		// Gestion des caméras
-		void HandleCameraChange();
-		void HandleContactsCamera();
-		void HandleMovementFreeCamera(const float elapsedTime);
-		void HandleRotationKeyboardFreeCamera(const float elapsedTime);
-		void HandleRotationMouseFreeCamera();
-
-		// Initialisation des caméras
-		void Init();
-		void HandleCameras(float elapsedTime);
-		void ResetToThirdPersonCamera();
-		void UpdateSize();
-		void UpdateSize(int width, int height);
 
 		bool IsObjectInFrustum(const BoundingBox& boundingBox) const noexcept { return frustum.Intersects(boundingBox); }
 	};

@@ -3,7 +3,6 @@
 
 #include "GameObject/ObjectType.h"
 #include "Render/MeshManager.h"
-#include "Resources/OBJLoader.h"
 #include "Space/Animals/Cow.h"
 #include "Space/CreationWithBlender.h"
 #include "Space/PlanetPlacement.h"
@@ -22,53 +21,16 @@ using namespace physx;
 namespace RocketRace
 {
 	// ==================================================================================================================================================== //
-	// ==================================================================== OVERRIDE ====================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
 	// ==================================================================================================================================================== //
 
 	void WarmBiome::Init() {
-		InitReliefs();				// Initialisation des reliefs
-		InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
-		InitBuildings();			// Initialisation des batîments
-		InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
-		InitAnimals();				// Initialisation des animaux
-		InitTriggers();				// Initialisation des triggers
-	}
-
-	void WarmBiome::ReplaceAnimals() {
-		ReplaceCows();
-	}
-
-	// ==================================================================================================================================================== //
-	// ============================================================= INITIALISATIONS GÉNÉRALES ============================================================ //
-	// ==================================================================================================================================================== //
-
-	void WarmBiome::InitReliefs() {
-		InitMountains();
-		InitMountainsArches();
-		InitBridges();
-		InitJumps();
-		InitExitWall();
-	}
-
-	void WarmBiome::InitDeathZones() {
-		InitLava();
-		InitWaterZones();
-	}
-
-	void WarmBiome::InitBuildings() {
-		InitHouses();
-		InitStores();
-	}
-
-	void WarmBiome::InitProps() {
-		InitTrees();
-		InitBarriers();
-		InitHaybales();
-		InitFlags();
-	}
-
-	void WarmBiome::InitAnimals() {
-		InitCows();
+		InitReliefs();
+		InitDeathZones();
+		InitBuildings();
+		InitProps();
+		InitAnimals();
+		InitTriggers();
 	}
 
 	void WarmBiome::InitBoostsAndMysteryBoxes() {
@@ -78,16 +40,33 @@ namespace RocketRace
 		takenMysteryBoxCount = 0;
 	}
 
-	void WarmBiome::InitTriggers() {
-		InitTriggChangeBiome();
-		InitBoostsAndMysteryBoxes();
-		InitTriggGoalCow();
-		InitTriggTunnel();
+	// ==================================================================================================================================================== //
+	// ================================================================= REMISE EN PLACE ================================================================== //
+	// ==================================================================================================================================================== //
+
+	void WarmBiome::ReplaceBonusMalus() {
+		EraseAllBoosts();
+		InitBoosts(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Bonus.txt"), ObjectType::SuperBoost, true);
+
+		AddMysteryBoxes(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_MysteriesBox.txt"), true);
+		takenMysteryBoxCount = 0;
+	}
+
+	void WarmBiome::ReplaceAnimals() {
+		ReplaceCows();
 	}
 
 	// ==================================================================================================================================================== //
 	// ============================================================ INITIALISATION DES RELIEFS ============================================================ //
 	// ==================================================================================================================================================== //
+
+	void WarmBiome::InitReliefs() {
+		InitMountains();
+		InitMountainsArches();
+		InitBridges();
+		InitJumps();
+		InitExitWall();
+	}
 
 	void WarmBiome::InitMountains() {
 		auto gameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeChaud_Montagne1.obj", DataPath("Models/BiomeChaud/Reliefs/Montagnes/")), "BiomeChaud_Montagne1.obj", DataPath("Models/BiomeChaud/Reliefs/Montagnes/"), 0.3f, ObjectType::Relief, true, true);
@@ -133,8 +112,13 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ========================================================= INITIALISATION DES DEATHS ZONES ========================================================== //
+	// ======================================================== INITIALISATION DES ZONES MORTELLES ======================================================== //
 	// ==================================================================================================================================================== //
+
+	void WarmBiome::InitDeathZones() {
+		InitLava();
+		InitWaterZones();
+	}
 
 	void WarmBiome::InitLava() {
 		auto gameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeChaud_Lave.obj", DataPath("Models/BiomeChaud/DeathZones/Lave/")), "BiomeChaud_Lave.obj", DataPath("Models/BiomeChaud/DeathZones/Lave/"), 4.3f, ObjectType::DeadZone, false, true);
@@ -162,8 +146,13 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
+	// =========================================================== INITIALISATION DES BÂTIMENTS =========================================================== //
 	// ==================================================================================================================================================== //
+
+	void WarmBiome::InitBuildings() {
+		InitHouses();
+		InitStores();
+	}
 
 	void WarmBiome::InitHouses() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/Biomechaud_Maison.txt"))) {
@@ -180,6 +169,13 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 	// ============================================================= INITIALISATION DES PROPS ============================================================= //
 	// ==================================================================================================================================================== //
+
+	void WarmBiome::InitProps() {
+		InitTrees();
+		InitBarriers();
+		InitHaybales();
+		InitFlags();
+	}
 
 	void WarmBiome::InitTrees() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Arbre.txt"))) {
@@ -244,8 +240,12 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
+	// ===================================================================== ANIMAUX ====================================================================== //
 	// ==================================================================================================================================================== //
+
+	void WarmBiome::InitAnimals() {
+		InitCows();
+	}
 
 	void WarmBiome::InitCows() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"))) {
@@ -253,9 +253,27 @@ namespace RocketRace
 		}
 	}
 
+	void WarmBiome::CreateCow(PxQuat quat) {
+		animals.push_back(std::make_unique<Cow>(SurfaceTransform(quat, DIFF_RADIUS_COW), true));
+	}
+
+	void WarmBiome::ReplaceCows() {
+		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"));
+		for (size_t idx = 0; idx < quats.size(); ++idx) {
+			ResetAnimal(*animals[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_COW));
+		}
+	}
+
 	// ==================================================================================================================================================== //
-	// ============================================================ INITIALISATION DES TRIGGERS =========================================================== //
+	// =========================================================== INITIALISATION DES TRIGGERS ============================================================ //
 	// ==================================================================================================================================================== //
+
+	void WarmBiome::InitTriggers() {
+		InitTriggChangeBiome();
+		InitBoostsAndMysteryBoxes();
+		InitTriggGoalCow();
+		InitTriggTunnel();
+	}
 
 	void WarmBiome::InitTriggChangeBiome() {
 		AddTrigger(TRANSFORM_TRIGGER_AB, ObjectType::ChangingBiome);
@@ -271,15 +289,11 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ===================================================================== CREATION ===================================================================== //
+	// ======================================================= CRÉATION DES BÂTIMENTS ET DES ARBRES ======================================================= //
 	// ==================================================================================================================================================== //
-
-	// ============================= MAISON ============================= //
 
 	void WarmBiome::CreateHouse(PxQuat quat) {
 		const int randomCount = Random::Int(0, 1);
-		const PxVec3 size;
-		OBJLoader loader;
 
 		if (randomCount == 0)	{ CreateHouse1(quat); }
 		else				{ CreateHouse2(quat); }
@@ -313,8 +327,6 @@ namespace RocketRace
 		colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 	}
 
-	// ============================= STORE ============================= //
-
 	void WarmBiome::CreateStore(PxQuat quat) {
 		auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
 				MeshManager::GetInstance().Get("BiomeChaud_Store.obj", DataPath("Models/BiomeChaud/Buildings/")),
@@ -329,9 +341,7 @@ namespace RocketRace
 		colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
 	}
 
-	// ============================= ARBRE ============================= //
-
-	void WarmBiome::CreateTree(PxQuat quat, std::pair <int, int> pair) {
+	void WarmBiome::CreateTree(PxQuat quat, std::pair<int, int> pair) {
 		const int randomCount = Random::Int(0, 1);
 		const Mesh& mesh = MeshManager::GetInstance().Get(randomCount == 0 ? "BiomeChaud_Arbre1.obj" : "BiomeChaud_Arbre2.obj", DataPath("Models/BiomeChaud/Arbres/"));
 
@@ -346,30 +356,5 @@ namespace RocketRace
 				true
 			);
 		colliders.emplace_back(std::move(gameObject), pair);
-	}
-
-	// ============================= VACHE ============================= //
-
-	void WarmBiome::CreateCow(PxQuat quat) {
-		animals.push_back(std::make_unique<Cow>(SurfaceTransform(quat, DIFF_RADIUS_COW), true));
-	}
-
-	// ==================================================================================================================================================== //
-	// =================================================================== REPLACEMENT ==================================================================== //
-	// ==================================================================================================================================================== //
-
-	void WarmBiome::ReplaceCows() {
-		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Cow.txt"));
-		for (size_t idx = 0; idx < quats.size(); ++idx) {
-			ResetAnimal(*animals[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_COW));
-		}
-	}
-
-	void WarmBiome::ReplaceBonusMalus() {
-		EraseAllBoosts();
-		InitBoosts(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_Bonus.txt"), ObjectType::SuperBoost, true);
-
-		AddMysteryBoxes(DataPath("Models/BlenderData/BiomeChaud/BiomeChaud_MysteriesBox.txt"), true);
-		takenMysteryBoxCount = 0;
 	}
 } // namespace RocketRace

@@ -36,6 +36,10 @@ using namespace physx;
 
 namespace RocketRace
 {
+	// ====================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE ===================================================================== //
+	// ====================================================================================================================================================== //
+
 	ImGuiManager::~ImGuiManager()
 	{
 		if (ImGui::GetCurrentContext())
@@ -71,9 +75,11 @@ namespace RocketRace
 		ImGui_ImplWin32_NewFrame();
 		ImGui::NewFrame();
 
-		ImGui::SetNextWindowBgAlpha(0.2f); // Rendre l'arrière-plan de la fenêtre transparent
+		// Arrière-plan de la fenêtre semi-transparent
+		ImGui::SetNextWindowBgAlpha(0.2f);
 		ImGui::Begin("HUD", nullptr, 0);
 
+		// ===== Statistiques =====
 		const int meshesLoaded = static_cast<int> (MeshManager::GetInstance().Count());
 		ImGui::Text("Meshes loaded : %i", meshesLoaded);
 
@@ -91,6 +97,7 @@ namespace RocketRace
 		const float percent = SpaceManager::GetInstance().GetPercent();
 		ImGui::Text("Percent : %.2f", percent);
 
+		// ===== Actions de debug =====
 		if (ImGui::Button("Boost"))
 			BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
 
@@ -110,6 +117,7 @@ namespace RocketRace
 			AudioManager::GetInstance().OnMute();
 		}
 
+		// ===== Panneaux =====
 		ShowContactInfo();
 		ShowBonusMalusInfo();
 		ShowProfilerInfo();
@@ -118,10 +126,15 @@ namespace RocketRace
 		ShowPostFXInfo();
 		ShowOtherInfo();
 
+		// ===== Rendu =====
 		ImGui::End();
 		ImGui::Render();
 		ImGui_ImplDX11_RenderDrawData(ImGui::GetDrawData());
 	}
+
+	// ====================================================================================================================================================== //
+	// ================================================================ PANNEAUX DE DEBUG =================================================================== //
+	// ====================================================================================================================================================== //
 
 	void ImGuiManager::ShowContactInfo()
 	{
@@ -161,20 +174,24 @@ namespace RocketRace
 
 			ImGui::Separator();
 
-			if (ImGui::Button("Random")) {
-
+			if (ImGui::Button("Random"))
+			{
 				const int randomMalusCount = Random::Int(0, 99);
 
-				if (randomMalusCount < 25) {
+				if (randomMalusCount < 25)
+				{
 					//BonusMalusManager::GetInstance().Resize();
 				}
-				else if (randomMalusCount < 50) {
+				else if (randomMalusCount < 50)
+				{
 					BonusMalusManager::GetInstance().RainbowOutline();
 				}
-				else if (randomMalusCount < 75) {
+				else if (randomMalusCount < 75)
+				{
 					BonusMalusManager::GetInstance().Pixelation();
 				}
-				else if (randomMalusCount < 100) {
+				else if (randomMalusCount < 100)
+				{
 					BonusMalusManager::GetInstance().Night();
 				}
 			}
@@ -185,7 +202,6 @@ namespace RocketRace
 	{
 		if (ImGui::CollapsingHeader("Vehicle"))
 		{
-			// Vehicle
 			Vehicle* vehicle = VehicleManager::GetInstance().GetVehicle();
 
 			PxTransform transform = vehicle->GetRigidDynamic()->getGlobalPose();

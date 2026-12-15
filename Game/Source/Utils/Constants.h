@@ -45,6 +45,7 @@ namespace RocketRace
 	constexpr float EXIT_ABRUPT = 0.1f;
 
 	// ===== Caméra libre =====
+	constexpr bool FREE_CAMERA_ENABLED = true; // accessible avec la touche F
 	constexpr float INIT_POS_X_FREE = 0.0f;
 	constexpr float INIT_POS_Y_FREE = 750.0f;
 	constexpr float INIT_POS_Z_FREE = 0.0f;
@@ -64,6 +65,7 @@ namespace RocketRace
 	constexpr float DIR_Y_MIN_FREE = -1.0f;
 
 	// ===== Caméra de niveau =====
+	constexpr bool LEVEL_CAMERA_ENABLED = true; // accessible avec la touche L
 	constexpr float Y_DIFF_LEVEL = 300.0f;
 	constexpr float Z_DIFF_LEVEL = 0.0f;
 	constexpr float ORIENTATION_LEVEL = 0.0f * DirectX::XM_PI / 2.0f;

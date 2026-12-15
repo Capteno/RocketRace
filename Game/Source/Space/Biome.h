@@ -21,55 +21,61 @@ namespace RocketRace
 		static float time;
 
 	protected:
-		std::vector<PhysicsBody> invTriggers;                // Triggers invisibles
-		std::vector<std::unique_ptr<GameObject>>  visTriggers;                // Triggers visibles
-		std::vector<std::unique_ptr<GameObject>>  visTriggersToDelete;        // Triggers visibles ramassés, détruits après la simulation PhysX
+		// Triggers
+		std::vector<PhysicsBody> invTriggers;										// Triggers invisibles
+		std::vector<std::unique_ptr<GameObject>> visTriggers;						// Triggers visibles
+		std::vector<std::unique_ptr<GameObject>> visTriggersToDelete;				// Triggers visibles ramassés, détruits après la simulation PhysX
+
+		// Décor et obstacles
 		std::vector<std::unique_ptr<GameObject>> animals;
-		std::vector<std::unique_ptr<Drawable>> backdrops;                   // Décors arrières
-		std::vector<std::pair<std::unique_ptr<GameObject>, std::pair<int, int>>> colliders;  // Obstacles + tours (premier, dernier) où ils sont actifs
+		std::vector<std::unique_ptr<Drawable>> backdrops;							// Décors arrière
+		std::vector<std::pair<std::unique_ptr<GameObject>, std::pair<int, int>>> colliders;	// Obstacles + tours (premier, dernier) où ils sont actifs
 
 		unsigned int takenMysteryBoxCount = 0;
 
-		void AddTrigger(const physx::PxTransform& transform, ObjectType objectType);		// trigger invisible, ajouté tout de suite à la scène
-		static void ResetAnimal(GameObject& animal, const physx::PxTransform& transform);	// repose l'animal, vitesses à zéro
+		void AddTrigger(const physx::PxTransform& transform, ObjectType objectType);		// Trigger invisible, ajouté tout de suite à la scène
+		static void ResetAnimal(GameObject& animal, const physx::PxTransform& transform);	// Repose l'animal, vitesses à zéro
 
 	public:
+		// ===== Cycle de vie =====
 		Biome() = default;
 		~Biome() = default;
 
-		// Getters
-		std::vector<std::unique_ptr<GameObject>>&			GetVisTriggersToDelete() noexcept { return visTriggersToDelete; }
-		const std::vector<std::unique_ptr<GameObject>>&		GetAnimals()     const noexcept { return animals; }
-		
 		virtual void Init() = 0;
 		virtual void ReplaceAnimals() = 0;
 		virtual void ReplaceBonusMalus() = 0;
 
-		void EraseAllBoostsAndMysteryBoxes();
-		void EraseAllMysteryBoxes();
-		void EraseAllBoosts();
+		// ===== Mise à jour =====
+		void SimulateGravity();
+		void Update();
 
+		// ===== Rendu =====
+		void Draw();
+		void DrawShadowMap(LightId lightId);
+
+		// ===== Boosts et boîtes mystère =====
+		void EraseAllBoostsAndMysteryBoxes();
 		void InitBoosts(std::string filePath, ObjectType objectType, bool isActiveAtStart);
+		void EraseAllBoosts();
 		void InitMysteryBoxes(std::string filePath, bool isActiveAtStart);
 		void AddMysteryBoxes(std::string filePath, bool isActiveAtStart);
+		void EraseAllMysteryBoxes();
 		void OnMysteryBoxTaken() noexcept { takenMysteryBoxCount++; }
 
-		void SimulateGravity();
+		// ===== Triggers visibles =====
+		void CreateVisTrigger(physx::PxQuat quat, const Mesh& mesh, bool isActiveAtStart, ObjectType objectType);
+		void RemoveVisTrigger(void* userdata);
+		bool IsQuatFree(physx::PxQuat quat);
 
+		// ===== Scène PhysX =====
 		void RemoveAllActorsFromPhysXScene();
 		void AddDynamicsActorsToPhysXScene();
-
 		void UpdateStaticActorsFromPhysXScene();
 		void RemoveStaticActorsFromPhysXScene();
 		void AddStaticActorsToPhysXScene();
 
-		void Update();
-
-		void Draw();
-		void DrawShadowMap(LightId lightId);
-
-		void CreateVisTrigger(physx::PxQuat quat, const Mesh& mesh, bool isActiveAtStart, ObjectType objectType);
-		void RemoveVisTrigger(void* userdata);
-		bool IsQuatFree(physx::PxQuat quat);
+		// ===== Accesseurs =====
+		std::vector<std::unique_ptr<GameObject>>& GetVisTriggersToDelete() noexcept { return visTriggersToDelete; }
+		const std::vector<std::unique_ptr<GameObject>>& GetAnimals() const noexcept { return animals; }
 	};
 } // namespace RocketRace
