@@ -2,7 +2,7 @@
 #include "Effects/Shader.h"
 
 #include "Core/WindowsEngine.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 namespace RocketRace
 {

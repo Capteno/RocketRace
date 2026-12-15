@@ -4,7 +4,7 @@
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Input/InputManager.h"
 #include "Space/SpaceManager.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <fmod_studio.hpp>
 

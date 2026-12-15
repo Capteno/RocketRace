@@ -319,7 +319,7 @@
     <ClCompile Include="Source\Space\Animals\PolarBear.cpp">
       <Filter>Source\Space\Animals</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Utils\util.cpp">
+    <ClCompile Include="Source\Utils\Paths.cpp">
       <Filter>Source\Utils</Filter>
     </ClCompile>
     <ClCompile Include="Source\Gameplay\BonusMalusManager.cpp">
@@ -372,7 +372,10 @@
     <ClInclude Include="Source\stdafx.h">
       <Filter>Source</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Utils\util.h">
+    <ClInclude Include="Source\Utils\Conversions.h">
+      <Filter>Source\Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Utils\Paths.h">
       <Filter>Source\Utils</Filter>
     </ClInclude>
     <ClInclude Include="Source\Utils\DXCreate.h">

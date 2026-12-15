@@ -1,7 +1,5 @@
-#include "stdafx.h"
-#include "Utils/util.h"
-
-#include <PxPhysicsAPI.h>
+﻿#include "stdafx.h"
+#include "Utils/Paths.h"
 
 #include <ShlObj.h>
 
@@ -11,33 +9,8 @@
 #include <string_view>
 #include <system_error>
 
-using namespace DirectX;
-using namespace physx;
-
 namespace RocketRace
 {
-	PxVec3 XMVECTORToPxVec3(XMVECTOR vector)
-	{
-		XMFLOAT3 v;
-		XMStoreFloat3(&v, vector);
-		return PxVec3(v.x, v.y, v.z);
-	}
-
-	XMVECTOR PxVec3ToXMVECTOR(PxVec3 vector) noexcept
-	{
-		return XMVectorSet(vector.x, vector.y, vector.z, 0.0f);
-	}
-
-	PxVec3 PXtoDX(PxVec3 vector)
-	{
-		return PxVec3(-vector.x, vector.y, vector.z);
-	}
-
-	XMVECTOR PXtoDX(XMVECTOR vector) noexcept
-	{
-		return XMVectorSetX(vector, -XMVectorGetX(vector));
-	}
-
 	const std::filesystem::path& ExeDir()
 	{
 		static const std::filesystem::path folder = [] {

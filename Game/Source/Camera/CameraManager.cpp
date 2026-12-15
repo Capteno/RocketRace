@@ -13,7 +13,7 @@
 #include "PhysX/PhysXManager.h"
 #include "UI/UIManager.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -125,11 +125,11 @@ namespace RocketRace
 
 				// === On indique et on met à jour la position de la caméra === //
 				if (currentTypeCamera == CameraType::ThirdPerson) {
-					thirdPersonCamera.SetUpdatedPosition(PXtoDX(newPositionCamera));
+					thirdPersonCamera.SetUpdatedPosition(newPositionCamera);
 					thirdPersonCamera.SetContact(true);
 				}
 				else if (currentTypeCamera == CameraType::Back) {
-					backCamera.SetUpdatedPosition(PXtoDX(newPositionCamera));
+					backCamera.SetUpdatedPosition(newPositionCamera);
 					backCamera.SetContact(true);
 				}
 			}

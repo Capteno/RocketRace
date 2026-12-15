@@ -1,10 +1,10 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Light/Headlight.h"
 
 #include "Core/WindowsEngine.h"
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -52,9 +52,9 @@ namespace RocketRace
 
 		const PxVec3 posHL = pos + 0.9f * lateral + 3.7f * forward + 1.2f * up;
 
-		posLight	= PxVec3ToXMVECTOR(PXtoDX(posHL));
-		dirLight	= PxVec3ToXMVECTOR(PXtoDX(forward));
-		upLight		= PxVec3ToXMVECTOR(PXtoDX(up));
+		posLight	= ToDirectX(posHL);
+		dirLight	= ToDirectX(forward);
+		upLight		= ToDirectX(up);
 
 		const float angleDeviation = (side == Side::Right) ? HEADLIGHT_ANGLE_DEV : -HEADLIGHT_ANGLE_DEV;
 

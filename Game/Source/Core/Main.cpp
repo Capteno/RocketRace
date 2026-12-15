@@ -4,7 +4,7 @@
 #include "stdafx.h"
 
 #include "Core/WindowsEngine.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <cstdio>
 #include <filesystem>

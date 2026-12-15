@@ -10,7 +10,7 @@
 #include "MeshObject/VehicleMesh.h"
 #include "Resources/OBJLoader.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <PxPhysicsAPI.h>
 

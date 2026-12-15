@@ -10,7 +10,7 @@
 #include "PhysX/PhysXManager.h"
 #include "Space/CreationWithBlender.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <PxPhysicsAPI.h>
 

@@ -2,7 +2,7 @@
 #include "Resources/OBJLoader.h"
 
 #include "Resources/ILoader.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <cerrno>
 #include <cstring>

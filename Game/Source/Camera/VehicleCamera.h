@@ -19,7 +19,7 @@ namespace RocketRace
 		};
 
 		bool isContact = false;
-		physx::PxVec3 updatedPosition = { 0.0f, 0.0f, 0.0f };
+		physx::PxVec3 updatedPosition = { 0.0f, 0.0f, 0.0f };	// position après contact, repère PhysX
 
 		bool isAbrupt = false;
 

@@ -3,7 +3,7 @@
 
 #include "MeshObject/MeshManager.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <PxPhysicsAPI.h>
 

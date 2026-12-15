@@ -1,9 +1,9 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "UI/LoadingScreen.h"
 
 #include "Core/WindowsEngine.h"
 #include "UI/SpriteRenderer.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <memory>
 

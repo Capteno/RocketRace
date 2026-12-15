@@ -1,6 +1,5 @@
 ﻿#pragma once
 #include "Utils/DXCreate.h"
-#include "Utils/util.h"
 
 #include <d3dx11effect.h>
 

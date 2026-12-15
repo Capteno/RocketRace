@@ -12,7 +12,7 @@
 #include "Space/PlanetManager.h"
 #include "Space/SpaceManager.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Paths.h"
 
 #include <PxPhysicsAPI.h>
 

@@ -239,6 +239,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\MeshObject\StormMesh.cpp" />
     <ClCompile Include="Source\Camera\Camera.cpp" />
     <ClCompile Include="Source\Utils\Chronometer.cpp" />
+    <ClCompile Include="Source\Utils\Paths.cpp" />
     <ClCompile Include="Source\PhysX\ContactListener.cpp" />
     <ClCompile Include="Source\Input\InputManager.cpp" />
     <ClCompile Include="Source\Resources\OBJLoader.cpp" />
@@ -339,7 +340,6 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\UI\UIElement.cpp" />
     <ClCompile Include="Source\UI\UIManager.cpp" />
     <ClCompile Include="Source\UI\UIText.cpp" />
-    <ClCompile Include="Source\Utils\util.cpp" />
     <ClCompile Include="Source\Space\Animals\Animal.cpp" />
     <ClCompile Include="Source\Space\Animals\Cow.cpp" />
     <ClCompile Include="Source\GameObject\Vehicle\VehicleManager.cpp" />
@@ -450,7 +450,8 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\MeshObject\VehicleMesh.h" />
     <ClInclude Include="Source\UI\UIElement.h" />
     <ClInclude Include="Source\UI\UIManager.h" />
-    <ClInclude Include="Source\Utils\util.h" />
+    <ClInclude Include="Source\Utils\Conversions.h" />
+    <ClInclude Include="Source\Utils\Paths.h" />
     <ClInclude Include="Source\Utils\DXCreate.h" />
     <ClInclude Include="Source\Utils\DXError.h" />
     <ClInclude Include="Source\Camera\VehicleCamera.h" />

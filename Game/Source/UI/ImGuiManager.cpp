@@ -19,9 +19,10 @@
 #include "Space/PlanetManager.h"
 #include "Space/SpaceManager.h"
 #include "Utils/Constants.h"
+#include "Utils/Frustum.h"
+#include "Utils/Paths.h"
 #include "Utils/Profiler.h"
 #include "Utils/Random.h"
-#include "Utils/util.h"
 
 #include <PxPhysicsAPI.h>
 

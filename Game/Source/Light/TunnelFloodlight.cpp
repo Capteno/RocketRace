@@ -1,10 +1,10 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Light/TunnelFloodlight.h"
 
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "UI/UIManager.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -43,7 +43,7 @@ namespace RocketRace
 			pos.x = 0.0;
 			pos = pos.getNormalized() * (RADIUS_PLANET + 5.0f);
 
-			XMVECTOR posNorm = XMVector3Normalize(PxVec3ToXMVECTOR(PXtoDX(pos)));
+			XMVECTOR posNorm = XMVector3Normalize(ToDirectX(pos));
 
 			XMMATRIX rotationMatrix = XMMatrixRotationY(deviationAngle);
 			XMVECTOR deviation = 10.0f * posNorm;
@@ -53,10 +53,10 @@ namespace RocketRace
 			if (deviationAngle < 0.0f) {
 				tunnel = -tunnel;
 			}
-			XMVECTOR forward = PxVec3ToXMVECTOR(PXtoDX(rot.getBasisVector2()));
+			XMVECTOR forward = ToDirectX(rot.getBasisVector2());
 			XMVECTOR deviationTunnel = XMVector3Dot(forward, tunnel) * tunnel;
 
-			posLight = PxVec3ToXMVECTOR(PXtoDX(pos));
+			posLight = ToDirectX(pos);
 			posLight = posLight + 15 * deviationTunnel;
 			dirLight = -deviation;
 			upLight = posNorm;

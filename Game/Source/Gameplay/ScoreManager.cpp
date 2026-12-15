@@ -1,7 +1,8 @@
 ﻿#include "stdafx.h"
 #include "Gameplay/ScoreManager.h"
 
-#include "Utils/util.h"
+#include "Utils/Paths.h"
+
 
 #include <fstream>
 

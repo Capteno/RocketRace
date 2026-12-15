@@ -3,7 +3,7 @@
 
 #include "Camera/CameraType.h"
 #include "Utils/Constants.h"
-#include "Utils/util.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -16,7 +16,7 @@ namespace RocketRace
 		if (vehicleBody != nullptr) {
 			vehicle = vehicleBody;
 			camType = type;
-			position = PxVec3ToXMVECTOR(PXtoDX(vehicle->getGlobalPose().p));
+			position = ToDirectX(vehicle->getGlobalPose().p);
 
 			Update();
 			UpdateSize(width, height);
@@ -50,15 +50,15 @@ namespace RocketRace
 
 			// Mise à jour du déplacement en cas de contact
 			if (isContact) {
-				position		= PxVec3ToXMVECTOR( updatedPosition );
-				direction		= PxVec3ToXMVECTOR( (PXtoDX(vehicle->getGlobalPose().p) - updatedPosition).getNormalized() );
+				position		= ToDirectX(updatedPosition);
+				direction		= ToDirectX((vehicle->getGlobalPose().p - updatedPosition).getNormalized());
 			}
 			else {
-				position		= PxVec3ToXMVECTOR( PXtoDX(transformCamera.p) );
-				direction		= PxVec3ToXMVECTOR( PXtoDX(transformCamera.q.getBasisVector2()) );
+				position		= ToDirectX(transformCamera.p);
+				direction		= ToDirectX(transformCamera.q.getBasisVector2());
 			}
 
-			up				= PxVec3ToXMVECTOR( PXtoDX(transformCamera.q.getBasisVector1()) );
+			up				= ToDirectX(transformCamera.q.getBasisVector1());
 
 			matView		= XMMatrixLookAtLH(position, position + direction, up);
 			matViewProj	= (matView) * (matProj);
@@ -131,7 +131,7 @@ namespace RocketRace
 
 	PxTransform VehicleCamera::GetTransformCameraAbrupt() {
 		// Position
-		PxVec3 cameraPosition = PXtoDX(XMVECTORToPxVec3(position));
+		PxVec3 cameraPosition = ToPhysX(position);
 		PxVec3 vehiclePosition = vehicle->getGlobalPose().p;
 		PxVec3 upVector = cameraPosition;
 
@@ -157,7 +157,7 @@ namespace RocketRace
 	PxTransform VehicleCamera::GetTransformCameraSmooth(PxTransform transformCamera)
 	{
 		// Position
-		PxVec3 cameraPosition = PXtoDX(XMVECTORToPxVec3(position));
+		PxVec3 cameraPosition = ToPhysX(position);
 		const PxVec3 posGoal = transformCamera.p;
 		PxVec3 vehiclePosition = vehicle->getGlobalPose().p;
 		vehiclePosition = vehiclePosition.getNormalized() * (vehiclePosition.magnitude() + HEIGHT_FOCUS);
@@ -181,9 +181,9 @@ namespace RocketRace
 	{
 		camSpeed = 0.025f;
 
-		position	= PxVec3ToXMVECTOR(PXtoDX(vehicle->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + 50.0) - vehicle->getGlobalPose().q.getBasisVector2()));
-		direction	= PxVec3ToXMVECTOR(PXtoDX(-vehicle->getGlobalPose().q.getBasisVector1() + vehicle->getGlobalPose().q.getBasisVector2()));
-		up			= PxVec3ToXMVECTOR(PXtoDX(vehicle->getGlobalPose().q.getBasisVector2()));
+		position	= ToDirectX(vehicle->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + 50.0) - vehicle->getGlobalPose().q.getBasisVector2());
+		direction	= ToDirectX(-vehicle->getGlobalPose().q.getBasisVector1() + vehicle->getGlobalPose().q.getBasisVector2());
+		up			= ToDirectX(vehicle->getGlobalPose().q.getBasisVector2());
 
 		matView = XMMatrixLookAtLH(position, position + direction, up);
 		matViewProj = (matView) * (matProj);
