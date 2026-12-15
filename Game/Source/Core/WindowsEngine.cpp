@@ -31,7 +31,7 @@
 #include <memory>
 #include <system_error>
 
-extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);                // Use ImGui::GetCurrentContext()
+extern IMGUI_IMPL_API LRESULT ImGui_ImplWin32_WndProcHandler(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam);
 
 namespace RocketRace
 {
@@ -67,11 +67,20 @@ namespace RocketRace
 		ImGuiManager		imGuiManager;
 	};
 
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	WindowsEngine::WindowsEngine() : managers(std::make_unique<Managers>()) {}
 
-	// ==================================================================================================================================================== //
-	// ================================================================== INITIALISATION ================================================================== //
-	// ==================================================================================================================================================== //
+	WindowsEngine::~WindowsEngine()
+	{
+		// Un swap chain relâché en plein écran n'est jamais détruit et garde le device en vie (doc DXGI).
+		// À faire ici, avant la destruction des managers
+		if (device) {
+			device->GetSwapChain()->SetFullscreenState(FALSE, nullptr);
+		}
+	}
 
 	HINSTANCE WindowsEngine::hAppInstance;	// handle Windows de l'instance actuelle de l'application
 
@@ -84,7 +93,7 @@ namespace RocketRace
 		PROFILE_BEGIN("INIT");
 
 		InitWindow();											// Fenêtre et DirectInput
-		
+
 		device = std::make_unique<DeviceD3D11>(DisplayMode::FullScreen, hMainWnd);	// Initialisation du dispositif de rendu
 		pendingWidth = pendingHeight = 0;
 
@@ -123,13 +132,24 @@ namespace RocketRace
 		FrameRenderer::Render(gameState);	// Preparation de la première image
 	}
 
+	void WindowsEngine::Run() {
+		while (isRunning)
+		{
+			UpdateFrame();
+		}
+	}
+
+	// ==================================================================================================================================================== //
+	// ===================================================================== FENÊTRE ====================================================================== //
+	// ==================================================================================================================================================== //
+
 	void WindowsEngine::InitWindow()
 	{
-		// Initialisations de l'application;
+		// Initialisation de l'application
 		InitAppInstance();
 		Show();
 
-		// Initialisation de DirectInput 
+		// Initialisation de DirectInput
 		InputManager::GetInstance().Init(hAppInstance, hMainWnd);
 	}
 
@@ -175,16 +195,137 @@ namespace RocketRace
 		UpdateWindow(hMainWnd);
 	}
 
-	// ==================================================================================================================================================== //
-	// ====================================================================== RUNNING ===================================================================== //
-	// ==================================================================================================================================================== //
+	void WindowsEngine::ProcessMessages() noexcept
+	{
+		MSG msg;
 
-	void WindowsEngine::Run() {
-		while (isRunning)
+		// Y-a-t'il un message Windows à traiter?
+		while (::PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
 		{
-			UpdateFrame();
+			// Est-ce un message de fermeture ?
+			if (msg.message == WM_QUIT)
+			{
+				isRunning = false;
+			}
+
+			// distribuer le message
+			::TranslateMessage(&msg);
+			::DispatchMessage(&msg);
 		}
 	}
+
+	// Procédure de fenêtre : callback Windows, donc statique
+	LRESULT CALLBACK WindowsEngine::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
+	{
+		PAINTSTRUCT ps;
+		HDC hdc;
+
+		if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam)) {
+			return true;
+		}
+
+		switch (message)
+		{
+		case WM_PAINT:
+			hdc = BeginPaint(hWnd, &ps);
+			EndPaint(hWnd, &ps);
+			break;
+
+		case WM_DESTROY:
+			PostQuitMessage(0);
+			break;
+
+		case WM_ERASEBKGND:
+			break;
+
+		case WM_SETFOCUS:
+		{
+			WindowsEngine* const engine = instance;	// nullptr si le moteur est déjà détruit (ex. MessageBox d'erreur de WinMain)
+			if (engine && !engine->HasFocus()) {
+				InputManager::GetInstance().Acquire();
+				engine->SetFocus(true);
+			}
+
+			return DefWindowProc(hWnd, message, wParam, lParam);
+		}
+
+		case WM_KILLFOCUS:
+		{
+			WindowsEngine* const engine = instance;
+			if (engine && engine->HasFocus()) {
+				engine->SetFocus(false);
+			}
+			break;
+		}
+
+		case WM_ACTIVATEAPP:
+		{
+			// Corrige l'alt-tab pendant le chargement
+			WindowsEngine* const engine = instance;
+			if (engine && engine->GetDevice())
+			{
+				engine->GetDevice()->GetSwapChain()->GetFullscreenState(nullptr, nullptr);
+			}
+			break;
+		}
+
+		case WM_ENTERSIZEMOVE:
+		{
+			SetTimer(hWnd, TIMER, static_cast<UINT>(RESIZE_TIMER), nullptr); // L'interval n'est pas respecté
+			break;
+		}
+
+		case WM_EXITSIZEMOVE:
+		{
+			KillTimer(hWnd, TIMER);
+			break;
+		}
+
+		case WM_TIMER:
+		{
+			WindowsEngine* engine = instance;
+			if (wParam == TIMER && engine)
+			{
+				engine->UpdateFrame(false);
+			}
+			break;
+		}
+
+		case WM_SIZE:
+		{
+			WindowsEngine* engine = instance;
+			if (engine && wParam != SIZE_MINIMIZED) {
+				engine->pendingWidth = LOWORD(lParam);
+				engine->pendingHeight = HIWORD(lParam);
+			}
+			return 0;
+		}
+
+		default:
+			return DefWindowProc(hWnd, message, wParam, lParam);
+		}
+		return 0;
+	}
+
+	void WindowsEngine::SetResize(int posX, int posY, int width, int height) noexcept {
+		MoveWindow(hMainWnd, posX, posY, width, height, TRUE);
+	}
+
+	void WindowsEngine::ApplyPendingResize()
+	{
+		if (pendingWidth == 0 || pendingHeight == 0) return;
+
+		if (pendingWidth == device->GetWidth() && pendingHeight == device->GetHeight()) return;
+
+		device->UpdateSize(pendingWidth, pendingHeight);
+		PostFXManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
+		CameraManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
+		UIManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
+	}
+
+	// ==================================================================================================================================================== //
+	// ================================================================== BOUCLE DE JEU =================================================================== //
+	// ==================================================================================================================================================== //
 
 	void WindowsEngine::UpdateFrame(bool isEarlyPresent) {
 		ProcessMessages(); // Conditions d'arrêt, interface, messages Windows
@@ -200,16 +341,18 @@ namespace RocketRace
 
 		if (elapsedTime > FRAME_INTERVAL || !isEarlyPresent) {
 			PROFILE_BEGIN("1 FRAME");
-			if (isEarlyPresent)
+			if (isEarlyPresent) {
 				device->Present();
+			}
 
 			ApplyPendingResize();
 
 			UpdateScene(elapsedTime);	// On met à jour la scène
-			FrameRenderer::Render(gameState);				// On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			FrameRenderer::Render(gameState);				// On rend l’image sur la surface de travail (tampon d’arrière plan)
 
-			if (!isEarlyPresent)
+			if (!isEarlyPresent) {
 				device->Present(); // Utile pendant les resize de fenêtre
+			}
 
 			previousFrameTime = now;
 			PROFILE_END("1 FRAME");
@@ -245,139 +388,4 @@ namespace RocketRace
 		InputManager::GetInstance().ReadKeyboardState();
 		InputManager::GetInstance().ReadMouseState();
 	}
-
-	void WindowsEngine::ProcessMessages() noexcept
-	{
-		MSG msg;
-
-		// Y-a-t'il un message Windows à traiter?
-		while (::PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))
-		{
-			// Est-ce un message de fermeture ?
-			if (msg.message == WM_QUIT)
-			{
-				isRunning = false;
-			}
-
-			// distribuer le message
-			::TranslateMessage(&msg);
-			::DispatchMessage(&msg);
-		}
-	}
-
-	//  WM_PAINT	- dessine la fenêtre principale
-	//  WM_DESTROY	- génère un message d'arrêt et retourne
-	LRESULT CALLBACK WindowsEngine::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
-	{
-		PAINTSTRUCT ps;
-		HDC hdc;
-
-		if (ImGui_ImplWin32_WndProcHandler(hWnd, message, wParam, lParam)) {
-			return true;
-		}
-
-		switch (message)
-		{
-		case WM_PAINT:
-			hdc = BeginPaint(hWnd, &ps);
-			// Évitez d'ajouter du code ici...
-			EndPaint(hWnd, &ps);
-			break;
-		case WM_DESTROY:
-			PostQuitMessage(0);
-			break;
-		case WM_ERASEBKGND:
-			break;
-
-		case WM_SETFOCUS:
-		{
-			WindowsEngine* const engine = instance;	// nullptr si le moteur est déjà détruit (ex. MessageBox d'erreur de WinMain)
-			if (engine && !engine->HasFocus()) {
-				InputManager::GetInstance().Acquire();
-				engine->SetFocus(true);
-			}
-
-			return DefWindowProc(hWnd, message, wParam, lParam);
-		}
-		case WM_KILLFOCUS:
-		{
-			WindowsEngine* const engine = instance;
-			if (engine && engine->HasFocus()) {
-				engine->SetFocus(false);
-			}
-			break;
-		}
-		case WM_ACTIVATEAPP:
-		{
-			// Ca fix le alt-tab pendant le chargement
-			WindowsEngine* const engine = instance;
-			if (engine && engine->GetDevice()) 
-			{
-				engine->GetDevice()->GetSwapChain()->GetFullscreenState(nullptr, nullptr);
-			}
-			break;
-		}
-		case WM_ENTERSIZEMOVE:
-		{
-			SetTimer(hWnd, TIMER, static_cast<UINT>(RESIZE_TIMER), nullptr); // L'interval n'est pas respecté
-			break;
-		}
-		case WM_EXITSIZEMOVE:
-		{
-			KillTimer(hWnd, TIMER);
-			break;
-		}
-		case WM_TIMER:
-		{
-			WindowsEngine* engine = instance;
-			if (wParam == TIMER && engine)
-			{
-				engine->UpdateFrame(false);
-			}
-			break;
-		}
-		case WM_SIZE:
-		{
-			WindowsEngine* engine = instance;
-			if (engine && wParam != SIZE_MINIMIZED) {
-				engine->pendingWidth = LOWORD(lParam);
-				engine->pendingHeight = HIWORD(lParam);
-			}
-			return 0;
-		}
-		default:
-			return DefWindowProc(hWnd, message, wParam, lParam);
-		}
-		return 0;
-	}
-
-	// ==================================================================================================================================================== //
-	// ======================================================================= AUTRES ===================================================================== //
-	// ==================================================================================================================================================== //
-
-	void WindowsEngine::SetResize(int posX, int posY, int width, int height) noexcept {
-		MoveWindow(hMainWnd, posX, posY, width, height, TRUE);
-	}
-
-	void WindowsEngine::ApplyPendingResize()
-	{
-		if (pendingWidth == 0 || pendingHeight == 0) return;
-
-		if (pendingWidth == device->GetWidth() && pendingHeight == device->GetHeight()) return;
-
-		device->UpdateSize(pendingWidth, pendingHeight);
-		PostFXManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
-		CameraManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
-		UIManager::GetInstance().UpdateSize(pendingWidth, pendingHeight);
-	}
-
-	WindowsEngine::~WindowsEngine()
-	{
-		// Un swap chain relâché en plein écran n'est jamais détruit et garde le device en vie (doc DXGI).
-		// À faire ici, avant la destruction des managers
-		if (device) {
-			device->GetSwapChain()->SetFullscreenState(FALSE, nullptr);
-		}
-	}
 } // namespace RocketRace
-

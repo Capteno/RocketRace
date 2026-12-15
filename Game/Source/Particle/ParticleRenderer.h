@@ -15,7 +15,6 @@ namespace RocketRace
 	public:
 		ParticleRenderer();
 		void Draw();
-		void SetPosDim(int requestedX, int requestedY, int requestedDx = 0, int requestedDy = 0);
 		size_t AddPanel(const std::string& textureName, const DirectX::XMFLOAT3& position, float requestedDx = 0.0f, float requestedDy = 0.0f);
 		void ClearSprites() noexcept { sprites.clear(); }
 		void Hide(size_t key) noexcept { sprites[key].second = false; }
