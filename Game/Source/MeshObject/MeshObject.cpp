@@ -22,7 +22,7 @@ namespace RocketRace
 
 	void MeshObject::Draw()
 	{
-		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // si l'objet est dans le frustum, on le dessine 
+		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox()))
 		{
 			return;
 		}

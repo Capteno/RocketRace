@@ -22,7 +22,7 @@ namespace RocketRace
 	{
 		mesh = &MeshManager::GetInstance().Get("Storm", [=](){ return Mesh::MakeStormMesh(dx, dy, dz); });
 		UpdateBoundingBoxWorld();
-		
+
 		constantBuffer = DXCreate::CreateConstantBuffer<StormParams>(device->GetD3DDevice());
 
 		effect = ShaderManager::GetInstance().GetShader<Vertex>("Storm").GetEffect();
@@ -57,7 +57,7 @@ namespace RocketRace
 		textureVariable->SetResource(stormTexture);
 
 		pass->Apply(0, ctx);
-		
+
 		ctx->DrawIndexed(mesh->submeshes[0].indexCount, mesh->submeshes[0].startIndex, 0);
 	}
 }

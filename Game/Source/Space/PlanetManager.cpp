@@ -23,7 +23,7 @@ using namespace physx;
 namespace RocketRace
 {
 	// ==================================================================================================================================================== //
-	// ================================================================== INITIALISATION ================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
 	// ==================================================================================================================================================== //
 
 	void PlanetManager::InitAllObjects() {
@@ -35,14 +35,61 @@ namespace RocketRace
 		biomeWarm.Init();
 	}
 
+	void PlanetManager::SimulateGravity() {
+		currentBiome->SimulateGravity();
+	}
+
+	void PlanetManager::Update() {
+		if (isChangingBiome) {
+			UpdateCurrentBiome();
+
+			UpdatePhysXActors();
+
+			UpdateSoundsNewBiome();
+
+			SetChangingBiome(false);
+		}
+		else {
+			// Retire les acteurs du biome courant puis ajoute les acteurs statiques proches du véhicule
+			currentBiome->UpdateStaticActorsFromPhysXScene();
+		}
+		currentBiome->Update();
+	}
+
+	// ==================================================================================================================================================== //
+	// ====================================================================== RENDU ======================================================================= //
+	// ==================================================================================================================================================== //
+
+	void PlanetManager::Draw() {
+		for (auto& mountain : mountains) {
+			mountain->GetDrawable()->Draw();
+		}
+
+		sphere->GetDrawable()->Draw();
+		currentBiome->Draw();
+	}
+
+	void PlanetManager::DrawShadowMap(LightId lightId) {
+		for (auto& mountain : mountains) {
+			mountain->GetDrawable()->DrawShadowMap(lightId);
+		}
+
+		sphere->GetDrawable()->DrawShadowMap(lightId);
+
+		currentBiome->DrawShadowMap(lightId);
+	}
+
+	// ==================================================================================================================================================== //
+	// ===================================================================== CRÉATION ===================================================================== //
+	// ==================================================================================================================================================== //
+
 	void PlanetManager::InitSphere() {
-		// Création de l'objet physx
 		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateSphereRigidStatic(INIT_TRANSFORM_PLANET, RADIUS_PLANET, ObjectType::Planet);
 
 		if (physicsBody.Actor()) {
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
-			// ========= A METTRE DANS UNE METHODE ========= //
+			// Formes de collision simulées, pas des triggers
 			const PxU32 shapeCount = physicsBody.Actor()->getNbShapes();
 			std::vector<PxShape*> shapes(shapeCount);
 			physicsBody.Actor()->getShapes(shapes.data(), shapeCount);
@@ -50,9 +97,7 @@ namespace RocketRace
 				shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 				shape->setFlag(PxShapeFlag::eTRIGGER_SHAPE, false);
 			}
-			// ============================================= //
 
-			// Création du mesh
 			std::unique_ptr<MeshObject> planetMesh = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("PlaneteEau.obj", DataPath("Models/Global/")));
 			planetMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
@@ -77,30 +122,12 @@ namespace RocketRace
 	void PlanetManager::InitTriggerEquator() {
 		equator = CreationWithBlender::CreateGlobalCollidersCooked(MeshManager::GetInstance().Get("PlanTriggerEquateur.obj", DataPath("Models/Global/")), "PlanTriggerEquateur.obj", DataPath("Models/Global/"), ObjectType::DeadZone, true);
 	}
+
 	// ==================================================================================================================================================== //
-	// ====================================================================== RUNNING ===================================================================== //
+	// =============================================================== CHANGEMENT DE BIOME ================================================================ //
 	// ==================================================================================================================================================== //
 
-	void PlanetManager::SimulateGravity() {
-		currentBiome->SimulateGravity();
-	}
-
-	void PlanetManager::Update() {
-		if (isChangingBiome) {
-			UpdateCurrentBiome();								// On inverse les pointeurs du biome courant / autre
-
-			UpdatePhysXActors();								// Mis à jour de tous les actors PhysX
-
-			UpdateSoundsNewBiome();								// Mis à jour des sons/OST du nouveau biome
-
-			SetChangingBiome(false);
-		}
-		else {
-			currentBiome->UpdateStaticActorsFromPhysXScene();	// On enlève tous les acteurs du biome actuel & On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
-		}
-		currentBiome->Update();
-	}
-
+	// Échange les pointeurs du biome courant et de l'autre biome
 	void PlanetManager::UpdateCurrentBiome() noexcept {
 		Biome* temp = currentBiome;
 		currentBiome = otherBiome;
@@ -108,37 +135,25 @@ namespace RocketRace
 	}
 
 	void PlanetManager::UpdatePhysXActors() {
-		otherBiome->RemoveAllActorsFromPhysXScene();			// On enlève tous les acteurs du biome que l'on vient de quitter
-		currentBiome->AddDynamicsActorsToPhysXScene();			// On ajoute tous les acteurs dynamiques au biome courant
-		currentBiome->AddStaticActorsToPhysXScene();			// On ajoute tous les acteurs statics dans le périmètre défini du véhicule au biome courant
+		otherBiome->RemoveAllActorsFromPhysXScene();
+		currentBiome->AddDynamicsActorsToPhysXScene();
+		currentBiome->AddStaticActorsToPhysXScene();	// seulement ceux proches du véhicule
 
-		if (currentBiome->GetAnimals().size() > 0)
-			currentBiome->ReplaceAnimals();					// On replace les animaus qu'on a envoyé dans l'espace intergalactique (pauvre vache)
+		// Remet en place les animaux projetés dans l'espace
+		if (currentBiome->GetAnimals().size() > 0) {
+			currentBiome->ReplaceAnimals();
+		}
 
-		currentBiome->ReplaceBonusMalus();						// On ajoute le nombre de mysterie box que l'on a utilisé la dernière que l'on a été dans le biome	
+		// Remet les boîtes mystère utilisées lors du dernier passage dans ce biome
+		currentBiome->ReplaceBonusMalus();
 	}
 
 	void PlanetManager::UpdateSoundsNewBiome() {
-		if (currentBiome == &biomeWarm) { AudioManager::GetInstance().OnEntryBiomeWarm(); }
-		else { AudioManager::GetInstance().OnEntryBiomeCold(); }
-	}
-
-	void PlanetManager::Draw() {
-		for (auto& mountain : mountains) {
-			mountain->GetDrawable()->Draw();
+		if (currentBiome == &biomeWarm) {
+			AudioManager::GetInstance().OnEntryBiomeWarm();
 		}
-
-		sphere->GetDrawable()->Draw();
-		currentBiome->Draw();
-	}
-
-	void PlanetManager::DrawShadowMap(LightId lightId) {
-		for (auto& mountain : mountains) {
-			mountain->GetDrawable()->DrawShadowMap(lightId);
+		else {
+			AudioManager::GetInstance().OnEntryBiomeCold();
 		}
-
-		sphere->GetDrawable()->DrawShadowMap(lightId);
-
-		currentBiome->DrawShadowMap(lightId);
 	}
 } // namespace RocketRace

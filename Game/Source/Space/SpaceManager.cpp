@@ -24,7 +24,7 @@ using namespace physx;
 namespace RocketRace
 {
 	// ==================================================================================================================================================== //
-	// ================================================================== INITIALISATION ================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
 	// ==================================================================================================================================================== //
 
 	void SpaceManager::Init() {
@@ -32,49 +32,6 @@ namespace RocketRace
 		InitStorm();
 
 		PlanetManager::GetInstance().InitAllObjects();
-	}
-
-	void SpaceManager::InitSkybox() {
-
-		// Création du mesh
-		auto skybox = std::make_unique<Skybox>();
-		skybox->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/skyboxChaud.dds"), true),
-							TextureManager::GetInstance().Get(DataPath(L"Textures/skyboxFroid.dds"), true));
-
-		objectSkybox = std::move(skybox);
-	}
-
-	void SpaceManager::InitStorm() {
-		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(INIT_TRANSFORM_STORM, PxVec3(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM), true, ObjectType::Storm);
-		if (physicsBody.Actor()) {
-
-			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
-
-			auto meshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
-			meshStorm->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/storm.dds")));
-
-			storm = std::make_unique<GameObject>(std::move(meshStorm), std::move(physicsBody));
-			storm->GetDrawable()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
-			storm->GetDrawable()->UpdateMatScaling(XMMatrixIdentity());
-		}
-	}
-
-	// ==================================================================================================================================================== //
-	// ====================================================================== RUNNING ===================================================================== //
-	// ==================================================================================================================================================== //
-
-	float SpaceManager::GetPercent() {
-		const  PxTransform transform = storm->GetActor()->getGlobalPose();
-		float angleStorm = atan2(transform.p.y, transform.p.z);
-
-		const PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
-		const float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
-
-		if (angleStorm > angleVehicle) { angleStorm -= 2 * PxPi; }
-
-		const float percent = (angleVehicle - angleStorm) / (2 * PxPi);
-
-		return 1-percent;
 	}
 
 	void SpaceManager::SimulateGravity() {
@@ -88,33 +45,46 @@ namespace RocketRace
 		MoveStorm();
 	}
 
-	void SpaceManager::MoveStorm() {
+	void SpaceManager::RestartGame() {
+		// ===== Véhicule =====
+		VehicleManager::GetInstance().GetVehicle()->Cleanup();
+		VehicleManager::GetInstance().GetVehicle()->Init();
+		VehicleManager::GetInstance().GetVehicle()->SetInTunnel(false);
 
-		const float angle = (1 - std::expf((1 - static_cast<int>(level)) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+		// ===== Tempête =====
+		storm->GetActor()->setGlobalPose(INIT_TRANSFORM_STORM);
+		RestartLevel();
 
-		const PxQuat rotation(-angle, PxVec3(1, 0, 0));
-
-		const PxTransform currentTransform = storm->GetActor()->getGlobalPose();
-		const PxVec3 newPosition = rotation.rotate(currentTransform.p);
-		const PxQuat newRotation = currentTransform.q * rotation;
-		storm->GetActor()->setGlobalPose(PxTransform(newPosition, newRotation));
-
-		const XMVECTOR stormRotationQuaternion = XMVectorSet(newRotation.x, newRotation.y, newRotation.z, newRotation.w);
-		storm->GetDrawable()->UpdateMatRotation(XMMatrixRotationQuaternion(stormRotationQuaternion));
-
-		// Actualisation de la vitesse de rotation
-		if (isStormHemisphereTop && newPosition.y < 0) {
-			level++;
-			isStormHemisphereTop = false;
+		// ===== Retour au biome chaud =====
+		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) {
+			PlanetManager::GetInstance().SetChangingBiome(true);
 		}
-		else if(!isStormHemisphereTop && newPosition.y > 0){
-			level++;
-			isStormHemisphereTop = true;
+
+		// ===== Animaux =====
+		if (PlanetManager::GetInstance().GetBiomeWarm()->GetAnimals().size() > 0) {
+			PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals();
 		}
+		if (PlanetManager::GetInstance().GetBiomeCold()->GetAnimals().size() > 0) {
+			PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals();
+		}
+
+		// ===== Bonus / malus =====
+		PlanetManager::GetInstance().GetBiomeWarm()->InitBoostsAndMysteryBoxes();
+		PlanetManager::GetInstance().GetBiomeCold()->InitBoostsAndMysteryBoxes();
+
+		// ===== Chrono =====
+		Chronometer::GetInstance().Stop();
+		Chronometer::GetInstance().Start();
+
+		// ===== Radio =====
+		AudioManager::GetInstance().TurnOffRadio();
 	}
 
-	void SpaceManager::Draw() {
+	// ==================================================================================================================================================== //
+	// ====================================================================== RENDU ======================================================================= //
+	// ==================================================================================================================================================== //
 
+	void SpaceManager::Draw() {
 		VehicleManager::GetInstance().GetVehicle()->GetDrawable()->Draw();
 		PlanetManager::GetInstance().Draw();
 		objectSkybox->Draw();
@@ -129,33 +99,73 @@ namespace RocketRace
 		PlanetManager::GetInstance().DrawShadowMap(lightId);
 	}
 
-	void SpaceManager::RestartGame() {
+	// ==================================================================================================================================================== //
+	// ==================================================================== ACCESSEURS ==================================================================== //
+	// ==================================================================================================================================================== //
 
-		// ===== RESTART VEHICULE ===== //
-		VehicleManager::GetInstance().GetVehicle()->Cleanup();
-		VehicleManager::GetInstance().GetVehicle()->Init();
-		VehicleManager::GetInstance().GetVehicle()->SetInTunnel(false);
+	float SpaceManager::GetPercent() {
+		const PxTransform transform = storm->GetActor()->getGlobalPose();
+		float angleStorm = atan2(transform.p.y, transform.p.z);
 
-		// ===== RESTART STORM ===== //
-		storm->GetActor()->setGlobalPose(INIT_TRANSFORM_STORM);
-		RestartLevel();
+		const PxTransform transformVeh = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
+		const float angleVehicle = atan2(transformVeh.p.y, transformVeh.p.z);
 
-		// ===== RESTART ELEMS BIOME CHAUD ===== //
-		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeCold()) { PlanetManager::GetInstance().SetChangingBiome(true); }
+		if (angleStorm > angleVehicle) {
+			angleStorm -= 2 * PxPi;
+		}
 
-		// ===== REPLACE ANIMALS ===== //
-		if (PlanetManager::GetInstance().GetBiomeWarm()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeWarm()->ReplaceAnimals(); }
-		if (PlanetManager::GetInstance().GetBiomeCold()->GetAnimals().size() > 0) { PlanetManager::GetInstance().GetBiomeCold()->ReplaceAnimals(); }
+		const float percent = (angleVehicle - angleStorm) / (2 * PxPi);
 
-		// ===== REPLACE BONUS - MALUS ===== //
-		PlanetManager::GetInstance().GetBiomeWarm()->InitBoostsAndMysteryBoxes();
-		PlanetManager::GetInstance().GetBiomeCold()->InitBoostsAndMysteryBoxes();
+		return 1 - percent;
+	}
 
-		// ===== RESTART CHRONO ===== //
-		Chronometer::GetInstance().Stop();
-		Chronometer::GetInstance().Start();
+	// ==================================================================================================================================================== //
+	// ====================================================================== PRIVÉ ======================================================================= //
+	// ==================================================================================================================================================== //
 
-		// ===== RADIO ===== //
-		AudioManager::GetInstance().TurnOffRadio();
+	void SpaceManager::InitSkybox() {
+		auto skybox = std::make_unique<Skybox>();
+		skybox->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/skyboxChaud.dds"), true), TextureManager::GetInstance().Get(DataPath(L"Textures/skyboxFroid.dds"), true));
+
+		objectSkybox = std::move(skybox);
+	}
+
+	void SpaceManager::InitStorm() {
+		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(INIT_TRANSFORM_STORM, PxVec3(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM), true, ObjectType::Storm);
+		if (physicsBody.Actor()) {
+			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
+
+			auto meshStorm = std::make_unique<StormMesh>(SIZE_X_STORM, SIZE_Y_STORM, SIZE_Z_STORM);
+			meshStorm->SetTexture(TextureManager::GetInstance().Get(DataPath(L"Textures/storm.dds")));
+
+			storm = std::make_unique<GameObject>(std::move(meshStorm), std::move(physicsBody));
+			storm->GetDrawable()->UpdateMatRotationTranslation(XMMatrixIdentity(), XMMatrixIdentity());
+			storm->GetDrawable()->UpdateMatScaling(XMMatrixIdentity());
+		}
+	}
+
+	void SpaceManager::MoveStorm() {
+		// La vitesse de rotation tend vers MAX_SPEED_STORM à mesure que le niveau augmente
+		const float angle = (1 - std::expf((1 - static_cast<int>(level)) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+
+		const PxQuat rotation(-angle, PxVec3(1, 0, 0));
+
+		const PxTransform currentTransform = storm->GetActor()->getGlobalPose();
+		const PxVec3 newPosition = rotation.rotate(currentTransform.p);
+		const PxQuat newRotation = currentTransform.q * rotation;
+		storm->GetActor()->setGlobalPose(PxTransform(newPosition, newRotation));
+
+		const XMVECTOR stormRotationQuaternion = XMVectorSet(newRotation.x, newRotation.y, newRotation.z, newRotation.w);
+		storm->GetDrawable()->UpdateMatRotation(XMMatrixRotationQuaternion(stormRotationQuaternion));
+
+		// Changement d'hémisphère : le niveau augmente, donc la vitesse aussi
+		if (isStormHemisphereTop && newPosition.y < 0) {
+			level++;
+			isStormHemisphereTop = false;
+		}
+		else if (!isStormHemisphereTop && newPosition.y > 0) {
+			level++;
+			isStormHemisphereTop = true;
+		}
 	}
 } // namespace RocketRace

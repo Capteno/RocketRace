@@ -24,6 +24,6 @@ namespace RocketRace
 
 		void Draw() override;
 		void DrawShadowMap(LightId lightId) override;
-		
+
 	};
 }

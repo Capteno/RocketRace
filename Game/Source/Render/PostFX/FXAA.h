@@ -15,7 +15,7 @@ namespace RocketRace
 		//   0.333 - too little (faster)
 		//   0.250 - low quality
 		//   0.166 - default
-		//   0.125 - high quality 
+		//   0.125 - high quality
 		//   0.063 - overkill (slower)
 		float relativeThreshold = 0.166f; // Seuil de contraste relatif pour le flou.
 

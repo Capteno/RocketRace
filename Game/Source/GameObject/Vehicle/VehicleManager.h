@@ -9,17 +9,8 @@ namespace RocketRace
 {
 	class VehicleManager : public Singleton<VehicleManager>
 	{
-	private:
-		std::unique_ptr<Vehicle> vehicle;
-
 	public:
-		void Init();
-
-		void HandleInput();
-		void SideUpVehicle();
-
-		Vehicle* GetVehicle() noexcept { return vehicle.get(); }
-
+		// Indice de la forme PhysX de chaque roue dans l'acteur du véhicule
 		enum class Wheel
 		{
 			FrontRight = 1,
@@ -28,6 +19,18 @@ namespace RocketRace
 			BackLeft = 4
 		};
 
+	private:
+		std::unique_ptr<Vehicle> vehicle;
+
+		void SideUpVehicle();
+
+	public:
+		// ===== Cycle de vie =====
+		void Init();
+		void HandleInput();
+
+		// ===== Accesseurs =====
+		Vehicle* GetVehicle() noexcept { return vehicle.get(); }
 		DirectX::XMMATRIX GetWheelRotation(Wheel wheel);
 	};
 } // namespace RocketRace

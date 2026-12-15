@@ -21,8 +21,11 @@ using namespace physx;
 
 namespace RocketRace
 {
-	void VehicleManager::Init() {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
 
+	void VehicleManager::Init() {
 		// Création du mesh
 		OBJLoader loaderCar;
 		loaderCar.Load(LoadParams{ "car.obj", DataPath("Models/Global/Utils/") });
@@ -41,24 +44,28 @@ namespace RocketRace
 			if (InputManager::GetInstance().IsKeyPressed(DIK_SPACE) && vehicle->GetCurrentSpeed() < 0.2) {
 				SideUpVehicle();
 			}
+
 			if (InputManager::GetInstance().IsKeyPressed(DIK_W) || InputManager::GetInstance().IsKeyPressed(DIK_Z)) {
 				vehicle->SetAccelKeyPressed(true);
 			}
 			else {
 				vehicle->SetAccelKeyPressed(false);
 			}
+
 			if (InputManager::GetInstance().IsKeyPressed(DIK_S)) {
 				vehicle->SetBrakeKeyPressed(true);
 			}
 			else {
 				vehicle->SetBrakeKeyPressed(false);
 			}
+
 			if (InputManager::GetInstance().IsKeyPressed(DIK_A) || InputManager::GetInstance().IsKeyPressed(DIK_Q)) {
 				vehicle->SetLeftKeyPressed(true);
 			}
 			else {
 				vehicle->SetLeftKeyPressed(false);
 			}
+
 			if (InputManager::GetInstance().IsKeyPressed(DIK_D)) {
 				vehicle->SetRightKeyPressed(true);
 			}
@@ -69,40 +76,32 @@ namespace RocketRace
 			if (InputManager::GetInstance().IsKeyReleased(DIK_C)) {
 				AudioManager::GetInstance().PlayLoadedEvent("event:/Event/Klaxon");
 			}
+
 			if (InputManager::GetInstance().IsKeyReleased(DIK_1)) {
 				BonusMalusManager::GetInstance().Pixelation();
 			}
+
 			if (InputManager::GetInstance().IsKeyReleased(DIK_2)) {
 				BonusMalusManager::GetInstance().RainbowOutline();
 			}
+
 			if (InputManager::GetInstance().IsKeyReleased(DIK_3)) {
 				BonusMalusManager::GetInstance().Night();
 			}
+
 			if (InputManager::GetInstance().IsKeyReleased(DIK_4)) {
 				BonusMalusManager::GetInstance().Resize();
 			}
+
 			if (InputManager::GetInstance().IsKeyReleased(DIK_5)) {
 				BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
 			}
 		}
 	}
 
-	void VehicleManager::SideUpVehicle() {
-		const PxVec3 vehiclePosition = vehicle->GetRigidDynamic()->getGlobalPose().p;
-		const PxVec3 upDirection = vehiclePosition.getNormalized();
-		const PxVec3 vehicleUp = vehicle->GetRigidDynamic()->getGlobalPose().q.getBasisVector1();
-		const PxVec3 rotationAxis = vehicleUp.cross(upDirection);	// Calculer l'axe de rotation (produit vectoriel)
-
-		if (rotationAxis.magnitudeSquared() > 0) {
-			const float angle = PxAcos(vehicleUp.dot(upDirection));	// Calculer l'angle de rotation (produit scalaire)
-
-			const PxQuat rotationToAlign(angle, rotationAxis.getNormalized());
-			const PxQuat newRotation = rotationToAlign * vehicle->GetRigidDynamic()->getGlobalPose().q;
-
-			const PxTransform newTransform(vehiclePosition, newRotation);
-			vehicle->GetRigidDynamic()->setGlobalPose(newTransform);
-		}
-	}
+	// ==================================================================================================================================================== //
+	// ==================================================================== ACCESSEURS ==================================================================== //
+	// ==================================================================================================================================================== //
 
 	XMMATRIX VehicleManager::GetWheelRotation(Wheel wheel)
 	{
@@ -116,5 +115,27 @@ namespace RocketRace
 		XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
 
 		return matRotation;
+	}
+
+	// ==================================================================================================================================================== //
+	// ===================================================================== PRIVÉES ====================================================================== //
+	// ==================================================================================================================================================== //
+
+	// Remet le véhicule droit : aligne son axe vertical sur la normale de la planète à sa position
+	void VehicleManager::SideUpVehicle() {
+		const PxVec3 vehiclePosition = vehicle->GetRigidDynamic()->getGlobalPose().p;
+		const PxVec3 upDirection = vehiclePosition.getNormalized();
+		const PxVec3 vehicleUp = vehicle->GetRigidDynamic()->getGlobalPose().q.getBasisVector1();
+		const PxVec3 rotationAxis = vehicleUp.cross(upDirection);
+
+		if (rotationAxis.magnitudeSquared() > 0) {
+			const float angle = PxAcos(vehicleUp.dot(upDirection));
+
+			const PxQuat rotationToAlign(angle, rotationAxis.getNormalized());
+			const PxQuat newRotation = rotationToAlign * vehicle->GetRigidDynamic()->getGlobalPose().q;
+
+			const PxTransform newTransform(vehiclePosition, newRotation);
+			vehicle->GetRigidDynamic()->setGlobalPose(newTransform);
+		}
 	}
 } // namespace RocketRace

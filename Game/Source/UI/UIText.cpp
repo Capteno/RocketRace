@@ -29,7 +29,7 @@ namespace RocketRace
 	void UIText::HoverAnimation() {
 		isHovered = true;
 		XMINT4 newBG = XMINT4(backgroundColor.x, std::abs(backgroundColor.y - (backgroundColor.y - 128)/3),
-			std::abs(backgroundColor.z - (backgroundColor.z - 128) / 3), 
+			std::abs(backgroundColor.z - (backgroundColor.z - 128) / 3),
 			std::abs(backgroundColor.w - (backgroundColor.w - 128) / 3));
 		textRenderer->ChangeBackground(newBG);
 		textRenderer->Write(text);

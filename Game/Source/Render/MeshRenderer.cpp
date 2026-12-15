@@ -13,6 +13,10 @@ using namespace DirectX;
 
 namespace RocketRace
 {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	void MeshRenderer::Init()
 	{
 		ID3D11Device* device = WindowsEngine::GetInstance().GetDevice()->GetD3DDevice();
@@ -20,8 +24,10 @@ namespace RocketRace
 		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device);
 		effect = ShaderManager::GetInstance().GetShader<Vertex>("Phong").GetEffect();
 		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Phong").GetInputLayout();
+
 		ID3DX11EffectTechnique* technique = effect->GetTechniqueByIndex(0);
 		pass = technique->GetPassByIndex(0);
+
 		paramsVariable = effect->GetConstantBufferByName("Params");
 		textureVariable = effect->GetVariableByName("sourceTexture")->AsShaderResource();
 		shadowMapsVariable = effect->GetVariableByName("ShadowMaps")->AsShaderResource();
@@ -30,13 +36,19 @@ namespace RocketRace
 		constantBufferSM = DXCreate::CreateConstantBuffer<ShadowMapShadersParams>(device);
 		effectSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetEffect();
 		vertexLayoutSM = ShaderManager::GetInstance().GetShader<Vertex>("ShadowMap").GetInputLayout();
+
 		ID3DX11EffectTechnique* techniqueSM = effectSM->GetTechniqueByIndex(0);
 		passSM = techniqueSM->GetPassByIndex(0);
 		passSMSpot = techniqueSM->GetPassByIndex(1);
 		passSMProj = techniqueSM->GetPassByIndex(2);
+
 		paramsVariableSM = effectSM->GetConstantBufferByName("Params");
 		textureVariableSM = effectSM->GetVariableByName("sourceTexture")->AsShaderResource();
 	}
+
+	// ==================================================================================================================================================== //
+	// ====================================================================== RENDU ======================================================================= //
+	// ==================================================================================================================================================== //
 
 	void MeshRenderer::Draw(const Mesh& mesh, DirectX::FXMMATRIX world)
 	{
@@ -58,6 +70,10 @@ namespace RocketRace
 		DrawShadowRange(mesh, i, i + 1, world, lightId);
 	}
 
+	// ==================================================================================================================================================== //
+	// ================================================================ FONCTIONS PRIVÉES ================================================================= //
+	// ==================================================================================================================================================== //
+
 	void MeshRenderer::Bind(const Mesh& mesh, ID3D11InputLayout* layout)
 	{
 		DeviceD3D11* device = WindowsEngine::GetInstance().GetDevice();
@@ -66,6 +82,7 @@ namespace RocketRace
 		ctx->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 		ctx->IASetInputLayout(layout);
 		ctx->IASetIndexBuffer(mesh.indexBuffer.Get(), mesh.format, 0);
+
 		constexpr UINT stride = sizeof(Vertex);
 		constexpr UINT offset = 0;
 		ctx->IASetVertexBuffers(0, 1, mesh.vertexBuffer.GetAddressOf(), &stride, &offset);
@@ -87,7 +104,6 @@ namespace RocketRace
 
 		LightManager::GetInstance().GetLightParams(sp.lights, world);
 
-		// Le sampler state
 		samplerVariable->SetSampler(0, device->GetSamplerState());
 
 		shadowMapsVariable->SetResource(WindowsEngine::GetInstance().GetDevice()->GetShadowMapsSRV());
@@ -101,6 +117,7 @@ namespace RocketRace
 			const int startIndex = submesh.startIndex;
 			const int indexCount = submesh.indexCount;
 			const int matIndex = submesh.materialIndex;
+
 			if (indexCount)
 			{
 				const Material& mat = mesh.materials[matIndex];
@@ -109,7 +126,6 @@ namespace RocketRace
 				sp.vSMat = XMLoadFloat4(&mat.specular);
 				sp.power = mat.power;
 
-				// Activation de la texture ou non
 				if (mat.textureD3D != nullptr)
 				{
 					textureVariable->SetResource(mat.textureD3D);
@@ -142,14 +158,14 @@ namespace RocketRace
 
 		// Initialiser et sélectionner les « constantes » de l’effet
 		const XMMATRIX lightViewProj = LightManager::GetInstance().GetMatLightViewProj(lightId);
+
 		ShadowMapShadersParams sp;
 		sp.matLightWorldViewProj = XMMatrixTranspose(world * lightViewProj);
 
-		// Nous n’avons qu’un seul CBuffer
 		paramsVariableSM->SetConstantBuffer(constantBufferSM.Get());
 		ctx->UpdateSubresource(constantBufferSM.Get(), 0, nullptr, &sp, 0, 0);
 
-		// Activation de la texture 
+		// Masque de la lumière
 		textureVariableSM->SetResource(LightManager::GetInstance().GetMask(lightId));
 
 		// Dessiner les sous-objets non-transparents
@@ -162,13 +178,19 @@ namespace RocketRace
 			if (indexCount)
 			{
 				if (isSpot)
+				{
 					passSMSpot->Apply(0, ctx);
+				}
 				else if (isProj)
+				{
 					passSMProj->Apply(0, ctx);
+				}
 				else
+				{
 					passSM->Apply(0, ctx);
+				}
 
-				ctx->DrawIndexed(indexCount, startIndex, 0); // si c'est pas dans le frustum, on draw pas
+				ctx->DrawIndexed(indexCount, startIndex, 0);
 			}
 		}
 	}

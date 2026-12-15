@@ -58,6 +58,10 @@ namespace
 
 namespace RocketRace
 {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	PhysXManager::~PhysXManager()
 	{
 		PX_RELEASE(pxMaterial);
@@ -74,21 +78,26 @@ namespace RocketRace
 	}
 
 	void PhysXManager::InitPhysics() {
+		// ===== Fondation, PVD et physique =====
 		pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
 		pxPvd = PxCreatePvd(*pxFoundation);
+
 		PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate("127.0.0.1", 5425, 10);
 		pxPvd->connect(*transport, PxPvdInstrumentationFlag::eALL);
+
 		pxPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *pxFoundation, PxTolerancesScale(), true, pxPvd);
 
+		// ===== Description de la scène =====
 		PxSceneDesc sceneDesc(pxPhysics->getTolerancesScale());
 		sceneDesc.gravity = PxVec3(0.0f, 0.0f, 0.0f);
 
-		pxDispatcher = PxDefaultCpuDispatcherCreate(1); // A un moment la valeur 1 était à 2
+		pxDispatcher = PxDefaultCpuDispatcherCreate(1);
 		sceneDesc.cpuDispatcher = pxDispatcher;
 		sceneDesc.filterShader = PlanetFilterShader;
 		sceneDesc.simulationEventCallback = contactListener.get();
 		sceneDesc.contactModifyCallback = contactListener.get();
 
+		// ===== Scène =====
 		pxScene = pxPhysics->createScene(sceneDesc);
 		PxPvdSceneClient* pvdClient = pxScene->getScenePvdClient();
 		if (pvdClient)
@@ -97,11 +106,11 @@ namespace RocketRace
 			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_CONTACTS, true);
 			pvdClient->setScenePvdFlag(PxPvdSceneFlag::eTRANSMIT_SCENEQUERIES, true);
 		}
+
 		pxMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.1f);
 	}
 
 	void PhysXManager::StepPhysics() {
-
 		SpaceManager::GetInstance().SimulateGravity();
 		VehicleManager::GetInstance().GetVehicle()->StepPhysics(TIME_STEP_FACTOR * FRAME_INTERVAL);
 
@@ -114,11 +123,10 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ======================================================================== UTILS ===================================================================== //
+	// ================================================================= ZONE DU VÉHICULE ================================================================= //
 	// ==================================================================================================================================================== //
 
 	bool PhysXManager::IsActorInAreaVehicle(PxRigidActor* actor) const {
-
 		if (isPhysXDisabled) { return false; }
 
 		if (actor == nullptr) { return false; }
@@ -127,11 +135,12 @@ namespace RocketRace
 		actor->getShapes(&shape, 1);
 		if (shape && shape->getSimulationFilterData().word0 == ToIndex(ObjectType::GoalCow)) { return true; }
 
+
 		const bool isHighCam = CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Free || CameraManager::GetInstance().GetCurrentCameraType() == CameraType::Level;
 
-		// ==================== Vehicle ==================== //
+		// ===== Véhicule =====
 		const PxVec3 vehiclePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
-		const PxBounds3 bounds = actor->getWorldBounds(); // On récupère la bounding box de l'actor
+		const PxBounds3 bounds = actor->getWorldBounds();
 
 		const PxVec3 closestPointVehicle(
 			PxClamp(vehiclePosition.x, bounds.minimum.x, bounds.maximum.x),
@@ -142,6 +151,7 @@ namespace RocketRace
 		const float distanceSquaredVehicle = (vehiclePosition - closestPointVehicle).magnitudeSquared();
 		float distanceSquaredCamera = 1000.0f;
 
+		// ===== Caméra =====
 		if (!isHighCam)
 		{
 			const PxVec3 cameraPosition = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetTransformCamera().p;
@@ -155,20 +165,21 @@ namespace RocketRace
 			distanceSquaredCamera = (cameraPosition - closestPointCamera).magnitudeSquared();
 		}
 
-		if (distanceSquaredVehicle <= (5.0f) * (5.0f) || 
-			distanceSquaredCamera	<= (0.1f) * (0.1f)) { 
-			return true; 
+		if (distanceSquaredVehicle <= (5.0f) * (5.0f) || distanceSquaredCamera <= (0.1f) * (0.1f)) {
+			return true;
 		}
+
 		return false;
 	}
 
 	// ==================================================================================================================================================== //
-	// ==================================================================== BOX CREATION ================================================================== //
+	// ================================================================ CRÉATION DE BOÎTES ================================================================ //
 	// ==================================================================================================================================================== //
 
 	PhysicsBody PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, ObjectType objectType) {
 		const PxBoxGeometry boxGeometry(size.x, size.y, size.z);
 		PxRigidDynamic* boxRigidDynamic = PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
+
 		if (boxRigidDynamic) {
 			PxShape* shape = nullptr;
 			boxRigidDynamic->getShapes(&shape, 1);
@@ -176,6 +187,7 @@ namespace RocketRace
 			shape->setFlag(PxShapeFlag::eSCENE_QUERY_SHAPE, true);
 			shape->setFlag(PxShapeFlag::eSIMULATION_SHAPE, true);
 		}
+
 		return PhysicsBody(boxRigidDynamic);
 	}
 
@@ -190,7 +202,7 @@ namespace RocketRace
 			PxShapeFlags flags = shape->getFlags();
 
 			if (!isTrigger) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				shape->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
@@ -203,25 +215,28 @@ namespace RocketRace
 				flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
 				flags &= ~PxShapeFlag::eSIMULATION_SHAPE;
 				flags |= PxShapeFlag::eTRIGGER_SHAPE;
-
 			}
+
 			shape->setFlags(flags);
 
 			PxFilterData boxRigidStaticFilterData;
 			boxRigidStaticFilterData.word0 = ToIndex(objectType);
 			shape->setSimulationFilterData(boxRigidStaticFilterData);
 		}
+
 		return PhysicsBody(boxRigidStatic);
 	}
 
 	// ==================================================================================================================================================== //
-	// ================================================================== SPHERE CREATION ================================================================= //
+	// =============================================================== CRÉATION DE SPHÈRES ================================================================ //
 	// ==================================================================================================================================================== //
 
 	PhysicsBody PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, ObjectType objectType) {
 		PxRigidDynamic* sphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+
 		if (sphereRigidDynamic) {
 			PxShape* shapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+
 			if (shapeSphereRigidDynamic) {
 				PxFilterData sphereRigidDynamicFilterData;
 				sphereRigidDynamicFilterData.word0 = ToIndex(objectType);
@@ -230,15 +245,18 @@ namespace RocketRace
 				shapeSphereRigidDynamic->release();
 			}
 		}
+
 		return PhysicsBody(sphereRigidDynamic);
 	}
 
 	PhysicsBody PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, ObjectType objectType) {
 		PxRigidStatic* sphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+
 		if (sphereRigidStatic) {
 			PxShape* shapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+
 			if (shapeSphereRigidStatic) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions afjust last coordinate for less bounciness
+				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
 				shapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
 
@@ -249,15 +267,15 @@ namespace RocketRace
 				shapeSphereRigidStatic->release();
 			}
 		}
+
 		return PhysicsBody (sphereRigidStatic);
 	}
 
 	// ==================================================================================================================================================== //
-	// ================================================================= COOKING CREATION ================================================================= //
+	// =============================================================== CRÉATION PAR COOKING =============================================================== //
 	// ==================================================================================================================================================== //
 
 	PhysicsBody PhysXManager::CreateDynamicWithCooking(PxTransform transform, std::string fileName, std::string filePath, ObjectType objectType) {
-
 		PxTriangleMesh* triangleMesh = CookedTriangleMesh(fileName, filePath);
 
 		if (!triangleMesh) {
@@ -265,10 +283,9 @@ namespace RocketRace
 			return PhysicsBody();
 		}
 
-		// Create a static actor with the triangle mesh
 		PxRigidDynamic* rigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
 		if (rigidCookedDynamic) {
-			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
+			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity));
 			const PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 			PxShape* shapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
@@ -280,6 +297,7 @@ namespace RocketRace
 				shapeRigidCookedDynamic->release();
 			}
 		}
+
 		return PhysicsBody(rigidCookedDynamic);
 	}
 
@@ -291,16 +309,14 @@ namespace RocketRace
 			return PhysicsBody();
 		}
 
-		// Create a static actor with the triangle mesh
 		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 		if (rigidCookedStatic) {
-			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale), PxQuat(PxIdentity)); // scaling
+			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale), PxQuat(PxIdentity));
 			const PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
 			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
 
 			if (shapeRigidCookedStatic) {
-
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // bouncy material for collisions adjust last coordinate for less bounciness
+				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				shapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
@@ -322,11 +338,53 @@ namespace RocketRace
 				shapeRigidCookedStatic->release();
 			}
 		}
+
+		return PhysicsBody(rigidCookedStatic);
+	}
+
+	PhysicsBody PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, ObjectType objectType) {
+		PxConvexMesh* convexMesh = CookedConvexMesh(fileName, filePath);
+
+		if (!convexMesh) {
+			std::cerr << "Failed to create or load triangle mesh." << std::endl;
+			return PhysicsBody();
+		}
+
+		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		if (rigidCookedStatic) {
+			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity));
+			const PxConvexMeshGeometry geom(convexMesh, scaleObjPhysX);
+			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+
+			if (shapeRigidCookedStatic) {
+				PxShapeFlags flags = shapeRigidCookedStatic->getFlags();
+				if (!isSceneQueryNeeded) {
+					flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
+				}
+				else {
+					flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
+				}
+
+				if (objectType == ObjectType::IceIn || objectType == ObjectType::IceOut) {
+					flags &= ~PxShapeFlag::eTRIGGER_SHAPE;
+					flags |= PxShapeFlag::eSIMULATION_SHAPE;
+				}
+
+				shapeRigidCookedStatic->setFlags(flags);
+
+				PxFilterData rigidStaticFilterData;
+				rigidStaticFilterData.word0 = ToIndex(objectType);
+				shapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
+				rigidCookedStatic->attachShape(*shapeRigidCookedStatic);
+				shapeRigidCookedStatic->release();
+			}
+		}
+
 		return PhysicsBody(rigidCookedStatic);
 	}
 
 	// ==================================================================================================================================================== //
-	// =================================================================== MESH CREATION ================================================================== //
+	// ================================================================ COOKING DES MESHES ================================================================ //
 	// ==================================================================================================================================================== //
 
 	PxTriangleMesh* PhysXManager::CookedTriangleMesh(const std::string& fileName, const std::string& filePath) {
@@ -337,7 +395,7 @@ namespace RocketRace
 			OBJLoader loader;
 			loader.Load(LoadParams{ fileName, filePath, false, false }, true);
 
-			// Prepare vertices and indices
+			// Sommets (X inversé)
 			std::vector<PxVec3> vertices;
 			vertices.reserve(loader.GetVertexCount());
 			for (size_t i = 0; i < loader.GetVertexCount(); ++i) {
@@ -345,7 +403,7 @@ namespace RocketRace
 				vertices.emplace_back(PxVec3(-pos.x, pos.y, pos.z));
 			}
 
-			// Describe the mesh
+			// Description du mesh
 			PxTriangleMeshDesc meshDesc;
 			meshDesc.points.count = static_cast<uint32_t>(vertices.size());
 			meshDesc.points.stride = sizeof(PxVec3);
@@ -364,57 +422,13 @@ namespace RocketRace
 				std::cerr << "Failed to cook triangle mesh: " << fileName << std::endl;
 				return nullptr;
 			}
+
 			WriteCookedCache(cacheFile, stream);
 			cooked.assign(stream.getData(), stream.getData() + stream.getSize());
 		}
 
 		PxDefaultMemoryInputData input(cooked.data(), static_cast<PxU32>(cooked.size()));
 		return pxPhysics->createTriangleMesh(input);
-	}
-
-	// ==================================================================================================================================================== //
-	// =================================================================== HULL CREATION ================================================================== //
-	// ==================================================================================================================================================== //
-
-	PhysicsBody PhysXManager::CreateStaticHullWithCooking(PxTransform transform, std::string fileName, std::string filePath, bool isSceneQueryNeeded, ObjectType objectType) {
-
-		PxConvexMesh* convexMesh = CookedConvexMesh(fileName, filePath);
-
-		if (!convexMesh) {
-			std::cerr << "Failed to create or load triangle mesh." << std::endl;
-			return PhysicsBody();
-		}
-
-		// Create a static actor with the triangle mesh
-		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
-		if (rigidCookedStatic) {
-			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity)); // scaling
-			const PxConvexMeshGeometry geom(convexMesh, scaleObjPhysX);
-			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
-
-			if (shapeRigidCookedStatic) {
-				PxShapeFlags flags = shapeRigidCookedStatic->getFlags();
-				if (!isSceneQueryNeeded) {
-					flags &= ~PxShapeFlag::eSCENE_QUERY_SHAPE;
-				}
-				else {
-					flags |= PxShapeFlag::eSCENE_QUERY_SHAPE;
-				}
-				if (objectType == ObjectType::IceIn || objectType == ObjectType::IceOut) {
-					flags &= ~PxShapeFlag::eTRIGGER_SHAPE;
-					flags |= PxShapeFlag::eSIMULATION_SHAPE;
-				}
-				shapeRigidCookedStatic->setFlags(flags);
-
-				PxFilterData rigidStaticFilterData;
-				rigidStaticFilterData.word0 = ToIndex(objectType);
-				shapeRigidCookedStatic->setSimulationFilterData(rigidStaticFilterData);
-				rigidCookedStatic->attachShape(*shapeRigidCookedStatic);
-				shapeRigidCookedStatic->release();
-			}
-		}
-		return PhysicsBody(rigidCookedStatic);
-
 	}
 
 	PxConvexMesh* PhysXManager::CookedConvexMesh(const std::string& fileName, const std::string& filePath) {
@@ -425,7 +439,7 @@ namespace RocketRace
 			OBJLoader loader;
 			loader.Load(LoadParams{ fileName, filePath, false, false }, true);
 
-			// Prepare vertices
+			// Sommets (X inversé)
 			std::vector<PxVec3> vertices;
 			vertices.reserve(loader.GetVertexCount());
 			for (size_t i = 0; i < loader.GetVertexCount(); ++i) {
@@ -433,7 +447,7 @@ namespace RocketRace
 				vertices.emplace_back(PxVec3(-pos.x, pos.y, pos.z));
 			}
 
-			// Describe the convex hull
+			// Description de l'enveloppe convexe
 			PxConvexMeshDesc convexDesc;
 			convexDesc.points.count = static_cast<uint32_t>(vertices.size());
 			convexDesc.points.stride = sizeof(PxVec3);
@@ -449,6 +463,7 @@ namespace RocketRace
 				std::cerr << "Failed to cook convex hull: " << fileName << std::endl;
 				return nullptr;
 			}
+
 			WriteCookedCache(cacheFile, stream);
 			cooked.assign(stream.getData(), stream.getData() + stream.getSize());
 		}

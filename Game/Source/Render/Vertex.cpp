@@ -1,11 +1,11 @@
-﻿#include "stdafx.h" 
-#include "Render/Vertex.h" 
+﻿#include "stdafx.h"
+#include "Render/Vertex.h"
 
 using namespace DirectX;
 
-namespace RocketRace 
+namespace RocketRace
 {
-	// Definir l’organisation de notre sommet 
+	// Definir l’organisation de notre sommet
 	D3D11_INPUT_ELEMENT_DESC Vertex::layout[] =
 	{
 		{ "POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0, 0,
@@ -21,7 +21,7 @@ namespace RocketRace
 	Vertex::Vertex(const XMFLOAT3& newPosition, const XMFLOAT3& newNormal, const XMFLOAT2& newTexCoord /*= XMFLOAT2(0.0f, 0.0f)*/) noexcept :
 		position{newPosition},
 		normal{newNormal},
-		texCoord{newTexCoord} 
+		texCoord{newTexCoord}
 	{
 	}
 

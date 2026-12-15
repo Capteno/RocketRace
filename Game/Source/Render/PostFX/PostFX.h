@@ -1,4 +1,4 @@
-﻿#pragma once 
+﻿#pragma once
 #include "Device/DeviceD3D11.h"
 #include "Utils/DXCreate.h"
 

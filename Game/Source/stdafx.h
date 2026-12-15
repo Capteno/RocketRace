@@ -18,8 +18,8 @@
 // Fichiers d'en-tête C++ RunTime
 #include <exception>
 
-#include <d3d11.h> 
-#include <DirectXMath.h> 
+#include <d3d11.h>
+#include <DirectXMath.h>
 
 #include <d3dcompiler.h>
 #define DIRECTINPUT_VERSION 0x0800	// DirectInput 8 ; evite le message par defaut de dinput.h

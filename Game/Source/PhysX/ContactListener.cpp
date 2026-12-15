@@ -17,7 +17,6 @@
 
 #include <PxPhysicsAPI.h>
 
-
 using namespace physx;
 
 namespace RocketRace
@@ -28,11 +27,10 @@ namespace RocketRace
 
 	void ContactListener::onContactModify(PxContactModifyPair* const pairs, PxU32 pairCount) {
 		for (PxU32 i = 0; i < pairCount; ++i) {
-
-			const PxShape* shape0       = pairs[i].shape[0];
-			const PxShape* shape1       = pairs[i].shape[1];
-			const PxFilterData filterData0    = shape0->getSimulationFilterData();
-			const PxFilterData filterData1    = shape1->getSimulationFilterData();
+			const PxShape* shape0 = pairs[i].shape[0];
+			const PxShape* shape1 = pairs[i].shape[1];
+			const PxFilterData filterData0 = shape0->getSimulationFilterData();
+			const PxFilterData filterData1 = shape1->getSimulationFilterData();
 
 			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Penguin)) {
 				OnContactModifyAnimal(shape0, shape1, "event:/ContactSounds/Animaux/Penguin");
@@ -52,15 +50,6 @@ namespace RocketRace
 		}
 	}
 
-	// IsPair accepte les deux ordres : l'animal est la forme qui n'est pas le véhicule.
-	// Son acteur porte l'Animal dans userData (posé par le constructeur d'Animal).
-	void ContactListener::OnContactModifyAnimal(const PxShape* shape0, const PxShape* shape1, const char* sound) {
-		const bool isVehicle0 = shape0->getSimulationFilterData().word0 == ToIndex(ObjectType::Vehicle);
-		const PxActor* animalActor = (isVehicle0 ? shape1 : shape0)->getActor();
-		if (Animal* animal = static_cast<Animal*>(animalActor->userData)) animal->SetHit(true);
-		AudioManager::GetInstance().PlayLoadedEvent(sound);
-	}
-
 	// ==================================================================================================================================================== //
 	// ==================================================================== ON TRIGGER ==================================================================== //
 	// ==================================================================================================================================================== //
@@ -72,9 +61,64 @@ namespace RocketRace
 		}
 	}
 
+	// ==================================================================================================================================================== //
+	// ==================================================================== ON CONTACT ==================================================================== //
+	// ==================================================================================================================================================== //
+
+	void ContactListener::onContact(const PxContactPairHeader& /*pairHeader*/, const PxContactPair* pairs, PxU32 pairCount) {
+		for (PxU32 indexPair = 0; indexPair < pairCount; ++indexPair) {
+			const PxShape* shape0 = pairs[indexPair].shapes[0];
+			const PxShape* shape1 = pairs[indexPair].shapes[1];
+			const PxFilterData filterData0 = shape0->getSimulationFilterData();
+			const PxFilterData filterData1 = shape1->getSimulationFilterData();
+
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::DeadZone) && isDeadZoneContactEnabled) {
+				OnContactDeadZone(pairs, indexPair);
+			}
+
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceIn)) {
+				const PxContactPair& cp = pairs[indexPair];
+
+				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) {
+					if (!IsInIceZone()) {
+						SetInIceZone(true);
+						VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(true);
+					}
+				}
+			}
+
+			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceOut)) {
+				const PxContactPair& cp = pairs[indexPair];
+
+				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) {
+					if (IsInIceZone()) {
+						SetInIceZone(false);
+						VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
+					}
+				}
+			}
+		}
+	}
+
+	// ==================================================================================================================================================== //
+	// ================================================================= FONCTIONS PRIVÉES ================================================================ //
+	// ==================================================================================================================================================== //
+
+	// IsPair accepte les deux ordres : l'animal est la forme qui n'est pas le véhicule.
+	// Son acteur porte l'Animal dans userData (posé par le constructeur d'Animal).
+	void ContactListener::OnContactModifyAnimal(const PxShape* shape0, const PxShape* shape1, const char* sound) {
+		const bool isVehicle0 = shape0->getSimulationFilterData().word0 == ToIndex(ObjectType::Vehicle);
+		const PxActor* animalActor = (isVehicle0 ? shape1 : shape0)->getActor();
+
+		if (Animal* animal = static_cast<Animal*>(animalActor->userData)) {
+			animal->SetHit(true);
+		}
+
+		AudioManager::GetInstance().PlayLoadedEvent(sound);
+	}
+
 	void ContactListener::OnTriggerPair(const PxTriggerPair& current) {
 		if (current.status & PxPairFlag::eNOTIFY_TOUCH_FOUND) {
-
 			PxShape* triggerShape = current.triggerShape;
 			PxShape* otherShape = current.otherShape;
 
@@ -145,13 +189,13 @@ namespace RocketRace
 	void ContactListener::OnTriggerMysteryBox(PxShape* triggerShape) {
 		const int randomCount = Random::Int(0, 99);
 
-		if (randomCount < PROBA_BOOST) { BonusMalusManager::GetInstance().Boost(BoostTier::Boost); }
+		if (randomCount < PROBA_BOOST) {
+			BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
+		}
 		else {
 			AudioManager::GetInstance().PlayEvent("event:/ContactSounds/Malus");
 
 			const int randomMalusCount = Random::Int(0, 99);
-
-			// -- Else if pour le moment peut changer -- //
 
 			if (randomMalusCount < 25) {
 				BonusMalusManager::GetInstance().Resize();
@@ -167,52 +211,13 @@ namespace RocketRace
 			}
 		}
 
-		PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);   // Suppression de l'acteur dans le vector du biome
-		PlanetManager::GetInstance().GetCurrentBiome()->OnMysteryBoxTaken();                                     // Incrémentation du nombre de mysterie box prises
-	}
-
-	// ==================================================================================================================================================== //
-	// ==================================================================== ON CONTACT ==================================================================== //
-	// ==================================================================================================================================================== //
-
-	void ContactListener::onContact(const PxContactPairHeader& /*pairHeader*/, const PxContactPair* pairs, PxU32 pairCount) {
-		const PxVec3 vehiclePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
-
-		for (PxU32 indexPair = 0; indexPair < pairCount; ++indexPair) {
-
-			const PxShape* shape0 = pairs[indexPair].shapes[0];
-			const PxShape* shape1 = pairs[indexPair].shapes[1];
-			const PxFilterData filterData0 = shape0->getSimulationFilterData();
-			const PxFilterData filterData1 = shape1->getSimulationFilterData();
-
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::DeadZone) && isDeadZoneContactEnabled) { OnContactDeadZone(pairs, indexPair); }
-
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceIn)) {
-				const PxContactPair& cp = pairs[indexPair];
-
-				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
-					if (!IsInIceZone()) {
-						SetInIceZone(true);
-						VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(true);
-					}
-				}
-			}
-
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceOut)) {
-				const PxContactPair& cp = pairs[indexPair];
-
-				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) { // Si c'est un contact avec le body
-					if (IsInIceZone()) {
-						SetInIceZone(false);
-						VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
-					}
-				}
-			}
-		}
+		PlanetManager::GetInstance().GetCurrentBiome()->RemoveVisTrigger(triggerShape->getActor()->userData);
+		PlanetManager::GetInstance().GetCurrentBiome()->OnMysteryBoxTaken();
 	}
 
 	void ContactListener::OnContactDeadZone(const PxContactPair* pairs, PxU32 indexPair) {
 		const PxContactPair& pair = pairs[indexPair];
+
 		if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
 			WindowsEngine::GetInstance().SetGameState(GameState::EndScreen);
 			Chronometer::GetInstance().Pause();

@@ -8,7 +8,7 @@
 #include <strsafe.h>
 
 #include <string>
-//#include "DDSTextureLoader.h"
+// #include "DDSTextureLoader.h"
 namespace RocketRace
 {
 	Texture::Texture(const std::wstring& file, bool isCubeMap)

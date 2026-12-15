@@ -5,11 +5,14 @@
 #include "Light/LightId.h"
 #include "MeshObject/Drawable.h"
 
-
 using namespace DirectX;
 
 namespace RocketRace
 {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	void LightManager::Init()
 	{
 		sun.Init(DirectX::XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f), INIT_POS_SUNLIGHT, SUN_AMBIENT, SUN_DIFFUSE, SUN_SPECULAR);
@@ -26,16 +29,18 @@ namespace RocketRace
 		tunnelFloodlightR.Init(-DirectX::XM_PI / 2.0);
 	}
 
-	void LightManager::Update() {
-
+	void LightManager::Update()
+	{
 		XMVECTOR cameraPos;
 		XMVECTOR cameraDir;
 
-		if (isShadowMapVisible) {
+		if (isShadowMapVisible)
+		{
 			cameraPos = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetPosition();
 			cameraDir = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetDirection();
 		}
-		else {
+		else
+		{
 			cameraPos = CameraManager::GetInstance().GetCurrentCamera()->GetPosition();
 			cameraDir = CameraManager::GetInstance().GetCurrentCamera()->GetDirection();
 		}
@@ -51,9 +56,9 @@ namespace RocketRace
 		tunnelFloodlightR.Update();
 	}
 
-	bool LightManager::IsObjectInFrustum(const BoundingBox& boundingBox, LightId lightId) const noexcept {
-		return lights[ToIndex(lightId)]->GetFrustum().Intersects(boundingBox);
-	}
+	// ==================================================================================================================================================== //
+	// =================================================================== JOUR ET NUIT =================================================================== //
+	// ==================================================================================================================================================== //
 
 	void LightManager::Day() noexcept
 	{
@@ -69,6 +74,7 @@ namespace RocketRace
 	void LightManager::Night() noexcept
 	{
 		const DirectX::XMVECTOR zero{};
+
 		sun.SetAmbient(zero);
 		sun.SetDiffuse(zero);
 		sun.SetSpecular(zero);
@@ -76,5 +82,14 @@ namespace RocketRace
 		moon.SetAmbient(zero);
 		moon.SetDiffuse(zero);
 		moon.SetSpecular(zero);
+	}
+
+	// ==================================================================================================================================================== //
+	// ====================================================================== OMBRES ====================================================================== //
+	// ==================================================================================================================================================== //
+
+	bool LightManager::IsObjectInFrustum(const BoundingBox& boundingBox, LightId lightId) const noexcept
+	{
+		return lights[ToIndex(lightId)]->GetFrustum().Intersects(boundingBox);
 	}
 } // namespace RocketRace

@@ -3,7 +3,6 @@
 
 #include "Utils/Paths.h"
 
-
 #include <fstream>
 
 namespace RocketRace

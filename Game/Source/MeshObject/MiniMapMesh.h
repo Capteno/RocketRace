@@ -25,4 +25,3 @@ namespace RocketRace
 		void Draw() override;
 	};
 }
-

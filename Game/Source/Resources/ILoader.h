@@ -31,4 +31,4 @@ namespace RocketRace
 
 		virtual const std::string& GetSourcePath() const = 0;
 	};
-} // namespace RocketRace 
+} // namespace RocketRace

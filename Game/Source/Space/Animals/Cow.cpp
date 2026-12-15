@@ -8,7 +8,6 @@
 
 #include <PxPhysicsAPI.h>
 
-
 using namespace physx;
 
 namespace RocketRace

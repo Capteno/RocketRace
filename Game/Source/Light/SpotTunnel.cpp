@@ -15,6 +15,10 @@ using namespace physx;
 
 namespace RocketRace
 {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	void SpotTunnel::Init(float angle, int timeInit, int newDelay)
 	{
 		deviationAngle = angle;
@@ -41,17 +45,21 @@ namespace RocketRace
 
 		const bool isInTunnel = VehicleManager::GetInstance().GetVehicle()->IsInTunnel();
 
-		if (isInTunnel && !isOn) {
-			if (timeDelay == delay) {
+		if (isInTunnel && !isOn)
+		{
+			if (timeDelay == delay)
+			{
 				isOn = true;
 			}
-			else 
+			else
 			{
 				timeDelay++;
 			}
 		}
-		else if (!isInTunnel && isOn) {
-			if (timeDelay == 0) {
+		else if (!isInTunnel && isOn)
+		{
+			if (timeDelay == 0)
+			{
 				isOn = false;
 			}
 			else
@@ -60,8 +68,8 @@ namespace RocketRace
 			}
 		}
 
-		if (isOn) {
-
+		if (isOn)
+		{
 			PxVec3 pos = VehicleManager::GetInstance().GetVehicle()->GetPosition();
 			PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
 			PxVec3 forward = rot.getBasisVector2();
@@ -81,23 +89,27 @@ namespace RocketRace
 
 			UpdateView();
 		}
-		else {
+		else
+		{
 			lightParams.diffuse = XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
 		}
 	}
+
+	// ==================================================================================================================================================== //
+	// =================================================================== UTILITAIRES ==================================================================== //
+	// ==================================================================================================================================================== //
 
 	XMVECTOR SpotTunnel::GetColor() const noexcept
 	{
 		float speed = 0.01f;
 		float intensity = 0.3f;
 
-		// Fréquence de variation
 		float omega = speed * 2.0f * XM_PI;
 
-		// RGB basé sur les sinusoïdes déphasées
-		float r = intensity * (sin(omega * time) + 1.0f) / 2.0f;              // Rouge
-		float g = intensity * (sin(omega * time + 2.0f * XM_PI / 3.0f) + 1.0f) / 2.0f;  // Vert
-		float b = intensity * (sin(omega * time + 4.0f * XM_PI / 3.0f) + 1.0f) / 2.0f;  // Bleu
+		// Trois sinusoïdes déphasées de 2π/3 : la couleur parcourt l'arc-en-ciel
+		float r = intensity * (sin(omega * time) + 1.0f) / 2.0f;
+		float g = intensity * (sin(omega * time + 2.0f * XM_PI / 3.0f) + 1.0f) / 2.0f;
+		float b = intensity * (sin(omega * time + 4.0f * XM_PI / 3.0f) + 1.0f) / 2.0f;
 
 		return XMVectorSet(r, g, b, 1.0f);
 	}

@@ -54,10 +54,10 @@ namespace RocketRace
 		posWheelBackLeft = loader.GetPosition(842);
 		posWheelBackRight = loader.GetPosition(6152);
 	}
-	
+
 	void VehicleMesh::Draw()
 	{
-		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox())) // si l'objet est dans le frustum, on le dessine 
+		if (!CameraManager::GetInstance().IsObjectInFrustum(GetBoundingBox()))
 		{
 			return;
 		}

@@ -6,21 +6,25 @@ namespace RocketRace
 	class SpotTunnel : public Light
 	{
 	private:
-		DirectX::XMVECTOR color = DirectX::XMVECTOR();	// en premier : aligné sur 16 octets, évite un trou après un float
 		float deviationAngle = 0.0f;
 		int time = 0;
 
+		// Allumage progressif à l'entrée et à la sortie du tunnel
 		int timeDelay = 0;
 		int delay = 0;
 		bool isOn = false;
 
+		DirectX::XMVECTOR GetColor() const noexcept;
+
 	public:
+		// ===== Cycle de vie =====
 		SpotTunnel() = default;
 		~SpotTunnel() = default;
 
 		void Init(float angle, int timeInit, int newDelay);
 		void Update();
-		DirectX::XMVECTOR GetColor() const noexcept;
+
+		// ===== Accesseurs =====
 		void SetTimeDelay(int value) noexcept { timeDelay = value; }
 	};
 } // namespace RocketRace

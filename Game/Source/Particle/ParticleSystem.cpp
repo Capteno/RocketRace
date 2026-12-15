@@ -18,6 +18,10 @@ using namespace physx;
 
 namespace RocketRace
 {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	ParticleSystem::ParticleSystem() noexcept = default;
 
 	ParticleSystem::~ParticleSystem() = default;
@@ -38,36 +42,37 @@ namespace RocketRace
 		accumulatedTime = 0.0f;
 	}
 
+	// ==================================================================================================================================================== //
+	// =============================================================== MISE À JOUR ET RENDU =============================================================== //
+	// ==================================================================================================================================================== //
+
 	void ParticleSystem::Frame(float frameTime)
 	{
+		// ===== Point d'émission derrière le véhicule =====
 		const PxTransform vehicleTransform = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
-		posSpawn = XMFLOAT3(-vehicleTransform.p.x,
-			vehicleTransform.p.y,
-			vehicleTransform.p.z);
+		posSpawn = XMFLOAT3(-vehicleTransform.p.x, vehicleTransform.p.y, vehicleTransform.p.z);
 		posSpawn.x += vehicleTransform.q.getBasisVector2().x;
 		posSpawn.y += -vehicleTransform.q.getBasisVector2().y;
 		posSpawn.z += -vehicleTransform.q.getBasisVector2().z;
+
+		// ===== Débit selon la vitesse =====
 		const float speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
-		if (VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed<=0) {
+		if (VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed <= 0)
+		{
 			particlesPerFrame = 0;
 		}
-		else {
+		else
+		{
 			particlesPerFrame = (std::min)(static_cast<int>(speed / 2.0f + 1.0f), 40);
 		}
 
-		particleDeviation0 = XMFLOAT3(-vehicleTransform.q.getBasisVector0().x,
-			vehicleTransform.q.getBasisVector0().y, 
-			vehicleTransform.q.getBasisVector0().z);
-		particleDeviation1 = XMFLOAT3(-vehicleTransform.q.getBasisVector1().x,
-			vehicleTransform.q.getBasisVector1().y,
-			vehicleTransform.q.getBasisVector1().z);
-		// Release old particles.
+		// ===== Axes de dispersion =====
+		particleDeviation0 = XMFLOAT3(-vehicleTransform.q.getBasisVector0().x, vehicleTransform.q.getBasisVector0().y, vehicleTransform.q.getBasisVector0().z);
+		particleDeviation1 = XMFLOAT3(-vehicleTransform.q.getBasisVector1().x, vehicleTransform.q.getBasisVector1().y, vehicleTransform.q.getBasisVector1().z);
+
+		// ===== Cycle des particules =====
 		KillParticles();
-
-		// Emit new particles.
 		EmitParticles(frameTime);
-
-		// Update the position of the particles.
 		UpdateParticles(frameTime);
 	}
 
@@ -76,27 +81,28 @@ namespace RocketRace
 		mesh->Draw();
 	}
 
+	// ==================================================================================================================================================== //
+	// ============================================================== GESTION DES PARTICULES ============================================================== //
+	// ==================================================================================================================================================== //
+
 	void ParticleSystem::EmitParticles(float frameTime)
 	{
 		bool isEmitting, isFound;
 		float positionX, positionY, positionZ, velocity, red, green, blue;
 		int index, i, j;
 
-		// Increment the frame time.
 		accumulatedTime += frameTime;
 
-		// Set emit particle to false for now.
 		isEmitting = false;
 
-		// Check if it is time to emit a new particle or not.
 		if (accumulatedTime > (1.0f / particlesPerSecond))
 		{
 			accumulatedTime = 0.0f;
 			isEmitting = true;
 		}
+
 		int n = 0;
-		// If there are particles to emit then emit one per frame.
-		while ((isEmitting == true) && (currentParticleCount < (MAX_PARTICLES - 1)) && n< particlesPerFrame)
+		while ((isEmitting == true) && (currentParticleCount < (MAX_PARTICLES - 1)) && n < particlesPerFrame)
 		{
 			currentParticleCount++;
 			n++;
@@ -108,14 +114,13 @@ namespace RocketRace
 			positionY = posSpawn.y + deviation0 * particleDeviation0.y + deviation1 * particleDeviation1.y;
 			positionZ = posSpawn.z + deviation0 * particleDeviation0.z + deviation1 * particleDeviation1.z;
 
-			velocity = particleVelocity ;
+			velocity = particleVelocity;
 
 			red = 0;
-			green =0;
+			green = 0;
 			blue = 0;
 
-			// Now since the particles need to be rendered from back to front for blending we have to sort the particle array.
-			// We will sort using Z depth so we need to find where in the list the particle should be inserted.
+			// Le tableau reste trié par profondeur Z (rendu de l'arrière vers l'avant pour la transparence) : chercher l'emplacement d'insertion
 			index = 0;
 			isFound = false;
 			while (!isFound)
@@ -130,7 +135,7 @@ namespace RocketRace
 				}
 			}
 
-			// Now that we know the location to insert into we need to copy the array over by one position from the index to make room for the new particle.
+			// Décaler d'une case les particules suivantes pour libérer l'emplacement
 			i = currentParticleCount;
 			j = i - 1;
 
@@ -149,7 +154,6 @@ namespace RocketRace
 				j--;
 			}
 
-			// Now insert it into the particle array in the correct depth order.
 			particleList[index].positionX = positionX;
 			particleList[index].positionY = positionY;
 			particleList[index].positionZ = positionZ;
@@ -160,18 +164,22 @@ namespace RocketRace
 			particleList[index].isActive = true;
 			particleList[index].frameCount = 0;
 		}
+
 		mesh->ClearSprites();
-		for (int k = 0; k < currentParticleCount; k++) {
-			if(particleList[k].isActive)
+		for (int k = 0; k < currentParticleCount; k++)
+		{
+			if (particleList[k].isActive)
+			{
 				mesh->AddPanel(texture, XMFLOAT3(particleList[k].positionX, particleList[k].positionY, particleList[k].positionZ), particleSize, particleSize);
+			}
 		}
 		return;
 	}
+
 	void ParticleSystem::UpdateParticles(float frameTime) noexcept
 	{
 		int i;
 
-		// Each frame we update all the particles by making them move downwards using their position, velocity, and the frame time.
 		for (i = 0; i < currentParticleCount; i++)
 		{
 			particleList[i].positionY = particleList[i].positionY - (particleList[i].velocity * frameTime);
@@ -179,22 +187,21 @@ namespace RocketRace
 
 		return;
 	}
+
 	void ParticleSystem::KillParticles() noexcept
 	{
 		int i, j;
 
-		// Kill all the particles that have gone below a certain height range.
+		// Tuer les particules trop vieilles (30 frames) ou trop éloignées du point d'émission
 		for (i = 0; i < MAX_PARTICLES; i++)
 		{
 			particleList[i].frameCount++;
-			if ((particleList[i].isActive == true) && 
-				(particleList[i].frameCount >=30 || 
-					XMVectorGetX(XMVector3Length(XMVectorSet(particleList[i].positionX, particleList[i].positionY, particleList[i].positionZ, 1) - XMLoadFloat3(&posSpawn))) > 1))
+			if ((particleList[i].isActive == true) && (particleList[i].frameCount >= 30 || XMVectorGetX(XMVector3Length(XMVectorSet(particleList[i].positionX, particleList[i].positionY, particleList[i].positionZ, 1) - XMLoadFloat3(&posSpawn))) > 1))
 			{
 				particleList[i].isActive = false;
 				currentParticleCount--;
 
-				// Now shift all the live particles back up the array to erase the destroyed particle and keep the array sorted correctly.
+				// Remonter les particules suivantes d'une case pour garder le tableau trié
 				for (j = i; j < MAX_PARTICLES - 1; j++)
 				{
 					particleList[j].positionX = particleList[j + 1].positionX;

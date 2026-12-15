@@ -1,11 +1,11 @@
-﻿#pragma once 
+﻿#pragma once
 #include "MeshObject/Drawable.h"
 #include "Render/Texture/Texture.h"
 
 namespace RocketRace
 {
 	// Classe : Box
-	// BUT : Classe de bloc 
+	// BUT : Classe de bloc
 	class StormMesh : public Drawable {
 	private:
 		ID3D11ShaderResourceView* stormTexture = nullptr;
@@ -20,7 +20,7 @@ namespace RocketRace
 	public:
 		StormMesh(const float dx, const float dy, const float dz);
 		virtual ~StormMesh() override = default;
-		
+
 		void Draw() override;
 
 		void SetTexture(Texture* texture) noexcept

@@ -16,8 +16,10 @@
 
 namespace RocketRace
 {
+	// Changements d'état D3D encadrant chaque passe de rendu
 	namespace
 	{
+		// ===== Shadow maps =====
 		void BeginRenderShadowMaps(DeviceD3D11& device) {
 			device.SetViewPort(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
 			device.DisableClipping();
@@ -36,6 +38,7 @@ namespace RocketRace
 			device.EnableClipping();
 		}
 
+		// ===== Transparents =====
 		void BeginRenderTransparent(DeviceD3D11& device) {
 			device.EnableAlphaBlend();
 			device.DisableDepthBuffer();
@@ -46,8 +49,9 @@ namespace RocketRace
 			device.EnableDepthBuffer();
 		}
 
+		// ===== Minimap =====
 		void BeginRenderMiniMap(DeviceD3D11& device) {
-			device.SetViewPort(static_cast<int>(device.GetHeight()/2.75f), static_cast<int>(device.GetHeight()/ 2.75f));
+			device.SetViewPort(static_cast<int>(device.GetHeight() / 2.75f), static_cast<int>(device.GetHeight() / 2.75f));
 		}
 
 		void EndRenderMiniMap(DeviceD3D11& device) {
@@ -55,8 +59,14 @@ namespace RocketRace
 		}
 	}
 
+	// ==================================================================================================================================================== //
+	// ====================================================================== RENDU ======================================================================= //
+	// ==================================================================================================================================================== //
+
 	void FrameRenderer::Render(GameState gameState) {
 		PROFILE("RENDER");
+
+		// ===== Écran de chargement =====
 		if (gameState == GameState::Loading) {
 			LoadingScreen::GetInstance().Draw();
 			return;
@@ -66,44 +76,50 @@ namespace RocketRace
 
 		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
 
-			// ===== Shadow Maps =====
+			// ===== Shadow maps =====
 			BeginRenderShadowMaps(device);
-			const bool isNight = BonusMalusManager::GetInstance().IsNight();	// les phares ne projettent d'ombre que la nuit
+
+			// Les phares ne projettent d'ombre que la nuit
+			const bool isNight = BonusMalusManager::GetInstance().IsNight();
 
 			for (size_t i = 0; i < lightCount; ++i)
 			{
 				const LightId lightId = static_cast<LightId>(i);
 				MidRenderShadowMaps(device, lightId);
-				if (!IsHeadlight(lightId) || isNight) SpaceManager::GetInstance().DrawShadowMap(lightId); // On dessine la scène
+				if (!IsHeadlight(lightId) || isNight) {
+					SpaceManager::GetInstance().DrawShadowMap(lightId);
+				}
 			}
 
 			EndRenderShadowMaps(device);
 		}
 
-		// ===== Scene & Post FX =====
+		// ===== Scène et post-traitements =====
 		PostFXManager::GetInstance().BeginRenderPostFX();
 
 		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
-			SpaceManager::GetInstance().Draw(); // On dessine la scène
+			SpaceManager::GetInstance().Draw();
 
+			// ===== Transparents =====
 			BeginRenderTransparent(device);
 			SpaceManager::GetInstance().DrawTransparent();
-			ParticleManager::GetInstance().Render(); // On dessine les particules
+			ParticleManager::GetInstance().Render();
 			EndRenderTransparent(device);
 
-			PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
+			PostFXManager::GetInstance().Apply();
 		}
 
 		PostFXManager::GetInstance().EndRenderPostFX();
 
 		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
-			// ===== UI =====
+			// ===== Minimap =====
 			BeginRenderMiniMap(device);
 			UIManager::GetInstance().UpdateMiniMap();
 			EndRenderMiniMap(device);
 		}
 
-		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
+		// ===== Interface =====
+		UIManager::GetInstance().Render();
 		ImGuiManager::GetInstance().Draw();
 	}
 } // namespace RocketRace

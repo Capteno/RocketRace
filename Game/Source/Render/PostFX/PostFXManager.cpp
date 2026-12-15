@@ -13,6 +13,10 @@
 
 namespace RocketRace
 {
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
+
 	void PostFXManager::Init()
 	{
 		device = WindowsEngine::GetInstance().GetDevice();
@@ -20,11 +24,11 @@ namespace RocketRace
 
 		finishingPostFX = std::make_unique<SimplePostFX>("FinishingPostFX");
 
-		pixelation		= std::make_unique<SimplePostFX>("Pixelation");
+		pixelation			= std::make_unique<SimplePostFX>("Pixelation");
 		distortion			= std::make_unique<SimplePostFX>("Distortion");
 		radialBlur			= std::make_unique<RadialBlur>();
 		cursedRadialBlur	= std::make_unique<SimplePostFX>("CursedRadialBlur");
-		rainbowOutline			= std::make_unique<RainbowOutline>();
+		rainbowOutline		= std::make_unique<RainbowOutline>();
 		bloom				= std::make_unique<Bloom>();
 		fxaa				= std::make_unique<FXAA>();
 
@@ -40,15 +44,17 @@ namespace RocketRace
 		targetB.Create(d3dDevice, width, height);
 	}
 
+	// ==================================================================================================================================================== //
+	// ====================================================================== RENDU ======================================================================= //
+	// ==================================================================================================================================================== //
+
 	void PostFXManager::BeginRenderPostFX()
 	{
 		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
 		ID3D11RenderTargetView* postFXRTV = GetTargetRTV();
 
-		// On efface la surface de rendu 
 		immediateContext->ClearRenderTargetView(postFXRTV, CLEAR_COLOR);
 
-		// On rinitialise le tampon de profondeur
 		ID3D11DepthStencilView* depthStencilView = device->GetDepthStencilView();
 		immediateContext->ClearDepthStencilView(depthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
 
