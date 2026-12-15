@@ -70,7 +70,11 @@ namespace RocketRace
 	{
 		memcpy(previousKeyboardBuffer, keyboardBuffer, sizeof(keyboardBuffer));
 
-		keyboard->GetDeviceState(sizeof(keyboardBuffer), &keyboardBuffer);
+		// Clavier perdu (Alt+Tab en DISCL_FOREGROUND) : sans remise à zéro, les touches garderaient leur dernier état
+		if (FAILED(keyboard->GetDeviceState(sizeof(keyboardBuffer), &keyboardBuffer))) {
+			std::memset(keyboardBuffer, 0, sizeof(keyboardBuffer));
+			keyboard->Acquire();
+		}
 	}
 
 	void InputManager::ReadMouseState() noexcept
@@ -78,7 +82,10 @@ namespace RocketRace
 		HWND hWnd = GetActiveWindow();
 
 		previousMouseState = mouseState;
-		mouse->GetDeviceState(sizeof(mouseState), &mouseState);
+		if (FAILED(mouse->GetDeviceState(sizeof(mouseState), &mouseState))) {
+			mouseState = {};
+			mouse->Acquire();
+		}
 
 		POINT cursorPos;
 		if (GetCursorPos(&cursorPos))

@@ -18,8 +18,9 @@ namespace RocketRace
 		std::unique_ptr<GameObject> storm;
 
 		// Progression de la tempête : le niveau augmente à chaque changement d'hémisphère
-		unsigned int level = 0;
-		bool isStormHemisphereTop = true;
+		// La tempête démarre sous l'équateur (INIT_Y_POS_STORM < 0), au niveau 1
+		unsigned int level = 1;
+		bool isStormHemisphereTop = false;
 
 		void InitSkybox();
 		void InitStorm();
@@ -34,6 +35,7 @@ namespace RocketRace
 		void RestartLevel() noexcept
 		{
 			level = 1;
+			isStormHemisphereTop = false;
 			VehicleManager::GetInstance().GetVehicle()->RestartLevel();
 		}
 

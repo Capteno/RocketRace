@@ -100,6 +100,13 @@ namespace RocketRace
 			}
 #endif
 		}
+		else {
+			// En caméra libre, ZQSD déplace la caméra : la voiture relâche les touches qu'elle tenait au changement de caméra
+			vehicle->SetAccelKeyPressed(false);
+			vehicle->SetBrakeKeyPressed(false);
+			vehicle->SetLeftKeyPressed(false);
+			vehicle->SetRightKeyPressed(false);
+		}
 	}
 
 	// ==================================================================================================================================================== //

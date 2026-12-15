@@ -56,13 +56,6 @@ namespace RocketRace
 		HandleCameraChange();
 		HandleContactsCamera();
 
-		if (isFrustumCullingVisible) {
-			frustum.Extract(currentVehicleCamera->GetMatViewProj());
-		}
-		else {
-			frustum.Extract(currentCamera->GetMatViewProj());
-		}
-
 		if (currentTypeCamera == CameraType::Free) {
 			HandleMovementFreeCamera(elapsedTime);
 			HandleRotationKeyboardFreeCamera(elapsedTime);
@@ -72,6 +65,14 @@ namespace RocketRace
 		}
 		else {
 			currentCamera->Update();
+		}
+
+		// Après les Update : l'élagage doit utiliser la caméra de cette image, celle du rendu
+		if (isFrustumCullingVisible) {
+			frustum.Extract(currentVehicleCamera->GetMatViewProj());
+		}
+		else {
+			frustum.Extract(currentCamera->GetMatViewProj());
 		}
 	}
 
