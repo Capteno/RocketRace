@@ -288,7 +288,8 @@ namespace RocketRace
 		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
 		it->second->getPlaybackState(&state);
 
-		return state == FMOD_STUDIO_PLAYBACK_PLAYING;
+		// STARTING compte aussi : un start() n'est pris en compte qu'à la prochaine mise à jour de FMOD
+		return state == FMOD_STUDIO_PLAYBACK_PLAYING || state == FMOD_STUDIO_PLAYBACK_STARTING || state == FMOD_STUDIO_PLAYBACK_SUSTAINING;
 	}
 
 	// ==================================================================================================================================================== //

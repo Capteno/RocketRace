@@ -21,6 +21,18 @@ using namespace physx;
 
 namespace RocketRace
 {
+	namespace
+	{
+		// onContactModify est appelé à chaque pas tant que le contact dure : sans ce test,
+		// frotter un mur relancerait le son depuis le début 60 fois par seconde
+		void PlayContactSound(const char* sound)
+		{
+			if (!AudioManager::GetInstance().IsEventPlaying(sound)) {
+				AudioManager::GetInstance().PlayLoadedEvent(sound);
+			}
+		}
+	}
+
 	// ==================================================================================================================================================== //
 	// ================================================================= ON CONTACT MODIFY ================================================================ //
 	// ==================================================================================================================================================== //
@@ -42,10 +54,10 @@ namespace RocketRace
 				OnContactModifyAnimal(shape0, shape1, "event:/ContactSounds/Animaux/Bear");
 			}
 			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::HayBale)) {
-				AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/Hay");
+				PlayContactSound("event:/ContactSounds/Statics/Hay");
 			}
 			else if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::HardObject)) {
-				AudioManager::GetInstance().PlayLoadedEvent("event:/ContactSounds/Statics/HardObject");
+				PlayContactSound("event:/ContactSounds/Statics/HardObject");
 			}
 		}
 	}
@@ -114,7 +126,7 @@ namespace RocketRace
 			animal->SetHit(true);
 		}
 
-		AudioManager::GetInstance().PlayLoadedEvent(sound);
+		PlayContactSound(sound);
 	}
 
 	void ContactListener::OnTriggerPair(const PxTriggerPair& current) {
