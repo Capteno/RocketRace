@@ -4,6 +4,7 @@
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Particle/ParticleRenderer.h"
 #include "Particle/ParticleType.h"
+#include "Render/Texture/TextureManager.h"
 #include "Utils/Constants.h"
 #include "Utils/Random.h"
 
@@ -30,7 +31,8 @@ namespace RocketRace
 	{
 		posSpawn = spawnPosition;
 		particleSize = size;
-		texture = std::move(textureFilename);
+		// Résolue une fois : chaque image recrée un panneau par particule
+		texture = TextureManager::GetInstance().Get(std::wstring(textureFilename.begin(), textureFilename.end()))->GetD3DTexture();
 		mesh = std::make_unique<ParticleRenderer>();
 
 		particleVelocity = 0.0f;

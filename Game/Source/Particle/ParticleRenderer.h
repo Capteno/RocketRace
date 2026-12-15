@@ -2,8 +2,6 @@
 
 #include "Render/QuadRenderer.h"
 
-#include <memory>
-#include <string>
 #include <vector>
 
 namespace RocketRace
@@ -45,8 +43,9 @@ namespace RocketRace
 
 		ComPtr<ID3D11Buffer> constantBuffer;
 
-		// Panneaux par clé (indice), avec leur visibilité
-		std::vector<std::pair<std::unique_ptr<Panel>, bool>> sprites;
+		// Panneaux par clé (indice), avec leur visibilité. Stockés par valeur : vidés à chaque image,
+		// le vecteur garde sa capacité et n'alloue plus.
+		std::vector<std::pair<Panel, bool>> sprites;
 
 	public:
 		// ===== Cycle de vie =====
@@ -54,7 +53,7 @@ namespace RocketRace
 		void Draw();
 
 		// ===== Création des sprites =====
-		size_t AddPanel(const std::string& textureName, const DirectX::XMFLOAT3& position, float requestedDx = 0.0f, float requestedDy = 0.0f);
+		size_t AddPanel(ID3D11ShaderResourceView* texture, const DirectX::XMFLOAT3& position, float requestedDx = 0.0f, float requestedDy = 0.0f);
 		void ClearSprites() noexcept { sprites.clear(); }
 
 		// ===== Modification des sprites =====

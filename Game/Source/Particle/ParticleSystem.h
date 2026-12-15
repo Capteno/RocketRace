@@ -13,7 +13,7 @@ namespace RocketRace
 	private:
 		// Ressources (l'ordre fixe la construction et la destruction)
 		std::vector<ParticleType> particleList;
-		std::string texture;
+		ID3D11ShaderResourceView* texture = nullptr;	// possédée par TextureManager
 		std::unique_ptr<ParticleRenderer> mesh;
 
 		// Émission
