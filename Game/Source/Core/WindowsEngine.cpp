@@ -10,6 +10,7 @@
 #include "Light/LightManager.h"
 #include "Particle/ParticleManager.h"
 #include "PhysX/PhysXManager.h"
+#include "Render/FrameRenderer.h"
 #include "Render/MeshManager.h"
 #include "Render/MeshRenderer.h"
 #include "Render/PostFX/PostFXManager.h"
@@ -24,7 +25,6 @@
 #include "Utils/Chronometer.h"
 #include "Utils/Constants.h"
 #include "Utils/Profiler.h"
-#include "Utils/Random.h"
 
 #include <ImGui/imgui.h>
 
@@ -117,7 +117,7 @@ namespace RocketRace
 
 		previousFrameTime = std::chrono::steady_clock::now();
 		LoadingScreen::GetInstance().Quit();
-		RenderScene();											// Preparation de la première image
+		FrameRenderer::Render(gameState);	// Preparation de la première image
 
 		return true;
 	}
@@ -210,7 +210,7 @@ namespace RocketRace
 			ApplyPendingResize();
 
 			UpdateScene(elapsedTime);	// On met à jour la scène
-			RenderScene();				// On rend l’image sur la surface de travail (tampon d’arrière plan) 
+			FrameRenderer::Render(gameState);				// On rend l’image sur la surface de travail (tampon d’arrière plan) 
 
 			if (!isEarlyPresent)
 				device->Present(); // Utile pendant les resize de fenêtre
@@ -243,55 +243,6 @@ namespace RocketRace
 
 		AudioManager::GetInstance().Update();
 		UIManager::GetInstance().UpdateUI();
-	}
-
-	void WindowsEngine::RenderScene() {
-		PROFILE("RENDER");
-		if (gameState == GameState::Loading) {
-			LoadingScreen::GetInstance().Draw();
-			return;
-		}
-
-		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
-
-			// ===== Shadow Maps =====
-			BeginRenderShadowMaps();
-
-			for (size_t i = 0; i < lightCount; ++i)
-			{
-				const LightId lightId = static_cast<LightId>(i);
-				MidRenderShadowMaps(lightId);
-				if (!IsHeadlight(lightId) || isNight) SpaceManager::GetInstance().DrawShadowMap(lightId); // On dessine la scène
-			}
-
-			EndRenderShadowMaps();
-		}
-
-		// ===== Scene & Post FX =====
-		PostFXManager::GetInstance().BeginRenderPostFX();
-
-		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
-			SpaceManager::GetInstance().Draw(); // On dessine la scène
-
-			BeginRenderTransparent();
-			SpaceManager::GetInstance().DrawTransparent();
-			ParticleManager::GetInstance().Render(); // On dessine les particules
-			EndRenderTransparent();
-
-			PostFXManager::GetInstance().Apply(); // On applique les effets post rendu
-		}
-
-		PostFXManager::GetInstance().EndRenderPostFX();
-
-		if (gameState == GameState::Game || gameState == GameState::Pause || gameState == GameState::Countdown) {
-			// ===== UI =====
-			BeginRenderMiniMap();
-			UIManager::GetInstance().UpdateMiniMap();
-			EndRenderMiniMap();
-		}
-
-		UIManager::GetInstance().Render(); // On dessine l'interface utilisateur
-		ImGuiManager::GetInstance().Draw();
 	}
 
 	bool WindowsEngine::UpdateInputs() {
@@ -406,60 +357,9 @@ namespace RocketRace
 		return 0;
 	}
 
-	void WindowsEngine::BeginRenderMiniMap() {
-		device->SetViewPort(static_cast<int>(device->GetHeight()/2.75f), static_cast<int>(device->GetHeight()/ 2.75f));
-	}
-	void WindowsEngine::EndRenderMiniMap() {
-		device->SetViewPort(device->GetWidth(), device->GetHeight());
-	}
-
-	void WindowsEngine::BeginRenderTransparent() {
-		device->EnableAlphaBlend();
-		device->DisableDepthBuffer();
-	}
-
-	void WindowsEngine::EndRenderTransparent() {
-		device->DisableAlphaBlend();
-		device->EnableDepthBuffer();
-	}
-
-	void WindowsEngine::BeginRenderShadowMaps() {
-		device->SetViewPort(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
-		device->DisableClipping();
-	}
-
-	void WindowsEngine::MidRenderShadowMaps(LightId lightId) {
-
-		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-		ID3D11DepthStencilView* shadowMapDSV = device->GetShadowMapDSV(lightId);
-
-		immediateContext->ClearDepthStencilView(shadowMapDSV, D3D11_CLEAR_DEPTH, 1.0f, 0);
-		immediateContext->OMSetRenderTargets(0, nullptr, shadowMapDSV);
-	}
-
-	void WindowsEngine::EndRenderShadowMaps() {
-		device->SetViewPort(device->GetWidth(), device->GetHeight());
-		device->EnableClipping();
-	}
-
 	// ==================================================================================================================================================== //
 	// ======================================================================= AUTRES ===================================================================== //
 	// ==================================================================================================================================================== //
-
-	void WindowsEngine::RandomResize() {
-		const int screenWidth = device->GetScreenWidth();
-		const int screenHeight = device->GetScreenHeight();
-
-		// Dimensions de la fenêtre, en fraction de l'écran
-		const int width = Random::Int(static_cast<int>(MIN_WIDTH * screenWidth), static_cast<int>(MAX_WIDTH * screenWidth));
-		const int height = Random::Int(static_cast<int>(MIN_HEIGHT * screenHeight), static_cast<int>(MAX_HEIGHT * screenHeight));
-
-		// Position de la fenêtre : entièrement dans l'écran
-		const int posX = Random::Int(0, screenWidth - width);
-		const int posY = Random::Int(0, screenHeight - height);
-
-		SetResize(posX, posY, width, height);
-	}
 
 	void WindowsEngine::SetResize(int posX, int posY, int width, int height) noexcept {
 		MoveWindow(hMainWnd, posX, posY, width, height, TRUE);

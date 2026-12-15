@@ -156,6 +156,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClCompile Include="Source\Render\MeshRenderer.cpp" />
     <ClCompile Include="Source\Particle\ParticleRenderer.cpp" />
     <ClCompile Include="Source\UI\SpriteRenderer.cpp" />
+    <ClCompile Include="Source\Render\FrameRenderer.cpp" />
     <ClCompile Include="Source\Render\QuadRenderer.cpp" />
     <ClCompile Include="Source\Render\SpriteVertex.cpp" />
     <ClCompile Include="Source\UI\TextRenderer.cpp" />
@@ -357,6 +358,7 @@ xcopy /y /d "$(RepoDir)ThirdParty\FMOD\bin\$(Configuration)\*.*" "$(OutDir)"</Co
     <ClInclude Include="Source\Render\MeshRenderer.h" />
     <ClInclude Include="Source\Particle\ParticleRenderer.h" />
     <ClInclude Include="Source\UI\SpriteRenderer.h" />
+    <ClInclude Include="Source\Render\FrameRenderer.h" />
     <ClInclude Include="Source\Render\QuadRenderer.h" />
     <ClInclude Include="Source\Render\SpriteVertex.h" />
     <ClInclude Include="Source\UI\TextRenderer.h" />

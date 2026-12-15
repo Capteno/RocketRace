@@ -7,6 +7,7 @@
 #include "Render/PostFX/PostFXManager.h"
 #include "UI/UIManager.h"
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 
 #include <cmath>
 
@@ -14,6 +15,26 @@ using namespace DirectX;
 
 namespace RocketRace
 {
+	namespace
+	{
+		// Malus « resize » : la fenêtre prend une taille et une position aléatoires, toujours entièrement dans l'écran
+		void RandomResize()
+		{
+			const DeviceD3D11& device = *WindowsEngine::GetInstance().GetDevice();
+			const int screenWidth = device.GetScreenWidth();
+			const int screenHeight = device.GetScreenHeight();
+
+			// Dimensions de la fenêtre, en fraction de l'écran
+			const int width = Random::Int(static_cast<int>(MIN_WIDTH * screenWidth), static_cast<int>(MAX_WIDTH * screenWidth));
+			const int height = Random::Int(static_cast<int>(MIN_HEIGHT * screenHeight), static_cast<int>(MAX_HEIGHT * screenHeight));
+
+			const int posX = Random::Int(0, screenWidth - width);
+			const int posY = Random::Int(0, screenHeight - height);
+
+			WindowsEngine::GetInstance().SetResize(posX, posY, width, height);
+		}
+	}
+
 	void BonusMalusManager::Init() noexcept
 	{
 		pixelationTime	= -1;
@@ -69,7 +90,6 @@ namespace RocketRace
 		timeNight = BONUS_MALUS_DURATION;
 		LightManager::GetInstance().Night();
 		PostFXManager::GetInstance().SetBloomEnabled(true);
-		WindowsEngine::GetInstance().SetNight(true);
 	}
 
 	void BonusMalusManager::Boost(BoostTier tier) noexcept
@@ -108,7 +128,7 @@ namespace RocketRace
 			}
 			else if (timeResize % RESIZE_INTERVAL == 0)
 			{
-				WindowsEngine::GetInstance().RandomResize();
+				RandomResize();
 			}
 		}
 
@@ -134,7 +154,6 @@ namespace RocketRace
 			if (timeNight == 0) {
 				LightManager::GetInstance().Day();
 				PostFXManager::GetInstance().SetBloomEnabled(false);
-				WindowsEngine::GetInstance().SetNight(false);
 			}
 			timeNight--;
 		}

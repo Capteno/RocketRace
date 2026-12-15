@@ -2,7 +2,6 @@
 
 #include "Device/DeviceD3D11.h"
 #include "Gameplay/GameState.h"
-#include "Light/LightId.h"
 #include "Utils/Singleton.h"
 
 #include <chrono>
@@ -32,9 +31,6 @@ namespace RocketRace
 		GameState GetGameState() const noexcept { return gameState; }
 		void SetGameState(GameState value) noexcept { gameState = value; }
 
-		void SetNight(bool value) noexcept { isNight = value; }
-		bool IsNight() noexcept { return isNight; }
-
 		void Quit() noexcept { isRunning = false; }
 
 		bool IsFullScreen() {
@@ -51,7 +47,6 @@ namespace RocketRace
 		bool HasFocus() const noexcept { return hasWindowFocus; }
 		void SetFocus(bool value) noexcept { hasWindowFocus = value; }
 
-		void RandomResize();
 		void SetResize(int posX, int posY, int width, int height) noexcept;
 
 	private:
@@ -72,18 +67,7 @@ namespace RocketRace
 		void UpdateFrame(bool isEarlyPresent = true);
 		void Animation(bool isEarlyPresent = true);
 		void UpdateScene(float elapsedTime);
-		void RenderScene();
 		bool UpdateInputs();
-
-		void BeginRenderShadowMaps();
-		void MidRenderShadowMaps(LightId lightId);
-		void EndRenderShadowMaps();
-
-		void BeginRenderMiniMap();
-		void EndRenderMiniMap();
-
-		void BeginRenderTransparent();
-		void EndRenderTransparent();
 
 		static HINSTANCE hAppInstance;			// handle Windows de l'instance actuelle de l'application
 		HWND hMainWnd = nullptr;				// handle Windows de la fenêtre principale
@@ -94,7 +78,6 @@ namespace RocketRace
 
 		GameState gameState = GameState::TitleScreen;
 		bool isRunning = true;
-		bool isNight = false;
 
 		std::unique_ptr<DeviceD3D11> device;	// Le dispositif de rendu : déclaré avant les managers, détruit après eux
 

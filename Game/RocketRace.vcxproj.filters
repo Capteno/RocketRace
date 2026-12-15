@@ -193,6 +193,9 @@
     <ClCompile Include="Source\UI\SpriteRenderer.cpp">
       <Filter>Source\UI</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Render\FrameRenderer.cpp">
+      <Filter>Source\Render</Filter>
+    </ClCompile>
     <ClCompile Include="Source\Render\QuadRenderer.cpp">
       <Filter>Source\Render</Filter>
     </ClCompile>
@@ -462,6 +465,9 @@
     </ClInclude>
     <ClInclude Include="Source\UI\SpriteRenderer.h">
       <Filter>Source\UI</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Render\FrameRenderer.h">
+      <Filter>Source\Render</Filter>
     </ClInclude>
     <ClInclude Include="Source\Render\QuadRenderer.h">
       <Filter>Source\Render</Filter>

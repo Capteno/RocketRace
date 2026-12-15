@@ -1,8 +1,8 @@
 ﻿#include "stdafx.h"
 #include "Light/Headlight.h"
 
-#include "Core/WindowsEngine.h"
 #include "GameObject/Vehicle/VehicleManager.h"
+#include "Gameplay/BonusMalusManager.h"
 #include "Utils/Constants.h"
 #include "Utils/Conversions.h"
 
@@ -34,7 +34,7 @@ namespace RocketRace
 
 	void Headlight::Update()
 	{
-		if (WindowsEngine::GetInstance().IsNight()) {
+		if (BonusMalusManager::GetInstance().IsNight()) {
 			lightParams.ambient = HEADLIGHT_AMBIENT;
 			lightParams.diffuse = HEADLIGHT_DIFFUSE;
 		}

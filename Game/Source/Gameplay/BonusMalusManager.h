@@ -28,6 +28,7 @@ namespace RocketRace
 		int GetPixelationTime() const noexcept		{ return pixelationTime; }
 		int GetRainbowOutlineTime() const noexcept		{ return timeRainbowOutline; }
 		int GetNightTime() const noexcept			{ return timeNight; }
+		bool IsNight() const noexcept			{ return timeNight >= 0; }
 
 		void Init() noexcept;
 		void Reset() noexcept;
