@@ -54,11 +54,11 @@ namespace RocketRace
 	// ======================================================================= BOOSTS ===================================================================== //
 	// ==================================================================================================================================================== //
 
-	void Biome::InitBoosts(std::string filePath, ObjectType objectType, bool isInBiomeA) {
+	void Biome::InitBoosts(std::string filePath, ObjectType objectType, bool isActiveAtStart) {
 		for (const PxQuat& quat : ReadPlacements(filePath)) {
 			CreateVisTrigger(quat,
 				MeshManager::GetInstance().Get("bolt.obj", DataPath("Models/Global/Utils/")),
-				isInBiomeA,
+				isActiveAtStart,
 				objectType);
 		}
 	}
@@ -77,7 +77,7 @@ namespace RocketRace
 	// =================================================================== MYSTERIES BOX ================================================================== //
 	// ==================================================================================================================================================== //
 
-	void Biome::InitMysteryBoxes(std::string filePath, bool isInBiomeA) {
+	void Biome::InitMysteryBoxes(std::string filePath, bool isActiveAtStart) {
 		const std::vector<PxQuat> allQuats = ReadPlacements(filePath);
 
 		std::vector<size_t> numbers;
@@ -92,13 +92,13 @@ namespace RocketRace
 				CreateVisTrigger(
 					allQuats[index], 
 					MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
-					isInBiomeA,
+					isActiveAtStart,
 					ObjectType::MysteryBox);
 			}
 		}
 	}
 
-	void Biome::AddMysteryBoxes(std::string filePath, bool isInBiomeA) {
+	void Biome::AddMysteryBoxes(std::string filePath, bool isActiveAtStart) {
 		std::vector<PxQuat> freeQuats = ReadPlacements(filePath);
 		std::erase_if(freeQuats, [this](const PxQuat& quat) { return !IsQuatFree(quat); });
 
@@ -114,7 +114,7 @@ namespace RocketRace
 				CreateVisTrigger(
 					freeQuats[index], 
 					MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
-					isInBiomeA,
+					isActiveAtStart,
 					ObjectType::MysteryBox);
 			}
 		}
@@ -324,7 +324,7 @@ namespace RocketRace
 		actor->setAngularVelocity(PxVec3(0.0f, 0.0f, 0.0f));
 	}
 
-	void Biome::CreateVisTrigger(PxQuat quat, const Mesh& mesh, bool isInBiomeA, ObjectType objectType) {
+	void Biome::CreateVisTrigger(PxQuat quat, const Mesh& mesh, bool isActiveAtStart, ObjectType objectType) {
 		float diffPos = 0.0f;
 		if (objectType == ObjectType::SuperSuperBoost) {
 			diffPos = 15.0f;
@@ -333,7 +333,7 @@ namespace RocketRace
 		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateBoxRigidStatic(SurfaceTransform(quat, 3.2f + diffPos), PxVec3(X_BOX_TRIGGER, Y_BOX_TRIGGER, Z_BOX_TRIGGER), true, objectType);
 
 		if (physicsBody.Actor()) {
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
+			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
 			std::unique_ptr<MeshObject> directX = std::make_unique<MeshObject>(mesh);
 			directX->UpdateMatScaling(XMMatrixScaling(0.5f, 0.5f, 0.5f));

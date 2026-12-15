@@ -166,7 +166,7 @@ namespace RocketRace
 			str.clear();
 		}
 
-		subsetIndex.push_back(static_cast<int>(tabIndex.size()));
+		subsetIndex.push_back(static_cast<int>(indices.size()));
 
 		return true;
 	}
@@ -178,7 +178,7 @@ namespace RocketRace
 		// Partie 1 - Lecture du fichier materiel en tampon
 		if (!file.is_open())
 		{
-			std::cerr << "ChargeurOBJ : impossible d'ouvrir le fichier de matériaux \"" << objMaterialLib
+			std::cerr << "OBJLoader : impossible d'ouvrir le fichier de matériaux \"" << objMaterialLib
 				<< "\" : " << std::generic_category().message(errno) << '\n';
 
 			return false;
@@ -288,7 +288,7 @@ namespace RocketRace
 
 		//	// On ne prend pas en note le nom du groupe (il est optionnel)
 		//	// ... Mais ça pourrait être intéressant pour des animations spécifiques.
-		//	subsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+		//	subsetIndex.push_back(static_cast<int>(indices.size()));  // Point de départ des indices pour ce subset
 		//	subsetCount++;
 		//	materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
 		//	break;
@@ -314,7 +314,7 @@ namespace RocketRace
 			}
 
 			// Identifier les 3 sommets
-			int tabIndexTemp[3];
+			int faceIndices[3];
 			for (int i = 0; i < 3; ++i)
 			{
 				ExtractVertex(sPoly,
@@ -341,22 +341,22 @@ namespace RocketRace
 
 				sPoly = sPoly.substr(pos + 1);
 
-				tabVertexInfo.push_back(faceVertex);
-				const int index = static_cast<int>(tabVertexInfo.size()) - 1;
+				vertices.push_back(faceVertex);
+				const int index = static_cast<int>(vertices.size()) - 1;
 
-				tabIndexTemp[i] = index;
+				faceIndices[i] = index;
 			}
 
 			if (isCullingInverted)
 			{
-				const int temp = tabIndexTemp[0];
-				tabIndexTemp[0] = tabIndexTemp[2];
-				tabIndexTemp[2] = temp;
+				const int temp = faceIndices[0];
+				faceIndices[0] = faceIndices[2];
+				faceIndices[2] = temp;
 			}
 
 			for (int i = 0; i < 3; ++i)
 			{
-				tabIndex.push_back(tabIndexTemp[i]);
+				indices.push_back(faceIndices[i]);
 			}
 
 			break;
@@ -385,7 +385,7 @@ namespace RocketRace
 
 		case 'u':	//usemtl - which material to use
 		{
-			subsetIndex.push_back(static_cast<int>(tabIndex.size()));  // Point de départ des indices pour ce subset
+			subsetIndex.push_back(static_cast<int>(indices.size()));  // Point de départ des indices pour ce subset
 			subsetCount++;
 			materialName.push_back(std::string("")); // On s'assure d'avoir un nom de materiau pour chaque subset
 
@@ -571,14 +571,14 @@ namespace RocketRace
 		outFile.write(reinterpret_cast<const char*>(normals.data()), normalCount * sizeof(XMFLOAT3));
 
 		// Serialize vertex info
-		const size_t vertexInfoCount = tabVertexInfo.size();
+		const size_t vertexInfoCount = vertices.size();
 		outFile.write(reinterpret_cast<const char*>(&vertexInfoCount), sizeof(vertexInfoCount));
-		outFile.write(reinterpret_cast<const char*>(tabVertexInfo.data()), vertexInfoCount * sizeof(OBJVertexInfo));
+		outFile.write(reinterpret_cast<const char*>(vertices.data()), vertexInfoCount * sizeof(OBJVertexInfo));
 
 		// Serialize indices
-		const size_t indexCount = tabIndex.size();
+		const size_t indexCount = indices.size();
 		outFile.write(reinterpret_cast<const char*>(&indexCount), sizeof(indexCount));
-		outFile.write(reinterpret_cast<const char*>(tabIndex.data()), indexCount * sizeof(int));
+		outFile.write(reinterpret_cast<const char*>(indices.data()), indexCount * sizeof(int));
 
 		// Serialize subindices
 		const size_t subsetIndexCount = subsetIndex.size();
@@ -659,14 +659,14 @@ namespace RocketRace
 		// Deserialize vertex info
 		size_t vertexInfoCount;
 		inFile.read(reinterpret_cast<char*>(&vertexInfoCount), sizeof(vertexInfoCount));
-		tabVertexInfo.resize(vertexInfoCount);
-		inFile.read(reinterpret_cast<char*>(tabVertexInfo.data()), vertexInfoCount * sizeof(OBJVertexInfo));
+		vertices.resize(vertexInfoCount);
+		inFile.read(reinterpret_cast<char*>(vertices.data()), vertexInfoCount * sizeof(OBJVertexInfo));
 
 		// Deserialize indices
 		size_t indexCount;
 		inFile.read(reinterpret_cast<char*>(&indexCount), sizeof(indexCount));
-		tabIndex.resize(indexCount);
-		inFile.read(reinterpret_cast<char*>(tabIndex.data()), indexCount * sizeof(int));
+		indices.resize(indexCount);
+		inFile.read(reinterpret_cast<char*>(indices.data()), indexCount * sizeof(int));
 
 		// Deserialize subsetIndices
 		size_t subsetIndexCount;

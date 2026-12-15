@@ -87,9 +87,9 @@ namespace RocketRace
 	}
 
 	void ColdBiome::InitMoon() {
-		std::unique_ptr<MeshObject> directXOBJ = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("moon.obj", DataPath("Models/Global/")));
-		directXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		backdrops.push_back(std::move(directXOBJ));
+		std::unique_ptr<MeshObject> moonMesh = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("moon.obj", DataPath("Models/Global/")));
+		moonMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		backdrops.push_back(std::move(moonMesh));
 	}
 
 	void ColdBiome::InitDeathZones() {

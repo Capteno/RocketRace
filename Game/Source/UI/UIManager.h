@@ -23,7 +23,7 @@ namespace RocketRace
 		DirectX::XMMATRIX matViewProj = DirectX::XMMATRIX();
 		DirectX::XMVECTOR camPosition = DirectX::XMVECTOR();
 
-		// Stockage des objets mesh
+		// Éléments de l'interface par identifiant : sprites et textes (spriteRenderer), barres (barRenderer)
 		std::map < std::string, std::unique_ptr<UIElement>> uiObjects;
 		std::map<std::string, std::unique_ptr<UIElement>> uiBars;
 
@@ -38,7 +38,7 @@ namespace RocketRace
 		// Echelle fenetre / resolution de reference, en flottant (evite la troncature de la division entiere)
 		float ScaleX() const noexcept { return static_cast<float>(width) / originalWidth; }
 		float ScaleY() const noexcept { return static_cast<float>(height) / originalHeight; }
-		std::unique_ptr<SpriteRenderer> bar;
+		std::unique_ptr<SpriteRenderer> barRenderer;		// toutes les barres (shader "Bar")
 		bool isFirstEndScreenCall = true;
 		std::vector<std::pair<std::unique_ptr<Object3D>, std::pair<int, int>>>  obstaclesMiniMap;      // Obstacles
 		bool isDisplayed = true;
@@ -50,17 +50,14 @@ namespace RocketRace
 		std::unique_ptr<TextRenderer> timeHalfTurnText;
 		float timeHalfTurn = 0.0f;
 
-		std::unique_ptr<SpriteRenderer> mesh;
+		std::unique_ptr<SpriteRenderer> spriteRenderer;	// images, textes et boutons
 
 	public:
-		SpriteRenderer* GetMesh() noexcept { return mesh.get(); }
+		SpriteRenderer* GetSpriteRenderer() noexcept { return spriteRenderer.get(); }
 
 		DirectX::XMMATRIX GetMatViewProj() noexcept { return matViewProj; }
 		DirectX::XMVECTOR GetPosition() noexcept { return camPosition; }
 
-		void SetMesh(std::unique_ptr<SpriteRenderer> newMesh) noexcept {
-			mesh = std::move(newMesh);
-		}
 		void SetFont(std::unique_ptr<Gdiplus::Font> newFont) noexcept {
 			font = std::move(newFont);
 		}
@@ -77,14 +74,14 @@ namespace RocketRace
 
 		void UpdateUIText(std::string id, const std::wstring& text) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->Update(text); }
 		void UpdateUITextColor(std::string id, DirectX::XMINT4 color) { if (uiObjects.find(id) != uiObjects.end())  uiObjects[id]->ChangeBrushColor(color); }
-		void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
-		void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }
-		void MoveUIObject(std::string id, float newX, float newY) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Move(uiObjects[id]->GetKey(), newX, newY); } }
-		void RotateUIObject(std::string id, float angle) { if (uiObjects.find(id) != uiObjects.end()) { mesh->Rotate(uiObjects[id]->GetKey(), angle); } }
-		void HideUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { bar->Hide(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = false; } }
-		void ShowUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { bar->Show(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = true; } }
-		void MoveUIBar(std::string id, float newX, float newY) { if (uiBars.find(id) != uiBars.end()) { bar->Move(uiBars[id]->GetKey(), newX, newY); } }
-		void UpdateUIBar(std::string id, float val) { if (uiBars.find(id) != uiBars.end()) bar->Update(uiBars[id]->GetKey(), val); }
+		void HideUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Hide(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = false; } }
+		void ShowUIObject(std::string id) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Show(uiObjects[id]->GetKey()); uiObjects[id]->isDisplayed = true; } }
+		void MoveUIObject(std::string id, float newX, float newY) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Move(uiObjects[id]->GetKey(), newX, newY); } }
+		void RotateUIObject(std::string id, float angle) { if (uiObjects.find(id) != uiObjects.end()) { spriteRenderer->Rotate(uiObjects[id]->GetKey(), angle); } }
+		void HideUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { barRenderer->Hide(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = false; } }
+		void ShowUIBar(std::string id) { if (uiBars.find(id) != uiBars.end()) { barRenderer->Show(uiBars[id]->GetKey()); uiBars[id]->isDisplayed = true; } }
+		void MoveUIBar(std::string id, float newX, float newY) { if (uiBars.find(id) != uiBars.end()) { barRenderer->Move(uiBars[id]->GetKey(), newX, newY); } }
+		void UpdateUIBar(std::string id, float percentage) { if (uiBars.find(id) != uiBars.end()) barRenderer->SetPercentage(uiBars[id]->GetKey(), percentage); }
 		void UpdateMiniMap();
 
 		void Init();

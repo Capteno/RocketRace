@@ -34,7 +34,7 @@ namespace RocketRace
 		const XMVECTOR camUp = camera.GetUp();
 		
 		ShadersParams sp{};
-		for (const auto& [sprite, visible] : tabSprites)
+		for (const auto& [sprite, visible] : sprites)
 		{
 			if (visible) {
 				// Initialiser et sélectionner les « constantes » de l’effet
@@ -87,12 +87,9 @@ namespace RocketRace
 		panel->matScaling = XMMatrixScaling(panel->dimension.x,
 			panel->dimension.y, 1.0f);
 		panel->matTranslation = XMMatrixTranslation(position.x, position.y, position.z);
-		panel->matPosDim = XMMatrixScaling(panel->dimension.x,
-			panel->dimension.y, 1.0f) *
-			XMMatrixTranslation(position.x, position.y, position.z);
 		// On l’ajoute à notre vecteur
-		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(panel), true });
+		const size_t n = sprites.size();
+		sprites.push_back(std::pair{ std::move(panel), true });
 		return n;
 	}
 	

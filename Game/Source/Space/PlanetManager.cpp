@@ -53,10 +53,10 @@ namespace RocketRace
 			// ============================================= //
 
 			// Création du mesh
-			std::unique_ptr<MeshObject> planetDX = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("PlaneteEau.obj", DataPath("Models/Global/")));
-			planetDX->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
+			std::unique_ptr<MeshObject> planetMesh = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("PlaneteEau.obj", DataPath("Models/Global/")));
+			planetMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
 
-			sphere = std::make_unique<GameObject>(std::move(planetDX), std::move(physicsBody));
+			sphere = std::make_unique<GameObject>(std::move(planetMesh), std::move(physicsBody));
 		}
 	}
 

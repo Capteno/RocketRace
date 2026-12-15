@@ -58,9 +58,9 @@ namespace RocketRace
 		}
 		void Load(const LoadParams& param, bool isPhysX = false ) override;
 
-		size_t GetVertexCount() const noexcept override { return tabVertexInfo.size(); }
-		size_t GetIndexCount() const noexcept override { return tabIndex.size(); }
-		const void* GetIndexData() const noexcept override { return tabIndex.data(); }
+		size_t GetVertexCount() const noexcept override { return vertices.size(); }
+		size_t GetIndexCount() const noexcept override { return indices.size(); }
+		const void* GetIndexData() const noexcept override { return indices.data(); }
 		int GetSubsetCount() const noexcept override { return subsetCount; }
 		size_t GetMaterialCount() const noexcept override { return material.size(); }
 		void GetMaterial(int index,
@@ -75,9 +75,9 @@ namespace RocketRace
 
 		void CopySubsetIndex(std::vector<int>& dest) const override { dest = subsetIndex; }
 
-		const DirectX::XMFLOAT3& GetPosition(size_t vertexIndex) const noexcept override { return positions[tabVertexInfo[vertexIndex].positionIndex]; }
-		const DirectX::XMFLOAT2& GetTexCoord(size_t vertexIndex) const noexcept override { return texCoords[tabVertexInfo[vertexIndex].texCoordIndex]; }
-		const DirectX::XMFLOAT3& GetNormal(size_t vertexIndex) const noexcept override { return normals[tabVertexInfo[vertexIndex].normalIndex]; }
+		const DirectX::XMFLOAT3& GetPosition(size_t vertexIndex) const noexcept override { return positions[vertices[vertexIndex].positionIndex]; }
+		const DirectX::XMFLOAT2& GetTexCoord(size_t vertexIndex) const noexcept override { return texCoords[vertices[vertexIndex].texCoordIndex]; }
+		const DirectX::XMFLOAT3& GetNormal(size_t vertexIndex) const noexcept override { return normals[vertices[vertexIndex].normalIndex]; }
 
 		void SaveToBinary(const std::filesystem::path& binFilePath) const;
 		bool LoadFromBinary(const std::filesystem::path& binFilePath);
@@ -99,8 +99,8 @@ namespace RocketRace
 		std::vector<DirectX::XMFLOAT2> texCoords;				// Tableau des coordonnées de texture ( vt )
 		std::vector<DirectX::XMFLOAT3> normals;				// Tableau des normales ( vn )
 
-		std::vector<OBJVertexInfo> tabVertexInfo;	// Sommets par index  no/no/no
-		std::vector<int> tabIndex;					// Index pour les polygones (triangles)
+		std::vector<OBJVertexInfo> vertices;	// Sommets par index  no/no/no
+		std::vector<int> indices;					// Index pour les polygones (triangles)
 
 		// *** Les sous-objets
 		std::vector<int> subsetIndex;			// index

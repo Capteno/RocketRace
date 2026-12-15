@@ -9,7 +9,7 @@ namespace RocketRace
 	class PolarBear final : public Animal
 	{
 	public:
-		PolarBear(physx::PxTransform tranform, bool isInBiomeA);
+		PolarBear(physx::PxTransform tranform, bool isActiveAtStart);
 		~PolarBear() = default;
 	};
 } // namespace RocketRace

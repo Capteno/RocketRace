@@ -110,7 +110,7 @@ namespace RocketRace
 		auto text = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y, fonts[fontId].get(), newBrushColor, newBackgroundColor); 
 		text->Align(alignmentLine, alignmentCol);
 		
-		const size_t key = mesh->AddSpriteText(text->GetTextureView(), position.x, position.y);
+		const size_t key = spriteRenderer->AddSpriteText(text->GetTextureView(), position.x, position.y);
 		const XMFLOAT2 textPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 textSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
@@ -118,14 +118,14 @@ namespace RocketRace
 	}
 
 	void UIManager::AddUIImage(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& action) {
-		const size_t key = mesh->AddSprite(texture, position.x, position.y, size.x, size.y);
+		const size_t key = spriteRenderer->AddSprite(texture, position.x, position.y, size.x, size.y);
 		const XMFLOAT2 imagePos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 imageSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
 		uiObjects.try_emplace(id, std::make_unique<UIImage>(imagePos, imageSize, key, action));
 	}
 	void UIManager::AddUIBar(std::string id, XMINT2 position, XMINT2 size, std::string texture, const std::function<void()>& action) {
-		const size_t key = bar->AddSprite(texture, position.x, position.y, size.x, size.y);
+		const size_t key = barRenderer->AddSprite(texture, position.x, position.y, size.x, size.y);
 		const XMFLOAT2 bartPos{static_cast<float>(position.x) / width, static_cast<float>(position.y) / height};
 		const XMFLOAT2 barSize{static_cast<float>(size.x) / width, static_cast<float>(size.y) / height};
 
@@ -137,9 +137,8 @@ namespace RocketRace
 		// Création d’un objet sprite
 		// Création de l’afficheur de sprites et ajout des sprites
 		// Initialisation de l'afficheur de texte
-		std::unique_ptr<SpriteRenderer> spriteRenderer = std::make_unique<SpriteRenderer>();
+		spriteRenderer = std::make_unique<SpriteRenderer>();
 		TextRenderer::Init();
-		SetMesh(std::move(spriteRenderer));
 
 		// Récupération de la police
 		int found;
@@ -169,8 +168,7 @@ namespace RocketRace
 		UpdateSize(originalWidth, originalHeight);
 
 		// Creation de la barre
-		std::unique_ptr<SpriteRenderer> spriteRenderer2 = std::make_unique<SpriteRenderer>("Bar");
-		bar = std::move(spriteRenderer2);
+		barRenderer = std::make_unique<SpriteRenderer>("Bar");
 		AddUIBar("stormBar", XMINT2(width / 2 - 150, 30), XMINT2(300, 20), DataPath("Textures/bar.dds")); 
 		AddUIImage("skull", XMINT2(width / 2 - 150, 30), XMINT2(20, 20), DataPath("Textures/skull.dds"));
 		AddUIImage("car", XMINT2(width / 2 + 150, 30), XMINT2(40, 20), DataPath("Textures/car.dds"));
@@ -576,8 +574,8 @@ namespace RocketRace
 	void UIManager::Render(){
 		if (!isDisplayed) return;
 		if (WindowsEngine::GetInstance().GetGameState() == GameState::Pause || WindowsEngine::GetInstance().GetGameState() == GameState::Game)
-			bar->Draw();
-		mesh->Draw();
+			barRenderer->Draw();
+		spriteRenderer->Draw();
 
 	}
 

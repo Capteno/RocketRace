@@ -22,13 +22,13 @@ namespace RocketRace
 		}
 	}
 
-	Animal::Animal(const Mesh& mesh, PxTransform transform, PxVec3 halfSize, float density, float force, ObjectType objectType, bool isInBiomeA) :
+	Animal::Animal(const Mesh& mesh, PxTransform transform, PxVec3 halfSize, float density, float force, ObjectType objectType, bool isActiveAtStart) :
 		GameObject(MakeAnimalMesh(mesh), PhysXManager::GetInstance().CreateBoxRigidDynamic(transform, halfSize, density, objectType)),
 		hitForce(force)
 	{
 		if (physicsBody.Actor())
 		{
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
+			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 			physicsBody.Actor()->userData = this;
 		}
 	}

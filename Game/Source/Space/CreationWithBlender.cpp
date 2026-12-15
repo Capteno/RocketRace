@@ -25,29 +25,29 @@ namespace RocketRace
 
 			PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor());
 
-			std::unique_ptr<MeshObject> directXOBJ = std::make_unique<MeshObject>(mesh);
-			directXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+			std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);
+			meshObject->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
 
-			return std::make_unique<GameObject>(std::move(directXOBJ), std::move(physicsBody));
+			return std::make_unique<GameObject>(std::move(meshObject), std::move(physicsBody));
 		}
 		return nullptr;
 	}
 
-	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCooked(const Mesh& mesh, std::string fileName, std::string filePath, float diffScale, ObjectType objectType, bool isSceneQueryNeeded, bool isInBiomeA) {
+	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCooked(const Mesh& mesh, std::string fileName, std::string filePath, float diffScale, ObjectType objectType, bool isSceneQueryNeeded, bool isActiveAtStart) {
 		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, fileName, filePath, diffScale, isSceneQueryNeeded, objectType);
 
 		if (physicsBody.Actor()) {
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
+			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
-			std::unique_ptr<MeshObject> directXOBJ = std::make_unique<MeshObject>(mesh);
-			directXOBJ->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale));
+			std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);
+			meshObject->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale));
 
-			return std::make_unique<GameObject>(std::move(directXOBJ), std::move(physicsBody));
+			return std::make_unique<GameObject>(std::move(meshObject), std::move(physicsBody));
 		}
 		return nullptr;
 	}
 
-	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(const Mesh& mesh, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isInBiomeA, bool hasRandomRotation) {
+	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(const Mesh& mesh, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isActiveAtStart, bool hasRandomRotation) {
 		PxTransform transform = SurfaceTransform(quat, addToRadius);
 
 		if (hasRandomRotation) {	// Rotation aléatoire pour plus de réalisme selon certain cas
@@ -55,10 +55,10 @@ namespace RocketRace
 			const PxQuat randomRotation(randomAngle, transform.p.getNormalized());
 			transform.q = randomRotation * transform.q;
 		}
-		return CreateBiomeCollidersRectWithTransform(mesh, transform, size, restitution, objectType, isInBiomeA);
+		return CreateBiomeCollidersRectWithTransform(mesh, transform, size, restitution, objectType, isActiveAtStart);
 	}
 
-	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithTransform(const Mesh& mesh, PxTransform transform, PxVec3 size, float restitution, ObjectType objectType, bool isInBiomeA) {
+	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithTransform(const Mesh& mesh, PxTransform transform, PxVec3 size, float restitution, ObjectType objectType, bool isActiveAtStart) {
 		PxRigidStatic* physX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 		if (physX) {
 			PxShape* shapePhysX = PhysXManager::GetInstance().GetPhysics()->createShape(PxBoxGeometry(size.x, size.y, size.z), *PhysXManager::GetInstance().GetMaterial());
@@ -74,7 +74,7 @@ namespace RocketRace
 				shapePhysX->release();
 			}
 
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physX); }
+			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physX); }
 
 			std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);
 			//mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));
@@ -95,16 +95,16 @@ namespace RocketRace
 		return meshObject;
 	}
 
-	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithQuat(const Mesh& mesh, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, ObjectType objectType, bool isInBiomeA) {
-		return CreateBiomeCollidersCookedWithTransform(mesh, fileName, filePath, SurfaceTransform(quat, addToRadius), objectType, isInBiomeA);
+	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithQuat(const Mesh& mesh, std::string fileName, std::string filePath, PxQuat quat, float addToRadius, ObjectType objectType, bool isActiveAtStart) {
+		return CreateBiomeCollidersCookedWithTransform(mesh, fileName, filePath, SurfaceTransform(quat, addToRadius), objectType, isActiveAtStart);
 	}
 
-	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(const Mesh& mesh, std::string fileName, std::string filePath, PxTransform transform, ObjectType objectType, bool isInBiomeA) {
+	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersCookedWithTransform(const Mesh& mesh, std::string fileName, std::string filePath, PxTransform transform, ObjectType objectType, bool isActiveAtStart) {
 		PhysicsBody physicsBody = PhysXManager::GetInstance().CreateStaticWithCooking(transform, fileName, filePath, 0.3f, true, objectType);
 		//PxRigidStatic* physX = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
 		if (physicsBody.Actor()) {
 
-			if (isInBiomeA) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
+			if (isActiveAtStart) { PhysXManager::GetInstance().GetScene()->addActor(*physicsBody.Actor()); }
 
 			std::unique_ptr<MeshObject> meshObject = std::make_unique<MeshObject>(mesh);
 			//mesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f));

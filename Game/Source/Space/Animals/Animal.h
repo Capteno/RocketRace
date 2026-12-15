@@ -17,7 +17,7 @@ namespace RocketRace
 		void Update() override;
 
 	protected:
-		Animal(const Mesh& mesh, physx::PxTransform transform, physx::PxVec3 halfSize, float density, float force, ObjectType objectType, bool isInBiomeA);
+		Animal(const Mesh& mesh, physx::PxTransform transform, physx::PxVec3 halfSize, float density, float force, ObjectType objectType, bool isActiveAtStart);
 
 	private:
 		float hitForce;

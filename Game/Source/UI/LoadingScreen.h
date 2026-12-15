@@ -11,12 +11,9 @@ namespace RocketRace
 		int width = 0;
 		int height = 0;
 
-		std::unique_ptr<SpriteRenderer> mesh;
+		std::unique_ptr<SpriteRenderer> spriteRenderer;
 
 	public:
-		void SetMesh(std::unique_ptr<SpriteRenderer> newMesh) noexcept {
-			mesh = std::move(newMesh);
-		}
 		void Init();
 		void Quit() noexcept;
 		void Draw();

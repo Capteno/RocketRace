@@ -17,15 +17,14 @@ namespace RocketRace
 		void Draw();
 		void SetPosDim(int requestedX, int requestedY, int requestedDx = 0, int requestedDy = 0);
 		size_t AddPanel(const std::string& textureName, const DirectX::XMFLOAT3& position, float requestedDx = 0.0f, float requestedDy = 0.0f);
-		void ClearSprites() noexcept { tabSprites.clear(); }
-		void Hide(size_t key) noexcept { tabSprites[key].second = false; }
-		void Show(size_t key) noexcept { tabSprites[key].second = true; }
+		void ClearSprites() noexcept { sprites.clear(); }
+		void Hide(size_t key) noexcept { sprites[key].second = false; }
+		void Show(size_t key) noexcept { sprites[key].second = true; }
 	private:
 		class Sprite
 		{
 		public:
 			ID3D11ShaderResourceView* textureD3D = nullptr;
-			DirectX::XMMATRIX matPosDim = DirectX::XMMATRIX();
 			DirectX::XMMATRIX matScaling = DirectX::XMMATRIX();
 			DirectX::XMMATRIX matTranslation = DirectX::XMMATRIX();
 			bool isPanel = false;
@@ -48,7 +47,7 @@ namespace RocketRace
 			}
 		};
 
-		std::vector<std::pair<std::unique_ptr<Panel>, bool>> tabSprites;
+		std::vector<std::pair<std::unique_ptr<Panel>, bool>> sprites;
 
 		struct ShadersParams
 		{

@@ -49,9 +49,9 @@ namespace RocketRace
 		void EraseAllMysteryBoxes();
 		void EraseAllBoosts();
 
-		void InitBoosts(std::string filePath, ObjectType objectType, bool isInBiomeA);
-		void InitMysteryBoxes(std::string filePath, bool isInBiomeA);
-		void AddMysteryBoxes(std::string filePath, bool isInBiomeA);
+		void InitBoosts(std::string filePath, ObjectType objectType, bool isActiveAtStart);
+		void InitMysteryBoxes(std::string filePath, bool isActiveAtStart);
+		void AddMysteryBoxes(std::string filePath, bool isActiveAtStart);
 		void OnMysteryBoxTaken() noexcept { takenMysteryBoxCount++; }
 
 		void SimulateGravity();
@@ -68,7 +68,7 @@ namespace RocketRace
 		void Draw();
 		void DrawShadowMap(LightId lightId);
 
-		void CreateVisTrigger(physx::PxQuat quat, const Mesh& mesh, bool isInBiomeA, ObjectType objectType);
+		void CreateVisTrigger(physx::PxQuat quat, const Mesh& mesh, bool isActiveAtStart, ObjectType objectType);
 		void RemoveVisTrigger(void* userdata);
 		bool IsQuatFree(physx::PxQuat quat);
 	};

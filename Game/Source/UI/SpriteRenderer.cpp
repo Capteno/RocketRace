@@ -28,15 +28,15 @@ namespace RocketRace
 		device->EnableAlphaBlend();
 		device->DisableDepthBuffer();
 		// Faire le rendu de tous nos sprites
-		for (int i = 0; i < tabSprites.size(); ++i)
+		for (int i = 0; i < sprites.size(); ++i)
 		{
-			if (tabSprites[i].second) {//On regarde si le sprite doit être affiché
+			if (sprites[i].second) {//On regarde si le sprite doit être affiché
 				// Initialiser et sélectionner les « constantes » de l’effet
 				ShadersParams sp;
-				sp.matWVP = XMMatrixTranspose(tabSprites[i].first->matScaling * tabSprites[i].first->matRotation *
-					tabSprites[i].first->matTranslation);
-				sp.percentage = tabSprites[i].first->val;
-				if (tabSprites[i].first->isPanel) {
+				sp.matWVP = XMMatrixTranspose(sprites[i].first->matScaling * sprites[i].first->matRotation *
+					sprites[i].first->matTranslation);
+				sp.percentage = sprites[i].first->percentage;
+				if (sprites[i].first->isPanel) {
 					const XMMATRIX& viewProj =
 						CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj();
 					sp.matWVP *= viewProj;
@@ -45,7 +45,7 @@ namespace RocketRace
 					&sp, 0, 0);
 				paramsVariable->SetConstantBuffer(constantBuffer.Get());
 				// Activation de la texture
-				textureVariable->SetResource(tabSprites[i].first->textureD3D);
+				textureVariable->SetResource(sprites[i].first->textureD3D);
 				pass->Apply(0, immediateContext);
 				// **** Rendu de l’objet
 				DrawQuad(immediateContext);
@@ -92,8 +92,8 @@ namespace RocketRace
 		sprite->matRotation = XMMatrixIdentity();
 		sprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
-		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(sprite), true });
+		const size_t n = sprites.size();
+		sprites.push_back(std::pair{ std::move(sprite), true });
 		return n;
 	}
 	size_t SpriteRenderer::AddPanel(const std::string& textureName,
@@ -127,8 +127,8 @@ namespace RocketRace
 		panel->matRotation = XMMatrixIdentity();
 		panel->matTranslation = XMMatrixTranslation(panel->position.x, panel->position.y, panel->position.z);
 		// On l’ajoute à notre vecteur
-		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(panel), true });
+		const size_t n = sprites.size();
+		sprites.push_back(std::pair{ std::move(panel), true });
 		return n;
 	}
 	size_t SpriteRenderer::AddSpriteText(
@@ -153,8 +153,8 @@ namespace RocketRace
 		sprite->matRotation = XMMatrixIdentity();
 		sprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 		// On l’ajoute à notre vecteur
-		const size_t n = tabSprites.size();
-		tabSprites.push_back(std::pair{ std::move(sprite), true });
+		const size_t n = sprites.size();
+		sprites.push_back(std::pair{ std::move(sprite), true });
 		return n;
 	}
 

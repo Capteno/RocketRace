@@ -9,7 +9,7 @@ namespace RocketRace
 	class Penguin final : public Animal
 	{
 	public:
-		Penguin(physx::PxTransform tranform, bool isInBiomeA, bool hasHat);
+		Penguin(physx::PxTransform tranform, bool isActiveAtStart, bool hasHat);
 		~Penguin() = default;
 	};
 } // namespace RocketRace

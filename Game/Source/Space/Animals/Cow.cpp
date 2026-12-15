@@ -24,8 +24,8 @@ namespace RocketRace
 		}
 	}
 
-	Cow::Cow(PxTransform transform, bool isInBiomeA) :
-		Animal(MeshManager::GetInstance().Get("BiomeChaud_Vache.obj", DataPath("Models/BiomeChaud/Animaux/")), RandomizeRotation(transform), PxVec3(2.0f, 2.0f, 2.0f), DENSITY_COW, FORCE_COW, ObjectType::Cow, isInBiomeA)
+	Cow::Cow(PxTransform transform, bool isActiveAtStart) :
+		Animal(MeshManager::GetInstance().Get("BiomeChaud_Vache.obj", DataPath("Models/BiomeChaud/Animaux/")), RandomizeRotation(transform), PxVec3(2.0f, 2.0f, 2.0f), DENSITY_COW, FORCE_COW, ObjectType::Cow, isActiveAtStart)
 	{
 	}
 } // namespace RocketRace
