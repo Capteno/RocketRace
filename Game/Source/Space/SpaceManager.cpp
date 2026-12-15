@@ -2,6 +2,7 @@
 #include "Space/SpaceManager.h"
 
 #include "Audio/AudioManager.h"
+#include "Camera/CameraManager.h"
 #include "GameObject/ObjectType.h"
 #include "Light/LightId.h"
 #include "MeshObject/Skybox.h"
@@ -50,6 +51,7 @@ namespace RocketRace
 		VehicleManager::GetInstance().GetVehicle()->Cleanup();
 		VehicleManager::GetInstance().GetVehicle()->Init();
 		VehicleManager::GetInstance().GetVehicle()->SetInTunnel(false);
+		CameraManager::GetInstance().BindVehicle();
 
 		// ===== Tempête =====
 		storm->GetActor()->setGlobalPose(INIT_TRANSFORM_STORM);

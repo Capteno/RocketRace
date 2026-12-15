@@ -31,20 +31,25 @@ namespace RocketRace
 		width = static_cast<float>(WindowsEngine::GetInstance().GetDevice()->GetWidth());
 		height = static_cast<float>(WindowsEngine::GetInstance().GetDevice()->GetHeight());
 
-		PxRigidBody* physXVehicle = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mPhysXState.physxActor.rigidBody;
-
 		freeCamera.Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 							XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
 							XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, CameraType::Free);
+
+		BindVehicle();
+
+		frustum.Extract(currentCamera->GetMatViewProj());
+
+		currentVehicleCamera->SetStart();
+	}
+
+	void CameraManager::BindVehicle() {
+		// Vehicle::Cleanup libère l'acteur PhysX : les caméras ne doivent pas garder l'ancien pointeur
+		PxRigidBody* physXVehicle = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mPhysXState.physxActor.rigidBody;
 
 		levelCamera.Init(width, height, CameraType::Level, physXVehicle);
 		firstPersonCamera.Init(width, height, CameraType::FirstPerson, physXVehicle);
 		thirdPersonCamera.Init(width, height, CameraType::ThirdPerson, physXVehicle);
 		backCamera.Init(width, height, CameraType::Back, physXVehicle);
-
-		frustum.Extract(currentCamera->GetMatViewProj());
-
-		currentVehicleCamera->SetStart();
 	}
 
 	void CameraManager::HandleCameras(float elapsedTime) {

@@ -61,6 +61,7 @@ namespace RocketRace
 	public:
 		// ===== Cycle de vie =====
 		void Init();
+		void BindVehicle();	// à rappeler chaque fois que l'acteur PhysX du véhicule est recréé (Restart)
 		void HandleCameras(float elapsedTime);
 		void ResetToThirdPersonCamera();
 		void UpdateSize(int width, int height);

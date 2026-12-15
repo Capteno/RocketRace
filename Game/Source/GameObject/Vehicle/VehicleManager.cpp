@@ -77,6 +77,8 @@ namespace RocketRace
 				AudioManager::GetInstance().PlayLoadedEvent("event:/Event/Klaxon");
 			}
 
+#ifdef _DEBUG
+			// Touches de test : déclenchent les bonus/malus sans les ramasser
 			if (InputManager::GetInstance().IsKeyReleased(DIK_1)) {
 				BonusMalusManager::GetInstance().Pixelation();
 			}
@@ -96,6 +98,7 @@ namespace RocketRace
 			if (InputManager::GetInstance().IsKeyReleased(DIK_5)) {
 				BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
 			}
+#endif
 		}
 	}
 

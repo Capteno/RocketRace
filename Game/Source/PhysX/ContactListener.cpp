@@ -150,9 +150,7 @@ namespace RocketRace
 			}
 
 			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::Storm) && isStormContactEnabled) {
-				WindowsEngine::GetInstance().SetGameState(GameState::EndScreen);
-				Chronometer::GetInstance().Pause();
-				ScoreManager::GetInstance().Save(Chronometer::GetInstance().Elapsed());
+				OnVehicleDeath();
 				return;
 			}
 
@@ -219,9 +217,14 @@ namespace RocketRace
 		const PxContactPair& pair = pairs[indexPair];
 
 		if (pair.flags & PxContactPairFlag::eACTOR_PAIR_HAS_FIRST_TOUCH) {
-			WindowsEngine::GetInstance().SetGameState(GameState::EndScreen);
-			Chronometer::GetInstance().Pause();
-			ScoreManager::GetInstance().Save(Chronometer::GetInstance().Elapsed());
+			OnVehicleDeath();
 		}
+	}
+
+	void ContactListener::OnVehicleDeath() {
+		WindowsEngine::GetInstance().SetGameState(GameState::EndScreen);
+		BonusMalusManager::GetInstance().Reset();	// le prochain Update termine les effets en cours
+		Chronometer::GetInstance().Pause();
+		ScoreManager::GetInstance().Save(Chronometer::GetInstance().Elapsed());
 	}
 } // namespace RocketRace

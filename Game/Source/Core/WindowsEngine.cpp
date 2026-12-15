@@ -362,11 +362,14 @@ namespace RocketRace
 	void WindowsEngine::UpdateScene(float elapsedTime) {
 		PROFILE("UPDATE");
 
-		BonusMalusManager::GetInstance().Update();			// On met à jour les bonus/malus
+		// Pas en pause : les durées des bonus/malus sont comptées en images. Toujours actif sur l'écran de fin,
+		// sinon un Resize en cours y laisserait l'interface cachée.
+		if (gameState != GameState::Pause) {
+			BonusMalusManager::GetInstance().Update();
+		}
 
 		UpdateInputs();
 
-		VehicleManager::GetInstance().HandleInput();
 		UIManager::GetInstance().HandleInputs();
 
 		if (gameState == GameState::Game || gameState == GameState::Countdown) {
@@ -375,6 +378,7 @@ namespace RocketRace
 		}
 
 		if (gameState == GameState::Game) {
+			VehicleManager::GetInstance().HandleInput();
 			PhysXManager::GetInstance().StepPhysics();		// On simule la physique
 			SpaceManager::GetInstance().Update();				// On met à jour la scène
 			ParticleManager::GetInstance().Update();			// On met à jour les particules

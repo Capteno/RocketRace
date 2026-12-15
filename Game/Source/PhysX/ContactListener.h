@@ -18,6 +18,7 @@ namespace RocketRace
 		void OnTriggerPair(const physx::PxTriggerPair& current);
 		void OnTriggerMysteryBox(physx::PxShape* triggerShape);
 		void OnContactDeadZone(const physx::PxContactPair* pairs, physx::PxU32 indexPair);
+		void OnVehicleDeath();
 
 	public:
 		// ===== Accesseurs =====
