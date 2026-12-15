@@ -10,10 +10,10 @@
 #include "Gameplay/GameState.h"
 #include "Gameplay/ScoreManager.h"
 #include "Input/InputManager.h"
+#include "Light/LightManager.h"
 #include "MeshObject/MeshManager.h"
 #include "MeshObject/MiniMapMesh.h"
 #include "Space/SpaceManager.h"
-#include "UI/functions.h"
 #include "UI/TextRenderer.h"
 #include "UI/UIImage.h"
 #include "UI/UIText.h"
@@ -35,6 +35,76 @@ using namespace DirectX;
 
 namespace RocketRace
 {
+	namespace
+	{
+		// Actions des boutons du menu et des raccourcis clavier (HandleInputs)
+		void PauseAction() noexcept
+		{
+			switch (WindowsEngine::GetInstance().GetGameState()) {
+				case GameState::Game:
+					WindowsEngine::GetInstance().SetGameState(GameState::Pause);
+					Chronometer::GetInstance().Pause();
+					break;
+
+				case GameState::Pause:
+					WindowsEngine::GetInstance().SetGameState(GameState::Game);
+					Chronometer::GetInstance().Resume();
+					break;
+
+				default:
+					break;
+			}
+		}
+
+		void RestartAction()
+		{
+			BonusMalusManager::GetInstance().Reset();
+			BonusMalusManager::GetInstance().Update();
+
+			SpaceManager::GetInstance().RestartGame();
+			WindowsEngine::GetInstance().SetGameState(GameState::Countdown);
+
+			CameraManager::GetInstance().ResetToThirdPersonCamera();
+
+			LightManager::GetInstance().Restart();
+
+			AudioManager::GetInstance().OnPlay(true);
+			AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+			AudioManager::GetInstance().PlayLoadedEvent("event:/Event/DecaleGo");
+
+			UIManager::GetInstance().ResetCountdown();
+			UIManager::GetInstance().ResetTimeHalfTurn();
+		}
+
+		void QuitAction() noexcept
+		{
+			WindowsEngine::GetInstance().Quit();
+		}
+
+		void FullScreenAction()
+		{
+			WindowsEngine::GetInstance().ChangeFullScreen();
+		}
+
+		void PlayAction()
+		{
+			WindowsEngine::GetInstance().SetGameState(GameState::Countdown);
+			AudioManager::GetInstance().PlayLoadedEvent("event:/Event/321");
+		}
+
+		void VolumeUpAction()
+		{
+			AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
+			AudioManager::GetInstance().RaiseVolume();
+		}
+
+		void VolumeDownAction()
+		{
+			AudioManager::GetInstance().PlayLoadedEvent("event:/Menu/Volume");
+			AudioManager::GetInstance().DecreaseVolume();
+		}
+	}
+
 	void UIManager::AddUIText(std::string id, XMINT2 position, XMINT2 size, XMINT4 newBrushColor, XMINT4 newBackgroundColor, std::string fontId, AlignmentLine alignmentLine, AlignmentCol alignmentCol, const std::function<void()>& action) {
 
 		auto text = std::make_unique<TextRenderer>(WindowsEngine::GetInstance().GetDevice(), size.x, size.y, fonts[fontId].get(), newBrushColor, newBackgroundColor); 
@@ -135,7 +205,7 @@ namespace RocketRace
 		// **** PAUSE ****
 		// Bouton pause
 		AddUIText("pauseButton", XMINT2(width - 40, 40), XMINT2(40, 40),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, pauseAction);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, PauseAction);
 		UpdateUIText("pauseButton", std::wstring(L"||"));
 
 		// Fond semi transparent
@@ -147,29 +217,29 @@ namespace RocketRace
 			XMINT4(255, 0, 0, 0), XMINT4(80, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("pauseMenu", std::wstring(L"Pause"));
 		AddUIText("resumeButton", XMINT2(width / 2 - 175, height / 2 + 50), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, pauseAction);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, PauseAction);
 		UpdateUIText("resumeButton", std::wstring(L"Resume"));
 		AddUIText("restartButton", XMINT2(width / 2 + 25, height / 2 + 50), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, restartAction);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, RestartAction);
 		UpdateUIText("restartButton", std::wstring(L"Restart"));
 		AddUIText("quitButton", XMINT2(width / 2 - 175, height / 2 + 170), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, quitAction);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, QuitAction);
 		UpdateUIText("quitButton", std::wstring(L"Quit Game"));
 		AddUIText("fullscreenButton", XMINT2(width / 2 + 25, height / 2 + 170), XMINT2(150, 100),
-			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, fullScreenAction);
+			XMINT4(255, 255, 255, 255), XMINT4(255, 0, 0, 0), "regular", AlignmentLine::Center, AlignmentCol::Center, FullScreenAction);
 		UpdateUIText("fullscreenButton", std::wstring(L"Full Screen"));
 
 		// Réglages son
 		AddUIImage("soundBG", XMINT2(width-70, height / 2 + 160), XMINT2(50, 200), DataPath("Textures/soundBG.dds"));
 		AddUIText("soundPlus", XMINT2(width - 70, height / 2 +35), XMINT2(50, 50),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center, volumeUpAction);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center, VolumeUpAction);
 		UpdateUIText("soundPlus", std::wstring(L"+"));
 		AddUIText("soundPlusDisabled", XMINT2(width - 70, height / 2 + 35), XMINT2(50, 50),
 			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "big", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("soundPlusDisabled", std::wstring(L"+"));
 		AddUIImage("sound", XMINT2(width - 65, height/2+80), XMINT2(40, 40), DataPath("Textures/sound.dds"));
 		AddUIText("soundMinus", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::Center, AlignmentCol::Center, volumeDownAction);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::Center, AlignmentCol::Center, VolumeDownAction);
 		UpdateUIText("soundMinus", std::wstring(L"-"));
 		AddUIText("soundMinusDisabled", XMINT2(width - 70, height / 2 + 135), XMINT2(50, 50),
 			XMINT4(255, 128, 128, 128), XMINT4(255, 255, 255, 255), "verybig", AlignmentLine::Center, AlignmentCol::Center);
@@ -178,7 +248,7 @@ namespace RocketRace
 		//Ecran titre
 		AddUIImage("titlescreen", XMINT2(0, height), XMINT2(width, height), DataPath("Textures/NewTitleScreen.dds"));
 		AddUIText("titlescreenButton", XMINT2(300, height - 125), XMINT2(150, 100),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::Center, AlignmentCol::Center, playAction);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "verybig", AlignmentLine::Center, AlignmentCol::Center, PlayAction);
 		UpdateUIText("titlescreenButton", std::wstring(L"PLAY"));
 
 		//Ecran de fin
@@ -187,7 +257,7 @@ namespace RocketRace
 			XMINT4(255, 255, 0, 0), XMINT4(0, 0, 0, 0), "verybig", AlignmentLine::Center, AlignmentCol::Center);
 		UpdateUIText("victoryscreenText", std::wstring(L"Game Over"));
 		AddUIText("victoryscreenButton", XMINT2(width - 450, height / 2 + 75), XMINT2(200, 150),
-			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center, restartAction);
+			XMINT4(255, 0, 0, 0), XMINT4(255, 255, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center, RestartAction);
 		UpdateUIText("victoryscreenButton", std::wstring(L"PLAY\nAGAIN"));
 		AddUIText("victoryscreenTimer", XMINT2(width - 700, height - 150), XMINT2(700, 100),
 			XMINT4(255, 255, 255, 255), XMINT4(0, 0, 0, 0), "big", AlignmentLine::Center, AlignmentCol::Center);
@@ -238,10 +308,10 @@ namespace RocketRace
 		UIManager::GetInstance().DetectHoverOnButton(InputManager::GetInstance().mouseX, InputManager::GetInstance().mouseY);
 
 		if (InputManager::GetInstance().IsKeyReleased(DIK_ESCAPE)) {
-			pauseAction();
+			PauseAction();
 		}
 		if (InputManager::GetInstance().IsKeyReleased(DIK_BACK) && WindowsEngine::GetInstance().GetGameState() == GameState::Pause) {
-			restartAction();
+			RestartAction();
 		}
 		if (InputManager::GetInstance().IsLeftButtonReleased()) {
 			UIManager::GetInstance().DetectClickOnButton(InputManager::GetInstance().mouseX, InputManager::GetInstance().mouseY);

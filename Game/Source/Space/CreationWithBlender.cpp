@@ -1,5 +1,5 @@
 ﻿#include "stdafx.h"
-#include "Resources/CreationWithBlender.h"
+#include "Space/CreationWithBlender.h"
 
 #include "GameObject/ObjectType.h"
 #include "MeshObject/MeshObject.h"

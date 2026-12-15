@@ -313,8 +313,8 @@
     <ClCompile Include="Source\Light\Headlight.cpp">
       <Filter>Source\Light</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Resources\CreationWithBlender.cpp">
-      <Filter>Source\Resources</Filter>
+    <ClCompile Include="Source\Space\CreationWithBlender.cpp">
+      <Filter>Source\Space</Filter>
     </ClCompile>
     <ClCompile Include="Source\Space\Animals\PolarBear.cpp">
       <Filter>Source\Space\Animals</Filter>
@@ -537,9 +537,6 @@
     <ClInclude Include="Source\Light\LightId.h">
       <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="Source\UI\functions.h">
-      <Filter>Source\UI</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Light\DirectionalLight.h">
       <Filter>Source\Light</Filter>
     </ClInclude>
@@ -615,8 +612,8 @@
     <ClInclude Include="Source\Light\Headlight.h">
       <Filter>Source\Light</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Resources\CreationWithBlender.h">
-      <Filter>Source\Resources</Filter>
+    <ClInclude Include="Source\Space\CreationWithBlender.h">
+      <Filter>Source\Space</Filter>
     </ClInclude>
     <ClInclude Include="Source\Space\Animals\PolarBear.h">
       <Filter>Source\Space\Animals</Filter>

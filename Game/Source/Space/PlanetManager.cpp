@@ -8,7 +8,7 @@
 #include "MeshObject/MeshManager.h"
 #include "MeshObject/MeshObject.h"
 #include "PhysX/PhysXManager.h"
-#include "Resources/CreationWithBlender.h"
+#include "Space/CreationWithBlender.h"
 #include "Utils/Constants.h"
 #include "Utils/util.h"
 
