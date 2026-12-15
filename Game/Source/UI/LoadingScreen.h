@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "UI/SpriteRenderer.h"
 #include "Utils/Singleton.h"
 

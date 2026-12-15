@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Particle/ParticleRenderer.h"
 #include "Particle/ParticleType.h"
 

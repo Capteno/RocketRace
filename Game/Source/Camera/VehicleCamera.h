@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Camera/Camera.h"
 #include "Camera/CameraType.h"

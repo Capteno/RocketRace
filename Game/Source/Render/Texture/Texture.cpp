@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Render/Texture/Texture.h"
 
 #include "Core/WindowsEngine.h"

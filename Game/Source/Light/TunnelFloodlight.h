@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 #include "Light/Light.h"
 
 namespace RocketRace

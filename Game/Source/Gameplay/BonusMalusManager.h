@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Gameplay/BoostTier.h"
 #include "Utils/Singleton.h"

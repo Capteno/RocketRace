@@ -1,4 +1,4 @@
-#include "stdafx.h"
+﻿#include "stdafx.h"
 #include "Light/Light.h"
 
 #include "Light/LightParams.h"

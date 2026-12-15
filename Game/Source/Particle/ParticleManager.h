@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include "Particle/ParticleSystem.h"
 #include "Utils/Singleton.h"
