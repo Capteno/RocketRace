@@ -54,21 +54,14 @@ namespace RocketRace
 		//If a material is encountered that is not mapped to a friction value, the friction value used is the specified default value.
 		//In this snippet there is only a single material so there can only be a single mapping between material and friction.
 		//In this snippet the same mapping is used by all tires.
-		physXMaterialFrictions[0].friction = 1.0f;
+		physXMaterialFrictions[0].friction = DEFAULT_FRICTION;
 		physXMaterialFrictions[0].material = material;
-		physXDefaultMaterialFriction = 1.0f;
+		physXDefaultMaterialFriction = DEFAULT_FRICTION;
 		physXMaterialFrictionCount = 1;
 	}
 
 	void Vehicle::UpdateMaterialFrictionTable(bool isOnIce) {
-
-		if (isOnIce) {
-			physXDefaultMaterialFriction = 0.4f;
-
-		}
-		else {
-			physXDefaultMaterialFriction = 1.0f;
-		}
+		physXDefaultMaterialFriction = isOnIce ? ICE_FRICTION : DEFAULT_FRICTION;
 
 		setPhysXIntegrationParams(vehicle.mBaseParams.axleDescription,
 			physXMaterialFrictions, physXMaterialFrictionCount, physXDefaultMaterialFriction,

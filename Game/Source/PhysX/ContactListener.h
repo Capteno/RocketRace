@@ -36,6 +36,5 @@ namespace RocketRace
 		void onSleep(physx::PxActor** /*actors*/, physx::PxU32 /*count*/) noexcept override {}
 		void onAdvance(const physx::PxRigidBody* const* /*bodyBuffer*/, const physx::PxTransform* /*poseBuffer*/, const physx::PxU32 /*count*/) noexcept override {}
 		void onConstraintBreak(physx::PxConstraintInfo* /*constraints*/, physx::PxU32 /*count*/) noexcept override {}
-		bool hadIceZoneContact = false;
 	};
 } // namespace RocketRace

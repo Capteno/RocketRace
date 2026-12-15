@@ -160,6 +160,8 @@ namespace RocketRace
 									210.0f,										// 
 									-563.0f),									//
 									INIT_ROT_VEHICLE);							//
+	constexpr float			DEFAULT_FRICTION = 1.0f;								// adhérence des pneus hors glace
+	constexpr float			ICE_FRICTION = 0.4f;									// adhérence sur le lac gelé (zone IceIn)
 																				//
 	// ================================= VACHE ================================	//  
 																				//
