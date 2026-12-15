@@ -1,4 +1,5 @@
 ﻿#pragma once
+
 #include "Render/QuadRenderer.h"
 
 #include <memory>
@@ -10,16 +11,6 @@ namespace RocketRace
 	class ParticleRenderer : public QuadRenderer
 	{
 	private:
-		ComPtr<ID3D11Buffer> constantBuffer;
-
-	public:
-		ParticleRenderer();
-		void Draw();
-		size_t AddPanel(const std::string& textureName, const DirectX::XMFLOAT3& position, float requestedDx = 0.0f, float requestedDy = 0.0f);
-		void ClearSprites() noexcept { sprites.clear(); }
-		void Hide(size_t key) noexcept { sprites[key].second = false; }
-		void Show(size_t key) noexcept { sprites[key].second = true; }
-	private:
 		class Sprite
 		{
 		public:
@@ -27,7 +18,10 @@ namespace RocketRace
 			DirectX::XMMATRIX matScaling = DirectX::XMMATRIX();
 			DirectX::XMMATRIX matTranslation = DirectX::XMMATRIX();
 			bool isPanel = false;
-			Sprite() noexcept : isPanel(false), textureD3D(nullptr)
+
+			Sprite() noexcept
+				: isPanel(false)
+				, textureD3D(nullptr)
 			{
 			}
 		};
@@ -37,19 +31,34 @@ namespace RocketRace
 		public:
 			DirectX::XMVECTOR position{};
 			DirectX::XMFLOAT2 dimension{};
+
 			Panel() noexcept
 			{
 				isPanel = true;
 			}
 		};
 
-		std::vector<std::pair<std::unique_ptr<Panel>, bool>> sprites;
-
 		struct ShadersParams
 		{
-			DirectX::XMMATRIX matWVP; // la matrice totale
+			DirectX::XMMATRIX matWVP; // La matrice totale
 		};
 
+		ComPtr<ID3D11Buffer> constantBuffer;
+
+		// Panneaux par clé (indice), avec leur visibilité
+		std::vector<std::pair<std::unique_ptr<Panel>, bool>> sprites;
+
+	public:
+		// ===== Cycle de vie =====
+		ParticleRenderer();
+		void Draw();
+
+		// ===== Création des sprites =====
+		size_t AddPanel(const std::string& textureName, const DirectX::XMFLOAT3& position, float requestedDx = 0.0f, float requestedDy = 0.0f);
+		void ClearSprites() noexcept { sprites.clear(); }
+
+		// ===== Modification des sprites =====
+		void Hide(size_t key) noexcept { sprites[key].second = false; }
+		void Show(size_t key) noexcept { sprites[key].second = true; }
 	};
 } // namespace RocketRace
-

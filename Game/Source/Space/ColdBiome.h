@@ -11,29 +11,23 @@ namespace RocketRace
 	class ColdBiome : public Biome
 	{
 	private:
+		// Animaux créés dans animals (Biome), gardés ici pour les remettre en place par espèce
 		std::vector<GameObject*> penguins;
 		std::vector<GameObject*> polarBears;
 
-	public:
-		virtual void Init() override;
-
-		void InitTriggers();
-		void InitTriggChangeBiome();
-		void InitTriggTunnel();
-
+		// Reliefs
 		void InitReliefs();
-
 		void InitMountains();
 		void InitRocks();
 		void InitJump();
 		void InitExitWall();
 
+		// Décor et terrain
 		void InitMoon();
-
 		void InitDeathZones();
-
 		void InitIcyTerrain();
 
+		// Bâtiments
 		void InitBuildings();
 		void InitHouses();
 		void InitIgloos();
@@ -48,6 +42,7 @@ namespace RocketRace
 		void InitTower2();
 		void InitTower3();
 
+		// Props
 		void InitProps();
 		void InitForest();
 		void InitTrees();
@@ -59,23 +54,32 @@ namespace RocketRace
 		void InitBigCones(std::string filePath, std::string fileName, int endTurn);
 		void InitFlags();
 
-		void InitBoostsAndMysteryBoxes();
-
+		// Animaux
 		void InitAnimals();
 		void InitPenguins();
 		void InitBears();
-
-		void CreateBear(physx::PxQuat quat);
-
 		void CreatePenguin(physx::PxQuat quat);
+		void CreateBear(physx::PxQuat quat);
+		void ReplacePenguins();
+		void ReplacePolarBears();
 
+		// Triggers
+		void InitTriggers();
+		void InitTriggChangeBiome();
+		void InitTriggTunnel();
+
+		// Maisons
 		void CreateHouse(physx::PxQuat quat);
 		void CreateHouse1(physx::PxQuat quat);
 		void CreateHouse2(physx::PxQuat quat);
 
+	public:
+		// ===== Cycle de vie =====
+		virtual void Init() override;
+		void InitBoostsAndMysteryBoxes();
+
+		// ===== Remise en place =====
 		virtual void ReplaceBonusMalus() override;
 		virtual void ReplaceAnimals() override;
-		void ReplacePenguins();
-		void ReplacePolarBears();
 	};
 } // namespace RocketRace

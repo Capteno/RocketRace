@@ -20,7 +20,7 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ================================================================== INITIALISATION ================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
 	// ==================================================================================================================================================== //
 
 	void AudioManager::Init() {
@@ -35,9 +35,49 @@ namespace RocketRace
 	}
 
 	AudioManager::~AudioManager() {
-		if (!studioSystem) return;	// Init jamais appelé
+		// Init jamais appelé
+		if (!studioSystem) {
+			return;
+		}
+
 		ErrorCheck(studioSystem->unloadAll());
 		ErrorCheck(studioSystem->release());
+	}
+
+	void AudioManager::Update() {
+		if (!isMuted) {
+			float percent = 1 - SpaceManager::GetInstance().GetPercent();
+
+			UpdateEngineSound();
+
+			UpdateThunderSound(percent);
+			UpdateAmbientSound(percent);
+			UpdateHeartSound(percent);
+
+			UpdateRadio();
+
+			UpdateDB();
+
+			UpdateFmod();
+		}
+	}
+
+	// Oublie les canaux terminés puis fait avancer FMOD
+	void AudioManager::UpdateFmod() {
+		std::vector<std::map<int, FMOD::Channel*>::iterator> stoppedChannels;
+		for (auto it = channels.begin(), itEnd = channels.end(); it != itEnd; ++it) {
+			bool isPlaying = false;
+			it->second->isPlaying(&isPlaying);
+			if (!isPlaying) {
+				stoppedChannels.push_back(it);
+			}
+		}
+
+		for (auto& it : stoppedChannels) {
+			channels.erase(it);
+		}
+
+		ErrorCheck(studioSystem->update());
 	}
 
 	// ==================================================================================================================================================== //
@@ -60,8 +100,10 @@ namespace RocketRace
 
 	void AudioManager::LoadBank(const std::string& bankName, FMOD_STUDIO_LOAD_BANK_FLAGS flags) {
 		auto it = banks.find(bankName);
-		if (it != banks.end())
+		if (it != banks.end()) {
 			return;
+		}
+
 		FMOD::Studio::Bank* bank;
 		AudioManager::ErrorCheck(studioSystem->loadBankFile(bankName.c_str(), flags, &bank));
 		if (bank) {
@@ -81,7 +123,9 @@ namespace RocketRace
 		LoadEvent("event:/FrequenceSounds/OhOhOh");
 
 		LoadEvent("event:/Radio/Changement");
-		for (const char* radio : RADIO_EVENTS) LoadEvent(radio);
+		for (const char* radio : RADIO_EVENTS) {
+			LoadEvent(radio);
+		}
 
 		LoadEvent("event:/ContactSounds/Statics/Hay");
 		LoadEvent("event:/ContactSounds/Statics/HardObject");
@@ -114,11 +158,14 @@ namespace RocketRace
 
 	void AudioManager::LoadEvent(const std::string& eventName) {
 		auto it = events.find(eventName);
-		if (it != events.end())
+		if (it != events.end()) {
 			return;
+		}
+
 		FMOD::Studio::EventDescription* eventDescription = nullptr;
 		FMOD_RESULT result = studioSystem->getEvent(eventName.c_str(), &eventDescription);
 		AudioManager::ErrorCheck(result, eventName);
+
 		if (eventDescription) {
 			FMOD::Studio::EventInstance* eventInstance = nullptr;
 			AudioManager::ErrorCheck(eventDescription->createInstance(&eventInstance), eventName);
@@ -130,8 +177,9 @@ namespace RocketRace
 
 	void AudioManager::LoadSound(const std::string& soundName, bool is3d, bool isLooping, bool isStream) {
 		auto it = sounds.find(soundName);
-		if (it != sounds.end())
+		if (it != sounds.end()) {
 			return;
+		}
 
 		FMOD_MODE mode = FMOD_DEFAULT;
 		mode |= is3d ? FMOD_3D : FMOD_2D;
@@ -143,26 +191,27 @@ namespace RocketRace
 		if (sound) {
 			sounds[soundName] = sound;
 		}
-
 	}
 
 	void AudioManager::UnloadSound(const std::string& soundName) {
 		auto it = sounds.find(soundName);
-		if (it == sounds.end())
+		if (it == sounds.end()) {
 			return;
+		}
 
 		AudioManager::ErrorCheck(it->second->release(), soundName);
 		sounds.erase(it);
 	}
 
 	// ==================================================================================================================================================== //
-	// ====================================================================== SETTERS ===================================================================== //
+	// ===================================================================== RÉGLAGES ===================================================================== //
 	// ==================================================================================================================================================== //
 
 	void AudioManager::SetChannel3dPosition(int channelId, const Vector3& sourcePosition) {
 		auto it = channels.find(channelId);
-		if (it == channels.end())
+		if (it == channels.end()) {
 			return;
+		}
 
 		FMOD_VECTOR position = VectorToFmod(sourcePosition);
 		AudioManager::ErrorCheck(it->second->set3DAttributes(&position, nullptr));
@@ -170,26 +219,29 @@ namespace RocketRace
 
 	void AudioManager::SetChannelVolume(int channelId, float volumeDb) {
 		auto it = channels.find(channelId);
-		if (it == channels.end())
+		if (it == channels.end()) {
 			return;
+		}
 
 		AudioManager::ErrorCheck(it->second->setVolume(DbToVolume(volumeDb)));
 	}
 
 	void AudioManager::SetVolumeEvent(const std::string& eventName, float volumeDb) {
 		auto it = events.find(eventName);
-		if (it == events.end()) { return; }
+		if (it == events.end()) {
+			return;
+		}
 
 		AudioManager::ErrorCheck(it->second->setVolume(DbToVolume(volumeDb)));
 	}
 
 	void AudioManager::SetVolumeAllEvents(float volumeDb) {
-		for (auto& it : events)
-		{
+		for (auto& it : events) {
 			float v;
 			it.second->getVolume(&v);
-			if (VolumeToDb(v) > -80)
+			if (VolumeToDb(v) > -80) {
 				AudioManager::ErrorCheck(it.second->setVolume(DbToVolume(volumeDb)));
+			}
 		}
 	}
 
@@ -204,14 +256,11 @@ namespace RocketRace
 		}
 	}
 
-	// ==================================================================================================================================================== //
-	// ====================================================================== GETTERS ===================================================================== //
-	// ==================================================================================================================================================== //
-
 	FMOD_STUDIO_PLAYBACK_STATE AudioManager::GetEventPlaybackState(const std::string& eventName) const {
 		auto it = events.find(eventName);
-		if (it == events.end())
+		if (it == events.end()) {
 			return FMOD_STUDIO_PLAYBACK_STATE::FMOD_STUDIO_PLAYBACK_STOPPED;
+		}
 
 		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
 		it->second->getPlaybackState(&state);
@@ -230,8 +279,20 @@ namespace RocketRace
 		}
 	}
 
+	bool AudioManager::IsEventPlaying(const std::string& eventName) const {
+		auto it = events.find(eventName);
+		if (it == events.end()) {
+			return false;
+		}
+
+		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
+		it->second->getPlaybackState(&state);
+
+		return state == FMOD_STUDIO_PLAYBACK_PLAYING;
+	}
+
 	// ==================================================================================================================================================== //
-	// ======================================================================== PLAY ====================================================================== //
+	// ===================================================================== LECTURE ====================================================================== //
 	// ==================================================================================================================================================== //
 
 	void AudioManager::PlayEvent(const std::string& eventName) {
@@ -239,49 +300,55 @@ namespace RocketRace
 		if (it == events.end()) {
 			LoadEvent(eventName);
 			it = events.find(eventName);
-			if (it == events.end())
+			if (it == events.end()) {
 				return;
+			}
 		}
+
 		it->second->start();
 	}
 
 	void AudioManager::PlayLoadedEvent(const std::string& eventName) {
 		auto it = events.find(eventName);
-		if (it == events.end()) { return; }
+		if (it == events.end()) {
+			return;
+		}
+
 		it->second->start();
 	}
 
 	int AudioManager::PlaySound(const std::string& soundName, const Vector3& sourcePosition, float volumeDb) {
 		int channelId = nextChannelId++;
 		auto it = sounds.find(soundName);
-		if (it == sounds.end())
-		{
+		if (it == sounds.end()) {
 			LoadSound(soundName);
 			it = sounds.find(soundName);
-			if (it == sounds.end())
-			{
+			if (it == sounds.end()) {
 				return channelId;
 			}
 		}
+
 		FMOD::Channel* channel = nullptr;
 		AudioManager::ErrorCheck(system->playSound(it->second, nullptr, true, &channel), soundName);
-		if (channel)
-		{
+
+		if (channel) {
 			FMOD_MODE currMode;
 			it->second->getMode(&currMode);
 			if (currMode & FMOD_3D) {
 				FMOD_VECTOR position = VectorToFmod(sourcePosition);
 				AudioManager::ErrorCheck(channel->set3DAttributes(&position, nullptr), soundName);
 			}
+
 			AudioManager::ErrorCheck(channel->setVolume(DbToVolume(volumeDb)), soundName);
 			AudioManager::ErrorCheck(channel->setPaused(false), soundName);
 			channels[channelId] = channel;
 		}
+
 		return channelId;
 	}
 
 	// ==================================================================================================================================================== //
-	// ======================================================================== STOP ====================================================================== //
+	// ====================================================================== ARRÊT ======================================================================= //
 	// ==================================================================================================================================================== //
 
 	void AudioManager::StopAllEvents() {
@@ -293,8 +360,9 @@ namespace RocketRace
 
 	void AudioManager::StopEvent(const std::string& eventName, bool isImmediate) {
 		auto it = events.find(eventName);
-		if (it == events.end())
+		if (it == events.end()) {
 			return;
+		}
 
 		FMOD_STUDIO_STOP_MODE mode;
 		mode = isImmediate ? FMOD_STUDIO_STOP_IMMEDIATE : FMOD_STUDIO_STOP_ALLOWFADEOUT;
@@ -308,42 +376,8 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ====================================================================== RUNNING ===================================================================== //
+	// =============================================================== MISE À JOUR DES SONS =============================================================== //
 	// ==================================================================================================================================================== //
-
-	void AudioManager::Update() {
-		if (!isMuted) {
-			float percent = 1 - SpaceManager::GetInstance().GetPercent();
-
-			UpdateEngineSound();
-
-			UpdateThunderSound(percent);
-			UpdateAmbientSound(percent);
-			UpdateHeartSound(percent);
-
-			UpdateRadio();
-
-			UpdateDB();
-
-			UpdateFmod();
-		}
-	}
-
-	// Oublie les canaux terminés puis fait avancer FMOD
-	void AudioManager::UpdateFmod() {
-		std::vector<std::map<int, FMOD::Channel*>::iterator> stoppedChannels;
-		for (auto it = channels.begin(), itEnd = channels.end(); it != itEnd; ++it) {
-			bool isPlaying = false;
-			it->second->isPlaying(&isPlaying);
-			if (!isPlaying) {
-				stoppedChannels.push_back(it);
-			}
-		}
-		for (auto& it : stoppedChannels) {
-			channels.erase(it);
-		}
-		ErrorCheck(studioSystem->update());
-	}
 
 	void AudioManager::UpdateEngineSound() {
 		const float rpmRaw = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
@@ -383,7 +417,7 @@ namespace RocketRace
 			if (!isRadioOn) {
 				SetVolumeEvent("event:/OST/OST Biome Chaud", PercentageToDb(currentVolume));
 				SetVolumeEvent("event:/OST/OST Biome Froid", PercentageToDb(currentVolume));
-			} 
+			}
 		}
 		else {
 			const float dB = PercentageToDb(currentVolume * (1.0f - percent / 0.2f));
@@ -394,7 +428,7 @@ namespace RocketRace
 			SetVolumeEvent("event:/FrequenceSounds/OhOhOh", -80.0f);
 
 			if (!isRadioOn) {
-				const float dbOST = PercentageToDb(currentVolume*percent);
+				const float dbOST = PercentageToDb(currentVolume * percent);
 				SetVolumeEvent("event:/OST/OST Biome Chaud", dbOST);
 				SetVolumeEvent("event:/OST/OST Biome Froid", dbOST);
 			}
@@ -418,6 +452,7 @@ namespace RocketRace
 	void AudioManager::UpdateRadio() {
 		if (InputManager::GetInstance().IsKeyReleased(DIK_R)) {
 			const char* radio = RADIO_EVENTS[currentRadio];
+
 			if (!isRadioOn) {
 				PlayLoadedEvent("event:/Radio/Changement");
 				PlayLoadedEvent(radio);
@@ -434,6 +469,7 @@ namespace RocketRace
 				SetVolumeEvent("event:/OST/OST Biome Chaud", PercentageToDb(currentVolume));
 				SetVolumeEvent("event:/OST/OST Biome Froid", PercentageToDb(currentVolume));
 			}
+
 			isRadioOn = !isRadioOn;
 		}
 
@@ -484,7 +520,7 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ===================================================================== ON ACTION ==================================================================== //
+	// ================================================================ ÉVÉNEMENTS DU JEU ================================================================= //
 	// ==================================================================================================================================================== //
 
 	void AudioManager::OnTitleScreen() {
@@ -503,17 +539,21 @@ namespace RocketRace
 		PlayLoadedEvent("event:/DistanceSounds/Heart");
 		PlayLoadedEvent("event:/DistanceSounds/Thunder");
 
-		if (!isRetry) { PlayLoadedEvent("event:/Event/Go"); }
+		if (!isRetry) {
+			PlayLoadedEvent("event:/Event/Go");
+		}
 	}
 
 	void AudioManager::OnMute() {
 		isMuted = !isMuted;
+
 		if (isMuted) {
 			AudioManager::GetInstance().SetVolumeAllEvents(-80.0f);
 		}
 		else {
 			AudioManager::GetInstance().SetVolumeAllEvents(PercentageToDb(currentVolume));
 		}
+
 		UpdateFmod();
 	}
 
@@ -548,7 +588,33 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ======================================================================= UTILS ====================================================================== //
+	// ====================================================================== VOLUME ====================================================================== //
+	// ==================================================================================================================================================== //
+
+	float AudioManager::PercentageToDb(float percentage) noexcept {
+		return -40 + log10f(percentage + 1) * 40 / log10f(7);
+	}
+
+	void AudioManager::RaiseVolume() {
+		if (currentVolume >= 6) {
+			return;
+		}
+
+		currentVolume++;
+		Update();
+	}
+
+	void AudioManager::DecreaseVolume() {
+		if (currentVolume <= 0) {
+			return;
+		}
+
+		currentVolume--;
+		Update();
+	}
+
+	// ==================================================================================================================================================== //
+	// =================================================================== UTILITAIRES ==================================================================== //
 	// ==================================================================================================================================================== //
 
 	FMOD_VECTOR AudioManager::VectorToFmod(const Vector3& sourcePosition) noexcept {
@@ -556,6 +622,7 @@ namespace RocketRace
 		fmodVector.x = sourcePosition.x;
 		fmodVector.y = sourcePosition.y;
 		fmodVector.z = sourcePosition.z;
+
 		return fmodVector;
 	}
 
@@ -564,18 +631,7 @@ namespace RocketRace
 	}
 
 	float AudioManager::VolumeToDb(float volume) noexcept {
-			return 20.0f * log10f(volume);
-	}
-
-	bool AudioManager::IsEventPlaying(const std::string& eventName) const {
-		auto it = events.find(eventName);
-		if (it == events.end())
-			return false;
-
-		FMOD_STUDIO_PLAYBACK_STATE state = FMOD_STUDIO_PLAYBACK_STOPPED;
-		it->second->getPlaybackState(&state);
-
-		return state == FMOD_STUDIO_PLAYBACK_PLAYING;
+		return 20.0f * log10f(volume);
 	}
 
 	int AudioManager::ErrorCheck(FMOD_RESULT result, const std::string& eventName) {
@@ -585,20 +641,5 @@ namespace RocketRace
 		}
 
 		return 0;
-	}
-
-	float AudioManager::PercentageToDb(float percentage) noexcept {
-		return -40 + log10f(percentage + 1) * 40 / log10f(7);
-	}
-
-	void AudioManager::RaiseVolume() {
-		if (currentVolume >= 6) return;
-		currentVolume++;
-		Update();
-	}
-	void AudioManager::DecreaseVolume() {
-		if (currentVolume <= 0) return;
-		currentVolume--;
-		Update();
 	}
 } // namespace RocketRace

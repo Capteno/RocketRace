@@ -1,4 +1,4 @@
-﻿#pragma once 
+﻿#pragma once
 #include "Light/LightId.h"
 #include "Utils/DXCreate.h"
 
@@ -6,47 +6,48 @@
 
 namespace RocketRace
 {
-	// Constantes pour mode fenêtré ou plein écran 
+	// Mode d'affichage : fenêtré ou plein écran
 	enum class DisplayMode
 	{
 		Windowed,
 		FullScreen
 	};
 
-	// 
-	// Classe DeviceD3D11 
-	// 
-	// BUT : Classe permettant d'implanter un dispositif de rendu 
-	// Direct3D 
-	// 
+	// Dispositif de rendu Direct3D 11
 	class DeviceD3D11
 	{
 	private:
+		// Taille de l'écran principal
 		uint32_t widthScreen = 0;
 		uint32_t heightScreen = 0;
 
+		// Taille de la zone de rendu
 		uint32_t widthWindow = 0;
 		uint32_t heightWindow = 0;
 
+		// Dispositif, contexte et chaîne d'échange
 		ComPtr<ID3D11Device> d3dDevice;
 		ComPtr<ID3D11DeviceContext> immediateContext;
 		ComPtr<IDXGISwapChain> swapChain;
 		ComPtr<ID3D11RenderTargetView> renderTargetView;
 
+		// Tampon de profondeur
 		ComPtr<ID3D11Texture2D> depthTexture;
 		ComPtr<ID3D11DepthStencilView> depthStencilView;
 		ComPtr<ID3D11DepthStencilState> depthStencilState;
 		ComPtr<ID3D11DepthStencilState> depthStencilStateDisabled;
 
+		// Shadow maps (une tranche par lumière)
 		ComPtr<ID3D11Texture2D> shadowMaps;
 		ComPtr<ID3D11ShaderResourceView> shadowMapsSRV;
 
 		std::array<ComPtr<ID3D11DepthStencilView>, lightCount> shadowMapsDSV;
 
+		// États de rastérisation
 		ComPtr<ID3D11RasterizerState> solidCullBackRS;
 		ComPtr<ID3D11RasterizerState> solidCullBackRSNoClip;
 
-		// Pour le mélange alpha (transparence)
+		// Mélange alpha (transparence)
 		ComPtr<ID3D11BlendState> alphaBlendEnable;
 		ComPtr<ID3D11BlendState> alphaBlendDisable;
 
@@ -56,13 +57,20 @@ namespace RocketRace
 
 		void InitBlendStates();
 		void CreateSamplerState();
+		void InitDepthBuffer();
+		void CreateRenderTarget();
+		void CreateDepthStencil(int width, int height);
+		void CreateShadowMap();
+
 	public:
+		// ===== Cycle de vie =====
 		DeviceD3D11(const DisplayMode displayMode, const HWND hWnd);
 		~DeviceD3D11();
 
 		DeviceD3D11(const DeviceD3D11&) = delete;
 		DeviceD3D11& operator=(const DeviceD3D11&) = delete;
 
+		// ===== Accesseurs =====
 		uint32_t GetWidth()		const noexcept { return widthWindow; }
 		uint32_t GetHeight()	const noexcept { return heightWindow; }
 
@@ -81,20 +89,12 @@ namespace RocketRace
 		ID3D11DepthStencilView* GetShadowMapDSV(LightId lightId) noexcept;
 		ID3D11ShaderResourceView* GetShadowMapsSRV() noexcept;
 
+		// ===== Affichage =====
 		void Present();
-
-		void InitDepthBuffer();
-
 		void UpdateSize(int width, int height);
-
-		void CreateRenderTarget();
-
-		void CreateDepthStencil(int width, int height);
-
-		void CreateShadowMap();
-
 		void SetViewPort(int width, int height);
-		
+
+		// ===== États de rendu =====
 		void EnableAlphaBlend();
 		void DisableAlphaBlend();
 
@@ -105,4 +105,3 @@ namespace RocketRace
 		void DisableClipping();
 	};
 }
-

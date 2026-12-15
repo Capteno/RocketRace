@@ -5,6 +5,7 @@
 #include "Resources/ILoader.h"
 
 #include <span>
+#include <vector>
 
 #include <wrl/client.h>
 
@@ -22,6 +23,18 @@ namespace RocketRace
 	class Mesh
 	{
 	public:
+		// ===== Données du mesh =====
+		BoundingBox aabb = BoundingBox();
+
+		std::vector<Submesh> submeshes;
+		std::vector<Material> materials;
+
+		ComPtr<ID3D11Buffer> vertexBuffer;
+		ComPtr<ID3D11Buffer> indexBuffer;
+
+		DXGI_FORMAT format = DXGI_FORMAT_R32_UINT;
+
+		// ===== Cycle de vie =====
 		Mesh() = default;
 		Mesh(const ILoader& loader);
 
@@ -30,16 +43,7 @@ namespace RocketRace
 		Mesh( Mesh&&)					= default;
 		Mesh& operator=(Mesh&&)			= default;
 
-		BoundingBox aabb = BoundingBox();
-
-		std::vector<Submesh> submeshes; // Vecteur des submeshes
-		std::vector<Material> materials; // Vecteur des matériaux
-
-		ComPtr<ID3D11Buffer> vertexBuffer;
-		ComPtr<ID3D11Buffer> indexBuffer;
-
-		DXGI_FORMAT format = DXGI_FORMAT_R32_UINT;
-
+		// ===== Meshes procéduraux =====
 		static Mesh MakeStormMesh(float dx, float dy, float dz);
 		static Mesh MakeSkyboxMesh();
 

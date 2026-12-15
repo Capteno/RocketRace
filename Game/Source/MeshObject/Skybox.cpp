@@ -15,72 +15,24 @@ using namespace DirectX;
 
 namespace RocketRace
 {
-	Skybox::~Skybox()
-	{
-	}
+	// ==================================================================================================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
+	// ==================================================================================================================================================== //
 
-	// FONCTION : CBloc, constructeur paramétré 
-	// BUT : Constructeur d’une classe de bloc 
-	// PARAMÈTRES: 
-	// dx, dy, dz:dimension en x, y, et z 
-	// device: pointeur sur notre objet dispositif 
 	Skybox::Skybox()
 	{
 		mesh = &MeshManager::GetInstance().Get("Skybox", Mesh::MakeSkyboxMesh);
 		InitEffect();
 	}
 
-	void Skybox::Draw()
+	Skybox::~Skybox()
 	{
-		// Obtenir le contexte 
-		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
-
-		// Choisir la topologie des primitives 
-		immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-
-		// Source des sommets 
-		constexpr UINT stride = sizeof(Vertex);
-		constexpr UINT offset = 0;
-		immediateContext->IASetVertexBuffers(0, 1, mesh->vertexBuffer.GetAddressOf(), &stride, &offset);
-
-		// Source des index 
-		immediateContext->IASetIndexBuffer(mesh->indexBuffer.Get(), mesh->format, 0);
-
-		// input layout des sommets 
-		immediateContext->IASetInputLayout(vertexLayout);
-
-		// Initialiser et sélectionner les « constantes » du VS
-		ShadersParams sp;
-
-		// On récupère la bonne viewProj en fonction de caméra actuel du moteur
-		sp.viewProj = XMMatrixTranspose(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj());
-
-		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
-
-		// Nous n’avons qu’un seul CBuffer 
-		paramsVariable->SetConstantBuffer(constantBuffer.Get());
-
-		// Activation de la texture 
-		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) {
-			textureVariable->SetResource(textureD3DSun);
-		}
-		else {
-			textureVariable->SetResource(textureD3DMoon);
-		}
-
-		// Le sampler state 
-		samplerVariable->SetSampler(0, device->GetSamplerState());
-
-		// **** Rendu de l’objet 
-		pass->Apply(0, immediateContext);
-		immediateContext->DrawIndexed(mesh->submeshes[0].indexCount, mesh->submeshes[0].startIndex, 0);
 	}
 
 	void Skybox::InitEffect()
 	{
 		constantBuffer = DXCreate::CreateConstantBuffer<ShadersParams>(device->GetD3DDevice());
 
-		// Pour l’effet 
 		effect = ShaderManager::GetInstance().GetShader<Vertex>("Skybox").GetEffect();
 		vertexLayout = ShaderManager::GetInstance().GetShader<Vertex>("Skybox").GetInputLayout();
 
@@ -91,9 +43,46 @@ namespace RocketRace
 		samplerVariable = effect->GetVariableByName("anisotropicWrap")->AsSampler();
 	}
 
+	// ==================================================================================================================================================== //
+	// ======================================================================= RENDU ====================================================================== //
+	// ==================================================================================================================================================== //
+
+	void Skybox::Draw()
+	{
+		ID3D11DeviceContext* immediateContext = device->GetImmediateContext();
+
+		immediateContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+
+		// Sommets, index et input layout
+		constexpr UINT stride = sizeof(Vertex);
+		constexpr UINT offset = 0;
+		immediateContext->IASetVertexBuffers(0, 1, mesh->vertexBuffer.GetAddressOf(), &stride, &offset);
+		immediateContext->IASetIndexBuffer(mesh->indexBuffer.Get(), mesh->format, 0);
+		immediateContext->IASetInputLayout(vertexLayout);
+
+		// Constantes du VS : vue-projection de la caméra courante
+		ShadersParams sp;
+		sp.viewProj = XMMatrixTranspose(CameraManager::GetInstance().GetCurrentCamera()->GetMatViewProj());
+		immediateContext->UpdateSubresource(constantBuffer.Get(), 0, nullptr, &sp, 0, 0);
+		paramsVariable->SetConstantBuffer(constantBuffer.Get());
+
+		// Soleil dans le biome chaud, lune sinon
+		if (PlanetManager::GetInstance().GetCurrentBiome() == PlanetManager::GetInstance().GetBiomeWarm()) {
+			textureVariable->SetResource(textureD3DSun);
+		}
+		else {
+			textureVariable->SetResource(textureD3DMoon);
+		}
+
+		samplerVariable->SetSampler(0, device->GetSamplerState());
+
+		pass->Apply(0, immediateContext);
+		immediateContext->DrawIndexed(mesh->submeshes[0].indexCount, mesh->submeshes[0].startIndex, 0);
+	}
+
 	void Skybox::SetTexture(Texture* texture, Texture* texture2) noexcept
 	{
 		textureD3DSun = texture->GetD3DTexture();
 		textureD3DMoon = texture2->GetD3DTexture();
 	}
-}
+} // namespace RocketRace

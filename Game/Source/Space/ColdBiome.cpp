@@ -56,19 +56,39 @@ namespace RocketRace
 		constexpr const char* ROW_TREES[] = { "BiomeFroid_Arbre1.obj", "BiomeFroid_Arbre5.obj", "BiomeFroid_Arbre6.obj", "BiomeFroid_Arbre7.obj" };
 	}
 
+
 	// ==================================================================================================================================================== //
-	// ==================================================================== OVERRIDE ====================================================================== //
+	// =================================================================== CYCLE DE VIE =================================================================== //
 	// ==================================================================================================================================================== //
 
 	void ColdBiome::Init() {
-		InitReliefs();				// Initialisation des reliefs
+		InitReliefs();
 		InitMoon();
-		InitDeathZones();			// Initialisation des zones amenant la mort du joueur (lac et lave)
+		InitDeathZones();
 		InitIcyTerrain();
-		InitBuildings();			// Initialisation des batîments
-		InitProps();				// Initialisation des objets "accessoires" : arbres, ballots de pailles ...
-		InitAnimals();				// Initialisation des animaux
-		InitTriggers();				// Initialisation des triggers
+		InitBuildings();
+		InitProps();
+		InitAnimals();
+		InitTriggers();
+	}
+
+	void ColdBiome::InitBoostsAndMysteryBoxes() {
+		EraseAllBoostsAndMysteryBoxes();
+		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), ObjectType::SuperSuperBoost, false);
+		InitMysteryBoxes(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Malus.txt"), false);
+		takenMysteryBoxCount = 0;
+	}
+
+	// ==================================================================================================================================================== //
+	// ================================================================= REMISE EN PLACE ================================================================== //
+	// ==================================================================================================================================================== //
+
+	void ColdBiome::ReplaceBonusMalus() {
+		EraseAllBoosts();
+		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), ObjectType::SuperSuperBoost, false);
+
+		AddMysteryBoxes(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Malus.txt"), false);
+		takenMysteryBoxCount = 0;
 	}
 
 	void ColdBiome::ReplaceAnimals() {
@@ -77,99 +97,15 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ============================================================= INITIALISATIONS GÉNÉRALES ============================================================ //
+	// ============================================================ INITIALISATION DES RELIEFS ============================================================ //
 	// ==================================================================================================================================================== //
+
 	void ColdBiome::InitReliefs() {
 		InitMountains();
 		InitRocks();
 		InitJump();
 		InitExitWall();
 	}
-
-	void ColdBiome::InitMoon() {
-		std::unique_ptr<MeshObject> moonMesh = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("moon.obj", DataPath("Models/Global/")));
-		moonMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
-		backdrops.push_back(std::move(moonMesh));
-	}
-
-	void ColdBiome::InitDeathZones() {
-		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
-		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
-		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
-	}
-
-	void ColdBiome::InitIcyTerrain() {
-		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceIn));
-		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceOut));
-	}
-
-	void ColdBiome::InitBuildings() {
-		InitHouses();
-		InitIgloos();
-		InitCastle();
-		InitWalls();
-	}
-
-	void ColdBiome::InitProps() {
-		InitForest();
-		InitTrees();
-		InitChristmasTrees();
-		InitGifts();
-		InitSnowman();
-
-		//=== Barrieres ===//
-		InitBarriers(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_RocheBarriere.txt", END_TURN_ROCK);
-		InitBarriers(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_AvalancheBarriere.txt", END_TURN_AVALANCHE);
-		//=== Petit cônes ===//
-		InitSmallCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_RochePetitCone.txt", END_TURN_ROCK);
-		InitSmallCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_AvalanchePetitCone.txt", END_TURN_AVALANCHE);
-		//=== Grands cônes ===//
-		InitBigCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_RocheGrandCone.txt", END_TURN_ROCK);
-		InitBigCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_AvalancheGrandCone.txt", END_TURN_AVALANCHE);
-
-		auto gameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
-		colliders.emplace_back(std::move(gameObject1), std::pair<int, int>(1, INT_MAX));
-
-		auto gameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
-		colliders.emplace_back(std::move(gameObject2), std::pair<int, int>(1, INT_MAX));
-
-		auto gameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
-		colliders.emplace_back(std::move(gameObject3), std::pair<int, int>(1, INT_MAX));
-
-		auto gameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
-		colliders.emplace_back(std::move(gameObject4), std::pair<int, int>(1, INT_MAX));
-
-		auto gameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/")), "BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/"), 0.3f, ObjectType::HardObject, true, false);
-		colliders.emplace_back(std::move(gameObject5), std::pair<int, int>(1, INT_MAX));
-
-		auto gameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
-		colliders.emplace_back(std::move(gameObject6), std::pair<int, int>(1, INT_MAX));
-
-		InitFlags();
-	}
-
-	void ColdBiome::InitAnimals() {
-		InitPenguins();
-		InitBears();
-	}
-
-	void ColdBiome::InitBoostsAndMysteryBoxes() {
-		EraseAllBoostsAndMysteryBoxes();
-		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), ObjectType::SuperSuperBoost, false);
-		InitMysteryBoxes(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Malus.txt"), false);
-		takenMysteryBoxCount = 0;
-
-	}
-
-	void ColdBiome::InitTriggers() {
-		InitTriggChangeBiome();
-		InitBoostsAndMysteryBoxes();
-		InitTriggTunnel();
-	}
-
-	// ==================================================================================================================================================== //
-	// ============================================================ INITIALISATION DES RELIEFS ============================================================ //
-	// ==================================================================================================================================================== //
 
 	void ColdBiome::InitMountains() {
 		auto gameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_Montagne1.obj", DataPath("Models/BiomeFroid/Montagnes/")), "BiomeFroid_Montagne1.obj", DataPath("Models/BiomeFroid/Montagnes/"), 0.3f, ObjectType::Relief, true, false);
@@ -201,8 +137,37 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// =========================================================== INITIALISATION DES BUILDINGS =========================================================== //
+	// ====================================================== INITIALISATION DU DÉCOR ET DU TERRAIN ======================================================= //
 	// ==================================================================================================================================================== //
+
+	void ColdBiome::InitMoon() {
+		std::unique_ptr<MeshObject> moonMesh = std::make_unique<MeshObject>(MeshManager::GetInstance().Get("moon.obj", DataPath("Models/Global/")));
+		moonMesh->UpdateMatScaling(XMMatrixScaling(RADIUS_PLANET, RADIUS_PLANET, RADIUS_PLANET));
+		backdrops.push_back(std::move(moonMesh));
+	}
+
+	void ColdBiome::InitDeathZones() {
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_GrosTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_PetitTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_MiniTrouCollider.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::DeadZone));
+	}
+
+	void ColdBiome::InitIcyTerrain() {
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlace.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceIn));
+		invTriggers.push_back(PhysXManager::GetInstance().CreateStaticWithCooking(INIT_TRANSFORM_PLANET, "BiomeFroid_LacGlaceBordure.obj", DataPath("Models/BiomeFroid/Lac/"), 0.0f, false, ObjectType::IceOut));
+	}
+
+	// ==================================================================================================================================================== //
+	// =========================================================== INITIALISATION DES BÂTIMENTS =========================================================== //
+	// ==================================================================================================================================================== //
+
+	void ColdBiome::InitBuildings() {
+		InitHouses();
+		InitIgloos();
+		InitCastle();
+		InitWalls();
+	}
+
 	void ColdBiome::InitHouses() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_House.txt"))) {
 			const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_House.obj", DataPath("Models/BiomeFroid/Maison/"));
@@ -246,7 +211,6 @@ namespace RocketRace
 
 		auto gameObject9 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_Puit2.obj", DataPath("Models/BiomeFroid/Maison/")), "BiomeFroid_Puit2_Collider.obj", DataPath("Models/BiomeFroid/Maison/"), 0.3f, ObjectType::HardObject, true, false);
 		colliders.emplace_back(std::move(gameObject9), std::pair<int, int>(1, INT_MAX));
-
 	}
 
 	void ColdBiome::InitIgloos() {
@@ -351,6 +315,47 @@ namespace RocketRace
 	// ============================================================= INITIALISATION DES PROPS ============================================================= //
 	// ==================================================================================================================================================== //
 
+	void ColdBiome::InitProps() {
+		InitForest();
+		InitTrees();
+		InitChristmasTrees();
+		InitGifts();
+		InitSnowman();
+
+		// ===== Barrières =====
+		InitBarriers(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_RocheBarriere.txt", END_TURN_ROCK);
+		InitBarriers(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_AvalancheBarriere.txt", END_TURN_AVALANCHE);
+
+		// ===== Petits cônes =====
+		InitSmallCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_RochePetitCone.txt", END_TURN_ROCK);
+		InitSmallCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_AvalanchePetitCone.txt", END_TURN_AVALANCHE);
+
+		// ===== Grands cônes =====
+		InitBigCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_RocheGrandCone.txt", END_TURN_ROCK);
+		InitBigCones(DataPath("Models/BlenderData/BiomeFroid/"), "BiomeFroid_AvalancheGrandCone.txt", END_TURN_AVALANCHE);
+
+		// ===== Éléments uniques =====
+		auto gameObject1 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_SnowmanSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
+		colliders.emplace_back(std::move(gameObject1), std::pair<int, int>(1, INT_MAX));
+
+		auto gameObject2 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_SnowmanSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
+		colliders.emplace_back(std::move(gameObject2), std::pair<int, int>(1, INT_MAX));
+
+		auto gameObject3 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_PilarSki1.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
+		colliders.emplace_back(std::move(gameObject3), std::pair<int, int>(1, INT_MAX));
+
+		auto gameObject4 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_PilarSki2.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
+		colliders.emplace_back(std::move(gameObject4), std::pair<int, int>(1, INT_MAX));
+
+		auto gameObject5 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/")), "BiomeFroid_PenguinPeche.obj", DataPath("Models/BiomeFroid/Animaux/"), 0.3f, ObjectType::HardObject, true, false);
+		colliders.emplace_back(std::move(gameObject5), std::pair<int, int>(1, INT_MAX));
+
+		auto gameObject6 = CreationWithBlender::CreateBiomeCollidersCooked(MeshManager::GetInstance().Get("BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/")), "BiomeFroid_Walrus.obj", DataPath("Models/BiomeFroid/Props/"), 0.3f, ObjectType::HardObject, true, false);
+		colliders.emplace_back(std::move(gameObject6), std::pair<int, int>(1, INT_MAX));
+
+		InitFlags();
+	}
+
 	void ColdBiome::InitForest() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Sapin.txt"))) {
 			const int randomCount = Random::Int(0, static_cast<int>(std::size(FOREST_TREES)) - 1);
@@ -365,15 +370,16 @@ namespace RocketRace
 			else if (randomCount == 10 || randomCount == 11) {
 				size = PxVec3(1.25f, 4.0f, 1.25f);
 			}
-			else if (randomCount == 12) { //grosse souche arbre10
+			else if (randomCount == 12) { // grosse souche (Arbre10)
 				size = PxVec3(1.5f, 1.5f, 1.5f);
 			}
-			else if (randomCount == 16) { //longue branche arbre14
+			else if (randomCount == 16) { // longue branche (Arbre14)
 				size = PxVec3(7.0f, 1.0f, 0.75f);
 			}
-			else if (randomCount == 18) { //longue souche arbre16
+			else if (randomCount == 18) { // longue souche (Arbre16)
 				size = PxVec3(2.0f, 2.0f, 3.5f);
 			}
+
 			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
 					mesh,
 					size,
@@ -478,7 +484,7 @@ namespace RocketRace
 	}
 
 	void ColdBiome::InitSmallCones(std::string filePath, std::string fileName, int endTurn) {
-		for (const PxQuat& quat : ReadPlacements(filePath+fileName)) {
+		for (const PxQuat& quat : ReadPlacements(filePath + fileName)) {
 			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
 					MeshManager::GetInstance().Get("BiomeFroid_PetitCone.obj", DataPath("Models/BiomeFroid/Travaux/")),
 					PxVec3(0.75f, 0.75f, 0.75f),
@@ -518,8 +524,13 @@ namespace RocketRace
 	}
 
 	// ==================================================================================================================================================== //
-	// ============================================================ INITIALISATION DES ANIMAUX ============================================================ //
+	// ===================================================================== ANIMAUX ====================================================================== //
 	// ==================================================================================================================================================== //
+
+	void ColdBiome::InitAnimals() {
+		InitPenguins();
+		InitBears();
+	}
 
 	void ColdBiome::InitPenguins() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"))) {
@@ -533,25 +544,53 @@ namespace RocketRace
 		}
 	}
 
+	void ColdBiome::CreatePenguin(PxQuat quat) {
+		const bool hasHat = Random::Int(0, 1) == 1;
+		animals.push_back(std::make_unique<Penguin>(SurfaceTransform(quat, DIFF_RADIUS_PENGUIN), false, hasHat));
+		penguins.push_back(animals.back().get());
+	}
+
+	void ColdBiome::CreateBear(PxQuat quat) {
+		animals.push_back(std::make_unique<PolarBear>(SurfaceTransform(quat, DIFF_RADIUS_POLARBEAR), false));
+		polarBears.push_back(animals.back().get());
+	}
+
+	void ColdBiome::ReplacePenguins() {
+		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"));
+		for (size_t idx = 0; idx < quats.size(); ++idx) {
+			ResetAnimal(*penguins[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_PENGUIN));
+		}
+	}
+
+	void ColdBiome::ReplacePolarBears() {
+		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"));
+		for (size_t idx = 0; idx < quats.size(); ++idx) {
+			ResetAnimal(*polarBears[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_POLARBEAR));
+		}
+	}
+
 	// ==================================================================================================================================================== //
-	// ============================================================ INITIALISATION DES TRIGGERS =========================================================== //
+	// =========================================================== INITIALISATION DES TRIGGERS ============================================================ //
 	// ==================================================================================================================================================== //
+
+	void ColdBiome::InitTriggers() {
+		InitTriggChangeBiome();
+		InitBoostsAndMysteryBoxes();
+		InitTriggTunnel();
+	}
 
 	void ColdBiome::InitTriggChangeBiome() {
 		AddTrigger(TRANSFORM_TRIGGER_BA, ObjectType::ChangingBiome);
 	}
 
 	void ColdBiome::InitTriggTunnel() {
-		//***
 		AddTrigger(TRANSFORM_TRIGGER_TUNNEL_COLD_BA, ObjectType::EntryTunnel);
 		AddTrigger(TRANSFORM_TRIGGER_TUNNEL_COLD_AB, ObjectType::ExitTunnel);
 	}
 
 	// ==================================================================================================================================================== //
-	// ===================================================================== CREATION ===================================================================== //
+	// =============================================================== CRÉATION DES MAISONS =============================================================== //
 	// ==================================================================================================================================================== //
-
-	// ============================= MAISON ============================= //
 
 	void ColdBiome::CreateHouse(PxQuat quat) {
 		const int randomCount = Random::Int(0, 1);
@@ -586,43 +625,5 @@ namespace RocketRace
 				true
 			);
 		colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-	}
-
-	// ======================== PENGUIN =========================//
-	void ColdBiome::CreatePenguin(PxQuat quat) {
-		const bool hasHat = Random::Int(0, 1) == 1;
-		animals.push_back(std::make_unique<Penguin>(SurfaceTransform(quat, DIFF_RADIUS_PENGUIN), false, hasHat));
-		penguins.push_back(animals.back().get());
-	}
-
-	void ColdBiome::CreateBear(PxQuat quat) {
-		animals.push_back(std::make_unique<PolarBear>(SurfaceTransform(quat, DIFF_RADIUS_POLARBEAR), false));
-		polarBears.push_back(animals.back().get());
-	}
-
-	// ==================================================================================================================================================== //
-	// =================================================================== REPLACEMENT ==================================================================== //
-	// ==================================================================================================================================================== //
-
-	void ColdBiome::ReplacePenguins() {
-		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Penguin.txt"));
-		for (size_t idx = 0; idx < quats.size(); ++idx) {
-			ResetAnimal(*penguins[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_PENGUIN));
-		}
-	}
-
-	void ColdBiome::ReplacePolarBears() {
-		const std::vector<PxQuat> quats = ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_PolarBear.txt"));
-		for (size_t idx = 0; idx < quats.size(); ++idx) {
-			ResetAnimal(*polarBears[idx], SurfaceTransform(quats[idx], DIFF_RADIUS_POLARBEAR));
-		}
-	}
-
-	void ColdBiome::ReplaceBonusMalus() {
-		EraseAllBoosts();
-		InitBoosts(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Bolt.txt"), ObjectType::SuperSuperBoost, false);
-
-		AddMysteryBoxes(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Malus.txt"), false);
-		takenMysteryBoxCount = 0;
 	}
 } // namespace RocketRace
