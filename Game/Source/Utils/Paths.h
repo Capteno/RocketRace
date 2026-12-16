@@ -12,7 +12,8 @@ namespace RocketRace
 	std::string DataPath(std::string_view relativePath);
 	std::wstring DataPath(std::wstring_view relativePath);
 
-	// Dossier des fichiers écrits par le jeu (save, imgui.ini, caches) : %LOCALAPPDATA%\RocketRace, créé au besoin
+	// Dossier des fichiers écrits par le jeu (save, imgui.ini, caches) : UserData\ à côté de l'exe, créé au besoin.
+	// Le jeu doit donc être dans un dossier modifiable : sinon, ni score ni cache ne sont enregistrés.
 	const std::filesystem::path& UserDataDir();
 
 	// Cache dérivé d'un fichier de Data/ : UserDataDir()/Cache/<chemin du fichier>.<date-taille de la source><suffix>.

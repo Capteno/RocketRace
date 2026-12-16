@@ -57,7 +57,7 @@ namespace RocketRace
 		IMGUI_CHECKVERSION();
 		ImGui::CreateContext();
 		io = &ImGui::GetIO();
-		// imgui.ini dans %LOCALAPPDATA%\RocketRace ; ImGui attend de l'UTF-8 et garde le pointeur, d'où le static
+		// imgui.ini dans UserDataDir() ; ImGui attend de l'UTF-8 et garde le pointeur, d'où le static
 		static const std::u8string iniFile = (UserDataDir() / L"imgui.ini").u8string();
 		io->IniFilename = reinterpret_cast<const char*>(iniFile.c_str());
 		ImGui_ImplWin32_Init(windowsEngine->GetHWND());

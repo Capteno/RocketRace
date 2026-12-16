@@ -48,7 +48,7 @@ Assets/                  sources des assets, jamais distribuées
   FMOD/                  projet FMOD Studio (Build → Game/Data/Audio/Banks)
 ```
 
-Les fichiers écrits par le jeu sont dans `%LOCALAPPDATA%\RocketRace\` :
+Les fichiers écrits par le jeu sont dans le dossier `UserData\`, à côté de `RocketRace.exe` :
 `save.bin` (meilleur score), `imgui.ini` et `Cache/` (meshes et collisions PhysX précalculés,
 régénérés automatiquement quand un modèle change ; on peut supprimer ce dossier sans risque).
 

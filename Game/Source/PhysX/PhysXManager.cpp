@@ -30,7 +30,7 @@ using namespace physx;
 
 namespace
 {
-	// Cache de cooking lu en entier (vide si absent). std::filesystem gère les chemins Unicode de %LOCALAPPDATA%,
+	// Cache de cooking lu en entier (vide si absent). std::filesystem gère les chemins Unicode du dossier du jeu,
 	// contrairement à PxDefaultFileInputData (char*).
 	std::vector<PxU8> ReadCookedCache(const std::filesystem::path& cacheFile)
 	{

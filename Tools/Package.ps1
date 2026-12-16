@@ -23,13 +23,14 @@ if (-not (Test-Path (Join-Path $bin 'RocketRace.exe'))) { throw "Pas d'exe dans 
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 
 # robocopy /S : sous-dossiers non vides ; code de retour < 8 = succès
-function Copy-Folder([string]$src, [string]$dst, [string[]]$excludeFiles = @()) {
-	robocopy $src $dst /S /NFL /NDL /NJH /NJS /NP /XF $excludeFiles | Out-Null
+function Copy-Folder([string]$src, [string]$dst, [string[]]$excludeFiles = @(), [string[]]$excludeDirs = @()) {
+	robocopy $src $dst /S /NFL /NDL /NJH /NJS /NP /XF $excludeFiles /XD $excludeDirs | Out-Null
 	if ($LASTEXITCODE -ge 8) { throw "Copie échouée : $src" }
 }
 
-# Exe, DLL PhysX/FMOD, Shaders\*.cso (sans les fichiers de debug / d'analyse)
-Copy-Folder $bin $out @('*.pdb', '*.lastcodeanalysissucceeded', '*.ilk', '*.iobj', '*.ipdb')
+# Exe, DLL PhysX/FMOD, Shaders\*.cso (sans les fichiers de debug / d'analyse,
+# ni UserData\ : score, imgui.ini et caches du poste de développement)
+Copy-Folder $bin $out @('*.pdb', '*.lastcodeanalysissucceeded', '*.ilk', '*.iobj', '*.ipdb') @('UserData')
 
 # Tout ce que le jeu charge à l'exécution, tel quel
 Copy-Folder (Join-Path $game 'Data') (Join-Path $out 'Data')

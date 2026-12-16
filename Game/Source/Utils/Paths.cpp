@@ -1,8 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Utils/Paths.h"
 
-#include <ShlObj.h>
-
 #include <filesystem>
 #include <format>
 #include <string>
@@ -34,14 +32,7 @@ namespace RocketRace
 	const std::filesystem::path& UserDataDir()
 	{
 		static const std::filesystem::path folder = [] {
-			std::filesystem::path base = std::filesystem::current_path();	// repli si le dossier Windows est introuvable
-			PWSTR localAppData = nullptr;
-			if (SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, KF_FLAG_CREATE, nullptr, &localAppData))) {
-				base = localAppData;
-			}
-			CoTaskMemFree(localAppData);
-
-			std::filesystem::path result = base / L"RocketRace";
+			std::filesystem::path result = ExeDir() / L"UserData";
 			std::error_code ec;
 			std::filesystem::create_directories(result, ec);
 			return result;
