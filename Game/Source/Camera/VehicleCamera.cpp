@@ -16,10 +16,11 @@ namespace RocketRace
 	// =================================================================== CYCLE DE VIE =================================================================== //
 	// ==================================================================================================================================================== //
 
-	void VehicleCamera::Init(float width, float height, CameraType type, PxRigidBody* vehicleBody) {
+	void VehicleCamera::Init(float width, float height, float newScreenHeight, CameraType type, PxRigidBody* vehicleBody) {
 		if (vehicleBody != nullptr) {
 			vehicle = vehicleBody;
 			camType = type;
+			screenHeight = newScreenHeight;
 			position = ToDirectX(vehicle->getGlobalPose().p);
 
 			Update();

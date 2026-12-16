@@ -23,6 +23,7 @@ namespace RocketRace
 		// Taille de la fenêtre
 		float width = 1920;
 		float height = 1080;
+		float screenHeight = 1080;	// référence de l'angle de vue : 45° quand la fenêtre a la hauteur de l'écran
 
 		Camera        freeCamera;        // caméra libre de debug
 		VehicleCamera levelCamera;       // vue de dessus

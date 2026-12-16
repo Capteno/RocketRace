@@ -34,7 +34,7 @@ namespace RocketRace
 		VehicleCamera() = default;
 		~VehicleCamera() { vehicle = nullptr; }
 
-		void Init(float width, float height, CameraType camType, physx::PxRigidBody* vehicleBody);
+		void Init(float width, float height, float newScreenHeight, CameraType camType, physx::PxRigidBody* vehicleBody);
 		void Update(bool isInstant = false);
 
 		// ===== Transformations =====

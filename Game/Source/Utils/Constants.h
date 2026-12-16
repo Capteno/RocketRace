@@ -31,6 +31,7 @@ namespace RocketRace
 	// ====================================================================== CAMERA ====================================================================== //
 
 	// ===== Global =====
+	constexpr float FIELD_OF_VIEW = DirectX::XM_PIDIV4;		// angle de vue vertical quand la fenêtre a la hauteur de l'écran
 	constexpr float NEAR_PLANE = 0.1f;
 	constexpr float FAR_PLANE = 800.0f;
 	constexpr float FAR_PLANE_FREE = 2000.0f;

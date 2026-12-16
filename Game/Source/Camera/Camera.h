@@ -21,8 +21,8 @@ namespace RocketRace
 		CameraType camType = CameraType::ThirdPerson;
 
 		// Projection
-		float fieldOfView = DirectX::XM_PI / 4.0f;
 		float aspectRatio = 1920.0f / 1080.0f;
+		float screenHeight = 1080.0f;	// hauteur de fenêtre pour laquelle l'angle de vue vaut FIELD_OF_VIEW
 
 	public:
 		// ===== Cycle de vie =====
@@ -31,7 +31,7 @@ namespace RocketRace
 		void Init(	const DirectX::XMVECTOR& newPosition,
 					const DirectX::XMVECTOR& newDirection,
 					const DirectX::XMVECTOR& newUp,
-					float width, float height,
+					float width, float height, float newScreenHeight,
 					CameraType camType);
 
 		virtual void Update(bool isInstant = false);

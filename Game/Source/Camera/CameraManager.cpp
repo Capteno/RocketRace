@@ -58,9 +58,13 @@ namespace RocketRace
 		width = static_cast<float>(WindowsEngine::GetInstance().GetDevice()->GetWidth());
 		height = static_cast<float>(WindowsEngine::GetInstance().GetDevice()->GetHeight());
 
+		// 0 si DXGI n'a trouvé aucun écran : la fenêtre sert alors de référence
+		const uint32_t deviceScreenHeight = WindowsEngine::GetInstance().GetDevice()->GetScreenHeight();
+		screenHeight = (deviceScreenHeight > 0) ? static_cast<float>(deviceScreenHeight) : height;
+
 		freeCamera.Init(	XMVectorSet(INIT_POS_X_FREE, INIT_POS_Y_FREE, INIT_POS_Z_FREE, INIT_POS_W_FREE),
 							XMVectorSet(INIT_DIR_X_FREE, INIT_DIR_Y_FREE, INIT_DIR_Z_FREE, INIT_DIR_W_FREE),
-							XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, CameraType::Free);
+							XMVectorSet(INIT_UP_X_FREE,  INIT_UP_Y_FREE,  INIT_UP_Z_FREE,  INIT_UP_W_FREE), width, height, screenHeight, CameraType::Free);
 
 		BindVehicle();
 
@@ -73,10 +77,10 @@ namespace RocketRace
 		// Vehicle::Cleanup libère l'acteur PhysX : les caméras ne doivent pas garder l'ancien pointeur
 		PxRigidBody* physXVehicle = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mPhysXState.physxActor.rigidBody;
 
-		levelCamera.Init(width, height, CameraType::Level, physXVehicle);
-		firstPersonCamera.Init(width, height, CameraType::FirstPerson, physXVehicle);
-		thirdPersonCamera.Init(width, height, CameraType::ThirdPerson, physXVehicle);
-		backCamera.Init(width, height, CameraType::Back, physXVehicle);
+		levelCamera.Init(width, height, screenHeight, CameraType::Level, physXVehicle);
+		firstPersonCamera.Init(width, height, screenHeight, CameraType::FirstPerson, physXVehicle);
+		thirdPersonCamera.Init(width, height, screenHeight, CameraType::ThirdPerson, physXVehicle);
+		backCamera.Init(width, height, screenHeight, CameraType::Back, physXVehicle);
 	}
 
 	void CameraManager::HandleCameras(float elapsedTime) {
