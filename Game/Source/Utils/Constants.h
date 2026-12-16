@@ -36,10 +36,9 @@ namespace RocketRace
 	constexpr float FAR_PLANE_FREE = 2000.0f;
 	constexpr float RATIO_WIDTH = 5.0f;
 	constexpr float RATIO_HEIGHT = 5.0f;
-	constexpr float SPEED = 140.25f;
-
-	constexpr float SENSITIVITY_X = 0.0001f;
-	constexpr float SENSITIVITY_Y = 0.0001f;
+	constexpr float MOVE_SPEED_FREE = 210.0f;												// unités du monde par seconde
+	constexpr float TURN_SPEED_FREE = DirectX::XMConvertToRadians(107.0f);				// rad/s, flèches du clavier
+	constexpr float MOUSE_SENSITIVITY_FREE = DirectX::XMConvertToRadians(0.1f);		// rad par unité de déplacement DirectInput (lX, lY : déjà par image)
 
 	constexpr float ENTRY_ABRUPT = 2.3f;
 	constexpr float EXIT_ABRUPT = 0.1f;
@@ -114,7 +113,6 @@ namespace RocketRace
 
 	constexpr int PROBA_BOOST = 60;
 
-	constexpr int NB_POS_MYSTERIES_BOX = 43;
 	constexpr int NB_MYSTERIES_BOX = 25;
 
 	const float ANGLE_ROTATION = physx::PxPi / 100.0f;

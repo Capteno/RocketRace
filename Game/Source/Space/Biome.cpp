@@ -20,6 +20,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <fstream>
+#include <iterator>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -179,23 +180,16 @@ namespace RocketRace
 	}
 
 	void Biome::InitMysteryBoxes(std::string filePath, bool isActiveAtStart) {
-		const std::vector<PxQuat> allQuats = ReadPlacements(filePath);
+		// Positions distinctes tirées au hasard ; toutes si le fichier en contient moins que NB_MYSTERIES_BOX
+		std::vector<PxQuat> chosenQuats;
+		std::ranges::sample(ReadPlacements(filePath), std::back_inserter(chosenQuats), NB_MYSTERIES_BOX, Random::Engine());
 
-		std::vector<size_t> numbers;
-		for (size_t i = 0; i <= NB_POS_MYSTERIES_BOX; ++i) { numbers.push_back(i); }
-
-		std::shuffle(numbers.begin(), numbers.end(), Random::Engine());
-		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + NB_MYSTERIES_BOX);
-
-		for (size_t i = 0; i < NB_MYSTERIES_BOX; ++i) {
-			const size_t index = randomNumbers[i];
-			if (index < allQuats.size()) {
-				CreateVisTrigger(
-					allQuats[index],
-					MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
-					isActiveAtStart,
-					ObjectType::MysteryBox);
-			}
+		for (const PxQuat& quat : chosenQuats) {
+			CreateVisTrigger(
+				quat,
+				MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
+				isActiveAtStart,
+				ObjectType::MysteryBox);
 		}
 	}
 
@@ -203,21 +197,16 @@ namespace RocketRace
 		std::vector<PxQuat> freeQuats = ReadPlacements(filePath);
 		std::erase_if(freeQuats, [this](const PxQuat& quat) { return !IsQuatFree(quat); });
 
-		std::vector<size_t> numbers;
-		for (size_t i = 0; i <= freeQuats.size(); ++i) { numbers.push_back(i); }
+		// Remplace les boîtes prises par autant de boîtes sur des positions libres distinctes
+		std::vector<PxQuat> chosenQuats;
+		std::ranges::sample(freeQuats, std::back_inserter(chosenQuats), takenMysteryBoxCount, Random::Engine());
 
-		std::shuffle(numbers.begin(), numbers.end(), Random::Engine());
-		std::vector<size_t> randomNumbers(numbers.begin(), numbers.begin() + takenMysteryBoxCount);
-
-		for (unsigned int i = 0; i < takenMysteryBoxCount; ++i) {
-			const size_t index = randomNumbers[i];
-			if (index < freeQuats.size()) {
-				CreateVisTrigger(
-					freeQuats[index],
-					MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
-					isActiveAtStart,
-					ObjectType::MysteryBox);
-			}
+		for (const PxQuat& quat : chosenQuats) {
+			CreateVisTrigger(
+				quat,
+				MeshManager::GetInstance().Get("malus.obj", DataPath("Models/Global/Utils/")),
+				isActiveAtStart,
+				ObjectType::MysteryBox);
 		}
 	}
 

@@ -133,19 +133,10 @@ namespace RocketRace
 
 	// Remet le véhicule droit : aligne son axe vertical sur la normale de la planète à sa position
 	void VehicleManager::SideUpVehicle() {
-		const PxVec3 vehiclePosition = vehicle->GetRigidDynamic()->getGlobalPose().p;
-		const PxVec3 upDirection = vehiclePosition.getNormalized();
-		const PxVec3 vehicleUp = vehicle->GetRigidDynamic()->getGlobalPose().q.getBasisVector1();
-		const PxVec3 rotationAxis = vehicleUp.cross(upDirection);
+		const PxTransform pose = vehicle->GetRigidDynamic()->getGlobalPose();
 
-		if (rotationAxis.magnitudeSquared() > 0) {
-			const float angle = PxAcos(vehicleUp.dot(upDirection));
-
-			const PxQuat rotationToAlign(angle, rotationAxis.getNormalized());
-			const PxQuat newRotation = rotationToAlign * vehicle->GetRigidDynamic()->getGlobalPose().q;
-
-			const PxTransform newTransform(vehiclePosition, newRotation);
-			vehicle->GetRigidDynamic()->setGlobalPose(newTransform);
-		}
+		// PxShortestRotation reste définie quand les deux axes sont presque alignés ou opposés, contrairement à acos(dot)
+		const PxQuat rotationToAlign = PxShortestRotation(pose.q.getBasisVector1(), pose.p.getNormalized());
+		vehicle->GetRigidDynamic()->setGlobalPose(PxTransform(pose.p, rotationToAlign * pose.q));
 	}
 } // namespace RocketRace

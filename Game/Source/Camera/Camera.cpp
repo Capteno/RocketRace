@@ -56,13 +56,14 @@ namespace RocketRace
 	// =================================================================== ORIENTATION ==================================================================== //
 	// ==================================================================================================================================================== //
 
-	void Camera::Rotate(float deltaTime, float yaw, float pitch) noexcept {
+	void Camera::Rotate(float yaw, float pitch) noexcept {
 		// Quaternions de lacet (autour de up) et de tangage (autour de right)
-		XMVECTOR qYaw = XMQuaternionRotationAxis(up, yaw * deltaTime);
+		XMVECTOR qYaw = XMQuaternionRotationAxis(up, yaw);
 		XMVECTOR right = XMVector3Cross(up, direction);
-		XMVECTOR qPitch = XMQuaternionRotationAxis(right, pitch * deltaTime);
+		XMVECTOR qPitch = XMQuaternionRotationAxis(right, pitch);
 
-		XMVECTOR qCombined = XMQuaternionMultiply(qYaw, qPitch);
+		// Tangage appliqué avant le lacet : équivaut à tourner autour de l'axe latéral déjà tourné par le lacet
+		XMVECTOR qCombined = XMQuaternionMultiply(qPitch, qYaw);
 
 		XMVECTOR newDirection = XMVector3Rotate(direction, qCombined);
 		newDirection = XMVector3Normalize(newDirection);

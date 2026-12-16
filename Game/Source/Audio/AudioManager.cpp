@@ -8,6 +8,7 @@
 
 #include <fmod_studio.hpp>
 
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <vector>
@@ -383,17 +384,8 @@ namespace RocketRace
 	void AudioManager::UpdateEngineSound() {
 		const float rpmRaw = VehicleManager::GetInstance().GetVehicle()->GetVehiclePX()->mEngineDriveState.engineState.rotationSpeed;
 
-		float rpm;
-
-		if (rpmRaw < 300) {
-			rpm = 1000.0f;
-		}
-		else if (rpmRaw > 420) {
-			rpm = 5000.0f;
-		}
-		else {
-			rpm = (rpmRaw - 300.0f) / (420.0f - 300.0f) * 5000;
-		}
+		// Régime : ralenti (1000) jusqu'à 300, montée linéaire jusqu'à 5000 à 420
+		const float rpm = std::clamp((rpmRaw - 300.0f) / (420.0f - 300.0f) * 4000.0f, 0.0f, 4000.0f) + 1000.0f;
 
 		SetEventParameter("event:/Vehicles/Car Engine", "RPM", rpm);
 	}

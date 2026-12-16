@@ -41,7 +41,7 @@ namespace RocketRace
 		void SetPosition(const DirectX::XMVECTOR& newPosition) noexcept { position = newPosition; }
 		void SetDirection(const DirectX::XMVECTOR& newDirection) noexcept { direction = newDirection; }
 		void SetUp(const DirectX::XMVECTOR& newUp) noexcept { up = newUp; }
-		void Rotate(float deltaTime, float yaw, float pitch) noexcept;
+		void Rotate(float yaw, float pitch) noexcept;	// angles en radians
 
 		// ===== Accesseurs =====
 		DirectX::XMVECTOR& GetPosition() noexcept { return position; }

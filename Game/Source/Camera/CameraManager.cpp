@@ -240,50 +240,49 @@ namespace RocketRace
 	void CameraManager::HandleMovementFreeCamera(const float elapsedTime) {
 		XMVECTOR position = freeCamera.GetPosition();
 		const XMVECTOR direction = freeCamera.GetDirection();
-		const float speed = SPEED * elapsedTime * 1.5f;
+		const float distance = MOVE_SPEED_FREE * elapsedTime;
 
 		// Déplacement horizontal
 		if ((InputManager::GetInstance().IsKeyPressed(DIK_W) || InputManager::GetInstance().IsKeyPressed(DIK_Z))) {
-			position += XMVector3Normalize(direction) * speed;		// avancer
+			position += XMVector3Normalize(direction) * distance;	// avancer
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_S)) {
-			position -= XMVector3Normalize(direction) * speed;		// reculer
+			position -= XMVector3Normalize(direction) * distance;	// reculer
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_A) || InputManager::GetInstance().IsKeyPressed(DIK_Q)) {
 			XMVECTOR left = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-			position += XMVector3Normalize(left) * speed;			// gauche
+			position += XMVector3Normalize(left) * distance;		// gauche
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_D)) {
 			XMVECTOR right = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-			position -= XMVector3Normalize(right) * speed;			// droite
+			position -= XMVector3Normalize(right) * distance;		// droite
 		}
 
 		// Déplacement vertical
 		if (InputManager::GetInstance().IsKeyPressed(DIK_LSHIFT)) {
-			position += XMVectorSet(0.0f, speed, 0.0f, 0.0f);		// monter
+			position += XMVectorSet(0.0f, distance, 0.0f, 0.0f);	// monter
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_LCONTROL)) {
-			position -= XMVectorSet(0.0f, speed, 0.0f, 0.0f);		// descendre
+			position -= XMVectorSet(0.0f, distance, 0.0f, 0.0f);	// descendre
 		}
 
 		freeCamera.SetPosition(position);
 	}
 
 	void CameraManager::HandleRotationKeyboardFreeCamera(const float elapsedTime) {
-		const float yawSpeed = 0.8f * SPEED * elapsedTime;
-		const float pitchSpeed = 0.8f * SPEED * elapsedTime;
+		const float angle = TURN_SPEED_FREE * elapsedTime;
 
 		if (InputManager::GetInstance().IsKeyPressed(DIK_LEFT)) {
-			freeCamera.Rotate(elapsedTime, -yawSpeed, 0.0f);
+			freeCamera.Rotate(-angle, 0.0f);
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_RIGHT)) {
-			freeCamera.Rotate(elapsedTime, yawSpeed, 0.0f);
+			freeCamera.Rotate(angle, 0.0f);
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_UP) && XMVectorGetY(freeCamera.GetDirection()) < DIR_Y_MAX_FREE) {
-			freeCamera.Rotate(elapsedTime, 0.0f, -pitchSpeed);
+			freeCamera.Rotate(0.0f, -angle);
 		}
 		if (InputManager::GetInstance().IsKeyPressed(DIK_DOWN) && XMVectorGetY(freeCamera.GetDirection()) > DIR_Y_MIN_FREE) {
-			freeCamera.Rotate(elapsedTime, 0.0f, pitchSpeed);
+			freeCamera.Rotate(0.0f, angle);
 		}
 	}
 
@@ -292,35 +291,8 @@ namespace RocketRace
 
 		// Rotation uniquement bouton droit enfoncé
 		if ((mouseState.rgbButtons[1] & 0x80)) {
-			const float dx = static_cast<float>(mouseState.lX) * SENSITIVITY_X;
-			const float dy = static_cast<float>(mouseState.lY) * SENSITIVITY_Y;
-
-			const float sensitivity = XM_PI * 0.5f / 180.0f * 15.0f * SPEED;
-
-			XMVECTOR direction = freeCamera.GetDirection();
-
-			// Lacet : rotation autour de l'axe Y
-			const XMVECTOR rotationAxisY = XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
-			const XMVECTOR quaternionY = XMQuaternionRotationAxis(rotationAxisY, sensitivity * dx);
-			direction = (XMVector3Rotate(direction, quaternionY));
-
-			// Tangage : rotation autour de l'axe latéral de la caméra
-			const XMVECTOR viewY = XMVector3Cross(direction, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));
-			const XMVECTOR quaternionX = XMQuaternionRotationAxis(-viewY, sensitivity * dy);
-			direction = (XMVector3Rotate(direction, quaternionX));
-
-			direction = XMVector3Normalize(direction);
-
-			// Rejette la rotation si la projection horizontale s'inverse (caméra passée par la verticale)
-			const XMVECTOR projDirection = XMVectorSet(XMVectorGetX(direction), 0.0f, XMVectorGetZ(direction), 0.0f);
-			XMVECTOR prevDirection = freeCamera.GetDirection();
-			prevDirection = XMVectorSet(XMVectorGetX(prevDirection), 0.0f, XMVectorGetZ(prevDirection), 0.0f);
-
-			const float dotProduct = XMVectorGetX(XMVector3Dot(projDirection, prevDirection));
-
-			if (dotProduct >= 0.0f) {
-				freeCamera.SetDirection(direction);
-			}
+			freeCamera.Rotate(	MOUSE_SENSITIVITY_FREE * static_cast<float>(mouseState.lX),
+								MOUSE_SENSITIVITY_FREE * static_cast<float>(mouseState.lY));
 		}
 	}
 
