@@ -21,8 +21,6 @@ namespace RocketRace
 
 		ID3D11ShaderResourceView* mask = nullptr;
 
-		float currentHeight = 0;
-
 		// view, view×proj et frustum à partir de posLight, dirLight et upLight
 		void UpdateView() noexcept
 		{

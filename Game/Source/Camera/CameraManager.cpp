@@ -20,6 +20,33 @@
 using namespace DirectX;
 using namespace physx;
 
+namespace
+{
+	using namespace RocketRace;
+
+	// Rayon caméra → véhicule : les objets que la caméra peut traverser sont exclus avant le test,
+	// pour que le premier impact rapporté soit le premier vrai obstacle
+	class CameraObstacleFilter final : public PxQueryFilterCallback
+	{
+	public:
+		PxQueryHitType::Enum preFilter(const PxFilterData&, const PxShape*, const PxRigidActor* actor, PxHitFlags&) override {
+			// Type de l'acteur = filtre de sa première forme : seule celle du véhicule reçoit ObjectType::Vehicle (Vehicle::Init)
+			PxShape* shape = nullptr;
+			actor->getShapes(&shape, 1);
+
+			const PxU32 word0 = shape->getSimulationFilterData().word0;
+			const bool isIgnored =	word0 == ToIndex(ObjectType::Vehicle) || word0 == ToIndex(ObjectType::Planet) || word0 == ToIndex(ObjectType::GoalCow) ||
+									word0 == ToIndex(ObjectType::ExitWall) || word0 == ToIndex(ObjectType::Cow) || word0 == ToIndex(ObjectType::PolarBear) ||
+									word0 == ToIndex(ObjectType::Penguin);
+			return isIgnored ? PxQueryHitType::eNONE : PxQueryHitType::eBLOCK;
+		}
+
+		PxQueryHitType::Enum postFilter(const PxFilterData&, const PxQueryHit&, const PxShape*, const PxRigidActor*) override {
+			return PxQueryHitType::eBLOCK;	// jamais appelée : ePOSTFILTER n'est pas demandé
+		}
+	};
+} // namespace
+
 namespace RocketRace
 {
 	// ==================================================================================================================================================== //
@@ -194,27 +221,13 @@ namespace RocketRace
 			const PxReal maxDistance = (dest - origin).magnitude();
 			PxRaycastBuffer hit;
 
-			const PxHitFlags flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL | PxHitFlag::eUV | PxHitFlag::eMESH_BOTH_SIDES | PxHitFlag::eANY_HIT;
-			const bool hasHit = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags);
+			const PxHitFlags flags = PxHitFlag::ePOSITION | PxHitFlag::eNORMAL | PxHitFlag::eMESH_BOTH_SIDES;
+			const PxQueryFilterData filterData(PxQueryFlag::eSTATIC | PxQueryFlag::eDYNAMIC | PxQueryFlag::ePREFILTER);
+			CameraObstacleFilter obstacleFilter;
+			const bool hasHit = PhysXManager::GetInstance().GetScene()->raycast(origin, unitDir, maxDistance, hit, flags, filterData, &obstacleFilter);
 
 			if (hasHit) {
-				const PxVec3 hitPosition = hit.block.position;
-				const PxVec3 hitNormal = hit.block.normal;
-				const PxVec3 newPositionCamera = hitPosition + hitNormal.getNormalized() * 0.5f;
-
-				// ===== Contacts ignorés selon le type d'objet touché =====
-				const PxRigidActor* actor = hit.block.shape->getActor();
-				if (actor) {
-					PxShape* shape = nullptr;
-					actor->getShapes(&shape, 1);
-					if (!shape) return;
-
-					const PxU32 word0 = shape->getSimulationFilterData().word0;
-					if (word0 == ToIndex(ObjectType::Vehicle) || word0 == ToIndex(ObjectType::Planet) || word0 == ToIndex(ObjectType::GoalCow) ||
-						word0 == ToIndex(ObjectType::ExitWall) || word0 == ToIndex(ObjectType::Cow) || word0 == ToIndex(ObjectType::PolarBear) || word0 == ToIndex(ObjectType::Penguin)) {
-						return;
-					}
-				}
+				const PxVec3 newPositionCamera = hit.block.position + hit.block.normal * 0.5f;
 
 				// ===== Rapprochement de la caméra devant l'obstacle =====
 				if (currentTypeCamera == CameraType::ThirdPerson) {

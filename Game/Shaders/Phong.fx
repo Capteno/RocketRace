@@ -104,7 +104,8 @@ float3 Shadow(float3 N, float3 V, float3 L, float4 vAEcl, float4 vDEcl, float4 v
 	float3 R = normalize(2 * diff * N - L);
     
 	// Calcul de la spécularité
-	float3 S = pow(saturate(dot(R, V)), puissance);
+	// Base > 0 : pow(0, 0) (matériaux Ns 0) n'est pas défini en HLSL et peut donner NaN
+	float3 S = pow(max(dot(R, V), 1e-4), puissance);
     
 	if (bTex > 0)
 	{

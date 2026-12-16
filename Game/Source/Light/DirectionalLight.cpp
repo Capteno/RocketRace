@@ -4,6 +4,7 @@
 #include "Camera/CameraManager.h"
 #include "Utils/Constants.h"
 
+#include <algorithm>
 #include <cmath>
 
 using namespace DirectX;
@@ -27,17 +28,10 @@ namespace RocketRace
 
 	void DirectionalLight::Update(XMVECTOR cameraPos, XMVECTOR cameraDir)
 	{
+		// La zone d'ombre grandit avec l'altitude de la caméra, jusqu'à une altitude d'un rayon de planète
 		const float height = XMVectorGetX(XMVector3Length(cameraPos)) - RADIUS_PLANET;
-		float halfSize;
-
-		if (height < RADIUS_PLANET || currentHeight < RADIUS_PLANET) {
-			currentHeight = height;
-			halfSize = DIREC_HALF_SIZE + DIREC_MAX_ADD_HALF_SIZE * height/ RADIUS_PLANET;
-			matProj = XMMatrixOrthographicOffCenterLH(-halfSize, halfSize, -halfSize, halfSize, DIREC_NEAR_PLANE, DIREC_FAR_PLANE);
-		}
-		else {
-			halfSize = DIREC_HALF_SIZE + DIREC_MAX_ADD_HALF_SIZE;
-		}
+		const float halfSize = DIREC_HALF_SIZE + DIREC_MAX_ADD_HALF_SIZE * std::min(height / RADIUS_PLANET, 1.0f);
+		matProj = XMMatrixOrthographicOffCenterLH(-halfSize, halfSize, -halfSize, halfSize, DIREC_NEAR_PLANE, DIREC_FAR_PLANE);
 
 		posLight = XMVectorAdd(cameraPos, XMVectorScale(cameraDir, sqrt(2.0f) * halfSize));
 		posLight = XMVectorSet(XMVectorGetX(posLight), -1.0f * XMVectorGetY(dirLight) * DIREC_FRUSTUM_HEIGHT, XMVectorGetZ(posLight), 1.0f);

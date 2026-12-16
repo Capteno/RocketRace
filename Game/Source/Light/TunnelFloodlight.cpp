@@ -49,10 +49,8 @@ namespace RocketRace
 			XMVECTOR deviation = 10.0f * posNorm;
 			deviation = XMVector3Transform(deviation, rotationMatrix);
 
-			XMVECTOR tunnel = XMVector3Cross(XMVector3Normalize(-deviation), posNorm);
-			if (deviationAngle < 0.0f) {
-				tunnel = -tunnel;
-			}
+			// Tangente unitaire au tunnel (grand cercle x = 0) à la position du véhicule ; son signe n'importe pas, (f.t)t est inchangé
+			const XMVECTOR tunnel = XMVector3Normalize(XMVector3Cross(XMVectorSet(1.0f, 0.0f, 0.0f, 0.0f), posNorm));
 			XMVECTOR forward = ToDirectX(rot.getBasisVector2());
 			XMVECTOR deviationTunnel = XMVector3Dot(forward, tunnel) * tunnel;
 
