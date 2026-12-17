@@ -65,8 +65,7 @@ namespace RocketRace
 
 			up = ToDirectX(transformCamera.q.getBasisVector1());
 
-			matView = XMMatrixLookAtLH(position, position + direction, up);
-			matViewProj = (matView) * (matProj);
+			Camera::Update();
 		}
 	}
 
@@ -75,82 +74,55 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	PxTransform VehicleCamera::GetTransformCamera() {
-		PxVec3 b0, b1, b2;
-		PxQuat newQuat;
+		const PxTransform pose = vehicle->getGlobalPose();
 
 		// ===== Repère de référence =====
-		if (referenceFrame == ReferenceFrame::VehicleFrame) {
-			b0 = vehicle->getGlobalPose().q.getBasisVector0();
-			b1 = vehicle->getGlobalPose().q.getBasisVector1();
-			b2 = vehicle->getGlobalPose().q.getBasisVector2();
-
-			newQuat = PxQuat(PxMat33(b0, b1, b2));
-		}
-		else {
+		PxQuat frame = pose.q;
+		if (referenceFrame == ReferenceFrame::VelocityFrame) {
 			// Avant = vitesse projetée sur le plan du véhicule (axe du véhicule si la vitesse est trop faible)
-			b1 = vehicle->getGlobalPose().q.getBasisVector1();
-			b2 = vehicle->getLinearVelocity().getNormalized();
-			PxVec3 b2alt = vehicle->getGlobalPose().q.getBasisVector2();
+			const PxVec3 b1 = pose.q.getBasisVector1();
+			PxVec3 b2 = vehicle->getLinearVelocity().getNormalized();
 			b2 = b2 - b2.dot(b1) * b1;
 			if (b2.magnitude() < 0.1f) {
-				b2 = b2alt;
+				b2 = pose.q.getBasisVector2();
 			}
 			b2 = b2.getNormalized();
-			b0 = b1.cross(b2).getNormalized();
-
-			newQuat = PxQuat(PxMat33(b0, b1, b2));
+			frame = PxQuat(PxMat33(b1.cross(b2).getNormalized(), b1, b2));
 		}
 
 		// ===== Position et orientation selon le type de caméra =====
-		PxMat33 mat;
-		PxQuat rotationX;
-		PxVec3 vecPos;
+		switch (camType) {
+		case CameraType::ThirdPerson:
+			return PxTransform(	pose.p + frame.rotate(PxVec3(X_DIFF_THIRD, Y_DIFF_THIRD, Z_DIFF_THIRD)),
+								frame * PxQuat(ORIENTATION_THIRD, PxVec3(-1.0f, 0.0f, 0.0f)));
 
-		if (vehicle != nullptr) {
-			switch (camType) {
-			case CameraType::FirstPerson:
-				vecPos = vehicle->getGlobalPose().p + newQuat.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST));
-				mat = PxMat33(b0, b1, b2);
-				break;
+		case CameraType::Back:
+			// Demi-tour autour de l'axe vertical du véhicule, puis inclinaison vers le bas
+			return PxTransform(	pose.p + frame.rotate(PxVec3(0.0f, Y_DIFF_BACK, Z_DIFF_BACK)),
+								frame * PxQuat(PxPi, PxVec3(0.0f, 1.0f, 0.0f)) * PxQuat(ORIENTATION_BACK, PxVec3(-1.0f, 0.0f, 0.0f)));
 
-			case CameraType::ThirdPerson:
-				vecPos = vehicle->getGlobalPose().p + newQuat.rotate(PxVec3(X_DIFF_THIRD, Y_DIFF_THIRD, Z_DIFF_THIRD));
-				mat = PxMat33(b0, b1, b2);
-				rotationX = PxQuat(ORIENTATION_THIRD, PxVec3(-1.0f, 0.0f, 0.0f));
-				mat = mat * PxMat33(rotationX);
-				break;
-
-			case CameraType::Back:
-				vecPos = vehicle->getGlobalPose().p + newQuat.rotate(PxVec3(0.0f, Y_DIFF_BACK, Z_DIFF_BACK));
-				mat = PxMat33(-b0, b1, -b2);
-				rotationX = PxQuat(ORIENTATION_BACK, PxVec3(-1.0f, 0.0f, 0.0f));
-				mat = mat * PxMat33(rotationX);
-				break;
-
-			case CameraType::Level:
-			{
-				// Au-dessus du véhicule, regard vers le centre de la planète
-				vecPos = vehicle->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + Y_DIFF_LEVEL);
-				const PxVec3 dir = -vecPos.getNormalized();
-				const PxVec3 b2alt = (b2 - b2.dot(dir) * dir).getNormalized();
-				const PxVec3 left = b2alt.cross(dir).getNormalized();
-				mat = PxMat33(left, b2alt, dir);
-				break;
-			}
-
-			default:
-				break;
-			}
+		case CameraType::Level:
+		{
+			// Au-dessus du véhicule, regard vers le centre de la planète
+			const PxVec3 levelPosition = pose.p.getNormalized() * (RADIUS_PLANET + Y_DIFF_LEVEL);
+			const PxVec3 dir = -levelPosition.getNormalized();
+			const PxVec3 b2 = frame.getBasisVector2();
+			const PxVec3 forward = (b2 - b2.dot(dir) * dir).getNormalized();
+			const PxVec3 left = forward.cross(dir).getNormalized();
+			return PxTransform(levelPosition, PxQuat(PxMat33(left, forward, dir)));
 		}
-		return PxTransform(vecPos, PxQuat(mat));
+
+		default:	// FirstPerson ; Free n'est jamais une caméra de véhicule
+			return PxTransform(pose.p + frame.rotate(PxVec3(0.0f, Y_DIFF_FIRST, Z_DIFF_FIRST)), frame);
+		}
 	}
 
 	PxTransform VehicleCamera::GetTransformCameraSmooth(PxTransform transformCamera) {
 		// Position
 		PxVec3 cameraPosition = ToPhysX(position);
 		const PxVec3 posGoal = transformCamera.p;
-		PxVec3 vehiclePosition = vehicle->getGlobalPose().p;
-		vehiclePosition = vehiclePosition.getNormalized() * (vehiclePosition.magnitude() + HEIGHT_FOCUS);
+		const PxVec3 vehicleCenter = vehicle->getGlobalPose().p;
+		const PxVec3 vehiclePosition = vehicleCenter + vehicleCenter.getNormalized() * HEIGHT_FOCUS;	// point visé : HEIGHT_FOCUS au-dessus du véhicule
 		const PxVec3 upVector = posGoal;
 
 		// Attraction vers la position cible
@@ -176,12 +148,12 @@ namespace RocketRace
 	void VehicleCamera::SetStart() {
 		camSpeed = 0.025f;
 
-		position = ToDirectX(vehicle->getGlobalPose().p.getNormalized() * (RADIUS_PLANET + 50.0) - vehicle->getGlobalPose().q.getBasisVector2());
-		direction = ToDirectX(-vehicle->getGlobalPose().q.getBasisVector1() + vehicle->getGlobalPose().q.getBasisVector2());
-		up = ToDirectX(vehicle->getGlobalPose().q.getBasisVector2());
+		const PxTransform pose = vehicle->getGlobalPose();
+		position = ToDirectX(pose.p.getNormalized() * (RADIUS_PLANET + 50.0) - pose.q.getBasisVector2());
+		direction = ToDirectX(-pose.q.getBasisVector1() + pose.q.getBasisVector2());
+		up = ToDirectX(pose.q.getBasisVector2());
 
-		matView = XMMatrixLookAtLH(position, position + direction, up);
-		matViewProj = (matView) * (matProj);
+		Camera::Update();
 	}
 
 	// ==================================================================================================================================================== //

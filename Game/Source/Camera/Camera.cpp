@@ -26,13 +26,11 @@ namespace RocketRace
 		direction = XMVector3Normalize(newDirection);
 		up = XMVector3Normalize(newUp);
 
-		matView = XMMatrixLookAtLH(newPosition, newDirection, newUp);
-
-		UpdateSize(width, height);
+		UpdateSize(width, height);	// calcule aussi matView (UpdateSize appelle Update)
 	}
 
 	void Camera::Update(bool /*instant*/) {
-		matView = XMMatrixLookAtLH(position, position + direction, up);
+		matView = XMMatrixLookToLH(position, direction, up);
 		matViewProj = (matView) * (matProj);
 	}
 
