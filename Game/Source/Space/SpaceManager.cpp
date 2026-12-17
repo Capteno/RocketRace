@@ -146,11 +146,13 @@ namespace RocketRace
 		}
 	}
 
-	void SpaceManager::MoveStorm() {
-		// La vitesse de rotation tend vers MAX_SPEED_STORM à mesure que le niveau augmente
-		const float angle = (1 - std::expf((1 - static_cast<int>(level)) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+	float SpaceManager::GetStormSpeed() const noexcept {
+		// MIN_SPEED_STORM au niveau 1, puis tend vers MAX_SPEED_STORM à mesure que le niveau augmente
+		return MAX_SPEED_STORM - (MAX_SPEED_STORM - MIN_SPEED_STORM) * std::exp(-LAMBDA * static_cast<float>(level - 1));
+	}
 
-		const PxQuat rotation(-angle, PxVec3(1, 0, 0));
+	void SpaceManager::MoveStorm() {
+		const PxQuat rotation(-GetStormSpeed(), PxVec3(1, 0, 0));
 
 		const PxTransform currentTransform = storm->GetActor()->getGlobalPose();
 		const PxVec3 newPosition = rotation.rotate(currentTransform.p);

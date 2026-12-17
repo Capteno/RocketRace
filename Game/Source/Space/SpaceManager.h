@@ -49,5 +49,6 @@ namespace RocketRace
 		GameObject* GetStorm() noexcept { return storm.get(); }
 		bool IsStormHemisphereTop() const noexcept { return isStormHemisphereTop; }
 		int GetCurrentLevel() const noexcept { return level; }
+		float GetStormSpeed() const noexcept;	// rad par image
 	};
 } // namespace RocketRace

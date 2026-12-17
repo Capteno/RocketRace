@@ -30,10 +30,7 @@ namespace RocketRace
 	{
 		if (!physicsBody.Actor()) return;
 
-		const PxVec3 vecOriginToObject = (INIT_TRANSFORM_PLANET.p - physicsBody.Actor()->getGlobalPose().p);
-
-		const float norm = MASS_GRAVITY_CENTER * physicsBody.AsDynamic()->getMass() * GRAVITY_VALUE;
-		const auto gravityForce = vecOriginToObject.getNormalized() * norm / (RADIUS_PLANET * RADIUS_PLANET);
-		physicsBody.AsDynamic()->addForce(gravityForce);
+		const PxVec3 toPlanetCenter = (INIT_TRANSFORM_PLANET.p - physicsBody.Actor()->getGlobalPose().p).getNormalized();
+		physicsBody.AsDynamic()->addForce(toPlanetCenter * PLANET_GRAVITY, PxForceMode::eACCELERATION);
 	}
 }

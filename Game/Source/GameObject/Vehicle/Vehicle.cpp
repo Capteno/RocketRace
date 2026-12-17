@@ -121,7 +121,7 @@ namespace RocketRace
 		speed = linearVelocity.magnitude();
 		forwardSpeed = linearVelocity.dot(forwardVector);
 
-		constexpr int boostMaxSpeeds[BOOST_TIER_COUNT] = { 35, 60, 100 };
+		constexpr int boostMaxSpeeds[BOOST_TIER_COUNT] = { 40, 60, 80 };
 		for (size_t tier = 0; tier < BOOST_TIER_COUNT; ++tier) {
 			if (pendingBoosts[tier]) {
 				Boost(boostMaxSpeeds[tier]);
@@ -156,11 +156,8 @@ namespace RocketRace
 
 	void Vehicle::SimulateGravity()
 	{
-		const PxVec3 vecOriginToObject = (INIT_TRANSFORM_PLANET.p - rigidBody->getGlobalPose().p);
-
-		const float norm = MASS_GRAVITY_CENTER * rigidBody->getMass() * GRAVITY_VALUE;
-		const auto gravityForce = vecOriginToObject.getNormalized() * norm / (RADIUS_PLANET * RADIUS_PLANET);
-		rigidBody->addForce(gravityForce);
+		const PxVec3 toPlanetCenter = (INIT_TRANSFORM_PLANET.p - rigidBody->getGlobalPose().p).getNormalized();
+		rigidBody->addForce(toPlanetCenter * PLANET_GRAVITY, PxForceMode::eACCELERATION);
 	}
 
 	// ==================================================================================================================================================== //

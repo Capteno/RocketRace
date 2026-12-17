@@ -9,17 +9,14 @@ namespace RocketRace
 {
 	PxVec3 SurfaceDirection(PxQuat blenderQuat) noexcept
 	{
-		const PxQuat q(-blenderQuat.x, -blenderQuat.z, -blenderQuat.y, blenderQuat.w);	// Blender (Z haut) → PhysX (Y haut)
-		PxVec3 direction = q.getNormalized().rotate(UP_PHYSX);
-		direction.x = -direction.x;
-		return direction;
+		// Axe Z (haut) de l'objet dans Blender, converti en axes PhysX : x → -x, y ↔ z
+		const PxVec3 blenderUp = blenderQuat.getNormalized().getBasisVector2();
+		return PxVec3(-blenderUp.x, blenderUp.z, blenderUp.y);
 	}
 
 	PxQuat SurfaceRotation(PxVec3 direction) noexcept
 	{
-		const PxVec3 axis = UP_PHYSX.cross(direction).getNormalized();
-		const float angle = PxAcos(UP_PHYSX.dot(direction));
-		return PxQuat(angle, axis);
+		return PxShortestRotation(UP_PHYSX, direction);
 	}
 
 	PxTransform SurfaceTransform(PxQuat blenderQuat, float height) noexcept

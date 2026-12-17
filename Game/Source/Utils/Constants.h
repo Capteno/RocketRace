@@ -97,6 +97,7 @@ namespace RocketRace
 	constexpr int MASS_GRAVITY_CENTER = 50000;
 	constexpr float RADIUS_PLANET = 600.0f;
 	constexpr float GRAVITY_VALUE = 110.0f;
+	constexpr float PLANET_GRAVITY = MASS_GRAVITY_CENTER * GRAVITY_VALUE / (RADIUS_PLANET * RADIUS_PLANET);	// m/s², la même à toute altitude
 	constexpr float SIZE_GRAVITY_CENTER = 10.0f;
 	const physx::PxTransform INIT_TRANSFORM_PLANET(physx::PxVec3(0.0f, 0.0f, 0.0f));
 	const physx::PxTransform INIT_TRANSFORM_ICE(
@@ -132,8 +133,8 @@ namespace RocketRace
 	const physx::PxTransform INIT_TRANSFORM_STORM(
 		physx::PxVec3(INIT_X_POS_STORM, INIT_Y_POS_STORM, INIT_Z_POS_STORM),
 		INIT_ROT_STORM);
-	const float MIN_SPEED_STORM = physx::PxPi / 1800.0f * (4.0f) / 8.0f;
-	const float MAX_SPEED_STORM = physx::PxPi / 1800.0f * (10.0f) / 8.0f;
+	constexpr float MIN_SPEED_STORM = DirectX::XMConvertToRadians(0.05f);	// rad par image, au niveau 1
+	constexpr float MAX_SPEED_STORM = DirectX::XMConvertToRadians(0.125f);	// rad par image, limite quand le niveau augmente
 	constexpr float LAMBDA = 0.25f;
 
 	// ===== Véhicule =====
@@ -180,7 +181,7 @@ namespace RocketRace
 	constexpr float Y_POS_TRIGGER_BA = 0.0f;
 	constexpr float Z_POS_TRIGGER_BA = RADIUS_PLANET;
 
-	const physx::PxQuat ROT_TRIGGER = physx::PxQuat(45.0f * physx::PxPi / 2.0f, physx::PxVec3(1.0f, 0.0f, 0.0f));
+	const physx::PxQuat ROT_TRIGGER = physx::PxQuat(physx::PxHalfPi, physx::PxVec3(1.0f, 0.0f, 0.0f));
 
 	const physx::PxTransform TRANSFORM_TRIGGER_AB(
 		physx::PxVec3(X_POS_TRIGGER_AB, Y_POS_TRIGGER_AB, Z_POS_TRIGGER_AB),

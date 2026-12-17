@@ -26,7 +26,6 @@
 
 #include <PxPhysicsAPI.h>
 
-#include <cmath>
 #include <string>
 #include <utility>
 #include <vector>
@@ -85,7 +84,7 @@ namespace RocketRace
 
 		ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / io->Framerate, io->Framerate);
 
-		const float angle = (1 - std::expf((1 - SpaceManager::GetInstance().GetCurrentLevel()) * LAMBDA)) * (MAX_SPEED_STORM - MIN_SPEED_STORM) + MIN_SPEED_STORM;
+		const float angle = SpaceManager::GetInstance().GetStormSpeed();
 		ImGui::Text("Angle : %.8f", angle * 100000);
 
 		const float angleMax = MAX_SPEED_STORM;
