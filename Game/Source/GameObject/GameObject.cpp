@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "GameObject/GameObject.h"
 #include "Utils/Constants.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 #include <DirectXMath.h>
@@ -20,8 +21,8 @@ namespace RocketRace
 		if (!physicsBody.Actor()) return;
 
 		const PxTransform transform = physicsBody.Actor()->getGlobalPose();
-		const XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // PhysX est en repère main droite, le rendu en main gauche : X inversé
-		const XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // miroir X d'un quaternion : (x, -y, -z, w), écrit sous sa forme opposée (-x, y, z, -w) qui donne la même rotation
+		const XMMATRIX matTrans = XMMatrixTranslationFromVector(ToDirectX(transform.p));
+		const XMMATRIX matRotation = XMMatrixRotationQuaternion(ToDirectX(transform.q));
 
 		drawable->UpdateMatRotationTranslation(matRotation, matTrans);
 	}

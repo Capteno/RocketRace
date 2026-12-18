@@ -13,6 +13,12 @@ namespace RocketRace
 		return DirectX::XMVectorSet(-vector.x, vector.y, vector.z, 0.0f);
 	}
 
+	// Miroir X d'une rotation : (x, -y, -z, w), écrit sous sa forme opposée (-x, y, z, -w), qui donne la même rotation
+	inline DirectX::XMVECTOR ToDirectX(physx::PxQuat quat) noexcept
+	{
+		return DirectX::XMVectorSet(-quat.x, quat.y, quat.z, -quat.w);
+	}
+
 	inline physx::PxVec3 ToPhysX(DirectX::FXMVECTOR vector) noexcept
 	{
 		DirectX::XMFLOAT3 v;

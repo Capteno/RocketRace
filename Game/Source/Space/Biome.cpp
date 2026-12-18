@@ -109,17 +109,7 @@ namespace RocketRace
 		}
 
 		for (auto& visTrigger : visTriggers) {
-			// ===== Rotation DirectX 11 =====
-			PxTransform currentTransform = visTrigger->GetActor()->getGlobalPose();
-			XMFLOAT4 quaternion(-currentTransform.q.x, currentTransform.q.y, currentTransform.q.z, -currentTransform.q.w);
-			XMVECTOR xmQuaternion = XMLoadFloat4(&quaternion);
-			XMMATRIX rotationMatrix = XMMatrixRotationQuaternion(xmQuaternion);
-
-			// ===== Translation DirectX 11 =====
-			const XMMATRIX translationMatrix = XMMatrixTranslation(-currentTransform.p.x, currentTransform.p.y, currentTransform.p.z);
-
-			// ===== Mise à jour des matrices =====
-			visTrigger->GetDrawable()->UpdateMatRotationTranslation(rotationMatrix, translationMatrix);
+			visTrigger->SyncDrawableFromActor();
 			visTrigger->GetDrawable()->Draw();
 		}
 	}

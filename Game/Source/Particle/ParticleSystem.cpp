@@ -6,6 +6,7 @@
 #include "Particle/ParticleType.h"
 #include "Render/Texture/TextureManager.h"
 #include "Utils/Constants.h"
+#include "Utils/Conversions.h"
 #include "Utils/Random.h"
 
 #include <PxPhysicsAPI.h>
@@ -52,10 +53,7 @@ namespace RocketRace
 	{
 		// ===== Point d'émission derrière le véhicule =====
 		const PxTransform vehicleTransform = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose();
-		posSpawn = XMFLOAT3(-vehicleTransform.p.x, vehicleTransform.p.y, vehicleTransform.p.z);
-		posSpawn.x += vehicleTransform.q.getBasisVector2().x;
-		posSpawn.y += -vehicleTransform.q.getBasisVector2().y;
-		posSpawn.z += -vehicleTransform.q.getBasisVector2().z;
+		XMStoreFloat3(&posSpawn, ToDirectX(vehicleTransform.p - vehicleTransform.q.getBasisVector2()));
 
 		// ===== Débit selon la vitesse =====
 		const float speed = VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed();
@@ -69,8 +67,8 @@ namespace RocketRace
 		}
 
 		// ===== Axes de dispersion =====
-		particleDeviation0 = XMFLOAT3(-vehicleTransform.q.getBasisVector0().x, vehicleTransform.q.getBasisVector0().y, vehicleTransform.q.getBasisVector0().z);
-		particleDeviation1 = XMFLOAT3(-vehicleTransform.q.getBasisVector1().x, vehicleTransform.q.getBasisVector1().y, vehicleTransform.q.getBasisVector1().z);
+		XMStoreFloat3(&particleDeviation0, ToDirectX(vehicleTransform.q.getBasisVector0()));
+		XMStoreFloat3(&particleDeviation1, ToDirectX(vehicleTransform.q.getBasisVector1()));
 
 		// ===== Cycle des particules =====
 		KillParticles();

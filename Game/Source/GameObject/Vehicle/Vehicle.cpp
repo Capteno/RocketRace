@@ -7,6 +7,7 @@
 #include "PhysX/PhysXManager.h"
 #include "Render/PostFX/PostFXManager.h"
 #include "Utils/Constants.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -139,10 +140,10 @@ namespace RocketRace
 
 	void Vehicle::Update()
 	{
-		PxTransform transform = rigidBody->getGlobalPose();
+		const PxTransform transform = rigidBody->getGlobalPose();
 
-		XMMATRIX matTrans = XMMatrixTranslation(-transform.p.x, transform.p.y, transform.p.z); // DirectX est main gauche et PhysX main droite
-		XMMATRIX matRotation = XMMatrixRotationQuaternion(XMVectorSet(-transform.q.x, transform.q.y, transform.q.z, -transform.q.w)); // conversion main droite vers main gauche
+		const XMMATRIX matTrans = XMMatrixTranslationFromVector(ToDirectX(transform.p));
+		const XMMATRIX matRotation = XMMatrixRotationQuaternion(ToDirectX(transform.q));
 
 		drawable->UpdateMatRotationTranslation(matRotation, matTrans);
 	}

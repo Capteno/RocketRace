@@ -3,6 +3,7 @@
 
 #include "GameObject/Vehicle/VehicleManager.h"
 #include "Utils/Constants.h"
+#include "Utils/Conversions.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -74,15 +75,16 @@ namespace RocketRace
 			PxQuat rot = VehicleManager::GetInstance().GetVehicle()->GetRotation();
 			PxVec3 forward = rot.getBasisVector2();
 
-			XMVECTOR posNorm = XMVector3Normalize(XMVectorSet(-pos.x, pos.y, pos.z, 0.0f));
+			const XMVECTOR posDirectX = ToDirectX(pos);
+			XMVECTOR posNorm = XMVector3Normalize(posDirectX);
 
 			XMMATRIX rotationMatrix = XMMatrixRotationY(deviationAngle);
 			XMVECTOR deviation = 10.0f * posNorm;
 			deviation = XMVector3Transform(deviation, rotationMatrix);
 
-			posLight = XMVectorAdd(XMVectorSet(-pos.x, pos.y, pos.z, 1.0f), deviation);
+			posLight = XMVectorAdd(posDirectX, deviation);
 			dirLight = -deviation;
-			upLight = XMVectorSet(-forward.x, forward.y, forward.z, 0.0f);
+			upLight = ToDirectX(forward);
 
 			lightParams.position = posLight;
 			lightParams.diffuse = GetColor();

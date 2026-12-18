@@ -60,7 +60,7 @@ namespace RocketRace
 
 		const XMMATRIX rotationMatrix = XMMatrixRotationAxis(upLight, angleDeviation);
 		dirLight = XMVector3Transform(dirLight, rotationMatrix);
-		dirLight = XMVectorAdd(dirLight, -0.10f * XMVectorSet(-up.x, up.y, up.z, 0.0f));
+		dirLight = XMVectorAdd(dirLight, -0.10f * upLight);
 
 		lightParams.position = posLight;
 		UpdateView();

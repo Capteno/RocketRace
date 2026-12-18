@@ -10,6 +10,7 @@
 #include "MeshObject/VehicleMesh.h"
 #include "Resources/OBJLoader.h"
 #include "Utils/Constants.h"
+#include "Utils/Conversions.h"
 #include "Utils/Paths.h"
 
 #include <PxPhysicsAPI.h>
@@ -118,13 +119,7 @@ namespace RocketRace
 		PxShape* shape = nullptr;
 		vehicle->GetRigidDynamic()->getShapes(&shape, 1, static_cast<PxU32>(wheel));
 
-		PxQuat wheelQuat = shape->getLocalPose().q;
-
-		XMVECTOR wheelRotationQuaternion = XMVectorSet(wheelQuat.x, -wheelQuat.y, -wheelQuat.z, wheelQuat.w);
-
-		XMMATRIX matRotation = XMMatrixRotationQuaternion(wheelRotationQuaternion);
-
-		return matRotation;
+		return XMMatrixRotationQuaternion(ToDirectX(shape->getLocalPose().q));
 	}
 
 	// ==================================================================================================================================================== //
