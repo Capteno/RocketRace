@@ -2,6 +2,7 @@
 #include "Space/PlanetPlacement.h"
 
 #include "Utils/Constants.h"
+#include "Utils/Random.h"
 
 using namespace physx;
 
@@ -23,5 +24,12 @@ namespace RocketRace
 	{
 		const PxVec3 direction = SurfaceDirection(blenderQuat);
 		return PxTransform(direction * (RADIUS_PLANET + height), SurfaceRotation(direction));
+	}
+
+	PxTransform RandomizeRotation(PxTransform transform)
+	{
+		const float randomAngle = Random::Float(0.0f, 2.0f * PxPi);
+		transform.q = PxQuat(randomAngle, transform.p.getNormalized()) * transform.q;
+		return transform;
 	}
 } // namespace RocketRace

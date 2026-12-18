@@ -6,7 +6,6 @@
 #include "PhysX/PhysXManager.h"
 #include "Space/PlanetPlacement.h"
 #include "Utils/Constants.h"
-#include "Utils/Random.h"
 
 #include <PxPhysicsAPI.h>
 
@@ -81,12 +80,8 @@ namespace RocketRace
 
 	std::unique_ptr<GameObject> CreationWithBlender::CreateBiomeCollidersRectWithQuat(const Mesh& mesh, PxVec3 size, PxQuat quat, PxReal restitution, float addToRadius, ObjectType objectType, bool isActiveAtStart, bool hasRandomRotation) {
 		PxTransform transform = SurfaceTransform(quat, addToRadius);
-
-		// Rotation aléatoire autour de la normale pour varier l'aspect des objets
 		if (hasRandomRotation) {
-			const float randomAngle = Random::Float(0.0f, 2.0f * PxPi);
-			const PxQuat randomRotation(randomAngle, transform.p.getNormalized());
-			transform.q = randomRotation * transform.q;
+			transform = RandomizeRotation(transform);
 		}
 
 		return CreateBiomeCollidersRectWithTransform(mesh, transform, size, restitution, objectType, isActiveAtStart);

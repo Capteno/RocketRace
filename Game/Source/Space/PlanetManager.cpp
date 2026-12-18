@@ -15,6 +15,7 @@
 #include <PxPhysicsAPI.h>
 
 #include <memory>
+#include <utility>
 #include <vector>
 
 using namespace DirectX;
@@ -127,11 +128,8 @@ namespace RocketRace
 	// =============================================================== CHANGEMENT DE BIOME ================================================================ //
 	// ==================================================================================================================================================== //
 
-	// Échange les pointeurs du biome courant et de l'autre biome
 	void PlanetManager::UpdateCurrentBiome() noexcept {
-		Biome* temp = currentBiome;
-		currentBiome = otherBiome;
-		otherBiome = temp;
+		std::swap(currentBiome, otherBiome);
 	}
 
 	void PlanetManager::UpdatePhysXActors() {

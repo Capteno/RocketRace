@@ -19,6 +19,7 @@
 #include <climits>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 using namespace DirectX;
@@ -30,27 +31,33 @@ namespace RocketRace
 	{
 		constexpr const char* TREES_DIR = "Models/BiomeFroid/Arbres/";
 
-		// Tirés au hasard ; l'index choisit aussi la taille de la boîte dans InitForest
-		constexpr const char* FOREST_TREES[] = {
-			"BiomeFroid_Sapin.obj",
-			"BiomeFroid_ArbreSansFeuilles.obj",
-			"BiomeFroid_Spruce.obj",
-			"BiomeFroid_Arbre1.obj",
-			"BiomeFroid_Arbre2.obj",
-			"BiomeFroid_Arbre3.obj",
-			"BiomeFroid_Arbre4.obj",
-			"BiomeFroid_Arbre5.obj",
-			"BiomeFroid_Arbre6.obj",
-			"BiomeFroid_Arbre7.obj",
-			"BiomeFroid_Arbre8.obj",
-			"BiomeFroid_Arbre9.obj",
-			"BiomeFroid_Arbre10.obj",
-			"BiomeFroid_Arbre11.obj",
-			"BiomeFroid_Arbre12.obj",
-			"BiomeFroid_Arbre13.obj",
-			"BiomeFroid_Arbre14.obj",
-			"BiomeFroid_Arbre15.obj",
-			"BiomeFroid_Arbre16.obj"
+		struct ForestTree
+		{
+			const char* file;
+			PxVec3 colliderSize;	// demi-dimensions de la boîte de collision
+		};
+
+		// Tirés au hasard dans InitForest
+		const ForestTree FOREST_TREES[] = {
+			{ "BiomeFroid_Sapin.obj",				PxVec3(1.1f, 4.0f, 1.1f) },
+			{ "BiomeFroid_ArbreSansFeuilles.obj",	PxVec3(1.1f, 4.0f, 1.1f) },
+			{ "BiomeFroid_Spruce.obj",				PxVec3(1.1f, 4.0f, 1.1f) },
+			{ "BiomeFroid_Arbre1.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre2.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre3.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre4.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre5.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre6.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre7.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre8.obj",				PxVec3(1.25f, 4.0f, 1.25f) },
+			{ "BiomeFroid_Arbre9.obj",				PxVec3(1.25f, 4.0f, 1.25f) },
+			{ "BiomeFroid_Arbre10.obj",				PxVec3(1.5f, 1.5f, 1.5f) },		// grosse souche
+			{ "BiomeFroid_Arbre11.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre12.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre13.obj",				PxVec3(1.1f, 4.0f, 1.1f) },
+			{ "BiomeFroid_Arbre14.obj",				PxVec3(7.0f, 1.0f, 0.75f) },	// longue branche
+			{ "BiomeFroid_Arbre15.obj",				PxVec3(0.75f, 4.0f, 0.75f) },
+			{ "BiomeFroid_Arbre16.obj",				PxVec3(2.0f, 2.0f, 3.5f) }		// longue souche
 		};
 
 		constexpr const char* ROW_TREES[] = { "BiomeFroid_Arbre1.obj", "BiomeFroid_Arbre5.obj", "BiomeFroid_Arbre6.obj", "BiomeFroid_Arbre7.obj" };
@@ -237,77 +244,20 @@ namespace RocketRace
 	}
 
 	void ColdBiome::InitWalls() {
-		InitWall1();
-		InitWall2();
-		InitWall3();
-		InitWall4();
-		InitWall5();
-		InitTower1();
-		InitTower2();
-		InitTower3();
-	}
+		// Chaque élément : modèle <nom>.obj, collision <nom>Collider.obj, placements <nom>.txt
+		constexpr std::string_view WALLS[] = {
+			"BiomeFroid_Mur1", "BiomeFroid_Mur2", "BiomeFroid_Mur3", "BiomeFroid_Mur4", "BiomeFroid_Mur5",
+			"BiomeFroid_Tour1", "BiomeFroid_Tour2", "BiomeFroid_Tour3"
+		};
 
-	void ColdBiome::InitWall1() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Mur1.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur1.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Mur1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitWall2() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Mur2.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur2.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Mur2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitWall3() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Mur3.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur3.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Mur3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitWall4() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Mur4.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur4.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Mur4Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitWall5() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Mur5.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Mur5.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Mur5Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitTower1() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Tour1.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour1.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Tour1Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitTower2() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Tour2.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour2.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Tour2Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
-		}
-	}
-
-	void ColdBiome::InitTower3() {
-		const Mesh& mesh = MeshManager::GetInstance().Get("BiomeFroid_Tour3.obj", DataPath("Models/BiomeFroid/Murs/"));
-		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Tour3.txt"))) {
-			auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, "BiomeFroid_Tour3Collider.obj", DataPath("Models/BiomeFroid/Murs/"), quat, -0.3f, ObjectType::HardObject, false);
-			colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
+		const std::string wallsDir = DataPath("Models/BiomeFroid/Murs/");
+		for (const std::string_view wall : WALLS) {
+			const std::string name(wall);
+			const Mesh& mesh = MeshManager::GetInstance().Get(name + ".obj", wallsDir);
+			for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/" + name + ".txt"))) {
+				auto gameObject = CreationWithBlender::CreateBiomeCollidersCookedWithQuat(mesh, name + "Collider.obj", wallsDir, quat, -0.3f, ObjectType::HardObject, false);
+				colliders.emplace_back(std::move(gameObject), std::pair<int, int>(1, INT_MAX));
+			}
 		}
 	}
 
@@ -358,31 +308,12 @@ namespace RocketRace
 
 	void ColdBiome::InitForest() {
 		for (const PxQuat& quat : ReadPlacements(DataPath("Models/BlenderData/BiomeFroid/BiomeFroid_Sapin.txt"))) {
-			const int randomCount = Random::Int(0, static_cast<int>(std::size(FOREST_TREES)) - 1);
-			const Mesh& mesh = MeshManager::GetInstance().Get(FOREST_TREES[randomCount], DataPath(TREES_DIR));
-			PxVec3 size;
-			if (randomCount == 0 || randomCount == 1 || randomCount == 2 || randomCount == 15) {
-				size = PxVec3(1.1f, 4.0f, 1.1f);
-			}
-			else if (randomCount == 3 || randomCount == 4 || randomCount == 5 || randomCount == 6 || randomCount == 7 || randomCount == 8 || randomCount == 9 || randomCount == 13 || randomCount == 14 || randomCount == 17) {
-				size = PxVec3(0.75f, 4.0f, 0.75f);
-			}
-			else if (randomCount == 10 || randomCount == 11) {
-				size = PxVec3(1.25f, 4.0f, 1.25f);
-			}
-			else if (randomCount == 12) { // grosse souche (Arbre10)
-				size = PxVec3(1.5f, 1.5f, 1.5f);
-			}
-			else if (randomCount == 16) { // longue branche (Arbre14)
-				size = PxVec3(7.0f, 1.0f, 0.75f);
-			}
-			else if (randomCount == 18) { // longue souche (Arbre16)
-				size = PxVec3(2.0f, 2.0f, 3.5f);
-			}
+			const ForestTree& tree = FOREST_TREES[Random::Int(0, static_cast<int>(std::size(FOREST_TREES)) - 1)];
+			const Mesh& mesh = MeshManager::GetInstance().Get(tree.file, DataPath(TREES_DIR));
 
 			auto gameObject = CreationWithBlender::CreateBiomeCollidersRectWithQuat(
 					mesh,
-					size,
+					tree.colliderSize,
 					quat,
 					0.5f,
 					-0.3f,

@@ -12,4 +12,7 @@ namespace RocketRace
 
 	// Objet posé à RADIUS_PLANET + height du centre, dans la direction donnée par Blender
 	physx::PxTransform SurfaceTransform(physx::PxQuat blenderQuat, float height) noexcept;
+
+	// Même transform, tourné d'un angle aléatoire autour de la normale à la planète : varie l'aspect des objets posés
+	physx::PxTransform RandomizeRotation(physx::PxTransform transform);
 } // namespace RocketRace

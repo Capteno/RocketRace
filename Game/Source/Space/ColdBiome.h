@@ -33,14 +33,6 @@ namespace RocketRace
 		void InitIgloos();
 		void InitCastle();
 		void InitWalls();
-		void InitWall1();
-		void InitWall2();
-		void InitWall3();
-		void InitWall4();
-		void InitWall5();
-		void InitTower1();
-		void InitTower2();
-		void InitTower3();
 
 		// Props
 		void InitProps();
