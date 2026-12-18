@@ -72,6 +72,38 @@ BEGIN
     IDC_ROCKETRACE          "ROCKETRACE"
 END
 
+/////////////////////////////////////////////////////////////////////////////
+//
+// Version
+//
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "0c0c04e4"
+        BEGIN
+            VALUE "FileDescription", "RocketRace"
+            VALUE "FileVersion", "1.0.0"
+            VALUE "InternalName", "RocketRace"
+            VALUE "OriginalFilename", "RocketRace.exe"
+            VALUE "ProductName", "RocketRace"
+            VALUE "ProductVersion", "1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0c0c, 1252
+    END
+END
+
 #endif    // Français (Canada) resources
 /////////////////////////////////////////////////////////////////////////////
 

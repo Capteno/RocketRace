@@ -49,7 +49,7 @@ Assets/                  sources des assets, jamais distribuées
 ```
 
 Les fichiers écrits par le jeu sont dans le dossier `UserData\`, à côté de `RocketRace.exe` :
-`save.bin` (meilleur score), `imgui.ini` et `Cache/` (meshes et collisions PhysX précalculés,
+`save.bin` (meilleur score), `imgui.ini` (Debug seulement) et `Cache/` (meshes et collisions PhysX précalculés,
 régénérés automatiquement quand un modèle change ; on peut supprimer ce dossier sans risque).
 
 ## Contrôles (QWERTY ou AZERTY)
@@ -57,8 +57,8 @@ régénérés automatiquement quand un modèle change ; on peut supprimer ce dos
 | Touche | Action |
 |---|---|
 | W (Z en AZERTY) | Avancer |
-| A (Q en AZERTY) | Reculer |
-| D / S | Tourner à droite / à gauche |
+| S | Reculer |
+| A (Q en AZERTY) / D | Tourner à gauche / à droite |
 | Espace | Redresser le véhicule |
 | Échap (ou bouton pause en haut à droite) | Pause (réglage du volume dans le menu) |
 | Alt+Entrée | Plein écran |
@@ -66,19 +66,17 @@ régénérés automatiquement quand un modèle change ; on peut supprimer ce dos
 | C | Klaxon |
 | V | Caméra du véhicule (alterne FPS et TPS) |
 | B | Caméra arrière |
+
+### Debug seulement
+
+La version Release (et donc le zip) n'a ni ces touches ni la fenêtre ImGui de réglages.
+
+| Touche | Action |
+|---|---|
 | 1 | Effet pixélisation (6 s) |
 | 2 | Effet couleur arc-en-ciel (6 s) |
 | 3 | Effet nuit (6 s) |
 | 4 | Effet redimensionnement (6 s) |
 | 5 | Effet turbo (6 s) |
-
-## Effets graphiques
-
-| Effet | Utilisation |
-|---|---|
-| Transparence (1) | Tempête, particules du pot d'échappement |
-| Texture masking (1) | Masque sur la shadow map : informations lumineuses dans le tunnel |
-| Shadow map (2) | Toutes les lumières |
-| Radial blur (1) | Turbo, effet arc-en-ciel |
-| Bloom (2) | Phares avant et arrière pendant l'effet nuit |
-| FXAA (3) | En permanence |
+| F | Caméra libre (V pour revenir au véhicule) |
+| L | Caméra de niveau, vue de dessus (V pour revenir au véhicule) |

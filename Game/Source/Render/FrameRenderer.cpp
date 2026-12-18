@@ -120,6 +120,8 @@ namespace RocketRace
 
 		// ===== Interface =====
 		UIManager::GetInstance().Render();
-		ImGuiManager::GetInstance().Draw();
+#ifdef _DEBUG
+		ImGuiManager::GetInstance().Draw();	// fenêtre de debug, absente en Release
+#endif
 	}
 } // namespace RocketRace

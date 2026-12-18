@@ -118,7 +118,9 @@ namespace RocketRace
 
 		BonusMalusManager::GetInstance().Init();				// Initialisation des bonus/malus
 
-		ImGuiManager::GetInstance().Init();						// Initialisation de l'interface graphique
+#ifdef _DEBUG
+		ImGuiManager::GetInstance().Init();						// Fenêtre de debug ImGui, absente en Release
+#endif
 
 		AudioManager::GetInstance().Init();						// Initialisation du moteur audio
 

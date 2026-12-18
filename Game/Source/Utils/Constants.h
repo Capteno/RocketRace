@@ -14,6 +14,13 @@ namespace RocketRace
 
 	constexpr float CLEAR_COLOR[4] = { 0.5f, 0.5f, 0.5f, 0.5f };
 
+	// Outils de développement (caméras libre et de niveau) : Debug seulement
+#ifdef _DEBUG
+	constexpr bool IS_DEBUG_BUILD = true;
+#else
+	constexpr bool IS_DEBUG_BUILD = false;
+#endif
+
 	// ===================================================================== GAMEPLAY ===================================================================== //
 
 	// ===== Bonus / malus =====
@@ -45,7 +52,7 @@ namespace RocketRace
 	constexpr float EXIT_ABRUPT = 0.1f;
 
 	// ===== Caméra libre =====
-	constexpr bool FREE_CAMERA_ENABLED = true; // accessible avec la touche F
+	constexpr bool FREE_CAMERA_ENABLED = IS_DEBUG_BUILD; // accessible avec la touche F
 	constexpr float INIT_POS_X_FREE = 0.0f;
 	constexpr float INIT_POS_Y_FREE = 750.0f;
 	constexpr float INIT_POS_Z_FREE = 0.0f;
@@ -65,7 +72,7 @@ namespace RocketRace
 	constexpr float DIR_Y_MIN_FREE = -1.0f;
 
 	// ===== Caméra de niveau =====
-	constexpr bool LEVEL_CAMERA_ENABLED = true; // accessible avec la touche L
+	constexpr bool LEVEL_CAMERA_ENABLED = IS_DEBUG_BUILD; // accessible avec la touche L
 	constexpr float Y_DIFF_LEVEL = 300.0f;
 	constexpr float Z_DIFF_LEVEL = 0.0f;
 	constexpr float ORIENTATION_LEVEL = 0.0f * DirectX::XM_PI / 2.0f;
@@ -140,9 +147,9 @@ namespace RocketRace
 	// ===== Véhicule =====
 	const physx::PxQuat INIT_ROT_VEHICLE =
 		physx::PxQuat(physx::PxPi, physx::PxVec3(0.0f, 1.0f, 0.0f)) *
-		physx::PxQuat(2.4f * physx::PxPi / 6.0f, physx::PxVec3(1.0f, 0.0f, 0.0f));
+		physx::PxQuat(-2.4f * physx::PxPi / 6.0f, physx::PxVec3(1.0f, 0.0f, 0.0f));
 	const physx::PxTransform INIT_TRANSFORM_VEHICLE(
-		physx::PxVec3(0.0f, 210.0f, -563.0f),
+		physx::PxVec3(0.0f, 210.0f, 563.0f),
 		INIT_ROT_VEHICLE);
 	constexpr float DEFAULT_FRICTION = 1.0f; // adhérence des pneus hors glace
 	constexpr float ICE_FRICTION = 0.4f; // adhérence sur le lac gelé (zone IceIn)

@@ -80,10 +80,13 @@ namespace RocketRace
 	void PhysXManager::InitPhysics() {
 		// ===== Fondation, PVD et physique =====
 		pxFoundation = PxCreateFoundation(PX_PHYSICS_VERSION, pxAllocator, pxErrorCallback);
+#ifdef _DEBUG
+		// PhysX Visual Debugger, s'il tourne sur la machine : sans lui (Release), pxPvd reste nul et la scène n'a pas de client PVD
 		pxPvd = PxCreatePvd(*pxFoundation);
 
 		PxPvdTransport* transport = PxDefaultPvdSocketTransportCreate("127.0.0.1", 5425, 10);
 		pxPvd->connect(*transport, PxPvdInstrumentationFlag::eALL);
+#endif
 
 		pxPhysics = PxCreatePhysics(PX_PHYSICS_VERSION, *pxFoundation, PxTolerancesScale(), true, pxPvd);
 
