@@ -24,3 +24,32 @@ SamplerState linearClamp // linéaire en CLAMP : un post-effet ne doit pas lire 
 	AddressU = Clamp;
 	AddressV = Clamp;
 };
+
+// Luminance perçue d'une couleur (coefficients Rec. 709)
+float ComputeLuminance(float3 color)
+{
+	return dot(color, float3(0.2126, 0.7152, 0.0722));
+}
+
+// Taille d'un texel de sourceTexture, en uv
+float2 SourceTexelSize()
+{
+	uint width, height;
+	sourceTexture.GetDimensions(width, height);
+	return 1.0 / float2(width, height);
+}
+
+// Flou gaussien 1D de sourceTexture : radius texels de part et d'autre de uv, le long de texelStep (un texel en uv)
+float4 GaussianBlur(float2 uv, float2 texelStep, int radius)
+{
+	float4 blurredColor = 0;
+	float sumWeights = 0.0;
+	for (int i = -radius; i <= radius; i++)
+	{
+		const float x = (float) i / radius;
+		const float weight = exp(-0.5 * x * x);
+		blurredColor += sourceTexture.Sample(linearClamp, uv + i * texelStep) * weight;
+		sumWeights += weight;
+	}
+	return blurredColor / sumWeights;
+}

@@ -40,41 +40,13 @@ float4 ExtractBrightAreasPS(VSOutput input) : SV_Target
 // Étape 2 : Flou horizontal
 float4 BlurHorizontalPS(VSOutput input) : SV_Target
 {
-	int dimX, dimY;
-	sourceTexture.GetDimensions(dimX, dimY);
-    
-	float2 texelSize = float2(1.0 / dimX, 0.0);
-	float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
-	float sumWeights = 0.0;
-
-	// Appliquer un flou gaussien horizontal
-	for (int i = -BlurRadius; i <= BlurRadius; i++)
-	{
-		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += sourceTexture.Sample(linearClamp, input.uv + float2(i, 0.0) * texelSize) * weight;
-		sumWeights += weight;
-	}
-	return blurredColor / sumWeights;
+	return GaussianBlur(input.uv, float2(SourceTexelSize().x, 0.0), BlurRadius);
 }
 
 // Étape 3 : Flou vertical
 float4 BlurVerticalPS(VSOutput input) : SV_Target
 {
-	int dimX, dimY;
-	sourceTexture.GetDimensions(dimX, dimY);
-    
-	float2 texelSize = float2(0.0, 1.0 / dimY);
-	float4 blurredColor = float4(0.0, 0.0, 0.0, 0.0);
-	float sumWeights = 0.0;
-
-	// Appliquer un flou gaussien vertical
-	for (int i = -BlurRadius; i <= BlurRadius; i++)
-	{
-		float weight = exp(-0.5 * ((float) i / BlurRadius) * ((float) i / BlurRadius));
-		blurredColor += DIFFUSION * sourceTexture.Sample(linearClamp, input.uv + float2(0.0, i) * texelSize) * weight;
-		sumWeights += weight;
-	}
-	return blurredColor / sumWeights;
+	return DIFFUSION * GaussianBlur(input.uv, float2(0.0, SourceTexelSize().y), BlurRadius);
 }
 
 // Étape 4 : Combinaison avec la scène originale

@@ -8,14 +8,6 @@ cbuffer Params
 	float   padding;        // Ne sert à rien, garanti le multiple de 16
 }
 
-// Textures et samplers
-float ComputeLuminance(float3 color)
-{
-	const float3 luminanceWeights = float3(0.2126, 0.7152, 0.0722);
-
-	return dot(color, luminanceWeights);
-}
-
 static const int EDGE_STEP_COUNT = 10;
 static const float EDGE_STEPS[10] = { 1.0, 1.5, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 4.0 };
 static const float EDGE_GUESS = 8.0;

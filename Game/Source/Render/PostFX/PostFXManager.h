@@ -35,18 +35,14 @@ namespace RocketRace
 		std::unique_ptr<SimplePostFX> finishingPostFX;
 
 		std::unique_ptr<SimplePostFX>	pixelation;
-		std::unique_ptr<SimplePostFX>	distortion;
 		std::unique_ptr<RadialBlur>		radialBlur;
-		std::unique_ptr<SimplePostFX>	cursedRadialBlur;
 		std::unique_ptr<RainbowOutline>	rainbowOutline;
 		std::unique_ptr<Bloom>			bloom;
 		std::unique_ptr<FXAA>			fxaa;
 
 		// Activation des effets
 		bool isPixelationEnabled		= false;
-		bool isDistortionEnabled		= false;
 		bool isRadialBlurEnabled		= false;
-		bool isCursedRadialBlurEnabled	= false;
 		bool isBloomEnabled				= false;
 		bool isFXAAEnabled				= true;
 		bool isRainbowOutlineEnabled	= false;
@@ -74,17 +70,13 @@ namespace RocketRace
 
 		// ===== Activation des effets =====
 		void SetPixelationEnabled(bool value) noexcept			{ isPixelationEnabled = value; }
-		void SetDistortionEnabled(bool value) noexcept			{ isDistortionEnabled = value; }
 		void SetRadialBlurEnabled(bool value) noexcept			{ isRadialBlurEnabled = value; }
-		void SetCursedRadialBlurEnabled(bool value) noexcept	{ isCursedRadialBlurEnabled = value; }
 		void SetBloomEnabled(bool value) noexcept				{ isBloomEnabled = value; }
 		void SetFXAAEnabled(bool value) noexcept				{ isFXAAEnabled = value; }
 		void SetRainbowOutlineEnabled(bool value) noexcept		{ isRainbowOutlineEnabled = value; }
 
 		bool IsPixelationEnabled() const noexcept			{ return isPixelationEnabled; }
-		bool IsDistortionEnabled() const noexcept			{ return isDistortionEnabled; }
 		bool IsRadialBlurEnabled() const noexcept			{ return isRadialBlurEnabled; }
-		bool IsCursedRadialBlurEnabled() const noexcept		{ return isCursedRadialBlurEnabled; }
 		bool IsBloomEnabled() const noexcept				{ return isBloomEnabled; }
 		bool IsFXAAEnabled() const noexcept					{ return isFXAAEnabled; }
 		bool IsRainbowOutlineEnabled() const noexcept		{ return isRainbowOutlineEnabled; }

@@ -393,10 +393,6 @@ namespace RocketRace
 			if (ImGui::Checkbox("Pixelation", &isPixelationEnabled))
 				PostFXManager::GetInstance().SetPixelationEnabled(isPixelationEnabled);
 
-			bool isDistortionEnabled = PostFXManager::GetInstance().IsDistortionEnabled();
-			if (ImGui::Checkbox("Distortion", &isDistortionEnabled))
-				PostFXManager::GetInstance().SetDistortionEnabled(isDistortionEnabled);
-
 			bool isRadialBlurEnabled = PostFXManager::GetInstance().IsRadialBlurEnabled();
 			if (ImGui::Checkbox("Radial Blur", &isRadialBlurEnabled))
 				PostFXManager::GetInstance().SetRadialBlurEnabled(isRadialBlurEnabled);
@@ -413,10 +409,6 @@ namespace RocketRace
 
 				ImGui::Separator();
 			}
-
-			bool isCursedRadialBlurEnabled = PostFXManager::GetInstance().IsCursedRadialBlurEnabled();
-			if (ImGui::Checkbox("Cursed Radial Blur", &isCursedRadialBlurEnabled))
-				PostFXManager::GetInstance().SetCursedRadialBlurEnabled(isCursedRadialBlurEnabled);
 
 			bool isRainbowOutlineEnabled = PostFXManager::GetInstance().IsRainbowOutlineEnabled();
 			if (ImGui::Checkbox("Rainbow Outline", &isRainbowOutlineEnabled))

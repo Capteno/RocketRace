@@ -25,9 +25,7 @@ namespace RocketRace
 		finishingPostFX = std::make_unique<SimplePostFX>("FinishingPostFX");
 
 		pixelation			= std::make_unique<SimplePostFX>("Pixelation");
-		distortion			= std::make_unique<SimplePostFX>("Distortion");
 		radialBlur			= std::make_unique<RadialBlur>();
-		cursedRadialBlur	= std::make_unique<SimplePostFX>("CursedRadialBlur");
 		rainbowOutline		= std::make_unique<RainbowOutline>();
 		bloom				= std::make_unique<Bloom>();
 		fxaa				= std::make_unique<FXAA>();
@@ -90,22 +88,10 @@ namespace RocketRace
 			pixelation->Draw();
 		}
 
-		if (isDistortionEnabled)
-		{
-			SwapTargets();
-			distortion->Draw();
-		}
-
 		if (isRadialBlurEnabled || radialBlur->GetBlurLevel() > 0.0)
 		{
 			SwapTargets();
 			radialBlur->Draw();
-		}
-
-		if (isCursedRadialBlurEnabled)
-		{
-			SwapTargets();
-			cursedRadialBlur->Draw();
 		}
 
 		if (isRainbowOutlineEnabled)

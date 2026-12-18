@@ -692,12 +692,6 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="Shaders\CursedRadialBlur.fx">
-      <Filter>Shader\PostFX</Filter>
-    </FxCompile>
-    <FxCompile Include="Shaders\Distortion.fx">
-      <Filter>Shader\PostFX</Filter>
-    </FxCompile>
     <FxCompile Include="Shaders\Pixelation.fx">
       <Filter>Shader\PostFX</Filter>
     </FxCompile>
