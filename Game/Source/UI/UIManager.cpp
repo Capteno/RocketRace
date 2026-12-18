@@ -378,20 +378,7 @@ namespace RocketRace
 
 		case GameState::Game:	// UI en jeu
 			isFirstEndScreenCall = true;
-
-			ShowUIObject(ObjectId::MiniMapArrow);
-
-			UpdateUIBar(BarId::Storm, SpaceManager::GetInstance().GetPercent());
-			ShowUIBar(BarId::Storm);
-			ShowUIObject(ObjectId::Skull);
-			ShowUIObject(ObjectId::Car);
-
-			UpdateBonusMalusUI();
-
-			ShowUIObject(ObjectId::PauseButton);
-
-			ShowUIObject(ObjectId::Speed);
-			ShowUIObject(ObjectId::Chrono);
+			ShowGameHUD();
 			UpdateUIText(ObjectId::Speed, std::to_wstring(static_cast<int>(std::abs(VehicleManager::GetInstance().GetVehicle()->GetCurrentSpeed() * 2))) + L" km/h");
 			UpdateUIText(ObjectId::Chrono, std::format(L"Elapsed Time : {:.3f} sec", Chronometer::GetInstance().Elapsed()));
 
@@ -400,20 +387,7 @@ namespace RocketRace
 
 		case GameState::Pause:	// UI de pause par-dessus l'UI en jeu
 			isFirstEndScreenCall = true;
-
-			ShowUIObject(ObjectId::MiniMapArrow);
-
-			UpdateUIBar(BarId::Storm, SpaceManager::GetInstance().GetPercent());
-			ShowUIBar(BarId::Storm);
-			ShowUIObject(ObjectId::Skull);
-			ShowUIObject(ObjectId::Car);
-
-			UpdateBonusMalusUI();
-
-			ShowUIObject(ObjectId::PauseButton);
-
-			ShowUIObject(ObjectId::Speed);
-			ShowUIObject(ObjectId::Chrono);
+			ShowGameHUD();
 
 			// Menu pause
 			ShowUIObject(ObjectId::PauseTitle);
@@ -574,6 +548,22 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 	// ===================================================== BONUS/MALUS ET TEMPS AU DEMI-TOUR ============================================================ //
 	// ==================================================================================================================================================== //
+
+	void UIManager::ShowGameHUD() {
+		ShowUIObject(ObjectId::MiniMapArrow);
+
+		UpdateUIBar(BarId::Storm, SpaceManager::GetInstance().GetPercent());
+		ShowUIBar(BarId::Storm);
+		ShowUIObject(ObjectId::Skull);
+		ShowUIObject(ObjectId::Car);
+
+		UpdateBonusMalusUI();
+
+		ShowUIObject(ObjectId::PauseButton);
+
+		ShowUIObject(ObjectId::Speed);
+		ShowUIObject(ObjectId::Chrono);
+	}
 
 	void UIManager::UpdateBonusMalusUI() {
 		const BonusMalusManager& bonusMalus = BonusMalusManager::GetInstance();

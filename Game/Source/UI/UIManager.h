@@ -81,6 +81,8 @@ namespace RocketRace
 		float ScaleX() const noexcept { return static_cast<float>(width) / originalWidth; }
 		float ScaleY() const noexcept { return static_cast<float>(height) / originalHeight; }
 
+		void ShowGameHUD();	// HUD commun à l'UI en jeu et à l'UI de pause
+
 	public:
 		// ===== Cycle de vie =====
 		void Init();

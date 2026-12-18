@@ -56,6 +56,9 @@ namespace RocketRace
 		// Sprites par clé (indice), avec leur visibilité
 		std::vector<std::pair<std::unique_ptr<Sprite>, bool>> sprites;
 
+		// Sprite placé en pixels ; dx et dy à 0 : dimensions de la texture
+		size_t AddScreenSprite(ID3D11ShaderResourceView* texture, int x, int y, int dx, int dy);
+
 	public:
 		// ===== Cycle de vie =====
 		explicit SpriteRenderer(const std::string& shaderName = "Sprite");
@@ -70,6 +73,7 @@ namespace RocketRace
 		void Hide(size_t key) noexcept { sprites[key].second = false; }
 		void Show(size_t key) noexcept { sprites[key].second = true; }
 
+		// Position en pixels convertie en coordonnées logiques : le pixel (0, 0) vaut (-1, 1)
 		void Move(size_t key, float newX, float newY) noexcept
 		{
 			const float x = newX * 2.0f / device->GetWidth() - 1.0f;

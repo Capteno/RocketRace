@@ -11,7 +11,6 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
-#include <vector>
 
 namespace RocketRace
 {
@@ -65,18 +64,11 @@ namespace RocketRace
 
 	// Oublie les canaux terminés puis fait avancer FMOD
 	void AudioManager::UpdateFmod() {
-		std::vector<std::map<int, FMOD::Channel*>::iterator> stoppedChannels;
-		for (auto it = channels.begin(), itEnd = channels.end(); it != itEnd; ++it) {
+		std::erase_if(channels, [](const auto& channel) {
 			bool isPlaying = false;
-			it->second->isPlaying(&isPlaying);
-			if (!isPlaying) {
-				stoppedChannels.push_back(it);
-			}
-		}
-
-		for (auto& it : stoppedChannels) {
-			channels.erase(it);
-		}
+			channel.second->isPlaying(&isPlaying);
+			return !isPlaying;
+		});
 
 		ErrorCheck(studioSystem->update());
 	}

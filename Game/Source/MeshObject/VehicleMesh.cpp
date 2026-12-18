@@ -19,32 +19,23 @@ namespace RocketRace
 {
 	DirectX::XMMATRIX VehicleMesh::SubmeshWorld(size_t i) const
 	{
-		XMMATRIX frontWheelsRotation = XMMatrixIdentity();
-		XMMATRIX matWheelTranslation = XMMatrixIdentity();
-		XMMATRIX matTranslationInv = XMMatrixIdentity();
+		const XMMATRIX world = matTranslationInit * transform.World();
 
-		if (i == 0 || i == 1 || i == 2) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::FrontLeft);
-			matWheelTranslation = XMMatrixTranslation(posWheelFrontLeft.x, posWheelFrontLeft.y, posWheelFrontLeft.z);
-			matTranslationInv = XMMatrixTranslation(-posWheelFrontLeft.x, -posWheelFrontLeft.y, -posWheelFrontLeft.z);
-		}
-		else if (i == 3 || i == 4 || i == 5) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::BackLeft);
-			matWheelTranslation = XMMatrixTranslation(posWheelBackLeft.x, posWheelBackLeft.y, posWheelBackLeft.z);
-			matTranslationInv = XMMatrixTranslation(-posWheelBackLeft.x, -posWheelBackLeft.y, -posWheelBackLeft.z);
-		}
-		else if (i == 14 || i == 15 || i == 16) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::FrontRight);
-			matWheelTranslation = XMMatrixTranslation(posWheelFrontRight.x, posWheelFrontRight.y, posWheelFrontRight.z);
-			matTranslationInv = XMMatrixTranslation(-posWheelFrontRight.x, -posWheelFrontRight.y, -posWheelFrontRight.z);
-		}
-		else if (i == 17 || i == 18 || i == 19) {
-			frontWheelsRotation = VehicleManager::GetInstance().GetWheelRotation(VehicleManager::Wheel::BackRight);
-			matWheelTranslation = XMMatrixTranslation(posWheelBackRight.x, posWheelBackRight.y, posWheelBackRight.z);
-			matTranslationInv = XMMatrixTranslation(-posWheelBackRight.x, -posWheelBackRight.y, -posWheelBackRight.z);
-		}
+		// Sous-mesh d'une roue : tourné comme la roue PhysX, autour du centre de la roue
+		const auto wheelWorld = [&world](VehicleManager::Wheel wheel, const XMFLOAT3& center) {
+			return XMMatrixTranslation(-center.x, -center.y, -center.z)
+				* VehicleManager::GetInstance().GetWheelRotation(wheel)
+				* XMMatrixTranslation(center.x, center.y, center.z)
+				* world;
+		};
 
-		return matTranslationInv * frontWheelsRotation * matWheelTranslation * matTranslationInit * transform.World();
+		switch (i) {
+		case 0: case 1: case 2:		return wheelWorld(VehicleManager::Wheel::FrontLeft, posWheelFrontLeft);
+		case 3: case 4: case 5:		return wheelWorld(VehicleManager::Wheel::BackLeft, posWheelBackLeft);
+		case 14: case 15: case 16:	return wheelWorld(VehicleManager::Wheel::FrontRight, posWheelFrontRight);
+		case 17: case 18: case 19:	return wheelWorld(VehicleManager::Wheel::BackRight, posWheelBackRight);
+		default:					return world;
+		}
 	}
 
 	VehicleMesh::VehicleMesh(const ILoader& loader) : MeshObject{loader}

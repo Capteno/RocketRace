@@ -64,73 +64,38 @@ namespace RocketRace
 
 	size_t SpriteRenderer::AddSprite(std::string textureName, int requestedX, int requestedY, int requestedDx, int requestedDy)
 	{
-		float x, y, dx, dy;
-		float factorX, factorY;
-
-		std::wstring ws(textureName.begin(), textureName.end());
-		std::unique_ptr<Sprite> sprite = std::make_unique<Sprite>();
-		sprite->textureD3D = TextureManager::GetInstance().Get(ws.c_str())->GetD3DTexture();
-
-		// Dimensions de la texture si requestedDx et requestedDy sont à 0
-		if (requestedDx == 0 && requestedDy == 0)
-		{
-			D3D11_TEXTURE2D_DESC desc;
-			DXCreate::TextureFromView(sprite->textureD3D)->GetDesc(&desc);
-			dx = static_cast<float>(desc.Width);
-			dy = static_cast<float>(desc.Height);
-		}
-		else
-		{
-			dx = static_cast<float>(requestedDx);
-			dy = static_cast<float>(requestedDy);
-		}
-
-		// Dimension en facteur
-		factorX = dx * 2.0f / device->GetWidth();
-		factorY = dy * 2.0f / device->GetHeight();
-
-		// Position en coordonnées logiques : le pixel (0, 0) vaut (-1, 1)
-		x = static_cast<float>(requestedX);
-		y = static_cast<float>(requestedY);
-		float posX = x * 2.0f / device->GetWidth() - 1.0f;
-		float posY = 1.0f - y * 2.0f / device->GetHeight();
-
-		sprite->matScaling = XMMatrixScaling(factorX, factorY, 1.0f);
-		sprite->matRotation = XMMatrixIdentity();
-		sprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
-
-		const size_t n = sprites.size();
-		sprites.push_back(std::pair{ std::move(sprite), true });
-		return n;
+		const std::wstring ws(textureName.begin(), textureName.end());
+		return AddScreenSprite(TextureManager::GetInstance().Get(ws.c_str())->GetD3DTexture(), requestedX, requestedY, requestedDx, requestedDy);
 	}
 
 	size_t SpriteRenderer::AddSpriteText(ID3D11ShaderResourceView* texture, int requestedX, int requestedY)
 	{
+		return AddScreenSprite(texture, requestedX, requestedY, 0, 0);
+	}
+
+	size_t SpriteRenderer::AddScreenSprite(ID3D11ShaderResourceView* texture, int x, int y, int dx, int dy)
+	{
 		std::unique_ptr<Sprite> sprite = std::make_unique<Sprite>();
 		sprite->textureD3D = texture;
 
-		D3D11_TEXTURE2D_DESC desc;
-		DXCreate::TextureFromView(sprite->textureD3D)->GetDesc(&desc);
-		const float dx = static_cast<float>(desc.Width);
-		const float dy = static_cast<float>(desc.Height);
+		float width = static_cast<float>(dx);
+		float height = static_cast<float>(dy);
+		if (dx == 0 && dy == 0)
+		{
+			D3D11_TEXTURE2D_DESC desc;
+			DXCreate::TextureFromView(texture)->GetDesc(&desc);
+			width = static_cast<float>(desc.Width);
+			height = static_cast<float>(desc.Height);
+		}
 
-		// Dimension en facteur
-		const float factorX = dx * 2.0f / device->GetWidth();
-		const float factorY = dy * 2.0f / device->GetHeight();
-
-		// Position en coordonnées logiques : le pixel (0, 0) vaut (-1, 1)
-		const float x = static_cast<float>(requestedX);
-		const float y = static_cast<float>(requestedY);
-		const float posX = x * 2.0f / device->GetWidth() - 1.0f;
-		const float posY = 1.0f - y * 2.0f / device->GetHeight();
-
-		sprite->matScaling = XMMatrixScaling(factorX, factorY, 1.0f);
+		// Taille en coordonnées logiques : l'écran mesure 2 de large et 2 de haut
+		sprite->matScaling = XMMatrixScaling(width * 2.0f / device->GetWidth(), height * 2.0f / device->GetHeight(), 1.0f);
 		sprite->matRotation = XMMatrixIdentity();
-		sprite->matTranslation = XMMatrixTranslation(posX, posY, 0.0f);
 
-		const size_t n = sprites.size();
+		const size_t key = sprites.size();
 		sprites.push_back(std::pair{ std::move(sprite), true });
-		return n;
+		Move(key, static_cast<float>(x), static_cast<float>(y));
+		return key;
 	}
 
 	size_t SpriteRenderer::AddPanel(const std::string& textureName, const XMFLOAT3& position, float requestedDx, float requestedDy)

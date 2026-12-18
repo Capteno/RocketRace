@@ -41,62 +41,40 @@ namespace RocketRace
 
 	void VehicleManager::HandleInput() {
 		if (CameraManager::GetInstance().GetCurrentCameraType() != CameraType::Free) {
+			InputManager& input = InputManager::GetInstance();
 
-			if (InputManager::GetInstance().IsKeyPressed(DIK_SPACE) && vehicle->GetCurrentSpeed() < 0.2) {
+			if (input.IsKeyPressed(DIK_SPACE) && vehicle->GetCurrentSpeed() < 0.2) {
 				SideUpVehicle();
 			}
 
-			if (InputManager::GetInstance().IsKeyPressed(DIK_W) || InputManager::GetInstance().IsKeyPressed(DIK_Z)) {
-				vehicle->SetAccelKeyPressed(true);
-			}
-			else {
-				vehicle->SetAccelKeyPressed(false);
-			}
+			vehicle->SetAccelKeyPressed(input.IsKeyPressed(DIK_W) || input.IsKeyPressed(DIK_Z));
+			vehicle->SetBrakeKeyPressed(input.IsKeyPressed(DIK_S));
+			vehicle->SetLeftKeyPressed(input.IsKeyPressed(DIK_A) || input.IsKeyPressed(DIK_Q));
+			vehicle->SetRightKeyPressed(input.IsKeyPressed(DIK_D));
 
-			if (InputManager::GetInstance().IsKeyPressed(DIK_S)) {
-				vehicle->SetBrakeKeyPressed(true);
-			}
-			else {
-				vehicle->SetBrakeKeyPressed(false);
-			}
-
-			if (InputManager::GetInstance().IsKeyPressed(DIK_A) || InputManager::GetInstance().IsKeyPressed(DIK_Q)) {
-				vehicle->SetLeftKeyPressed(true);
-			}
-			else {
-				vehicle->SetLeftKeyPressed(false);
-			}
-
-			if (InputManager::GetInstance().IsKeyPressed(DIK_D)) {
-				vehicle->SetRightKeyPressed(true);
-			}
-			else {
-				vehicle->SetRightKeyPressed(false);
-			}
-
-			if (InputManager::GetInstance().IsKeyReleased(DIK_C)) {
+			if (input.IsKeyReleased(DIK_C)) {
 				AudioManager::GetInstance().PlayLoadedEvent("event:/Event/Klaxon");
 			}
 
 #ifdef _DEBUG
 			// Touches de test : déclenchent les bonus/malus sans les ramasser
-			if (InputManager::GetInstance().IsKeyReleased(DIK_1)) {
+			if (input.IsKeyReleased(DIK_1)) {
 				BonusMalusManager::GetInstance().Pixelation();
 			}
 
-			if (InputManager::GetInstance().IsKeyReleased(DIK_2)) {
+			if (input.IsKeyReleased(DIK_2)) {
 				BonusMalusManager::GetInstance().RainbowOutline();
 			}
 
-			if (InputManager::GetInstance().IsKeyReleased(DIK_3)) {
+			if (input.IsKeyReleased(DIK_3)) {
 				BonusMalusManager::GetInstance().Night();
 			}
 
-			if (InputManager::GetInstance().IsKeyReleased(DIK_4)) {
+			if (input.IsKeyReleased(DIK_4)) {
 				BonusMalusManager::GetInstance().Resize();
 			}
 
-			if (InputManager::GetInstance().IsKeyReleased(DIK_5)) {
+			if (input.IsKeyReleased(DIK_5)) {
 				BonusMalusManager::GetInstance().Boost(BoostTier::Boost);
 			}
 #endif
