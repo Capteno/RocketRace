@@ -142,27 +142,14 @@ namespace RocketRace
 		const PxVec3 vehiclePosition = VehicleManager::GetInstance().GetVehicle()->GetRigidDynamic()->getGlobalPose().p;
 		const PxBounds3 bounds = actor->getWorldBounds();
 
-		const PxVec3 closestPointVehicle(
-			PxClamp(vehiclePosition.x, bounds.minimum.x, bounds.maximum.x),
-			PxClamp(vehiclePosition.y, bounds.minimum.y, bounds.maximum.y),
-			PxClamp(vehiclePosition.z, bounds.minimum.z, bounds.maximum.z)
-		);
-
-		const float distanceSquaredVehicle = (vehiclePosition - closestPointVehicle).magnitudeSquared();
+		const float distanceSquaredVehicle = (vehiclePosition - bounds.closestPoint(vehiclePosition)).magnitudeSquared();
 		float distanceSquaredCamera = 1000.0f;
 
 		// ===== Caméra =====
 		if (!isHighCam)
 		{
 			const PxVec3 cameraPosition = CameraManager::GetInstance().GetCurrentVehicleCamera()->GetTransformCamera().p;
-
-			const PxVec3 closestPointCamera(
-				PxClamp(cameraPosition.x, bounds.minimum.x, bounds.maximum.x),
-				PxClamp(cameraPosition.y, bounds.minimum.y, bounds.maximum.y),
-				PxClamp(cameraPosition.z, bounds.minimum.z, bounds.maximum.z)
-			);
-
-			distanceSquaredCamera = (cameraPosition - closestPointCamera).magnitudeSquared();
+			distanceSquaredCamera = (cameraPosition - bounds.closestPoint(cameraPosition)).magnitudeSquared();
 		}
 
 		if (distanceSquaredVehicle <= (5.0f) * (5.0f) || distanceSquaredCamera <= (0.1f) * (0.1f)) {
@@ -178,7 +165,7 @@ namespace RocketRace
 
 	PhysicsBody PhysXManager::CreateBoxRigidDynamic(PxTransform transform, PxVec3 size, float density, ObjectType objectType) {
 		const PxBoxGeometry boxGeometry(size.x, size.y, size.z);
-		PxRigidDynamic* boxRigidDynamic = PxCreateDynamic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial(), density);
+		PxRigidDynamic* boxRigidDynamic = PxCreateDynamic(*pxPhysics, transform, boxGeometry, *pxMaterial, density);
 
 		if (boxRigidDynamic) {
 			PxShape* shape = nullptr;
@@ -193,7 +180,7 @@ namespace RocketRace
 
 	PhysicsBody PhysXManager::CreateBoxRigidStatic(PxTransform transform, PxVec3 size, bool isTrigger, ObjectType objectType) {
 		const PxBoxGeometry boxGeometry(PxVec3(size.x, size.y, size.z));
-		PxRigidStatic* boxRigidStatic = PxCreateStatic(*PhysXManager::GetInstance().GetPhysics(), transform, boxGeometry, *PhysXManager::GetInstance().GetMaterial());
+		PxRigidStatic* boxRigidStatic = PxCreateStatic(*pxPhysics, transform, boxGeometry, *pxMaterial);
 
 		if (boxRigidStatic) {
 			PxShape* shape = nullptr;
@@ -202,7 +189,7 @@ namespace RocketRace
 			PxShapeFlags flags = shape->getFlags();
 
 			if (!isTrigger) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.0f, 1.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
+				PxMaterial* wallMaterial = pxPhysics->createMaterial(0.5f, 0.0f, 1.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				shape->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
@@ -232,10 +219,10 @@ namespace RocketRace
 	// ==================================================================================================================================================== //
 
 	PhysicsBody PhysXManager::CreateSphereRigidDynamic(PxTransform transform, float radius, ObjectType objectType) {
-		PxRigidDynamic* sphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+		PxRigidDynamic* sphereRigidDynamic = pxPhysics->createRigidDynamic(transform);
 
 		if (sphereRigidDynamic) {
-			PxShape* shapeSphereRigidDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeSphereRigidDynamic = pxPhysics->createShape(PxSphereGeometry(radius), *pxMaterial);
 
 			if (shapeSphereRigidDynamic) {
 				PxFilterData sphereRigidDynamicFilterData;
@@ -250,13 +237,13 @@ namespace RocketRace
 	}
 
 	PhysicsBody PhysXManager::CreateSphereRigidStatic(PxTransform transform, float radius, ObjectType objectType) {
-		PxRigidStatic* sphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		PxRigidStatic* sphereRigidStatic = pxPhysics->createRigidStatic(transform);
 
 		if (sphereRigidStatic) {
-			PxShape* shapeSphereRigidStatic = PhysXManager::GetInstance().GetPhysics()->createShape(PxSphereGeometry(radius), *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeSphereRigidStatic = pxPhysics->createShape(PxSphereGeometry(radius), *pxMaterial);
 
 			if (shapeSphereRigidStatic) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
+				PxMaterial* wallMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
 				shapeSphereRigidStatic->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
 
@@ -283,11 +270,11 @@ namespace RocketRace
 			return PhysicsBody();
 		}
 
-		PxRigidDynamic* rigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createRigidDynamic(transform);
+		PxRigidDynamic* rigidCookedDynamic = pxPhysics->createRigidDynamic(transform);
 		if (rigidCookedDynamic) {
 			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity));
 			const PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
-			PxShape* shapeRigidCookedDynamic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeRigidCookedDynamic = pxPhysics->createShape(geom, *pxMaterial);
 
 			if (shapeRigidCookedDynamic) {
 				PxFilterData rigidStaticFilterData;
@@ -309,14 +296,14 @@ namespace RocketRace
 			return PhysicsBody();
 		}
 
-		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		PxRigidStatic* rigidCookedStatic = pxPhysics->createRigidStatic(transform);
 		if (rigidCookedStatic) {
 			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale, RADIUS_PLANET + diffScale), PxQuat(PxIdentity));
 			const PxTriangleMeshGeometry geom(triangleMesh, scaleObjPhysX);
-			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeRigidCookedStatic = pxPhysics->createShape(geom, *pxMaterial);
 
 			if (shapeRigidCookedStatic) {
-				PxMaterial* wallMaterial = PhysXManager::GetInstance().GetPhysics()->createMaterial(0.5f, 0.5f, 0.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
+				PxMaterial* wallMaterial = pxPhysics->createMaterial(0.5f, 0.5f, 0.0f); // Matériau rebondissant : baisser la dernière valeur pour moins de rebond
 				wallMaterial->setRestitutionCombineMode(PxCombineMode::eMAX);
 				shapeRigidCookedStatic->setMaterials(&wallMaterial, 1);
 				wallMaterial->release();
@@ -350,11 +337,11 @@ namespace RocketRace
 			return PhysicsBody();
 		}
 
-		PxRigidStatic* rigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createRigidStatic(transform);
+		PxRigidStatic* rigidCookedStatic = pxPhysics->createRigidStatic(transform);
 		if (rigidCookedStatic) {
 			const PxMeshScale scaleObjPhysX(PxVec3(RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f, RADIUS_PLANET + 0.3f), PxQuat(PxIdentity));
 			const PxConvexMeshGeometry geom(convexMesh, scaleObjPhysX);
-			PxShape* shapeRigidCookedStatic = PhysXManager::GetInstance().GetPhysics()->createShape(geom, *PhysXManager::GetInstance().GetMaterial());
+			PxShape* shapeRigidCookedStatic = pxPhysics->createShape(geom, *pxMaterial);
 
 			if (shapeRigidCookedStatic) {
 				PxShapeFlags flags = shapeRigidCookedStatic->getFlags();

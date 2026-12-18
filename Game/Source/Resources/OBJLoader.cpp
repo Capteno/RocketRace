@@ -5,6 +5,7 @@
 #include "Utils/Paths.h"
 
 #include <cerrno>
+#include <concepts>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -13,7 +14,6 @@
 #include <stdexcept>
 #include <string>
 #include <system_error>
-#include <vector>
 
 using namespace DirectX;
 
@@ -62,6 +62,25 @@ namespace
 				iss >> std::dec >> f3;
 			}
 		}
+	}
+
+	// Passe chaque ligne à process, terminée par '\0' : ProcessOBJLine et ProcessMATLine lisent jusqu'à ce caractère.
+	// Renvoie false si le fichier n'a pas pu être ouvert ou s'il est vide.
+	bool ForEachLine(std::istream& file, std::invocable<const std::string&> auto&& process)
+	{
+		std::string line;
+		if (!std::getline(file, line))
+		{
+			return false;
+		}
+
+		do
+		{
+			line.push_back('\0');
+			process(line);
+		} while (std::getline(file, line));
+
+		return true;
 	}
 }
 
@@ -137,49 +156,10 @@ namespace RocketRace
 
 	bool OBJLoader::ReadOBJFile(const std::string& fileName)
 	{
-		std::ifstream file(fileName, std::ifstream::in);
-
-		// ===== Lecture du fichier en mémoire tampon =====
-		if (!file.is_open())
+		std::ifstream file(fileName);
+		if (!ForEachLine(file, [this](const std::string& line) { ProcessOBJLine(line); }))
 		{
 			return false;
-		}
-
-		file.seekg(0, std::ios::end);
-		const int dimension = static_cast<int>(file.tellg());
-		file.seekg(0, std::ios::beg);
-		if (dimension <= 0)
-		{
-			return false;
-		}
-
-		std::vector<char> buffer(dimension);	// Initialisé à '\0'
-
-		file.read(buffer.data(), dimension);
-
-		// ===== Extraction des informations, ligne par ligne =====
-		std::string str;
-		str.reserve(dimension);
-		int position = 0;
-
-		while (position < dimension)
-		{
-			// Le (les) caractère(s) de fin de ligne peuvent changer selon les formats
-			while (position < dimension && buffer[position] != '\n')
-			{
-				str.push_back(buffer[position]);
-				++position;
-			}
-
-			str.push_back('\0');
-			++position;
-
-			if (str.length() > 0)
-			{
-				ProcessOBJLine(str);
-			}
-
-			str.clear();
 		}
 
 		// Fin du dernier sous-objet
@@ -190,9 +170,7 @@ namespace RocketRace
 
 	bool OBJLoader::ReadMaterialFile()
 	{
-		std::ifstream file( objMaterialLib, std::ifstream::in);
-
-		// ===== Lecture du fichier en mémoire tampon =====
+		std::ifstream file(objMaterialLib);
 		if (!file.is_open())
 		{
 			std::cerr << "OBJLoader : impossible d'ouvrir le fichier de matériaux \"" << objMaterialLib
@@ -201,44 +179,7 @@ namespace RocketRace
 			return false;
 		}
 
-		file.seekg(0, std::ios::end);
-		const int dimension = static_cast<int>(file.tellg());
-		file.seekg(0, std::ios::beg);
-		if (dimension <= 0)
-		{
-			return false;
-		}
-
-		std::vector<char> buffer(dimension);	// Initialisé à '\0'
-
-		file.read(buffer.data(), dimension);
-
-		// ===== Extraction des informations, ligne par ligne =====
-		std::string str;
-		str.reserve(dimension);
-		int position = 0;
-
-		while (position < dimension)
-		{
-			// Le (les) caractère(s) de fin de ligne peuvent changer selon les formats
-			while (position < dimension && buffer[position] != '\n')
-			{
-				str.push_back(buffer[position]);
-				++position;
-			}
-
-			str.push_back('\0');
-			++position;
-
-			if (str.length() > 0)
-			{
-				ProcessMATLine(str);
-			}
-
-			str.clear();
-		}
-
-		return true;
+		return ForEachLine(file, [this](const std::string& line) { ProcessMATLine(line); });
 	}
 
 	void OBJLoader::ProcessOBJLine(const std::string& instr)

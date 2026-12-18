@@ -88,25 +88,14 @@ namespace RocketRace
 				OnContactDeadZone(pairs, indexPair);
 			}
 
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceIn)) {
+			// Toucher la bordure IceIn fait passer le véhicule sur glace, la bordure IceOut l'en fait sortir
+			const bool isIceIn = IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceIn);
+			if (isIceIn || IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceOut)) {
 				const PxContactPair& cp = pairs[indexPair];
 
-				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) {
-					if (!IsInIceZone()) {
-						SetInIceZone(true);
-						VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(true);
-					}
-				}
-			}
-
-			if (IsPair(filterData0, filterData1, ObjectType::Vehicle, ObjectType::IceOut)) {
-				const PxContactPair& cp = pairs[indexPair];
-
-				if (cp.events & PxPairFlag::eNOTIFY_TOUCH_FOUND || cp.events & PxPairFlag::eNOTIFY_TOUCH_PERSISTS) {
-					if (IsInIceZone()) {
-						SetInIceZone(false);
-						VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(false);
-					}
+				if ((cp.events & (PxPairFlag::eNOTIFY_TOUCH_FOUND | PxPairFlag::eNOTIFY_TOUCH_PERSISTS)) && IsInIceZone() != isIceIn) {
+					SetInIceZone(isIceIn);
+					VehicleManager::GetInstance().GetVehicle()->UpdateMaterialFrictionTable(isIceIn);
 				}
 			}
 		}
