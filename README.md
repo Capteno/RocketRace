@@ -1,82 +1,84 @@
 # RocketRace
 
-Jeu de course en DirectX 11 / C++20 sur une planète (PhysX pour la physique, FMOD pour le son).
+Racing game on a small planet, in C++20 and DirectX 11, with PhysX for the physics and FMOD for the sound.
 
-## Prérequis
+[Watch the video](https://www.youtube.com/watch?v=WZbpfEnJUI4)
 
-- Windows 10 ou 11, carte graphique compatible DirectX 11
-- Visual Studio 2026 avec la charge de travail « Développement Desktop en C++ » (outils v145, SDK Windows 10/11)
+## Requirements
 
-Toutes les bibliothèques (PhysX, FMOD, Effects11, ImGui, DirectXTex, RapidJSON) sont fournies dans `ThirdParty/`.
+- Windows 10 or 11, with a graphics card that supports DirectX 11
+- Visual Studio 2026 with the "Desktop development with C++" workload (v145 tools, Windows 10/11 SDK)
 
-## Compiler et lancer
+All the libraries (PhysX, FMOD, Effects11, ImGui, DirectXTex, RapidJSON) are included in `ThirdParty/`.
 
-1. Ouvrir `RocketRace.sln`, choisir `Debug` ou `Release` en `x64`.
-2. Compiler : l'exe et les DLL sont produits dans `Binaries/<Configuration>/`.
-3. Lancer depuis Visual Studio (F5) : le dossier de travail est `Game/`, où se trouve `Data/`.
+## Build and run
 
-En ligne de commande :
+1. Open `RocketRace.sln` and choose `Debug` or `Release` in `x64`.
+2. Build: the exe and the DLLs are created in `Binaries/<Configuration>/`.
+3. Run from Visual Studio (F5): the working directory is `Game/`, which contains `Data/`.
+
+From the command line:
 
 ```
 MSBuild RocketRace.sln -p:Configuration=Release -p:Platform=x64
 ```
 
-## Créer une version à distribuer
+## Create a version to share
 
 ```
 powershell -ExecutionPolicy Bypass -File Tools/Package.ps1
 ```
 
-Produit `Package/RocketRace/` (exe, DLL, runtime Visual C++, shaders, `Data/`) et `Package/RocketRace.zip`, prêt à envoyer.
-Options : `-NoBuild` (réutilise le build Release existant), `-NoZip`.
+Creates `Package/RocketRace/` (exe, DLLs, Visual C++ runtime, shaders, `Data/`) and `Package/RocketRace.zip`, ready to send.
+Options: `-NoBuild` (reuses the existing Release build), `-NoZip`.
 
-## Organisation du dépôt
+## Repository layout
 
 ```
 RocketRace.sln
-Tools/Package.ps1        création du zip distribuable
-ThirdParty/              bibliothèques externes
+Tools/Package.ps1        creates the zip to share
+ThirdParty/              external libraries
 Game/
   RocketRace.vcxproj
-  Source/                code C++ (un dossier par module : Audio, Camera, Core, Device, Effects, ...)
-  Shaders/               effets HLSL (.fx), compilés en .cso dans Binaries/<Configuration>/Shaders
-  Icons/                 icône de l'exe
-  Data/                  ce que le jeu charge à l'exécution, copié tel quel dans le zip
+  Source/                C++ code (one folder per module: Audio, Camera, Core, Device, Effects, ...)
+  Shaders/               HLSL effects (.fx), compiled to .cso in Binaries/<Configuration>/Shaders
+  Icons/                 icon of the exe
+  Data/                  what the game loads at run time, copied as is into the zip
     Models/  Textures/  Audio/Banks/  Audio/Music/  Fonts/
-Assets/                  sources des assets, jamais distribuées
-  Models/                fichiers Blender (masterChaud, masterFroid, ...), modèles d'origine, scriptBlender.py
-  FMOD/                  projet FMOD Studio (Build → Game/Data/Audio/Banks)
+Assets/                  asset sources, never shipped
+  Models/                Blender files (masterChaud, masterFroid, ...), original models, scriptBlender.py
+  FMOD/                  FMOD Studio project (Build → Game/Data/Audio/Banks)
 ```
 
-Les fichiers écrits par le jeu sont dans le dossier `UserData\`, à côté de `RocketRace.exe` :
-`save.bin` (meilleur score), `imgui.ini` (Debug seulement) et `Cache/` (meshes et collisions PhysX précalculés,
-régénérés automatiquement quand un modèle change ; on peut supprimer ce dossier sans risque).
+The files written by the game are in the `UserData\` folder, next to `RocketRace.exe`:
+`save.bin` (best score), `imgui.ini` (Debug only) and `Cache/` (precomputed meshes and PhysX collisions,
+rebuilt automatically when a model changes; this folder can be deleted safely).
 
-## Contrôles (QWERTY ou AZERTY)
+## Controls (QWERTY or AZERTY)
 
-| Touche | Action |
+| Key | Action |
 |---|---|
-| W (Z en AZERTY) | Avancer |
-| S | Reculer |
-| A (Q en AZERTY) / D | Tourner à gauche / à droite |
-| Espace | Redresser le véhicule |
-| Échap (ou bouton pause en haut à droite) | Pause (réglage du volume dans le menu) |
-| Alt+Entrée | Plein écran |
-| R / E | Allumer ou éteindre la radio / changer de station |
-| C | Klaxon |
-| V | Caméra du véhicule (alterne FPS et TPS) |
-| B | Caméra arrière |
+| W (Z on AZERTY) | Drive forward |
+| S | Reverse |
+| A (Q on AZERTY) / D | Turn left / right |
+| Space | Put the vehicle back upright |
+| Esc (or the pause button at the top right) | Pause (the volume is set in the menu) |
+| Alt+Enter | Full screen |
+| R / E | Turn the radio on or off / change station |
+| C | Horn |
+| V | Vehicle camera (switches between first and third person) |
+| B | Rear camera |
 
-### Debug seulement
+### Debug only
 
-La version Release (et donc le zip) n'a ni ces touches ni la fenêtre ImGui de réglages.
+The Release version (and so the zip) has neither these keys nor the ImGui settings window.
 
-| Touche | Action |
+| Key | Action |
 |---|---|
-| 1 | Effet pixélisation (6 s) |
-| 2 | Effet couleur arc-en-ciel (6 s) |
-| 3 | Effet nuit (6 s) |
-| 4 | Effet redimensionnement (6 s) |
-| 5 | Effet turbo (6 s) |
-| F | Caméra libre (V pour revenir au véhicule) |
-| L | Caméra de niveau, vue de dessus (V pour revenir au véhicule) |
+| 1 | Pixelation effect (6 s) |
+| 2 | Rainbow color effect (6 s) |
+| 3 | Night effect (6 s) |
+| 4 | Window resizing effect (6 s) |
+| 5 | Boost effect (6 s) |
+| F | Free camera (V to go back to the vehicle) |
+| L | Level camera, seen from above (V to go back to the vehicle) |
